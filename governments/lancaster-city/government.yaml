@@ -79,6 +79,7 @@ display:
 
 features:
   reserve: auto
+  changes_any_pair: auto
   reserve_curve: auto
   elected_units: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
   staffing: auto                         # web/data/staffing.json from the books' staffing schedules

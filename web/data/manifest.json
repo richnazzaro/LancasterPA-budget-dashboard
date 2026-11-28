@@ -22,6 +22,7 @@
    "features": {
     "actuals": false,
     "budget_calendar": true,
+    "changes_any_pair": true,
     "context_facts": false,
     "elected_units": false,
     "income_sources": true,
@@ -190,6 +191,7 @@
    "features": {
     "actuals": true,
     "budget_calendar": false,
+    "changes_any_pair": false,
     "context_facts": true,
     "elected_units": true,
     "income_sources": true,

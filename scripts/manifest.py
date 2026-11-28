@@ -78,6 +78,7 @@ def _feature(mode, present: bool) -> bool:
 def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
     """Each feature resolved to true/false: `on`/`off` as set, `auto` = its data or file exists."""
     data = gov.web_data
+    changes = _read_json(data / "changes.json") or {}
     present = {
         "reserve": bool(budget.get("reserve")),
         # A reserve shown as a projection curve (proposed/revised/projected figures) or as budget-and-actual balances:
@@ -94,6 +95,9 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "context_facts": bool(budget.get("context")),
         "unit_descriptions": bool((budget.get("org") or {}).get("desc_doc")),
         "income_sources": "income_sources" in budget,
+        # The What changed page either offers every pair of figures the site has (more than one comparison in the
+        # changes data) or only the pairs the government's data holds.
+        "changes_any_pair": len(changes.get("comparisons") or {}) > 1,
     }
     return {name: _feature(mode, present.get(name, False)) for name, mode in gov["features"].items()}
 

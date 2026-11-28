@@ -52,6 +52,7 @@ display:
 
 features:
   reserve: auto
+  changes_any_pair: auto
   reserve_curve: auto
   elected_units: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
   staffing: "off"                          # scripts/build_county.py: "No staffing.json: the County books print no positions"

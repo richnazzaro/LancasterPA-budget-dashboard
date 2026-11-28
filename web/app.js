@@ -828,7 +828,7 @@
     const cur = rows(k).filter(inScope), codes = new Set(cur.map((r) => r.code)), { y, m } = parseKey(k);
     const out = [];
     // Tax changes
-    if (!isCounty() && CH) {
+    if (CH && (CH.policy || []).length) {
       const ps = (CH.policy || []).filter((x) => x.year === y && x.figure === m && (!x.account || codes.has(x.account)));
       for (const it of [...new Set(ps.map((x) => x.item))]) {
         const x = ps.find((q) => q.item === it);
@@ -2488,11 +2488,14 @@
     || (m === 'actual' ? (isReserve() ? 'an actual year-end balance' : S.k === 'revenue' ? 'actual income' : 'actual spending') : LABEL[m].toLowerCase()));
   function badgeHTML(c) {
     if (c.same_kind) return '';
-    const fm = kindOf(c.from), tw = isCounty() ? 'a proposal' : figureWhat(kindOf(c.to)), fw = figureWhat(fm), ty = parseKey(c.to).y;
+    const fm = kindOf(c.from), tw = has('changes_any_pair') ? figureWhat(kindOf(c.to)) : 'a proposal', fw = figureWhat(fm), ty = parseKey(c.to).y;
     if (tw === fw) return '';
-    const altK = isCounty() ? Object.keys(CH.comparisons).filter((x) => x.startsWith(`${c.to}~`) && x !== c.id && crossYear(CH.comparisons[x])).map((x) => x.split('~')[1]).find((k) => kindOf(k) === (fm === 'projected' ? 'actual' : 'projected'))
-      : fm === 'projected' ? Object.keys(D.series).filter((k) => kindOf(k) === 'actual' && parseKey(k).y < ty).sort((a, b) => parseKey(b).y - parseKey(a).y)[0]
-      : fm === 'actual' ? [key(ty - 1, 'projected')].find((k) => D.series[k]) : null;
+    // Where every pair is listed (changes_any_pair) the alternative comes from the years the site has; otherwise
+    // from the pairs the government's changes data holds.
+    const altK = has('changes_any_pair')
+      ? fm === 'projected' ? Object.keys(D.series).filter((k) => kindOf(k) === 'actual' && parseKey(k).y < ty).sort((a, b) => parseKey(b).y - parseKey(a).y)[0]
+      : fm === 'actual' ? [key(ty - 1, 'projected')].find((k) => D.series[k]) : null
+      : Object.keys(CH.comparisons).filter((x) => x.startsWith(`${c.to}~`) && x !== c.id && crossYear(CH.comparisons[x])).map((x) => x.split('~')[1]).find((k) => kindOf(k) === (fm === 'projected' ? 'actual' : 'projected'));
     const sw = altK && altK !== c.to && altK !== c.from ? ` <a class="wc-switch" href="${esc(changesHash({ c: altK }))}">Compare with ${esc(seriesLabel(altK))} instead</a>` : '';
     return `<p class="wc-badge"><span class="wc-badge-tag">Comparing ${tw} with ${fw}</span>${sw}</p>`;
   }
@@ -2766,7 +2769,7 @@
   /* What changed compares any two budgets: Budget year lists every year and figure the site has (as the main view does),
      and Compare with every other one. The County lists only the comparisons its changes.json holds, for its newest year. */
   function changesFiltersHTML(c) {
-    const all = figureKeys(), cty = isCounty() ? Object.keys(CH.comparisons) : null;
+    const all = figureKeys(), cty = has('changes_any_pair') ? null : Object.keys(CH.comparisons); // every pair, or only the pairs the data holds
     const toList = cty ? all.filter((k) => cty.some((x) => x.startsWith(`${k}~`))) : all;
     const fromList = cty ? all.filter((k) => cty.includes(`${c.to}~${k}`)) : all.filter((x) => x !== c.to);
     const present = new Set(Object.keys(c.scopes).filter((x) => x !== 'all').map((f) => D.funds.indexOf(f)));
@@ -3002,8 +3005,8 @@
     route = r;
     if (scroll) { aboutOpen = false; explainOpen = false; controlsOpen = false; const ls = $('view-status'); if (ls) ls.textContent = ''; } // a new page: the last control announcement no longer applies
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
-    if (route.name !== 'home' && (route.name !== 'changes' || isCounty()) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus (and the County's no What changed page)
-    if (route.name === 'changes' && isCounty() && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // the County's comparisons are its newest year's
+    if (route.name !== 'home' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
+    if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
     notesShown = new Set();
