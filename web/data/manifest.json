@@ -82,45 +82,52 @@
    "fund_names": [],
    "funds": [
     {
-     "about": "The tax-funded operating fund: City departments, public safety, debt service and fringe benefits.",
+     "about": "The city's everyday budget: police, fire, streets, parks and administration. Paid for mostly by taxes (real estate, earned income, local services and real estate transfer taxes), plus fees, licenses and other city income. Every other fund below is kept apart from it.",
      "name": "General Fund",
      "paid_by": "General Fund taxes and intergovernmental revenue",
+     "paid_short": "Mostly taxes",
      "role": "primary"
     },
     {
-     "about": "The stormwater utility: green infrastructure, street cleaning and grounds work.",
+     "about": "Paid for by the stormwater management fee charged to property owners.",
      "name": "Stormwater Management Fund",
      "paid_by": "Stormwater fees",
+     "paid_short": "Fees, not taxes",
      "role": "enterprise"
     },
     {
-     "about": "Wastewater collection, pumping stations and treatment.",
+     "about": "Paid for by sewage treatment charges to customers.",
      "name": "Sewer Fund",
      "paid_by": "Wastewater charges to users",
+     "paid_short": "Fees, not taxes",
      "role": "enterprise"
     },
     {
-     "about": "Water treatment, transmission and distribution.",
+     "about": "Paid for by water rents (customers' water bills).",
      "name": "Water Fund",
      "paid_by": "Water charges to users",
+     "paid_short": "Fees, not taxes",
      "role": "enterprise"
     },
     {
-     "about": "Single-hauler solid waste and recycling collections.",
+     "about": "Paid for by trash fees, with some state recycling grant money.",
      "name": "Solid Waste & Recycling Fund",
      "paid_by": "Refuse and recycling fees",
+     "paid_short": "Fees, not taxes",
      "role": "enterprise"
     },
     {
-     "about": "Long's Park's own revenue and spending.",
+     "about": "Paid for by pavilion and amphitheater rentals, concessions, contributions and investment earnings, and spent on Long's Park. The data lists it only for the years the books print it.",
      "name": "Long's Park Fund",
      "paid_by": "Long's Park revenue",
+     "paid_short": "Rentals and gifts, not taxes",
      "role": "special"
     },
     {
-     "about": "State liquid fuels payments for street maintenance.",
+     "about": "The city's share of the state's liquid fuels (motor fuel) money, spent on streets. The data lists it only for the years the books print it.",
      "name": "Liquid Fuels Fund",
      "paid_by": "State liquid fuels allocation",
+     "paid_short": "State money, not city taxes",
      "role": "special"
     }
    ],
@@ -261,63 +268,73 @@
    ],
    "funds": [
     {
-     "about": "The County's main operating fund.",
+     "about": "Pays for most County services. Paid for mostly by property taxes, plus fees, state and federal payments and other income.",
      "name": "General Fund",
      "paid_by": "",
+     "paid_short": "Mostly taxes",
      "role": "primary"
     },
     {
-     "about": "Liquid Fuels (Fund B)",
+     "about": "The County's share of the state's liquid fuels (motor fuel) money, which its books list as a state grant, spent on County bridges and roads.",
      "name": "Fund B",
      "paid_by": "",
+     "paid_short": "State money, not County taxes",
      "role": "special"
     },
     {
-     "about": "Drug & Alcohol (Fund E)",
+     "about": "Federal and state grants, fees and transfers from other funds, for drug and alcohol programs.",
      "name": "Fund E",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     },
     {
-     "about": "Domestic Relations (Fund F)",
+     "about": "Federal incentive payments and fees, with transfers from other funds, for the domestic relations (child support) office.",
      "name": "Fund F",
      "paid_by": "",
+     "paid_short": "Fees and grants, not taxes",
      "role": "special"
     },
     {
-     "about": "Aging (Fund G)",
+     "about": "Federal and state grants, fees, contributions and transfers from other funds, for aging services.",
      "name": "Fund G",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     },
     {
-     "about": "Early Intervention (Fund EI)",
+     "about": "Federal and state grants, Medical Assistance and transfers from other funds, for early intervention services for young children.",
      "name": "Fund EI",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     },
     {
-     "about": "Behavioral Health (Fund H)",
+     "about": "Federal and state grants, Medical Assistance and transfers from other funds, for behavioral health services.",
      "name": "Fund H",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     },
     {
-     "about": "Developmental Services (Fund R)",
+     "about": "Federal and state grants and Medical Assistance, for developmental services.",
      "name": "Fund R",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     },
     {
      "about": "Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI); the ACFR reports the three as one fund.",
      "name": "Fund H+R+EI",
      "paid_by": "",
+     "paid_short": "",
      "role": "special"
     },
     {
-     "about": "Children & Youth (Fund Y)",
+     "about": "Federal and state grants and transfers from other funds, for children and youth services.",
      "name": "Fund Y",
      "paid_by": "",
+     "paid_short": "Grants, not taxes",
      "role": "special"
     }
    ],

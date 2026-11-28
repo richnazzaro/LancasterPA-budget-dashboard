@@ -356,7 +356,7 @@
   /* "What do these mean?": one explainer for the figures and the funds, the last of the controls. Its toggle opens a panel
      the width of the pinned controls bar, laid over the page under it, with the definitions in columns that reflow to the
      width (one column on phones): "Figures", then "Funds". The wording is the Funds and terms page's own (figureWords,
-     FUND_INFO, FUND_INTRO, balanceWord), not a copy. The figure in Budget year is marked "shown", the one in Compare with
+     fundInfo, FUND_INTRO, balanceWord), not a copy. The figure in Budget year is marked "shown", the one in Compare with
      "comparing" and the chosen fund "selected" (in words, in bold and with a rule, not by colour alone). It closes with
      the toggle, with Escape (focus returns to the toggle) and when focus leaves the controls. */
   let explainOpen = false;
@@ -377,7 +377,7 @@
     return `<div class="controls-define"><button type="button" class="explain-toggle" id="explain-toggle" aria-expanded="${explainOpen}" aria-controls="explain">What do these mean?</button></div>
       <div class="explain" id="explain" role="region" aria-label="What these mean" tabindex="0"${explainOpen ? '' : ' hidden'}>
         <h2 class="explain-h">Figures</h2><dl class="explain-grid">${figs}</dl>
-        <h2 class="explain-h">Funds</h2><p class="explain-intro">${FUND_INTRO}</p>${fundItems ? `<dl class="explain-grid">${fundItems}</dl>` : ''}
+        <h2 class="explain-h">Funds</h2><p class="explain-intro">${FUND_INTRO()}</p>${fundItems ? `<dl class="explain-grid">${fundItems}</dl>` : ''}
         <p class="define-more"><a href="${eh('terms')}">More in Funds and terms →</a></p></div>`;
   }
   const mOf = (k) => (k ? parseKey(k).m : null);
@@ -3432,34 +3432,17 @@
      What each fund is paid for with (taxes or something else) and what every figure word on the site means. One page per
      entity; the fund rows follow D.funds, so a fund the data does not have is not listed. Opened from the "What do these
      mean?" panel under the controls, from the status stamp, from About and from the contents. */
-  const FUND_INFO = {
-    city: {
-      'General Fund': ['Mostly taxes', 'The city\'s everyday budget: police, fire, streets, parks and administration. Paid for mostly by taxes (real estate, earned income, local services and real estate transfer taxes), plus fees, licenses and other city income. Every other fund below is kept apart from it.'],
-      'Stormwater Management Fund': ['Fees, not taxes', 'Paid for by the stormwater management fee charged to property owners.'],
-      'Sewer Fund': ['Fees, not taxes', 'Paid for by sewage treatment charges to customers.'],
-      'Water Fund': ['Fees, not taxes', 'Paid for by water rents (customers\' water bills).'],
-      'Solid Waste & Recycling Fund': ['Fees, not taxes', 'Paid for by trash fees, with some state recycling grant money.'],
-      'Liquid Fuels Fund': ['State money, not city taxes', 'The city\'s share of the state\'s liquid fuels (motor fuel) money, spent on streets. The data lists it only for the years the books print it.'],
-      'Long\'s Park Fund': ['Rentals and gifts, not taxes', 'Paid for by pavilion and amphitheater rentals, concessions, contributions and investment earnings, and spent on Long\'s Park. The data lists it only for the years the books print it.'],
-    },
-    county: {
-      'General Fund': ['Mostly taxes', 'Pays for most County services. Paid for mostly by property taxes, plus fees, state and federal payments and other income.'],
-      'Fund B': ['State money, not County taxes', 'The County\'s share of the state\'s liquid fuels (motor fuel) money, which its books list as a state grant, spent on County bridges and roads.'],
-      'Fund E': ['Grants, not taxes', 'Federal and state grants, fees and transfers from other funds, for drug and alcohol programs.'],
-      'Fund EI': ['Grants, not taxes', 'Federal and state grants, Medical Assistance and transfers from other funds, for early intervention services for young children.'],
-      'Fund F': ['Fees and grants, not taxes', 'Federal incentive payments and fees, with transfers from other funds, for the domestic relations (child support) office.'],
-      'Fund G': ['Grants, not taxes', 'Federal and state grants, fees, contributions and transfers from other funds, for aging services.'],
-      'Fund H': ['Grants, not taxes', 'Federal and state grants, Medical Assistance and transfers from other funds, for behavioral health services.'],
-      'Fund R': ['Grants, not taxes', 'Federal and state grants and Medical Assistance, for developmental services.'],
-      'Fund Y': ['Grants, not taxes', 'Federal and state grants and transfers from other funds, for children and youth services.'],
-    },
+  /* What each fund is paid for with and what it is: mapping/funds.csv (`paid_short`, `long_description`), carried in
+     the manifest. A fund the government's file does not describe keeps the fallback below. */
+  const fundInfo = (f) => {
+    const x = (CFG?.funds || []).find((y) => y.name === f) || {};
+    return [x.paid_short || x.paid_by || 'See the books', x.about || 'The books do not describe this fund.'];
   };
   const rangeText = (ys) => (ys.length === 1 ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`);
   const fundYears = (i) => rangeText([...new Set(Object.values(D.series).filter((x) => x.funds.includes(i)).map((x) => x.year))].sort((a, b) => a - b));
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
-  const FUND_INTRO = 'A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the General Fund is paid for mostly by taxes.';
-  const fundInfo = (f) => FUND_INFO[CFG.route][f] || ['See the books', 'The books do not describe this fund.'];
+  const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
   // The Reserve Fund (City) or General Fund Balance (County): [id, name, definition], or null where the data has none.
   function balanceWord() {
     if (!D.reserve) return null;
@@ -3501,7 +3484,7 @@
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
         <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
-        <p class="hint" style="margin-top:0">${FUND_INTRO}</p>
+        <p class="hint" style="margin-top:0">${FUND_INTRO()}</p>
         <div class="table-scroll"><table class="table terms-table"><thead><tr><th scope="col">Fund</th><th scope="col">Paid for by</th><th scope="col">What it is</th></tr></thead><tbody>${fundRows}</tbody></table></div>
         ${bal ? termDl([bal], ' terms-after') : ''}</section>
       <section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>

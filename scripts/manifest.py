@@ -61,6 +61,7 @@ def _funds(gov: govconfig.Gov) -> list[dict]:
             "name": r["name"],
             "role": r["role"],
             "paid_by": r["paid_by"],
+            "paid_short": (r.get("paid_short") or "").strip(),
             # Funds and terms shows `long_description` where a government keeps `description` as a short name.
             "about": (r.get("long_description") or "").strip() or r["description"],
         })
