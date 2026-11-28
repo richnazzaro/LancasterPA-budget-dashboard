@@ -1310,6 +1310,10 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: 22px; }
 .mv-more .mv-sub:last-child { border-bottom: 0; }
 
+/* The site runs its panel notes the full column (~140 characters a line); at 15px that is past the
+   point where the eye finds the next line. This one holds a reading measure. */
+.mv-note { max-width: 74ch; }
+
 /* Landscape phones: the pinned bar is 15% of a 390px-tall viewport, so it holds one line there. */
 @media (max-height: 480px) {
   .controls-compact-vals { -webkit-line-clamp: 1; }
