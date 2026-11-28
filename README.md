@@ -1,4 +1,4 @@
-# Lancaster Budget Explorer
+# Lancaster Budget Dashboard
 
 **https://budget.nazwel.net**
 

@@ -18,7 +18,7 @@
    "minLength": 1,
    "description": "The site's name, shown in the header and the browser tab.",
    "examples": [
-    "Lancaster Budget Explorer"
+    "Lancaster Budget Dashboard"
    ]
   },
   "contact_email": {

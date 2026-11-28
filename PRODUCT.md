@@ -39,7 +39,7 @@ Data comes from the city's budget PDFs, extracted and validated by a pipeline wi
 
 ## Brand Commitments
 
-- Name: Lancaster Budget Explorer. Header carries the disclaimer "This is an independent project, not associated with the City of Lancaster." (set in `web/config.json`; the County's reads "not associated with the County of Lancaster").
+- Name: Lancaster Budget Dashboard. Header carries the disclaimer "This is an independent project, not associated with the City of Lancaster." (set in `web/config.json`; the County's reads "not associated with the County of Lancaster").
 - Binding visual constraints volunteered by the owner for the redesign: the floating-card page treatment reads as AI-generated and is to be replaced; the color theme must be accessible and draw on traditional colors for money. Their specific meaning is to be confirmed in new-work, not assumed here.
 
 ## Evidence on Hand
