@@ -806,9 +806,19 @@ def main() -> None:
         for gid in govconfig.list_governments():
             print(f"== {gid}")
             build_one(govconfig.government(gid))
+        write_manifest()
         return
     gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
     build_one(govconfig.resolve_government(gov_id), args.processed, args.out)
+    if not (args.processed or args.out):
+        write_manifest()
+
+
+def write_manifest() -> None:
+    """web/data/manifest.json: what the website knows about the site and each government (scripts/manifest.py)."""
+    import manifest
+    p = manifest.write()
+    print(f"Manifest: {govconfig.rel(p)} ({p.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

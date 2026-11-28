@@ -13,6 +13,11 @@ vocabulary:
   unit: Bureau                   # web/app.js JT() and UW ('bureau') for the City
   line_item: Line item           # web/app.js JT()
   budget_document: budget book   # web/config.json footer: "published budget books"
+  self_reference: the city       # running text: "the city expects to spend", "the city's projections"
+  division: Division             # a unit's division as "<name> Division"
+text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  departments_title: Departments
+  departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.
 figure_labels:                   # web/app.js LABEL
   actual: Actual
   projected: Projected

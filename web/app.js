@@ -34,8 +34,8 @@
   const CAT_ORDER = ['Salaries & Wages', 'Benefits', 'Operating', 'Equipment & Capital', 'Debt, Transfers & Allocations', 'Revenue', 'Uncoded'];
   // Colors are read from CSS variables at start-up (see loadTokens), so branding lives in styles.css.
   let PALETTE = [], OTHER_COLOR = '#777', SEL = '#41ffca', CMP = '#ffca41', INK = '#fff', MUTED = '#b3b3b3', GRID = '#262626', SURFACE = '#0d0d0d', BG = '#000', TRACK = '#222';
-  let CFG = null, DEFAULT_FUND = '', BASE = null, ENT = 'city', SITE = '', GB = null; // BASE: config.json; CFG: BASE plus the chosen entity; GB: County audited fund balances
-  let TAXR = null; // web/data/tax_rates.json (config.json `tax_estimate.rates`): the tax estimate page's rates, City and County
+  let CFG = null, DEFAULT_FUND = '', BASE = null, ENT = '', SITE = '', GB = null; // BASE: web/data/manifest.json; ENT: the id of the government in view; CFG: its manifest entry plus the site's settings; GB: audited fund balances (fund_balance_gaap.json)
+  let TAXR = null; // the tax estimate page's rates (manifest `site.tax_estimate.rates`, every government's)
   function loadTokens() {
     const cs = getComputedStyle(document.documentElement), v = (n, d) => cs.getPropertyValue(n).trim() || d;
     PALETTE = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => v(`--cat-${i}`, '#888'));
@@ -48,11 +48,14 @@
 
   let D = null, O = null; // O = D.org (departments, units, org code -> unit)
   let rowCache = new Map(), memberCache = new Map();
-  const isCounty = () => ENT === 'county';
-  /* Every route lives under #/ (City) or #/county/ (County); a plain #/ link is the City, so old links keep working. */
-  const eh = (path = '') => `#/${isCounty() ? 'county/' : ''}${path}`;
-  const fundNames = () => (CFG && CFG.fund_names) || {};
-  const fn = (f) => fundNames()[f] || f; // a fund as shown (the County's fund letters have names)
+  const isCounty = () => CFG.route === 'county';
+  /* Every route lives under #/ (the default government) or #/<route>/ (any other, e.g. #/county/); a plain #/ link is the
+     default government, so old links keep working. */
+  const GOV = (id) => BASE.governments[id];
+  const govIds = () => BASE.site.governments;
+  const routeOf = (id) => (id === BASE.site.default_government ? '' : `${GOV(id).route}/`);
+  const eh = (path = '') => `#/${routeOf(ENT)}${path}`;
+  const fn = (f) => (CFG?.fund_label || {})[f] || f; // a fund as shown (mapping/funds.csv names, with government.yaml display.fund_names on top)
   let charts = [], histChart = null; // histChart: the one open line-item history chart (see lineHistory), kept apart from the page's charts
   function closeHist() { if (histChart) { histChart.destroy(); histChart = null; } }
   const S = { y: 0, m: '', c: '', k: 'expense', f: '' };
@@ -62,7 +65,7 @@
 
   const $ = (id) => document.getElementById(id);
   /* The document title always names the entity first, so a tab or a search result says City or County. */
-  const pageTitle = (t) => `${CFG.entity.short} · ${t} · ${SITE}`;
+  const pageTitle = (t) => `${CFG.short} · ${t} · ${SITE}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const MINUS = '\u2212'; // one minus sign everywhere (not the hyphen)
   const money = (n) => (Math.round(n) < 0 ? `${MINUS}$` : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
@@ -89,7 +92,7 @@
   const bookOf = (k) => (isProjKey(k) ? projBook() : `${bookYearOf(k)} budget book`);
   // County audited reports sit in the ACFR/ folder of the County PDFs, budget resolutions in Resolutions/.
   const docRel = (d) => (/^County-ACFR-/.test(D.docs[d]) ? `ACFR/${D.docs[d]}` : /^County-Resolution-/.test(D.docs[d]) ? `Resolutions/${D.docs[d]}` : D.docs[d]);
-  const pdfHref = (d, p) => `${CFG.paths.pdfs}${docRel(d).split('/').map(encodeURIComponent).join('/')}#page=${p}`;
+  const pdfHref = (d, p) => `${CFG.pdf_path}${docRel(d).split('/').map(encodeURIComponent).join('/')}#page=${p}`;
   const src = (text, k, d, p) => (d == null || !k ? text
     : `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in budget book" aria-label="${esc(text)}: open source page in the ${esc(docLabel(d))}">${text}</a>`);
   const firstPage = (list) => { let d = null, p = Infinity; for (const r of list) { if (d == null) d = r.d; if (r.d === d && r.p < p) p = r.p; } return { d, p }; };
@@ -254,8 +257,10 @@
     const [path, qs = ''] = raw.split('?');
     const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
     const q = new URLSearchParams(qs);
-    const ent = parts[0] === 'county' ? 'county' : 'city'; // #/county/... is the County; any other #/... is the City
-    if (ent === 'county') parts.shift();
+    // #/<route>/... is the government with that route (any but the default); any other #/... is the default government.
+    const other = govIds().find((id) => id !== BASE.site.default_government && GOV(id).route === parts[0]);
+    const ent = other || BASE.site.default_government;
+    if (other) parts.shift();
     let r = { name: 'home' };
     if (parts[0] === 'changes') r = { name: 'changes' };
     else if (parts[0] === 'about') r = { name: 'about' };
@@ -350,10 +355,9 @@
   let explainOpen = false;
   let controlsOpen = false; // phones only: the compact bar is the default; tapping it opens the fields
   let controlsOpenedAt = 0, controlsIgnoreUntil = 0;
-  const EXPLAIN_FIGURES = { city: ['actual', 'projected', 'proposed', 'revised', 'amended', 'adopted', 'projection', 'calculated'], county: ['budget', 'actual', 'calculated'] };
   function explainHTML({ shown = [], comparing = [], funds = [] } = {}) {
     const item = (title, text, tags) => `<div class="explain-item${tags.length ? ' is-on' : ''}"><dt>${title}${tags.map((t) => ` <span class="explain-tag">${t}</span>`).join('')}</dt><dd>${text}</dd></div>`;
-    const ids = EXPLAIN_FIGURES[ENT].filter((id) => id !== 'projection' || projectionYears().length);
+    const ids = CFG.explain_figures.concat('calculated').filter((id) => id !== 'projection' || projectionYears().length);
     const words = figureWords();
     const figs = ids.map((id) => words.find((w) => w[0] === id)).filter(Boolean)
       .map(([id, t, d]) => item(t, d, [shown.includes(id) && 'shown', comparing.includes(id) && 'comparing'].filter(Boolean))).join('');
@@ -693,7 +697,7 @@
 
   /* What a scope's total is called in a gap note ("General Fund spending", "Public Safety spending"). */
   function trendWhat(scope) {
-    const name = scope.unit != null ? unitLabel(scope.unit) : scope.dept != null ? O.departments[scope.dept].name : fn(S.f) || CFG.entity.short;
+    const name = scope.unit != null ? unitLabel(scope.unit) : scope.dept != null ? O.departments[scope.dept].name : fn(S.f) || CFG.short;
     const fund = (scope.unit == null && S.f && (scope.dept != null)) ? ` (${fn(S.f)})` : '';
     return `${name}${fund} ${kindWordPlain().toLowerCase()}`;
   }
@@ -1141,7 +1145,7 @@
       const tog = `<button type="button" class="hist-toggle" data-hist="${i.id}" aria-expanded="false" aria-controls="dep-hist-${i.id}"><span class="sr-only">Show ${esc(i.name)} year by year</span></button>`;
       return `<tr data-go="${esc(i.href)}"><th scope="row" class="has-hist">${tog}${keys ? `<span class="keyed">${pieKey(n)}<a href="${esc(i.href)}">${esc(i.name)}</a></span>` : `<a href="${esc(i.href)}">${esc(i.name)}</a>`}</th>${S.c ? `<td class="num hide-sm">${cell(i.cmp, cmpCalc)}</td>` : ''}<td class="num">${cell(i.sel, selCalc)}</td>${S.c ? `<td class="num">${deltaHTML(sel - cmp, cmp, mny)}</td>` : ''}<td class="num hide-sm">${sh == null ? '' : (sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)) + '%'}</td></tr>`;
     }).join('');
-    const foot = (t) => fig(t, { notes, what: `${fn(S.f) || CFG.entity.short} ${kindWordPlain().toLowerCase()}` });
+    const foot = (t) => fig(t, { notes, what: `${fn(S.f) || CFG.short} ${kindWordPlain().toLowerCase()}` });
     return `<div class="table-scroll"><table class="table ledger" aria-label="${isCounty() ? 'Groups' : 'Departments'}"><thead><tr><th scope="col">${isCounty() ? 'Group' : 'Department'}</th>${S.c ? `<th scope="col" class="num hide-sm">${head(seriesLabel(S.c), cmpCalc)}</th>` : ''}<th scope="col" class="num">${head(seriesLabel(k), selCalc)}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr></thead>
       <tbody>${body}</tbody><tfoot><tr><th scope="row">${isCounty() ? 'All groups' : 'All departments'}</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? foot(cmpTotal) : ''}</td>` : ''}<td class="num">${foot(total)}</td>${S.c ? `<td class="num">${deltaHTML(total.v - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr></tfoot></table></div>`;
   }
@@ -1187,7 +1191,7 @@
     .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed')
     .replace(/\s*\bpp?\.?\s*\d+(?:\s*[-–]\s*\d+)?/g, '').replace(/\(\s*\)/g, '').replace(/\s+([,.;)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
   const noOriginal = (t) => /original/i.test(t);
-  const gbHref = (r) => `${CFG.paths.pdfs}ACFR/${encodeURIComponent(r.doc)}#page=${r.p}`;
+  const gbHref = (r) => `${CFG.pdf_path}ACFR/${encodeURIComponent(r.doc)}#page=${r.p}`;
   const gbLink = (text, r) => `<a class="src" href="${gbHref(r)}" target="_blank" rel="noopener" title="View in the County's audited report" aria-label="${esc(text)}: open source page in the ${r.year} audited annual report">${text}</a>`;
 
   const actFund = (f) => D.actuals.funds.find((x) => x.book_funds.includes(f));
@@ -1260,7 +1264,7 @@
     const list = scoped(k);
     const total = totalOf(list, k), cmp = S.c && series(S.c) ? totalOf(scoped(S.c), S.c) : null;
     const kindWord = kindWordPlain();
-    const scope = S.f ? fn(S.f) : CFG.entity.short;
+    const scope = S.f ? fn(S.f) : CFG.short;
     document.title = pageTitle(`${scope} ${kindWord}: ${seriesLabel(k)}`);
 
     const notes = new Map(), what = `${scope} ${kindWord.toLowerCase()}`;
@@ -1693,7 +1697,7 @@
     const ids = [...pos.keys()].filter((d) => nOf(d, sch) != null || nOf(d, csch) != null)
       .sort((a, b) => (nOf(b, sch) || 0) - (nOf(a, sch) || 0) || (nOf(b, csch) || 0) - (nOf(a, csch) || 0) || (O.departments[a].name < O.departments[b].name ? -1 : 1));
     for (const d of pos.keys()) staffPts.set(`d${d}`, { name: O.departments[d].name, pts: staffPoints(pcols, (k) => pos.get(d).get(k)) });
-    const scopeName = S.f ? fn(S.f) : CFG.entity.short;
+    const scopeName = S.f ? fn(S.f) : CFG.short;
     staffPts.set('scope', { name: scopeName, pts: staffPoints(pcols, (k) => total(k)) });
     const dash = '<span class="missing" title="Not in this year\'s schedule">—</span>';
     const pcell = (n, k, sc) => (!sc ? noSched(k) : n == null ? dash : fmtN(n));
@@ -2075,7 +2079,7 @@
   // A department-wide group is not a bureau: budget lines the department manages (city-wide costs, fee revenue).
   const unitLabel = (ui, kind = S.k) => (O.units[ui].kind === 'department-wide'
     ? (kind === 'revenue' ? 'Department revenue (not a bureau)' : 'Department-wide costs (not a bureau)') : O.units[ui].name);
-  const descHref = (p) => `${CFG.paths.pdfs}${encodeURIComponent(O.desc_doc)}#page=${p}`;
+  const descHref = (p) => `${CFG.pdf_path}${encodeURIComponent(O.desc_doc)}#page=${p}`;
   function descBody(text) {
     // Paragraphs are separated by blank lines; "• " starts a bullet, "### " a printed subheading.
     let html = '', list = [];
@@ -2247,7 +2251,7 @@
     };
     if (!has) { POS = ENTCACHE[ent].POS = null; return; }
     POS = ENTCACHE[ent].POS = 'loading';
-    fetch(`${CFG.paths.data}positions.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(done);
+    fetch(`${CFG.data_path}positions.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(done);
   }
   function pairPositions(to, from) {
     if (POS === undefined || POS === 'loading') return (CFG.lazy_files || []).includes('positions') ? { posLoading: true } : {};
@@ -3045,7 +3049,7 @@
      config.json (`entities.<id>.entity.short`). The h1 is described by it, so a screen reader announces both. */
   function addEyebrow() {
     const h = $('page-h'); if (!h || h.previousElementSibling?.id === 'page-eyebrow') return;
-    const p = document.createElement('p'); p.className = 'eyebrow'; p.id = 'page-eyebrow'; p.textContent = CFG.entity.short;
+    const p = document.createElement('p'); p.className = 'eyebrow'; p.id = 'page-eyebrow'; p.textContent = CFG.short;
     h.before(p); h.setAttribute('aria-describedby', 'page-eyebrow');
   }
 
@@ -3278,7 +3282,7 @@
     $('generated').textContent = `Data built ${D.generated.slice(0, 10)}.`;
   }
   function renderAboutCounty() {
-    const A = D.actuals, ac = CFG.adopted, pdf = (rel) => `${CFG.paths.pdfs}${rel.split('/').map(encodeURIComponent).join('/')}`;
+    const A = D.actuals, ac = CFG.adopted, pdf = (rel) => `${CFG.pdf_path}${rel.split('/').map(encodeURIComponent).join('/')}`;
     const yrOf = Object.fromEntries(A.sources.map((x) => [x.file, x.year]));
     const RS = D.reserve?.sources || [];
     const nameOf = Object.fromEntries([...D.books.map((b) => [b.doc, `${b.year} Budget Book`]), ...A.sources.map((x) => [x.file, `${x.year} audited annual report`]), ...RS.map((x) => [x.file, x.resolution])]);
@@ -3286,9 +3290,9 @@
     const books = D.books.filter((b) => b.used).map((b) => `<li><a href="${pdf(b.doc)}" target="_blank" rel="noopener">${esc(nameOf[b.doc])}</a> (<a href="${pdf(b.doc)}" download>download PDF</a>): supplies ${b.figures.map((y) => `${y} Budget`).join(' and ')}.</li>`).join('');
     const acfrs = A.sources.map((x) => `<li><a href="${pdf(`ACFR/${x.file}`)}" target="_blank" rel="noopener">${esc(nameOf[x.file])}</a> (<a href="${pdf(`ACFR/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County archive page</a>).</li>`).join('');
     const shownIssues = D.known_issues.filter((i) => !noOriginal(i.note)), nOrig = D.known_issues.length - shownIssues.length;
-    const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(cleanNote(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.project_repository}">repository</a> and not listed here.</li>` : '');
+    const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(cleanNote(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
     const groups = O.departments.map((g) => `${esc(g.name)} (${g.letter})`).join(', ');
-    const fundList = Object.entries(CFG.fund_names || {}).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
+    const fundList = CFG.fund_names.filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
     const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${y}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
@@ -3348,7 +3352,7 @@
       <p>These come from errors or differences in the County's documents, not the extraction. A person reviewed each one.</p>
       <details class="values" id="about-issues" tabindex="-1"><summary>Show all ${shownIssues.length + (nOrig ? 1 : 0)} notes</summary><ul>${issues || '<li>None recorded.</li>'}</ul></details>
       <h2 class="about-h">Get the data</h2>
-      <p><a href="${CFG.paths.data}budget.json">budget.json</a> (every figure shown here, including the Actual figures), <a href="${CFG.paths.data}changes.json">changes.json</a> (what changed in ${D.newest_year}), <a href="${CFG.paths.data}conflicts.json">conflicts.json</a> and <a href="${CFG.paths.data}fund_balance_gaap.json">fund_balance_gaap.json</a> (audited year-end balances). The extraction scripts and tables are in the project <a href="${CFG.project_repository}">repository</a>.</p>${CFG.contact_email ? `
+      <p><a href="${CFG.data_path}budget.json">budget.json</a> (every figure shown here, including the Actual figures), <a href="${CFG.data_path}changes.json">changes.json</a> (what changed in ${D.newest_year}), <a href="${CFG.data_path}conflicts.json">conflicts.json</a> and <a href="${CFG.data_path}fund_balance_gaap.json">fund_balance_gaap.json</a> (audited year-end balances). The extraction scripts and tables are in the project <a href="${CFG.repository}">repository</a>.</p>${CFG.contact_email ? `
       <h2 class="about-h">Contact</h2>
       <p>Found an error, or have a question about a figure? Email <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>.</p>` : ''}`;
     groupAbout();
@@ -3362,13 +3366,13 @@
       .sort((a, c) => a.year - c.year || PICK_ORDER.indexOf(c.measure) - PICK_ORDER.indexOf(a.measure)).map((s) => `${s.year} ${LABEL[s.measure].toLowerCase()}`);
     const bookName = (b) => `${b.year} ${/revised|proposed/i.test(b.doc) ? 'Revised Proposed Budget' : 'Adopted Budget'}`;
     const nameOf = Object.fromEntries(D.books.map((b) => [b.doc, bookName(b)]));
-    const books = used.map((b) => { const f = figs(b); const href = `${CFG.paths.pdfs}${encodeURIComponent(b.doc)}`; return `<li><a href="${href}" target="_blank" rel="noopener">${esc(bookName(b))}</a> (<a href="${href}" download>download PDF</a>): ${f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule'}.</li>`; }).join('');
+    const books = used.map((b) => { const f = figs(b); const href = `${CFG.pdf_path}${encodeURIComponent(b.doc)}`; return `<li><a href="${href}" target="_blank" rel="noopener">${esc(bookName(b))}</a> (<a href="${href}" download>download PDF</a>): ${f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule'}.</li>`; }).join('');
     const issues = D.known_issues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(scrubPages(i.note))}</li>`).join('');
     $('about-body').innerHTML = `
       <div class="about-grid">
         <div class="about-col">
           <h2 class="about-h">Sources</h2>
-          <p>Every figure comes from ${esc(CFG.entity.possessive)} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
+          <p>Every figure comes from ${esc(CFG.possessive)} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
           <ul>
             <li><strong>${actualYears[0]}–${actualYears[actualYears.length - 1]}: Actual</strong>, the audited spending reported in the budget book published two years later.</li>
             ${projYears.length ? `<li><strong>${projYears.join(', ')}: Projected</strong>, the city's year-end estimate (the revised projection when present) from the next year's book. The actual for ${projYears.length > 1 ? 'these years is' : 'this year is'} not published yet.</li>` : ''}
@@ -3385,14 +3389,14 @@
           })() : ''}
           ${D.reserve ? `<h2 class="about-h">Reserve Fund</h2>
           <p>The <strong>Reserve Fund</strong> entry in the Fund selector is the General Fund's balance, from the budget book's Fund Balance Projection page. Each book prints the actual balance at the end of the year two years earlier; that is the <strong>actual</strong> year-end balance for that year (unaudited for recent years). The newest book also prints a projected balance for the prior year and proposed and revised balances for the newest year. The same one-kind-per-year rule applies. Where a book prints two columns that disagree, the revised column is used and the difference is stated on the page.</p>` : ''}
-          <p>Books in use:</p><ul>${books}${D.projection ? (() => { const href = `${CFG.paths.pdfs}${encodeURIComponent(D.docs[D.projection.doc])}`; return `<li><a href="${href}" target="_blank" rel="noopener">${esc(D.projection.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${D.projection.years.map((y) => `${y} projection`).join(', ')}.</li>`; })() : ''}</ul>
+          <p>Books in use:</p><ul>${books}${D.projection ? (() => { const href = `${CFG.pdf_path}${encodeURIComponent(D.docs[D.projection.doc])}`; return `<li><a href="${href}" target="_blank" rel="noopener">${esc(D.projection.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${D.projection.years.map((y) => `${y} projection`).join(', ')}.</li>`; })() : ''}</ul>
           <p>Years appear as soon as the books that report them have been processed.</p>
           <p>Not sure what a word or fund means? See <a href="${eh('terms')}">Funds and terms</a>.</p>
           ${CFG.budget_calendar ? `<p>Who prepares and approves the budget, and by when: <a href="${eh('budget-calendar')}">How the City budget is made</a>, the budget calendar in the City's ${esc(CFG.budget_calendar.charter_title)}.</p>` : ''}
         </div>
         <div class="about-col">
           <h2 class="about-h">Departments and bureaus</h2>
-          <p>Departments and bureaus follow the city's <a href="${CFG.paths.pdfs}${encodeURIComponent(O.chart_doc)}" target="_blank" rel="noopener">2027 organizational chart</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from the city's <a href="${CFG.paths.pdfs}${encodeURIComponent(O.desc_doc)}" target="_blank" rel="noopener">2027 organization descriptions</a>.</p>
+          <p>Departments and bureaus follow the city's <a href="${CFG.pdf_path}${encodeURIComponent(O.chart_doc)}" target="_blank" rel="noopener">2027 organizational chart</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from the city's <a href="${CFG.pdf_path}${encodeURIComponent(O.desc_doc)}" target="_blank" rel="noopener">2027 organization descriptions</a>.</p>
           <h2 class="about-h">Validation</h2>
           <p>Line items were extracted from the PDFs by script (scanned books were OCR'd first). Figures are shown as printed, never adjusted. Where overlapping books disagree on the same figure, the rule above decides and the disagreement is logged (${D.conflict_count} so far). Lines of $0 are left out.</p>
           <h2 class="about-h" id="about-totals">Printed and calculated totals</h2>
@@ -3405,7 +3409,7 @@
           <p>These come from errors in the city's documents, not the extraction. A person reviewed each one.</p>
           <details class="values" id="about-issues" tabindex="-1"><summary>Show all ${D.known_issues.length} notes</summary><ul>${issues || '<li>None recorded.</li>'}</ul></details>
           <h2 class="about-h">Get the data</h2>
-          <p><a href="${CFG.paths.data}budget.json">budget.json</a> (every figure shown here${D.projection ? ', with the projections in its <code>projection</code> block' : ''}), <a href="${CFG.paths.data}staffing.json">staffing.json</a> (budgeted positions), <a href="${CFG.paths.data}conflicts.json">conflicts.json</a>, <a href="${CFG.paths.data}changes.json">changes.json</a> (what changed in ${D.newest_year}, with the fund shifts and position counts). The extraction scripts and tables are in the project <a href="${CFG.project_repository}">repository</a>.</p>${CFG.contact_email ? `
+          <p><a href="${CFG.data_path}budget.json">budget.json</a> (every figure shown here${D.projection ? ', with the projections in its <code>projection</code> block' : ''}), <a href="${CFG.data_path}staffing.json">staffing.json</a> (budgeted positions), <a href="${CFG.data_path}conflicts.json">conflicts.json</a>, <a href="${CFG.data_path}changes.json">changes.json</a> (what changed in ${D.newest_year}, with the fund shifts and position counts). The extraction scripts and tables are in the project <a href="${CFG.repository}">repository</a>.</p>${CFG.contact_email ? `
           <h2 class="about-h">Contact</h2>
           <p>Found an error, or have a question about a figure? Email <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>.</p>` : ''}
         </div>
@@ -3445,7 +3449,7 @@
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
   const FUND_INTRO = 'A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the General Fund is paid for mostly by taxes.';
-  const fundInfo = (f) => FUND_INFO[ENT][f] || ['See the books', 'The books do not describe this fund.'];
+  const fundInfo = (f) => FUND_INFO[CFG.route][f] || ['See the books', 'The books do not describe this fund.'];
   // The Reserve Fund (City) or General Fund Balance (County): [id, name, definition], or null where the data has none.
   function balanceWord() {
     if (!D.reserve) return null;
@@ -3474,7 +3478,6 @@
         income, calc];
   }
   function termsPage(q) {
-    const other = isCounty() ? 'city' : 'county';
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
       const [paid, text] = fundInfo(f);
@@ -3486,7 +3489,7 @@
       ? `<dt id="term-adopted" tabindex="-1">Adopted and Amended</dt><dd>The County's books do not label their figures this way, so the site does not either. The ${D.newest_year} Budget is the budget the Commissioners adopted${CFG.adopted ? ` (${esc(CFG.adopted.text)})` : ''}, and the site says so beside it.</dd>`
       : `<dt id="term-not-shown" tabindex="-1">Not shown</dt><dd>Year-to-date columns, and an older book's own proposal for its year, are left out: they are partial or superseded figures. They are still in the PDFs.</dd>`;
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
-        <p class="lede-sm">Which of ${esc(CFG.entity.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
+        <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
         <p class="hint" style="margin-top:0">${FUND_INTRO}</p>
         <div class="table-scroll"><table class="table terms-table"><thead><tr><th scope="col">Fund</th><th scope="col">Paid for by</th><th scope="col">What it is</th></tr></thead><tbody>${fundRows}</tbody></table></div>
@@ -3494,7 +3497,7 @@
       <section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${isCounty() ? 'Every figure on the County pages is one of these.' : 'Every figure you can pick on the City pages is one of these.'} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>
-      <p class="hint">${isCounty() ? 'Looking for the City?' : 'Looking for the County?'} <a href="#/${other === 'county' ? 'county/' : ''}terms">See the ${esc(BASE.entities[other].entity.short)} funds and terms</a>. Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
+      <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="#/${routeOf(o)}terms">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };
   }
   const termHref = (id) => eh(`terms?s=${id}`);
@@ -3601,7 +3604,7 @@
   const TAX_NAME = { real_estate: 'Property tax', earned_income: 'Earned income tax' };
   const TAX_WHO = [['both', 'Both (property in the City)', ['city', 'county']], ['city', 'City only', ['city']], ['county', 'County only (outside the City)', ['county']]];
   const TX = { who: null, av: {}, inc: '' };
-  const taxYears = () => ({ now: BASE.tax_estimate?.this_year, next: BASE.tax_estimate?.next_year });
+  const taxYears = () => ({ now: BASE.site.tax_estimate?.this_year, next: BASE.site.tax_estimate?.next_year });
   const taxRow = (gov, tax, year) => (TAXR?.rates || []).find((r) => r.gov === gov && r.tax === tax && r.year === year) || null;
   const taxKinds = (gov) => [...new Set((TAXR?.rates || []).filter((r) => r.gov === gov).map((r) => r.tax))].sort((x, y) => (x === 'real_estate' ? -1 : y === 'real_estate' ? 1 : 0));
   // Next year's column for the governments shown: the newest budget's latest figure (the City's 2027 Revised; the
@@ -3625,7 +3628,8 @@
     const a = `<a class="tax-link" href="${esc(eh('tax'))}">Estimate what you would pay →</a>`;
     return wrap === 'p' ? `<p class="tax-link-p">${a}</p>` : `<br>${a}`;
   }
-  const govName = (g) => BASE.entities?.[g]?.entity?.short || g;
+  const govByRoute = (r) => GOV(govIds().find((id) => GOV(id).route === r) || '');
+  const govName = (g) => govByRoute(g)?.short || g;
   const govShort = (g) => govName(g).replace(/ of Lancaster$/, '');
   const rateNum = (n) => String(+n.toFixed(4));
   const rateText = (r) => (r.unit === '%' ? `${rateNum(r.rate)}%` : `${rateNum(r.rate)} mills`);
@@ -3658,7 +3662,7 @@
       <p class="lede-sm">Your City and County taxes this year, and what they would be next year under the City's ${esc(cols[0].label)} budget. An estimate, not a tax bill. School district taxes are not included.</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
     if (!TX.who) TX.who = isCounty() ? 'county' : 'both';
-    const R = BASE.tax_estimate?.reassessment_year;
+    const R = BASE.site.tax_estimate?.reassessment_year;
     const fld = (id, label, note, value, govs) => `<div class="field tx-field" data-govs="${govs.join(' ')}"><label class="field-label" for="${id}">${label}</label>
       <div class="tx-input"><span aria-hidden="true">$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}" aria-describedby="${id}-note"></div>
       <p class="field-note" id="${id}-note">${note}</p></div>`;
@@ -3696,7 +3700,7 @@
      site per year of value). The reader's own browser posts the address or parcel number to the County's search in a
      new tab; this site sends nothing and sees nothing. No proxy: the County's sites send no CORS headers and ask
      robots not to fetch parcel pages. */
-  const taxLookups = () => (BASE.tax_estimate?.lookup || []).filter((l) => l.search && taxValueYears().some(([y]) => y === l.assessed_year));
+  const taxLookups = () => (BASE.site.tax_estimate?.lookup || []).filter((l) => l.search && taxValueYears().some(([y]) => y === l.assessed_year));
   function taxFindHTML() {
     const L = taxLookups();
     if (!L.length) return '';
@@ -3818,7 +3822,7 @@
   }
   // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
   function taxTableHTML(M) {
-    const { now, next, col, G, gs, all } = M, R = BASE.tax_estimate?.reassessment_year;
+    const { now, next, col, G, gs, all } = M, R = BASE.site.tax_estimate?.reassessment_year;
     const hNow = String(now), hNext = col.label;
     const onText = (L) => {
       if (L.tax === 'earned_income') return L.cn.base == null ? 'On your income' : `On ${money(L.cn.base)} income`;
@@ -3849,7 +3853,7 @@
     // Notes: why the City's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
     const cNow = G.city ? taxRow('city', 'real_estate', now) : null, cNext = G.city ? taxRow('city', 'real_estate', next) : null;
-    const rs = BASE.tax_estimate?.reassessment_source;
+    const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     if (R && cNow && cNext && cNext.assessed_year >= R && cNow.assessed_year < R) notes.push(`<strong>Why the City's property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the City's rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
     const calc = M.lines.map((L) => L.rx).find((x) => x?.calculated);
@@ -4000,21 +4004,21 @@
     applyTheme(false);
   }
 
-  /* ---------- entities: City and County ----------
-     config.json `entities` holds each one's name, wording, default fund and data/PDF paths. Each is loaded once, on first visit,
-     and kept; switching swaps D, O, CH, ST and the caches, then re-renders the route. */
+  /* ---------- governments ----------
+     web/data/manifest.json (scripts/manifest.py) lists each government with data: name, wording, funds, features and data/PDF
+     paths. Each is loaded once, on first visit, and kept; switching swaps D, O, CH, ST and the caches, then re-renders the route. */
   const ENTCACHE = {};
   async function loadEntity(id) {
-    const e = BASE.entities && BASE.entities[id];
+    const e = GOV(id);
     if (!e) return false;
     try {
       if (!ENTCACHE[id]) {
-        const get = (f) => fetch(`${e.paths.data}${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-        // changes.json feeds "What changed", staffing.json the Staff section, fund_balance_gaap.json the County's audited balances;
-        // each is optional (an entity lists the ones it has under `files`).
-        const has = (f) => !e.files || e.files.includes(f);
+        const get = (f) => fetch(`${e.data_path}${f}`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        // changes.json feeds "What changed", staffing.json the Staff section, fund_balance_gaap.json the audited balances;
+        // each is optional (a government lists the ones it has under government.yaml `data_files.eager`).
+        const has = (f) => e.files.includes(f);
         const [ch, st, gb] = await Promise.all([has('changes') ? get('changes.json') : null, has('staffing') ? get('staffing.json') : null, has('fund_balance_gaap') ? get('fund_balance_gaap.json') : null]);
-        const res = await fetch(`${e.paths.data}budget.json`, { cache: 'no-cache' });
+        const res = await fetch(`${e.data_path}budget.json`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const d = await res.json();
         // The projections book's printed section and fund totals join the others, so totalOf() shows them as printed.
@@ -4027,16 +4031,18 @@
     }
     const c = ENTCACHE[id];
     ENT = id; D = c.D; O = c.O; CH = c.CH; ST = c.ST; GB = c.GB; POS = c.POS; rowCache = c.rowCache; memberCache = c.memberCache; jumpIndex = null;
-    CFG = { ...BASE, ...e, site_title: SITE + (e.title_suffix || '') };
-    DEFAULT_FUND = D.funds.includes(CFG.default_fund) ? CFG.default_fund : '';
-    try { localStorage.setItem('entity', id); } catch (err) { /* the choice lasts for this visit */ }
+    const { site } = BASE;
+    CFG = { ...e, contact_email: site.contact_email, repository: site.repository, site_title: SITE + (e.title_suffix || ''),
+      fund_label: Object.fromEntries(e.fund_names) };
+    DEFAULT_FUND = D.funds.includes(CFG.primary_fund) ? CFG.primary_fund : '';
+    try { localStorage.setItem('entity', e.route); } catch (err) { /* the choice lasts for this visit */ }
     applyChrome();
     renderAbout();
     return true;
   }
-  /* The name, disclaimer, footer and contents links follow the entity. */
+  /* The name, disclaimer, footer and contents links follow the government. */
   function applyChrome() {
-    document.documentElement.setAttribute('data-entity', ENT);
+    document.documentElement.setAttribute('data-entity', CFG.route);
     document.title = pageTitle('Overview');
     $('wordmark').textContent = SITE; $('wordmark').setAttribute('href', eh(''));
     document.querySelector('meta[name=description]')?.setAttribute('content', CFG.description);
@@ -4046,40 +4052,49 @@
     const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
-      if (a.dataset.nav === 'calendar') a.closest('li').hidden = !CFG.budget_calendar; // the budget calendar is researched for the City only
+      if (a.dataset.nav === 'calendar') a.closest('li').hidden = !CFG.budget_calendar; // only a government with a budget calendar
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length; // What would you pay? needs web/data/tax_rates.json
     });
     jumpIndexReset();
   }
   const jumpIndexReset = () => { jumpIndex = null; const i = $('jump-input'); if (i) i.value = ''; };
-  /* City / County tabs: each opens the same kind of page in the other entity (the overview, What changed or About). */
+  /* The government switch (one tab per government with data, in site.yaml order; none with one government): each tab opens
+     the same kind of page in that government (the overview, What changed, About…). */
+  function buildSwitch() {
+    const sw = $('entity-switch'), ids = govIds();
+    if (ids.length < 2) { sw.remove(); return; } // one government: no switch
+    sw.innerHTML = ids.map((id) => `<a href="#/${routeOf(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
+  }
   function renderSwitch() {
     const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
-      const county = a.dataset.entity === 'county';
-      a.setAttribute('href', `#/${county ? 'county/' : ''}${tail}`);
-      if (a.dataset.entity === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
+      a.setAttribute('href', `#/${routeOf(id)}${tail}`);
+      if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
 
   async function boot() {
     try {
-      BASE = await (await fetch('config.json', { cache: 'no-cache' })).json();
+      BASE = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
     } catch (err) {
-      $('view').innerHTML = `<header class="page-head"><h1>Could not load the budget data</h1><p class="muted">config: ${esc(err.message)}. If you opened index.html from disk, serve the folder over HTTP instead.</p></header>`;
+      $('view').innerHTML = `<header class="page-head"><h1>Could not load the budget data</h1><p class="muted">manifest: ${esc(err.message)}. If you opened index.html from disk, serve the folder over HTTP instead.</p></header>`;
       return;
     }
-    SITE = BASE.site_title;
-    // The tax estimate page's rates (a few hundred bytes, shared by the City and County): optional, so a missing file
+    SITE = BASE.site.title;
+    buildSwitch();
+    // The tax estimate page's rates (a few hundred bytes, shared by every government): optional, so a missing file
     // only hides the page's links.
-    if (BASE.tax_estimate?.rates) TAXR = await fetch(BASE.tax_estimate.rates, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const TE = BASE.site.tax_estimate;
+    if (TE?.rates) TAXR = await fetch(TE.rates, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     // The controls used to fold behind "Change view" and remembered that as `controlsOpen`; they are always open now.
     try { localStorage.removeItem('controlsOpen'); } catch (e) { /* no storage */ }
-    // A bare address opens the entity the visitor last chose; any #/... address says which one it means.
+    // A bare address opens the government the visitor last chose (saved by its route); any #/... address says which one it means.
     if (!location.hash || location.hash === '#') {
       let saved = null;
       try { saved = localStorage.getItem('entity'); } catch (e) { /* no storage */ }
-      if (saved && saved !== 'city' && BASE.entities[saved]) history.replaceState(null, '', `#/${saved}/`);
+      const id = govIds().find((g) => GOV(g).route === saved);
+      if (id && id !== BASE.site.default_government) history.replaceState(null, '', `#/${routeOf(id)}`);
     }
     if (!(await loadEntity(parseHash().ent))) return;
     loadTokens();

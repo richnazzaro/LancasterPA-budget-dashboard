@@ -1,0 +1,362 @@
+{
+ "governments": {
+  "lancaster-city": {
+   "budget_calendar": {
+    "charter_title": "Home Rule Charter",
+    "charter_url": "https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopted-Home-Rule-Charter.pdf",
+    "old_rules_title": "2024 audited financial statements",
+    "old_rules_url": "https://www.cityoflancasterpa.gov/wp-content/uploads/2025/12/COL-Financial-Statements-2024.pdf"
+   },
+   "data_path": "data/",
+   "description": "City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books.",
+   "doc_folders": {},
+   "explain_figures": [
+    "actual",
+    "projected",
+    "proposed",
+    "revised",
+    "amended",
+    "adopted",
+    "projection"
+   ],
+   "features": {
+    "actuals": false,
+    "budget_calendar": true,
+    "context_facts": false,
+    "income_sources": true,
+    "projections": true,
+    "reserve": true,
+    "staffing": true,
+    "tax_estimate": true,
+    "tax_limit": true,
+    "unit_descriptions": true
+   },
+   "figure_labels": {
+    "actual": "Actual",
+    "adopted": "Adopted",
+    "amended": "Amended",
+    "budget": "Budget",
+    "budgeted": "Budgeted",
+    "projected": "Projected",
+    "projection": "Projection",
+    "proposed": "Proposed",
+    "revised": "Revised"
+   },
+   "figures": {
+    "actual": {
+     "label": "Actual",
+     "status": "Actual spending"
+    },
+    "adopted": {
+     "label": "Adopted",
+     "status": "Adopted budget"
+    },
+    "amended": {
+     "label": "Amended",
+     "status": "Amended budget"
+    },
+    "projected": {
+     "label": "Projected",
+     "status": "Projected year-end estimate"
+    },
+    "projection": {
+     "label": "Projection"
+    },
+    "proposed": {
+     "label": "Proposed",
+     "status": "Proposed, not adopted"
+    },
+    "revised": {
+     "label": "Revised",
+     "status": "Revised proposal, not adopted"
+    }
+   },
+   "files": [
+    "changes",
+    "staffing"
+   ],
+   "footer": "An independent transparency project using the City of Lancaster's published budget books.",
+   "fund_names": [],
+   "funds": [
+    {
+     "about": "The tax-funded operating fund: City departments, public safety, debt service and fringe benefits.",
+     "name": "General Fund",
+     "paid_by": "General Fund taxes and intergovernmental revenue",
+     "role": "primary"
+    },
+    {
+     "about": "The stormwater utility: green infrastructure, street cleaning and grounds work.",
+     "name": "Stormwater Management Fund",
+     "paid_by": "Stormwater fees",
+     "role": "enterprise"
+    },
+    {
+     "about": "Wastewater collection, pumping stations and treatment.",
+     "name": "Sewer Fund",
+     "paid_by": "Wastewater charges to users",
+     "role": "enterprise"
+    },
+    {
+     "about": "Water treatment, transmission and distribution.",
+     "name": "Water Fund",
+     "paid_by": "Water charges to users",
+     "role": "enterprise"
+    },
+    {
+     "about": "Single-hauler solid waste and recycling collections.",
+     "name": "Solid Waste & Recycling Fund",
+     "paid_by": "Refuse and recycling fees",
+     "role": "enterprise"
+    },
+    {
+     "about": "Long's Park's own revenue and spending.",
+     "name": "Long's Park Fund",
+     "paid_by": "Long's Park revenue",
+     "role": "special"
+    },
+    {
+     "about": "State liquid fuels payments for street maintenance.",
+     "name": "Liquid Fuels Fund",
+     "paid_by": "State liquid fuels allocation",
+     "role": "special"
+    }
+   ],
+   "id": "lancaster-city",
+   "kind": "city",
+   "kind_name": "City",
+   "label": "City",
+   "lazy_files": [
+    "positions"
+   ],
+   "name": "City of Lancaster, PA",
+   "org_as_of": 2027,
+   "pdf_path": "pdfs/",
+   "possessive": "the City of Lancaster's",
+   "primary_fund": "General Fund",
+   "reserve_name": "Reserve Fund",
+   "route": "city",
+   "short": "City of Lancaster",
+   "tagline": "This is an independent project, not associated with the City of Lancaster.",
+   "text": {
+    "departments_note": "Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.",
+    "departments_title": "Departments"
+   },
+   "vocabulary": {
+    "budget_document": "budget book",
+    "department": "Department",
+    "division": "Division",
+    "executive": "Mayor",
+    "governing_body": "City Council",
+    "line_item": "Line item",
+    "self_reference": "the city",
+    "unit": "Bureau"
+   }
+  },
+  "lancaster-county": {
+   "adopted": {
+    "text": "adopted Dec 24, 2025 (Resolution 79 of 2025)",
+    "year": 2026
+   },
+   "data_path": "data/county/",
+   "description": "Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports.",
+   "doc_folders": {
+    "County-ACFR-2023.pdf": "ACFR",
+    "County-ACFR-2024.pdf": "ACFR",
+    "County-ACFR-2025.pdf": "ACFR",
+    "County-Resolution-79-of-2025.pdf": "Resolutions",
+    "County-Resolution-83-of-2024.pdf": "Resolutions",
+    "County-Resolution-91-of-2023.pdf": "Resolutions"
+   },
+   "explain_figures": [
+    "budget",
+    "actual"
+   ],
+   "features": {
+    "actuals": true,
+    "budget_calendar": false,
+    "context_facts": true,
+    "income_sources": true,
+    "projections": false,
+    "reserve": true,
+    "staffing": false,
+    "tax_estimate": true,
+    "tax_limit": false,
+    "unit_descriptions": false
+   },
+   "figure_labels": {
+    "actual": "Actual",
+    "budget": "Budget"
+   },
+   "figures": {
+    "actual": {
+     "label": "Actual"
+    },
+    "budget": {
+     "label": "Budget",
+     "status": "Budget"
+    }
+   },
+   "files": [
+    "changes",
+    "fund_balance_gaap"
+   ],
+   "footer": "An independent transparency project using the County of Lancaster's published budget books and annual financial reports.",
+   "fund_names": [
+    [
+     "Fund B",
+     "Liquid Fuels (Fund B)"
+    ],
+    [
+     "Fund E",
+     "Drug & Alcohol (Fund E)"
+    ],
+    [
+     "Fund EI",
+     "Early Intervention (Fund EI)"
+    ],
+    [
+     "Fund F",
+     "Domestic Relations (Fund F)"
+    ],
+    [
+     "Fund G",
+     "Aging (Fund G)"
+    ],
+    [
+     "Fund H",
+     "Behavioral Health (Fund H)"
+    ],
+    [
+     "Fund R",
+     "Developmental Services (Fund R)"
+    ],
+    [
+     "Fund Y",
+     "Children & Youth (Fund Y)"
+    ],
+    [
+     "Fund H+R+EI",
+     "Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)"
+    ]
+   ],
+   "funds": [
+    {
+     "about": "The County's main operating fund.",
+     "name": "General Fund",
+     "paid_by": "",
+     "role": "primary"
+    },
+    {
+     "about": "Liquid Fuels (Fund B)",
+     "name": "Fund B",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Drug & Alcohol (Fund E)",
+     "name": "Fund E",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Domestic Relations (Fund F)",
+     "name": "Fund F",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Aging (Fund G)",
+     "name": "Fund G",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Early Intervention (Fund EI)",
+     "name": "Fund EI",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Behavioral Health (Fund H)",
+     "name": "Fund H",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Developmental Services (Fund R)",
+     "name": "Fund R",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI); the ACFR reports the three as one fund.",
+     "name": "Fund H+R+EI",
+     "paid_by": "",
+     "role": "special"
+    },
+    {
+     "about": "Children & Youth (Fund Y)",
+     "name": "Fund Y",
+     "paid_by": "",
+     "role": "special"
+    }
+   ],
+   "id": "lancaster-county",
+   "kind": "county",
+   "kind_name": "County",
+   "label": "County",
+   "lazy_files": [],
+   "name": "County of Lancaster, PA",
+   "pdf_path": "pdfs/county/",
+   "possessive": "the County of Lancaster's",
+   "primary_fund": "General Fund",
+   "reserve_name": "General Fund Balance",
+   "route": "county",
+   "short": "County of Lancaster",
+   "tagline": "This is an independent project, not associated with the County of Lancaster.",
+   "text": {
+    "departments_note": "The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.",
+    "departments_title": "Departments by Group"
+   },
+   "title_suffix": ": County",
+   "vocabulary": {
+    "budget_document": "budget book",
+    "department": "Group",
+    "executive": "Commissioners",
+    "governing_body": "Commissioners",
+    "line_item": "Line item",
+    "self_reference": "the County",
+    "unit": "Department"
+   }
+  }
+ },
+ "site": {
+  "contact_email": "budget@nazwel.net",
+  "default_government": "lancaster-city",
+  "governments": [
+   "lancaster-city",
+   "lancaster-county"
+  ],
+  "repository": "https://github.com/richnazzaro/LancasterPA-budget-dashboard",
+  "tax_estimate": {
+   "lookup": [
+    {
+     "assessed_year": 2026,
+     "name": "Property Tax Inquiry",
+     "search": "https://lancasterpa.devnetwedge.com/Search/ExecuteSearch"
+    },
+    {
+     "assessed_year": 2027,
+     "name": "2027 Reassessment Inquiry",
+     "search": "https://lancasterpa-reval.devnetwedge.com/Search/ExecuteSearch"
+    }
+   ],
+   "next_year": 2027,
+   "rates": "data/tax_rates.json",
+   "reassessment_source": "https://co.lancaster.pa.us/DocumentCenter/View/17033/Taxpayers-Guide-to-the-2027-Reassessment-",
+   "reassessment_year": 2027,
+   "this_year": 2026
+  },
+  "title": "Lancaster Budget Explorer"
+ }
+}

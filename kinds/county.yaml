@@ -13,6 +13,10 @@ vocabulary:
   unit: Department               # web/app.js JT() and UW ('department') for the County
   line_item: Line item           # web/app.js JT()
   budget_document: budget book   # web/config.json County footer: "published budget books"
+  self_reference: the County     # running text: "What changed across the County"
+text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  departments_title: Departments by Group
+  departments_note: The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.
 figure_labels:                   # web/app.js LABEL
   budget: Budget
   actual: Actual

@@ -44,8 +44,17 @@
         "unit": {"type": "string", "description": "The word for the level under a department.", "examples": ["Bureau"]},
         "category": {"type": "string", "description": "The word for a spending category.", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
-        "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]}
+        "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]},
+        "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
+        "division": {"type": "string", "description": "The word written after a unit's division name (\"Police Division\"); leave out to show the division name alone.", "examples": ["Division"]}
       }
+    },
+    "text": {
+      "type": "object",
+      "description": "Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one.",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {"type": "string"},
+      "examples": [{"departments_title": "Departments"}]
     },
     "figure_labels": {
       "type": "object",

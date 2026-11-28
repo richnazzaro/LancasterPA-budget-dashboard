@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lancaster Budget Explorer</title>
-  <meta name="description" content="County and City of Lancaster budget information, straight from their published materials.">
+  <title>Budget Explorer</title>
+  <meta name="description" content="Government budgets, straight from their published materials.">
+  <!-- The site's name, each government's description, tagline and the government switch come from data/manifest.json
+       (scripts/manifest.py, from site.yaml and governments/<id>/government.yaml); app.js fills them in. -->
   <meta name="color-scheme" content="light dark">
   <script>
     /* Apply a saved theme before first paint so there is no flash. Storage may be blocked: then follow the device. */
@@ -30,9 +32,9 @@
   <header class="site-header">
     <div class="container header-row">
       <div class="brand">
-        <a class="wordmark" id="wordmark" href="#/">Lancaster Budget Explorer</a>
-        <div class="entity-switch" id="entity-switch" role="group" aria-label="Budget"><a href="#/" data-entity="city">City</a><a href="#/county/" data-entity="county">County</a></div>
-        <p class="tagline" id="tagline">This is an independent project, not associated with the City of Lancaster.</p>
+        <a class="wordmark" id="wordmark" href="#/"></a>
+        <div class="entity-switch" id="entity-switch" role="group" aria-label="Budget"></div>
+        <p class="tagline" id="tagline"></p>
       </div>
       <nav aria-label="Sections"><ul class="site-nav" id="site-nav">
         <li><a href="#/" data-nav="home">Overview</a></li>
