@@ -388,7 +388,7 @@
      (.controls in styles.css; pinControls measures it). */
   function controlsSummary(fields) {
     if (route.name === 'home' && isReserve()) {
-      const e = isCounty() ? null : resCur();
+      const e = has('reserve_curve') ? resCur() : null;
       return [e ? resLabel(e) : `${S.y}: Budget and Actual balances`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
@@ -414,7 +414,7 @@
 
   function filtersHTML({ fund = true, scope = null } = {}) {
     const allFunds = () => fundChoices(new Set(measuresFor(S.y)[0] ? rows(key(S.y, measuresFor(S.y)[0])).map((r) => r.fund) : D.funds.map((f, i) => i)), null).map(([v]) => v);
-    if (isReserve() && isCounty()) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${S.y}: Budget and Actual balances<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: ['budget', 'actual'], funds: allFunds() }));
+    if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${S.y}: Budget and Actual balances<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
       const e = resCur();
       const stamp = e ? `<a class="status${e.measure === 'proposed' || e.measure === 'revised' ? ' not-adopted' : ''}" href="${termHref('term-balance')}" title="What this means">${e.year}: ${esc(RES_STATUS[e.measure])}<span class="sr-only"> (what this means)</span></a>` : '';
@@ -444,7 +444,7 @@
      Fund, spending." It names only what this page's controls offer (no Fund on a bureau page, no kind on the Reserve Fund). */
   function viewSentence() {
     if (route.name === 'home' && isReserve()) {
-      const e = isCounty() ? null : resCur();
+      const e = has('reserve_curve') ? resCur() : null;
       return `Showing the ${D.reserve.name}, ${e ? resLabel(e) : S.y}.`;
     }
     const parts = [`Showing ${seriesLabel(key(S.y, S.m))}${S.c ? ` compared with ${seriesLabel(S.c)}` : ', no comparison'}`];
@@ -751,7 +751,7 @@
     const P = drawParts(k, dr.v);
     return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the Fund Balance Projection shows (the budget's “Fund Balance Reserve” lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's “Fund Balance Reserve” line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the Reserve Fund</a></p>`;
   }
-  const ownFunds = () => (isCounty() ? "the County's" : "the City's");
+  const ownFunds = () => V('self_possessive', 'its');
   const andList = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
   const lineTag = (ai) => ({ charge: `Charged to another of ${ownFunds()} funds`, transfer: `Transfer from another of ${ownFunds()} funds: not counted as income` }[nonIncome(ai)] || '');
   /* Under an income total: what is worth knowing about the change in income. Tax changes for the year in view (City:
@@ -922,7 +922,7 @@
   const resSorted = () => D.reserve.entries.slice().sort((a, b) => a.year - b.year || ORDER.indexOf(a.measure) - ORDER.indexOf(b.measure));
 
   function reserveView() {
-    if (isCounty()) return countyBalanceView();
+    if (!has('reserve_curve')) return countyBalanceView();
     const e = resFind(S.y, S.m) || resFind(S.y, ORDER.find((m) => resFind(S.y, m)));
     if (!e) return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(D.reserve.name)}</h1><p class="muted">No reserve figures for ${S.y}.</p></header>${filtersHTML()}`;
     const end = resEnd(e), ch = resChange(e), name = D.reserve.name;
@@ -964,7 +964,7 @@
         <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   function drawReserve() {
-    if (isCounty()) { drawCountyBalance(); return; }
+    if (!has('reserve_curve')) { drawCountyBalance(); return; }
     const cv = $('res-chart');
     if (!cv || !window.Chart) return;
     const th = chartTheme(), entries = resSorted(), cur = resFind(S.y, S.m);
@@ -2139,7 +2139,7 @@
     if (dept.bureaus) {
       const cmpUnits = S.c ? groupTotals(cmpRows, (r) => r.unit, S.c) : new Map();
       const ids = [...new Set([...units.keys(), ...cmpUnits.keys()])];
-      const items = ids.map((u) => ({ id: u, name: unitLabel(u), href: unitHash(u), elected: isCounty() ? O.units[u].elected : null, sel: units.get(u), cmp: cmpUnits.get(u) }))
+      const items = ids.map((u) => ({ id: u, name: unitLabel(u), href: unitHash(u), elected: has('elected_units') ? O.units[u].elected : null, sel: units.get(u), cmp: cmpUnits.get(u) }))
         .sort((a, b) => (O.units[a.id].kind === 'department-wide') - (O.units[b.id].kind === 'department-wide') || (b.sel?.v || 0) - (a.sel?.v || 0) || (b.cmp?.v || 0) - (a.cmp?.v || 0));
       const hasWide = ids.some((u) => O.units[u].kind === 'department-wide');
       if (items.length > 1) {

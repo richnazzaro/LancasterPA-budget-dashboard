@@ -78,7 +78,9 @@ display:
   reserve_name: Reserve Fund             # web/data/budget.json reserve.name; listed last in every Fund list (AGENTS.md)
 
 features:
-  reserve: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
+  reserve: auto
+  reserve_curve: auto
+  elected_units: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
   staffing: auto                         # web/data/staffing.json from the books' staffing schedules
   actuals: "off"                           # the City has no audited-actuals view today (web/app.js shows D.actuals only for the County)
   projections: auto                      # data/processed/budget_long_2028-2029-Budget-Projections.csv

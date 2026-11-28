@@ -46,7 +46,12 @@
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
         "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]},
         "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
-        "department_plural": {
+        "self_possessive": {
+      "type": "string",
+      "description": "The government's own name with 's, as shown in a sentence ('the City's', 'the County's').",
+      "examples": ["the City's"]
+    },
+    "department_plural": {
       "type": "string",
       "description": "The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city).",
       "examples": ["Departments"]

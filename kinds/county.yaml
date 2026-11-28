@@ -14,6 +14,7 @@ vocabulary:
   line_item: Line item           # web/app.js JT()
   budget_document: budget book   # web/config.json County footer: "published budget books"
   self_reference: the County     # running text: "What changed across the County"
+  self_possessive: the County's
   department_plural: Groups
   unit_plural: Departments
   levels: [Group, Department, Line item]    # the drill-down levels, widest first (JT() in web/app.js)

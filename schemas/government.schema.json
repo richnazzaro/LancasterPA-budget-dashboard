@@ -301,6 +301,18 @@
       "description": "Optional pages and sections. Each is auto, on or off.",
       "required": ["reserve", "staffing", "actuals", "projections", "tax_limit", "tax_estimate", "budget_calendar", "context_facts", "unit_descriptions", "income_sources"],
       "properties": {
+        "reserve_curve": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances.",
+          "examples": ["auto"]
+        },
+        "elected_units": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "Units that are elected offices (the org data marks them). auto = shown when at least one unit is marked.",
+          "examples": ["auto"]
+        },
         "reserve": {"$ref": "#/$defs/feature_mode", "description": "The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off.", "examples": ["auto"]},
         "staffing": {"$ref": "#/$defs/feature_mode", "description": "Staff sections: budgeted positions from the books' staffing schedules. auto, on or off.", "examples": ["auto"]},
         "actuals": {"$ref": "#/$defs/feature_mode", "description": "Audited actual figures from annual financial reports, shown beside the budget. auto, on or off.", "examples": ["off"]},

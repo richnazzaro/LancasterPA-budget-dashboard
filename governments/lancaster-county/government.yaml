@@ -51,7 +51,9 @@ display:
     Fund H+R+EI: Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)
 
 features:
-  reserve: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
+  reserve: auto
+  reserve_curve: auto
+  elected_units: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
   staffing: "off"                          # scripts/build_county.py: "No staffing.json: the County books print no positions"
   actuals: auto                          # data/processed/county/actuals_acfr_*.csv
   projections: "off"                       # no County projections book

@@ -80,6 +80,11 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
     data = gov.web_data
     present = {
         "reserve": bool(budget.get("reserve")),
+        # A reserve shown as a projection curve (proposed/revised/projected figures) or as budget-and-actual balances:
+        # the shape of the government's own reserve data decides, not its kind.
+        "reserve_curve": any(e.get("measure") in ("proposed", "revised", "projected", "projection")
+                             for e in (budget.get("reserve") or {}).get("entries") or []),
+        "elected_units": any((u or {}).get("elected") for u in (budget.get("org") or {}).get("units") or []),
         "staffing": (data / "staffing.json").exists(),
         "actuals": bool(budget.get("actuals")),
         "projections": bool(budget.get("projection")),

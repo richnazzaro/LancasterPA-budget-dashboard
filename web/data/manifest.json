@@ -23,9 +23,11 @@
     "actuals": false,
     "budget_calendar": true,
     "context_facts": false,
+    "elected_units": false,
     "income_sources": true,
     "projections": true,
     "reserve": true,
+    "reserve_curve": true,
     "staffing": true,
     "tax_estimate": true,
     "tax_limit": true,
@@ -160,6 +162,7 @@
      "Line item"
     ],
     "line_item": "Line item",
+    "self_possessive": "the City's",
     "self_reference": "the city",
     "unit": "Bureau",
     "unit_plural": "Bureaus"
@@ -188,9 +191,11 @@
     "actuals": true,
     "budget_calendar": false,
     "context_facts": true,
+    "elected_units": true,
     "income_sources": true,
     "projections": false,
     "reserve": true,
+    "reserve_curve": false,
     "staffing": false,
     "tax_estimate": true,
     "tax_limit": false,
@@ -349,6 +354,7 @@
      "Line item"
     ],
     "line_item": "Line item",
+    "self_possessive": "the County's",
     "self_reference": "the County",
     "unit": "Department",
     "unit_plural": "Departments"
