@@ -831,12 +831,12 @@
   const tlLabel = (t) => (t.year === D.newest_year ? `${t.year} ${LABEL[t.measure]}` : `${t.year} budget`);
   const tlBase = (t) => `${t.base.year} ${LABEL[t.base.measure]}`;
   const tlScope = () => !S.f || S.f === DEFAULT_FUND; // the General Fund or All funds, where the taxes are
-  const tlCite = (s) => (CFG.budget_calendar ? cites(s) : `(§&nbsp;${esc(s)})`);
-  const tlSec = (s) => (CFG.budget_calendar ? cite(s, s) : esc(s)); // "Section 13.14", the number linked
+  const tlCite = (s) => (calB() ? cites(s) : `(§&nbsp;${esc(s)})`);
+  const tlSec = (s) => (calB() ? cite(s, s) : esc(s)); // "Section 13.14", the number linked
   function taxLimitFlag(t) {
     if (!t) return '';
     const T = TLIM(), pct = fmtPct(t.change_pct, true);
-    const more = CFG.budget_calendar ? ` <a class="tl-more" href="${esc(eh('budget-calendar?s=cal-limit-test'))}">How this is worked out</a>` : '';
+    const more = calB() ? ` <a class="tl-more" href="${esc(eh('budget-calendar?s=cal-limit-test'))}">How this is worked out</a>` : '';
     if (!t.over) return `<p class="tl-flag tl-within">${esc(tlLabel(t))}: within the ${T.limit_pct}% tax revenue limit, ${pct} from ${esc(tlBase(t))}.${more}</p>`;
     const tr = T.transition && T.transition.budget_years.includes(t.year)
       ? `<p class="tl-note">Section ${tlSec(T.transition.section)} may waive the limit for budgets adopted in the charter's first two years, if passed by a simple majority of Council. This site does not say whether it applies to this budget.</p>` : '';
@@ -3716,7 +3716,7 @@
           <p>Books in use:</p><ul>${books}${D.projection ? (() => { const href = `${CFG.pdf_path}${encodeURIComponent(D.docs[D.projection.doc])}`; return `<li><a href="${href}" target="_blank" rel="noopener">${esc(D.projection.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${D.projection.years.map((y) => `${y} projection`).join(', ')}.</li>`; })() : ''}</ul>
           <p>Years appear as soon as the books that report them have been processed.</p>
           <p>Not sure what a word or fund means? See <a href="${eh('terms')}">Funds and terms</a>.</p>
-          ${CFG.budget_calendar ? `<p>Who prepares and approves the budget, and by when: <a href="${eh('budget-calendar')}">How the City budget is made</a>, the budget calendar in the City's ${esc(CFG.budget_calendar.charter_title)}.</p>` : ''}
+          ${calB() ? `<p>Who prepares and approves the budget, and by when: <a href="${eh('budget-calendar')}">${esc(calB().title)}</a>, the budget calendar in ${esc(V('self_possessive'))} ${esc((calB().documents || {}).charter?.title || '')}.</p>` : ''}
         </div>
         <div class="about-col">
           <h2 class="about-h">Departments and bureaus</h2>
@@ -3805,71 +3805,40 @@
   }
   const termHref = (id) => eh(`terms?s=${id}`);
 
-  /* ---------- How the City budget is made (#/budget-calendar) ----------
-     The City's budget calendar under its Home Rule Charter, drawn as a month-by-month timeline, then the rules behind it.
-     Every statement cites its charter section, linked to the charter PDF at the page that prints it. The PDF and the
-     City's 2024 audited statements (the rules before 2025) are named in config.json `entities.city.budget_calendar`;
-     an entity without that block (the County) gets a one-line note instead and no nav link. CHARTER_PAGE maps each
-     section to its PDF page (the charter's PDF page numbers equal its printed "Page | N"); a subsection not listed uses
-     its section's page. OLD_RULES_PAGE: the audited statements' pages for the old form of government and budget rules. */
-  const CHARTER_PAGE = {
-    cover: 1, '8.01': 35, '8.02': 35, '8.03': 35, '8.04': 35,
-    '8.04(a)': 36, '8.04(b)': 36, '8.04(c)': 36, '8.04(d)': 36, '8.04(e)': 36, '8.04(f)': 36, '8.05': 36, '8.05(a)': 36,
-    '8.05(b)': 37, '8.05(c)': 37, '8.05(d)': 37, '8.05(e)': 37, '8.05(f)': 37,
-    '8.05(g)': 38, '8.05(h)': 38, '8.06': 38,
-    '8.07': 39, '8.08': 39, '8.09': 40, '8.10': 40, '8.10(a)': 40,
-    '8.10(b)': 41, '8.10(c)': 41, '8.10(d)': 41, '8.11': 41, '8.11(a)': 41, '8.11(b)': 42,
-    '13.02': 58, '13.14': 61,
+  /* ---------- The budget calendar (#/budget-calendar) ----------
+     Every government's page lives in governments/<id>/content/calendar.yaml: the documents it cites with the page that
+     prints each section, the timeline's steps, and the panels' markup. This code only fills in the data-driven parts
+     ({{timeline}}, {{limit_test}}, {{projections_note}}, the old-rules links and the [[section]] citations). A government
+     without that file gets a one-line note instead, and no nav link. */
+  const calB = () => CFG.calendar || null;
+  const calDoc = (s) => {
+    const bare = String(s).replace(/\(.*$/, ''), docs = Object.values(calB()?.documents || {});
+    return docs.find((d) => ((d.section_pages || {})[s] ?? (d.section_pages || {})[bare]) != null) || null;
   };
-  const OLD_RULES_PAGE = { government: 42, budget: 58 };
-  const charterPage = (s) => CHARTER_PAGE[s] ?? CHARTER_PAGE[s.replace(/\(.*$/, '')];
-  // A charter citation: the section number is the link, quiet like every source link, opening the PDF at its page.
+  const charterPage = (s) => { const p = (calDoc(s) || {}).section_pages || {}; return p[s] ?? p[String(s).replace(/\(.*$/, '')]; };
+  // A citation: the section number is the link, quiet like every source link, opening the document at its page.
   const cite = (s, text) => {
-    const B = CFG.budget_calendar, label = text || `§ ${s}`;
-    return `<a class="src cite" href="${esc(B.charter_url)}#page=${charterPage(s)}" target="_blank" rel="noopener" title="Read it in the ${esc(B.charter_title)}" aria-label="${esc(label)}: open the ${esc(B.charter_title)} at that page">${esc(label).replace(/^§ /, '§&nbsp;')}</a>`;
+    const d = calDoc(s) || {}, label = text || `\u00a7 ${s}`;
+    return `<a class="src cite" href="${esc(d.url)}#page=${charterPage(s)}" target="_blank" rel="noopener" title="Read it in the ${esc(d.title)}" aria-label="${esc(label)}: open the ${esc(d.title)} at that page">${esc(label).replace(/^\u00a7 /, '\u00a7&nbsp;')}</a>`;
   };
   const cites = (...ss) => `<span class="cites">(${ss.map((s) => cite(s)).join(', ')})</span>`;
   /* The timeline's steps, in time order. month: the band label (Jan–Dec, shown only when it changes from the step before;
      null for a step the charter ties to another step rather than a date); deadline: a date the charter requires;
      when: the date or timing in words; who: who acts; missed: what the charter says happens otherwise. */
-  const calSteps = () => [
-    { month: 'Jun', deadline: true, when: 'By June 30', at: '8.09(a)', title: 'Capital program due', who: ['Mayor'],
-      body: `The Mayor sends Council a five-year capital program: major projects for City buildings, infrastructure and equipment, with cost estimates and how each would be paid for ${cites('8.09(a)', '8.09(b)')}.` },
-    { month: 'Sep', deadline: true, when: 'By Sept 30', at: '8.10(d)', title: 'Council adopts the capital program', who: ['Council', 'Public'],
-      body: `After a public hearing 15 to 30 days after its notice, with a public question period ${cites('8.10(a)')}, Council adopts the program, with or without changes ${cites('8.10(c)')}.`,
-      missed: `The Mayor's original capital program becomes the official one ${cites('8.10(d)')}.` },
-    { month: 'Oct', deadline: true, when: 'By Council\'s last scheduled October meeting', at: '8.02(b)', title: 'The Mayor presents the budget', who: ['Mayor'],
-      body: `A balanced budget for the next year, the ordinance to enact it and a budget message ${cites('8.02(b)')}. If it raises tax revenue more than 6%, it includes a proposed waiver ${cites('8.02(c)')}. <a href="${eh('budget-calendar')}" data-scroll="cal-mayor">What must be in it</a>` },
-    { month: 'Nov', deadline: true, when: 'By the first Council meeting in November', at: '8.02(d)', title: 'Vote on a 6% waiver, if one is proposed', who: ['Council'],
-      body: `Council considers it at a public meeting ${cites('8.02(d)')}. It passes only with a majority of the whole Council plus one ${cites('8.08')}. <a href="${eh('budget-calendar')}" data-scroll="cal-limit">The 6% limit</a>`,
-      missedLabel: 'If it does not pass', missed: `General Fund tax revenue may not rise more than 6% over the year before ${cites('8.08')}.` },
-    { month: null, when: '7 to 30 days after the notice', title: 'Public hearings and questions', who: ['Council', 'Public'],
-      body: `Council publishes a summary of the budget and a notice saying where to read it, when the hearings are and how to ask questions. Hearings are never on a regular Council meeting date ${cites('8.05(a)')}.` },
-    { month: null, when: 'At least 7 days before adoption', title: 'Answers published, changes made', who: ['Mayor', 'Council'],
-      body: `The Mayor publishes the public's questions with answers ${cites('8.05(c)')}. From 7 days after the hearings Council may adopt the budget, with or without changes; changes may not raise spending above estimated revenue ${cites('8.05(d)')}.` },
-    { month: 'Dec', deadline: true, when: 'By Dec 15', at: '8.05(e)', title: 'Council adopts the budget', who: ['Council'],
-      body: `Council adopts the budget ordinance ${cites('8.05(e)')} and every budget-related tax ordinance ${cites('8.05(h)')}.`,
-      missed: `The Mayor's proposed budget becomes the official budget for the year ${cites('8.05(e)')}.` },
-    { month: 'Dec', deadline: true, when: 'Within 10 days; override by Dec 31', at: '8.05(g)', title: 'The Mayor signs or vetoes', who: ['Mayor', 'Council'],
-      body: `The Mayor signs the budget and tax ordinances or returns them with objections, and may veto single line items ${cites('8.05(f)')}. Council may override a veto with a majority plus one of its members, by December 31 ${cites('8.05(g)')}.` },
-    { month: 'Jan', newYear: true, when: 'Jan 1', title: 'The budget year begins', who: ['Mayor', 'Council'],
-      body: `The City's fiscal year is January 1 to December 31 ${cites('8.01')}. The Mayor reports budget against spending every month, and Council reviews it in public every quarter ${cites('8.11(a)', '8.11(b)')}.` },
-    { month: 'Feb', deadline: true, when: 'By Feb 15, only after a municipal election year', at: '8.06(a)', title: 'A revised budget, if any', who: ['Mayor', 'Council'],
-      body: `In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies; the revision replaces the budget then in effect ${cites('8.06(a)', '8.06(b)')}.` },
-  ];
+  const calSteps = () => calB()?.steps || []; // content/calendar.yaml `steps`, in time order
   const WHO_TAG = (w) => `<span class="cal-who-tag">${esc(w)}</span>`;
   function calTimeline() {
     let prev = null;
     const items = calSteps().map((s) => {
       const showMonth = s.month && s.month !== prev; if (s.month) prev = s.month;
-      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.newYear ? 'is-new-year' : '', showMonth ? 'has-month' : ''].filter(Boolean).join(' ');
+      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : ''].filter(Boolean).join(' ');
       return `<li class="${cls}">
         <div class="cal-band" aria-hidden="true">${showMonth ? `<span class="cal-month">${s.month}</span>` : ''}</div>
-        <p class="cal-when">${s.deadline ? `<span class="cal-deadline-tag">Deadline</span> ` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.at ? ` ${cite(s.at)}` : ''}</p>
+        <p class="cal-when">${s.deadline ? `<span class="cal-deadline-tag">Deadline</span> ` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
         <h3 class="cal-title">${esc(s.title)}</h3>
         <p class="cal-who"><span class="sr-only">Who acts: </span>${s.who.map(WHO_TAG).join(' ')}</p>
         <p class="cal-body">${s.body}</p>
-        ${s.missed ? `<p class="cal-missed"><strong>${esc(s.missedLabel || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}
+        ${s.missed ? `<p class="cal-missed"><strong>${esc(s.missed_label || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}
       </li>`;
     }).join('');
     return `<ol class="cal-line" aria-label="The budget calendar, in time order">${items}</ol>`;
@@ -4178,109 +4147,40 @@
   }
 
   function calendarPage() {
-    document.title = pageTitle('How the City budget is made');
-    const B = CFG.budget_calendar;
+    const B = calB();
+    document.title = pageTitle(B ? B.title : 'Budget calendar');
     if (!B) {
-      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">How the City budget is made</h1></header>
-        <p class="lede-sm">This page covers the City of Lancaster's budget calendar; the County's has not been researched for this site. <a href="#/budget-calendar">See the City's budget calendar</a>.</p>` };
+      const other = govIds().filter((o) => o !== ENT && GOV(o) && GOV(o).calendar)[0];
+      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Budget calendar</h1></header>
+        <p class="lede-sm">${CFG.text?.calendar_missing || `This site has no budget calendar for ${esc(GOV(ENT).label)} yet.`}${other ? ` <a href="#/${routeOf(other)}budget-calendar">See the ${esc(GOV(other).short)}'s budget calendar</a>.` : ''}</p>` };
     }
-    const oldLink = (text, page) => `<a class="src cite" href="${esc(B.old_rules_url)}#page=${page}" target="_blank" rel="noopener" title="Read it in the City's ${esc(B.old_rules_title)}" aria-label="${esc(text)}: open the City's ${esc(B.old_rules_title)} at that page">${text}</a>`;
+    const doc = (k) => (B.documents || {})[k] || {};
+    const oldLink = (text, section) => {
+      const d = doc('old_rules'), page = (d.section_pages || {})[section], owner = `${esc(V('self_possessive'))} ${esc(d.title)}`;
+      return `<a class="src cite" href="${esc(d.url)}#page=${page}" target="_blank" rel="noopener" title="Read it in the ${owner}" aria-label="${esc(text)}: open the ${owner} at that page">${text}</a>`;
+    };
     const proj = projectionYears();
-    const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">How the City budget is made</h1>
-        <p class="lede-sm">Who prepares the City's budget, who approves it, and by when, under the City's ${esc(B.charter_title)}. Every rule here links to the page that sets it out.</p></header>
-      <section class="panel" id="cal-year" tabindex="-1" aria-labelledby="cal-year-t"><h2 class="panel-title" id="cal-year-t">The budget calendar</h2>
-        <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 ${cites('8.01')}, so each year's budget is made during the year before it. The Mayor proposes; City Council changes and adopts; the public can read, ask and be heard along the way.</p>
-        <div class="cal-wrap">${calTimeline()}</div>
-        <ul class="cal-key">
-          <li><span class="cal-deadline-tag">Deadline</span> A date the charter sets. Where it says what happens if the date is missed, the step says so.</li>
-          <li><span class="cal-who-tag">Mayor</span> <span class="cal-who-tag">Council</span> <span class="cal-who-tag">Public</span> Who acts at that step.</li>
-          <li>Steps with no month have no fixed date: the charter ties them to another step instead.</li>
-        </ul>
-      </section>
-      <section class="panel" id="cal-mayor" tabindex="-1" aria-labelledby="cal-mayor-t"><h2 class="panel-title" id="cal-mayor-t">The Mayor's budget</h2>
-        <p>The Mayor, with the Director of Administrative Services, prepares the budget each year ${cites('8.02(a)')}. By Council's last scheduled meeting in October, the Mayor must send Council a <strong>balanced budget</strong> for the next year, the <strong>ordinance</strong> to enact it and a <strong>budget message</strong> ${cites('8.02(b)')}.</p>
-        <h3 class="cal-h3">The budget message must explain</h3>
-        <ul class="cal-list">
-          <li>The revenues and spending in the proposed budget, and the major changes from the current year and the year before ${cites('8.03(a)')}.</li>
-          <li>The proposed programs, and any that are new, expanded or abolished ${cites('8.03(b)')}.</li>
-          <li>The City's debt position ${cites('8.03(c)')}.</li>
-          <li>Anything else that tells Council and the public the City's goals ${cites('8.03(d)')}.</li>
-        </ul>
-        <h3 class="cal-h3">The budget must show</h3>
-        <ul class="cal-list">
-          <li>A complete financial plan of every City fund (the General Fund, other governmental funds and proprietary funds), following generally accepted accounting principles ${cites('8.04')}.</li>
-          <li>A general summary first ${cites('8.04(a)')}.</li>
-          <li>Every fund's estimated revenues in detail, with the existing and proposed tax rates and levies, assessments, fees and charges ${cites('8.04(b)')}.</li>
-          <li>All proposed spending, fund by fund, by office and department ${cites('8.04(c)')}.</li>
-          <li>Revenues equal to or above spending in each fund. A fund may use its unrestricted balance, under a fund balance policy adopted by Council ${cites('8.04(d)')}.</li>
-          <li>Actual and estimated figures for the current year, and actual figures for the four years before it ${cites('8.04(e)')}.</li>
-          <li>Estimated revenues and spending for <strong>two more years</strong>, fund by fund, by office and department ${cites('8.04(f)')}.</li>
-        </ul>
-        <p class="cal-note">That last rule is why the City publishes estimates for the two years after the budget year.${proj.length ? ` This site shows the City's ${rangeText(proj)} estimates as <a href="${termHref('term-projection')}">Projection</a> at the end of its multi-year charts and tables.` : ''}</p>
-      </section>
-      <section class="panel" id="cal-limit" tabindex="-1" aria-labelledby="cal-limit-t"><h2 class="panel-title" id="cal-limit-t">The 6% limit on tax revenue</h2>
-        <p>The City may not raise its <strong>General Fund tax revenue</strong>, all sources together, by more than <strong>6%</strong> over the year before ${cites('8.08')}.</p>
-        <p><strong>What counts:</strong> all taxes the City is allowed to levy. <strong>What does not:</strong> fees, regular income, grants, one-time sources, money from borrowing or revenue set aside for debt payments, proceeds from selling assets, departmental and utility fees, and other restricted revenue ${cites('8.08')}.</p>
-        <h3 class="cal-h3">Going above it</h3>
-        <ol class="cal-list">
-          <li>The Mayor's proposed budget includes a proposed Council resolution to waive the limit ${cites('8.02(c)')}.</li>
-          <li>Council considers it at a public meeting by its first meeting in November ${cites('8.02(d)')}.</li>
-          <li>It passes only with a majority of the whole Council plus one ${cites('8.02(c)', '8.08')}.</li>
-          <li>Tax revenue above the 6% limit is left out when the next year's limit is worked out ${cites('8.08')}.</li>
-        </ol>
-        <h3 class="cal-h3">An example, with made-up round numbers</h3>
-        <dl class="cal-example">
-          <div><dt>Last year's General Fund tax revenue</dt><dd>$30.0M</dd></div>
-          <div><dt>6% of that</dt><dd>$1.8M</dd></div>
-          <div><dt>Most it can be this year without a waiver</dt><dd>$31.8M</dd></div>
-          <div><dt>With a waiver, say</dt><dd>$33.0M</dd></div>
-          <div><dt>Left out when next year's limit is worked out</dt><dd>$1.2M</dd></div>
-        </dl>
-        <p class="cal-note">An illustration only; these are not the City's figures. The City's own budgets are tested below.</p>
-        <h3 class="cal-h3">The charter's first two years</h3>
-        <blockquote class="cal-quote"><p>“For two (2) years following the effective date of this Charter, the revenue limitations established under § 8.08 of this Charter shall be waived upon enactment of the annual budget ordinance as approved by a majority vote of Council.”</p><footer>${cite('13.14')}</footer></blockquote>
-        <p class="cal-note">The charter took effect on January 1, 2025 ${cites('13.02')}. Section 13.14 does not name the budget years it covers, so this site does not say which they are.</p>
-        ${calLimitTest()}
-      </section>
-      <section class="panel" id="cal-council" tabindex="-1" aria-labelledby="cal-council-t"><h2 class="panel-title" id="cal-council-t">Council's deadlines</h2>
-        <dl class="terms-dl cal-dl">
-          <dt>7 to 30 days after its notice</dt><dd>Council holds one or more public hearings on the budget, never on a regular Council meeting date, at times meant to let the most people take part, with a public question period ${cites('8.05(a)')}.</dd>
-          <dt>At least 7 days before adoption</dt><dd>The Mayor or a designee publishes a summary of the public's questions with answers, grouped by topic ${cites('8.05(c)')}.</dd>
-          <dt>No earlier than 7 days after the hearings</dt><dd>Council may adopt the budget with or without changes. It may add, raise, cut or remove programs and line items, except spending required by law or for debt service, but no change may raise spending above total estimated revenue. If the changes move the Mayor's spending by more than 10% in total, or more than 25% on any one item, the changed budget must be published for public inspection for at least 10 days before it can be enacted ${cites('8.05(d)')}.</dd>
-          <dt>By December 15</dt><dd>Council adopts the budget ordinance ${cites('8.05(e)')} and all budget-related tax ordinances ${cites('8.05(h)')}. <span class="cal-missed"><strong>If Council misses it:</strong> the budget the Mayor proposed becomes the City's official budget for the year ${cites('8.05(e)')}.</span></dd>
-          <dt>Within 10 days of receiving them</dt><dd>The Mayor signs the budget and tax ordinances, or returns them to Council with objections. The Mayor may veto the whole amended budget or single line items ${cites('8.05(f)')}.</dd>
-          <dt>By December 31</dt><dd>From the third day after a veto, Council may override it by a vote of a majority plus one of its current members ${cites('8.05(g)')}.</dd>
-          <dt>By September 30 (capital program)</dt><dd>Council adopts the capital program and budget, after a hearing 15 to 30 days after its notice ${cites('8.10(a)', '8.10(d)')}. <span class="cal-missed"><strong>If Council misses it:</strong> the Mayor's original capital program becomes the official one, and its part for the next year goes into that year's budget ${cites('8.10(d)')}.</span></dd>
-        </dl>
-      </section>
-      <section class="panel" id="cal-public" tabindex="-1" aria-labelledby="cal-public-t"><h2 class="panel-title" id="cal-public-t">When you can take part</h2>
-        <ul class="cal-list">
-          <li><strong>Read the proposed budget.</strong> It is available from the first business day after Council introduces it, online and elsewhere as Council decides ${cites('8.05(a)')}, and at City Hall during business hours ${cites('8.05(b)')}.</li>
-          <li><strong>Speak at a budget hearing.</strong> Hearings come 7 to 30 days after Council's notice, never on a regular Council meeting date ${cites('8.05(a)')}.</li>
-          <li><strong>Ask a question,</strong> at the hearing's question period or in writing; the notice says how ${cites('8.05(a)')}.</li>
-          <li><strong>Read the answers.</strong> The Mayor publishes them at least 7 days before Council adopts the budget ${cites('8.05(c)')}.</li>
-          <li><strong>See big changes before they pass.</strong> Changes of more than 10% in total or 25% on one item are published for at least 10 days first ${cites('8.05(d)')}.</li>
-          <li><strong>Watch a 6% waiver vote,</strong> held at a public meeting ${cites('8.02(d)')}.</li>
-          <li><strong>Speak on the capital program</strong> at its hearing, 15 to 30 days after its notice, with a question period ${cites('8.10(a)')}, and read the answers at least 7 days before it is adopted ${cites('8.10(b)')}.</li>
-          <li><strong>Follow the money during the year</strong> at the monthly reports and quarterly reviews, both at advertised public meetings ${cites('8.11(a)', '8.11(b)')}.</li>
-        </ul>
-        <p class="cal-note">Dates and places are in the notices Council publishes, in the ways set by the City's Administrative Code ${cites('8.05(a)')}. This site does not list them.</p>
-      </section>
-      <section class="panel" id="cal-during" tabindex="-1" aria-labelledby="cal-during-t"><h2 class="panel-title" id="cal-during-t">During the budget year</h2>
-        <ul class="cal-list">
-          <li><strong>Monthly reports.</strong> Within 21 days of each month's end, the Mayor gives Council, at an advertised public meeting, and makes public a cash flow report and a statement of revenues and spending by department, bureau and line item: the amount budgeted, the amount collected or spent so far and the percent ${cites('8.11(a)')}.</li>
-          <li><strong>Quarterly reviews.</strong> After each quarter the Mayor and department heads appear before Council at an advertised public meeting to review programs, revenues and spending ${cites('8.11(b)')}.</li>
-          <li><strong>Changes after adoption.</strong> Council may make emergency appropriations for a sudden danger to life or property ${cites('8.07(a)')}; add spending when revenue comes in above the estimates ${cites('8.07(b)')}; and cut appropriations, except debt service, when the Mayor reports that revenue will fall short ${cites('8.07(c)')}.</li>
-          <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies within 45 days of the year's start; it must be adopted by February 15 and replaces the budget then in effect ${cites('8.06(a)', '8.06(b)')}. This is not the <a href="${termHref('term-revised')}">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
-        </ul>
-      </section>
-      <section class="panel" id="cal-before" tabindex="-1" aria-labelledby="cal-before-t"><h2 class="panel-title" id="cal-before-t">Before 2025</h2>
-        <p>Voters approved the ${esc(B.charter_title)} on ${cite('cover', 'November 5, 2024')}, and it took effect on January 1, 2025 ${cites('13.02')}.</p>
-        <p>Through 2024 the City ran under the Optional Third Class City Charter Law (${oldLink(`City's ${esc(B.old_rules_title)}`, OLD_RULES_PAGE.government)}). Under those rules the proposed budget went to City Council before November 30, and Council had to approve it by the end of December (${oldLink('the same statements', OLD_RULES_PAGE.budget)}).</p>
-        <p>The budget books on this site for 2022, 2023 and 2024 were made under those earlier rules.</p>
-      </section>
-      <p class="hint">The details of notices and hearings are set in the City's Administrative Code, which this page does not cover. Words used on this site: <a href="${eh('terms')}">Funds and terms</a>. Where the figures come from: <a href="${eh('about')}">About the data</a>.</p>`;
-    return { html };
+    const slots = {
+      timeline: () => calTimeline(),
+      limit_test: () => calLimitTest(),
+      projections_note: () => (proj.length ? ` This site shows ${esc(V('self_possessive'))} ${rangeText(proj)} estimates as <a href="${termHref('term-projection')}">Projection</a> at the end of its multi-year charts and tables.` : ''),
+      cite: (s) => cite(s),
+      old_link: (k) => (k === 'government' ? oldLink(`${esc(doc('old_rules').link_text || doc('old_rules').title)}`, 'government') : k === 'budget' ? oldLink('the same statements', 'budget') : ''),
+    };
+    /* The page's markup is written in content/calendar.yaml with its data-driven parts marked:
+       [[8.05(e)]] a citation, [[8.05(e)|link text]] with its own text, {charter_title} / {old_rules_title} a document's
+       title, {{timeline}}, {{limit_test}}, {{projections_note}}, {{old_link:government}}, {{old_link:budget}}. */
+    const fill = (html) => html
+      .replace(/\{\{(\w+)(?::([\w.()]+))?\}\}/g, (m, k, arg) => (slots[k] ? slots[k](arg) : ''))
+      .replace(/\{(\w+)_title\}/g, (m, k) => (doc(k) && doc(k).title ? esc(doc(k).title) : m))
+      .replace(/\[\[([^\]]+)\]\]/g, (m, inner) => {
+        const [secs, text] = inner.split('|');
+        return text ? cite(secs.trim(), esc(text)) : cites(...secs.split(',').map((x) => x.trim()).filter(Boolean));
+      });
+    const body = (B.sections || []).map((x) => fill(x.html)).join('\n      ');
+    return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(B.title)}</h1>
+        <p class="lede-sm">${fill(B.intro || '')}</p></header>
+      ${body}${B.footer ? '\n' + fill(B.footer) : ''}` };
   }
 
 
@@ -4357,7 +4257,7 @@
     const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
-      if (a.dataset.nav === 'calendar') a.closest('li').hidden = !CFG.budget_calendar; // only a government with a budget calendar
+      if (a.dataset.nav === 'calendar') a.closest('li').hidden = !has('budget_calendar'); // only a government with a budget calendar
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length; // What would you pay? needs web/data/tax_rates.json
     });
     jumpIndexReset();

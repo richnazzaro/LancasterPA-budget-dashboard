@@ -154,7 +154,8 @@ def _calendar(gov: govconfig.Gov) -> dict | None:
     if cal is None:
         return None
     return markdown_lite.convert_tree(cal, skip={"documents", "month", "who", "deadline", "new_year", "cite",
-                                                  "when", "title", "nav_label", "missed_label", "id", "section_pages"})
+                                                  "when", "title", "nav_label", "missed_label", "id", "section_pages",
+                                                  "html"})  # `sections[].html` is markup, not markdown: it is passed through as written
 
 
 def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | None:
@@ -204,8 +205,6 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         entry["title_suffix"] = text["title_suffix"]
     if text.get("adopted"):
         entry["adopted"] = text["adopted"]
-    if text.get("budget_calendar_links"):
-        entry["budget_calendar"] = text["budget_calendar_links"]
     cal = _calendar(gov)
     if cal is not None:
         entry["calendar"] = cal
