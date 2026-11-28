@@ -451,21 +451,32 @@
     announceTimer = setTimeout(() => { el.textContent = viewSentence(); }, 100); // emptied first, so the same sentence is read again
   }
 
+  /* The comparison on screen survives a figure change. A reader comparing 2027 with 2026 who switches to 2026
+     is still studying that pair, so the two swap places; the default takes over only when there was no
+     comparison, or when the pair would collapse to one figure. */
+  function keepCompare(nk) {
+    const was = key(S.y, S.m);
+    if (!S.c) return defaultCompare(...parseKeyOnce(nk));
+    if (S.c !== nk) return S.c;
+    return was !== nk ? was : defaultCompare(...parseKeyOnce(nk));
+  }
+  const parseKeyOnce = (k) => { const p = parseKey(k); return [p.y, p.m]; };
+
   function onFilter(name, v) {
     const over = {};
     if (name === 'ym') {
-      // Budget year (year and figure). Compare with follows the usual default unless the visitor chose one, which stays
-      // (unless it is now the figure shown).
+      // Budget year (year and figure). The comparison on screen stays: changing the figure is not a request to
+      // pick a new one, and on the Overview it is the second half of the page's verdict. It falls back only when
+      // the old comparison is now the figure itself, or when there is none.
       const { y, m } = parseKey(v), nk = key(y, m);
-      const chosen = S.c !== defaultCompare(S.y, S.m);
       over.y = y; over.m = m;
-      over.c = chosen && S.c !== nk ? S.c : defaultCompare(y, m);
+      over.c = keepCompare(nk);
     } else if (name === 'y') {
       const ms = figuresFor(+v);
       over.y = +v; over.m = ms.includes(S.m) ? S.m : defaultMeasure(+v);
-      over.c = defaultCompare(+v, over.m);
+      over.c = keepCompare(key(over.y, over.m));
     } else if (name === 'm') {
-      over.m = v; over.c = defaultCompare(S.y, v);
+      over.m = v; over.c = keepCompare(key(S.y, v));
     } else if (name === 'c') {
       over.c = v === 'none' ? '' : v;
     } else if (name === 'k') {
