@@ -1379,7 +1379,7 @@
     const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 2e7) * 2e7, 2e7);
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
-    const outG = mvFold(outAll, isCounty() ? 'groups' : 'departments'), inG = mvFold(inAll, 'sources');
+    const outG = mvFold(outAll, V('department_plural', 'departments').toLowerCase()), inG = mvFold(inAll, 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
     const bar = 'calc((100% - 208px) * ';
     const ticks = [];
@@ -1401,7 +1401,7 @@
         ${gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} sources`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
-          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${V('department_plural', 'departments').toLowerCase()}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
   }
@@ -2744,7 +2744,7 @@
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
     // the middle of the accounting. `changes.json` policy, the same rows the tax tiles read.
     const pk = parseKey(c.to);
-    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === pk.y && x.figure === pk.m && x.rate_to != null);
+    const pol = (CH?.policy || []).find((x) => x.year === pk.y && x.figure === pk.m && x.rate_to != null);
     if (pol && Number.isFinite(+pol.rate_from)) s += ` The budget also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.`;
     return s;
   }
