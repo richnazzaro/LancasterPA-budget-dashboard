@@ -48,6 +48,25 @@
   - **Budget calendar page** (`#/budget-calendar`, City): the charter timeline, its month-by-month steps, `CHARTER_PAGE`/`OLD_RULES_PAGE` and the "before the charter" section move to `content/calendar.yaml` (the manifest already converts a calendar file; `schemas/calendar.schema.json` exists), with the section/page map as data.
   - Then: the data-center wording, the remaining hardcoded years, `check_portable --strict` on `web/`, and refreshed `docs/REFERENCE.md`/`docs/SITE.md` (`REFERENCE.md` must list where each moved value now lives).
 
+### Merging `feature/single-view` (owner, announced 2026-11-28)
+
+`single-view` (20 commits, `b278f4e`, branched at Phase 1 `27fef76`) rewrites the home page into one merged view (+336 lines in `app.js`), adds +225 lines in `styles.css`, renames the site ("Lancaster Budget Dashboard"), and re-adds a literal title/wordmark/switch in `index.html` plus an edit to `web/config.json`.
+
+**A trial merge into `feature/portable-phase3a` was done in a scratch worktree and verified.** Conflicts are four files and small:
+- `web/app.js` — one hunk: my `has('changes_any_pair')` lines against single-view's `isCounty()` lines **plus a new `mergedHome()` line**. Resolution: keep mine, add the `mergedHome()` line.
+- `web/index.html` — two hunks: keep the data-driven empty title/wordmark/switch (manifest fills them), take single-view's `<meta name="description">`.
+- `schemas/site.schema.json` — formatting only (mine is expanded) plus the title example: keep mine, set the example to "Lancaster Budget Dashboard".
+- `web/config.json` — modify/delete: **stays deleted**. Its only change was `site_title`, which lives in `site.yaml` (auto-merged), so the rename reaches the site through `manifest.json`.
+- `site.yaml` merged cleanly.
+
+**Verified after the trial merge:** `validate_config` 48 files; `manifest.py` writes; `node --check`; the site is pixel-identical to `single-view` on 76 of 84 images, and the 8 that differ are the terms pages (the one intended text change in 3A.3). **So single-view's UI survives 3A unchanged.**
+
+**Still to do after the owner merges:**
+1. Merge the new `main` into `feature/portable-phase3a` with the resolution above; **re-take the visual baseline from the new `main`** (the `a7e1ae2` baseline is obsolete by design: single-view changes the UI), and keep it read-only.
+2. `single-view`'s new code carries **7 `isCounty()` sites** (e.g. `mvFold(outAll, isCounty() ? 'groups' : 'departments')`) and its own wording; convert them to `V('department_plural')` / `has(...)` and move the words with the same treatment as 3A.2.
+3. `docs/SINGLE_VIEW.md`, `DESIGN.md`, `REFERENCE.md` and `README.md` come with it: fold the moved values into `REFERENCE.md` (its rule: update it in the same commit as any `web/` change) and make sure `SINGLE_VIEW.md` says where its configuration now lives.
+4. Then the rest of 3A.3 (About page, budget-calendar page) as described below.
+
 **Phase 2 (2026-11-28, Opus delegate):** branch `feature/portable-phase2` from `27fef76`, worktree `Lancaster Dashboard - portable-p2`. Steps 2.1–2.7 of the brief are done (the brief's numbering: 2.3 literals, 2.4 one build/check, 2.5 PDFs, 2.6 positions order, 2.7 workflow).
 
 - **Books (2.1):** the nine County JSONs became `governments/lancaster-county/books/<pdf stem>.yaml` (`xposition_rows` for the three budget books, `audited_report` for the ACFRs, `budget_resolution` for the resolutions; `status: reviewed`; new key `folder` names the `sources/` subfolder). `layout_family` and `status` are now required by `book.schema.json`. `govconfig.Gov` gained `books_of(family)`, `books_by(family, year_field)` (stops on two books for one year) and `pdf(doc)`; `government_for_family()` picks the government for a family's stand-alone script (`--gov` on each). `ingest.py --gov lancaster-county --all` (= `--county`) runs books, resolutions, context facts, then ACFRs. `config/` holds only `portable_allowlist.csv`.
