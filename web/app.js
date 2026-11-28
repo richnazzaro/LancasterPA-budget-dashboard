@@ -56,6 +56,13 @@
   const routeOf = (id) => (id === BASE.site.default_government ? '' : `${GOV(id).route}/`);
   const eh = (path = '') => `#/${routeOf(ENT)}${path}`;
   const fn = (f) => (CFG?.fund_label || {})[f] || f; // a fund as shown (mapping/funds.csv names, with government.yaml display.fund_names on top)
+  /* What this government is and has, all from the manifest: its words (kinds/<kind>.yaml overridden by its
+     government.yaml), its sentences, and which features its data supports. Nothing here names a government. */
+  const V = (k, d = '') => (CFG?.vocabulary && CFG.vocabulary[k] != null ? CFG.vocabulary[k] : d);
+  const SENT = (k, d = '') => (CFG?.text && CFG.text[k] != null ? CFG.text[k] : d);
+  const has = (f) => !!(CFG?.features && CFG.features[f]);
+  const primFund = () => CFG?.primary_fund || '';
+  const isPrim = (name) => name === primFund();
   let charts = [], histChart = null; // histChart: the one open line-item history chart (see lineHistory), kept apart from the page's charts
   function closeHist() { if (histChart) { histChart.destroy(); histChart = null; } }
   const S = { y: 0, m: '', c: '', k: 'expense', f: '' };
@@ -105,9 +112,9 @@
   /* The County's printed items carry no member list: what a total covers follows from its kind, fund group, department
      (and fund), account or account group, as in scripts/build_county.py. */
   function countyMember(x) {
-    const gf = D.funds.indexOf('General Fund'), df = x.dept_fund != null ? D.funds.indexOf(x.dept_fund) : -1;
+    const gf = D.funds.indexOf(primFund()), df = x.dept_fund != null ? D.funds.indexOf(x.dept_fund) : -1;
     return (r) => {
-      if ((x.group === 'General Fund') !== (r.fund === gf)) return false;
+      if (isPrim(x.group) !== (r.fund === gf)) return false;
       if (x.department != null) return D.departments[r.dept] === x.department && (df < 0 || r.fund === df);
       const acct = r.code.split('-')[1] || '';
       if (x.account != null) return acct === x.account;
@@ -754,7 +761,7 @@
   const INCOME_TOP = 3;
   // County: "rises from 2.911 to 3.201 mills, a 10% tax increase", from the context facts (null for another year).
   function countyTax(y) {
-    if (!isCounty() || !D.context || y !== D.context.year) return null;
+    if (!has('context_facts') || !D.context || y !== D.context.year) return null;
     const inc = ctxFact('tax_increase'), now = ctxFact(`millage_${y}`), was = ctxFact(`millage_${y - 1}`);
     return inc && now && was ? `rises from ${ctxLink(was, was.v.toFixed(3))} to ${ctxLink(now, `${now.v.toFixed(3)} mills`)}, a ${ctxLink(inc, `${inc.v}%`)} tax increase` : null;
   }
@@ -793,7 +800,7 @@
      ink with a ▲ sign over a 1px ink rule, not ledger red (a legal threshold passed, not a shortfall; never color alone).
      Within it: one calm muted line. Years before the charter's first budget have no test and show nothing. Every flag
      links to the test on How the City budget is made. */
-  const TLIM = () => (!isCounty() && D.tax_limit) || null;
+  const TLIM = () => (has('tax_limit') && D.tax_limit) || null;
   function tlTest(y, m) {
     const T = TLIM(); if (!T) return null;
     const ts = T.tests.filter((t) => t.year === y);
@@ -829,7 +836,7 @@
         out.push(`<strong>${esc(it)}:</strong> ${esc(x.text)}${srcTxt}`);
       }
     }
-    if (isCounty() && D.context && y === D.context.year && (all || S.f === DEFAULT_FUND) && scope.dept == null && scope.unit == null) {
+    if (has('context_facts') && D.context && y === D.context.year && (all || S.f === DEFAULT_FUND) && scope.dept == null && scope.unit == null) {
       const ct = countyTax(y);
       if (ct) out.push(`<strong>Real estate tax:</strong> the rate ${ct}.`);
     }
@@ -1146,8 +1153,8 @@
       return `<tr data-go="${esc(i.href)}"><th scope="row" class="has-hist">${tog}${keys ? `<span class="keyed">${pieKey(n)}<a href="${esc(i.href)}">${esc(i.name)}</a></span>` : `<a href="${esc(i.href)}">${esc(i.name)}</a>`}</th>${S.c ? `<td class="num hide-sm">${cell(i.cmp, cmpCalc)}</td>` : ''}<td class="num">${cell(i.sel, selCalc)}</td>${S.c ? `<td class="num">${deltaHTML(sel - cmp, cmp, mny)}</td>` : ''}<td class="num hide-sm">${sh == null ? '' : (sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)) + '%'}</td></tr>`;
     }).join('');
     const foot = (t) => fig(t, { notes, what: `${fn(S.f) || CFG.short} ${kindWordPlain().toLowerCase()}` });
-    return `<div class="table-scroll"><table class="table ledger" aria-label="${isCounty() ? 'Groups' : 'Departments'}"><thead><tr><th scope="col">${isCounty() ? 'Group' : 'Department'}</th>${S.c ? `<th scope="col" class="num hide-sm">${head(seriesLabel(S.c), cmpCalc)}</th>` : ''}<th scope="col" class="num">${head(seriesLabel(k), selCalc)}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr></thead>
-      <tbody>${body}</tbody><tfoot><tr><th scope="row">${isCounty() ? 'All groups' : 'All departments'}</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? foot(cmpTotal) : ''}</td>` : ''}<td class="num">${foot(total)}</td>${S.c ? `<td class="num">${deltaHTML(total.v - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr></tfoot></table></div>`;
+    return `<div class="table-scroll"><table class="table ledger" aria-label="${V('department_plural')}"><thead><tr><th scope="col">${V('department')}</th>${S.c ? `<th scope="col" class="num hide-sm">${head(seriesLabel(S.c), cmpCalc)}</th>` : ''}<th scope="col" class="num">${head(seriesLabel(k), selCalc)}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr></thead>
+      <tbody>${body}</tbody><tfoot><tr><th scope="row">All ${V('department_plural').toLowerCase()}</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? foot(cmpTotal) : ''}</td>` : ''}<td class="num">${foot(total)}</td>${S.c ? `<td class="num">${deltaHTML(total.v - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr></tfoot></table></div>`;
   }
 
   /* ---------- home ---------- */
@@ -1166,8 +1173,8 @@
      revenue by source and General Fund spending by function; they are shown only there, never as a variance and never
      against the ACFR's own "original budget" column. */
   function countyGapParts(k) {
-    const gf = D.funds.indexOf('General Fund');
-    if (!isCounty() || S.f !== 'General Fund' || gf < 0 || S.k !== 'expense' || !series(k)) return null;
+    const gf = D.funds.indexOf(primFund());
+    if (!has('actuals') || !isPrim(S.f) || gf < 0 || S.k !== 'expense' || !series(k)) return null;
     const ex = totalOf(rows(k).filter((r) => r.fund === gf && !isRevenue(r)), k), rv = totalOf(rows(k).filter((r) => r.fund === gf && isIncome(r)), k);
     const gap = ex.v - rv.v;
     return gap > 0 ? { ex, rv, gap, k } : null;
@@ -1210,7 +1217,7 @@
     return out.join('');
   };
   function actualsHTML() {
-    if (!isCounty() || !D.actuals) return '';
+    if (!has('actuals') || !D.actuals) return '';
     const A = D.actuals, bk = (y) => key(y, 'budget');
     const af = S.f ? actFund(S.f) : null, seen = new Set(), notes = [];
     const fundBudget = (af, y, kind) => {
@@ -1241,14 +1248,14 @@
       <p class="panel-note" style="margin-top:12px">Budget income leaves out transfers in from other County funds, as the audited report does. The Budget's spending includes transfers to other funds (the County match), as printed; the audited report counts transfers separately, so they are listed below and not added to the Actual spending.</p>
       <h3 class="wc-h3">Transfers and net change, Actual</h3>
       <div class="table-scroll"><table class="table ledger" aria-label="Actual transfers and net change"><thead><tr><th scope="col">${esc(head)}</th>${hasIn ? '<th scope="col" class="num">Transfers in</th>' : ''}${hasOut ? '<th scope="col" class="num">Transfers out</th>' : ''}<th scope="col" class="num">Net change in fund balance</th></tr></thead><tbody>${tbody}</tbody></table></div>`;
-    if (S.f === 'General Fund' && first) {
+    if (isPrim(S.f) && first) {
       const y3 = A.years.slice().sort((a, b) => a - b);
       const lc = (t) => t.toLowerCase();
       // The report capitalises a line differently from year to year ("Public Safety", "Public safety"): one row, named as the newest year prints it.
-      const lineSet = (level) => { const m = new Map(); A.figures.filter((a) => a.fund === 'General Fund' && a.level === level).sort((a, b) => a.year - b.year).forEach((a) => m.set(lc(a.line), a.line)); return [...m.values()]; };
+      const lineSet = (level) => { const m = new Map(); A.figures.filter((a) => isPrim(a.fund) && a.level === level).sort((a, b) => a.year - b.year).forEach((a) => m.set(lc(a.line), a.line)); return [...m.values()]; };
       const tot = (section) => (y) => one(first, y, section);
       const tbl = (title, cap, level, totalLabel, totalSection) => `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table ledger" aria-label="${esc(cap)}"><thead><tr><th scope="col">${esc(cap)}</th>${y3.map((y) => `<th scope="col" class="num">${y} Actual</th>`).join('')}</tr></thead>
-        <tbody>${lineSet(level).map((ln) => `<tr><th scope="row">${esc(ln)}</th>${y3.map((y) => `<td class="num">${cellA(A.figures.find((a) => a.fund === 'General Fund' && a.year === y && a.level === level && lc(a.line) === lc(ln)), `${ln}, ${title.toLowerCase()}`)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${lineSet(level).map((ln) => `<tr><th scope="row">${esc(ln)}</th>${y3.map((y) => `<td class="num">${cellA(A.figures.find((a) => isPrim(a.fund) && a.year === y && a.level === level && lc(a.line) === lc(ln)), `${ln}, ${title.toLowerCase()}`)}</td>`).join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><th scope="row">${esc(totalLabel)}</th>${y3.map((y) => `<td class="num">${cellA(tot(totalSection)(y), totalLabel)}</td>`).join('')}</tr></tfoot></table></div>`;
       html += tbl('General Fund income by source, Actual', 'Source', 'revenue_source', 'Total revenues', 'revenue')
         + tbl('General Fund spending by function, Actual', 'Function', 'function', 'Total expenditures', 'expenditure')
@@ -1274,7 +1281,7 @@
       .sort((a, b) => (b.sel?.v || 0) - (a.sel?.v || 0) || (b.cmp?.v || 0) - (a.cmp?.v || 0));
     const ledgerNotes = new Map();
     const depPie = items.map((i) => ({ label: i.name, v: i.sel?.v || 0, href: i.href }));
-    const depPieHTML = sidePieHTML('pie-dep', `Share of ${seriesLabel(k)} ${kindWord.toLowerCase()} by ${isCounty() ? 'group' : 'department'}`, depPie);
+    const depPieHTML = sidePieHTML('pie-dep', `Share of ${seriesLabel(k)} ${kindWord.toLowerCase()} by ${V('department').toLowerCase()}`, depPie);
     homePies = depPieHTML ? [['pie-dep', depPie]] : [];
     const ledger = items.length ? ledgerHTML(items, { total, cmpTotal: cmp, k, notes: ledgerNotes, keys: !!depPieHTML }) : '<p class="empty">No lines for this selection.</p>';
     const totalHTML = fig(total, { notes, what });
@@ -1300,8 +1307,8 @@
         ${deck || `${heroDelta(k, total, cmp)}${S.k === 'revenue' ? '' : drawNote(k)}`}${countyGapNote(k, !!deck)}${hl}${tl}</header>
       <div class="home-flow">${filtersHTML()}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
-      <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${isCounty() ? 'Departments by Group' : 'Departments'}</h2>
-        <p class="panel-note">${isCounty() ? 'The County\'s departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.' : 'Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.'} Amounts open the source page in the budget book.</p>
+      <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
+        <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the budget book.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
       <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
@@ -1314,7 +1321,7 @@
      Tax rate, assessed value, bond rating, staffing, Capital Improvement Fund and agency grants. Each figure links to the
      primary page that prints it (a resolution, the budget book or the audited report); only staffing rests on the County's
      presentation, and says so. */
-  const ctxFacts = () => (isCounty() && D.context ? D.context.facts : []);
+  const ctxFacts = () => (has('context_facts') && D.context ? D.context.facts : []);
   const ctxFact = (id) => ctxFacts().find((f) => f.id === id);
   const ctxLink = (f, text) => srcDoc(text, f.d, f.p);
   const ctxFig = (f, text) => ctxLink(f, text) + (f.kind === 'calculated' ? ` ${CALC_TAG}` : '');
@@ -1341,7 +1348,7 @@
       <tfoot><tr><th scope="row">Total ${y} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table>`;
     const grants = F.filter((f) => f.group === 'agency_grants' && /^grant_\d+$/.test(f.id));
     const gcell = (f) => (f ? ctxLink(f, money(f.v)) : '');
-    const gf = (f) => (f.fund === 'General Fund'), tg = g('grants_gf'), ta = g('grants_act13'), tr = g('grants_request'), sc = g('scta');
+    const gf = (f) => isPrim(f.fund), tg = g('grants_gf'), ta = g('grants_act13'), tr = g('grants_request'), sc = g('scta');
     const ordered = [...grants.filter(gf), ...grants.filter((f) => !gf(f))];
     const gbody = ordered.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td class="num">${gf(f) ? gcell(f) : ''}</td><td class="num">${gf(f) ? '' : gcell(f)}</td></tr>`).join('');
     const agency = `<h3 class="wc-h3">Agency grants, ${y}</h3>
@@ -1676,7 +1683,7 @@
      on the 2027 organizational chart are shown on their own row, so the total is every position in the schedules. */
   function homeStaffHTML() {
     staffPts = new Map(); staffPies = [];
-    if (!ST || isCounty() || S.k === 'revenue') return '';
+    if (!ST || !has('staffing') || S.k === 'revenue') return '';
     const pcols = staffCols(), pos = new Map(), off = new Map();
     for (const c of pcols) {
       for (const x of c.b.positions) {
@@ -1827,7 +1834,7 @@
     }));
   }
 
-  const bdWord = () => (S.k === 'revenue' ? 'Revenue' : isCounty() ? 'Spending' : 'Budget'); // "Total Budget" on a City department page; the County's figure is already called Budget
+  const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
   function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '' }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     const selT = totalOf(selRows, k), cmpT = S.c ? totalOf(cmpRows, S.c) : null;
@@ -1861,7 +1868,7 @@
     }
     const hasChanges = changes.includes('id="sec-changes"'), hasBureaus = bureauList.includes('id="sec-bureaus"');
     const staff = staffHTML(scope);
-    const nav = [hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', isCounty() ? 'Departments' : 'Bureaus'], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+    const nav = [hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${compare}${bureauList}${staff}`;
     html += categorySection(`${title} ${seriesLabel(k)} ${kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
@@ -2120,7 +2127,7 @@
     const funds = new Set(selRows.map((r) => r.fund));
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
-    const UW = isCounty() ? 'department' : 'bureau';
+    const UW = V('unit', 'unit').toLowerCase();
     const count = !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
@@ -2137,10 +2144,10 @@
       const hasWide = ids.some((u) => O.units[u].kind === 'department-wide');
       if (items.length > 1) {
         bureauPie = items.map((i) => ({ label: i.name, v: i.sel?.v || 0, href: i.href }));
-        bureauPieHTML = sidePieHTML('pie-bureau', `Share of ${name} ${seriesLabel(k)} ${S.k === 'revenue' ? 'income' : 'spending'} by ${isCounty() ? 'department' : 'bureau'}`, bureauPie);
+        bureauPieHTML = sidePieHTML('pie-bureau', `Share of ${name} ${seriesLabel(k)} ${S.k === 'revenue' ? 'income' : 'spending'} by ${V('unit').toLowerCase()}`, bureauPie);
         const note = (isCounty() ? 'Departments as the County\'s 2026 budget book groups them. Select one to see its line items.' : 'Bureaus as on the city\'s 2027 org chart. Select one to see its line items.')
           + (hasWide ? ` “${unitLabel(ids.find((u) => O.units[u].kind === 'department-wide'))}” collects budget groups that are not a bureau.` : '');
-        bureauList = `<section class="bureau-list" id="sec-bureaus" tabindex="-1" aria-labelledby="bl-t"><h2 class="list-title" id="bl-t">${S.k === 'revenue' ? 'Income by' : 'Spending by'} ${isCounty() ? 'Department' : 'Bureau'}</h2><p class="hint hint-top">${esc(note)} Amounts open the source page in the budget book.</p>
+        bureauList = `<section class="bureau-list" id="sec-bureaus" tabindex="-1" aria-labelledby="bl-t"><h2 class="list-title" id="bl-t">${S.k === 'revenue' ? 'Income by' : 'Spending by'} ${V('unit')}</h2><p class="hint hint-top">${esc(note)} Amounts open the source page in the budget book.</p>
           ${bureauPieHTML ? '<div class="with-pie">' : ''}<ul class="cards" aria-labelledby="bl-t">${cardList(items, { total: totalOf(selRows, k).v, k, shareOf: `${name} ${S.k === 'revenue' ? 'revenue' : 'spending'}`, level: 3, notes: cardNotes, keys: !!bureauPieHTML })}</ul>${bureauPieHTML ? `${bureauPieHTML}</div>` : ''}${gapNotes(cardNotes)}</section>`;
       }
     }
@@ -2174,7 +2181,7 @@
     const scope = { unit: ui };
     const funds = [...new Set([...selRows, ...cmpRows].map((r) => r.fund))].map((f) => esc(fn(D.funds[f])));
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
-    const sub = [esc(O.departments[di].name), unit.division ? (isCounty() ? esc(unit.division) : `${esc(unit.division)} Division`) : '', ...funds, lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ');
+    const sub = [esc(O.departments[di].name), unit.division ? `${esc(unit.division)}${esc(V('division_suffix'))}` : '', ...funds, lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ');
     let about;
     if (unit.kind === 'department-wide') {
       const groupsShown = [...new Set([...selRows, ...cmpRows].map((r) => bureauName(r.bureau)))].sort();
@@ -2795,8 +2802,8 @@
     if (ex) {
       spend += `<section class="panel" aria-labelledby="wc-cat"><h2 class="total-label" id="wc-cat">Spending by category</h2>${spikeWCNote(c, 'expense')}
         ${divBars(ex.by_cat.map(([i]) => ({ label: D.categories[i], ...grp('expense', (r) => r.cat === i) })), c, 'wc-cat-b', { title: 'Category' })}</section>
-        <section class="panel" aria-labelledby="wc-dep"><h2 class="total-label" id="wc-dep">Spending by ${isCounty() ? 'group' : 'department'}</h2>
-        ${divBars(deptRows(ex, k), c, 'wc-dep-b', { title: isCounty() ? 'Group' : 'Department', note: isCounty() ? 'Select a group to see its departments and lines.' : 'Select a department to see its bureaus and lines.' })}</section>`;
+        <section class="panel" aria-labelledby="wc-dep"><h2 class="total-label" id="wc-dep">Spending by ${V('department').toLowerCase()}</h2>
+        ${divBars(deptRows(ex, k), c, 'wc-dep-b', { title: V('department'), note: `Select ${V('department').toLowerCase() === 'group' ? 'a group' : 'a department'} to see its ${V('unit_plural').toLowerCase()} and lines.` })}</section>`;
     }
     const pos = positionsHTML(c);
     const posMsg = pos ? '' : c.positions ? '<p class="wc-note">No position schedule for this comparison.</p>' : c.posNote ? `<p class="wc-note">${c.posNote}</p>` : '';
@@ -2922,7 +2929,7 @@
     // The same lines (and so the same total) as the page's own header.
     const inScope = (r) => (unitPage ? r.unit === ui : r.od === di);
     const dr = has && [null, wcTotal(c.from, S.k, fund, inScope), wcTotal(c.to, S.k, fund, inScope)];
-    if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${isCounty() ? 'the County' : 'the city'} →`)}</p>`;
+    if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${V('self_reference', 'this government')} →`)}</p>`;
     const name = unitPage ? unitLabel(ui) : O.departments[di].name, word = S.k === 'revenue' ? 'takes in' : 'spends';
     const d = vOf(dr[2]) - vOf(dr[1]), p = vOf(dr[1]) ? Math.abs(d / vOf(dr[1])) * 100 : null;
     const lede = `In the ${esc(bud(c.to))}, ${esc(name)} ${word} ${dr[2] ? fig(dr[2], { text: mny(dr[2].v) }) : '$0'}${fund ? ` from the ${esc(fund)}` : ''}, ${d === 0 ? 'the same as' : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than`} ${isCounty() ? `the ${esc(bud(c.from))}` : esc(seriesLabel(c.from))}.`;
@@ -2934,7 +2941,7 @@
     const summary = S.k === 'expense' ? deptSummaryHTML(c, di, ui, fund) : '';
     return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${D.newest_year}</h2>
       <p class="wc-lede-sm">${lede}</p>${badgeHTML(c)}${summary}
-      ${units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by ${isCounty() ? 'department' : 'bureau'}</summary>${divBars(units, c, 'wc-du', { title: isCounty() ? 'Department' : 'Bureau' })}</details>` : ''}
+      ${units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by ${V('unit').toLowerCase()}</summary>${divBars(units, c, 'wc-du', { title: V('unit') })}</details>` : ''}
       ${pos ? `<details class="values wc-lines-d"><summary>Positions</summary>${pos}</details>` : ''}
       ${mine.length ? `<details class="values wc-lines-d"><summary>Largest line changes (${Math.min(6, mine.length)})</summary>${lineTableHTML(c, mine.slice(0, 6))}</details>` : ''}
       ${S.k === 'expense' ? shiftsHTML(c, di, ui, fund) : ''}
@@ -3207,7 +3214,7 @@
      A combobox with a listbox: arrow keys move, Enter opens, Escape closes. A line item opens its bureau (or
      department) page with the line-item search pre-filled (the q= parameter). */
   let jumpIndex = null;
-  const JT = () => (isCounty() ? ['Group', 'Department', 'Line item'] : ['Department', 'Bureau', 'Line item']);
+  const JT = () => V('levels', ['Department', 'Unit', 'Line item']);
   function buildJumpIndex() {
     const JT_ = JT(); // eslint-disable-line
 
@@ -3481,7 +3488,7 @@
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
       const [paid, text] = fundInfo(f);
-      const label = f === 'General Fund' ? 'General Fund' : esc(fn(f));
+      const label = esc(fn(f));
       return `<tr><th scope="row">${label}<span class="ctx-note">In the data: ${fundYears(i)}</span></th><td><strong>${esc(paid)}</strong></td><td>${esc(text)}</td></tr>`;
     }).join('');
     const bal = balanceWord();

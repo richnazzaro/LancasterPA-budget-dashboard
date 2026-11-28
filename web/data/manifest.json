@@ -138,18 +138,31 @@
    "short": "City of Lancaster",
    "tagline": "This is an independent project, not associated with the City of Lancaster.",
    "text": {
+    "department_figure_word": "Budget",
     "departments_note": "Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.",
-    "departments_title": "Departments"
+    "departments_title": "Departments",
+    "figures_note": "Every figure you can pick on the City pages is one of these.",
+    "units_note": "Bureaus as on the city's 2027 org chart. Select one to see its line items.",
+    "units_title": "Spending by Bureau",
+    "years_note": "Each year shows one kind of figure: actual, projected or proposed{projections}."
    },
    "vocabulary": {
     "budget_document": "budget book",
     "department": "Department",
+    "department_plural": "Departments",
     "division": "Division",
+    "division_suffix": " Division",
     "executive": "Mayor",
     "governing_body": "City Council",
+    "levels": [
+     "Department",
+     "Bureau",
+     "Line item"
+    ],
     "line_item": "Line item",
     "self_reference": "the city",
-    "unit": "Bureau"
+    "unit": "Bureau",
+    "unit_plural": "Bureaus"
    }
   },
   "lancaster-county": {
@@ -315,18 +328,30 @@
    "short": "County of Lancaster",
    "tagline": "This is an independent project, not associated with the County of Lancaster.",
    "text": {
+    "department_figure_word": "Spending",
     "departments_note": "The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.",
-    "departments_title": "Departments by Group"
+    "departments_title": "Departments by Group",
+    "figures_note": "Every figure on the County pages is one of these.",
+    "units_note": "Departments as the County's 2026 budget book groups them. Select one to see its line items.",
+    "units_title": "Spending by Department",
+    "years_note": "Each year shows the County's budget."
    },
    "title_suffix": ": County",
    "vocabulary": {
     "budget_document": "budget book",
     "department": "Group",
+    "department_plural": "Groups",
     "executive": "Commissioners",
     "governing_body": "Commissioners",
+    "levels": [
+     "Group",
+     "Department",
+     "Line item"
+    ],
     "line_item": "Line item",
     "self_reference": "the County",
-    "unit": "Department"
+    "unit": "Department",
+    "unit_plural": "Departments"
    }
   }
  },

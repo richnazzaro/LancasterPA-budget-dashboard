@@ -15,9 +15,18 @@ vocabulary:
   budget_document: budget book   # web/config.json footer: "published budget books"
   self_reference: the city       # running text: "the city expects to spend", "the city's projections"
   division: Division             # a unit's division as "<name> Division"
+  division_suffix: " Division"    # what follows a unit's division name; empty when the book prints it as is
+  department_plural: Departments
+  unit_plural: Bureaus
+  levels: [Department, Bureau, Line item]   # the drill-down levels, widest first (JT() in web/app.js)
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
   departments_title: Departments
   departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.
+  units_title: "Spending by Bureau"          # {name}: the heading of a department's unit list
+  units_note: "Bureaus as on the city's 2027 org chart. Select one to see its line items."
+  figures_note: Every figure you can pick on the City pages is one of these.
+  years_note: "Each year shows one kind of figure: actual, projected or proposed{projections}."
+  department_figure_word: Budget
 figure_labels:                   # web/app.js LABEL
   actual: Actual
   projected: Projected

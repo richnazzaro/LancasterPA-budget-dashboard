@@ -14,9 +14,17 @@ vocabulary:
   line_item: Line item           # web/app.js JT()
   budget_document: budget book   # web/config.json County footer: "published budget books"
   self_reference: the County     # running text: "What changed across the County"
+  department_plural: Groups
+  unit_plural: Departments
+  levels: [Group, Department, Line item]    # the drill-down levels, widest first (JT() in web/app.js)
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
   departments_title: Departments by Group
   departments_note: The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.
+  units_title: "Spending by Department"      # the heading of a department's unit list
+  units_note: Departments as the County's 2026 budget book groups them. Select one to see its line items.
+  figures_note: Every figure on the County pages is one of these.
+  years_note: Each year shows the County's budget.
+  department_figure_word: Spending
 figure_labels:                   # web/app.js LABEL
   budget: Budget
   actual: Actual
