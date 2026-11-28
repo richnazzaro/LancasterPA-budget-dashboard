@@ -1,5 +1,5 @@
 ---
-name: Lancaster Budget Explorer
+name: Lancaster Budget Dashboard
 description: The city's budget book, set properly online: open ruled sections, a contents rail with the page's own outline, and money colors (paper, ink, banknote green, ledger red).
 colors:
   paper: "#fcfcfa"
@@ -106,7 +106,7 @@ components:
     padding: "2px 10px"
 ---
 
-# Design System: Lancaster Budget Explorer
+# Design System: Lancaster Budget Dashboard
 
 ## Overview
 
@@ -223,7 +223,7 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - **Theme toggle:** an outline button with a drawn 18px SVG icon (moon while light, sun while dark) and a Dark/Light word, icon only on phones.
 
 ### Funds and terms, and the page running head
-- **Running head.** Every page heading is preceded by the entity's name ("City of Lancaster", "County of Lancaster", from config.json `entities.<id>.entity.short`) in 18px Source Serif semibold sentence case, banknote green: a printed book's running head, not a tracked-caps eyebrow chip (the detector rightly calls that an AI-hero signature). The heading is described by it for screen readers. The document title is "{entity} · {page} · Lancaster Budget Explorer" on every route.
+- **Running head.** Every page heading is preceded by the entity's name ("City of Lancaster", "County of Lancaster", from config.json `entities.<id>.entity.short`) in 18px Source Serif semibold sentence case, banknote green: a printed book's running head, not a tracked-caps eyebrow chip (the detector rightly calls that an AI-hero signature). The heading is described by it for screen readers. The document title is "{entity} · {page} · Lancaster Budget Dashboard" on every route.
 - **Funds and terms** (`#/terms`, `#/county/terms`) is the book's key: a Funds section (a ruled table: fund, what pays for it in plain words, what it is; the General Fund is labelled just "General Fund", and the tax link lives in the text; stacked per fund on phones) and a Figure words section (serif term, then its meaning: Actual, Projected, Proposed, Revised, Adopted and Amended, Projection, Income, calculated, and what is not shown). The "What do these mean?" panel under the controls carries the same words (one copy, shared in code) and ends with a link into it, the status stamp is a link to its word, and About points to it.
 
 ### Budget calendar timeline (How the City budget is made)
@@ -247,6 +247,22 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 
 ### Charts (Chart.js)
 - Colors come from the tokens. Selected is green, comparison ink gray and thinner; Actual is a solid line and Projected dashed; Proposed is a hollow diamond and Revised a solid green dot joined to the last Projected point by a dashed line; the line chart's axis starts above zero and says so beneath the chart; the city's projection years (2028–2029) follow the newest year as a thin ink-gray dotted line with hollow points, continuing from the Revised point, over a quiet shaded band (`--proj-band`) labelled "Projection" at its foot, with muted year labels; in tables they are muted italic rows or columns labelled "Projection". Projections are never green (not the figure being read) and never red (tentative, not a warning), and a short muted note under the chart gives the city's assumptions; bars have 0 radius; diverging change bars are neutral deep ink; tooltips use paper with a hairline. Animation is 300ms and off under reduced motion.
+
+### Income and spending (the Overview)
+
+- One ink ramp for both bars: five steps, largest share strongest, mixed toward `--mv-rest` (near paper, never `--bg`) so the palest step stays a mark in both themes (3.8:1 light, 7.0:1 dark). Red is the only colour in the block and means the shortfall.
+- Both totals are ink. Neither side of one account is "the selected figure", so neither claims the accent; the accent on one side and the grey on the other ranks them.
+- Both bars share one axis that ends on its last labelled tick (a multiple of the 20M step). The income total is a dashed rule across both rows; the deficit is a bracket whose caption is the reserve-draw sentence, and the bar's label carries the same sentence because the bracket is decorative.
+- Segments are buttons out of the tab order, with one `role="img"` label per bar and the ledger beneath as the keyboard path — the contract a pie slice has. Hover or focus reads out name · amount · share in a chip under the pointer; a click opens the thing the segment stands for; a coarse pointer's first tap only reads, and a second tap on the same segment opens it.
+- "What it costs you" is a section with a heading, not a labelled div, so it reaches the contents rail. Every cost the product has for that figure is listed, at one link, and the cost is stated in dollars per $1,000 — "$2.00 more per $1,000 of earned income", "$0.29 more per $1,000 of assessed value" — at the block's largest type, bigger than its own heading, with the rate step as the note. A rate that lands on a resident's bill is never filed under "What changed".
+- `2027: REVISED PROPOSAL, NOT ADOPTED` is the page's status line under the `h1`, linked to its definition; the comparison year lives in the change lines, the view bar and the tab title.
+- On a phone the heading block comes before the view bar, and a ledger row keeps its change and percent on one line under the amount. The dashed income rule and the bracket are hidden there, so the sentence under the bars carries the gap in the bracket's own words; a day's phone view without it read as two bars of similar length.
+- The deck is the "What changed" sentence, not the accounting identity: what the year does to the fund, what it does to a resident's bill (the rate rise, named), and what pays for it. It is written once — the block below keeps its tiles but not its opening paragraph.
+- The view bar's comparison survives a figure change: the two halves of the pair swap rather than the comparison resetting to a default the reader never chose.
+- One vocabulary: the section, the spread's labels, the bars, the ledgers and the deck all say income and spending — the site's existing chart words — never money in / money out as well. A tax change is stated in one unit (points), with the rate step as the note under it.
+- A ledger row is the target, not the text in it: the name link's overlay covers the whole row (44px minimum), and the amount's source link sits above it so both remain reachable. The sort control sits beside the list's heading, never inside it.
+- The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; on a phone that name rides under the bar as a caption, because a 41% segment cannot hold it. Each ledger sorts by amount or by change while its swatches keep the bar's colours, and the ledgers themselves are the bars' text equivalent — they sit directly under the marks, so a separate "read as numbers" list would only print the same rows twice.
+- A folded "Other n" is re-sorted by size, so the ramp's promise (largest share strongest) holds for every segment, including the bucket.
 
 ## Do's and Don'ts
 

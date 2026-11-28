@@ -29,7 +29,7 @@ Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for
 
 | Key | Current value | What it controls |
 |---|---|---|
-| `site_title` ([L2](../web/config.json#L2)) | `Lancaster Budget Explorer` | The site name: wordmark in the header, last part of every browser tab title. |
+| `site_title` ([L2](../web/config.json#L2)) | `Lancaster Budget Dashboard` | The site name: wordmark in the header, last part of every browser tab title. |
 | `contact_email` ([L3](../web/config.json#L3)) | `budget@nazwel.net` | "Questions or corrections" in the footer and the Contact section of About. Remove the key to hide both. |
 | `default_entity` ([L5](../web/config.json#L5)) | `city` | Not read by the site today. A bare address opens the entity the visitor last chose (`localStorage` key `entity`), otherwise the City. |
 | `entities` ([L17](../web/config.json#L17)) | `city`, `county` | One block per entity, below. The City / County tabs in `index.html` link to these two ids. |
@@ -40,7 +40,7 @@ Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for
 | Key | City value | County value | What it controls |
 |---|---|---|---|
 | `label` | `City` | `County` | Not read by the site today (the tab text is in `index.html`). |
-| `title_suffix` ([L45](../web/config.json#L45)) | (none) | `: County` | Added to `site_title` for this entity (the County's wordmark and tab titles read "Lancaster Budget Explorer: County"). |
+| `title_suffix` ([L45](../web/config.json#L45)) | (none) | `: County` | Added to `site_title` for this entity (the County's wordmark and tab titles read "Lancaster Budget Dashboard: County"). |
 | `entity.name` | `City of Lancaster, PA` | `County of Lancaster, PA` | Not read by the site today. |
 | `entity.short` ([L22](../web/config.json#L22)) | `City of Lancaster` | `County of Lancaster` | The running head above every page heading, the first part of every browser tab title, the Funds and terms cross-link, and the fallback name in "Totals by Year" notes. |
 | `entity.kind` | `city` | `county` | Not read by the site today. |
@@ -65,14 +65,14 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 
 | What | Search for | Current value | Notes |
 |---|---|---|---|
-| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Explorer` | After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
+| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Dashboard` | After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
 | Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "County and City of Lancaster budget information, straight from their published materials." | After load, replaced by the entity's `description`. |
 | Light/dark support | `meta name="color-scheme"` ([L8](../web/index.html#L8)) | `light dark` | Kept in step with the theme toggle by the inline script below it and `applyTheme()`. |
 | Saved-theme script | `localStorage.getItem('theme')` ([L13](../web/index.html#L13)) | key `theme`, values `light` / `dark` | Applies the visitor's choice before the first paint. |
 | Favicon | `rel="icon"` ([L21](../web/index.html#L21)) | inline SVG: `%231d5a3a` (#1d5a3a green), `%23fcfcfa`, `%237fc99b` | Colors are URL-encoded (`%23` = `#`). |
 | Web fonts | `fonts.googleapis.com/css2` ([L24](../web/index.html#L24)) | Source Sans 3 (400–800) and Source Serif 4 (400, 600, 700) | Two copies of the link (one in `<noscript>`): change both. The names must match `--font` and `--serif` in `styles.css`. |
 | Skip link | `id="skip-link"` ([L29](../web/index.html#L29)) | "Skip to content" | |
-| Wordmark | `id="wordmark"` ([L33](../web/index.html#L33)) | "Lancaster Budget Explorer" | Replaced by `site_title` (+ `title_suffix`). |
+| Wordmark | `id="wordmark"` ([L33](../web/index.html#L33)) | "Lancaster Budget Dashboard" | Replaced by `site_title` (+ `title_suffix`). |
 | City / County tabs | `id="entity-switch"` ([L34](../web/index.html#L34)) | "City" (`#/`), "County" (`#/county/`); group label "Budget" | Their links are reset per page by `renderSwitch()` in `app.js`. |
 | Disclaimer | `id="tagline"` ([L35](../web/index.html#L35)) | "This is an independent project, not associated with the City of Lancaster." | Replaced by the entity's `tagline`. |
 | Header navigation | `id="site-nav"` ([L37](../web/index.html#L37)) | Overview · What changed · Your taxes · Home Rule and the Budget · Funds and terms · About the data (each `data-nav`: `home`, `changes`, `tax`, `calendar`, `terms`, `about`) | `applyChrome()` sets the links per entity, hides "Your taxes" (the What would you pay? page) when `tax_rates.json` did not load, and hides "Budget calendar" (the How the City budget is made page) for an entity with no `budget_calendar` block in `config.json` (the County). `onRoute()` keeps "What changed" pointing at the current fund and figure. The Reserve Fund (the County's General Fund Balance) has no header link: it is last in every Fund list, and while it is shown Overview is marked current. |
@@ -141,7 +141,9 @@ All colors live in three blocks at the top of the file; the charts read them fro
 | `--cal-deadline-fg` | `#fff` | `#0d1410` | Text on the "Deadline" label (8.2:1 / 9.5:1) | |
 | `--font` | `"Source Sans 3", ui-sans-serif, system-ui, …, sans-serif` | (same) | Body, labels, tables, controls | `Chart.defaults.font.family` in `boot()` |
 | `--serif` | `"Source Serif 4", Georgia, "Times New Roman", serif` | (same) | Headlines, big figures, deck sentence, running head, department names | |
-| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 26px wordmark on two lines and the longest rail entries on one line; measure them before narrowing it further. | |
+| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 26px wordmark (“Lancaster Budget Dashboard”, three lines at 260px) and the longest rail entries on one line; measure them before narrowing it further. | |
+| `--mv-tone` | `var(--fg)` | (follows `--fg`) | The money in/out bars' colour (`.mv-flow`). Both sides use the ink; the five-step ramp `.rv1`–`.rv5` is `--mv-tone` mixed toward `--mv-rest`. Red stays reserved for the shortfall | |
+| `--mv-rest` | `#eff0ec` | `#414a44` | What the ramp mixes toward. Deliberately not `--bg`: the palest step has to stay a mark, not a hole. `.rv5` measures 3.8:1 on light paper and 7.0:1 on dark | |
 
 Other colors outside the token blocks:
 - **Printing How the budget is made** (`Printing the budget calendar`, at the end of the file): a `@media print` `:root:has(body.calendar-page)` block repeats the light values of the main tokens, so the page prints as paper and ink even when the screen is dark. Change it with the light tokens.
@@ -276,6 +278,24 @@ City and County alike; in the header as "Your taxes" (`data-nav="tax"`). This ye
 
 CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles.css`: `.tx-find*` for Find your assessed values, `.tx-sum*` for How your taxes change (on phones the amounts drop under the name), `.tx-table` for the compact table (on phones each tax stacks into labelled rows).
 
+### The Overview: income and spending (`#/`, `#/county/`)
+
+The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](SINGLE_VIEW.md).
+
+| Function | Where | What it writes |
+|---|---|---|
+| `mergedHome()` | `function mergedHome` | Whether this render is the merged page: on for `#/` unless the address carries `?merged=0`, which serves the previous Overview unchanged. |
+| `mergedHeaderHTML()` | `function mergedHeaderHTML` | Running head, the fund name as the `h1` ("All funds" when no fund is chosen), the `2027: REVISED PROPOSAL, NOT ADOPTED` status line (linked to its definition), the INCOME / SPENDING spread with its change (income first, the order the bars and the ledgers use), the deck sentence, and the view bar. The deck is `headlineSentence()` itself, so it is written once for this page and for the What changed block (which hides its copy with `body.mv-home .wc-lede-sm`); it names the gap's source and, when `changes.json` `policy` has a `rate_to` row for the year and figure, the rate rise as the paragraph's closing sentence ("The budget also raises the earned income tax from 1.10% to 1.30%"). |
+| `mergedCostsHTML()` | `function mergedCostsHTML` | The "What it costs you" section: one row per `taxTiles()` entry — the label, the cost in the block's largest type (27px serif), the note under it — and one "Estimate what you would pay →" link for the set. The big figure is `figure()`: a percentage rate is stated as dollars per $1,000 of earned income (one point = $10), a millage as dollars per $1,000 of assessed value (one mill = $1), so both columns answer "what does this cost me" in one unit. A `<section class="panel mv-panel">`, so it reaches the contents rail. |
+| `mergedSectionHTML()` | `function mergedSectionHTML` | "Income and spending": the note, the tick scale, both bars (the largest segment names itself inside the bar), the dashed income rule, the deficit bracket and its caption, and the two ledgers — which are the bars' text equivalent, so no second list is printed. The axis runs to a multiple of the 20M tick step, so its last tick is its end. |
+| `mvBar()` | `function mvBar` | One bar: segments as `<button class="mv-seg">` carrying `data-tip`, `data-mvhref`/`data-mvsrc`/`data-mvmore`, `tabindex="-1"` and `aria-hidden` (the ledger is the keyboard path, as with a pie slice). The bar keeps one `role="img"` label listing every segment; the Out bar's label ends with the gap sentence, because the bracket is decorative. |
+| `mvRamp()`, `.rv1`–`.rv5` | `function mvRamp`, `.rv1` | The segment's ramp step by index, largest share strongest. |
+| `mvFold()` | `function mvFold(all, noun)` | The first four groups by size, the rest summed into `Other ${noun}` — `Other sources` on the income side, `Other departments` (or `groups`, County) on the spending side — with the sources kept on the entry (`other`), then re-sorted by size so a large bucket takes its own place in the ramp rather than the palest step. The count lives in the disclosure ("Show the 9 other sources"), not in the name. |
+| `mvLedgerHead()`, `mvLedger()` | `function mvLedgerHead`, `function mvLedger` | One side's list and its head: the head is an `h3` (name and count) with the Amount / Change sort beside it in its own `role="group"` named "Sort … by", so the heading does not announce the buttons; the rows carry `data-v`/`data-d` (the swatches keep the bar's colours) and each row's name link covers the whole row (`a::after` at `inset: 0`) while the amount keeps its own source link above it (`z-index: 1`); each row is swatch, name (a link), share, amount (with its source), change; the `Other n` disclosure with every folded source; the "All income" / "All spending" total row. |
+| `mountMergedFlow()` | `function mountMergedFlow` | The bar's behaviour: hover or focus reads out name · amount · share in a chip under the pointer; a click opens the department, the source's history or the `Other n` disclosure; on a coarse pointer the first tap only reads (the chip says "tap again to open") and a second tap opens. |
+
+CSS: the `.mv-*` rules under `/* The Overview: one page, money in and money out`. `--mv-tone`/`--mv-rest` are listed under Color and font tokens. On phones the page head comes before the contents and the view bar, and a ledger row keeps its change and percent on one line.
+
 ### Wording by page
 
 Each row names the function that writes the text; search for it in `web/app.js`.
@@ -285,7 +305,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | What you see | Where |
 |---|---|
 | Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3046](../web/app.js#L3046)); the name is `entity.short` in `config.json` |
-| Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Explorer") | `pageTitle` ([L65](../web/app.js#L65)) |
+| Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Dashboard") | `pageTitle` ([L65](../web/app.js#L65)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L4038](../web/app.js#L4038)) |
 | City / County tab links (each opens the same kind of page in the other entity) | `renderSwitch()` ([L4056](../web/app.js#L4056)) |
 | Status stamp ("2027: Revised proposal, not adopted"), above the controls | `statusHTML()` ([L302](../web/app.js#L302)), `STATUS` |

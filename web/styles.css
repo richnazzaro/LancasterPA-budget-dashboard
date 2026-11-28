@@ -480,10 +480,17 @@ html { scroll-padding-top: var(--pin-h, 0px); }
      and they close again. The bar is paper with an ink rule, never a box. */
   #view { display: flex; flex-direction: column; }
   .home-flow, .entity-flow { display: contents; }
-  #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 0; border-bottom-color: var(--fg); }
+  #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 0 0 8px; border-bottom-color: var(--fg); }
   #view .page-head { order: -3; }
   #view .phone-toc { order: -2; }
   #view .wc-home, #view .sec-changes, #view .sec-changes-link { order: -1; }
+  /* The merged overview: the tax section and the money in/out block belong to the verdict, above What changed. */
+  #view .mv-panel { order: -1; }
+  /* The merged Overview opens with its own title: the view bar is a control, and on a phone it sat above the
+     verdict. Head, then contents, then the bar. */
+  body.mv-home #view .page-head { order: -5; }
+  body.mv-home #view .phone-toc { order: -4; }
+  body.mv-home #view .controls { order: -3; }
   .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 12px/17px var(--font); text-align: left; cursor: pointer; }
   .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
@@ -883,7 +890,9 @@ a.src { white-space: nowrap; }
 
 /* Phone outline under the page heading */
 .phone-toc { margin: -16px 0 28px; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); }
-.phone-toc summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; }
+.phone-toc summary { cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; }
+.phone-toc summary::before { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.phone-toc[open] summary::before { transform: rotate(45deg); }
 .phone-toc ul { list-style: none; margin: 0; padding: 0 0 8px; }
 .phone-toc a { display: flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: none; font-weight: 500; }
 @media (min-width: 1100px) { .phone-toc { display: none; } }
@@ -1204,4 +1213,216 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
     --fg: #1a1d1b; --muted: #4a524d; --sel: #1d5a3a; --sel-ink: #1d5a3a; --cmp-ink: #4a524d; --rule: #1a1d1b; --link: #1d5a3a;
     --cal-deadline: #1d5a3a; --cal-deadline-fg: #fff;
   }
+}
+
+/* ---------- The merged overview (feature/single-view) ----------
+   Money in and money out on one page: the two totals as a spread, one scale for both bars, the
+   savings gap bracketed, and one ruled row for what it costs a resident. Colours are the site's
+   own tokens: green for the figure being read (money out), ink gray for the comparison (money in),
+   ledger red only for the shortfall and always with a minus. */
+.mv-spread { display: grid; grid-template-columns: minmax(0, 340px) auto minmax(0, 1fr); align-items: end; gap: 0 22px;
+  margin-top: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.mv-side { min-width: 0; }
+.mv-side.mv-right { text-align: left; }
+.mv-lbl { display: block; font: 600 11px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mv-side .mv-lbl { margin-bottom: 9px; }
+.mv-fig { display: block; font: 700 clamp(29px, 4.4vw, 45px)/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
+.mv-fig a { color: inherit; text-decoration: none; }
+.mv-fig a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mv-fig .calc-tag { font-size: 11px; vertical-align: 8px; letter-spacing: .04em; }
+/* both totals in ink: neither side is "the selected figure", so neither claims the accent. */
+.mv-delta { display: block; margin-top: 8px; font: 500 14px/1.3 var(--font); color: var(--muted); }
+.mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
+.mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--font); color: var(--muted); }
+.mv-axis { width: 1px; height: 56px; background: var(--fg); opacity: .3; align-self: center; }
+.mv-deck { font-family: var(--serif); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.4; max-width: 74ch;
+  margin-top: 15px; text-wrap: pretty; }
+.mv-gap { color: var(--red); white-space: nowrap; }
+.mv-gap.mv-cover { color: var(--fg); }
+.mv-why { color: var(--muted); }
+/* One tax per line: the name in bold, then its change and note inline — reads as a sentence, not a list.
+   The step itself is the largest type in the block; the note under it explains in words. */
+.mv-taxes { margin: 0 0 14px; max-width: 74ch; }
+.mv-taxes > div { margin: 0 0 12px; }
+.mv-taxes dt { display: block; font: 600 11.5px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.mv-taxes dd { display: block; margin: 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.mv-taxes dd b { display: block; margin: 0 0 3px; font: 700 clamp(21px, 2vw, 27px)/1.15 var(--serif);
+  letter-spacing: -0.015em; color: var(--fg); text-wrap: balance; }
+.mv-taxes .mv-why { color: var(--muted); }
+/* a.src is nowrap site-wide so amounts never split; inside this sentence the link is prose and must wrap,
+   or a long source label pushes the page 45px wide at 320. */
+.mv-taxes a.src { white-space: normal; }
+.mv-go { display: inline-block; margin-top: 3px; }
+
+.mv-flow { margin-top: 22px; }
+.mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--font); }
+.mv-scale { position: relative; height: 16px; }
+.mv-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.mv-scale span[data-first] { transform: none; }
+.mv-bars { position: relative; padding-bottom: 46px; }
+.mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
+.mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+.mv-barwrap { position: relative; height: 44px; }
+/* --mv-tone is the bar's colour. Both sides use the ink: a green out and a grey in ranked the two halves
+   of one account and contradicted the site's own fund chart, which colours income green. Set one of these
+   to var(--sel) to bring a green side back. */
+.mv-flow { --mv-tone: var(--fg); }
+.mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
+.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0;
+  border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
+/* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
+   meant counting swatches from memory. */
+.mv-lbin { display: block; font: 600 11.5px/1 var(--font); color: var(--bg); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; }
+.mv-barcap { display: none; }
+.mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
+.mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
+.mv-seg:focus { outline: none; }
+/* The value chip, in the page's ink so it reads like a stamp rather than a browser tooltip. */
+.mv-tip { position: absolute; z-index: 6; pointer-events: none; background: var(--fg); color: var(--bg);
+  font: 600 11.5px/1.4 var(--font); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
+.mv-amt { text-align: right; font: 600 16.5px/1 var(--font); padding-left: 14px; white-space: nowrap; }
+.mv-out-row .mv-amt { color: var(--fg); }
+.mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
+.mv-bracket { position: absolute; bottom: 26px; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
+/* The caption labels the bracket, so it hangs from the bracket's right end — under the bar's end, in the
+   reader's eye — rather than floating to the left of it with a gap. */
+.mv-cap { position: absolute; right: 0; top: 13px; white-space: nowrap;
+  font: 700 12.5px/1.3 var(--font); color: var(--red); }
+.mv-gapnote { display: none; }
+
+.mv-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 26px; }
+.mv-led { display: flex; flex-direction: column; }
+.mv-lhead { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.mv-lh { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 600 11.5px/1 var(--font);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mv-lh b { color: var(--fg); font-weight: 700; }
+.mv-sort { margin-left: auto; }
+/* Sort: the same rows, ordered by size or by change. The swatches keep the bar's order, so a re-sorted
+   list still maps onto the bar by colour. */
+.mv-sort { display: flex; align-items: center; gap: 2px; }
+.mv-sortb { min-height: 32px; padding: 0 8px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  font: 600 11px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.mv-sortb:hover { color: var(--fg); }
+.mv-sortb[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+@media (max-width: 767px) {
+  .mv-sort { display: none; }   /* five rows on a phone; the bar and the chip carry the values */
+}
+.mv-ledger { list-style: none; margin: 0; padding: 0; }
+.mv-lrow { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
+  min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.mv-sw { width: 11px; height: 11px; transform: translateY(1px); }
+.mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+/* The whole row is the target — the whole 66px row, not a 21px text run inside it. The amount keeps its own
+   source link by sitting above the row's overlay, so nothing is covered. */
+.mv-nm a { color: var(--fg); }
+.mv-nm a::after { content: ""; position: absolute; inset: 0; }
+.mv-nm a:hover { color: var(--sel); }
+/* The link's box is the name; the target is the row. Ring the row, or a keyboard reader sees an outline round
+   five words with no idea which row it belongs to. */
+.mv-nm a:focus-visible { outline: none; }
+.mv-nm a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 2px; }
+.mv-sh { color: var(--muted); font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
+.mv-v { position: relative; z-index: 1; text-align: right; font: 600 15px/1.35 var(--font); white-space: nowrap; }
+.mv-d { text-align: right; font: 500 12.5px/1.35 var(--font); color: var(--muted); white-space: nowrap; }
+.mv-cmp { color: var(--muted); }
+.mv-all { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; margin-top: auto;
+  border-top: 1px solid var(--fg); font: 700 14px/1.3 var(--font); }
+.mv-more { list-style: none; border-bottom: 1px solid var(--border); }
+.mv-more summary { cursor: pointer; padding: 10px 0; font-size: 13.5px; color: var(--sel); }
+.mv-more ul { list-style: none; margin: 0 0 2px; padding: 0; }
+.mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: 22px; }
+.mv-more .mv-sub:last-child { border-bottom: 0; }
+
+/* The site runs its panel notes the full column (~140 characters a line); at 15px that is past the
+   point where the eye finds the next line. This one holds a reading measure. */
+.mv-note { max-width: 66ch; }
+
+/* Landscape phones: the pinned bar is 15% of a 390px-tall viewport, so it holds one line there. */
+@media (max-height: 480px) {
+  .controls-compact-vals { -webkit-line-clamp: 1; }
+}
+
+/* A thumb needs a taller row than a mouse: 44px, and the first tap only reads. */
+@media (hover: none), (pointer: coarse) {
+  .mv-barwrap, .mv-bar { height: 44px; }
+  .mv-sortb { min-height: 44px; }
+}
+
+/* ---- The merged page's own chrome --------------------------------------------------------------
+   The controls start collapsed, as they already do on phones: one line naming the view, opened by tap.
+   With no Show switch there are three fields, and pinning 200px of them over the page while reading is
+   too much. The stamp that says which figure this is sits beside the heading instead. */
+body.mv-home .controls { padding: 6px 0; }
+body.mv-home .controls-compact { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px;
+  width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
+  font: 600 13.5px/18px var(--font); letter-spacing: .01em; text-align: left; cursor: pointer; }
+/* It is the one control that changes the view, so it says so on hover: ink goes green, the values underline,
+   the chevron follows. */
+body.mv-home .controls-compact:hover .controls-compact-vals { color: var(--sel); text-decoration: underline; text-underline-offset: 3px; }
+body.mv-home .controls-compact:hover .controls-compact-cue { color: var(--sel); }
+body.mv-home .controls-compact:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+body.mv-home .controls-compact-vals { min-width: 0; }
+body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 7px;
+  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
+body.mv-home .controls-body { display: none; }
+body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
+/* The collapsed bar is part of the verdict, not a new section: 18px under the deck, not the page head's 40. */
+body.mv-home .mv-head { margin-bottom: 18px; }
+/* The stamp is the page's status line, the way a document states its own standing under its title. It
+   carries the year itself, so it replaces the subhead rather than sitting beside it. */
+body.mv-home .mv-status { margin: 12px 0 0; }
+/* The verdict and the What changed block's opening paragraph are one sentence, written once: it is the page's
+   deck now, so the block below does not print it again. */
+body.mv-home .wc-lede-sm { display: none; }
+body.mv-home .mv-status .status { font-size: 11px; }
+
+/* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
+   a 14px capital label, so the jump visibly arrives somewhere. */
+body.mv-home #view .panel-title { font-family: var(--serif); font-size: 23px; line-height: 1.24; font-weight: 600;
+  letter-spacing: -0.005em; text-transform: none; margin: 0 0 12px; }
+
+/* One ink ramp, largest share darkest (lightest in a dark theme): the bar is a composition, and the two
+   bars are two halves of one account, so the ink ranks them rather than the hue. The tints mix toward a
+   neutral a step off the page, not toward the page itself — mixed to the page, the smallest segment
+   faded into the background in dark mode and the bar looked as if it stopped early. */
+.mv-flow { --mv-rest: #eff0ec; }
+html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .mv-flow { --mv-rest: #414a44; } }
+.rv1 { background: var(--mv-tone); }
+.rv2 { background: color-mix(in srgb, var(--mv-tone) 86%, var(--mv-rest)); }
+.rv3 { background: color-mix(in srgb, var(--mv-tone) 72%, var(--mv-rest)); }
+.rv4 { background: color-mix(in srgb, var(--mv-tone) 60%, var(--mv-rest)); }
+.rv5 { background: color-mix(in srgb, var(--mv-tone) 52%, var(--mv-rest)); }
+
+@media (max-width: 900px) {
+  .mv-spread { grid-template-columns: 1fr; gap: 0; }
+  .mv-side.mv-right { text-align: left; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+  .mv-axis { display: none; }
+  .mv-ledgers { grid-template-columns: 1fr; }
+  .mv-led + .mv-led { margin-top: 30px; }
+  .mv-ticks, .mv-row { grid-template-columns: 64px minmax(0,1fr) 92px; }
+  .mv-scale span:nth-child(even) { display: none; }
+  .mv-barwrap, .mv-bar { height: 36px; }
+  .mv-who { font-size: 11px; letter-spacing: .04em; }
+  /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
+     a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
+  .mv-barwrap { height: auto; }
+  .mv-lbin { display: none; }
+  .mv-barcap { display: block; margin: 5px 0 0; font: 600 10.5px/1.2 var(--font); color: var(--muted); }
+  .mv-rule, .mv-bracket { display: none; }
+  .mv-bars { padding-bottom: 0; }
+  .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);
+    font: 700 12.5px/1.3 var(--font); color: var(--red); }
+  .mv-row .mv-amt { font-size: 14px; padding-left: 8px; }
+  .mv-lrow { grid-template-columns: 12px minmax(0,1fr) auto; }
+  .mv-d { grid-column: 2 / 4; text-align: right; white-space: nowrap; }
+  /* the site stacks a percent under its value in tables; in a 12.5px ledger delta that costs a whole line */
+  .mv-d .pct { display: inline; }
+  .mv-deck { max-width: none; }
 }
