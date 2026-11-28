@@ -1235,7 +1235,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
 .mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--font); color: var(--muted); }
 .mv-axis { width: 1px; height: 56px; background: var(--fg); opacity: .3; align-self: center; }
-.mv-deck { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.32; max-width: 52ch;
+.mv-deck { font-family: var(--serif); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.4; max-width: 58ch;
   margin-top: 15px; text-wrap: pretty; }
 .mv-gap { color: var(--red); white-space: nowrap; }
 .mv-gap.mv-cover { color: var(--fg); }
@@ -1378,6 +1378,9 @@ body.mv-home .mv-head { margin-bottom: 18px; }
 /* The stamp is the page's status line, the way a document states its own standing under its title. It
    carries the year itself, so it replaces the subhead rather than sitting beside it. */
 body.mv-home .mv-status { margin: 12px 0 0; }
+/* The verdict and the What changed block's opening paragraph are one sentence, written once: it is the page's
+   deck now, so the block below does not print it again. */
+body.mv-home .wc-lede-sm { display: none; }
 body.mv-home .mv-status .status { font-size: 11px; }
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as

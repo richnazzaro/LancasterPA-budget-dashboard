@@ -1403,18 +1403,15 @@
     const dIn = incCmp ? inc.v - incCmp.v : null, pIn = incCmp && incCmp.v ? pctOf(dIn, incCmp.v) : null;
     const cmpLbl = S.c ? esc(seriesLabel(S.c)) : '';
     const gap = out.v - inc.v;
-    const gf = D.funds.indexOf(DEFAULT_FUND);
-    const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
-    const P = draw ? drawParts(k, draw.v) : null;
-    const tail = gap > 0
-      ? (P ? ` The gap comes out of savings: ${srcDoc(millions(P.dc.v), P.dc.d, P.dc.p)} of it from dedicated data center revenue, the rest from the fund balance.`
-        : (draw ? ` The gap comes out of the reserve: ${src(millions(draw.v), k, draw.d, draw.p)}.` : '')) // no draw lines: the book does not print where it comes from, so say nothing
-      : '';
     const delta = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
-    // The rate rise the tax rows carry, said once in the verdict as well: the page's most consequential
-    // fact should not live only in a sub-row. Same source taxTiles() reads (changes.json `policy`).
-    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === S.y && x.figure === S.m && x.rate_to != null);
-    const rateRise = pol && Number.isFinite(+pol.rate_from) ? ` It also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.` : '';
+    // The verdict is the sentence the What changed block opens with, moved up: what the year does to the fund,
+    // what it costs a resident, and what pays for it. headlineSentence() writes it once, so the block below no
+    // longer prints it (body.mv-home hides .wc-lede-sm). A government with no changes.json keeps the plain
+    // identity, so nothing here assumes one.
+    const cChg = changeCmp();
+    const scChg = cChg ? cChg.scopes[scopeName()] : null;
+    const deck = (cChg && scChg && headlineSentence(cChg, scChg))
+      || `Income minus spending: ${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}. ${gap > 0 ? 'It spends more than it takes in.' : 'It takes in more than it spends.'}`;
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
     // describing its own layout. The year and the comparison sit under it, the stamp beside.
@@ -1425,7 +1422,7 @@
         <div class="mv-axis" aria-hidden="true"></div>
         <div class="mv-side mv-right"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} income` })}</b>${delta(dIn, pIn)}</div>
       </div>
-      <p class="mv-deck">Income minus spending: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${rateRise}${tail}` : `It takes in more than it spends.${rateRise}`}</p>
+      <p class="mv-deck">${deck}</p>
       ${gapNotes(notes)}</header>`;
   }
 
@@ -2706,6 +2703,11 @@
     const t = wcTotal(c.to, 'expense'), f = wcTotal(c.from, 'expense'), d = vOf(t) - vOf(f), p = vOf(f) ? Math.abs(d / vOf(f)) * 100 : null;
     let s = `${toSubject(c, t, fundWords())}, `
       + (d === 0 ? `the same as ${fromPhrase(c)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than ${fromPhrase(c)}.`);
+    // What the year does to a resident's bill belongs in the same breath as what it spends: a rate rise is a
+    // cost, not a change in composition, and it is the fact the page exists to answer.
+    const pk = parseKey(c.to);
+    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === pk.y && x.figure === pk.m && x.rate_to != null);
+    if (pol && Number.isFinite(+pol.rate_from)) s += ` It also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.`;
     if (S.f) {
       const ins = shiftsFor(c, S.f).filter((x) => x.to_fund === S.f && x.to?.values);
       const amt = ins.reduce((a, x) => a + vOf(x.to.values[c.to]), 0);
