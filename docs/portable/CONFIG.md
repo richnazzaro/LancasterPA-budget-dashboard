@@ -119,6 +119,9 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
+| `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
+| `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
+| `features.elected_units` | one of: `auto`, `on`, `off` | no | Units that are elected offices (the org data marks them). auto = shown when at least one unit is marked. | `auto` |
 | `features.reserve` | one of: `auto`, `on`, `off` | yes | The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off. | `auto` |
 | `features.staffing` | one of: `auto`, `on`, `off` | yes | Staff sections: budgeted positions from the books' staffing schedules. auto, on or off. | `auto` |
 | `features.actuals` | one of: `auto`, `on`, `off` | yes | Audited actual figures from annual financial reports, shown beside the budget. auto, on or off. | `off` |
@@ -137,6 +140,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `vocabulary.category` | text | no | The word for a spending category (salaries, benefits, operating...). | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the government's budget document is called in running text. | `budget book` |
+| `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
+| `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | group of fields | yes | Reader-facing text about this government used around the site. |  |
 | `text.switch_label` | text | yes | The government's label in the City / County / School switch. | `City` |
 | `text.title_suffix` | text | no | Added to the site title in the browser tab when this government is shown. Leave out for none. | `: County` |
@@ -178,6 +183,14 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `vocabulary.category` | text | no | The word for a spending category. | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the budget document is called in running text. | `budget book` |
+| `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
+| `vocabulary.self_possessive` | text | no | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
+| `vocabulary.department_plural` | text | no | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
+| `vocabulary.unit_plural` | text | no | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
+| `vocabulary.levels` | list of text | no | The drill-down levels, widest first, for breadcrumbs and buttons: department, unit, line item. | `["Department", "Bureau", "Line item"]` |
+| `vocabulary.division_suffix` | text | no | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
+| `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
+| `text` | map of name → text | no | Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one. | `{"departments_title": "Departments"}` |
 | `figure_labels` | map of name → text | yes | Default label for each figure name (stored name -&gt; label shown). | `{"proposed": "Proposed", "revised": "Revised"}` |
 
 ## `governments/<id>/books/<book>.yaml`

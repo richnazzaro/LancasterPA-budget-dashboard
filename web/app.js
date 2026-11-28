@@ -585,7 +585,7 @@
     const hasProj = has('projection');
     const head = bare ? '' : `<h2 class="panel-title" id="tr-t">${esc(title)}</h2>`;
     const inner = `${head}
-      <p class="panel-note${bare ? ' panel-note-left' : ''}">${kindWordPlain()}${S.f ? ' · ' + esc(fn(S.f)) : ''}. ${isCounty() ? 'Each year shows the County\'s budget.' : 'Each year shows one kind of figure: actual, projected or proposed' + (hasProj ? ', then the city\'s projections' : '') + '.'}</p>
+      <p class="panel-note${bare ? ' panel-note-left' : ''}">${kindWordPlain()}${S.f ? ' · ' + esc(fn(S.f)) : ''}. ${SENT('years_note').replace('{projections}', hasProj ? ', then the city\'s projections' : '')}</p>
       <ul class="trend-legend" aria-hidden="true">${legend}</ul>${revision}
       <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="Totals by year, ${pts[0].y} to ${pts[pts.length - 1].y}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised.${hasProj ? ' Dotted gray line with hollow points, on a shaded band: the city\'s projections.' : ''} The table below has the values."></canvas></div>
       <p class="trend-axis" id="trend-axis"></p>${spikeNotes(scope, S.k)}${projectionNote(scope, pts)}
@@ -771,7 +771,7 @@
   function taxTiles(k) {
     if (S.f && S.f !== DEFAULT_FUND) return [];
     const { y, m } = parseKey(k), lbl = esc(seriesLabel(k)), out = [];
-    if (isCounty()) {
+    if (has('context_facts')) {
       const now = D.context && y === D.context.year ? ctxFact(`millage_${y}`) : null, was = now ? ctxFact(`millage_${y - 1}`) : null;
       if (now && was) {
         const mills = (n) => `${n.toFixed(3)} mills`;
@@ -843,7 +843,7 @@
     // The income lines that changed most against the comparison
     if (S.c && series(S.c)) {
       const by = new Map();
-      const add = (r, side) => { const g = by.get(r.code) || { name: r.name, where: isCounty() ? D.departments[r.dept] : O.units[r.unit].name, sel: null, cmp: null }; if (!g[side]) g[side] = { v: 0, d: r.d, p: r.p }; g[side].v += r.v; by.set(r.code, g); };
+      const add = (r, side) => { const g = by.get(r.code) || { name: r.name, where: r.unit != null ? O.units[r.unit].name : D.departments[r.dept], sel: null, cmp: null }; if (!g[side]) g[side] = { v: 0, d: r.d, p: r.p }; g[side].v += r.v; by.set(r.code, g); };
       cur.forEach((r) => add(r, 'sel'));
       rows(S.c).filter(inScope).forEach((r) => add(r, 'cmp'));
       const moves = [...by.values()].map((g) => ({ ...g, dv: (g.sel?.v || 0) - (g.cmp?.v || 0) })).filter((g) => Math.round(g.dv) !== 0)
@@ -880,7 +880,7 @@
     if (/Presentation\.pdf$/.test(f)) return `${D.context?.year || ''} budget presentation`.trim();
     return r ? `budget resolution (${r.resolution})` : a ? `${a[1]} audited annual report` : docLabel(d);
   };
-  const srcDoc = (text, d, p) => `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="${isCounty() ? `View in the ${esc(docTitle(d))}` : 'View in budget book'}" aria-label="${esc(text)}: open source page in the ${esc(docTitle(d))}">${text}</a>`;
+  const srcDoc = (text, d, p) => `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in the ${esc(docTitle(d))}" aria-label="${esc(text)}: open source page in the ${esc(docTitle(d))}">${text}</a>`;
   const RES_STATUS = { actual: 'Actual year-end balance', projected: 'Projected year-end balance', proposed: 'Proposed, not adopted', revised: 'Revised proposal, not adopted' };
   function resChange(e) {
     let base = null, from = '';
@@ -2145,7 +2145,7 @@
       if (items.length > 1) {
         bureauPie = items.map((i) => ({ label: i.name, v: i.sel?.v || 0, href: i.href }));
         bureauPieHTML = sidePieHTML('pie-bureau', `Share of ${name} ${seriesLabel(k)} ${S.k === 'revenue' ? 'income' : 'spending'} by ${V('unit').toLowerCase()}`, bureauPie);
-        const note = (isCounty() ? 'Departments as the County\'s 2026 budget book groups them. Select one to see its line items.' : 'Bureaus as on the city\'s 2027 org chart. Select one to see its line items.')
+        const note = SENT('units_note')
           + (hasWide ? ` “${unitLabel(ids.find((u) => O.units[u].kind === 'department-wide'))}” collects budget groups that are not a bureau.` : '');
         bureauList = `<section class="bureau-list" id="sec-bureaus" tabindex="-1" aria-labelledby="bl-t"><h2 class="list-title" id="bl-t">${S.k === 'revenue' ? 'Income by' : 'Spending by'} ${V('unit')}</h2><p class="hint hint-top">${esc(note)} Amounts open the source page in the budget book.</p>
           ${bureauPieHTML ? '<div class="with-pie">' : ''}<ul class="cards" aria-labelledby="bl-t">${cardList(items, { total: totalOf(selRows, k).v, k, shareOf: `${name} ${S.k === 'revenue' ? 'revenue' : 'spending'}`, level: 3, notes: cardNotes, keys: !!bureauPieHTML })}</ul>${bureauPieHTML ? `${bureauPieHTML}</div>` : ''}${gapNotes(cardNotes)}</section>`;
@@ -2222,7 +2222,7 @@
      nearest other figure. The County keeps its precomputed comparisons only. */
   function changeCmp() {
     if (!CH) return null;
-    if (isCounty()) {
+    if (!has('changes_any_pair')) {
       const to = key(D.newest_year, S.m);
       let id = `${to}~${S.c}`;
       if (!CH.comparisons[id]) id = Object.keys(CH.comparisons).find((x) => x.startsWith(`${to}~`)) || CH.default;
@@ -3505,7 +3505,7 @@
         <div class="table-scroll"><table class="table terms-table"><thead><tr><th scope="col">Fund</th><th scope="col">Paid for by</th><th scope="col">What it is</th></tr></thead><tbody>${fundRows}</tbody></table></div>
         ${bal ? termDl([bal], ' terms-after') : ''}</section>
       <section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
-        <p class="hint" style="margin-top:0">${isCounty() ? 'Every figure on the County pages is one of these.' : 'Every figure you can pick on the City pages is one of these.'} The figure in view is named in the stamp above the controls.</p>
+        <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>
       <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="#/${routeOf(o)}terms">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };

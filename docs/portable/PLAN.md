@@ -15,7 +15,7 @@
 | 0 Contracts | Built; **PR #22 open, not merged** | 442d37a | Owner runs the Phase 0 owner check and merges PR #22 |
 | 1 City into its folder | Built (1.3 finished; staffing long form moved to Phase 4); re-verified by Hermes; **owner check pending** | `1b9c5e4` (local `feature/portable-phase1`) | Owner runs the Phase 1 owner check; PR after PR #22 merges |
 | 2 County into its folder | Built (2.1–2.7), re-verified by Hermes; **owner check pending** | local `feature/portable-phase2` | Owner runs the Phase 2 owner check; push + PR |
-| 3 Website reads the manifest | Not started | — | — |
+| 3 Website reads the manifest | 3A.1–3A.2 built (pixel-identical); 3A.3 prose left; owner check pending | local `feature/portable-phase3a` | Finish 3A.3 (text out of app.js), owner check, PR; then 3B path addresses |
 | 4 Read / Detect / Review tools | Not started | — | — |
 | 5 Pilot: School District of Lancaster (owner runs it) | Not started | — | — |
 | 6 Docs and hand-over | Not started | — | — |
@@ -35,6 +35,13 @@
 - **Known:** five committed `validation_*.csv` files (2022, 2023, 2024, 2025, 2026 books) differ from a fresh run in staffing-sum float noise (e.g. 11.399999999999999 vs 11.4); no pass/fail flag changes.
 - **Known:** the order of two notes in `positions.json` (`pairs.2023~2022.artifacts` 19 and 20, orgs 1861000/1862000) follows `PYTHONHASHSEED`, with the old and the new code alike (seeds 0–1 one order, 2–3 the other). Parity compares lists in order, so a rebuild can report this file as different; fix the sort in Phase 2 (it is a build bug, not a data change). The same fresh-vs-committed drift happens with the unmodified code at `442d37a`, so it predates this phase; the committed files are left as they are.
 - **Docs:** README, PIPELINE, REFERENCE, SITE and REBUILD paths updated; `docs/portable/CONFIG.md` regenerated.
+
+**Phase 3A (2026-11-28, Hermes; delegates interrupted twice):** branch `feature/portable-phase3a`, worktree `Lancaster Dashboard - portable-p3`, from `a7e1ae2`.
+- **Visual gate:** `scratch/phase3/shots.py` photographs 21 routes × 1440/375 × light/dark (84 images) in Edge headless, with Google Fonts blocked and reduced motion forced, so runs repeat exactly (three runs of main: 0 differences). The baseline `scratch/phase3/base1` is read-only; every sub-step must keep 84/84 identical.
+- **3A.1** (`dc3b529`): `scripts/manifest.py` writes `web/data/manifest.json` from `site.yaml`, `kinds/` and `governments/<id>/` (names, text, vocabulary, figure measures, funds with roles, paths, resolved features); `markdown_lite.py` converts the content Markdown subset; `web/config.json` deleted; `index.html` holds no site name, tagline or switch.
+- **3A.2** (`cde4421`, `517f4d2`, and the changes-page commit): `app.js` gains `V()` (a government's words), `SENT()` (its sentences), `has()` (resolved features), `primFund()`/`isPrim()` (main fund by role). 43 of 52 government branches and all 10 fund-name code sites now read those. New kind vocabulary (`department_plural`, `unit_plural`, `levels`, `division_suffix`, `self_possessive`) and sentences (`units_title`, `units_note`, `figures_note`, `years_note`, `department_figure_word`); three data-derived features: `reserve_curve`, `changes_any_pair`, `elected_units`.
+- **Verified after each step:** screenshots 84/84 identical; `build --all`; `check --all` (2 governments passed); `validate_config` 46 files; `web/data` equal to `a7e1ae2` apart from the new manifest; `node --check`.
+- **3A.3 left:** `FUND_INFO`, `CHARTER_PAGE`/`OLD_RULES_PAGE` and the calendar steps, `TAX_WHO`, the County About page, the terms-page prose (the last 9 `isCounty()` sites), the data-centre wording and the hardcoded years. Then `check_portable --strict` on `web/` and refreshed `REFERENCE.md`/`SITE.md`.
 
 **Phase 2 (2026-11-28, Opus delegate):** branch `feature/portable-phase2` from `27fef76`, worktree `Lancaster Dashboard - portable-p2`. Steps 2.1–2.7 of the brief are done (the brief's numbering: 2.3 literals, 2.4 one build/check, 2.5 PDFs, 2.6 positions order, 2.7 workflow).
 
