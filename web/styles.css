@@ -1320,10 +1320,12 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-nm a { color: var(--fg); }
 .mv-nm a::after { content: ""; position: absolute; inset: 0; }
 .mv-nm a:hover { color: var(--sel); }
-.mv-v { position: relative; z-index: 1; }
-.mv-nm a:hover { color: var(--sel); }
+/* The link's box is the name; the target is the row. Ring the row, or a keyboard reader sees an outline round
+   five words with no idea which row it belongs to. */
+.mv-nm a:focus-visible { outline: none; }
+.mv-nm a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 2px; }
 .mv-sh { color: var(--muted); font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
-.mv-v { text-align: right; font: 600 15px/1.35 var(--font); white-space: nowrap; }
+.mv-v { position: relative; z-index: 1; text-align: right; font: 600 15px/1.35 var(--font); white-space: nowrap; }
 .mv-d { text-align: right; font: 500 12.5px/1.35 var(--font); color: var(--muted); white-space: nowrap; }
 .mv-cmp { color: var(--muted); }
 .mv-all { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; margin-top: auto;

@@ -1417,9 +1417,9 @@
     return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>
       <p class="mv-status">${statusHTML()}</p>
       <div class="mv-spread">
-        <div class="mv-side"><span class="mv-lbl">Spending</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} spending` })}</b>${delta(dOut, pOut)}</div>
+        <div class="mv-side"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} income` })}</b>${delta(dIn, pIn)}</div>
         <div class="mv-axis" aria-hidden="true"></div>
-        <div class="mv-side mv-right"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} income` })}</b>${delta(dIn, pIn)}</div>
+        <div class="mv-side mv-right"><span class="mv-lbl">Spending</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} spending` })}</b>${delta(dOut, pOut)}</div>
       </div>
       <p class="mv-deck">${deck}</p>
       ${gapNotes(notes)}</header>`;
