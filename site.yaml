@@ -1,6 +1,7 @@
 # Settings for the whole site. Schema: schemas/site.schema.json.
-# Phase 0: nothing reads this file yet except scripts/validate_config.py; the website still reads web/config.json.
-title: Lancaster Budget Explorer                 # web/config.json site_title
+# scripts/manifest.py turns this file into web/data/manifest.json, which the website reads (Phase 3A);
+# scripts/validate_config.py checks it against schemas/site.schema.json.
+title: Lancaster Budget Explorer                 # the site's name: header, browser tab, About page
 contact_email: budget@nazwel.net                 # web/config.json contact_email
 repository: https://github.com/richnazzaro/LancasterPA-budget-dashboard   # web/config.json project_repository
 default_government: lancaster-city               # PLAN.md "Opening view": / always opens the City (web/config.json default_entity: city)
