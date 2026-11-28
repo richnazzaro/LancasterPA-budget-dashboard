@@ -1235,7 +1235,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
 .mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--font); color: var(--muted); }
 .mv-axis { width: 1px; height: 56px; background: var(--fg); opacity: .3; align-self: center; }
-.mv-deck { font-family: var(--serif); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.4; max-width: 58ch;
+.mv-deck { font-family: var(--serif); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.4; max-width: 74ch;
   margin-top: 15px; text-wrap: pretty; }
 .mv-gap { color: var(--red); white-space: nowrap; }
 .mv-gap.mv-cover { color: var(--fg); }
