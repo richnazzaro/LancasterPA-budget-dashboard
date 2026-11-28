@@ -1325,8 +1325,10 @@ body.mv-home .controls-body { display: none; }
 body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
 /* The collapsed bar is part of the verdict, not a new section: 18px under the deck, not the page head's 40. */
 body.mv-home .mv-head { margin-bottom: 18px; }
-body.mv-home .mv-head-meta { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px 16px; flex-wrap: wrap; }
-body.mv-home .mv-status { margin: 0; }
+/* The stamp is the page's status line, the way a document states its own standing under its title. It
+   carries the year itself, so it replaces the subhead rather than sitting beside it. */
+body.mv-home .mv-status { margin: 12px 0 0; }
+body.mv-home .mv-status .status { font-size: 11px; }
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
    a 14px capital label, so the jump visibly arrives somewhere. */
@@ -1334,12 +1336,17 @@ body.mv-home #view .panel-title { font-family: var(--serif); font-size: 23px; li
   letter-spacing: -0.005em; text-transform: none; margin: 0 0 12px; }
 
 /* One ink ramp, largest share darkest (lightest in a dark theme): the bar is a composition, and the two
-   bars are two halves of one account, so the ink ranks them rather than the hue. */
+   bars are two halves of one account, so the ink ranks them rather than the hue. The tints mix toward a
+   neutral a step off the page, not toward the page itself — mixed to the page, the smallest segment
+   faded into the background in dark mode and the bar looked as if it stopped early. */
+.mv-flow { --mv-rest: #eff0ec; }
+html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .mv-flow { --mv-rest: #414a44; } }
 .rv1 { background: var(--mv-tone); }
-.rv2 { background: color-mix(in srgb, var(--mv-tone) 82%, var(--bg)); }
-.rv3 { background: color-mix(in srgb, var(--mv-tone) 66%, var(--bg)); }
-.rv4 { background: color-mix(in srgb, var(--mv-tone) 50%, var(--bg)); }
-.rv5 { background: color-mix(in srgb, var(--mv-tone) 38%, var(--bg)); }
+.rv2 { background: color-mix(in srgb, var(--mv-tone) 82%, var(--mv-rest)); }
+.rv3 { background: color-mix(in srgb, var(--mv-tone) 66%, var(--mv-rest)); }
+.rv4 { background: color-mix(in srgb, var(--mv-tone) 50%, var(--mv-rest)); }
+.rv5 { background: color-mix(in srgb, var(--mv-tone) 38%, var(--mv-rest)); }
 
 @media (max-width: 900px) {
   .mv-spread { grid-template-columns: 1fr; gap: 0; }

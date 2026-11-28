@@ -1383,7 +1383,7 @@
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
     // describing its own layout. The year and the comparison sit under it, the stamp beside.
     return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>
-      <div class="mv-head-meta"><p class="mv-subhead">${esc(seriesLabel(k))}${S.c ? ` compared with ${esc(seriesLabel(S.c))}` : ''}</p><p class="mv-status">${statusHTML()}</p></div>
+      <p class="mv-status">${statusHTML()}</p>
       <div class="mv-spread">
         <div class="mv-side"><span class="mv-lbl">Money out</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} money out` })}</b>${delta(dOut, pOut)}</div>
         <div class="mv-axis" aria-hidden="true"></div>
