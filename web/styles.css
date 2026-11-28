@@ -1234,7 +1234,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-gap.mv-cover { color: var(--fg); }
 .mv-costs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; margin-top: 22px;
   padding-top: 14px; border-top: 3px double var(--rule); }
-.mv-costs-body { font-size: 15.5px; line-height: 1.5; max-width: 64ch; }
+.mv-costs-body { font-size: 15.5px; line-height: 1.5; max-width: 78ch; }
 .mv-why { color: var(--muted); }
 /* One tax per line: the name in bold, then its change and note inline — reads as a sentence, not a list. */
 .mv-taxes { margin: 0; }
@@ -1307,18 +1307,23 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    With no Show switch there are three fields, and pinning 200px of them over the page while reading is
    too much. The stamp that says which figure this is sits beside the heading instead. */
 body.mv-home .controls { padding: 6px 0; }
-body.mv-home .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+body.mv-home .controls-compact { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px;
   width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
-  font: 600 12.5px/17px var(--sans); letter-spacing: .02em; text-align: left; cursor: pointer; }
-body.mv-home .controls-compact-vals { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 6px;
-  color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  font: 600 13.5px/18px var(--sans); letter-spacing: .01em; text-align: left; cursor: pointer; }
+/* It is the one control that changes the view, so it says so on hover: ink goes green, the values underline,
+   the chevron follows. */
+body.mv-home .controls-compact:hover .controls-compact-vals { color: var(--sel); text-decoration: underline; text-underline-offset: 3px; }
+body.mv-home .controls-compact:hover .controls-compact-cue { color: var(--sel); }
+body.mv-home .controls-compact:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+body.mv-home .controls-compact-vals { min-width: 0; }
+body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 7px;
+  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
 body.mv-home .controls-body { display: none; }
 body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
-body.mv-home .mv-head-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+body.mv-home .mv-head-meta { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px 16px; flex-wrap: wrap; }
 body.mv-home .mv-status { margin: 0; }
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as

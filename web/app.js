@@ -1402,7 +1402,11 @@
     // The tile's figure is markup (an arrow span, a percent span); inline it as plain text so the line
     // cannot break between the number and its full stop.
     const plain = (s) => String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(big)}.</b> <span class="mv-why">${sub
+    // "2027 Revised <a>1.30%</a>" must not break between the year and the rate: bind the space before the link.
+    // "… 2027 Revised 1.30%" must not break between the year and the rate: bind the space before the
+    // rate's own link, wherever it sits in the sentence.
+    const bindRate = (s) => s.replace(/(\S+)\s+(<a\b[^>]*>\s*[\d.]+\s*%\s*<\/a>)/, '$1&nbsp;$2');
+    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(big)}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
     return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
