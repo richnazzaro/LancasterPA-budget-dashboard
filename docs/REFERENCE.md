@@ -29,7 +29,7 @@ Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for
 
 | Key | Current value | What it controls |
 |---|---|---|
-| `site_title` ([L2](../web/config.json#L2)) | `Lancaster Budget Explorer` | The site name: wordmark in the header, last part of every browser tab title. |
+| `site_title` ([L2](../web/config.json#L2)) | `Lancaster Budget Dashboard` | The site name: wordmark in the header, last part of every browser tab title. |
 | `contact_email` ([L3](../web/config.json#L3)) | `budget@nazwel.net` | "Questions or corrections" in the footer and the Contact section of About. Remove the key to hide both. |
 | `default_entity` ([L5](../web/config.json#L5)) | `city` | Not read by the site today. A bare address opens the entity the visitor last chose (`localStorage` key `entity`), otherwise the City. |
 | `entities` ([L17](../web/config.json#L17)) | `city`, `county` | One block per entity, below. The City / County tabs in `index.html` link to these two ids. |
@@ -40,7 +40,7 @@ Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for
 | Key | City value | County value | What it controls |
 |---|---|---|---|
 | `label` | `City` | `County` | Not read by the site today (the tab text is in `index.html`). |
-| `title_suffix` ([L45](../web/config.json#L45)) | (none) | `: County` | Added to `site_title` for this entity (the County's wordmark and tab titles read "Lancaster Budget Explorer: County"). |
+| `title_suffix` ([L45](../web/config.json#L45)) | (none) | `: County` | Added to `site_title` for this entity (the County's wordmark and tab titles read "Lancaster Budget Dashboard: County"). |
 | `entity.name` | `City of Lancaster, PA` | `County of Lancaster, PA` | Not read by the site today. |
 | `entity.short` ([L22](../web/config.json#L22)) | `City of Lancaster` | `County of Lancaster` | The running head above every page heading, the first part of every browser tab title, the Funds and terms cross-link, and the fallback name in "Totals by Year" notes. |
 | `entity.kind` | `city` | `county` | Not read by the site today. |
@@ -65,14 +65,14 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 
 | What | Search for | Current value | Notes |
 |---|---|---|---|
-| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Explorer` | After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
+| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Dashboard` | After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
 | Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "County and City of Lancaster budget information, straight from their published materials." | After load, replaced by the entity's `description`. |
 | Light/dark support | `meta name="color-scheme"` ([L8](../web/index.html#L8)) | `light dark` | Kept in step with the theme toggle by the inline script below it and `applyTheme()`. |
 | Saved-theme script | `localStorage.getItem('theme')` ([L13](../web/index.html#L13)) | key `theme`, values `light` / `dark` | Applies the visitor's choice before the first paint. |
 | Favicon | `rel="icon"` ([L21](../web/index.html#L21)) | inline SVG: `%231d5a3a` (#1d5a3a green), `%23fcfcfa`, `%237fc99b` | Colors are URL-encoded (`%23` = `#`). |
 | Web fonts | `fonts.googleapis.com/css2` ([L24](../web/index.html#L24)) | Source Sans 3 (400–800) and Source Serif 4 (400, 600, 700) | Two copies of the link (one in `<noscript>`): change both. The names must match `--font` and `--serif` in `styles.css`. |
 | Skip link | `id="skip-link"` ([L29](../web/index.html#L29)) | "Skip to content" | |
-| Wordmark | `id="wordmark"` ([L33](../web/index.html#L33)) | "Lancaster Budget Explorer" | Replaced by `site_title` (+ `title_suffix`). |
+| Wordmark | `id="wordmark"` ([L33](../web/index.html#L33)) | "Lancaster Budget Dashboard" | Replaced by `site_title` (+ `title_suffix`). |
 | City / County tabs | `id="entity-switch"` ([L34](../web/index.html#L34)) | "City" (`#/`), "County" (`#/county/`); group label "Budget" | Their links are reset per page by `renderSwitch()` in `app.js`. |
 | Disclaimer | `id="tagline"` ([L35](../web/index.html#L35)) | "This is an independent project, not associated with the City of Lancaster." | Replaced by the entity's `tagline`. |
 | Header navigation | `id="site-nav"` ([L37](../web/index.html#L37)) | Overview · What changed · Your taxes · Home Rule and the Budget · Funds and terms · About the data (each `data-nav`: `home`, `changes`, `tax`, `calendar`, `terms`, `about`) | `applyChrome()` sets the links per entity, hides "Your taxes" (the What would you pay? page) when `tax_rates.json` did not load, and hides "Budget calendar" (the How the City budget is made page) for an entity with no `budget_calendar` block in `config.json` (the County). `onRoute()` keeps "What changed" pointing at the current fund and figure. The Reserve Fund (the County's General Fund Balance) has no header link: it is last in every Fund list, and while it is shown Overview is marked current. |
@@ -141,7 +141,7 @@ All colors live in three blocks at the top of the file; the charts read them fro
 | `--cal-deadline-fg` | `#fff` | `#0d1410` | Text on the "Deadline" label (8.2:1 / 9.5:1) | |
 | `--font` | `"Source Sans 3", ui-sans-serif, system-ui, …, sans-serif` | (same) | Body, labels, tables, controls | `Chart.defaults.font.family` in `boot()` |
 | `--serif` | `"Source Serif 4", Georgia, "Times New Roman", serif` | (same) | Headlines, big figures, deck sentence, running head, department names | |
-| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 26px wordmark on two lines and the longest rail entries on one line; measure them before narrowing it further. | |
+| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 26px wordmark (“Lancaster Budget Dashboard”, three lines at 260px) and the longest rail entries on one line; measure them before narrowing it further. | |
 | `--mv-tone` | `var(--fg)` | (follows `--fg`) | The money in/out bars' colour (`.mv-flow`). Both sides use the ink; the five-step ramp `.rv1`–`.rv5` is `--mv-tone` mixed toward `--mv-rest`. Red stays reserved for the shortfall | |
 | `--mv-rest` | `#eff0ec` | `#414a44` | What the ramp mixes toward. Deliberately not `--bg`: the palest step has to stay a mark, not a hole. `.rv5` measures 3.8:1 on light paper and 7.0:1 on dark | |
 
@@ -305,7 +305,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | What you see | Where |
 |---|---|
 | Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3046](../web/app.js#L3046)); the name is `entity.short` in `config.json` |
-| Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Explorer") | `pageTitle` ([L65](../web/app.js#L65)) |
+| Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Dashboard") | `pageTitle` ([L65](../web/app.js#L65)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L4038](../web/app.js#L4038)) |
 | City / County tab links (each opens the same kind of page in the other entity) | `renderSwitch()` ([L4056](../web/app.js#L4056)) |
 | Status stamp ("2027: Revised proposal, not adopted"), above the controls | `statusHTML()` ([L302](../web/app.js#L302)), `STATUS` |

@@ -1,5 +1,5 @@
 ---
-name: Lancaster Budget Explorer
+name: Lancaster Budget Dashboard
 description: The city's budget book, set properly online: open ruled sections, a contents rail with the page's own outline, and money colors (paper, ink, banknote green, ledger red).
 colors:
   paper: "#fcfcfa"
@@ -106,7 +106,7 @@ components:
     padding: "2px 10px"
 ---
 
-# Design System: Lancaster Budget Explorer
+# Design System: Lancaster Budget Dashboard
 
 ## Overview
 
@@ -223,7 +223,7 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - **Theme toggle:** an outline button with a drawn 18px SVG icon (moon while light, sun while dark) and a Dark/Light word, icon only on phones.
 
 ### Funds and terms, and the page running head
-- **Running head.** Every page heading is preceded by the entity's name ("City of Lancaster", "County of Lancaster", from config.json `entities.<id>.entity.short`) in 18px Source Serif semibold sentence case, banknote green: a printed book's running head, not a tracked-caps eyebrow chip (the detector rightly calls that an AI-hero signature). The heading is described by it for screen readers. The document title is "{entity} · {page} · Lancaster Budget Explorer" on every route.
+- **Running head.** Every page heading is preceded by the entity's name ("City of Lancaster", "County of Lancaster", from config.json `entities.<id>.entity.short`) in 18px Source Serif semibold sentence case, banknote green: a printed book's running head, not a tracked-caps eyebrow chip (the detector rightly calls that an AI-hero signature). The heading is described by it for screen readers. The document title is "{entity} · {page} · Lancaster Budget Dashboard" on every route.
 - **Funds and terms** (`#/terms`, `#/county/terms`) is the book's key: a Funds section (a ruled table: fund, what pays for it in plain words, what it is; the General Fund is labelled just "General Fund", and the tax link lives in the text; stacked per fund on phones) and a Figure words section (serif term, then its meaning: Actual, Projected, Proposed, Revised, Adopted and Amended, Projection, Income, calculated, and what is not shown). The "What do these mean?" panel under the controls carries the same words (one copy, shared in code) and ends with a link into it, the status stamp is a link to its word, and About points to it.
 
 ### Budget calendar timeline (How the City budget is made)
