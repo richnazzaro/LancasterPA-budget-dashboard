@@ -1382,7 +1382,7 @@
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
-        ${gap > 0 ? '' : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
+        ${gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <details class="mv-text"><summary>Read the bars as numbers</summary>
           <div class="mv-textcols">
             ${[['Income', inG, inc.v], ['Spending', outG, out.v]].map(([nm, gs, tot]) => `<div><h4>${nm}</h4><ul>
