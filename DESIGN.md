@@ -258,7 +258,8 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - `2027: REVISED PROPOSAL, NOT ADOPTED` is the page's status line under the `h1`, linked to its definition; the comparison year lives in the change lines, the view bar and the tab title.
 - On a phone the heading block comes before the view bar, and a ledger row keeps its change and percent on one line under the amount.
 - One vocabulary: the section, the spread's labels, the bars, the ledgers and the deck all say income and spending — the site's existing chart words — never money in / money out as well. A tax change is stated in one unit (points), with the rate step as the note under it.
-- The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; a collapsed "Read the bars as numbers" list gives every segment as text, and each ledger sorts by amount or by change while its swatches keep the bar's colours.
+- The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; on a phone that name rides under the bar as a caption, because a 41% segment cannot hold it. A collapsed "Read the bars as numbers" list gives every segment as text, and each ledger sorts by amount or by change while its swatches keep the bar's colours.
+- A folded "Other n" is re-sorted by size, so the ramp's promise (largest share strongest) holds for every segment, including the bucket.
 
 ## Do's and Don'ts
 

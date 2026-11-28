@@ -1268,9 +1268,10 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
 /* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
    meant counting swatches from memory. */
-.mv-lbin { display: flex; align-items: baseline; gap: 6px; font: 600 11.5px/1 var(--font); color: var(--bg);
-  white-space: nowrap; overflow: hidden; }
-.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; }
+.mv-lbin { display: block; font: 600 11.5px/1 var(--font); color: var(--bg); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; }
+.mv-barcap { display: none; }
 .mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
 .mv-seg:focus { outline: none; }
@@ -1403,9 +1404,15 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
-  .mv-ticks, .mv-row { grid-template-columns: 40px 1fr 96px; }
+  .mv-ticks, .mv-row { grid-template-columns: 58px minmax(0,1fr) 92px; }
   .mv-scale span:nth-child(even) { display: none; }
   .mv-barwrap, .mv-bar { height: 36px; }
+  .mv-who { font-size: 10px; letter-spacing: .06em; }
+  /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
+     a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
+  .mv-barwrap { height: auto; }
+  .mv-lbin { display: none; }
+  .mv-barcap { display: block; margin: 5px 0 0; font: 600 10.5px/1.2 var(--font); color: var(--muted); }
   .mv-rule, .mv-bracket { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);

@@ -1285,16 +1285,25 @@
   const mvRamp = (i) => `rv${Math.min(i + 1, 5)}`; // one ink ramp; `side` still names the bar in its label
 
   // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
+  // Re-sorted by size afterwards: the ramp says "largest share strongest", so a folded "Other" that is
+  // bigger than a group it was folded after has to take its place in the order, not the palest step.
   function mvFold(all) {
     const top = all.slice(0, MV_TOP), rest = all.slice(MV_TOP);
     if (rest.length) top.push({ name: `Other ${rest.length}`, v: rest.reduce((t, x) => t + x.v, 0), cmp: rest.reduce((t, x) => t + x.cmp, 0), other: rest, d: rest[0].d, p: rest[0].p });
-    return top;
+    return top.sort((a, b) => b.v - a.v || b.cmp - a.cmp);
   }
 
   /* A bar's segments are buttons: hover (or focus) reads out the name, amount and share; a click opens the
      thing the segment stands for — a department page, that source's history in Income Sources, or the
      "Other n" disclosure. They are out of the tab order and aria-hidden, exactly like a pie slice: the
      ledger below is the keyboard path, and the bar keeps one summary description for screen readers. */
+  // On a phone the in-bar name cannot fit a 41% segment, so the name rides under the bar as a caption.
+  // The bar's own label already lists every segment, so the caption is decorative for assistive tech.
+  function mvBarCap(groups, total) {
+    const g = groups[0], s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
+    return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(0)}%</p>` : '';
+  }
+
   function mvBar(groups, total, axMax, side, what, tail) {
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
@@ -1357,8 +1366,8 @@
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
-          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}${mvBarCap(inG, inc.v)}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}${mvBarCap(outG, out.v)}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
