@@ -1378,7 +1378,7 @@
     const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
     const cap = `${'\u2212'}${money(gap)} ${draw ? 'paid from savings' : 'not covered by income'}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}. The two lists below use the same colours as the bars.</p>
+      <p class="panel-note mv-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}.</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
@@ -1388,12 +1388,6 @@
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         ${gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
-        <details class="mv-text"><summary>Read the bars as numbers</summary>
-          <div class="mv-textcols">
-            ${[['Income', inG, inc.v], ['Spending', outG, out.v]].map(([nm, gs, tot]) => `<div><h4>${nm}</h4><ul>
-              ${gs.map((g) => `<li><span>${esc(g.name)}</span><span>${money(g.v)}</span><span>${mvPct(g.v, tot).toFixed(1)}%</span></li>`).join('')}
-            </ul></div>`).join('')}
-          </div></details>
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} sources`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>

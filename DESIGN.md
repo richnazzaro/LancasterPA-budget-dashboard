@@ -261,7 +261,7 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - The view bar's comparison survives a figure change: the two halves of the pair swap rather than the comparison resetting to a default the reader never chose.
 - One vocabulary: the section, the spread's labels, the bars, the ledgers and the deck all say income and spending — the site's existing chart words — never money in / money out as well. A tax change is stated in one unit (points), with the rate step as the note under it.
 - A ledger row is the target, not the text in it: the name link's overlay covers the whole row (44px minimum), and the amount's source link sits above it so both remain reachable. The sort control sits beside the list's heading, never inside it.
-- The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; on a phone that name rides under the bar as a caption, because a 41% segment cannot hold it. A collapsed "Read the bars as numbers" list gives every segment as text, and each ledger sorts by amount or by change while its swatches keep the bar's colours.
+- The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; on a phone that name rides under the bar as a caption, because a 41% segment cannot hold it. Each ledger sorts by amount or by change while its swatches keep the bar's colours, and the ledgers themselves are the bars' text equivalent — they sit directly under the marks, so a separate "read as numbers" list would only print the same rows twice.
 - A folded "Other n" is re-sorted by size, so the ramp's promise (largest share strongest) holds for every segment, including the bucket.
 
 ## Do's and Don'ts
