@@ -1363,16 +1363,19 @@
   }
 
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups) {
-    // A multiple of the 20M tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
+    // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
-    const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 2e7) * 2e7, 2e7);
+    // The step grows with the axis, so a County ($220M) axis carries 7 labels instead of 12 crowded ones.
+    const axTop = Math.max(out.v, inc.v, 2e7);
+    const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
+    const axMax = Math.ceil(axTop / axStep) * axStep;
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
     const outG = mvFold(outAll, isCounty() ? 'groups' : 'departments'), inG = mvFold(inAll, 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
     const bar = 'calc((100% - 208px) * ';
     const ticks = [];
-    for (let t = 0; t <= axMax; t += 2e7) ticks.push(`<span style="left:${mvPct(t, axMax).toFixed(3)}%"${t === 0 ? ' data-first' : ''}>$${t / 1e6}M</span>`);
+    for (let t = 0; t <= axMax; t += axStep) ticks.push(`<span style="left:${mvPct(t, axMax).toFixed(3)}%"${t === 0 ? ' data-first' : ''}>$${t / 1e6}M</span>`);
     const gap = out.v - inc.v;
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
@@ -1615,19 +1618,19 @@
     const row = (label, cell, note) => `<tr><th scope="row">${label}${note ? `<span class="ctx-note">${esc(note)}</span>` : ''}</th><td class="num">${cell}</td></tr>`;
     const inc = g('tax_increase'), m26 = g('millage_2026'), m25 = g('millage_2025'), av = g('assessed_value'), br = g('bond_rating'), pos = g('positions');
     const cip = [g('cip_total'), g('cip_rollover'), g('cip_2026')];
-    const tax = `<table class="table ledger ctx-table" aria-label="Tax rate and standing, ${y}"><tbody>
+    const tax = `<div class="table-scroll"><table class="table ledger ctx-table" aria-label="Tax rate and standing, ${y}"><tbody>
       ${row(`Tax increase over ${y - 1}`, ctxLink(inc, `${inc.v}%`))}
       ${row('Real estate tax rate', `${mills(m26)}<span class="ctx-from"> from ${ctxLink(m25, `${m25.v.toFixed(3)}`)}</span>`)}
       ${row('Taxable assessed value', ctxLink(av, money(av.v)))}
       ${row('Bond rating (Moody\'s)', ctxLink(br, esc(br.v)), `Maintained during ${br.year}, per the audited report.`)}
       ${row('County staffing positions funded', ctxLink(pos, pos.v.toLocaleString('en-US')), `From the County's ${y} budget presentation only; the budget books and audited reports print no position count.`)}
-      </tbody></table>`;
+      </tbody></table></div>`;
     const capital = `<h3 class="wc-h3">Capital Improvement Fund, ${y}</h3>
       <p class="panel-note">Capital projects are counted apart from the operating budget above.</p>
-      <table class="table ledger ctx-table" aria-label="Capital Improvement Fund, ${y}"><tbody>
+      <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Capital Improvement Fund, ${y}"><tbody>
       ${row('Projects begun in 2025, carried over', ctxFig(cip[1], money(cip[1].v)))}
       ${row(`${y} projects`, ctxFig(cip[2], money(cip[2].v)))}</tbody>
-      <tfoot><tr><th scope="row">Total ${y} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table>`;
+      <tfoot><tr><th scope="row">Total ${y} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table></div>`;
     const grants = F.filter((f) => f.group === 'agency_grants' && /^grant_\d+$/.test(f.id));
     const gcell = (f) => (f ? ctxLink(f, money(f.v)) : '');
     const gf = (f) => (f.fund === 'General Fund'), tg = g('grants_gf'), ta = g('grants_act13'), tr = g('grants_request'), sc = g('scta');
