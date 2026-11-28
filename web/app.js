@@ -419,8 +419,8 @@
     const funds = fundOptions(present, scope), fundList = fundChoices(present, scope).map(([v]) => v);
     // Offer Spending / Income only where the page has both kinds of lines.
     const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
-    const kindTabs = kinds.length > 1
-      ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
+    const kindTabs = mergedHome() ? '' // both sides are on the page: there is nothing to switch
+      : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(all, k))
       + selField('f-c', 'c', 'Compare with', cmp)
@@ -1253,6 +1253,140 @@
     return html + notes.join('') + '</section>';
   }
 
+  /* ---------- The merged overview: money in and money out on one page ----------
+     Both sides of the fund on one screen: what goes out, what comes in, the gap between them, and what it
+     costs a resident. It replaces the Show / Spending·Income pair on the home route. Add `&merged=0` (or
+     `?merged=0`) to the address to get the old two-mode page back. Nothing here computes a figure the site
+     does not already compute: the totals, the draw and the tax line come from the same helpers as before. */
+  const MERGED = true;
+  const mergedHome = () => MERGED && route.name === 'home' && !isReserve() && !/[?&]merged=0(&|$)/.test(location.hash);
+  const MV_TOP = 4; // named segments and rows; the rest fold into one "Other n"
+
+  // Money in, grouped the way the Income Sources table groups it: one row per source, named as the newest
+  // book that prints it prints it, so a group the books renamed stays one row across the two figures.
+  function incomeGroups(k, cmpKey) {
+    const name = new Map();
+    for (const kk of [cmpKey, k].filter(Boolean)) for (const r of rows(kk)) if (isIncome(r)) name.set(`${r.code}|${r.fund}`, sourceOf(r));
+    const g = new Map();
+    for (const kk of [cmpKey, k].filter(Boolean)) {
+      for (const r of scoped(kk, { kind: 'revenue' })) {
+        const s = name.get(`${r.code}|${r.fund}`) || sourceOf(r), sk = sourceKey(s);
+        const o = g.get(sk) || { name: s, v: 0, cmp: 0, d: r.d, p: r.p, k };
+        if (kk === k) { o.v += r.v; if (r.p < o.p) o.p = r.p; } else o.cmp += r.v;
+        g.set(sk, o);
+      }
+    }
+    return [...g.values()].filter((x) => x.v || x.cmp).sort((a, b) => b.v - a.v || b.cmp - a.cmp);
+  }
+
+  const mvPct = (v, base) => (base > 0 ? (v / base) * 100 : 0);
+  const mvRamp = (i, side) => `${side === 'in' ? 'iv' : 'gv'}${Math.min(i + 1, 5)}`;
+
+  // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
+  function mvFold(all) {
+    const top = all.slice(0, MV_TOP), rest = all.slice(MV_TOP);
+    if (rest.length) top.push({ name: `Other ${rest.length}`, v: rest.reduce((t, x) => t + x.v, 0), cmp: rest.reduce((t, x) => t + x.cmp, 0), other: rest, d: rest[0].d, p: rest[0].p });
+    return top;
+  }
+
+  function mvBar(groups, total, axMax, side, what) {
+    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${groups
+      .map((g, i) => `<i class="${mvRamp(i, side)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"></i>`).join('')}</div>`;
+  }
+
+  function mvChange(d, cmp) {
+    if (cmp == null) return '';
+    if (Math.round(d) === 0) return '<span class="mv-cmp">No change</span>';
+    return deltaHTML(d, cmp, mny);
+  }
+
+  function mvLedgerHead(name, count) {
+    return `<h3 class="mv-lh"><b>${esc(name)}</b> <span>${count}</span></h3>`;
+  }
+
+  function mvLedger(groups, all, side, total, k, cmpTotal) {
+    const rows = groups.map((g, i) => {
+      const href = g.href || `#sec-income-sources`;
+      const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
+      return `<li class="mv-lrow"><i class="mv-sw ${mvRamp(i, side)}" aria-hidden="true"></i>
+        <span class="mv-nm"><a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
+        <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
+    }).join('');
+    const folded = groups.find((g) => g.other);
+    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} in “${esc(folded.name)}”</summary><ul>
+      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm">${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
+        <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
+      </ul></details></li>` : '';
+    return `<ul class="mv-ledger">${rows}${more}</ul>
+      <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${src(money(total.v), k, total.d, total.p)}</span></p>`;
+  }
+
+  function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups) {
+    const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 1e7) * 1e7, 1e7);
+    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p }));
+    const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
+    const outG = mvFold(outAll), inG = mvFold(inAll);
+    const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
+    const bar = 'calc((100% - 208px) * ';
+    const ticks = [];
+    for (let t = 0; t <= axMax; t += 2e7) ticks.push(`<span style="left:${mvPct(t, axMax).toFixed(3)}%"${t === 0 ? ' data-first' : ''}>$${t / 1e6}M</span>`);
+    const gap = out.v - inc.v;
+    const gf = D.funds.indexOf(DEFAULT_FUND);
+    const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
+    const cap = `${'\u2212'}${money(gap)} ${draw ? 'paid from savings' : 'not covered by income'}`;
+    return `<h2 class="panel-title" id="flow-t">Money in, money out</h2>
+      <p class="panel-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is what the fund takes in; spending past it is paid from savings, not income. The two lists below are the key, in segment order.</p>
+      <div class="mv-flow">
+        <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
+        <div class="mv-bars">
+          <div class="mv-row"><span class="mv-who">In</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Money in')}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Out</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Money out')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
+          ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
+        </div>
+        <p class="mv-gapnote">${gap > 0 ? `${cap}.` : `Income covers spending, with ${money(-gap)} left over.`}</p>
+        <div class="mv-ledgers">
+          <section class="mv-led" aria-label="Money in">${mvLedgerHead('Money in', `${inAll.length} sources`)}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Money out">${mvLedgerHead('Money out', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`)}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+        </div>
+      </div>`;
+  }
+
+  function mergedHeaderHTML(k, out, outCmp, inc, incCmp, scope) {
+    const fundName = S.f ? fn(S.f) : 'All funds'; // the old header says the city's name for All funds; this one names the fund
+    const notes = new Map();
+    const dOut = outCmp ? out.v - outCmp.v : null, pOut = outCmp && outCmp.v ? pctOf(dOut, outCmp.v) : null;
+    const dIn = incCmp ? inc.v - incCmp.v : null, pIn = incCmp && incCmp.v ? pctOf(dIn, incCmp.v) : null;
+    const cmpLbl = S.c ? esc(seriesLabel(S.c)) : '';
+    const gap = out.v - inc.v;
+    const gf = D.funds.indexOf(DEFAULT_FUND);
+    const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
+    const P = draw ? drawParts(k, draw.v) : null;
+    const tail = gap > 0
+      ? (P ? ` The gap comes out of savings: ${srcDoc(millions(P.dc.v), P.dc.d, P.dc.p)} of it from dedicated data center revenue, the rest from the fund balance.`
+        : (draw ? ` The gap comes out of the reserve: ${src(millions(draw.v), k, draw.d, draw.p)}.` : '')) // no draw lines: the book does not print where it comes from, so say nothing
+      : '';
+    const delta = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
+    document.title = pageTitle(`${scope}: money in, money out`);
+    return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}: money in, money out</h1>
+      <p class="mv-subhead">${esc(seriesLabel(k))}${S.c ? ` compared with ${esc(seriesLabel(S.c))}` : ''}</p>
+      <div class="mv-spread">
+        <div class="mv-side"><span class="mv-lbl">Money out</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} money out` })}</b>${delta(dOut, pOut)}</div>
+        <div class="mv-axis" aria-hidden="true"></div>
+        <div class="mv-side mv-right"><span class="mv-lbl">Money in</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} money in` })}</b>${delta(dIn, pIn)}</div>
+      </div>
+      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `${esc(fundName)} spends more than it takes in.${tail}` : `${esc(fundName)} takes in more than it spends.`}</p>
+      ${gapNotes(notes)}</header>`;
+  }
+
+  /* What it costs a resident, as a ruled row under the controls: the site's own tax tiles, unchanged. */
+  function mergedCostsHTML(k) {
+    const tax = taxTiles(k)[0];
+    if (!tax) return '';
+    return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
+      <div class="mv-costs-body"><b>${tax[0]}: ${tax[1]}.</b> <span class="mv-why">${tax[2].replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></div></div>`;
+  }
+
   let homePies = []; // [canvas id, items] for the side pies homeView laid out; drawn after render
   function homeView() {
     if (isReserve()) return reserveView();
@@ -1291,6 +1425,20 @@
     // Without the What changed panel (an earlier year), the Income view says how that year's budget stood against the
     // 6% tax revenue limit (none before the charter's first budget).
     const tl = !wc && S.k === 'revenue' && tlScope() ? taxLimitFlag(tlTest(S.y, S.m)) : '';
+    if (mergedHome()) {
+      const inc = totalOf(scoped(k, { kind: 'revenue' }), k);
+      const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
+      const inGroups = incomeGroups(k, S.c);
+      homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
+      return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
+      <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
+      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
+      <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
+      ${homeStaffHTML()}${incomeSourcesHTML()}
+      <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
+        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
+        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>${actualsHTML()}${contextHTML()}</div>`;
+    }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
         ${deck || `${heroDelta(k, total, cmp)}${S.k === 'revenue' ? '' : drawNote(k)}`}${countyGapNote(k, !!deck)}${hl}${tl}</header>
@@ -1734,7 +1882,7 @@
   const sourceKey = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
   function incomeSourcesHTML() {
     srcPts = new Map();
-    if (S.k !== 'revenue' || isReserve()) return '';
+    if ((S.k !== 'revenue' && !mergedHome()) || isReserve()) return '';
     const scols = [];
     for (const y of years().slice().sort((a, b) => a - b)) for (const m of ORDER) if (series(key(y, m))) scols.push(key(y, m));
     for (const y of projectionYears()) scols.push(key(y, 'projection')); // the city's projections, after the newest year
@@ -1746,7 +1894,7 @@
     for (const k of scols) if (!isProjKey(k)) for (const r of rows(k)) if (isIncome(r)) newestSrc.set(`${r.code}|${r.fund}`, sourceOf(r));
     const sk = key(S.y, S.m); // the selected figure and the comparison figure: the two the table shows (the history unfolds every year)
     for (const k of [...new Set([...scols, sk, ...(S.c ? [S.c] : [])])]) {
-      const list = scoped(k);
+      const list = scoped(k, mergedHome() ? { kind: 'revenue' } : {});
       if (list.length) totals.set(k, totalOf(list, k));
       const groups = new Map();
       for (const r of list) {
@@ -2993,6 +3141,7 @@
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
     if (route.name !== 'home' && (route.name !== 'changes' || isCounty()) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus (and the County's no What changed page)
     if (route.name === 'changes' && isCounty() && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // the County's comparisons are its newest year's
+    if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
     notesShown = new Set();
