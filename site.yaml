@@ -12,6 +12,19 @@ tax_estimate:                                    # web/config.json tax_estimate,
   this_year: 2026
   next_year: 2027
   reassessment_year: 2027
+  combinations:                                  # what the tax page can add up: each with its label and governments
+    - id: both
+      label: Both (property in the City)
+      governments: [lancaster-city, lancaster-county]
+    - id: city
+      label: City only
+      governments: [lancaster-city]
+    - id: county
+      label: County only (outside the City)
+      governments: [lancaster-county]
+  default:                                       # the combination a government's tax page opens on
+    lancaster-city: both
+    lancaster-county: county
   lookup:
     - assessed_year: 2026
       name: Property Tax Inquiry

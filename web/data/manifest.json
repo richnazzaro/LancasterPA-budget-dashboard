@@ -389,6 +389,34 @@
   ],
   "repository": "https://github.com/richnazzaro/LancasterPA-budget-dashboard",
   "tax_estimate": {
+   "combinations": [
+    {
+     "governments": [
+      "lancaster-city",
+      "lancaster-county"
+     ],
+     "id": "both",
+     "label": "Both (property in the City)"
+    },
+    {
+     "governments": [
+      "lancaster-city"
+     ],
+     "id": "city",
+     "label": "City only"
+    },
+    {
+     "governments": [
+      "lancaster-county"
+     ],
+     "id": "county",
+     "label": "County only (outside the City)"
+    }
+   ],
+   "default": {
+    "lancaster-city": "both",
+    "lancaster-county": "county"
+   },
    "lookup": [
     {
      "assessed_year": 2026,

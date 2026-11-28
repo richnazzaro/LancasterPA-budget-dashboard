@@ -3595,7 +3595,9 @@
      of the Reserve Fund, which stays in every Fund list), and linked from the property and earned income tax notes on
      What changed (taxLinkHTML). What is typed stays in this page (TX). */
   const TAX_NAME = { real_estate: 'Property tax', earned_income: 'Earned income tax' };
-  const TAX_WHO = [['both', 'Both (property in the City)', ['city', 'county']], ['city', 'City only', ['city']], ['county', 'County only (outside the City)', ['county']]];
+  // What the tax page can add up, and which grouping each government opens on: site.yaml `tax_estimate`.
+  const TAX_WHO = () => (BASE.site.tax_estimate?.combinations || []).map((c) => [c.id, c.label, c.governments.map((g) => GOV(g).route)]);
+  const TAX_DEFAULT = (route) => (BASE.site.tax_estimate?.default || {})[govIds().find((g) => GOV(g).route === route)] || (TAX_WHO()[0] || [])[0];
   const TX = { who: null, av: {}, inc: '' };
   const taxYears = () => ({ now: BASE.site.tax_estimate?.this_year, next: BASE.site.tax_estimate?.next_year });
   const taxRow = (gov, tax, year) => (TAXR?.rates || []).find((r) => r.gov === gov && r.tax === tax && r.year === year) || null;
@@ -3635,7 +3637,7 @@
     return `${esc(t)} (not in the budget book)`;
   }
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
-  const taxGovs = () => (TAX_WHO.find((w) => w[0] === TX.who) || TAX_WHO[0])[2];
+  const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
   function taxValueYears() {
@@ -3654,7 +3656,7 @@
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
       <p class="lede-sm">Your City and County taxes this year, and what they would be next year under the City's ${esc(cols[0].label)} budget. An estimate, not a tax bill. School district taxes are not included.</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
-    if (!TX.who) TX.who = isCounty() ? 'county' : 'both';
+    if (!TX.who) TX.who = TAX_DEFAULT(CFG.route);
     const R = BASE.site.tax_estimate?.reassessment_year;
     const fld = (id, label, note, value, govs) => `<div class="field tx-field" data-govs="${govs.join(' ')}"><label class="field-label" for="${id}">${label}</label>
       <div class="tx-input"><span aria-hidden="true">$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}" aria-describedby="${id}-note"></div>
@@ -3668,7 +3670,7 @@
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
         <form class="tx-form" id="tx-form" novalidate>
           <div class="field tx-field"><label class="field-label" for="tx-who">Taxes to include</label>
-            <select id="tx-who">${TAX_WHO.map(([v, l]) => `<option value="${v}"${v === TX.who ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+            <select id="tx-who">${TAX_WHO().map(([v, l]) => `<option value="${v}"${v === TX.who ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
           ${vals}${inc}
         </form>
         <p class="panel-note tx-privacy">Your assessed values and income stay in this page: they are not sent anywhere or saved in the address.</p>
