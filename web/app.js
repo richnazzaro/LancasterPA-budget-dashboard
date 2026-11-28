@@ -777,7 +777,8 @@
       const now = D.context && y === D.context.year ? ctxFact(`millage_${y}`) : null, was = now ? ctxFact(`millage_${y - 1}`) : null;
       if (now && was) {
         const mills = (n) => `${n.toFixed(3)} mills`;
-        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${y - 1} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML('county', 'real_estate')}`]);
+        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${y - 1} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML('county', 'real_estate')}`,
+          { from: was.v, to: now.v, unit: 'mills' }]);
       }
       return out;
     }
@@ -788,7 +789,8 @@
       const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML('city', null, x.account);
       if (x.rate_to != null) {
         const r = (n) => `${n.toFixed(2)}${x.unit}`;
-        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`]);
+        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
+          { from: x.rate_from, to: x.rate_to, unit: x.unit }]);
       } else {
         const d = x.change_pct;
         out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${y - 1} to the ${lbl}.${from}` : `Rate unchanged from ${y - 1}. ${at(esc(x.text))}${from}`]);
@@ -1442,7 +1444,19 @@
     // One unit per fact: "+0.20 pts (+18.2%)" said the same change twice. The points carry the change; the
     // rate step in the note carries the size.
     const oneUnit = (s) => String(s).replace(/<span class="pct">[^<]*<\/span>/g, '');
-    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(oneUnit(big))}.</b> <span class="mv-why">${bindRate(sub)
+    // A percentage rate is already dollars per $1,000: one point is $10. Say the rise that way, so the block
+    // answers "what does this cost me" instead of handing the reader a unit to convert. A millage rate is
+    // dollars per $1,000 by definition, so it is left in mills.
+    const figure = (big, meta) => {
+      if (!meta) return plain(oneUnit(big));
+      const d = +(meta.to - meta.from).toFixed(2);
+      // A percentage rate is dollars per $1,000 of income, ten to the point; a millage is dollars per $1,000 of
+      // assessed value as it stands. Both rows answer the same question in the same unit.
+      if (meta.unit === '%') return `${d > 0 ? '+' : MINUS}$${Math.abs(d * 10).toFixed(2)} more per $1,000 of earned income`;
+      if (meta.unit === 'mills') return `${d > 0 ? '+' : MINUS}$${Math.abs(d).toFixed(2)} more per $1,000 of assessed value`;
+      return plain(oneUnit(big));
+    };
+    const rows = taxes.map(([label, big, sub, meta]) => `<div><dt>${label}</dt><dd><b>${figure(big, meta)}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
     return `<section class="panel mv-panel" id="sec-costs" tabindex="-1" aria-labelledby="costs-t">
@@ -2715,7 +2729,9 @@
     const dr = sc.revenue?.draw;
     if (dr && vOf(dr.t) > 0) {
       const P = drawParts(c.to, vOf(dr.t));
-      s += ` ${S.f ? 'It\'s' : 'The General Fund is'} balanced by ${P ? drawSplit(P, mny) : `drawing ${lnk(dr.t, mny(vOf(dr.t)))} from the reserve`}.`;
+      const dc = P ? ` ${drawDC(P, mny)}` : '';
+      const amt = P ? srcDoc(mny(P.res.v + P.dc.v), P.res.d, P.res.p) : lnk(dr.t, mny(vOf(dr.t)));
+      s += ` ${S.f ? `It\'s paid for by drawing ${amt} from savings` : `The General Fund\'s gap is paid for by drawing ${amt} from savings`}${dc}.`;
     }
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
     // the middle of the accounting. `changes.json` policy, the same rows the tax tiles read.
