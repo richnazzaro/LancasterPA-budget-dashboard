@@ -1303,25 +1303,6 @@
     return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${segs}</div>`;
   }
 
-  /* The one line that says what moved each side: the largest line on the income side and on the spending
-     side, with its share of that side's change. Earned income tax +$4.6M is most of the 2027 income rise. */
-  function mvMoversLine(inc, incCmp, out, outCmp, inAll, outAll) {
-    if (!incCmp || !outCmp) return '';
-    const pick = (all) => { const m = all.map((x) => ({ ...x, d: x.v - x.cmp })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; return m && Math.abs(m.d) >= 1 ? m : null; };
-    const half = (all, total, cmpTotal, label) => {
-      const m = pick(all), delta = total - cmpTotal;
-      if (!m || !delta) return '';
-      const share = Math.round((Math.abs(m.d) / Math.abs(delta)) * 100);
-      const nm = m.href ? `<a href="${esc(m.href)}">${esc(m.name)}</a>` : `<a href="#sec-income-sources" data-scroll="sec-income-sources">${esc(m.name)}</a>`;
-      const base = `${mny(Math.abs(delta))} ${delta > 0 ? 'more' : 'less'} ${label}`;
-      // A line can move more than the total when others fell (the County's taxes: 118% of its income rise).
-      return share > 100 ? `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, more than the ${base} overall`
-        : `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, ${share}% of the ${base}`;
-    };
-    const b = half(outAll, out.v, outCmp.v, 'spending');
-    if (!b) return '';
-    return `<p class="mv-movers"><span class="mv-lbl">What moved</span> <span>${b}.</span></p>`;
-  }
 
   function mvChange(d, cmp) {
     if (cmp == null) return '';
@@ -1374,7 +1355,6 @@
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         <p class="mv-gapnote">${gap > 0 ? `${cap}.` : `Income covers spending, with ${money(-gap)} left over.`}</p>
-        ${mvMoversLine(inc, incCmp, out, outCmp, inAll, outAll)}
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Money in">${mvLedgerHead('Money in', `${inAll.length} sources`)}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Money out">${mvLedgerHead('Money out', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`)}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>

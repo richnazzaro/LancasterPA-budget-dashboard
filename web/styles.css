@@ -1269,10 +1269,6 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-tip { position: absolute; z-index: 6; pointer-events: none; background: var(--fg); color: var(--bg);
   font: 600 11.5px/1.4 var(--sans); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
-.mv-movers { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule);
-  font-size: 14.5px; line-height: 1.55; max-width: 78ch; color: var(--fg); }
-.mv-movers .mv-lbl { display: inline-block; margin-right: 8px; vertical-align: 1px; }
-.mv-movers a { color: var(--sel); }
 .mv-amt { text-align: right; font: 600 16.5px/1 var(--sans); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--fg); }
 .mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
