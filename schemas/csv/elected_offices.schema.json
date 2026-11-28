@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "csv/county_elected_offices.schema.json",
-  "title": "elected_offices.csv (County)",
-  "description": "County departments headed by an elected official, with the line shown on their page and its sources.",
+  "$id": "csv/elected_offices.schema.json",
+  "title": "content/elected_offices.csv",
+  "description": "Departments headed by an elected official (or serving elected judges), with the line shown on their page and its sources.",
   "type": "object",
   "additionalProperties": false,
   "required": [

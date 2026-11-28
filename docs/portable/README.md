@@ -2,7 +2,7 @@
 
 The site is becoming a portable engine: drop a budget PDF into a folder and get the dashboard for any City, County or School District, by editing only YAML and CSV files. This page lists the files Phase 0 added, what each is for, who edits it and which are generated. The working plan is [PLAN.md](PLAN.md); every field is described in [CONFIG.md](CONFIG.md).
 
-**Phase 0 changes nothing the site or the pipeline does.** The new files describe Lancaster City and County as they are today and are checked by `scripts/validate_config.py`; the build, the checks and the website still read `web/config.json`, `config/*.json` and `data/*.csv`. Later phases switch them over one at a time, each proven by the parity check.
+**Phase 0 changed nothing the site or the pipeline does.** Since Phase 1 (City) and Phase 2 (County) the pipeline reads each government's folder: both `governments/lancaster-city/` and `governments/lancaster-county/` are live (`books/`, `mapping/`, `notes/`, `content/`, `sources/`), `config/` holds only `portable_allowlist.csv`, and `build_dataset.py --all` / `check_dataset.py --all` build and check every government. The website still reads `web/config.json` until Phase 3. Each switch was proven by the parity check.
 
 ## The process (target)
 
@@ -29,7 +29,7 @@ Steps 1, 2 and 3's review page arrive in Phase 4; today a new book still goes th
 | `governments/<id>/government.yaml` | One government: names, kind, web address prefix (`city`, `county`, `school`), fiscal year and how a year is written, where its PDFs and data live, which figure is shown for each year, optional pages (`auto`, `on`, `off`), words and site text. Today: `lancaster-city`, `lancaster-county`. | Whoever onboards the government |
 | `kinds/city.yaml`, `kinds/county.yaml`, `kinds/school_district.yaml` | Default words for each kind of government (who passes the budget, what a department and a unit are called, figure labels). A government's own `vocabulary` overrides them. The school district file holds generic words only, each to be confirmed from the district's own documents. | Rarely; shared by every government of that kind |
 | `config/portable_allowlist.csv` | Reviewed exceptions for `check_portable.py` (`file,category,pattern,reason`). Empty for now. | Whoever reviews a portability exception |
-| `governments/<id>/books/*.yaml`, `content/calendar.yaml`, `content/rules/tax_limit.yaml` | Not created yet. Their formats exist (`schemas/`) and are checked when present: books arrive in Phases 1 and 2 (from `config/*.json`), the calendar in Phase 3, the tax limit rule in Phase 1. | Reviewer of each PDF; whoever writes the calendar |
+| `governments/<id>/books/*.yaml`, `content/calendar.yaml`, `content/rules/tax_limit.yaml` | Books: one YAML per source PDF for both governments (City since Phase 1; County budget books, ACFRs and resolutions since Phase 2, each with its `layout_family` and, for PDFs in a subfolder of `sources/`, `folder`). The tax limit rule since Phase 1; the calendar arrives in Phase 3. Checked against `schemas/`. | Reviewer of each PDF; whoever writes the calendar |
 
 ## Files that check and describe the others
 

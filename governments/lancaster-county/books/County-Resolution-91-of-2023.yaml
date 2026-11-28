@@ -1,0 +1,15 @@
+# County-Resolution-91-of-2023.yaml — one County budget resolution: the page that prints the year's summary.
+# Schema: schemas/book.schema.json. Moved from config/county/resolutions/2024.json in Phase 2.1 (2026-11-28); values
+# unchanged. Read by scripts/extract_county_resolutions.py (layout_family budget_resolution). The PDF is in
+# sources/Resolutions/ (folder).
+source_doc: County-Resolution-91-of-2023.pdf
+layout_family: budget_resolution
+status: reviewed
+folder: Resolutions
+resolution: Resolution No. 91 of 2023
+budget_year: 2024
+title: "Resolution No. 91 of 2023: the County of Lancaster's 2024 budget"
+url: https://lancastercountypa.gov/DocumentCenter/View/16142/Resolution-No-91-of-2023
+saved_from: Resolution%20No.%2091%20of%202023-%20FINAL%202024%20BUDGET.pdf
+page: 1
+copies: []

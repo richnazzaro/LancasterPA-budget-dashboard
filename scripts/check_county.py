@@ -2,7 +2,7 @@
 """Check web/data/county/*.json against the County CSVs, recomputing every figure independently.
 
 Run through `python3 scripts/check_dataset.py --entity county`. It reads data/processed/county/budget_long_*.csv,
-validation_*.csv and data/county/*.csv directly and does not import the build.
+validation_*.csv and governments/lancaster-county/{mapping,notes,content}/*.csv directly and does not import the build.
 
 1. Figure rule: one series per fiscal year printed by any County book, measure "budget", taken from the newest
    book that prints the year; nothing else.
@@ -11,21 +11,21 @@ validation_*.csv and data/county/*.csv directly and does not import the build.
 3. Printed totals: the General Fund and Other Funds grand totals and each department total the book prints,
    against the shown line sums. A difference over $5 is reported with whether known_issues.csv explains it
    (as for the City, not a failure).
-4. Org: the department-code mapping equals data/county/org_units.csv (plus any listed as unlisted); each group
+4. Org: the department-code mapping equals governments/lancaster-county/mapping/departments.csv (plus any listed as unlisted); each group
    is its department letter; department totals add up to group totals and groups to the series total.
-5. Changes: the newest year against the year before, recomputed from the CSVs with data/county/account_changes.csv
+5. Changes: the newest year against the year before, recomputed from the CSVs with governments/lancaster-county/mapping/account_changes.csv
    folded in: every changed line (values and pages), the set of changed lines, every scope total and every
    category, group, department and revenue-category figure, and each merged line's components.
 6. Conflicts: every line where an older book prints a different figure for a shown year is in conflicts.json,
    and nothing else is.
 7. Actuals (budget.json `actuals`, from data/processed/county/actuals_acfr_<year>.csv): every figure recomputed
-   from the CSVs, config/county/acfr/*.json and known_issues.csv (level, line, actual as printed on its schedule
+   from the CSVs, governments/lancaster-county/books/County-ACFR-*.yaml and known_issues.csv (level, line, actual as printed on its schedule
    page, final, document, page, flags with their kind), and nothing else shown; no Original or variance figure;
    no actual for a year without an ACFR; the General Fund's sources and functions add to its printed totals and
    every fund's net change foots (with the printed figures); the books' totals beside them equal the CSV sums;
    every ACFR check over $5 in validation_acfr_<year>.csv is in known_issues.csv; and fund_balance_gaap.json
    equals data/processed/county/gaap_fund_balance_acfr.csv, with the General Fund and other funds adding to the total.
-8. General Fund balance (budget.json `reserve`): one Budget entry per config/county/resolutions/*.json, each line
+8. General Fund balance (budget.json `reserve`): one Budget entry per governments/lancaster-county/books/County-Resolution-*.yaml, each line
    (start, encumbrances, receipts, expenditures, commitments, remaining) equal to the General Fund column of
    resolutions_county.csv with its page, signed (expenditures and commitments negative); the calculated line equal to
    receipts - expenditures and marked calculated; start + receipts - expenditures (with encumbrances and commitments)
@@ -33,7 +33,7 @@ validation_*.csv and data/county/*.csv directly and does not import the build.
    for that year; one Actual entry per ACFR year, equal to the General Fund rows of gaap_fund_balance_acfr.csv, from
    the ACFR; Budget entries cite only resolutions and Actual entries only ACFRs; every resolution check over $5 in
    validation_resolutions_county.csv is in known_issues.csv; and the known issue on a printed line is linked to it.
-9. Context facts (budget.json `context`, from data/county/context_facts.csv): every fact equal to its CSV row (value, document,
+9. Context facts (budget.json `context`, from governments/lancaster-county/notes/context_facts.csv): every fact equal to its CSV row (value, document,
    page, kind, fund, slides that repeat it) and nothing else shown; the cited PDFs exist; no fact cites the budget
    presentation as its source unless its kind is "presentation" (a slide is not a primary source); the agency grants add to
    their printed totals (General Fund, Act 13 funds, total request) and the General Fund total and the transit line equal
@@ -56,10 +56,16 @@ import income_rules
 from changes import counts_as_income
 
 ROOT = Path(__file__).resolve().parent.parent
-GOV = govconfig.government("lancaster-county")     # the County's folders (Phase 2 moves its files there)
+GOV = govconfig.government_for_family(None, "xposition_rows")   # as build_county.py: the government this family reads
 PROCESSED = GOV.processed
-DATA = ROOT / "data" / "county"
-WEB = ROOT / "web" / "data" / "county"
+DATA_FILES = {  # the government's hand-kept files this check reads (Phase 2.2: mapping/, notes/)
+    "units": GOV.mapping / "departments.csv",
+    "account_changes": GOV.mapping / "account_changes.csv",
+    "context_facts": GOV.notes / "context_facts.csv",
+    "known_issues": GOV.notes / "known_issues.csv",
+}
+WEB = GOV.web_data
+PRIMARY = GOV.primary_fund   # the main fund's name (mapping/funds.csv role primary)
 TOLERANCE = 5
 
 
@@ -154,13 +160,13 @@ def main() -> int:
 
     # ---- printed totals ---------------------------------------------------------------------------
     print("\nPrinted totals vs shown sums:")
-    known = read(DATA / "known_issues.csv") if (DATA / "known_issues.csv").exists() else []
+    known = read(DATA_FILES["known_issues"]) if DATA_FILES["known_issues"].exists() else []
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
     dept_sum = defaultdict(float)
     for key, s in budget["series"].items():
         for a, v in zip(s["a"], s["v"]):
             code, name, f, d, b, c = acc[a]
-            grp = "General Fund" if funds[f] == "General Fund" else "Other Funds"
+            grp = PRIMARY if funds[f] == PRIMARY else "Other Funds"
             kd = "revenue" if cats[c] == "Revenue" else "expense"
             dept_sum[(key, grp, kd, depts[d])] += v
             if grp == "Other Funds":
@@ -174,7 +180,7 @@ def main() -> int:
                 sv = dept_sum[(key, p.get("dept_fund") or p["group"], p["kind"], p["department"])]
             else:
                 sv = sum(v for (k, f, kd), v in shown_tot.items() if k == key and kd == p["kind"]
-                         and (f == "General Fund") == (p["group"] == "General Fund"))
+                         and (f == PRIMARY) == (p["group"] == PRIMARY))
             diff = sv - printed
             shown_printed += 1
             if abs(diff) <= TOLERANCE and "department" in p:
@@ -186,13 +192,13 @@ def main() -> int:
                 tail = "  -> logged in known_issues.csv" if hit else "  -> NOT in known_issues.csv"
                 undocumented += not hit
             print(f"{'ok  ' if abs(diff) <= TOLERANCE else 'DIFF'} {key:12s} {p['label']:58s} p.{p['page']:<4d} printed {printed:>14,.0f}  shown {sv:>14,.0f}  diff {diff:+,.0f}{tail}")
-    print(f"{shown_printed} printed totals compared; {undocumented} differences over ${TOLERANCE} are not in data/county/known_issues.csv")
+    print(f"{shown_printed} printed totals compared; {undocumented} differences over ${TOLERANCE} are not in governments/lancaster-county/notes/known_issues.csv")
     failures += check_printed_display(budget, csv_rows, want_book, known, docs)
 
     # ---- org ------------------------------------------------------------------------------------------
-    print("\nCounty groups and departments (data/county/org_units.csv):")
+    print("\nCounty groups and departments (governments/lancaster-county/mapping/departments.csv):")
     org = budget["org"]
-    units_csv = {r["department_code"]: r for r in read(DATA / "org_units.csv")}
+    units_csv = {r["department_code"]: r for r in read(DATA_FILES["units"])}
     bad = 0
     expect_codes = set(units_csv) | set(org.get("unlisted", []))
     if set(org["codes"]) != expect_codes:
@@ -249,8 +255,7 @@ def main() -> int:
 
 def check_fund_balance(budget) -> int:
     print("\nGeneral Fund balance (budget.json reserve), recomputed from resolutions_county.csv and gaap_fund_balance_acfr.csv:")
-    cfgs = {json.loads(p.read_text())["source_doc"]: json.loads(p.read_text())
-            for p in sorted((ROOT / "config" / "county" / "resolutions").glob("*.json"))}
+    cfgs = {c["source_doc"]: c for c in GOV.books_by("budget_resolution", "budget_year").values()}
     rpath, gpath, vpath = (PROCESSED / n for n in ("resolutions_county.csv", "gaap_fund_balance_acfr.csv", "validation_resolutions_county.csv"))
     res, docs = budget.get("reserve"), budget["docs"]
     if not cfgs:
@@ -265,14 +270,14 @@ def check_fund_balance(budget) -> int:
     if bad or not res:
         print("FAIL no reserve block" if not res else "")
         return bad + (not res)
-    known = read(DATA / "known_issues.csv") if (DATA / "known_issues.csv").exists() else []
+    known = read(DATA_FILES["known_issues"]) if DATA_FILES["known_issues"].exists() else []
     rows = read(rpath)
     signs = {"fb_start": ("beginning", 1), "encumbrances": ("encumbrances", 1), "receipts_total": ("revenues", 1),
              "exp_total": ("expenditures", -1), "commitments": ("commitments", -1), "fb_end": ("ending", 1)}
     entries = res["entries"]
     want, got = Counter(), Counter()
     for doc, cfg in cfgs.items():
-        if not (ROOT / "Budget PDFs - County" / "Resolutions" / doc).exists():
+        if not GOV.pdf(doc).exists():
             bad += 1
             print(f"FAIL {doc}: PDF missing")
         gf = {r["role"]: r for r in rows if r["source_doc"] == doc and r["column"] == "general_fund"}
@@ -295,12 +300,13 @@ def check_fund_balance(budget) -> int:
                         bad += 1
                         print(f"FAIL {y} {c['label']}: resolution {mine:,} vs {vp.stem[11:]} p{c['source_page']} printed {float(c['printed']):,.0f}")
     for r in read(gpath):
-        if r["group"] == "General Fund":
+        if r["group"] == PRIMARY:
             t = "ending" if r["line"] == "Total general fund" else re.sub(r"[^a-z0-9]+", "_", r["line"].lower()).strip("_")
             want[(int(r["fiscal_year"]), "actual", r["source_doc"], t, r["line"], int(r["amount"]), int(r["source_page"]))] += 1
+    acfr_docs = {c["source_doc"] for c in GOV.books_of("audited_report").values()}
     for e in entries:
         doc = docs[e["doc"]]
-        if (e["measure"] == "budget") != (doc in cfgs) or (e["measure"] == "actual") != doc.startswith("County-ACFR-"):
+        if (e["measure"] == "budget") != (doc in cfgs) or (e["measure"] == "actual") != (doc in acfr_docs):
             bad += 1
             print(f"FAIL {e['year']} {e['measure']} cites {doc}")
         for ln in e["lines"]:
@@ -346,7 +352,7 @@ def check_fund_balance(budget) -> int:
 
 def check_context(budget) -> int:
     print("\nContext facts (budget.json context), recomputed from context_facts.csv and resolutions_county.csv:")
-    path, vpath, rpath = DATA / "context_facts.csv", PROCESSED / "validation_context_county.csv", PROCESSED / "resolutions_county.csv"
+    path, vpath, rpath = DATA_FILES["context_facts"], PROCESSED / "validation_context_county.csv", PROCESSED / "resolutions_county.csv"
     ctx, docs, bad = budget.get("context"), budget["docs"], 0
     if not path.exists():
         ok = not ctx
@@ -368,14 +374,14 @@ def check_context(budget) -> int:
             print(f"FAIL {'missing' if k in want else 'extra'} {k}")
     by = {r["id"]: num(r["value"]) for r in rows}
     for r in rows:
-        if not any((ROOT / "Budget PDFs - County" / sub / r["source_doc"]).exists() for sub in ("", "ACFR", "Resolutions")):
+        if not GOV.pdf(r["source_doc"]).exists():
             bad += 1
             print(f"FAIL {r['id']}: {r['source_doc']} missing")
         if r["source_doc"].endswith("Presentation.pdf") != (r["source_kind"] == "presentation"):
             bad += 1
             print(f"FAIL {r['id']}: kind {r['source_kind']} cites {r['source_doc']}")
     grants = [r for r in rows if r["group"] == "agency_grants" and r["id"].startswith("grant_") and r["id"][6:].isdigit()]
-    gf, a13 = sum(int(r["value"]) for r in grants if r["fund"] == "General Fund"), sum(int(r["value"]) for r in grants if r["fund"] == "Act 13")
+    gf, a13 = sum(int(r["value"]) for r in grants if r["fund"] == PRIMARY), sum(int(r["value"]) for r in grants if r["fund"] == "Act 13")
     ties = [("General Fund grants", gf, by["grants_gf"]), ("Act 13 grants", a13, by["grants_act13"]),
             ("total request", by["grants_gf"] + by["grants_act13"], by["grants_request"]),
             ("Capital Improvement Fund", by["cip_2026"] + by["cip_rollover"], by["cip_total"])]
@@ -437,7 +443,7 @@ def check_changes(budget, changes, csv_rows, want_book, book_year, newest) -> in
         return int(m.group()) if m else None
 
     rules = []
-    for r in read(DATA / "account_changes.csv"):
+    for r in read(DATA_FILES["account_changes"]):
         y = year_of(r["first_book"])
         if y is not None and prior < y <= newest:
             scope = r["department_scope"].strip()
@@ -700,7 +706,7 @@ ACFR_LEVEL = {("revenue", "line"): "revenue_source", ("expenditure", "line"): "f
 def check_actuals(budget, rows_by_doc, want_book) -> int:
     print("\nActuals (ACFR, budgetary basis), recomputed from actuals_acfr_*.csv:")
     a, docs = budget.get("actuals"), budget["docs"]
-    configs = {int(p.stem): json.loads(p.read_text()) for p in sorted((ROOT / "config" / "county" / "acfr").glob("*.json"))}
+    configs = GOV.books_by("audited_report", "fiscal_year")
     years = [y for y in sorted(configs) if (PROCESSED / f"actuals_acfr_{y}.csv").exists()]
     if not years:
         ok = not a
@@ -717,14 +723,14 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} the newest budget year ({max(want_book)}) has actuals only if its ACFR is configured")
 
-    known = read(DATA / "known_issues.csv") if (DATA / "known_issues.csv").exists() else []
+    known = read(DATA_FILES["known_issues"]) if DATA_FILES["known_issues"].exists() else []
     want = Counter()
     for y in years:
         doc = configs[y]["source_doc"]
         for r in read(PROCESSED / f"actuals_acfr_{y}.csv"):
             if r["section"] == "transfer" and r["row_type"] == "line":
                 level = "transfer"
-            elif r["fund"] != "General Fund" and r["row_type"] == "line":
+            elif r["fund"] != PRIMARY and r["row_type"] == "line":
                 continue  # special funds: totals and transfers only
             else:
                 level = ACFR_LEVEL.get((r["section"], r["row_type"]))
@@ -765,7 +771,7 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
         if None in (rev, exp, net) or abs(rev - exp + tr - net) > 0:
             fbad += 1
             print(f"FAIL {y} {fund}: revenue {rev} - expenditure {exp} + transfers {tr} != net change {net}")
-        if fund == "General Fund":
+        if fund == PRIMARY:
             for lv, tot in (("revenue_source", rev), ("function", exp)):
                 s_ = sum(v for (l, _), v in figs.items() if l == lv)
                 if s_ != tot:

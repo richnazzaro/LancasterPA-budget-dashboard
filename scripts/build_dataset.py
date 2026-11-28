@@ -294,8 +294,6 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         out_series[key] = entry
 
     ki = gov.notes / "known_issues.csv"
-    if not ki.exists():
-        ki = ROOT / "data" / gov["route"] / "known_issues.csv"
     known_issues = read_csv(ki) if ki.exists() else []
     # Projections: interned into the same accounts table before it is listed, so org mapping covers their lines.
     projection = build_projection(processed, projection_books, newest, docs, funds, depts, bureaus, cats, accounts,
@@ -751,26 +749,19 @@ def write_json(path: Path, data) -> None:
                     encoding="utf-8")
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
-    ap.add_argument("--entity", choices=["city", "county"],
-                    help="old name for --gov: city = lancaster-city, county = lancaster-county")
-    ap.add_argument("--processed", type=Path, default=None, help="the generated CSVs (default: the government's processed_dir)")
-    ap.add_argument("--out", type=Path, default=None, help="where the site JSON goes (default: web/<data_path>)")
-    args = ap.parse_args()
-    gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
-    gov = govconfig.resolve_government(gov_id)
-    if gov.kind == "county":
-        import build_county
-        out = args.out or gov.web_data
-        build_county.report(build_county.build(args.processed or gov.processed, out), out)
+def build_one(gov, processed: Path | None = None, out: Path | None = None) -> None:
+    """Build one government's site JSON. A government whose budget books are read by a layout family with its own
+    builder module (FAMILY_BUILDERS) is built by that module; every other government by build() here."""
+    module = family_module(gov, FAMILY_BUILDERS)
+    if module:
+        out = out or gov.web_data
+        module.report(module.build(processed or gov.processed, out), out)
         return
-    args.processed = args.processed or gov.processed
-    args.out = args.out or gov.web_data
-    budget = build(args.processed, args.out, gov)
+    processed = processed or gov.processed
+    out = out or gov.web_data
+    budget = build(processed, out, gov)
     import tax_rates  # the tax estimate page's rates (every government's mapping/tax_rates.csv)
-    tax_rates.write(args.out / "tax_rates.json")
+    tax_rates.write(out / "tax_rates.json")
     print(f"Books: " + ", ".join(f"{b['year']}={b['doc']}{'' if b['used'] else ' (ignored)'}"
                                  for b in budget["books"]))
     for key, s in budget["series"].items():
@@ -782,8 +773,46 @@ def main() -> None:
             print(f"  {key:16s} {len(s['a']):4d} lines  total {sum(s['v']):>14,}  (projection block, not selectable)")
     print(f"Conflicts: {budget['conflict_count']} (web/data/conflicts.json)")
     for name in ("budget.json", "staffing.json", "conflicts.json", "changes.json", "positions.json"):
-        print(f"  {name}: {(args.out / name).stat().st_size:,} bytes")
+        print(f"  {name}: {(out / name).stat().st_size:,} bytes")
+
+
+# Layout families whose books carry a different site build (departments by code letter, audited actuals beside the
+# budget, a resolution-based fund balance, context facts). A government is built by the module of the family its
+# budget books use; there is no test on its name or kind. Same table shape in check_dataset.py (FAMILY_CHECKS).
+FAMILY_BUILDERS = {"xposition_rows": "build_county"}
+
+
+def family_module(gov, table: dict):
+    """The module the government's book family selects from `table`, or None for the default build/check."""
+    import importlib
+    for family, name in table.items():
+        if gov.books_of(family):
+            return importlib.import_module(name)
+    return None
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
+    ap.add_argument("--all", action="store_true", help="build every government in site.yaml, one after another")
+    ap.add_argument("--entity", choices=["city", "county"],
+                    help="old name for --gov: city = lancaster-city, county = lancaster-county")
+    ap.add_argument("--processed", type=Path, default=None, help="the generated CSVs (default: the government's processed_dir)")
+    ap.add_argument("--out", type=Path, default=None, help="where the site JSON goes (default: web/<data_path>)")
+    args = ap.parse_args()
+    if args.all:
+        if args.gov or args.entity or args.processed or args.out:
+            ap.error("--all builds every government into its own folders; leave out --gov/--entity/--processed/--out")
+        for gid in govconfig.list_governments():
+            print(f"== {gid}")
+            build_one(govconfig.government(gid))
+        return
+    gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
+    build_one(govconfig.resolve_government(gov_id), args.processed, args.out)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except govconfig.ConfigError as e:   # a configuration mistake: say what and where, without a traceback
+        sys.exit(f"configuration error: {e}")

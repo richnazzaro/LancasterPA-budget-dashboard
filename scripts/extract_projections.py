@@ -276,7 +276,7 @@ def crosscheck_revised(doc, years, out=OUT_DIR, gov=None):
     m = m[cols]
     path = out / f"crosscheck_projection_{doc}_vs_revised_{base}_{book_stem}.csv"
     m.to_csv(path, index=False)
-    org = pd.read_csv(gov.path(gov["org"]["codes"]), dtype=str) if gov.get("org") else pd.DataFrame({"org_code": [],
+    org = pd.read_csv(gov.path(gov["org"]["codes"]), dtype=str) if (gov.get("org") or {}).get("codes") else pd.DataFrame({"org_code": [],
                                                                                                  "fund": []})
     unmapped = sorted(set(p["org_code"]) - set(org["org_code"]))
     funds = p.merge(org, on="org_code", suffixes=("", "_org"))

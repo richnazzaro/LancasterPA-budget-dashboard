@@ -1,14 +1,15 @@
 """Extract and check the County's audited actuals from its Annual Comprehensive
 Financial Reports (ACFR), budgetary basis.
 
-    python scripts/extract_county_acfr.py            # every config in config/county/acfr/
+    python scripts/extract_county_acfr.py            # every audited_report book of the government
     python scripts/extract_county_acfr.py 2024 2025  # some years
+    python scripts/extract_county_acfr.py --gov <id> # a government (default: the only one with audited reports)
 
 Each ACFR prints one "Schedule of Revenues, Expenditures, and Changes in Fund
 Balances - Budget and Actual, Budgetary Basis" per budgeted fund, with four
 columns: Original budget, Final budget, Actual, and Variance with final budget.
-config/county/acfr/<year>.json names the PDF pages (docs/COUNTY_RESEARCH.md,
-"ACFR actuals: import spec").
+governments/<id>/books/<pdf stem>.yaml (layout_family audited_report) names the
+PDF pages (docs/COUNTY_RESEARCH.md, "ACFR actuals: import spec").
 
 The 2023 and 2024 text layers split many amounts ("3 ,398,006", "( 18,962,872)",
 "$ 3 1,019,399"). As in county_rows.py, amounts are rebuilt by position, not by
@@ -36,7 +37,7 @@ the schedule's "Fund balance at December 31, modified accrual basis", and the
 same year printed in a later ACFR's ten-year table must agree.
 
 Every check allows the books' $5 rounding. A difference over $5 fails the run
-unless data/county/known_issues.csv lists it (same source_doc, page and label),
+unless governments/lancaster-county/notes/known_issues.csv lists it (same source_doc, page and label),
 and is still written to the validation file with the note.
 
 Writes, to data/processed/county/:
@@ -47,7 +48,6 @@ Writes, to data/processed/county/:
 
 import argparse
 import csv
-import json
 import re
 import sys
 from collections import defaultdict
@@ -57,12 +57,10 @@ import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from county_rows import _cluster  # noqa: E402  (rows of words by position)
+import govconfig  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG_DIR = ROOT / "config" / "county" / "acfr"
-PDF_DIR = ROOT / "Budget PDFs - County" / "ACFR"
-OUT_DIR = ROOT / "data" / "processed" / "county"
-KNOWN_ISSUES_FILE = ROOT / "data" / "county" / "known_issues.csv"
+FAMILY = "audited_report"   # the layout family this script reads (governments/<id>/books/*.yaml)
 TOLERANCE = 5
 PIECE_GAP = 3  # points: pieces of one split amount touch; columns are 15+ pt apart
 
@@ -280,10 +278,10 @@ def schedule_checks(rows, below, add):
 
 # --- tie-outs against the budget books ----------------------------------------------------------------
 
-def book_totals(fy):
+def book_totals(fy, gov):
     """{(fund, side): amount} and the book used for the year (the newest book that prints it)."""
     best = None
-    for path in sorted(OUT_DIR.glob("budget_long_*.csv")):
+    for path in sorted(gov.processed.glob("budget_long_*.csv")):
         with path.open(newline="", encoding="utf-8") as f:
             rows = [r for r in csv.DictReader(f) if r["doc_type"] == "budget"]
         years = {int(r["fiscal_year"]) for r in rows}
@@ -300,9 +298,9 @@ def book_totals(fy):
     return doc, tot
 
 
-def tieouts(rows, cfg, add):
+def tieouts(rows, cfg, add, gov):
     fy = cfg["fiscal_year"]
-    doc, book = book_totals(fy)
+    doc, book = book_totals(fy, gov)
     if doc is None:
         print(f"  no budget book prints {fy}: tie-outs skipped")
         return
@@ -395,10 +393,14 @@ def fund_balance_table(page, cfg):
 
 # --- run --------------------------------------------------------------------------------------------------
 
-def load_known():
-    if not KNOWN_ISSUES_FILE.exists():
+def known_file(gov):
+    return gov.notes / "known_issues.csv"
+
+
+def load_known(gov):
+    if not known_file(gov).exists():
         return []
-    with KNOWN_ISSUES_FILE.open(newline="", encoding="utf-8") as f:
+    with known_file(gov).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -409,8 +411,8 @@ def write_csv(path, columns, rows):
         w.writerows(rows)
 
 
-def run(cfg, known):
-    pdf_path = PDF_DIR / cfg["source_doc"]
+def run(cfg, known, gov):
+    pdf_path = gov.pdf(cfg["source_doc"])
     checks = []
 
     def add(check, fund, label, column, printed, computed, page):
@@ -444,24 +446,31 @@ def run(cfg, known):
     gf_page = next(s["page"] for s in cfg["schedules"] if s["fund"] == "General Fund")
     add("schedule vs governmental funds statement", "General Fund",
         f"{fy} General Fund Transfers out actual vs governmental funds statement p{gp}", "actual", sched_out, gaap_out, gf_page)
-    tieouts(rows, cfg, add)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    write_csv(OUT_DIR / f"actuals_acfr_{fy}.csv", COLUMNS, rows)
-    write_csv(OUT_DIR / f"validation_acfr_{fy}.csv", VALIDATION_COLUMNS, checks)
+    tieouts(rows, cfg, add, gov)
+    gov.processed.mkdir(parents=True, exist_ok=True)
+    write_csv(gov.processed / f"actuals_acfr_{fy}.csv", COLUMNS, rows)
+    write_csv(gov.processed / f"validation_acfr_{fy}.csv", VALIDATION_COLUMNS, checks)
     return rows, gaap, checks
 
 
-def main():
+def configs(gov):
+    """{fiscal year: book config} for every audited_report book of the government, by year."""
+    return gov.books_by(FAMILY, "fiscal_year")
+
+
+def main(argv=None, gov=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("years", nargs="*", type=int)
-    args = ap.parse_args()
-    known = load_known()
-    cfgs = {int(p.stem): json.loads(p.read_text()) for p in sorted(CONFIG_DIR.glob("*.json"))}
+    ap.add_argument("--gov", help=f"government id (default: the only government with {FAMILY} books)")
+    args = ap.parse_args(argv)
+    gov = gov or govconfig.government_for_family(args.gov, FAMILY)
+    known = load_known(gov)
+    cfgs = configs(gov)
     years = args.years or sorted(cfgs)
     unknown_fail = 0
     gaap_all = []
     for fy in years:
-        rows, gaap, checks = run(cfgs[fy], known)
+        rows, gaap, checks = run(cfgs[fy], known, gov)
         gaap_all.extend(gaap)
         bad = [c for c in checks if not c["passed"]]
         unlogged = [c for c in bad if not c["known_issue"]]
@@ -473,22 +482,23 @@ def main():
                   f"printed {c['printed']:,} computed {c['computed']:,} diff {c['diff']:+,}")
     # Table 3: keep each year from its own ACFR; a later ACFR printing the same year must agree.
     if not args.years:
+        year_of = {c["source_doc"]: y for y, c in cfgs.items()}   # each report's own year
         own = {}
         for r in gaap_all:
             k = (r["fiscal_year"], r["group"], r["line"])
-            if int(r["source_doc"][12:16]) == r["fiscal_year"]:
+            if year_of[r["source_doc"]] == r["fiscal_year"]:
                 own[k] = r
         for r in gaap_all:
             k = (r["fiscal_year"], r["group"], r["line"])
             if k in own and own[k] is not r and own[k]["amount"] != r["amount"]:
                 unknown_fail += 1
                 print(f"  FAIL Table 3 {k}: {own[k]['source_doc']} {own[k]['amount']:,} vs {r['source_doc']} {r['amount']:,}")
-        write_csv(OUT_DIR / "gaap_fund_balance_acfr.csv", GAAP_COLUMNS,
+        write_csv(gov.processed / "gaap_fund_balance_acfr.csv", GAAP_COLUMNS,
                   sorted(own.values(), key=lambda r: (r["fiscal_year"], [g for g, _ in GAAP_LINES].index(r["group"]), r["line"])))
         print(f"Table 3 fund balances: {len(own)} figures for {sorted({k[0] for k in own})}, "
               f"each agreeing with every later ACFR that prints its year")
     if unknown_fail:
-        print(f"{unknown_fail} differences not in {KNOWN_ISSUES_FILE.relative_to(ROOT)}")
+        print(f"{unknown_fail} differences not in {govconfig.rel(known_file(gov))}")
     return 1 if unknown_fail else 0
 
 

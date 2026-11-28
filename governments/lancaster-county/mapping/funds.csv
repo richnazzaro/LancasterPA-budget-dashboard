@@ -1,0 +1,11 @@
+code_prefix,name,role,paid_by,description,printed_names
+,General Fund,primary,,The County's main operating fund.,general fund
+B,Fund B,special,,Liquid Fuels (Fund B),liquid fuels
+E,Fund E,special,,Drug & Alcohol (Fund E),drug & alcohol
+F,Fund F,special,,Domestic Relations (Fund F),domestic relations
+G,Fund G,special,,Aging (Fund G),aging
+EI,Fund EI,special,,Early Intervention (Fund EI),early intervention
+H,Fund H,special,,Behavioral Health (Fund H),behavioral health
+R,Fund R,special,,Developmental Services (Fund R),developmental services
+H+R+EI,Fund H+R+EI,special,,"Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI); the ACFR reports the three as one fund.",
+Y,Fund Y,special,,Children & Youth (Fund Y),children & youth

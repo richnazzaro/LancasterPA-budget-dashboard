@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 0 Contracts | Built; **PR #22 open, not merged** | 442d37a | Owner runs the Phase 0 owner check and merges PR #22 |
 | 1 City into its folder | Built (1.3 finished; staffing long form moved to Phase 4); re-verified by Hermes; **owner check pending** | `1b9c5e4` (local `feature/portable-phase1`) | Owner runs the Phase 1 owner check; PR after PR #22 merges |
-| 2 County into its folder | Not started | — | — |
+| 2 County into its folder | Built (2.1–2.7), re-verified by Hermes; **owner check pending** | local `feature/portable-phase2` | Owner runs the Phase 2 owner check; push + PR |
 | 3 Website reads the manifest | Not started | — | — |
 | 4 Read / Detect / Review tools | Not started | — | — |
 | 5 Pilot: School District of Lancaster (owner runs it) | Not started | — | — |
@@ -35,6 +35,18 @@
 - **Known:** five committed `validation_*.csv` files (2022, 2023, 2024, 2025, 2026 books) differ from a fresh run in staffing-sum float noise (e.g. 11.399999999999999 vs 11.4); no pass/fail flag changes.
 - **Known:** the order of two notes in `positions.json` (`pairs.2023~2022.artifacts` 19 and 20, orgs 1861000/1862000) follows `PYTHONHASHSEED`, with the old and the new code alike (seeds 0–1 one order, 2–3 the other). Parity compares lists in order, so a rebuild can report this file as different; fix the sort in Phase 2 (it is a build bug, not a data change). The same fresh-vs-committed drift happens with the unmodified code at `442d37a`, so it predates this phase; the committed files are left as they are.
 - **Docs:** README, PIPELINE, REFERENCE, SITE and REBUILD paths updated; `docs/portable/CONFIG.md` regenerated.
+
+**Phase 2 (2026-11-28, Opus delegate):** branch `feature/portable-phase2` from `27fef76`, worktree `Lancaster Dashboard - portable-p2`. Steps 2.1–2.7 of the brief are done (the brief's numbering: 2.3 literals, 2.4 one build/check, 2.5 PDFs, 2.6 positions order, 2.7 workflow).
+
+- **Books (2.1):** the nine County JSONs became `governments/lancaster-county/books/<pdf stem>.yaml` (`xposition_rows` for the three budget books, `audited_report` for the ACFRs, `budget_resolution` for the resolutions; `status: reviewed`; new key `folder` names the `sources/` subfolder). `layout_family` and `status` are now required by `book.schema.json`. `govconfig.Gov` gained `books_of(family)`, `books_by(family, year_field)` (stops on two books for one year) and `pdf(doc)`; `government_for_family()` picks the government for a family's stand-alone script (`--gov` on each). `ingest.py --gov lancaster-county --all` (= `--county`) runs books, resolutions, context facts, then ACFRs. `config/` holds only `portable_allowlist.csv`.
+- **Hand-kept files (2.2):** `org_units` → `mapping/departments.csv`, `account_changes` → `mapping/`, `known_issues`, `ocr_corrections`, `context_facts` → `notes/`, `elected_offices` → `content/` (reader-facing labels). CSV schemas renamed without the `county_` prefix; `validate_config.py` finds every government's hand-kept CSV by its place in the folder (`GOVERNMENT_CSV`) and reports one no schema covers.
+- **Literals (2.3):** `mapping/funds.csv` for the County (row order = fund order, replaces `FUND_ORDER`; `General Fund` role primary, so `Gov.primary_fund` replaces the `"General Fund"` comparisons in `build_county`/`check_county`); `government.yaml` `org` block (units, `group_by: code_letter`, chart PDF/page, the elected-office chart and list pages), `context.presentation`, `source_path_label` (the `path` prefix budget.json writes, kept byte-identical), `display.reserve_name` for the balance name, `route` for `entity`. `web/config.json` and `web/app.js` untouched (Phase 3).
+- **One build, one check (2.4):** `build_dataset.py` / `check_dataset.py` pick the County modules by the government's book family (`FAMILY_BUILDERS`, `FAMILY_CHECKS`), not by name or kind; `--all` builds/checks every government in `site.yaml`; a configuration error prints one line instead of a traceback. The module code stays in `build_county.py` / `check_county.py`.
+- **PDFs (2.5):** `Budget PDFs - County/**` → `governments/lancaster-county/sources/` (subfolders kept); `governments/lancaster-city/sources/county` now links there. `cp -RL web/.` before and after: same 36 files, same SHA-1 for all 22 PDFs.
+- **Determinism (2.6):** `changes.py` iterated a set of org codes when pairing moved orgs; it now sorts them. Seeds 0, 1, 2, 3 all give the committed `positions.json`.
+- **Workflow (2.7):** one `pages.yml` step runs `build_dataset.py --all` and `check_dataset.py --all`; the symlink comment is fixed; the file parses as YAML.
+- **Verified:** `ingest.py --gov lancaster-county --all` and `--county` exit 0 (1720/1794/1743 line items; 181 resolution figures, 201 checks; 34 context facts, 64 page checks, 0 failed; Table 3 12 figures); City `ingest.py --all` exit 0; `build_dataset.py --all` without a fixed seed; parity 78 of 83 equal, the 5 others are the known City `validation_*.csv` float noise (all `web/data` equal); `check_dataset.py --all` 0 series mismatches for both, County check prints the same 113 `ok` lines and the same DIFF lines as at baseline; `validate_config.py` OK, 46 files (23 CSVs); `check_portable.py` 421 → 381 code hits.
+- **Known:** County-only extraction code (`extract_county*.py`, `county_rows.py`) still matches printed labels such as "General Fund" and ACFR table titles; those are words the book prints, kept in the family readers. `build_county`/`check_county` still resolve their government at import (the one with `xposition_rows` books); a second government of that family needs them to take `gov` as a parameter.
 
 **Done before Phase 0 (2026-11-28):** plan committed locally; owner decisions D1–D6 and the opening view recorded; origin/main `fcbabbb` merged in; worktree created; PyYAML 6.0.4 and jsonschema 4.26.0 installed in the main checkout's `.venv` (not yet in `requirements.txt`); baseline inventory written; School District of Lancaster sources checked (below); this plan.
 
@@ -182,7 +194,14 @@ OCR is an option of the Read step (`ocr_pages.py`), not a family.
 
 **Gate:** processed-CSV parity for the 3 County books, ACFRs, resolutions; `parity.py` equal for `web/data/county/*`; both checks 0 mismatches; no County literals in the shared scripts.
 
-**Owner check (≈20 min):** run build + check for both governments with one command; read `governments/lancaster-county/mapping/funds.csv`.
+**Owner check (≈20 min):** run from the repository root, with the venv active.
+1. `python scripts/ingest.py --gov lancaster-county --all` (≈3 min): exits 0; the last line is "Table 3 fund balances: 12 figures …".
+2. `python scripts/build_dataset.py --all && python scripts/check_dataset.py --all`: one command builds and checks both governments; it ends "--all: 2 government(s) passed".
+3. `python scripts/parity.py snapshot HEAD /tmp/p2-head && python scripts/parity.py compare /tmp/p2-head`: every `web/data` file equal (parity ignores the build time `generated`; `git diff web/data` also shows `changes.json` re-ordered keys, which parity compares as parsed data). Afterwards `git checkout -- web/data data/processed`.
+4. Open `governments/lancaster-county/mapping/funds.csv` beside the 2026 budget book's fund list (`governments/lancaster-county/sources/County-2026-Budget-Book.pdf`, the fund summary pages) and the ACFR's fund schedules: every fund the book prints is a row, the names match, the row order is the order you want funds listed. The `description` column is the site's short fund name for now; write a plain sentence where you want one (it reaches the site in Phase 3).
+5. Open `governments/lancaster-county/government.yaml` (`org`, `context`, `source_path_label`) and one book YAML, e.g. `books/County-ACFR-2025.yaml`, and confirm they say what the PDFs print.
+6. Guard: in `books/County-Resolution-79-of-2025.yaml` change `budget_year: 2026` to `2025`, run `python scripts/build_dataset.py --all`, read the one-line error ("configuration error: governments/lancaster-county/books: two budget_resolution books for budget_year 2025: County-Resolution-79-of-2025.pdf and County-Resolution-83-of-2024.pdf"), and change it back.
+7. `python -m http.server 8765 --directory web`, open http://localhost:8765/#/county/ and a County ACFR and a resolution source link: the PDFs still open at `pdfs/county/ACFR/…` and `pdfs/county/Resolutions/…`.
 
 ## Phase 3: The website reads the manifest
 

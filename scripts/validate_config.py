@@ -4,11 +4,10 @@
 What it checks:
   site.yaml, kinds/*.yaml, governments/*/government.yaml, and when present governments/*/books/*.yaml,
   governments/*/content/calendar.yaml and governments/*/content/rules/*.yaml;
-  today's per-book configs (config/*.json, config/county/*.json, config/county/acfr/*.json,
-  config/county/resolutions/*.json) against schemas/book.schema.json, and content/rules/tax_limit.yaml against
-  schemas/tax_limit.schema.json, so the schemas are proven to describe the files that exist;
-  today's hand-kept CSVs (data/*.csv, data/county/*.csv) against schemas/csv/: required columns, unknown columns,
-  and every value (types, allowed values, forms such as page numbers and account codes).
+  every government's hand-kept CSVs (mapping/, notes/, content/) against schemas/csv/: required columns, unknown
+  columns, and every value (types, allowed values, forms such as page numbers and account codes). Which schema checks
+  a CSV follows from its place in the government's folder (GOVERNMENT_CSV below); a CSV there that no schema covers
+  is reported.
 
 Exit status 0 when everything is valid; 1 with one readable line per problem (file, field or row/column, what was
 expected).
@@ -32,39 +31,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import govconfig  # noqa: E402
 from govconfig import ROOT, ConfigError, rel  # noqa: E402
 
-# Each CSV schema (schemas/csv/<name>.schema.json) and the hand-kept files it checks today. Phase 1 and 2 move these
-# files into governments/<id>/mapping|notes|content; only this table changes then.
-CSV_FILES = {
-    "funds": ["governments/lancaster-city/mapping/funds.csv"],
-    "income_rules": ["governments/lancaster-city/mapping/income_rules.csv",
-                     "governments/lancaster-county/mapping/income_rules.csv"],
-    "income_sources": ["governments/lancaster-city/mapping/income_sources.csv"],
-    "known_issues": ["governments/lancaster-city/notes/known_issues.csv", "data/county/known_issues.csv"],
-    "line_notes": ["governments/lancaster-city/notes/line_notes.csv"],
-    "ocr_corrections": ["governments/lancaster-city/notes/ocr_corrections.csv", "data/county/ocr_corrections.csv"],
-    "org_descriptions": ["governments/lancaster-city/content/org_descriptions.csv"],
-    "org_structure": ["governments/lancaster-city/mapping/org_structure.csv"],
-    "org_units": ["governments/lancaster-city/mapping/units.csv"],
-    "policy_notes": ["governments/lancaster-city/notes/policy_notes.csv"],
-    "sign_corrections": ["governments/lancaster-city/notes/sign_corrections.csv"],
-    "staffing_corrections": ["governments/lancaster-city/notes/staffing_corrections.csv"],
-    "tax_limit_lines": ["governments/lancaster-city/content/rules/tax_limit_lines.csv"],
-    "tax_rates": ["governments/lancaster-city/mapping/tax_rates.csv",
-                  "governments/lancaster-county/mapping/tax_rates.csv"],
-    "county_account_changes": ["data/county/account_changes.csv"],
-    "county_context_facts": ["data/county/context_facts.csv"],
-    "county_elected_offices": ["data/county/elected_offices.csv"],
-    "county_org_units": ["data/county/org_units.csv"],
+# Each hand-kept CSV a government may have (its path inside governments/<id>/) and the schema that checks it
+# (schemas/csv/<name>.schema.json). Every government's files are found through this one table.
+GOVERNMENT_CSV = {
+    "mapping/funds.csv": "funds",
+    "mapping/income_rules.csv": "income_rules",
+    "mapping/income_sources.csv": "income_sources",
+    "mapping/tax_rates.csv": "tax_rates",
+    "mapping/org_structure.csv": "org_structure",
+    "mapping/units.csv": "org_units",
+    "mapping/departments.csv": "departments",
+    "mapping/account_changes.csv": "account_changes",
+    "notes/known_issues.csv": "known_issues",
+    "notes/line_notes.csv": "line_notes",
+    "notes/policy_notes.csv": "policy_notes",
+    "notes/ocr_corrections.csv": "ocr_corrections",
+    "notes/sign_corrections.csv": "sign_corrections",
+    "notes/staffing_corrections.csv": "staffing_corrections",
+    "notes/context_facts.csv": "context_facts",
+    "content/org_descriptions.csv": "org_descriptions",
+    "content/elected_offices.csv": "elected_offices",
+    "content/rules/tax_limit_lines.csv": "tax_limit_lines",
 }
+CSV_SCHEMAS = sorted(set(GOVERNMENT_CSV.values()))
+HAND_KEPT = ("mapping", "notes", "content")   # the folders whose CSVs are hand-kept (not sources/, data/, review/)
 
-# Today's JSON configs and the schema that describes each group.
-LEGACY_JSON = [
-    ("config/*.json", "book"),
-    ("config/county/*.json", "book"),
-    ("config/county/acfr/*.json", "book"),
-    ("config/county/resolutions/*.json", "book"),
-]
-LEGACY_TAX_LIMIT = "content/rules/tax_limit.yaml"
+
+def csv_targets() -> list[tuple[Path, str | None]]:
+    """Every hand-kept CSV of every government, with its schema name (None: no schema covers it)."""
+    out = []
+    for g in sorted(govconfig.GOVERNMENTS_DIR.glob("*/")):
+        for folder in HAND_KEPT:
+            for p in sorted((g / folder).rglob("*.csv")):
+                out.append((p, GOVERNMENT_CSV.get(p.relative_to(g).as_posix())))
+    return out
 
 
 def yaml_targets() -> list[tuple[Path, str]]:
@@ -81,18 +81,13 @@ def yaml_targets() -> list[tuple[Path, str]]:
     return out
 
 
-def legacy_targets() -> list[tuple[Path, str]]:
-    out = []
-    for pattern, kind in LEGACY_JSON:
-        out += [(p, kind) for p in sorted(ROOT.glob(pattern)) if p.name != Path(LEGACY_TAX_LIMIT).name]
-    if (ROOT / LEGACY_TAX_LIMIT).exists():
-        out.append((ROOT / LEGACY_TAX_LIMIT, "tax_limit"))
-    return out
-
-
 def csv_schema_for(path: Path) -> str | None:
-    r = rel(path)
-    return next((name for name, paths in CSV_FILES.items() if r in paths), None)
+    """The schema of a CSV inside a government's folder, from its path there."""
+    try:
+        inside = path.resolve().relative_to(govconfig.GOVERNMENTS_DIR.resolve())
+    except ValueError:
+        return None
+    return GOVERNMENT_CSV.get(Path(*inside.parts[1:]).as_posix())
 
 
 def check_csv(path: Path, schema_name: str) -> list[str]:
@@ -157,7 +152,7 @@ def guess_kind(path: Path) -> str | None:
         return "calendar"
     if name.startswith("tax_limit"):
         return "tax_limit"
-    if parent == "books" or parent in ("county", "acfr", "resolutions", "config"):
+    if parent == "books":
         return "book"
     return None
 
@@ -170,7 +165,7 @@ def run_one(path: Path, kind: str | None, csv_schema: str | None) -> list[str]:
         name = csv_schema or csv_schema_for(path)
         if not name:
             return [f"{rel(path)}: no CSV schema is mapped to this file; add --csv-schema NAME "
-                    f"(one of: {', '.join(CSV_FILES)})"]
+                    f"(one of: {', '.join(CSV_SCHEMAS)})"]
         return check_csv(path, name)
     if kind not in govconfig.SCHEMA_FOR:
         return [f"{rel(path)}: cannot tell which schema checks this file; add --schema "
@@ -182,7 +177,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--file", type=Path, help="check only this file")
     ap.add_argument("--schema", choices=sorted(govconfig.SCHEMA_FOR), help="schema for --file (default: from its name)")
-    ap.add_argument("--csv-schema", choices=sorted(CSV_FILES), help="CSV schema for --file")
+    ap.add_argument("--csv-schema", choices=CSV_SCHEMAS, help="CSV schema for --file")
     ap.add_argument("--list", action="store_true", help="list each file and its schema, then stop")
     a = ap.parse_args()
 
@@ -193,11 +188,11 @@ def main() -> int:
         print(f"{rel(a.file)}: {'OK' if not problems else f'{len(problems)} problem(s)'}")
         return 1 if problems else 0
 
-    targets = [(p, k, None) for p, k in yaml_targets() + legacy_targets()]
-    targets += [(ROOT / f, "csv", name) for name, files in CSV_FILES.items() for f in files]
+    targets = [(p, k, None) for p, k in yaml_targets()]
+    targets += [(p, "csv" if name else "csv?", name) for p, name in csv_targets()]
     if a.list:
         for p, k, name in targets:
-            schema = f"csv/{name}.schema.json" if k == "csv" else govconfig.SCHEMA_FOR.get(k, "?")
+            schema = f"csv/{name}.schema.json" if name else govconfig.SCHEMA_FOR.get(k, "?")
             print(f"{rel(p):60} {schema}")
         return 0
 
@@ -205,6 +200,9 @@ def main() -> int:
     for p, k, name in targets:
         if k == "rule?":
             got = [f"{rel(p)}: no schema for this rule file yet (only tax_limit.yaml has one)"]
+        elif k == "csv?":
+            got = [f"{rel(p)}: no CSV schema covers this file; hand-kept CSVs are "
+                   + ", ".join(GOVERNMENT_CSV) + " (scripts/validate_config.py GOVERNMENT_CSV)"]
         else:
             got = run_one(p, k, name)
         if got:
@@ -216,7 +214,8 @@ def main() -> int:
         print(f"{len(problems)} problem(s) in {bad_files} of {len(targets)} files")
         return 1
     print(f"OK: {len(targets)} files valid "
-          f"({sum(1 for _, k, _ in targets if k == 'csv')} CSVs, {sum(1 for _, k, _ in targets if k != 'csv')} YAML/JSON)")
+          f"({sum(1 for _, k, _ in targets if k.startswith('csv'))} CSVs, "
+          f"{sum(1 for _, k, _ in targets if not k.startswith('csv'))} YAML/JSON)")
     return 0
 
 

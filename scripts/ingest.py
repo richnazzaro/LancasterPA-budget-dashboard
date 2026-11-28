@@ -1,26 +1,27 @@
-"""One command for any City of Lancaster or Lancaster County budget book: detect, extract, check.
+"""One command for any government's budget books: detect, extract, check.
 
 Usage:
     python scripts/ingest.py "governments/lancaster-city/sources/2026-Adopted-Budget-2026.pdf"
-    python scripts/ingest.py --all                 # every budget PDF in Budget PDFs - City/
-                                                   # (skips the org chart and org descriptions PDFs)
-    python scripts/ingest.py --all --dir "/path/to/Budget PDFs - City"
-    python scripts/ingest.py --county              # every County book in Budget PDFs - County/
-    python scripts/ingest.py "Budget PDFs - County/County-2026-Budget-Book.pdf"
+    python scripts/ingest.py --all                 # every PDF of the default government (site.yaml)
+    python scripts/ingest.py --gov lancaster-county --all
+    python scripts/ingest.py --all --dir "/path/to/folder of PDFs"
+    python scripts/ingest.py --county              # old name for --gov <route county> --all
 
-County books (any PDF in a folder named "Budget PDFs - County") go to
-extract_county.py instead of steps 2-3 below, then every pair of County books
-that print the same year is compared line by line. A scanned County book is
-OCR'd (cached) with the "ocr" settings of its config/county/ file. Then the
-County's budget resolutions (Budget PDFs - County/Resolutions/, one per
-config/county/resolutions/<year>.json) are read and checked by
-extract_county_resolutions.py, and the context facts in data/county/context_facts.csv are
-checked against the pages they cite by verify_county_context.py.
+Each PDF is read by the reader its book YAML (governments/<id>/books/<pdf stem>.yaml) names with layout_family
+(the READERS table below). PDFs that government.yaml names as other documents (an org chart, unit descriptions, a
+budget presentation) are skipped by --all. Two kinds of reader:
+  - per book (lineitem_columns, projection_book): steps 1-4 below, one PDF at a time;
+  - per family (xposition_rows, budget_resolution, audited_report): all of the government's books of the family at
+    once, then the next family (AFTER_BOOKS): budget books read by x-position (extract_county.py) and every pair of
+    them that print the same year compared line by line; budget resolutions (extract_county_resolutions.py, checked
+    against the books' printed Grand Totals); the context facts in notes/context_facts.csv checked against the pages
+    they cite (verify_county_context.py); audited reports (extract_county_acfr.py, tied out to the books). A scanned
+    book is OCR'd (cached) with the "ocr" settings of its book YAML.
 
-For each PDF:
+For each per-book PDF:
   1. Detect whether it has a usable text layer (share of pages with text) or
      needs OCR. OCR runs automatically and is cached (data/ocr_cache/).
-  2. Load its layout from config/<pdf stem>.json. If there is none, infer one
+  2. Load its layout from its book YAML. If there is none, infer one
      from the column header rows ("2025 ORIGINAL BUDGET", "RECEIVED YTD
      11/14/2025", "2026 PROPOSED", ...) and the staffing header, write it,
      and say so: an inferred config must be reviewed before it is trusted.
@@ -41,7 +42,7 @@ import io
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, namedtuple
 from datetime import date
 from pathlib import Path
 
@@ -57,10 +58,6 @@ import fund_balance
 import govconfig
 from extract_layout import load_page_lines, load_text_page_lines
 from ocr_pages import cache_dir, ocr_document
-# PDFs in PDF_DIR that are not budget books. --all skips them; naming one explicitly is an error.
-# The org chart and org descriptions feed the dashboard's org structure instead
-# (scripts/extract_org_descriptions.py, data/org_*_2027.csv); they have no budget tables.
-NOT_BUDGET_BOOK = re.compile(r"org[ _-]*chart|org[ _-]*descriptions?", re.IGNORECASE)
 TEXT_PAGE_CHARS = 50       # a page "has text" when it yields this many characters
 TEXT_BOOK_SHARE = 0.8      # a book is text-layer when this share of pages has text
 
@@ -287,11 +284,57 @@ def _newest_layout_config(gov):
 
 # Which code reads a book: its layout_family, and for line-item books how its pages are read (`reading`).
 # A new layout needs a new row here (engine code, once); a new government or year never does.
+#   scope "book":   one PDF at a time, with the per-book report below (line items, fund balance page, neighbours).
+#   scope "family": every book of the family at once (they share output files or compare books with each other);
+#                   run(gov, pdfs) prints its own report and returns an exit status.
+Reader = namedtuple("Reader", "scope run")
+
+
+def _xposition_books(gov, pdfs):
+    """Budget books read by x-position rows (extract_county.py), then every pair of books printing the same year."""
+    import extract_county
+    status = 0
+    for p in pdfs:
+        cfg = govconfig.book_config(gov.id, p.name) or {}
+        if text_share(p)[0] < TEXT_BOOK_SHARE and "ocr" not in cfg:
+            # A scanned book is read by OCR with the "ocr" settings of its book YAML (dpi, clean, column_years).
+            print(f"{p.name}: scanned, and {govconfig.rel(gov.books / (p.stem + '.yaml'))} has no \"ocr\" "
+                  "settings. Skipped.")
+            status = max(status, 2)
+            continue
+        code, rep = extract_county.run(p, gov)
+        print("\n".join(rep))
+        status = max(status, code)
+    for year, a, b, n, nd, net in extract_county.crossbook(gov):
+        print(f"cross-book {year}: {a} vs {b}: {n} lines, {nd} differ (net {net:+,.0f}); "
+              f"see {govconfig.rel(gov.processed)}/crosscheck_{year}_{a}_vs_{b}.csv")
+    return status
+
+
+def _resolutions(gov, pdfs):
+    """Budget resolutions: the primary fund's balance at the start and end of each budget year. Run after the budget
+    books, whose printed Grand Totals they are checked against."""
+    import extract_county_resolutions
+    return extract_county_resolutions.main([], gov=gov)
+
+
+def _audited_reports(gov, pdfs):
+    """Audited reports: actuals by fund (budgetary basis) and fund balances (GAAP), tied out to the budget books."""
+    import extract_county_acfr
+    return extract_county_acfr.main([], gov=gov)
+
+
 READERS = {
-    ("lineitem_columns", "word_boxes"): lambda pdf, cfg, gov: extract_layout.run(pdf, None, gov.processed, gov=gov),
-    ("lineitem_columns", "char_rows"): lambda pdf, cfg, gov: extract_budget.run(pdf, gov.processed, gov=gov, cfg=cfg),
-    ("projection_book", None): lambda pdf, cfg, gov: extract_projections.run(pdf, gov.processed, gov=gov, cfg=cfg),
+    ("lineitem_columns", "word_boxes"): Reader("book", lambda pdf, cfg, gov: extract_layout.run(pdf, None, gov.processed, gov=gov)),
+    ("lineitem_columns", "char_rows"): Reader("book", lambda pdf, cfg, gov: extract_budget.run(pdf, gov.processed, gov=gov, cfg=cfg)),
+    ("projection_book", None): Reader("book", lambda pdf, cfg, gov: extract_projections.run(pdf, gov.processed, gov=gov, cfg=cfg)),
+    ("xposition_rows", None): Reader("family", _xposition_books),
+    ("budget_resolution", None): Reader("family", _resolutions),
+    ("audited_report", None): Reader("family", _audited_reports),
 }
+# The order the "family" readers run in after the per-book readers: resolutions and audited reports are checked
+# against the budget books' output, so they come after them.
+FAMILY_ORDER = ["xposition_rows", "budget_resolution", "audited_report"]
 
 
 def reader_key(cfg):
@@ -301,13 +344,13 @@ def reader_key(cfg):
 
 def extract_one(pdf_path, cfg, gov):
     key = reader_key(cfg)
-    if key not in READERS:
+    if key not in READERS or READERS[key].scope != "book":
         sys.exit(f"{cfg.get('source_doc')}: no reader for layout_family {key[0]!r}"
                  + (f" with reading {key[1]!r}" if key[1] else "")
                  + f"; known: {', '.join(sorted({k[0] for k in READERS}))}")
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        stats = READERS[key](pdf_path, cfg, gov)
+        stats = READERS[key].run(pdf_path, cfg, gov)
     return stats, buf.getvalue()
 
 
@@ -375,73 +418,43 @@ def ingest(pdf_path, gov):
     return rep
 
 
-def ingest_county(pdfs):
-    """Extract and check County books (extract_county.py); return the exit status."""
-    import extract_county
-    status = 0
-    for p in pdfs:
-        cfg_path = extract_county.CONFIG_DIR / f"{p.stem}.json"
-        cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
-        if text_share(p)[0] < TEXT_BOOK_SHARE and "ocr" not in cfg:
-            # A scanned County book is read by OCR with the settings in its
-            # config (dpi, clean, column_years); see County-2024-Budget-Book.json.
-            print(f"{p.name}: scanned, and {cfg_path.relative_to(ROOT)} has no \"ocr\" "
-                  "settings. Skipped.")
-            status = max(status, 2)
-            continue
-        code, rep = extract_county.run(p)
-        print("\n".join(rep))
-        status = max(status, code)
-    for year, a, b, n, nd, net in extract_county.crossbook():
-        print(f"cross-book {year}: {a} vs {b}: {n} lines, {nd} differ (net {net:+,.0f}); "
-              f"see data/processed/county/crosscheck_{year}_{a}_vs_{b}.csv")
-    # The budget resolutions (Budget PDFs - County/Resolutions/): General Fund balance at the start and end of
-    # each budget year. Run after the books, whose printed Grand Totals they are checked against.
-    import extract_county_resolutions
-    status = max(status, extract_county_resolutions.main([]))
-    # The context facts (data/county/context_facts.csv): confirm every figure is on the page it cites.
+def context_facts(gov, pdfs):
+    """The government's context facts (notes/context_facts.csv): confirm every figure is on the page it cites."""
     import verify_county_context
-    status = max(status, verify_county_context.main([]))
-    return status
+    if not verify_county_context.facts_file(gov).exists():
+        return 0
+    return verify_county_context.main([], gov=gov)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("pdf", nargs="*", type=Path)
-    ap.add_argument("--all", action="store_true", help="every PDF in the government's sources folder")
-    ap.add_argument("--dir", type=Path, help="a folder of PDFs (default: the government's sources folder)")
-    ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
-    ap.add_argument("-v", "--verbose", action="store_true", help="show each extractor's log")
-    ap.add_argument("--county", action="store_true",
-                    help="every County budget book (those with a config in config/county/)")
-    args = ap.parse_args()
-    gov = govconfig.resolve_government(args.gov)
-    county_gov = govconfig.government("lancaster-county")
-    if args.county:
-        # Only the budget books: a County PDF is a book when it has a layout config in config/county/. The
-        # budget presentation in the same folder is not one (its facts are checked by verify_county_context).
-        import extract_county
-        books = [p for p in sorted(county_gov.sources.glob("*.pdf"))
-                 if (extract_county.CONFIG_DIR / f"{p.stem}.json").exists()]
-        sys.exit(ingest_county(books))
-    args.dir = args.dir or gov.sources
-    pdfs = sorted(args.dir.glob("*.pdf")) if args.all else args.pdf
-    county = [p for p in pdfs if p.resolve().parent.name == county_gov.sources.name]
-    if county:
-        if len(county) != len(pdfs):
-            ap.error("give City and County books in separate runs")
-        sys.exit(ingest_county(county))
-    others = [p for p in pdfs if NOT_BUDGET_BOOK.search(p.stem)]
-    if others and not args.all:
-        ap.error("not a budget book: " + ", ".join(p.name for p in others))
-    for p in others:
-        print(f"skipping {p.name}: not a budget book (org chart / descriptions)")
-    pdfs = [p for p in pdfs if p not in others]
-    if not pdfs:
-        ap.error("give a PDF or --all")
+# After the per-book readers: the family readers and the context-facts check, in this order. Resolutions and audited
+# reports are checked against the budget books' output; context facts cite the resolutions and books.
+AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "audited_report"]
+# A family that runs whenever another one does (the resolutions are re-checked against fresh budget books).
+RUNS_WITH = {"xposition_rows": ["budget_resolution"]}
 
-    reports = [ingest(p, gov) for p in pdfs]
-    fund_balance.crossbook(gov.processed)
+
+def non_book_documents(gov) -> set[str]:
+    """Source PDFs the government names in government.yaml that are not budget books (an org chart, the descriptions
+    of its units, a budget presentation that context facts cite); --all skips them, and naming one is an error."""
+    org, ctx = gov.get("org") or {}, (gov.get("context") or {}).get("presentation") or {}
+    named = {n for n in (org.get("chart_pdf"), org.get("descriptions_pdf"), ctx.get("file")) if n}
+    return {n for n in named if govconfig.book_config(gov.id, n) is None}  # an org chart printed in a book stays a book
+
+
+def government_of(pdf: Path, default):
+    """The government whose sources folder holds the PDF; `default` when none does."""
+    for gid in govconfig.list_governments():
+        g = govconfig.government(gid)
+        try:
+            pdf.resolve().relative_to(g.sources.resolve())
+            return g
+        except ValueError:
+            continue
+    return default
+
+
+def report_books(reports, gov, args) -> int:
+    """Print the per-book report (line items, fund balance page, neighbouring books); return the exit status."""
     cfgs = _layout_configs(gov)
     status = 0
     print()
@@ -503,6 +516,71 @@ def main():
                       f"{st['possible_ocr_errors']} possible OCR errors")
         if args.verbose:
             print(r["log"])
+    return status
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("pdf", nargs="*", type=Path)
+    ap.add_argument("--all", action="store_true", help="every PDF of the government (its sources folder and the folders "
+                                                       "its book YAMLs name)")
+    ap.add_argument("--dir", type=Path, help="a folder of PDFs (default: the government's sources folder)")
+    ap.add_argument("--gov", help="government id (default: site.yaml default_government, or the government whose "
+                                  "sources folder holds the PDFs given)")
+    ap.add_argument("-v", "--verbose", action="store_true", help="show each extractor's log")
+    ap.add_argument("--county", action="store_true",
+                    help="old name for --gov <the government whose route is county> --all")
+    args = ap.parse_args()
+    if args.county:
+        args.gov, args.all = govconfig.government_by_route("county").id, True
+    if args.gov or args.all or not args.pdf:
+        gov = govconfig.resolve_government(args.gov)
+    else:
+        gov = government_of(args.pdf[0], govconfig.resolve_government(None))
+        if any(government_of(p, gov).id != gov.id for p in args.pdf):
+            ap.error("give one government's PDFs per run")
+
+    if args.all:
+        pdfs = sorted((args.dir or gov.sources).glob("*.pdf"))
+        pdfs += [gov.pdf(c["source_doc"]) for c in _layout_configs(gov).values() if c.get("folder")]
+    else:
+        pdfs = list(args.pdf)
+    named = non_book_documents(gov)
+    others = [p for p in pdfs if p.name in named]
+    if others and not args.all:
+        ap.error("not a budget book: " + ", ".join(p.name for p in others))
+    for p in others:
+        print(f"skipping {p.name}: not a budget book (named in government.yaml as another document)")
+    pdfs = [p for p in pdfs if p not in others]
+    if not pdfs:
+        ap.error("give a PDF or --all")
+
+    # Per-book readers (and PDFs with no book YAML yet, whose YAML is inferred) vs. family readers.
+    by_family, book_pdfs = {}, []
+    for p in pdfs:
+        cfg = govconfig.book_config(gov.id, p.name)
+        reader = READERS.get(reader_key(cfg)) if cfg else None
+        if reader and reader.scope == "family":
+            by_family.setdefault(cfg["layout_family"], []).append(p)
+        else:
+            book_pdfs.append(p)
+
+    status = 0
+    if book_pdfs:
+        reports = [ingest(p, gov) for p in book_pdfs]
+        fund_balance.crossbook(gov.processed)
+        status = report_books(reports, gov, args)
+    if by_family:
+        for family in list(by_family):
+            for also in RUNS_WITH.get(family, []):
+                if gov.books_of(also):
+                    by_family.setdefault(also, [])
+        for step in AFTER_BOOKS:
+            if step == "context_facts":
+                status = max(status, context_facts(gov, []))
+            elif step in by_family:
+                key = (step, None)
+                status = max(status, READERS[key].run(gov, by_family[step]))
     sys.exit(status)
 
 

@@ -7,6 +7,15 @@
   "additionalProperties": false,
   "required": ["id", "name", "short_name", "kind", "route", "fiscal_year", "sources_dir", "pdf_path", "data_path", "display", "features", "text"],
   "$defs": {
+    "page_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "page"],
+      "properties": {
+        "doc": {"type": "string", "pattern": "\\.pdf$", "description": "The PDF's file name in the sources folder."},
+        "page": {"type": "integer", "minimum": 1, "description": "The page (1-based) of that PDF."}
+      }
+    },
     "feature_mode": {
       "type": "string",
       "enum": ["auto", "on", "off"],
@@ -94,7 +103,13 @@
       "type": "string",
       "minLength": 1,
       "description": "The folder, relative to the repository root, that holds the government's processed source PDFs.",
-      "examples": ["Budget PDFs - City"]
+      "examples": ["governments/lancaster-city/sources"]
+    },
+    "source_path_label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The folder name the built JSON writes before a source PDF's sources-subfolder in `path` fields (e.g. budget.json actuals.sources[].path). Kept as the folder the PDFs lived in when the site was published, so the output stays identical; Phase 3 replaces these fields with pdf_path addresses.",
+      "examples": ["Budget PDFs - County"]
     },
     "pdf_path": {
       "type": "string",
@@ -116,15 +131,38 @@
     "org": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The org chart tables: which org code belongs to which department and unit, and the printed descriptions of each unit. All paths are relative to this government's folder.",
-      "required": ["as_of", "units", "codes", "descriptions"],
+      "description": "The org chart tables: which org code belongs to which department and unit, and the printed descriptions of each unit. All paths are relative to this government's folder. A government whose departments come straight from book codes (mapping/departments.csv) names only `units` and its chart page; one with an org-code table (`codes`) must also give `as_of` and `descriptions`.",
+      "required": ["units"],
+      "dependentRequired": {"codes": ["as_of", "descriptions"]},
       "properties": {
         "as_of": {"type": "integer", "minimum": 1900, "maximum": 2100, "description": "The chart's edition year (the PDF it was taken from).", "examples": [2027]},
-        "units": {"type": "string", "description": "Departments and units, one row each.", "examples": ["mapping/units.csv"]},
+        "units": {"type": "string", "description": "Departments and units, one row each.", "examples": ["mapping/units.csv", "mapping/departments.csv"]},
         "codes": {"type": "string", "description": "Org code -> department and unit.", "examples": ["mapping/org_structure.csv"]},
         "descriptions": {"type": "string", "description": "The description text, one row per printed heading.", "examples": ["content/org_descriptions.csv"]},
         "chart_pdf": {"type": "string", "description": "The org chart PDF's file name in the sources folder (linked from the site).", "examples": ["2027 Org Chart.pdf"]},
-        "descriptions_pdf": {"type": "string", "description": "The descriptions PDF's file name in the sources folder (linked from the site).", "examples": ["Org Descriptions 2027.pdf"]}
+        "chart_page": {"type": "integer", "minimum": 1, "description": "The page of chart_pdf that prints the org chart, when the chart is a page of a larger PDF (e.g. a budget book).", "examples": [30]},
+        "descriptions_pdf": {"type": "string", "description": "The descriptions PDF's file name in the sources folder (linked from the site).", "examples": ["Org Descriptions 2027.pdf"]},
+        "group_by": {"type": "string", "enum": ["code_letter"], "description": "How departments are grouped: code_letter = by the first letter of the department code (groups listed in the order their letter first appears in `units`)."},
+        "elected_chart": {"$ref": "#/$defs/page_ref", "description": "The page that marks which departments are headed by elected officials (cited on the About section)."},
+        "elected_list": {"$ref": "#/$defs/page_ref", "description": "The page that lists the elected officials (cited on the About section)."}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The context facts module (notes/context_facts.csv): figures from outside the budget tables (tax rate history, ratings, capital plans, grants), each checked against the page it cites.",
+      "properties": {
+        "presentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "title", "url"],
+          "description": "A budget presentation whose slides repeat some facts (the site names it; a slide is never a fact's primary source). Not a budget book: ingest --all skips it.",
+          "properties": {
+            "file": {"type": "string", "pattern": "\\.pdf$", "description": "The PDF's file name in the sources folder.", "examples": ["County-2026-Budget-Presentation.pdf"]},
+            "title": {"type": "string", "minLength": 1, "description": "How the site names it.", "examples": ["2026 budget presentation"]},
+            "url": {"type": "string", "pattern": "^https?://", "description": "The public page where it is published.", "examples": ["https://www.co.lancaster.pa.us/591/Budget-Financial-Information"]}
+          }
+        }
       }
     },
     "display": {

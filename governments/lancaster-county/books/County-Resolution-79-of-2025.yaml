@@ -1,0 +1,15 @@
+# County-Resolution-79-of-2025.yaml — one County budget resolution: the page that prints the year's summary.
+# Schema: schemas/book.schema.json. Moved from config/county/resolutions/2026.json in Phase 2.1 (2026-11-28); values
+# unchanged. Read by scripts/extract_county_resolutions.py (layout_family budget_resolution). The PDF is in
+# sources/Resolutions/ (folder).
+source_doc: County-Resolution-79-of-2025.pdf
+layout_family: budget_resolution
+status: reviewed
+folder: Resolutions
+resolution: Resolution No. 79 of 2025
+budget_year: 2026
+title: "Resolution No. 79 of 2025: the County of Lancaster's 2026 budget"
+url: https://lancastercountypa.gov/DocumentCenter/View/18652/Resolution-No-79-of-2025
+saved_from: Resolution%20No.%2079%20of%202025.pdf
+page: 1
+copies: []

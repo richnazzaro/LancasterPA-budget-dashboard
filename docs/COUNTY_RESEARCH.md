@@ -1,6 +1,6 @@
 # County research (2026-11-20)
 
-Answers to the open questions in `docs/COUNTY_PLAN.md`. Sources are the County's own sites, plus the three books in `Budget PDFs - County/`. Nothing here is guessed; gaps are marked "not found".
+Answers to the open questions in `docs/COUNTY_PLAN.md`. Sources are the County's own sites, plus the three books in `governments/lancaster-county/sources/`. Nothing here is guessed; gaps are marked "not found".
 
 URL notes:
 - `lancastercountypa.gov` and `co.lancaster.pa.us` are the same site (CivicPlus). Both work.
@@ -355,7 +355,7 @@ What can be proven for 2025 (General Fund, original budget, ACFR function agains
 **Import spec:**
 - File: `data/processed/county/actuals_acfr_<year>.csv`. Columns: `fiscal_year, doc_type=actual, fund, section (revenue|expenditure|transfer|net_change), line (as printed), basis=budgetary, original, final, actual, variance, source_doc, source_page`.
 - Keep Original and Final even though the site shows only Actual, to carry the checks.
-- Checks: each schedule's lines sum to its printed totals; Total revenues, Excess and Net change foot; the printed variance equals Final minus Actual; General Fund original revenue equals the book; 2025 original expenditure equals the book after transfers. Known failures go in `data/county/known_issues.csv` (2024 transfers out; CYS 2025 original; 2023/2024 original expenditure gaps).
+- Checks: each schedule's lines sum to its printed totals; Total revenues, Excess and Net change foot; the printed variance equals Final minus Actual; General Fund original revenue equals the book; 2025 original expenditure equals the book after transfers. Known failures go in `governments/lancaster-county/notes/known_issues.csv` (2024 transfers out; CYS 2025 original; 2023/2024 original expenditure gaps).
 - Parse the 2023/2024 split digits by character position.
 - GAAP fund balance (p127 table) is a separate small file; do not mix it into the budgetary rows.
 
@@ -369,6 +369,6 @@ What can be proven for 2025 (General Fund, original budget, ACFR function agains
 **Changes to `docs/COUNTY_PLAN.md` from this spec:**
 1. Add an "Actuals" phase using the schedules above; first deliverable is fund-level totals for 2023–2025.
 2. Remove any plan to chart actual against budget by department.
-3. Add the flags in section 4 to `data/county/known_issues.csv` and to the About panel.
+3. Add the flags in section 4 to `governments/lancaster-county/notes/known_issues.csv` and to the About panel.
 4. Combine H, R and EI in any actuals view; keep B, E, F, G, Y separate.
 5. Do the 2023 tie-out again once the 2024 book's OCR gives the 2023 column.

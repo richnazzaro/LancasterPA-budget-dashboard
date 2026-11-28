@@ -1,6 +1,9 @@
 """Extract and validate one County of Lancaster budget book.
 
-    python scripts/extract_county.py "Budget PDFs - County/County-2026-Budget-Book.pdf"
+    python scripts/extract_county.py "governments/lancaster-county/sources/County-2026-Budget-Book.pdf"
+
+The book's settings come from governments/<id>/books/<pdf stem>.yaml (layout_family xposition_rows); --gov picks the
+government when more than one has books of this family.
 
 The County books print each year's budget beside the prior year's, with the
 variance and percent change. The line items come from the "Department Account"
@@ -20,11 +23,10 @@ Writes, to data/processed/county/:
     validation_<stem>.csv   every check, printed vs parsed
 
 Exit status 1 when a check fails and is not acknowledged in
-data/county/known_issues.csv; 0 otherwise.
+governments/lancaster-county/notes/known_issues.csv; 0 otherwise.
 """
 
 import argparse
-import json
 import re
 import sys
 from collections import defaultdict
@@ -38,12 +40,10 @@ from county_rows import (DEPT_CODE_RE, amount, ocr_bounds, ocr_lines,  # noqa: E
                          ocr_words, open_pdf, page_kind, read_page, read_words,
                          split_label)
 from ocr_pages import cache_dir, ocr_document  # noqa: E402
+import govconfig  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "data" / "processed" / "county"
-CONFIG_DIR = ROOT / "config" / "county"
-KNOWN_ISSUES_FILE = ROOT / "data" / "county" / "known_issues.csv"
-OCR_CORRECTIONS_FILE = ROOT / "data" / "county" / "ocr_corrections.csv"
+FAMILY = "xposition_rows"   # the layout family this script reads (governments/<id>/books/*.yaml)
 
 # The County's spreadsheet rounds each cell on its own, as the city's does.
 ROUNDING_TOLERANCE = 5
@@ -73,22 +73,23 @@ def row_keys(rows):
 
 
 class Corrections:
-    """Cell and label fixes for misread OCR, from data/county/ocr_corrections.csv.
+    """Cell and label fixes for misread OCR, from the government's notes/ocr_corrections.csv.
 
     Each row names a page, the row's label as read (row_keys), a column
     ("label", "budget_<year>", "variance" or "percent"), the text as read
     (ocr_text) and the corrected value, with the evidence; the columns are
-    those of the city's data/ocr_corrections.csv. A fix whose row or value as
+    those of the city's ocr_corrections.csv. A fix whose row or value as
     read is not found is reported as a failed check, so a re-OCR that reads
     differently cannot slip by.
     """
 
     FIELDS = {"variance": 2, "percent": 3}
 
-    def __init__(self, doc):
+    def __init__(self, doc, gov):
         self.rows = []
-        if OCR_CORRECTIONS_FILE.exists():
-            c = pd.read_csv(OCR_CORRECTIONS_FILE, dtype=str, keep_default_na=False)
+        file = gov.notes / "ocr_corrections.csv"
+        if file.exists():
+            c = pd.read_csv(file, dtype=str, keep_default_na=False)
             self.rows = c[c.source_doc == doc].to_dict("records")
         self.used = set()
         self.stale = []
@@ -130,11 +131,11 @@ class Corrections:
 
 
 class Book:
-    def __init__(self, pdf_path, cfg=None):
+    def __init__(self, pdf_path, cfg, gov):
         self.cfg = cfg or {}
         self.pdf = Path(pdf_path)
         self.doc = self.pdf.name
-        self.corrections = Corrections(self.doc)
+        self.corrections = Corrections(self.doc, gov)
         self.years = None
         self.lines = []          # detail line items
         self.dept_totals = []    # printed department totals in the detail reports
@@ -496,11 +497,12 @@ def num_or0(v):
     return 0 if v is None or (isinstance(v, float) and pd.isna(v)) else v
 
 
-def acknowledge(checks, doc):
+def acknowledge(checks, doc, gov):
     checks["acknowledged"] = ""
-    if not KNOWN_ISSUES_FILE.exists():
+    file = gov.notes / "known_issues.csv"
+    if not file.exists():
         return checks
-    known = pd.read_csv(KNOWN_ISSUES_FILE, dtype=str)
+    known = pd.read_csv(file, dtype=str)
     known = known[known.source_doc == doc]
     for _, k in known.iterrows():
         hit = (checks.source_page.astype(str) == str(k.source_page)) & (checks.label == k.label)
@@ -512,18 +514,19 @@ def category(side, account, groups):
     return groups.get(account[:2], f"{side.title()} {account[:2]}")
 
 
-def crossbook():
+def crossbook(gov):
     """Compare every pair of County books that print the same year's budget,
     line by line (section, fund, department, side, account). Writes
     crosscheck_<year>_<older>_vs_<newer>.csv and returns a list of
     (year, older, newer, lines, differing, net) for the report.
 
     Differences are expected where the County amended the budget after the
-    older book or restated it under new accounts (data/county/account_changes.csv);
+    older book or restated it under new accounts (mapping/account_changes.csv);
     they are reported, not failed, as the city's cross-book checks are.
     """
+    out_dir = gov.processed
     books = {}
-    for f in sorted(OUT_DIR.glob("line_items_*.csv")):
+    for f in sorted(out_dir.glob("line_items_*.csv")):
         d = pd.read_csv(f, dtype={"account": str})
         d["fund"] = d.fund.fillna("")
         books[f.stem.removeprefix("line_items_")] = d
@@ -547,35 +550,36 @@ def crossbook():
             m["diff"] = m.newer - m.older
             m["differs"] = m["diff"].abs() > ROUNDING_TOLERANCE
             m.insert(0, "fiscal_year", int(years_b[0]))
-            m.to_csv(OUT_DIR / f"crosscheck_{years_b[0]}_{a_name}_vs_{b_name}.csv", index=False)
+            m.to_csv(out_dir / f"crosscheck_{years_b[0]}_{a_name}_vs_{b_name}.csv", index=False)
             out.append((years_b[0], a_name, b_name, len(m), int(m.differs.sum()),
                         float(m.loc[m.differs, "diff"].sum())))
     return out
 
 
-def run(pdf, quiet=False):
-    """Extract and validate one book; return (exit status, report lines)."""
+def run(pdf, gov, quiet=False):
+    """Extract and validate one book of the government `gov`; return (exit status, report lines). The book's settings
+    come from governments/<id>/books/<pdf stem>.yaml."""
     pdf = Path(pdf)
-    cfg_path = CONFIG_DIR / f"{pdf.stem}.json"
-    cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+    cfg = govconfig.book_config(gov.id, pdf.name) or {}
+    out_dir = gov.processed
 
-    book = Book(pdf, cfg)
+    book = Book(pdf, cfg, gov)
     book.read()
     book.fill_codes()
-    checks = acknowledge(book.checks(), book.doc)
+    checks = acknowledge(book.checks(), book.doc, gov)
     y1, y2 = book.years
     if cfg.get("years") and cfg["years"] != book.years:
         return 1, [f"{book.doc}: config years {cfg['years']} differ from the book's {book.years}"]
     groups = {**cfg.get("account_groups", {}), **book.groups}
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     items = pd.DataFrame(book.lines).rename(columns={"y1": f"budget_{y1}", "y2": f"budget_{y2}",
                                                      "page": "source_page"})
     items.insert(0, "source_doc", book.doc)
     if not items.as_read.astype(bool).any():
         items = items.drop(columns="as_read")   # text books: nothing was corrected
     items["category"] = [category(s, a, groups) for s, a in zip(items.side, items.account)]
-    items.to_csv(OUT_DIR / f"line_items_{pdf.stem}.csv", index=False)
+    items.to_csv(out_dir / f"line_items_{pdf.stem}.csv", index=False)
 
     long_rows = []
     for _, r in items.iterrows():
@@ -590,8 +594,8 @@ def run(pdf, quiet=False):
                 account_code=f"{r.department_code}-{r.account}", account=r.account,
                 account_name=r.account_name, side=r.side, category=r.category, amount=v,
                 source_doc=book.doc, source_page=r.source_page))
-    pd.DataFrame(long_rows, columns=LONG_COLUMNS).to_csv(OUT_DIR / f"budget_long_{pdf.stem}.csv", index=False)
-    checks.to_csv(OUT_DIR / f"validation_{pdf.stem}.csv", index=False)
+    pd.DataFrame(long_rows, columns=LONG_COLUMNS).to_csv(out_dir / f"budget_long_{pdf.stem}.csv", index=False)
+    checks.to_csv(out_dir / f"validation_{pdf.stem}.csv", index=False)
 
     failed = checks[~checks.passed]
     unreviewed = failed[failed.acknowledged == ""]
@@ -614,13 +618,15 @@ def run(pdf, quiet=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pdf", nargs="+")
+    ap.add_argument("--gov", help=f"government id (default: the only government with {FAMILY} books)")
     args = ap.parse_args()
+    gov = govconfig.government_for_family(args.gov, FAMILY)
     status = 0
     for pdf in args.pdf:
-        code, rep = run(pdf)
+        code, rep = run(pdf, gov)
         print("\n".join(rep))
         status = max(status, code)
-    for year, a, b, n, nd, net in crossbook():
+    for year, a, b, n, nd, net in crossbook(gov):
         print(f"cross-book {year}: {a} vs {b}: {n} lines, {nd} differ (net {net:+,.0f})")
     return status
 
