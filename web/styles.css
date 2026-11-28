@@ -1259,6 +1259,8 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-scale { position: relative; height: 16px; }
 .mv-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .mv-scale span[data-first] { transform: none; }
+/* The axis ends on its last label: the final one hangs inside the plot rather than straddling the edge. */
+.mv-scale span:last-child { transform: translateX(-100%); }
 .mv-bars { position: relative; padding-bottom: 46px; }
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
 .mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
@@ -1407,7 +1409,12 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
   .mv-ticks, .mv-row { grid-template-columns: 64px minmax(0,1fr) 92px; }
-  .mv-scale span:nth-child(even) { display: none; }
+  .mv-scale span:nth-child(even):not(:last-child) { display: none; }
+  /* Below 400px four labels cannot sit apart on a 130px plot; the axis keeps its extent, which is what the
+     bar's ends are read against, and the ledger carries the exact figures. */
+  @media (max-width: 440px) {
+    .mv-scale span:not(:first-child):not(:last-child) { display: none; }
+  }
   .mv-barwrap, .mv-bar { height: 36px; }
   .mv-who { font-size: 11px; letter-spacing: .04em; }
   /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
