@@ -1323,6 +1323,8 @@ body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6p
 body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
 body.mv-home .controls-body { display: none; }
 body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
+/* The collapsed bar is part of the verdict, not a new section: 18px under the deck, not the page head's 40. */
+body.mv-home .mv-head { margin-bottom: 18px; }
 body.mv-home .mv-head-meta { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px 16px; flex-wrap: wrap; }
 body.mv-home .mv-status { margin: 0; }
 
