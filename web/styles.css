@@ -1302,6 +1302,30 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: 22px; }
 .mv-more .mv-sub:last-child { border-bottom: 0; }
 
+/* ---- The merged page's own chrome --------------------------------------------------------------
+   The controls start collapsed, as they already do on phones: one line naming the view, opened by tap.
+   With no Show switch there are three fields, and pinning 200px of them over the page while reading is
+   too much. The stamp that says which figure this is sits beside the heading instead. */
+body.mv-home .controls { padding: 6px 0; }
+body.mv-home .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
+  font: 600 12.5px/17px var(--sans); letter-spacing: .02em; text-align: left; cursor: pointer; }
+body.mv-home .controls-compact-vals { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
+body.mv-home .controls-body { display: none; }
+body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
+body.mv-home .mv-head-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+body.mv-home .mv-status { margin: 0; }
+
+/* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
+   a 14px capital label, so the jump visibly arrives somewhere. */
+body.mv-home #view .panel-title { font-family: var(--serif); font-size: 23px; line-height: 1.24; font-weight: 600;
+  letter-spacing: -0.005em; text-transform: none; margin: 0 0 12px; }
+
 /* One ink ramp, largest share darkest (lightest in a dark theme): the bar is a composition, and the two
    bars are two halves of one account, so the ink ranks them rather than the hue. */
 .rv1 { background: var(--mv-tone); }

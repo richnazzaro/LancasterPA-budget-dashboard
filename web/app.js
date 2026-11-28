@@ -426,7 +426,9 @@
       + selField('f-c', 'c', 'Compare with', cmp)
       + (showFund ? selField('f-f', 'f', 'Fund', funds, scope ? `Only the funds this ${scope.unit != null ? 'bureau' : 'department'} uses are listed.` : '') : '')
       + kindTabs;
-    return controlsWrap(fields, statusHTML(), explainHTML({ shown: [S.m], comparing: [mOf(S.c)], funds: showFund ? fundList : [...present].map((i) => D.funds[i]) }));
+    // On the merged page the controls start collapsed, so the stamp that says which figure this is moves up
+    // beside the heading rather than hiding behind a tap.
+    return controlsWrap(fields, mergedHome() ? '' : statusHTML(), explainHTML({ shown: [S.m], comparing: [mOf(S.c)], funds: showFund ? fundList : [...present].map((i) => D.funds[i]) }));
   }
 
   /* One sentence for the live region after a control changes: "Showing 2027 Revised compared with 2026 Projected, General
@@ -1377,15 +1379,17 @@
         : (draw ? ` The gap comes out of the reserve: ${src(millions(draw.v), k, draw.d, draw.p)}.` : '')) // no draw lines: the book does not print where it comes from, so say nothing
       : '';
     const delta = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
-    document.title = pageTitle(`${scope}: money in, money out`);
-    return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}: money in, money out</h1>
-      <p class="mv-subhead">${esc(seriesLabel(k))}${S.c ? ` compared with ${esc(seriesLabel(S.c))}` : ''}</p>
+    document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
+    // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
+    // describing its own layout. The year and the comparison sit under it, the stamp beside.
+    return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>
+      <div class="mv-head-meta"><p class="mv-subhead">${esc(seriesLabel(k))}${S.c ? ` compared with ${esc(seriesLabel(S.c))}` : ''}</p><p class="mv-status">${statusHTML()}</p></div>
       <div class="mv-spread">
         <div class="mv-side"><span class="mv-lbl">Money out</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} money out` })}</b>${delta(dOut, pOut)}</div>
         <div class="mv-axis" aria-hidden="true"></div>
         <div class="mv-side mv-right"><span class="mv-lbl">Money in</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} money in` })}</b>${delta(dIn, pIn)}</div>
       </div>
-      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `${esc(fundName)} spends more than it takes in.${tail}` : `${esc(fundName)} takes in more than it spends.`}</p>
+      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${tail}` : 'It takes in more than it spends.'}</p>
       ${gapNotes(notes)}</header>`;
   }
 
@@ -3227,6 +3231,7 @@
     $('view').innerHTML = page.html;
     addEyebrow();
     $('about').hidden = route.name !== 'about';
+    document.body.classList.toggle('mv-home', route.name === 'home' && mergedHome());
     document.body.classList.toggle('about-page', route.name === 'about');
     document.body.classList.toggle('terms-page', route.name === 'terms');
     document.body.classList.toggle('calendar-page', route.name === 'calendar');
