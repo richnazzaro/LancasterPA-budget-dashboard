@@ -2703,11 +2703,6 @@
     const t = wcTotal(c.to, 'expense'), f = wcTotal(c.from, 'expense'), d = vOf(t) - vOf(f), p = vOf(f) ? Math.abs(d / vOf(f)) * 100 : null;
     let s = `${toSubject(c, t, fundWords())}, `
       + (d === 0 ? `the same as ${fromPhrase(c)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than ${fromPhrase(c)}.`);
-    // What the year does to a resident's bill belongs in the same breath as what it spends: a rate rise is a
-    // cost, not a change in composition, and it is the fact the page exists to answer.
-    const pk = parseKey(c.to);
-    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === pk.y && x.figure === pk.m && x.rate_to != null);
-    if (pol && Number.isFinite(+pol.rate_from)) s += ` It also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.`;
     if (S.f) {
       const ins = shiftsFor(c, S.f).filter((x) => x.to_fund === S.f && x.to?.values);
       const amt = ins.reduce((a, x) => a + vOf(x.to.values[c.to]), 0);
@@ -2722,6 +2717,11 @@
       const P = drawParts(c.to, vOf(dr.t));
       s += ` ${S.f ? 'It\'s' : 'The General Fund is'} balanced by ${P ? drawSplit(P, mny) : `drawing ${lnk(dr.t, mny(vOf(dr.t)))} from the reserve`}.`;
     }
+    // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
+    // the middle of the accounting. `changes.json` policy, the same rows the tax tiles read.
+    const pk = parseKey(c.to);
+    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === pk.y && x.figure === pk.m && x.rate_to != null);
+    if (pol && Number.isFinite(+pol.rate_from)) s += ` The budget also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.`;
     return s;
   }
 
