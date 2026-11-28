@@ -1217,16 +1217,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   margin-top: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .mv-side { min-width: 0; }
 .mv-side.mv-right { text-align: left; }
-.mv-lbl { display: block; font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mv-lbl { display: block; font: 600 11px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .mv-side .mv-lbl { margin-bottom: 9px; }
 .mv-fig { display: block; font: 700 clamp(29px, 4.4vw, 45px)/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
 .mv-fig a { color: inherit; text-decoration: none; }
 .mv-fig a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mv-fig .calc-tag { font-size: 11px; vertical-align: 8px; letter-spacing: .04em; }
 .mv-fig.mv-out, .mv-fig.mv-out a { color: var(--sel); }
-.mv-delta { display: block; margin-top: 8px; font: 500 14px/1.3 var(--sans); color: var(--muted); }
+.mv-delta { display: block; margin-top: 8px; font: 500 14px/1.3 var(--font); color: var(--muted); }
 .mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
-.mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--sans); color: var(--muted); }
+.mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--font); color: var(--muted); }
 .mv-axis { width: 1px; height: 56px; background: var(--fg); opacity: .3; align-self: center; }
 .mv-deck { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.32; max-width: 52ch;
   margin-top: 15px; text-wrap: pretty; }
@@ -1247,13 +1247,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 
 .mv-flow { margin-top: 22px; }
 .mv-panel .panel-note { max-width: 68ch; }
-.mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--sans); }
+.mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--font); }
 .mv-scale { position: relative; height: 16px; }
 .mv-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .mv-scale span[data-first] { transform: none; }
 .mv-bars { position: relative; padding-bottom: 46px; }
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
-.mv-who { font: 700 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+.mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
 .mv-barwrap { position: relative; height: 44px; }
 /* --mv-tone is the bar's colour. Both sides use the ink: a green out and a grey in ranked the two halves
    of one account and contradicted the site's own fund chart, which colours income green. Set one of these
@@ -1267,19 +1267,19 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-seg:focus { outline: none; }
 /* The value chip, in the page's ink so it reads like a stamp rather than a browser tooltip. */
 .mv-tip { position: absolute; z-index: 6; pointer-events: none; background: var(--fg); color: var(--bg);
-  font: 600 11.5px/1.4 var(--sans); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
+  font: 600 11.5px/1.4 var(--font); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
-.mv-amt { text-align: right; font: 600 16.5px/1 var(--sans); padding-left: 14px; white-space: nowrap; }
+.mv-amt { text-align: right; font: 600 16.5px/1 var(--font); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--fg); }
 .mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
 .mv-bracket { position: absolute; bottom: 26px; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
 .mv-cap { position: absolute; right: 100%; margin-right: 9px; top: -1px; white-space: nowrap;
-  font: 700 12.5px/1.3 var(--sans); color: var(--red); }
+  font: 700 12.5px/1.3 var(--font); color: var(--red); }
 .mv-gapnote { display: none; }
 
 .mv-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 26px; }
 .mv-led { display: flex; flex-direction: column; }
-.mv-lh { display: flex; justify-content: space-between; gap: 10px; font: 600 11.5px/1 var(--sans);
+.mv-lh { display: flex; justify-content: space-between; gap: 10px; font: 600 11.5px/1 var(--font);
   letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
   padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
 .mv-lh b { color: var(--fg); font-weight: 700; }
@@ -1291,11 +1291,11 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-nm a { color: var(--fg); }
 .mv-nm a:hover { color: var(--sel); }
 .mv-sh { color: var(--muted); font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
-.mv-v { text-align: right; font: 600 15px/1.35 var(--sans); white-space: nowrap; }
-.mv-d { text-align: right; font: 500 12.5px/1.35 var(--sans); color: var(--muted); white-space: nowrap; }
+.mv-v { text-align: right; font: 600 15px/1.35 var(--font); white-space: nowrap; }
+.mv-d { text-align: right; font: 500 12.5px/1.35 var(--font); color: var(--muted); white-space: nowrap; }
 .mv-cmp { color: var(--muted); }
 .mv-all { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; margin-top: auto;
-  border-top: 1px solid var(--fg); font: 700 14px/1.3 var(--sans); }
+  border-top: 1px solid var(--fg); font: 700 14px/1.3 var(--font); }
 .mv-more { list-style: none; border-bottom: 1px solid var(--border); }
 .mv-more summary { cursor: pointer; padding: 10px 0; font-size: 13.5px; color: var(--sel); }
 .mv-more ul { list-style: none; margin: 0 0 2px; padding: 0; }
@@ -1309,7 +1309,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 body.mv-home .controls { padding: 6px 0; }
 body.mv-home .controls-compact { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px;
   width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
-  font: 600 13.5px/18px var(--sans); letter-spacing: .01em; text-align: left; cursor: pointer; }
+  font: 600 13.5px/18px var(--font); letter-spacing: .01em; text-align: left; cursor: pointer; }
 /* It is the one control that changes the view, so it says so on hover: ink goes green, the values underline,
    the chevron follows. */
 body.mv-home .controls-compact:hover .controls-compact-vals { color: var(--sel); text-decoration: underline; text-underline-offset: 3px; }
@@ -1361,7 +1361,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-rule, .mv-bracket { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);
-    font: 700 12.5px/1.3 var(--sans); color: var(--red); }
+    font: 700 12.5px/1.3 var(--font); color: var(--red); }
   .mv-row .mv-amt { font-size: 14px; padding-left: 8px; }
   .mv-lrow { grid-template-columns: 12px minmax(0, 1fr) auto; }
   .mv-d { grid-column: 2 / 4; text-align: right; }

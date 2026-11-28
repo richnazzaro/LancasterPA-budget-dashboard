@@ -1347,7 +1347,7 @@
     const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
     const cap = `${'\u2212'}${money(gap)} ${draw ? 'paid from savings' : 'not covered by income'}`;
     return `<h2 class="panel-title" id="flow-t">Money in, money out</h2>
-      <p class="panel-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is what the fund takes in; spending past it is paid from savings, not income. The two lists below are the key, in segment order.</p>
+      <p class="panel-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is what the fund takes in; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}. The two lists below are the key, in segment order.</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
