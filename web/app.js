@@ -3443,32 +3443,29 @@
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
   const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
-  // The Reserve Fund (City) or General Fund Balance (County): [id, name, definition], or null where the data has none.
+  /* The government's own sentences about its figures and its main fund's balance: content/terms.yaml, converted from
+     Markdown at build time and carried in the manifest. {{slots}} are filled here with values only the page knows. */
+  const fill = (html, vars) => String(html == null ? '' : html).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
+  // [id, name, definition] for the balance, or null where the data has none.
   function balanceWord() {
     if (!D.reserve) return null;
     const open = `<a href="${eh(`?f=${encodeURIComponent(D.reserve.name)}`)}">Open the ${esc(D.reserve.name)}</a>.`;
-    return ['balance', esc(D.reserve.name), isCounty()
-      ? `The General Fund's accumulated balance: what it has kept over the years, which is how the County covers a budget gap. It is the General Fund's own savings, so it is tax-funded in the same way. The page shows two measures side by side and never adds them together: <strong>Budget</strong> (the budget resolution's estimate) and <strong>Actual</strong> (the audited balance at December 31). ${open}`
-      : `The General Fund's savings: the balance it carries from year to year, not a separate fund with spending of its own. When the General Fund spends more than it takes in, the difference is drawn from it. Because it is the General Fund's own savings, it is tax-funded in the same way. ${open}`];
+    const text = CFG.terms?.balance;
+    return text ? ['balance', esc(D.reserve.name), fill(text, { open })] : null;
   }
-  // Every figure word: [id, label, definition]. The page lists them all; the controls' panel the ones its entity uses.
+  // Every figure word: [id, label, definition], in the government's order. The page lists them all; the controls' panel
+  // the ones its entity uses.
   function figureWords() {
     const yrsOf = (m) => Object.values(D.series).filter((x) => x.measure === m).map((x) => x.year).sort((a, b) => a - b);
     const yr = (m) => (yrsOf(m).length ? rangeText(yrsOf(m)) : '');
-    const income = ['income', 'Income', `Money coming in from outside ${isCounty() ? 'the County' : 'the City'}: taxes, fees and charges for services, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income: <strong>money drawn from savings</strong>${isCounty() ? ' (the County\'s budget books list none)' : ' (the “Fund Balance Reserve” lines)'} and <strong>transfers</strong> from ${ownFunds()} other funds. What ${ownFunds()} funds <strong>charge one another</strong> for services (${isCounty() ? 'indirect costs' : 'administration, Treasury, IT and similar'}) is income of the fund that is paid, and is marked on its lines, but is left out of the All funds total so the same money is not counted twice. Spending is shown as printed, including transfers out. Each kept-out line is listed, with the book's own explanation, in <code>data/income_rules.csv</code>.`];
-    const calc = ['calculated', `<span class="calc-tag">calculated</span>`, `This site's own sum of line items, shown where the book prints no total for exactly what you are looking at (for example all funds together, or a search result). A total the book does print is shown as printed, with a link to its page. Details are under <a href="${eh('about?s=about-totals')}">Printed and calculated totals</a> in About the data.`];
-    return isCounty()
-      ? [['budget', 'Budget', `The County's budget for the year, from its own budget books. The newest year (${D.newest_year}) is the budget the County passed${CFG.adopted ? `, ${esc(CFG.adopted.text)}` : ''}. Earlier years are as the next book prints them. The books do not say whether those are the original or an amended budget, so the site calls them Budget.`],
-        ['actual', 'Actual', `What the County's audited annual report says it received and spent, shown only for ${D.actuals ? rangeText(D.actuals.years) : 'some years'}, by fund, revenue source and function. Actual and Budget are counted differently, so they are shown side by side and never combined.`],
-        income, calc]
-      : [['actual', 'Actual', `What was spent or received, reported in the budget book published two years later. It is the figure that really happened, not a plan.`],
-        ['projected', 'Projected', `The city's year-end estimate for a year that is not finished. The actual is not published yet.`],
-        ['proposed', 'Proposed', `The mayor's first budget proposal. It is a proposal, not an adopted budget.`],
-        ['revised', 'Revised', `A second presentation of a proposed budget, it is still a proposal and is not an adopted budget.`],
-        ['adopted', 'Adopted', `The budget City Council passed before the year began, as the next year's budget book prints it.${yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : ''}`],
-        ['amended', 'Amended', `The adopted budget with the changes made to it during the year, as the next year's budget book prints it.`],
-        ['projection', 'Projection', `The city's own multi-year estimate for the years after the newest budget as required by Home Rule.`],
-        income, calc];
+    const vars = {
+      newest_year: D.newest_year,
+      adopted_text: CFG.adopted ? `, ${esc(CFG.adopted.text)}` : '',
+      adopted_years: yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : '',
+      actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
+      totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
+    };
+    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(LABEL[f.id] || f.id), fill(f.text, vars)]);
   }
   function termsPage(q) {
     document.title = pageTitle('Funds and terms');
@@ -3478,9 +3475,8 @@
       return `<tr><th scope="row">${label}<span class="ctx-note">In the data: ${fundYears(i)}</span></th><td><strong>${esc(paid)}</strong></td><td>${esc(text)}</td></tr>`;
     }).join('');
     const bal = balanceWord();
-    const notShown = isCounty()
-      ? `<dt id="term-adopted" tabindex="-1">Adopted and Amended</dt><dd>The County's books do not label their figures this way, so the site does not either. The ${D.newest_year} Budget is the budget the Commissioners adopted${CFG.adopted ? ` (${esc(CFG.adopted.text)})` : ''}, and the site says so beside it.</dd>`
-      : `<dt id="term-not-shown" tabindex="-1">Not shown</dt><dd>Year-to-date columns, and an older book's own proposal for its year, are left out: they are partial or superseded figures. They are still in the PDFs.</dd>`;
+    const ns = CFG.terms?.not_shown;
+    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: D.newest_year, adopted_text: CFG.adopted ? ` (${esc(CFG.adopted.text)})` : '', adopted_years: '' })}</dd>` : '';
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
         <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>

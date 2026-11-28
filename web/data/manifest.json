@@ -147,6 +147,52 @@
    "route": "city",
    "short": "City of Lancaster",
    "tagline": "This is an independent project, not associated with the City of Lancaster.",
+   "terms": {
+    "balance": "The General Fund's savings: the balance it carries from year to year, not a separate fund with spending of its own. When the General Fund spends more than it takes in, the difference is drawn from it. Because it is the General Fund's own savings, it is tax-funded in the same way. {{open}}",
+    "figures": [
+     {
+      "id": "actual",
+      "text": "What was spent or received, reported in the budget book published two years later. It is the figure that really happened, not a plan."
+     },
+     {
+      "id": "projected",
+      "text": "The city's year-end estimate for a year that is not finished. The actual is not published yet."
+     },
+     {
+      "id": "proposed",
+      "text": "The mayor's first budget proposal. It is a proposal, not an adopted budget."
+     },
+     {
+      "id": "revised",
+      "text": "A second presentation of a proposed budget, it is still a proposal and is not an adopted budget."
+     },
+     {
+      "id": "adopted",
+      "text": "The budget City Council passed before the year began, as the next year's budget book prints it.{{adopted_years}}"
+     },
+     {
+      "id": "amended",
+      "text": "The adopted budget with the changes made to it during the year, as the next year's budget book prints it."
+     },
+     {
+      "id": "projection",
+      "text": "The city's own multi-year estimate for the years after the newest budget as required by Home Rule."
+     },
+     {
+      "id": "income",
+      "text": "Money coming in from outside the City: taxes, fees and charges for services, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income: <strong>money drawn from savings</strong> (the “Fund Balance Reserve” lines) and <strong>transfers</strong> from the City's other funds. What the City's funds <strong>charge one another</strong> for services (administration, Treasury, IT and similar) is income of the fund that is paid, and is marked on its lines, but is left out of the All funds total so the same money is not counted twice. Spending is shown as printed, including transfers out. Each kept-out line is listed, with the book's own explanation, in <code>governments/lancaster-city/mapping/income_rules.csv</code>."
+     },
+     {
+      "id": "calculated",
+      "text": "This site's own sum of line items, shown where the book prints no total for exactly what you are looking at (for example all funds together, or a search result). A total the book does print is shown as printed, with a link to its page. Details are under {{totals_link}} in About the data."
+     }
+    ],
+    "not_shown": {
+     "id": "not-shown",
+     "text": "Year-to-date columns, and an older book's own proposal for its year, are left out: they are partial or superseded figures. They are still in the PDFs.",
+     "title": "Not shown"
+    }
+   },
    "text": {
     "department_figure_word": "Budget",
     "departments_note": "Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.",
@@ -351,6 +397,32 @@
    "route": "county",
    "short": "County of Lancaster",
    "tagline": "This is an independent project, not associated with the County of Lancaster.",
+   "terms": {
+    "balance": "The General Fund's accumulated balance: what it has kept over the years, which is how the County covers a budget gap. It is the General Fund's own savings, so it is tax-funded in the same way. The page shows two measures side by side and never adds them together: <strong>Budget</strong> (the budget resolution's estimate) and <strong>Actual</strong> (the audited balance at December 31). {{open}}",
+    "figures": [
+     {
+      "id": "budget",
+      "text": "The County's budget for the year, from its own budget books. The newest year ({{newest_year}}) is the budget the County passed{{adopted_text}}. Earlier years are as the next book prints them. The books do not say whether those are the original or an amended budget, so the site calls them Budget."
+     },
+     {
+      "id": "actual",
+      "text": "What the County's audited annual report says it received and spent, shown only for {{actuals_years}}, by fund, revenue source and function. Actual and Budget are counted differently, so they are shown side by side and never combined."
+     },
+     {
+      "id": "income",
+      "text": "Money coming in from outside the County: taxes, fees and charges for services, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income: <strong>money drawn from savings</strong> (the County's budget books list none) and <strong>transfers</strong> from the County's other funds. What the County's funds <strong>charge one another</strong> for services (indirect costs) is income of the fund that is paid, and is marked on its lines, but is left out of the All funds total so the same money is not counted twice. Spending is shown as printed, including transfers out. Each kept-out line is listed, with the book's own explanation, in <code>governments/lancaster-county/mapping/income_rules.csv</code>."
+     },
+     {
+      "id": "calculated",
+      "text": "This site's own sum of line items, shown where the book prints no total for exactly what you are looking at (for example all funds together, or a search result). A total the book does print is shown as printed, with a link to its page. Details are under {{totals_link}} in About the data."
+     }
+    ],
+    "not_shown": {
+     "id": "adopted",
+     "text": "The County's books do not label their figures this way, so the site does not either. The {{newest_year}} Budget is the budget the Commissioners adopted{{adopted_text}}, and the site says so beside it.{{adopted_years}}",
+     "title": "Adopted and Amended"
+    }
+   },
    "text": {
     "department_figure_word": "Spending",
     "departments_note": "The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.",

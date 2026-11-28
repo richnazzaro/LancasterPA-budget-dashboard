@@ -52,6 +52,7 @@ SCHEMA_FOR = {
     "kind": "kind.schema.json",
     "book": "book.schema.json",
     "calendar": "calendar.schema.json",
+    "terms": "terms.schema.json",
     "tax_limit": "tax_limit.schema.json",
 }
 

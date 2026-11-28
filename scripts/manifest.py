@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -124,6 +125,30 @@ def _doc_folders(gov: govconfig.Gov) -> dict:
     return {cfg["source_doc"]: cfg["folder"] for cfg in govconfig.load_books(gov.id).values() if cfg.get("folder")}
 
 
+def _inline(html: str) -> str:
+    """A definition sits inside a <dd> as it always has: a single paragraph loses its <p> wrapper."""
+    m = re.fullmatch(r"<p>(.*)</p>", html.strip(), re.S)
+    return m.group(1) if m and "<p>" not in m.group(1) else html
+
+
+TERMS_SKIP = {"id"}
+SLOT_KEYS = {"balance"}   # top-level strings that are Markdown with {{slots}}
+
+
+def _terms(gov: govconfig.Gov) -> dict | None:
+    """content/terms.yaml with every definition converted from Markdown; {{slots}} are left for the site."""
+    path = gov.content / "terms.yaml"
+    if not path.exists():
+        return None
+    data = govconfig.read_yaml(path)
+    out: dict = {"figures": [{"id": f["id"], "text": _inline(markdown_lite.convert(f["text"]))} for f in data["figures"]]}
+    if data.get("balance"):
+        out["balance"] = _inline(markdown_lite.convert(data["balance"]))
+    if data.get("not_shown"):
+        out["not_shown"] = {k: (_inline(markdown_lite.convert(v)) if k == "text" else v) for k, v in data["not_shown"].items()}
+    return out
+
+
 def _calendar(gov: govconfig.Gov) -> dict | None:
     cal = govconfig.calendar(gov.id)
     if cal is None:
@@ -167,6 +192,7 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         "files": list(files.get("eager", [])),
         "lazy_files": list(files.get("lazy", [])),
         "features": _features(gov, budget, tax_rows),
+        "terms": _terms(gov),
         "text": _text(gov, kind),
         "doc_folders": _doc_folders(gov),
     }

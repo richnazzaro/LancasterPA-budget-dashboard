@@ -1,0 +1,54 @@
+# What the Funds and terms page says about this government's figures and its main fund's balance.
+# Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
+# website at display time: {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}}, {{fund}},
+# {{open}} (a link to the fund's page).
+
+balance: >-
+  The General Fund's savings: the balance it carries from year to year, not a separate fund with spending of its own.
+  When the General Fund spends more than it takes in, the difference is drawn from it. Because it is the General Fund's
+  own savings, it is tax-funded in the same way. {{open}}
+
+not_shown:
+  id: not-shown
+  title: Not shown
+  text: >-
+    Year-to-date columns, and an older book's own proposal for its year, are left out: they are partial or superseded
+    figures. They are still in the PDFs.
+
+figures:
+  - id: actual
+    text: >-
+      What was spent or received, reported in the budget book published two years later. It is the figure that really
+      happened, not a plan.
+  - id: projected
+    text: >-
+      The city's year-end estimate for a year that is not finished. The actual is not published yet.
+  - id: proposed
+    text: >-
+      The mayor's first budget proposal. It is a proposal, not an adopted budget.
+  - id: revised
+    text: >-
+      A second presentation of a proposed budget, it is still a proposal and is not an adopted budget.
+  - id: adopted
+    text: >-
+      The budget City Council passed before the year began, as the next year's budget book prints it.{{adopted_years}}
+  - id: amended
+    text: >-
+      The adopted budget with the changes made to it during the year, as the next year's budget book prints it.
+  - id: projection
+    text: >-
+      The city's own multi-year estimate for the years after the newest budget as required by Home Rule.
+  - id: income
+    text: >-
+      Money coming in from outside the City: taxes, fees and charges for services, fines, grants, state and federal
+      payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site
+      leaves it out of income: **money drawn from savings** (the “Fund Balance Reserve” lines) and **transfers** from
+      the City's other funds. What the City's funds **charge one another** for services (administration, Treasury, IT and
+      similar) is income of the fund that is paid, and is marked on its lines, but is left out of the All funds total so
+      the same money is not counted twice. Spending is shown as printed, including transfers out. Each kept-out line is
+      listed, with the book's own explanation, in `governments/lancaster-city/mapping/income_rules.csv`.
+  - id: calculated
+    text: >-
+      This site's own sum of line items, shown where the book prints no total for exactly what you are
+      looking at (for example all funds together, or a search result). A total the book does print is shown as printed,
+      with a link to its page. Details are under {{totals_link}} in About the data.

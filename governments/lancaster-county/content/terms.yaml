@@ -1,0 +1,43 @@
+# What the Funds and terms page says about this government's figures and its main fund's balance.
+# Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
+# website at display time: {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}}, {{fund}},
+# {{open}} (a link to the fund's page).
+
+balance: >-
+  The General Fund's accumulated balance: what it has kept over the years, which is how the County covers a budget gap.
+  It is the General Fund's own savings, so it is tax-funded in the same way. The page shows two measures side by side and
+  never adds them together: **Budget** (the budget resolution's estimate) and **Actual** (the audited balance at
+  December 31). {{open}}
+
+not_shown:
+  id: adopted
+  title: Adopted and Amended
+  text: >-
+    The County's books do not label their figures this way, so the site does not either. The {{newest_year}} Budget is the
+    budget the Commissioners adopted{{adopted_text}}, and the site says so beside it.{{adopted_years}}
+
+figures:
+  - id: budget
+    text: >-
+      The County's budget for the year, from its own budget books. The newest year ({{newest_year}}) is the budget the
+      County passed{{adopted_text}}. Earlier years are as the next book prints them. The books do not say whether those
+      are the original or an amended budget, so the site calls them Budget.
+  - id: actual
+    text: >-
+      What the County's audited annual report says it received and spent, shown only for {{actuals_years}}, by fund,
+      revenue source and function. Actual and Budget are counted differently, so they are shown side by side and never
+      combined.
+  - id: income
+    text: >-
+      Money coming in from outside the County: taxes, fees and charges for services, fines, grants, state and federal
+      payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site
+      leaves it out of income: **money drawn from savings** (the County's budget books list none) and **transfers** from
+      the County's other funds. What the County's funds **charge one another** for services (indirect costs) is income of
+      the fund that is paid, and is marked on its lines, but is left out of the All funds total so the same money is not
+      counted twice. Spending is shown as printed, including transfers out. Each kept-out line is listed, with the book's
+      own explanation, in `governments/lancaster-county/mapping/income_rules.csv`.
+  - id: calculated
+    text: >-
+      This site's own sum of line items, shown where the book prints no total for exactly what you are
+      looking at (for example all funds together, or a search result). A total the book does print is shown as printed,
+      with a link to its page. Details are under {{totals_link}} in About the data.

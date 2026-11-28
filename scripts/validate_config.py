@@ -3,7 +3,7 @@
 
 What it checks:
   site.yaml, kinds/*.yaml, governments/*/government.yaml, and when present governments/*/books/*.yaml,
-  governments/*/content/calendar.yaml and governments/*/content/rules/*.yaml;
+  governments/*/content/terms.yaml, calendar.yaml and rules/*.yaml;
   every government's hand-kept CSVs (mapping/, notes/, content/) against schemas/csv/: required columns, unknown
   columns, and every value (types, allowed values, forms such as page numbers and account codes). Which schema checks
   a CSV follows from its place in the government's folder (GOVERNMENT_CSV below); a CSV there that no schema covers
@@ -76,6 +76,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
         out += [(p, "book") for p in sorted((g / "books").glob("*.yaml"))]
         if (g / "content" / "calendar.yaml").exists():
             out.append((g / "content" / "calendar.yaml", "calendar"))
+        if (g / "content" / "terms.yaml").exists():
+            out.append((g / "content" / "terms.yaml", "terms"))
         out += [(p, "tax_limit") for p in sorted((g / "content" / "rules").glob("tax_limit.yaml"))]
         out += [(p, "rule?") for p in sorted((g / "content" / "rules").glob("*.yaml")) if p.name != "tax_limit.yaml"]
     return out
@@ -148,6 +150,8 @@ def guess_kind(path: Path) -> str | None:
         return "government"
     if parent == "kinds":
         return "kind"
+    if name.startswith("terms"):
+        return "terms"
     if name.startswith("calendar"):
         return "calendar"
     if name.startswith("tax_limit"):

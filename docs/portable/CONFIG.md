@@ -57,6 +57,11 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 | `tax_estimate.lookup[].name` | text | yes | The lookup site's name as the page shows it. | `Property Tax Inquiry` |
 | `tax_estimate.lookup[].search` | text | yes | The lookup site's search address. The page sends the reader there; it never fetches values itself. | `https://lancasterpa.devnetwedge.com/Search/ExecuteSearch` |
 | `tax_estimate.reassessment_source` | text | no | A public document that explains the reassessment, linked from the page. | `https://co.lancaster.pa.us/DocumentCenter/View/17033/Taxpayers-Guid...` |
+| `tax_estimate.combinations` | list | no | The groupings the tax page can add up (each a set of governments), in the order they are offered. |  |
+| `tax_estimate.combinations[].id` | text | yes |  |  |
+| `tax_estimate.combinations[].label` | text | yes | What the option says, e.g. 'Both'. |  |
+| `tax_estimate.combinations[].governments` | list of text | yes | Government ids to add up. |  |
+| `tax_estimate.default` | map of name → text | no | Government id -&gt; the combination id its tax page opens on. |  |
 
 ## `governments/<id>/government.yaml`
 
@@ -428,6 +433,8 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 | `paid_by` | text | column yes, value may be empty | Who pays for the fund's spending (fees, taxes, a grant), in a few words. | `Wastewater charges to users` |
 | `description` | text | yes | What the fund is for, in one sentence for readers. | `Wastewater collection, pumping stations and treatment.` |
 | `printed_names` | text | column yes, value may be empty | Words a printed roll-up label uses for this fund, lower case and semicolon-separated (matched anywhere in the label). More specific words come first. | `wastewater;sewer` |
+| `long_description` | text | optional column | The sentence or two the Funds and terms page shows for this fund, and the controls' 'What do these mean?' panel. Empty when the government has none. | `Paid for by sewage treatment charges to customers.` |
+| `paid_short` | text | optional column | The short answer to 'what is this fund paid for with?' on the Funds and terms page ('Mostly taxes', 'Fees, not taxes'). Empty when the government has none. | `Mostly taxes` |
 
 ### income_rules.csv
 
