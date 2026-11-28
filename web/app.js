@@ -725,7 +725,14 @@
   /* ---------- Reserve draw: the General Fund's revenue includes money taken from the reserve ----------
      These are the "Fund Balance Reserve" revenue lines (object 499000). The amount is summed from the lines
      of the chosen figure, never typed in. scripts/check_dataset.py checks it against the CSVs and the Reserve Fund page. */
-  const isDraw = (r) => /^Fund Balance Reserve/i.test(r.name) && /-499000$/.test(r.code);
+  /* The government's own "money drawn from savings" rule, from mapping/income_rules.csv (class `draw`), carried as
+     budget.json `not_income` over the accounts list. No account number is written here. */
+  let drawSet = null;
+  const drawCodes = () => {
+    if (!drawSet) drawSet = new Set(Object.entries(D.not_income || {}).filter(([, c]) => c === 'draw').map(([i]) => (D.accounts[+i] || [])[0]));
+    return drawSet;
+  };
+  const isDraw = (r) => drawCodes().has(r.code);
   function reserveDraw(k, fundIdx) {
     const l = rows(k).filter((r) => isDraw(r) && (fundIdx == null || r.fund === fundIdx));
     if (!l.length) return null;
@@ -2231,7 +2238,7 @@
     const body = list.slice(0, T.shown).map((e, i) => {
       const d = val(e, 'sel') - val(e, 'cmp');
       const sub = [e.code, showBureau ? bureauName(e.bureau) : ''].filter(Boolean).map(esc).join(' · ');
-      const draw = /^Fund Balance Reserve/i.test(e.name) && /-499000$/.test(e.code) ? `<span class="sub">${esc(drawLineLabel(e.sel ? k : S.c, (e.sel || e.cmp).v))}</span>` : lineTag(e.ai) ? `<span class="sub line-tag">${esc(lineTag(e.ai))}</span>` : '';
+      const draw = drawCodes().has(e.code) ? `<span class="sub">${esc(drawLineLabel(e.sel ? k : S.c, (e.sel || e.cmp).v))}</span>` : lineTag(e.ai) ? `<span class="sub line-tag">${esc(lineTag(e.ai))}</span>` : '';
       return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td><td class="hide-sm">${esc(D.categories[e.cat])}</td>
         ${S.c ? `<td class="num">${e.cmp ? src(money(e.cmp.v), S.c, e.cmp.d, e.cmp.p) : '—'}</td>` : ''}<td class="num">${e.sel ? src(money(e.sel.v), k, e.sel.d, e.sel.p) : '—'}${S.c && d !== 0 ? `<span class="chg-sm ${d > 0 ? 'up' : 'down'}" aria-label="Change from ${esc(seriesLabel(S.c))}: ${money(d)}">${money(d)}</span>` : ''}</td>
         ${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
@@ -2613,7 +2620,7 @@
       const [code, name, fund, , bureau, cat] = D.accounts[a];
       const unit = O.codes[code.split('-')[0]];
       const info = { a, fund, cat, unit, dept: O.units[unit].dept, rev: cat === revCat, bureau, f, t,
-        draw: code.endsWith('-499000') && name.toLowerCase().startsWith('fund balance reserve'), delta: (t ? t[1] : 0) - (f ? f[1] : 0) };
+        draw: drawCodes().has(code), delta: (t ? t[1] : 0) - (f ? f[1] : 0) };
       every.push(info);
       if (f && t && f[1] === t[1]) continue;
       info.i = lines.length;
@@ -2908,7 +2915,7 @@
     const body = idx.map((i) => {
       const ln = c.lines[i], a = acctOf(ln), u = unitOfLine(ln), d = lineD(ln);
       const sub = [a[0], unitLabel(u, D.categories[a[5]] === 'Revenue' ? 'revenue' : 'expense'), showFund ? fn(D.funds[a[2]]) : ''].filter(Boolean).map(esc).join(' · ');
-      const drawNoteTxt = /^Fund Balance Reserve/i.test(a[1]) && /-499000$/.test(a[0]) ? `<span class="sub">${esc(ln[4] != null ? drawLineLabel(c.to, ln[4]) : drawLineLabel(c.from, ln[1]))}</span>` : lineTag(ln[0]) ? `<span class="sub line-tag">${esc(lineTag(ln[0]))}</span>` : '';
+      const drawNoteTxt = drawCodes().has(a[0]) ? `<span class="sub">${esc(ln[4] != null ? drawLineLabel(c.to, ln[4]) : drawLineLabel(c.from, ln[1]))}</span>` : lineTag(ln[0]) ? `<span class="sub line-tag">${esc(lineTag(ln[0]))}</span>` : '';
       return `<tr><td>${esc(a[1])}<span class="sub">${sub}</span>${drawNoteTxt}${mergeNote(c, i)}</td><td class="num hide-sm">${ln[1] == null ? '—' : lnk(lineF(ln))}</td><td class="num">${ln[4] == null ? '—' : lnk(lineT(ln))}<span class="wc-sm">${sgn(d, money)}</span></td><td class="num hide-sm">${deltaHTML(d, ln[1])}</td></tr>`;
     }).join('');
     return `<div class="table-scroll"><table class="table tight wc-lines">${caption ? `<caption>${caption}</caption>` : ''}<thead><tr><th scope="col">Line item</th><th scope="col" class="num hide-sm">${esc(seriesLabel(c.from))}</th><th scope="col" class="num">${esc(seriesLabel(c.to))}</th><th scope="col" class="num hide-sm">Change</th></tr></thead><tbody>${body}</tbody></table></div>`;
