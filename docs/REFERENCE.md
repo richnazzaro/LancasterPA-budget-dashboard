@@ -278,7 +278,7 @@ City and County alike; in the header as "Your taxes" (`data-nav="tax"`). This ye
 
 CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles.css`: `.tx-find*` for Find your assessed values, `.tx-sum*` for How your taxes change (on phones the amounts drop under the name), `.tx-table` for the compact table (on phones each tax stacks into labelled rows).
 
-### The Overview: money in, money out (`#/`, `#/county/`)
+### The Overview: income and spending (`#/`, `#/county/`)
 
 The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](SINGLE_VIEW.md).
 
@@ -287,11 +287,11 @@ The Overview is one page: the fund's verdict, what it costs you, then both sides
 | `mergedHome()` | `function mergedHome` | Whether this render is the merged page: on for `#/` unless the address carries `?merged=0`, which serves the previous Overview unchanged. |
 | `mergedHeaderHTML()` | `function mergedHeaderHTML` | Running head, the fund name as the `h1` ("All funds" when no fund is chosen), the `2027: REVISED PROPOSAL, NOT ADOPTED` status line (linked to its definition), the MONEY OUT / MONEY IN spread with its change, the deck sentence, and the view bar. The deck names the gap, whether it is paid from savings or not covered by income, and — when `changes.json` `policy` has a `rate_to` row for the year and figure — the rate rise ("It also raises the earned income tax from 1.10% to 1.30%"). |
 | `mergedCostsHTML()` | `function mergedCostsHTML` | The "What it costs you" section: one row per `taxTiles()` entry (label, the change in 17px ink, the note under it) and one "Estimate what you would pay →" link for the set. A `<section class="panel mv-panel">`, so it reaches the contents rail. |
-| `mergedSectionHTML()` | `function mergedSectionHTML` | "Money in, money out": the note, the tick scale, both bars, the dashed income rule, the deficit bracket and its caption, the gap note, and the two ledgers. The axis runs to a multiple of the 20M tick step, so its last tick is its end. |
+| `mergedSectionHTML()` | `function mergedSectionHTML` | "Income and spending": the note, the tick scale, both bars (the largest segment names itself inside the bar), the dashed income rule, the deficit bracket and its caption, the "Read the bars as numbers" disclosure, and the two ledgers. The axis runs to a multiple of the 20M tick step, so its last tick is its end. |
 | `mvBar()` | `function mvBar` | One bar: segments as `<button class="mv-seg">` carrying `data-tip`, `data-mvhref`/`data-mvsrc`/`data-mvmore`, `tabindex="-1"` and `aria-hidden` (the ledger is the keyboard path, as with a pie slice). The bar keeps one `role="img"` label listing every segment; the Out bar's label ends with the gap sentence, because the bracket is decorative. |
 | `mvRamp()`, `.rv1`–`.rv5` | `function mvRamp`, `.rv1` | The segment's ramp step by index, largest share strongest. |
 | `mvFold()` | `function mvFold` | The first four groups by size, the rest summed into `Other n` with the sources kept on the entry (`other`). |
-| `mvLedger()` | `function mvLedger` | One side's list: swatch, name (a link), share, amount (with its source), change; the `Other n` disclosure with every folded source; the "All income" / "All spending" total row. |
+| `mvLedgerHead()`, `mvLedger()` | `function mvLedgerHead`, `function mvLedger` | One side's list and its head: the head carries the count and the Amount / Change sort (the rows carry `data-v`/`data-d`; the swatches keep the bar's colours); each row is swatch, name (a link), share, amount (with its source), change; the `Other n` disclosure with every folded source; the "All income" / "All spending" total row. |
 | `mountMergedFlow()` | `function mountMergedFlow` | The bar's behaviour: hover or focus reads out name · amount · share in a chip under the pointer; a click opens the department, the source's history or the `Other n` disclosure; on a coarse pointer the first tap only reads (the chip says "tap again to open") and a second tap opens. |
 
 CSS: the `.mv-*` rules under `/* The Overview: one page, money in and money out`. `--mv-tone`/`--mv-rest` are listed under Color and font tokens. On phones the page head comes before the contents and the view bar, and a ledger row keeps its change and percent on one line.

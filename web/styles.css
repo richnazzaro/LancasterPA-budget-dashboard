@@ -1264,8 +1264,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    to var(--sel) to bring a green side back. */
 .mv-flow { --mv-tone: var(--fg); }
 .mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
-.mv-seg { appearance: none; display: block; height: 100%; flex: 0 0 auto; padding: 0; margin: 0; border: 0;
-  border-radius: 0; cursor: pointer; }
+.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0;
+  border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
+/* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
+   meant counting swatches from memory. */
+.mv-lbin { display: flex; align-items: baseline; gap: 6px; font: 600 11.5px/1 var(--font); color: var(--bg);
+  white-space: nowrap; overflow: hidden; }
+.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; }
 .mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
 .mv-seg:focus { outline: none; }
@@ -1287,6 +1292,32 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
   padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
 .mv-lh b { color: var(--fg); font-weight: 700; }
+.mv-lh > span:not(.mv-sort) { margin-right: auto; }
+/* Sort: the same rows, ordered by size or by change. The swatches keep the bar's order, so a re-sorted
+   list still maps onto the bar by colour. */
+.mv-sort { display: flex; align-items: center; gap: 2px; }
+.mv-sortb { min-height: 32px; padding: 0 6px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  font: 600 10.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.mv-sortb:hover { color: var(--fg); }
+.mv-sortb[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+/* The bars as numbers: one tab stop for keyboard and screen-reader readers. */
+.mv-text { margin-top: 18px; border-top: 1px solid var(--border); }
+.mv-text summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--muted);
+  font: 600 12.5px/1 var(--font); }
+.mv-text summary::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
+.mv-text[open] summary::before { transform: rotate(45deg); }
+.mv-textcols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; padding-bottom: 10px; }
+.mv-textcols h4 { margin: 0 0 6px; font: 600 10.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+.mv-textcols ul { list-style: none; margin: 0; padding: 0; }
+.mv-textcols li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; padding: 5px 0;
+  border-bottom: 1px solid var(--border); font: 500 13px/1.4 var(--font); }
+.mv-textcols li span:nth-child(2), .mv-textcols li span:nth-child(3) { color: var(--muted); }
+.mv-textcols li span:nth-child(3) { text-align: right; min-width: 44px; }
+@media (max-width: 767px) {
+  .mv-sort { display: none; }   /* five rows on a phone; the bar and the chip carry the values */
+  .mv-textcols { grid-template-columns: 1fr; gap: 16px; }
+}
 .mv-ledger { list-style: none; margin: 0; padding: 0; }
 .mv-lrow { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
   padding: 9px 0; border-bottom: 1px solid var(--border); }

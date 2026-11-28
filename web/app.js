@@ -777,7 +777,7 @@
       const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML('city', null, x.account);
       if (x.rate_to != null) {
         const r = (n) => `${n.toFixed(2)}${x.unit}`;
-        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} pts`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`]);
+        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`]);
       } else {
         const d = x.change_pct;
         out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${y - 1} to the ${lbl}.${from}` : `Rate unchanged from ${y - 1}. ${at(esc(x.text))}${from}`]);
@@ -1299,8 +1299,12 @@
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
       const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
+      // The largest segment names itself: at rest the bar used to be anonymous, and matching a segment to a
+      // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
+      const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
+      const inBar = i === 0 && lead >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(0)}%</i></span>` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
-        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}></button>`;
+        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
     }).join('');
     return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
   }
@@ -1312,15 +1316,15 @@
     return deltaHTML(d, cmp, mny);
   }
 
-  function mvLedgerHead(name, count) {
-    return `<h3 class="mv-lh"><b>${esc(name)}</b> <span>${count}</span></h3>`;
+  function mvLedgerHead(name, count, side) {
+    return `<h3 class="mv-lh"><b>${esc(name)}</b> <span>${count}</span><span class="mv-sort"><span class="sr-only">Sort by</span><button type="button" class="mv-sortb" data-sort="v" data-side="${side}" aria-pressed="true">Amount</button><button type="button" class="mv-sortb" data-sort="d" data-side="${side}" aria-pressed="false">Change</button></span></h3>`;
   }
 
   function mvLedger(groups, all, side, total, k, cmpTotal) {
     const rows = groups.map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
-      return `<li class="mv-lrow"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
+      return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
         <span class="mv-nm"><a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
@@ -1348,20 +1352,26 @@
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null;
     const cap = `${'\u2212'}${money(gap)} ${draw ? 'paid from savings' : 'not covered by income'}`;
-    return `<h2 class="panel-title" id="flow-t">Money in, money out</h2>
-      <p class="panel-note mv-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is what the fund takes in; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}. The two lists below are the key, in segment order.</p>
+    return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
+      <p class="panel-note mv-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}. The two lists below use the same colours as the bars.</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
-          <div class="mv-row"><span class="mv-who">In</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Money in')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Out</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Money out', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
-        <p class="mv-gapnote">${gap > 0 ? `${cap}.` : `Income covers spending, with ${money(-gap)} left over.`}</p>
+        ${gap > 0 ? '' : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
+        <details class="mv-text"><summary>Read the bars as numbers</summary>
+          <div class="mv-textcols">
+            ${[['Income', inG, inc.v], ['Spending', outG, out.v]].map(([nm, gs, tot]) => `<div><h4>${nm}</h4><ul>
+              ${gs.map((g) => `<li><span>${esc(g.name)}</span><span>${money(g.v)}</span><span>${mvPct(g.v, tot).toFixed(1)}%</span></li>`).join('')}
+            </ul></div>`).join('')}
+          </div></details>
         <div class="mv-ledgers">
-          <section class="mv-led" aria-label="Money in">${mvLedgerHead('Money in', `${inAll.length} sources`)}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
-          <section class="mv-led" aria-label="Money out">${mvLedgerHead('Money out', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`)}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} sources`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
   }
@@ -1391,11 +1401,11 @@
     return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>
       <p class="mv-status">${statusHTML()}</p>
       <div class="mv-spread">
-        <div class="mv-side"><span class="mv-lbl">Money out</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} money out` })}</b>${delta(dOut, pOut)}</div>
+        <div class="mv-side"><span class="mv-lbl">Spending</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} spending` })}</b>${delta(dOut, pOut)}</div>
         <div class="mv-axis" aria-hidden="true"></div>
-        <div class="mv-side mv-right"><span class="mv-lbl">Money in</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} money in` })}</b>${delta(dIn, pIn)}</div>
+        <div class="mv-side mv-right"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} income` })}</b>${delta(dIn, pIn)}</div>
       </div>
-      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${rateRise}${tail}` : `It takes in more than it spends.${rateRise}`}</p>
+      <p class="mv-deck">Income minus spending: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${rateRise}${tail}` : `It takes in more than it spends.${rateRise}`}</p>
       ${gapNotes(notes)}</header>`;
   }
 
@@ -1412,7 +1422,10 @@
     // "… 2027 Revised 1.30%" must not break between the year and the rate: bind the space before the
     // rate's own link, wherever it sits in the sentence.
     const bindRate = (s) => s.replace(/(\S+)\s+(<a\b[^>]*>\s*[\d.]+\s*%\s*<\/a>)/, '$1&nbsp;$2');
-    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(big)}.</b> <span class="mv-why">${bindRate(sub)
+    // One unit per fact: "+0.20 pts (+18.2%)" said the same change twice. The points carry the change; the
+    // rate step in the note carries the size.
+    const oneUnit = (s) => String(s).replace(/<span class="pct">[^<]*<\/span>/g, '');
+    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(oneUnit(big))}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
     return `<section class="panel mv-panel" id="sec-costs" tabindex="-1" aria-labelledby="costs-t">
@@ -1455,6 +1468,16 @@
     // equivalent full-size control, which is the exception WCAG 2.2 2.5.8 allows for.
     let armed = null, armTimer = null;
     const disarm = () => { if (armed) { armed.classList.remove('on'); armed = null; } clearTimeout(armTimer); };
+    // Sort a ledger without re-rendering it: the rows carry their figures, the swatches carry the bar's
+    // order, so a re-sorted list still maps onto the bar by colour.
+    flow.querySelectorAll('.mv-sortb').forEach((b) => b.addEventListener('click', () => {
+      const ul = b.closest('.mv-led').querySelector('.mv-ledger');
+      const more = ul.querySelector('.mv-more');
+      [...ul.querySelectorAll('.mv-lrow:not(.mv-sub)')].filter((r) => r.dataset.v != null)
+        .sort((x, y) => (+y.dataset[b.dataset.sort]) - (+x.dataset[b.dataset.sort]))
+        .forEach((li) => ul.insertBefore(li, more || null));
+      b.parentElement.querySelectorAll('.mv-sortb').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    }));
     flow.addEventListener('click', (e) => {
       const s = e.target.closest('.mv-seg');
       if (!s) return;
