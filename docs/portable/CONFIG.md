@@ -15,6 +15,10 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
+  - [mapping/account_changes.csv](#mappingaccount_changescsv)
+  - [notes/context_facts.csv](#notescontext_factscsv)
+  - [mapping/departments.csv](#mappingdepartmentscsv)
+  - [content/elected_offices.csv](#contentelected_officescsv)
   - [funds.csv](#fundscsv)
   - [income_rules.csv](#income_rulescsv)
   - [income_sources.csv](#income_sourcescsv)
@@ -29,10 +33,6 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [staffing_corrections.csv](#staffing_correctionscsv)
   - [tax_limit_lines.csv](#tax_limit_linescsv)
   - [tax_rates.csv](#tax_ratescsv)
-  - [account_changes.csv (County)](#account_changescsv-county)
-  - [context_facts.csv (County)](#context_factscsv-county)
-  - [elected_offices.csv (County)](#elected_officescsv-county)
-  - [org_units.csv (County)](#org_unitscsv-county)
 
 ## `site.yaml`
 
@@ -74,17 +74,31 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `fiscal_year` | group of fields | yes | When the government's budget year starts and how a year is written. A year is always stored as the calendar year it ends in. |  |
 | `fiscal_year.start_month` | whole number | yes | The month the budget year starts: 1 for January to December, 7 for July to June. | `1` |
 | `fiscal_year.label` | text | yes | How a year is shown. {end} is the year the budget year ends in (the stored year), {start} the year it starts in, {end_short} the last two digits of the end year. A January year is "{end}" (shown 2027); a July to June year is "{start}–{end_short}" (stored 2027, shown 2026–27). | `{end}` |
-| `sources_dir` | text | yes | The folder, relative to the repository root, that holds the government's processed source PDFs. | `Budget PDFs - City` |
+| `sources_dir` | text | yes | The folder, relative to the repository root, that holds the government's processed source PDFs. | `governments/lancaster-city/sources` |
+| `source_path_label` | text | no | The folder name the built JSON writes before a source PDF's sources-subfolder in `path` fields (e.g. budget.json actuals.sources[].path). Kept as the folder the PDFs lived in when the site was published, so the output stays identical; Phase 3 replaces these fields with pdf_path addresses. | `Budget PDFs - County` |
 | `pdf_path` | text | yes | Where the PDFs are published on the website, relative to the site root, ending in /. Every number on the site links to a page in one of these PDFs, so this address must not change once published. | `pdfs/` |
 | `data_path` | text | yes | Where the government's generated data files are published on the website, relative to the site root, ending in /. | `data/` |
 | `processed_dir` | text | no | The folder, relative to the repository root, that holds the government's generated CSVs (the build reads these). Default data/processed. | `data/processed` |
-| `org` | group of fields | no | The org chart tables: which org code belongs to which department and unit, and the printed descriptions of each unit. All paths are relative to this government's folder. |  |
-| `org.as_of` | whole number | yes | The chart's edition year (the PDF it was taken from). | `2027` |
+| `org` | group of fields | no | The org chart tables: which org code belongs to which department and unit, and the printed descriptions of each unit. All paths are relative to this government's folder. A government whose departments come straight from book codes (mapping/departments.csv) names only `units` and its chart page; one with an org-code table (`codes`) must also give `as_of` and `descriptions`. |  |
+| `org.as_of` | whole number | no | The chart's edition year (the PDF it was taken from). | `2027` |
 | `org.units` | text | yes | Departments and units, one row each. | `mapping/units.csv` |
-| `org.codes` | text | yes | Org code -&gt; department and unit. | `mapping/org_structure.csv` |
-| `org.descriptions` | text | yes | The description text, one row per printed heading. | `content/org_descriptions.csv` |
+| `org.codes` | text | no | Org code -&gt; department and unit. | `mapping/org_structure.csv` |
+| `org.descriptions` | text | no | The description text, one row per printed heading. | `content/org_descriptions.csv` |
 | `org.chart_pdf` | text | no | The org chart PDF's file name in the sources folder (linked from the site). | `2027 Org Chart.pdf` |
+| `org.chart_page` | whole number | no | The page of chart_pdf that prints the org chart, when the chart is a page of a larger PDF (e.g. a budget book). | `30` |
 | `org.descriptions_pdf` | text | no | The descriptions PDF's file name in the sources folder (linked from the site). | `Org Descriptions 2027.pdf` |
+| `org.group_by` | one of: `code_letter` | no | How departments are grouped: code_letter = by the first letter of the department code (groups listed in the order their letter first appears in `units`). |  |
+| `org.elected_chart` | group of fields | no | The page that marks which departments are headed by elected officials (cited on the About section). |  |
+| `org.elected_chart.doc` | text | yes | The PDF's file name in the sources folder. |  |
+| `org.elected_chart.page` | whole number | yes | The page (1-based) of that PDF. |  |
+| `org.elected_list` | group of fields | no | The page that lists the elected officials (cited on the About section). |  |
+| `org.elected_list.doc` | text | yes | The PDF's file name in the sources folder. |  |
+| `org.elected_list.page` | whole number | yes | The page (1-based) of that PDF. |  |
+| `context` | group of fields | no | The context facts module (notes/context_facts.csv): figures from outside the budget tables (tax rate history, ratings, capital plans, grants), each checked against the page it cites. |  |
+| `context.presentation` | group of fields | no | A budget presentation whose slides repeat some facts (the site names it; a slide is never a fact's primary source). Not a budget book: ingest --all skips it. |  |
+| `context.presentation.file` | text | yes | The PDF's file name in the sources folder. | `County-2026-Budget-Presentation.pdf` |
+| `context.presentation.title` | text | yes | How the site names it. | `2026 budget presentation` |
+| `context.presentation.url` | text | yes | The public page where it is published. | `https://www.co.lancaster.pa.us/591/Budget-Financial-Information` |
 | `display` | group of fields | yes | Which figure the site shows for each year. The site shows one kind of figure per year on its charts; each rule below says which figure a group of years gets. |  |
 | `display.figures` | list | yes | One rule per group of years. A year's charted figure is the first listed figure that has data. |  |
 | `display.figures[].years` | one of: `newest`, `prior`, `past`, `after_newest`, `all`, `audited` | yes | Which years the rule covers: newest = the newest budget's year; prior = the year before it; past = every earlier year; after_newest = years after the newest (projections); all = every year; audited = years with an audited annual report. | `newest` |
@@ -168,15 +182,16 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 
 ## `governments/<id>/books/<book>.yaml`
 
-How to read one source PDF: which layout family it uses, what each printed column means (year and figure), page ranges, the staffing schedule, and how account codes map to funds and departments. Covers today's per-book files config/*.json (City budget books and projections), config/county/*.json (County budget books), config/county/acfr/*.json (audited reports) and config/county/resolutions/*.json (budget resolutions), which move here in Phases 1 and 2. Keys starting with an underscore are comments.
+How to read one source PDF: which layout family it uses, what each printed column means (year and figure), page ranges, the staffing schedule, and how account codes map to funds and departments. One file per PDF, named after it: budget books (lineitem_columns, projection_book, xposition_rows), audited reports (audited_report) and budget resolutions (budget_resolution). Keys starting with an underscore are comments.
 
 Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (drafted by the detect step from Phase 4).
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
 | `source_doc` | text | yes | The PDF's file name, exactly as saved in the government's sources folder. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf` |
-| `layout_family` | one of: `lineitem_columns`, `projection_book`, `xposition_rows`, `pde2028`, `audited_report`, `budget_resolution` | no | Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution. lineitem_columns books choose how pages are read with `reading`. | `lineitem_columns` |
-| `status` | one of: `draft`, `reviewed` | no | draft = written or guessed by a script and not yet checked by a person; the parse step refuses it. reviewed = a person has checked every column, page range and mapping against the PDF. Not in today's config/*.json files. | `reviewed` |
+| `layout_family` | one of: `lineitem_columns`, `projection_book`, `xposition_rows`, `pde2028`, `audited_report`, `budget_resolution` | yes | Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution. lineitem_columns books choose how pages are read with `reading`. | `lineitem_columns` |
+| `folder` | text | no | The subfolder of the government's sources folder that holds the PDF (and of its published PDF address), when it is not the sources folder itself. One folder name, no slashes. | `ACFR` |
+| `status` | one of: `draft`, `reviewed` | yes | draft = written or guessed by a script and not yet checked by a person; the parse step refuses it. reviewed = a person has checked every column, page range and mapping against the PDF. Not in today's config/*.json files. | `reviewed` |
 | `source` | one of: `text`, `ocr` | no | text = the PDF has a text layer; ocr = scanned pages, read by OCR. | `text` |
 | `reading` | one of: `word_boxes`, `char_rows` | no | How the family reads this book's pages. word_boxes = words with positions (text layer or OCR), assigned to columns by x-position. char_rows = characters in the order the PDF draws them (books printed from a spreadsheet whose long titles overflow into the next column), rebuilt into rows first. | `word_boxes` |
 | `note_fonts` | list of text | no | char_rows books: the ends of the font names used for the explanatory notes under line items (they overlap the table rows and are attached to the line above as its description). | `["CIDFont+F2", "+Calibri"]` |
@@ -315,11 +330,82 @@ Schema: `schemas/tax_limit.schema.json`. Edited by: whoever sets up a legal tax 
 
 Each CSV has a header row. The tables list its columns; a value's form (whole number, page number, account code, one of a list) is checked on every line. Phase 0 checks the files where they are today; Phases 1 and 2 move them into `governments/<id>/mapping/`, `notes/` and `content/`.
 
+### mapping/account_changes.csv
+
+Accounts merged or renamed between books, so both years are compared as one combined line (What changed).
+
+Schema: `schemas/csv/account_changes.schema.json`. Today's file(s): `governments/lancaster-county/mapping/account_changes.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `first_book` | file name | yes | The first book that uses the new account. | `County-2026-Budget-Book.pdf` |
+| `department_scope` | text | yes | all, or department codes separated by ;. | `all` |
+| `from_accounts` | codes | yes | The old account codes, separated by ;. | `7112;7114` |
+| `to_account` | code | yes | The account they were merged into. | `7113` |
+| `to_name` | text | yes | The new account's printed name. | `Professional (Full-Time Employees)` |
+| `evidence` | text | yes | The figures that prove the merge. | `The 2026 book budgets no 2026 money in 7112 Executive or 7114 Staff...` |
+
+### notes/context_facts.csv
+
+Context figures from outside the budget tables (tax rate history, ratings, capital plans, agency grants), each checked against its cited page.
+
+Schema: `schemas/csv/context_facts.schema.json`. Today's file(s): `governments/lancaster-county/notes/context_facts.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `id` | id | yes | A stable id for the fact. | `tax_increase` |
+| `group` | text | yes | Which section the fact belongs to (tax, millage_history, standing, capital, agency_grants, millage_note). | `tax` |
+| `label` | text | yes | The fact's label as shown. | `Tax increase over 2025` |
+| `value` | text | yes | The value (a number, or text when unit is text). | `10` |
+| `unit` | choice: `percent`, `mills`, `dollars`, `rating`, `positions`, `text` | yes | percent, mills, dollars, rating, positions or text. | `percent` |
+| `year` | year | yes | The year the fact is for. | `2026` |
+| `fund` | text | column yes, value may be empty | The fund, where the fact is about one. | `Capital Reserve Fund` |
+| `source_doc` | file name | yes | The PDF that prints it. | `County-Resolution-79-of-2025.pdf` |
+| `source_page` | page number | yes | The page. | `1` |
+| `source_kind` | choice: `printed`, `presentation`, `calculated` | yes | printed = in a primary document; presentation = only on a presentation slide; calculated = our sum of printed figures. | `printed` |
+| `find` | text | column yes, value may be empty | The text the check looks for on the page (year\|value for a table row). | `10%` |
+| `also_in` | text | column yes, value may be empty | Other places that print it: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-2026-Budget-Presentation.pdf#4` |
+| `note` | text | column yes, value may be empty | A note shown with the fact. | `The audited report says the County maintained this rating during 2025.` |
+
+### mapping/departments.csv
+
+Department codes -&gt; department name and the group (by the code's first letter) they belong to, with their pages in the budget book. For books whose departments carry letter-prefixed codes (layout_family xposition_rows); the order of first appearance of each group letter is the order groups are listed.
+
+Schema: `schemas/csv/departments.schema.json`. Today's file(s): `governments/lancaster-county/mapping/departments.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `department_code` | code | yes | The department code. | `A1100` |
+| `department` | text | yes | The department name. | `Line-Item Grants` |
+| `group_letter` | letter | yes | The code's first letter. | `A` |
+| `group` | text | yes | The group's name. | `General Government` |
+| `book_section` | text | yes | The book section that lists it. | `Operating Department Summaries` |
+| `section_page` | page number | yes | The section's first page. | `29` |
+| `department_page` | page number | yes | The department's page. | `42` |
+| `source_doc` | file name | yes | The book. | `County-2026-Budget-Book.pdf` |
+
+### content/elected_offices.csv
+
+Departments headed by an elected official (or serving elected judges), with the line shown on their page and its sources.
+
+Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments/lancaster-county/content/elected_offices.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `department_code` | code | yes | The department code. | `A1111` |
+| `department` | text | yes | The department's printed name. | `Commissioners Office` |
+| `label` | text | yes | The tag shown (Elected office, Elected judges). | `Elected office` |
+| `line` | text | yes | The sentence shown on the department page. | `Headed by the three elected County Commissioners` |
+| `source_doc` | file name | yes | The PDF that says it. | `County-ACFR-2025.pdf` |
+| `source_page` | page number | yes | The page. | `10` |
+| `also_in` | text | column yes, value may be empty | Other places: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-ACFR-2025.pdf#17;County-2026-Budget-Presentation.pdf#3` |
+| `note` | text | yes | The evidence, for people. | `Report p.10: "three county commissioners are elected every four yea...` |
+
 ### funds.csv
 
 Every fund of one government, with its role and a plain description. Code is the org-code prefix the book uses for the fund (empty for the tax-funded main fund). Roles: primary = the fund the site opens on and the pages treat as the tax-funded one; enterprise = a self-supporting utility; special = a small fund with its own revenue; capital = a capital-projects fund; reserve = a savings fund shown last in a list. printed_names are the words a printed roll-up label uses for the fund (semicolon-separated, lower case), so a printed total can be matched to its fund.
 
-Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`.
+Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -361,7 +447,7 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 
 Reviewed errors and oddities in the source PDFs (a printed total that does not add up, a missing page). A failed check is accepted only when a row here explains it. The site lists these notes on its About panel.
 
-Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `data/county/known_issues.csv`.
+Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -389,7 +475,7 @@ Schema: `schemas/csv/line_notes.schema.json`. Today's file(s): `governments/lanc
 
 Values the OCR of a scanned book misread, corrected from the page image. The printed (misread) text is kept next to the fix.
 
-Schema: `schemas/csv/ocr_corrections.schema.json`. Today's file(s): `governments/lancaster-city/notes/ocr_corrections.csv`, `data/county/ocr_corrections.csv`.
+Schema: `schemas/csv/ocr_corrections.schema.json`. Today's file(s): `governments/lancaster-city/notes/ocr_corrections.csv`, `governments/lancaster-county/notes/ocr_corrections.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -541,74 +627,3 @@ Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lanca
 | `account` | account code | column yes, value may be empty | The budget line the tax is booked to (org-object), if any. | `1000001-400000` |
 | `source` | text | yes | Where the rate is published (a web address, a PDF link, or a plain note). | `https://co.lancaster.pa.us/DocumentCenter/View/19105/2026-County-Mu...` |
 | `evidence` | text | yes | The exact wording or table row that gives the rate. | `County millage table, 2026: "331-339 Lancaster City 3.201 12.640000...` |
-
-### account_changes.csv (County)
-
-County accounts merged or renamed between books, so both years are compared as one combined line.
-
-Schema: `schemas/csv/county_account_changes.schema.json`. Today's file(s): `data/county/account_changes.csv`.
-
-| Field | Type | Required | Meaning | Example |
-|---|---|---|---|---|
-| `first_book` | file name | yes | The first book that uses the new account. | `County-2026-Budget-Book.pdf` |
-| `department_scope` | text | yes | all, or department codes separated by ;. | `all` |
-| `from_accounts` | codes | yes | The old account codes, separated by ;. | `7112;7114` |
-| `to_account` | code | yes | The account they were merged into. | `7113` |
-| `to_name` | text | yes | The new account's printed name. | `Professional (Full-Time Employees)` |
-| `evidence` | text | yes | The figures that prove the merge. | `The 2026 book budgets no 2026 money in 7112 Executive or 7114 Staff...` |
-
-### context_facts.csv (County)
-
-Context figures from outside the budget tables (tax rate history, ratings, capital plans, agency grants), each checked against its cited page.
-
-Schema: `schemas/csv/county_context_facts.schema.json`. Today's file(s): `data/county/context_facts.csv`.
-
-| Field | Type | Required | Meaning | Example |
-|---|---|---|---|---|
-| `id` | id | yes | A stable id for the fact. | `tax_increase` |
-| `group` | text | yes | Which section the fact belongs to (tax, millage_history, standing, capital, agency_grants, millage_note). | `tax` |
-| `label` | text | yes | The fact's label as shown. | `Tax increase over 2025` |
-| `value` | text | yes | The value (a number, or text when unit is text). | `10` |
-| `unit` | choice: `percent`, `mills`, `dollars`, `rating`, `positions`, `text` | yes | percent, mills, dollars, rating, positions or text. | `percent` |
-| `year` | year | yes | The year the fact is for. | `2026` |
-| `fund` | text | column yes, value may be empty | The fund, where the fact is about one. | `Capital Reserve Fund` |
-| `source_doc` | file name | yes | The PDF that prints it. | `County-Resolution-79-of-2025.pdf` |
-| `source_page` | page number | yes | The page. | `1` |
-| `source_kind` | choice: `printed`, `presentation`, `calculated` | yes | printed = in a primary document; presentation = only on a presentation slide; calculated = our sum of printed figures. | `printed` |
-| `find` | text | column yes, value may be empty | The text the check looks for on the page (year\|value for a table row). | `10%` |
-| `also_in` | text | column yes, value may be empty | Other places that print it: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-2026-Budget-Presentation.pdf#4` |
-| `note` | text | column yes, value may be empty | A note shown with the fact. | `The audited report says the County maintained this rating during 2025.` |
-
-### elected_offices.csv (County)
-
-County departments headed by an elected official, with the line shown on their page and its sources.
-
-Schema: `schemas/csv/county_elected_offices.schema.json`. Today's file(s): `data/county/elected_offices.csv`.
-
-| Field | Type | Required | Meaning | Example |
-|---|---|---|---|---|
-| `department_code` | code | yes | The department code. | `A1111` |
-| `department` | text | yes | The department's printed name. | `Commissioners Office` |
-| `label` | text | yes | The tag shown (Elected office, Elected judges). | `Elected office` |
-| `line` | text | yes | The sentence shown on the department page. | `Headed by the three elected County Commissioners` |
-| `source_doc` | file name | yes | The PDF that says it. | `County-ACFR-2025.pdf` |
-| `source_page` | page number | yes | The page. | `10` |
-| `also_in` | text | column yes, value may be empty | Other places: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-ACFR-2025.pdf#17;County-2026-Budget-Presentation.pdf#3` |
-| `note` | text | yes | The evidence, for people. | `Report p.10: "three county commissioners are elected every four yea...` |
-
-### org_units.csv (County)
-
-County department codes -&gt; department name and the group (by code letter) they belong to, with their pages in the budget book.
-
-Schema: `schemas/csv/county_org_units.schema.json`. Today's file(s): `data/county/org_units.csv`.
-
-| Field | Type | Required | Meaning | Example |
-|---|---|---|---|---|
-| `department_code` | code | yes | The department code. | `A1100` |
-| `department` | text | yes | The department name. | `Line-Item Grants` |
-| `group_letter` | letter | yes | The code's first letter. | `A` |
-| `group` | text | yes | The group's name. | `General Government` |
-| `book_section` | text | yes | The book section that lists it. | `Operating Department Summaries` |
-| `section_page` | page number | yes | The section's first page. | `29` |
-| `department_page` | page number | yes | The department's page. | `42` |
-| `source_doc` | file name | yes | The book. | `County-2026-Budget-Book.pdf` |

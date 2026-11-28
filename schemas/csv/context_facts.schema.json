@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "csv/county_context_facts.schema.json",
-  "title": "context_facts.csv (County)",
+  "$id": "csv/context_facts.schema.json",
+  "title": "notes/context_facts.csv",
   "description": "Context figures from outside the budget tables (tax rate history, ratings, capital plans, agency grants), each checked against its cited page.",
   "type": "object",
   "additionalProperties": false,

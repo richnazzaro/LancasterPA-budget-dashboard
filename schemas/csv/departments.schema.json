@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "csv/county_org_units.schema.json",
-  "title": "org_units.csv (County)",
-  "description": "County department codes -> department name and the group (by code letter) they belong to, with their pages in the budget book.",
+  "$id": "csv/departments.schema.json",
+  "title": "mapping/departments.csv",
+  "description": "Department codes -> department name and the group (by the code's first letter) they belong to, with their pages in the budget book. For books whose departments carry letter-prefixed codes (layout_family xposition_rows); the order of first appearance of each group letter is the order groups are listed.",
   "type": "object",
   "additionalProperties": false,
   "required": [

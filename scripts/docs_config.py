@@ -33,13 +33,18 @@ FILES = [
 
 
 def csv_map() -> dict[str, list[str]]:
-    """CSV schema name -> today's file(s), from scripts/validate_config.py (the one place that maps them)."""
+    """CSV schema name -> today's file(s), from scripts/validate_config.py (the one place that maps them): every
+    government's hand-kept CSV that exists, under the schema its place in the folder selects."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
-        from validate_config import CSV_FILES
+        from validate_config import CSV_SCHEMAS, csv_targets, rel
     except SystemExit:           # PyYAML/jsonschema missing: fall back to the schema list only
         return {p.name.removesuffix(".schema.json"): [] for p in sorted((SCHEMAS / "csv").glob("*.schema.json"))}
-    return CSV_FILES
+    out = {name: [] for name in CSV_SCHEMAS}
+    for path, name in csv_targets():
+        if name:
+            out[name].append(rel(path))
+    return out
 
 
 def cell(text) -> str:

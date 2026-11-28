@@ -1,6 +1,6 @@
 # The County of Lancaster, PA. Schema: schemas/government.schema.json.
-# Phase 0: nothing reads this file yet except scripts/validate_config.py; the site and pipeline still use
-# web/config.json, config/county/**/*.json and data/county/*.csv. Every value describes the site as it is today.
+# Since Phase 2 the County pipeline reads this folder (books/, mapping/, notes/, content/, sources/) through
+# scripts/govconfig.py; the website still reads web/config.json until Phase 3.
 id: lancaster-county                     # PLAN.md decision D6
 name: County of Lancaster, PA            # web/config.json entities.county.entity.name
 short_name: County of Lancaster          # web/config.json entities.county.entity.short
@@ -8,10 +8,11 @@ kind: county                             # web/config.json entities.county.entit
 route: county                            # PLAN.md decision D6 (/county/...); today #/county/...
 
 fiscal_year:
-  start_month: 1                         # calendar year: config/county/acfr/*.json titles "for the year ended December 31"
+  start_month: 1                         # calendar year: governments/lancaster-county/books/County-ACFR-*.yaml titles "for the year ended December 31"
   label: "{end}"
 
-sources_dir: Budget PDFs - County        # today's folder (scripts/ingest.py COUNTY_PDF_DIR); moves to governments/lancaster-county/sources/ in Phase 2.5
+sources_dir: governments/lancaster-county/sources   # the processed PDFs (books at the top, ACFR/, Resolutions/); published at pdf_path
+source_path_label: Budget PDFs - County  # written before ACFR/ and Resolutions/ in budget.json `path` fields (was build_county.py ACFR_PDF_DIR, RESOLUTION_PDF_DIR; the PDFs' folder until Phase 2)
 pdf_path: pdfs/county/                   # web/config.json entities.county.paths.pdfs
 data_path: data/county/                  # web/config.json entities.county.paths.data
 processed_dir: data/processed/county     # generated CSVs the build reads
@@ -57,8 +58,8 @@ features:
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # data/tax_rates.csv has County rows
   budget_calendar: "off"                   # City only today (web/config.json has budget_calendar for the City only)
-  context_facts: auto                    # data/county/context_facts.csv
-  unit_descriptions: "off"                 # no County description text today (data/county/org_units.csv has names and pages only)
+  context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
+  unit_descriptions: "off"                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)
 
 text:                                    # web/config.json entities.county
@@ -74,3 +75,17 @@ text:                                    # web/config.json entities.county
 
 data_files:                              # web/config.json entities.county.files
   eager: [changes, fund_balance_gaap]
+
+org:                                     # departments and groups (was scripts/build_county.py CHART_DOC, CHART_PAGE, GROUPS_ORDER)
+  units: mapping/departments.csv         # department codes, names, groups (was governments/lancaster-county/mapping/departments.csv)
+  group_by: code_letter                  # groups by the code's first letter, in the order the letters appear in units
+  chart_pdf: County-2026-Budget-Book.pdf # the Class 2A county org chart
+  chart_page: 30
+  elected_chart: {doc: County-2026-Budget-Presentation.pdf, page: 3}   # slide 3: "*denotes elected official(s)"
+  elected_list: {doc: County-ACFR-2025.pdf, page: 17}                  # the report's list of elected officials
+
+context:                                 # the context facts module (notes/context_facts.csv; scripts/verify_county_context.py)
+  presentation:                          # budget.json context.presentation (was scripts/build_county.py CONTEXT_PRESENTATION)
+    file: County-2026-Budget-Presentation.pdf
+    title: 2026 budget presentation
+    url: https://www.co.lancaster.pa.us/591/Budget-Financial-Information

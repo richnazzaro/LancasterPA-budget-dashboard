@@ -45,8 +45,7 @@ def corrections_file(gov=None, name="ocr_corrections.csv") -> Path:
     import govconfig
     gov = govconfig.resolve_government(gov)
     p = gov.notes / name
-    legacy = ROOT / "data" / gov["route"] / name
-    return p if p.exists() or not legacy.exists() else legacy
+    return p
 
 RE_ORG = re.compile(r"^\d{7,8}$")
 RE_OBJ = re.compile(r"^\d{6}$")

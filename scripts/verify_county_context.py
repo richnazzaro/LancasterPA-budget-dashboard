@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check the County's context facts (data/county/context_facts.csv) against the text of the pages they cite.
+"""Check a government's context facts (notes/context_facts.csv) against the text of the pages they cite.
 
-    python scripts/verify_county_context.py
+    python scripts/verify_county_context.py [--gov <id>]   (default: the only government with context facts)
 
 Each fact names a source document and page. This reads that page's text layer and confirms the figure is printed there
 (`find`: spaces, commas and "$" are ignored, because the resolutions' text layer splits amounts; "YEAR|TOKEN" means a
@@ -24,28 +24,33 @@ from pathlib import Path
 import pdfplumber
 import pypdfium2
 
+import govconfig
+
 ROOT = Path(__file__).resolve().parent.parent
-FACTS = ROOT / "data" / "county" / "context_facts.csv"
-OUT = ROOT / "data" / "processed" / "county" / "validation_context_county.csv"
-PDFS = ROOT / "Budget PDFs - County"
 
 
-def locate(doc: str) -> Path:
-    for p in (PDFS / doc, PDFS / "ACFR" / doc, PDFS / "Resolutions" / doc):
-        if p.exists():
-            return p
-    raise FileNotFoundError(doc)
+def facts_file(gov) -> Path:
+    """The government's hand-kept context facts (notes/context_facts.csv)."""
+    return gov.notes / "context_facts.csv"
+
+
+def output_file(gov) -> Path:
+    """The page checks, in the government's processed folder, named after its route."""
+    return gov.processed / f"validation_context_{gov['route']}.csv"
 
 
 _pages: dict = {}
 
 
-def page_text(doc: str, page: int) -> str:
+def page_text(gov, doc: str, page: int) -> str:
     if (doc, page) not in _pages:
-        with pdfplumber.open(locate(doc)) as pdf:
+        path = gov.pdf(doc)
+        if not path.exists():
+            raise FileNotFoundError(doc)
+        with pdfplumber.open(path) as pdf:
             text = pdf.pages[page - 1].extract_text() or ""
         # A slide whose chart title overlaps its text can scramble pdfplumber's lines; pdfium orders them differently.
-        pdfium = pypdfium2.PdfDocument(str(locate(doc)))[page - 1].get_textpage().get_text_range()
+        pdfium = pypdfium2.PdfDocument(str(path))[page - 1].get_textpage().get_text_range()
         _pages[(doc, page)] = text + "\n" + pdfium.replace("\r", "")
     return _pages[(doc, page)]
 
@@ -61,8 +66,20 @@ def present(text: str, find: str) -> bool:
     return flat(find) in flat(text)
 
 
-def main(argv: list[str] | None = None) -> int:
-    rows = list(csv.DictReader(FACTS.open(newline="", encoding="utf-8")))
+def main(argv: list[str] | None = None, gov=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
+    ap.add_argument("--gov", help="government id (default: the only government with context facts)")
+    args = ap.parse_args(argv)
+    if gov is None and args.gov is None:
+        with_facts = [g for g in govconfig.list_governments() if facts_file(govconfig.government(g)).exists()]
+        if len(with_facts) != 1:
+            sys.exit(f"{len(with_facts)} governments have context facts ({', '.join(with_facts) or 'none'}); "
+                     f"choose one with --gov")
+        args.gov = with_facts[0]
+    gov = gov or govconfig.government(args.gov)
+    out_path = output_file(gov)
+    rows = list(csv.DictReader(facts_file(gov).open(newline="", encoding="utf-8")))
     out, bad = [], 0
     for r in rows:
         checks = []
@@ -77,16 +94,16 @@ def main(argv: list[str] | None = None) -> int:
                 val = val.split("|", 1)[1]
             checks.append(("presentation agrees", doc, int(pg), val))
         for name, doc, pg, find in checks:
-            ok = present(page_text(doc, pg), find)
+            ok = present(page_text(gov, doc, pg), find)
             bad += not ok
             out.append({"fact": r["id"], "check": name, "source_doc": doc, "source_page": pg, "expected": find, "passed": ok})
             if not ok:
                 print(f"FAIL {r['id']}: {find!r} not on {doc} p{pg}")
-    with OUT.open("w", newline="", encoding="utf-8") as f:
+    with out_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["fact", "check", "source_doc", "source_page", "expected", "passed"], lineterminator="\n")
         w.writeheader()
         w.writerows(out)
-    print(f"{len(rows)} context facts, {len(out)} page checks, {bad} failed -> {OUT.relative_to(ROOT)}")
+    print(f"{len(rows)} context facts, {len(out)} page checks, {bad} failed -> {govconfig.rel(out_path)}")
     return 1 if bad else 0
 
 

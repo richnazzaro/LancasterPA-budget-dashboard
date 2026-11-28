@@ -21,13 +21,9 @@ OUT_DIR = ROOT / "data" / "processed"
 
 
 def known_issues_file(gov=None) -> Path:
-    """The government's reviewed source-PDF notes (notes/known_issues.csv; County still keeps it in data/<route>/)."""
+    """The government's reviewed source-PDF notes (notes/known_issues.csv)."""
     import govconfig
-    gov = govconfig.resolve_government(gov)
-    for p in (gov.notes / "known_issues.csv", ROOT / "data" / gov["route"] / "known_issues.csv"):
-        if p.exists():
-            return p
-    return gov.notes / "known_issues.csv"
+    return govconfig.resolve_government(gov).notes / "known_issues.csv"
 
 # The city's spreadsheet rounds each cell independently, so sums can drift by
 # a few dollars from the printed total. Anything bigger is a real problem.

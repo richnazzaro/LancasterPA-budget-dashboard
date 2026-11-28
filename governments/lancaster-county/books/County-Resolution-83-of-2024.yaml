@@ -1,0 +1,17 @@
+# County-Resolution-83-of-2024.yaml — one County budget resolution: the page that prints the year's summary.
+# Schema: schemas/book.schema.json. Moved from config/county/resolutions/2025.json in Phase 2.1 (2026-11-28); values
+# unchanged. Read by scripts/extract_county_resolutions.py (layout_family budget_resolution). The PDF is in
+# sources/Resolutions/ (folder). The 2025 budget book reprints the resolution on its p3; every figure is compared.
+source_doc: County-Resolution-83-of-2024.pdf
+layout_family: budget_resolution
+status: reviewed
+folder: Resolutions
+resolution: Resolution No. 83 of 2024
+budget_year: 2025
+title: "Resolution No. 83 of 2024: the County of Lancaster's 2025 budget"
+url: https://lancastercountypa.gov/DocumentCenter/View/17144/Resolution-No-83-of-2024
+saved_from: Resolution%20No.%2083%20of%202024_202412111412040001.pdf
+page: 1
+copies:
+- source_doc: County-2025-Budget-Book.pdf
+  page: 3

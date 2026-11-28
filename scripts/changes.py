@@ -482,8 +482,8 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
     for o in orgs:
         by_unit_orgs[(org_fund[o], codes[o])].add(o)
     for (fund, u), os_ in by_unit_orgs.items():
-        gone = [o for o in os_ if tot(F, o) and not tot(T, o) and o not in moved_orgs]
-        came = [o for o in os_ if tot(T, o) > tot(F, o)]
+        gone = [o for o in sorted(os_) if tot(F, o) and not tot(T, o) and o not in moved_orgs]   # sorted: not set order,
+        came = [o for o in sorted(os_) if tot(T, o) > tot(F, o)]                                 # which follows PYTHONHASHSEED
         for g in gone:
             tg = Counter()
             for (o, _), e in F.items():
@@ -834,7 +834,7 @@ def build_changes(budget: dict, processed: Path, designated: dict, newest: int, 
     series = {k: Series(budget, k) for k in set(to_keys + from_keys)}
     label = lambda k: f"{k.split('|')[0]} {k.split('|')[1].capitalize()}"
 
-    org_rows = read_csv(gov.path(gov["org"]["codes"])) if gov.get("org") else []
+    org_rows = read_csv(gov.path(gov["org"]["codes"])) if (gov.get("org") or {}).get("codes") else []
     org_fund = {r["org_code"]: r["fund"] for r in org_rows}
     codes, units = budget["org"]["codes"], budget["org"]["units"]
     known = budget.get("known_issues", [])
@@ -897,7 +897,7 @@ def build_positions(budget: dict, processed: Path, designated: dict, newest: int
     org codes the org chart doesn't have are counted in the totals as `unplaced`. `shifts` (changes.json's) apply
     only from an earlier year to the newest; they are copied, so changes.json's own shifts are not touched."""
     docs = budget["docs"]
-    org_rows = read_csv(gov.path(gov["org"]["codes"])) if gov.get("org") else []
+    org_rows = read_csv(gov.path(gov["org"]["codes"])) if (gov.get("org") or {}).get("codes") else []
     org_fund = {r["org_code"]: r["fund"] for r in org_rows}
     codes, units = budget["org"]["codes"], budget["org"]["units"]
     known = budget.get("known_issues", [])

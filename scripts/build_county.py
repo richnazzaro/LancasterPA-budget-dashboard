@@ -31,9 +31,9 @@ Shapes follow the City JSON so web/app.js can reuse its code:
              the site labels those as calculated.
   org        County groups by department letter (A general government, B courts and row offices,
              C corrections, D human services) as `departments`, and each department code as a unit,
-             from data/county/org_units.csv.
+             from governments/lancaster-county/mapping/departments.csv.
   changes    the newest year against the year before, line by line (changes.compare), with the account
-             merges in data/county/account_changes.csv applied to both years so merged accounts are
+             merges in governments/lancaster-county/mapping/account_changes.csv applied to both years so merged accounts are
              compared as their combined total. Each merged line is listed under `merges`.
 No staffing.json: the County books print no positions.
 
@@ -54,7 +54,7 @@ so they sit in their own block, budget.json `actuals`, not in `series`:
                revenue_source  General Fund revenue by source;
                function        General Fund expenditure by function (heading "Debt service" for its two lines).
              The ACFR's Original column and its variances are never exported: for 2023 and 2024 its Original is not
-             the adopted budget (data/county/known_issues.csv), and the budget shown is the books'.
+             the adopted budget (governments/lancaster-county/notes/known_issues.csv), and the budget shown is the books'.
              Every figure is shown as printed on its schedule page. A figure with a known issue carries `flags`:
              [{"known_issue": index into known_issues, "kind": its kind}]. A General Fund or special-fund total
              never maps to departments.
@@ -83,17 +83,22 @@ import income_sources
 from org_structure import slug
 
 ROOT = Path(__file__).resolve().parent.parent
-# The County's folders and files come from governments/lancaster-county/ (Phase 2 moves the rest of them there).
-GOV = govconfig.government("lancaster-county")
+# The government's folders and files come from governments/<id>/: the one government whose budget books this
+# module's layout family reads (build_dataset.py FAMILY_BUILDERS selects this module by that family).
+FAMILY = "xposition_rows"
+GOV = govconfig.government_for_family(None, FAMILY)
 PROCESSED = GOV.processed
-DATA = ROOT / "data" / "county"
-OUT = ROOT / "web" / "data" / "county"
+DATA_FILES = {  # the government's hand-kept files this build reads (Phase 2.2: mapping/, notes/, content/)
+    "units": GOV.mapping / "departments.csv",
+    "account_changes": GOV.mapping / "account_changes.csv",
+    "elected_offices": GOV.content / "elected_offices.csv",
+    "context_facts": GOV.notes / "context_facts.csv",
+    "known_issues": GOV.notes / "known_issues.csv",
+}
+OUT = GOV.web_data
 MEASURE = "budget"
 REVENUE = "Revenue"  # the category app.js and changes.compare read as income
-GROUPS_ORDER = "ABCD"
-CHART_DOC, CHART_PAGE = "County-2026-Budget-Book.pdf", 30  # Class 2A county org chart
-ACFR_CONFIG = ROOT / "config" / "county" / "acfr"
-ACFR_PDF_DIR = "Budget PDFs - County/ACFR"
+ORG = GOV.get("org") or {}   # departments, groups and the org chart page (government.yaml org)
 ACTUAL = "actual"
 ACTUALS_NOTE = [
     "Actual figures come from the County's audited Annual Comprehensive Financial Report. They are reported by fund, "
@@ -110,7 +115,18 @@ ACTUALS_NOTE = [
     "The budget shown is the County's adopted budget from its budget books. The ACFR's own 'original budget' column is "
     "not used: for 2023 and 2024 it does not match the adopted budget.",
 ]
-FUND_ORDER = ["General Fund", "Fund B", "Fund E", "Fund F", "Fund G", "Fund H+R+EI", "Fund Y"]
+
+
+def fund_order() -> list[str]:
+    """Fund names in the government's order (mapping/funds.csv row order)."""
+    return [r["name"] for r in read_csv(GOV.mapping / "funds.csv")]
+
+
+def source_path(doc: str) -> str:
+    """A source PDF's `path` as budget.json writes it: government.yaml source_path_label, then the book YAML's
+    sources subfolder, then the file name."""
+    folder = (govconfig.book_config(GOV.id, doc) or {}).get("folder")
+    return "/".join(p for p in (GOV["source_path_label"], folder, doc) if p)
 
 
 def file_year(doc: str) -> int | None:
@@ -167,7 +183,7 @@ def account_tuple(r: dict, funds, depts, bureaus, cats) -> tuple:
 
 
 def load_account_changes(books: dict) -> list[dict]:
-    path = DATA / "account_changes.csv"
+    path = DATA_FILES["account_changes"]
     rules = []
     for r in (read_csv(path) if path.exists() else []):
         doc = r["first_book"]
@@ -238,10 +254,10 @@ def merged_views(frm: dict, to: dict, rules: list, accounts, acc_items: list) ->
 
 
 def attach_elected(units: list, codes: dict) -> None:
-    """Mark departments headed by an elected official, or serving elected judges (data/county/elected_offices.csv).
+    """Mark departments headed by an elected official, or serving elected judges (governments/lancaster-county/content/elected_offices.csv).
     Each row cites the printed page that says so and other pages that say the same. A row naming a department that
     org_units.csv does not list, or under another name, stops the build."""
-    path = DATA / "elected_offices.csv"
+    path = DATA_FILES["elected_offices"]
     if not path.exists():
         return
     for r in read_csv(path):
@@ -259,11 +275,13 @@ def attach_elected(units: list, codes: dict) -> None:
 
 
 def build_org(shown_codes: set, printed_names: dict) -> dict:
-    """Groups (by department letter) and departments from data/county/org_units.csv. A department code
+    """Groups (by department letter) and departments from governments/lancaster-county/mapping/departments.csv. A department code
     the file does not list (e.g. from a newly added book) is placed in its letter's group under its printed
     name and listed in `unlisted`, so a new book never stops the build."""
-    rows = read_csv(DATA / "org_units.csv")
-    letters = sorted({r["group_letter"] for r in rows} | {c[0] for c in shown_codes}, key=lambda x: (GROUPS_ORDER.find(x), x))
+    rows = read_csv(DATA_FILES["units"])
+    group_order = list(dict.fromkeys(r["group_letter"] for r in rows))  # the order the letters first appear in units
+    letters = sorted({r["group_letter"] for r in rows} | {c[0] for c in shown_codes},
+                     key=lambda x: (group_order.index(x) if x in group_order else -1, x))
     group_name = {r["group_letter"]: r["group"] for r in rows}
     depts = [{"name": group_name.get(L, f"Departments {L}"), "slug": slug(group_name.get(L, f"departments {L}")),
               "letter": L, "aliases": [], "chart_page": None, "desc": [], "bureaus": True} for L in letters]
@@ -283,7 +301,7 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
     attach_elected(units, codes)
     unlisted = sorted(shown_codes - set(codes))
     for c in unlisted:
-        print(f"note: department {c} ({printed_names.get(c, '?')}) is not in data/county/org_units.csv; "
+        print(f"note: department {c} ({printed_names.get(c, '?')}) is not in governments/lancaster-county/mapping/departments.csv; "
               f"placed in group {c[0]} under its printed name", file=sys.stderr)
         codes[c] = len(units)
         units.append({"name": printed_names.get(c, c), "slug": slug(printed_names.get(c, c)), "dept": letters.index(c[0]),
@@ -294,7 +312,7 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
             errors.append(f"org_units.csv: duplicate department slugs in group {depts[i]['name']}")
     if errors:
         sys.exit("County org errors:\n  " + "\n  ".join(errors))
-    return {"chart_doc": CHART_DOC, "chart_page": CHART_PAGE, "desc_doc": None, "departments": depts,
+    return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": None, "departments": depts,
             "units": units, "codes": dict(sorted(codes.items())), "unlisted": unlisted}
 
 
@@ -408,13 +426,13 @@ def actual_level(r: dict) -> str | None:
         return "transfer"
     if r["row_type"] in ("total", "net_change") and r["section"] in ("revenue", "expenditure", "net_change"):
         return "fund_total"
-    if r["row_type"] == "line" and r["fund"] == "General Fund":
+    if r["row_type"] == "line" and r["fund"] == PRIMARY:
         return {"revenue": "revenue_source", "expenditure": "function"}.get(r["section"])
     return None
 
 
 def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | None:
-    configs = {int(p.stem): json.loads(p.read_text()) for p in sorted(ACFR_CONFIG.glob("*.json"))}
+    configs = GOV.books_by("audited_report", "fiscal_year")
     years = [y for y in sorted(configs) if (processed / f"actuals_acfr_{y}.csv").exists()]
     if not years:
         return None
@@ -425,10 +443,11 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
     for y in years:
         cfg = configs[y]
         d = docs(cfg["source_doc"])
-        sources.append({"year": y, "doc": d, "file": cfg["source_doc"], "path": f"{ACFR_PDF_DIR}/{cfg['source_doc']}",
+        sources.append({"year": y, "doc": d, "file": cfg["source_doc"], "path": source_path(cfg["source_doc"]),
                         "url": cfg["url"], "title": cfg["title"]})
         rows = read_csv(processed / f"actuals_acfr_{y}.csv")
-        for r in sorted(rows, key=lambda r: FUND_ORDER.index(r["fund"])):  # stable: printed order within a fund
+        order = fund_order()
+        for r in sorted(rows, key=lambda r: order.index(r["fund"])):  # stable: printed order within a fund
             level = actual_level(r)
             if level is None:
                 continue
@@ -456,7 +475,7 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
                              "revenue": round(sum(tot[(bf, "revenue")] for bf in sched["book_funds"])),
                              "expense": round(sum(tot[(bf, "expense")] for bf in sched["book_funds"]))})
     funds = []
-    for name in FUND_ORDER:
+    for name in fund_order():
         sched = next((s for c in configs.values() for s in c["schedules"] if s["fund"] == name), None)
         if sched:
             funds.append({"fund": name, "acfr_fund": sched["acfr_fund"], "book_funds": sched["book_funds"]})
@@ -470,20 +489,19 @@ def build_gaap_fund_balance(processed: Path) -> dict | None:
     path = processed / "gaap_fund_balance_acfr.csv"
     if not path.exists():
         return None
-    configs = {json.loads(p.read_text())["source_doc"]: json.loads(p.read_text()) for p in sorted(ACFR_CONFIG.glob("*.json"))}
+    configs = {c["source_doc"]: c for c in GOV.books_by("audited_report", "fiscal_year").values()}
     rows = read_csv(path)
     return {"basis": "modified accrual (GAAP)",
             "note": "Fund balances at December 31 from the ACFR's statistical section (Table 3, Fund Balances of Governmental "
                     "Funds), on the GAAP (modified accrual) basis. They are not on the budgetary basis of the actuals in "
                     "budget.json and are not comparable with budget figures.",
-            "sources": [{"file": d, "path": f"{ACFR_PDF_DIR}/{d}", "url": configs[d]["url"]} for d in sorted({r["source_doc"] for r in rows})],
+            "sources": [{"file": d, "path": source_path(d), "url": configs[d]["url"]} for d in sorted({r["source_doc"] for r in rows})],
             "rows": [{"year": int(r["fiscal_year"]), "group": r["group"], "line": r["line"], "v": int(r["amount"]),
                       "doc": r["source_doc"], "p": int(r["source_page"])} for r in rows]}
 
 
-RESOLUTION_CONFIG = ROOT / "config" / "county" / "resolutions"
-RESOLUTION_PDF_DIR = "Budget PDFs - County/Resolutions"
-BALANCE_NAME = "General Fund Balance"
+BALANCE_NAME = GOV["display"]["reserve_name"]
+PRIMARY = GOV.primary_fund   # the main fund's name (mapping/funds.csv role primary)
 # Resolution rows shown on the balance page, in order, as City-style reserve lines (t). Expenditures and commitments are
 # negative, as on the City's Fund Balance Projection.
 BALANCE_ROLES = [("fb_start", "beginning", 1), ("encumbrances", "encumbrances", 1), ("receipts_total", "revenues", 1),
@@ -503,7 +521,7 @@ def build_fund_balance(processed: Path, docs, known: list) -> dict | None:
     rpath, gpath = processed / "resolutions_county.csv", processed / "gaap_fund_balance_acfr.csv"
     if not rpath.exists():
         return None
-    cfgs = {json.loads(p.read_text())["source_doc"]: json.loads(p.read_text()) for p in sorted(RESOLUTION_CONFIG.glob("*.json"))}
+    cfgs = {c["source_doc"]: c for c in GOV.books_by("budget_resolution", "budget_year").values()}
     rows = read_csv(rpath)
     entries, sources = [], []
     for doc in sorted({r["source_doc"] for r in rows}, key=lambda d: cfgs[d]["budget_year"]):
@@ -531,11 +549,11 @@ def build_fund_balance(processed: Path, docs, known: list) -> dict | None:
                  for r in mine if r["role"] == "footnote" and r["amount"]]
         entries.append({"year": fy, "measure": MEASURE, "doc": d, "basis": "budget", "resolution": cfg["resolution"],
                         "lines": lines, "footnotes": notes})
-        sources.append({"doc": d, "file": doc, "path": f"{RESOLUTION_PDF_DIR}/{doc}", "url": cfg["url"],
+        sources.append({"doc": d, "file": doc, "path": source_path(doc), "url": cfg["url"],
                         "title": cfg["title"], "resolution": cfg["resolution"], "budget_year": fy})
     if gpath.exists():
         for r in read_csv(gpath):
-            if r["group"] != "General Fund":
+            if r["group"] != PRIMARY:
                 continue
             y = int(r["fiscal_year"])
             e = next((x for x in entries if x["year"] == y and x["measure"] == ACTUAL), None)
@@ -546,22 +564,21 @@ def build_fund_balance(processed: Path, docs, known: list) -> dict | None:
                                "l": r["line"], "v": int(r["amount"]), "p": int(r["source_page"]), "fy": y,
                                "as_of": f"{y}-12-31"})
     entries.sort(key=lambda e: (e["year"], e["measure"] != ACTUAL))
-    return {"name": BALANCE_NAME, "entity": "county", "measures": [ACTUAL, MEASURE],
+    return {"name": BALANCE_NAME, "entity": GOV["route"], "measures": [ACTUAL, MEASURE],
             "basis": {MEASURE: "budget resolution (budget basis, estimated)", ACTUAL: "audited, GAAP (modified accrual)"},
             "sources": sources, "entries": entries}
 
 
-CONTEXT_PRESENTATION = {"file": "County-2026-Budget-Presentation.pdf", "title": "2026 budget presentation",
-                        "url": "https://www.co.lancaster.pa.us/591/Budget-Financial-Information"}
+CONTEXT_PRESENTATION = (GOV.get("context") or {}).get("presentation")   # government.yaml context.presentation
 
 
 def build_context(docs) -> dict | None:
-    """Context facts (data/county/context_facts.csv): the tax rate and its history, the assessed value, bond rating, staffing,
+    """Context facts (governments/lancaster-county/notes/context_facts.csv): the tax rate and its history, the assessed value, bond rating, staffing,
     Capital Improvement Fund and agency grants for the newest budget year. Each fact cites the primary document and page that
     print it (a resolution, the budget book or the audited report), not the County's budget presentation; `also` lists the
     presentation slides that repeat it. Only a fact of kind "presentation" (staffing) rests on the presentation alone; kind
     "calculated" is the sum of printed figures. scripts/verify_county_context.py confirms every figure is on its page."""
-    path = DATA / "context_facts.csv"
+    path = DATA_FILES["context_facts"]
     if not path.exists():
         return None
     facts = []
@@ -596,7 +613,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         s = {"a": [], "v": [], "p": []}
         covered, view = set(), {}
         d = docs(book["doc"])
-        for k, r in sorted(lines_of(book, fy).items(), key=lambda kv: (kv[1]["section"] != "General Fund", kv[0])):
+        for k, r in sorted(lines_of(book, fy).items(), key=lambda kv: (kv[1]["section"] != PRIMARY, kv[0])):
             covered.add(funds(r["fund"]))
             amount = parse_amount(r["amount"])
             if not amount:
@@ -640,12 +657,13 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         if "elected" in u:
             e = u["elected"]
             e["d"], e["also"] = docs(e.pop("doc")), [[docs(d), pg] for d, pg in e["also"]]
-    if any("elected" in u for u in org["units"]):  # the two pages the About section cites for how the County is run
-        org["elected_chart"] = {"d": docs("County-2026-Budget-Presentation.pdf"), "p": 3}  # slide 3: "*denotes elected official(s)"
-        org["elected_list"] = {"d": docs("County-ACFR-2025.pdf"), "p": 17}  # the report's list of elected officials
+    if any("elected" in u for u in org["units"]):  # the two pages the About section cites for how the government is run
+        for key in ("elected_chart", "elected_list"):   # government.yaml org.elected_chart / org.elected_list
+            if key in ORG:
+                org[key] = {"d": docs(ORG[key]["doc"]), "p": ORG[key]["page"]}
 
     printed = printed_totals(processed, live, fig_book, docs, set(series))
-    kpath = DATA / "known_issues.csv"
+    kpath = DATA_FILES["known_issues"]
     known = read_csv(kpath) if kpath.exists() else []
     flag_printed(printed, fig_book, known, docs)
 
@@ -675,7 +693,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     reserve = build_fund_balance(processed, docs, known)
     context = build_context(docs)
     budget = {
-        "entity": "county",
+        "entity": GOV["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "newest_year": newest,
         "measures": [MEASURE] + ([ACTUAL] if actuals else []),
@@ -739,7 +757,7 @@ def report(budget: dict, out: Path) -> None:
     if a:
         for y in a["years"]:
             figs = [f for f in a["figures"] if f["year"] == y]
-            gf = {f["line"]: f["v"] for f in figs if f["fund"] == "General Fund" and f["level"] == "fund_total"}
+            gf = {f["line"]: f["v"] for f in figs if f["fund"] == PRIMARY and f["level"] == "fund_total"}
             print(f"  {y}|actual  {len(figs):4d} figures  General Fund revenue {gf.get('Total revenues', 0):>14,}  "
                   f"expenditure {gf.get('Total expenditures', 0):>14,}  from {budget['docs'][figs[0]['doc']] if figs else '-'}")
     r = budget.get("reserve")
@@ -748,7 +766,7 @@ def report(budget: dict, out: Path) -> None:
             end = next(l for l in e["lines"] if l["t"] == "ending")
             print(f"  {e['year']}|{e['measure']:6s} {r['name']}: year-end {end['v']:>12,}  from {budget['docs'][e['doc']]}")
     if budget.get("context"):
-        print(f"  context: {len(budget['context']['facts'])} facts from data/county/context_facts.csv")
+        print(f"  context: {len(budget['context']['facts'])} facts from governments/lancaster-county/notes/context_facts.csv")
     print(f"Conflicts: {budget['conflict_count']} ({out / 'conflicts.json'})")
     for name in ("budget.json", "conflicts.json", "changes.json", "fund_balance_gaap.json"):
         if (out / name).exists():

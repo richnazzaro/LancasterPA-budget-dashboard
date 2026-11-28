@@ -1,6 +1,6 @@
 """Propose OCR fixes for a scanned County book, for a person to review.
 
-    python scripts/county_ocr_corrections.py "Budget PDFs - County/County-2024-Budget-Book.pdf"
+    python scripts/county_ocr_corrections.py "governments/lancaster-county/sources/County-2024-Budget-Book.pdf"
 
 Every County table row prints four cells: prior-year budget, new-year
 budget, VARIANCE (new - prior) and % CHANGE (variance / prior). When OCR
@@ -22,14 +22,13 @@ is rounded on its own, so of the computed value and the values $1 either
 side, the one nearest the OCR'd digits is proposed.
 
 Proposals go to data/processed/county/ocr_proposals_<stem>.csv, in the
-columns of data/county/ocr_corrections.csv. Review each against the page
+columns of governments/lancaster-county/notes/ocr_corrections.csv. Review each against the page
 image before copying it into that file; extract_county.py then checks the
 fixed lines against the department totals and the by-department and
 by-account reports, which this script does not use.
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -37,7 +36,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from county_rows import amount, page_kind  # noqa: E402
-from extract_county import CONFIG_DIR, OUT_DIR, Book, row_keys  # noqa: E402
+from extract_county import FAMILY, Book, row_keys  # noqa: E402
+import govconfig  # noqa: E402
 
 
 def pct(cell):
@@ -112,9 +112,13 @@ def propose(cells, years):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("pdf", type=Path)
+    ap.add_argument("--gov", help=f"government id (default: the only government with {FAMILY} books)")
     args = ap.parse_args()
-    cfg = json.loads((CONFIG_DIR / f"{args.pdf.stem}.json").read_text())
-    book = Book(args.pdf, cfg)
+    gov = govconfig.government_for_family(args.gov, FAMILY)
+    cfg = govconfig.book_config(gov.id, args.pdf.name)
+    if cfg is None:
+        sys.exit(f"{args.pdf.name}: no {govconfig.rel(gov.books / (args.pdf.stem + '.yaml'))}")
+    book = Book(args.pdf, cfg, gov)
     out, unresolved = [], 0
     for page_no, text, reader in book.pages():
         kind, _, _ = page_kind(text)
@@ -139,10 +143,10 @@ def main():
             column, read, value, why = fix
             out.append(dict(source_doc=book.doc, source_page=page_no, row_label=key,
                             column=column, ocr_text=read, corrected_value=value, evidence=why))
-    path = OUT_DIR / f"ocr_proposals_{args.pdf.stem}.csv"
+    path = gov.processed / f"ocr_proposals_{args.pdf.stem}.csv"
     pd.DataFrame(out, columns=["source_doc", "source_page", "row_label", "column", "ocr_text",
                                "corrected_value", "evidence"]).to_csv(path, index=False)
-    print(f"{len(out)} proposals in {path.relative_to(OUT_DIR.parent.parent.parent)}; "
+    print(f"{len(out)} proposals in {govconfig.rel(path)}; "
           f"{unresolved} rows still off that % change cannot settle")
 
 

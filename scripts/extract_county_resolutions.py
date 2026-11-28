@@ -1,16 +1,18 @@
 """Extract and check the County's budget resolutions: the one-page summary the
 Board of Commissioners adopts with each year's budget.
 
-    python scripts/extract_county_resolutions.py            # every config in config/county/resolutions/
+    python scripts/extract_county_resolutions.py            # every budget_resolution book of the government
     python scripts/extract_county_resolutions.py 2026       # some budget years
+    python scripts/extract_county_resolutions.py --gov <id> # a government (default: the only one with resolutions)
 
 Each resolution prints three columns (General Fund, Other Funds or "Funded
 Agencies", Total) of receipts, the fund balance available at the start of the
 year, expenditures and the fund balance remaining at the end. It is the only
 County document that says how the General Fund's budget gap is covered: by the
-fund balance (docs/COUNTY_RESEARCH.md section 3). config/county/resolutions/
-<budget year>.json names the PDF (saved under Budget PDFs - County/Resolutions/),
-its source URL and any reprint of it in a budget book.
+fund balance (docs/COUNTY_RESEARCH.md section 3). Each resolution has a book YAML,
+governments/<id>/books/<pdf stem>.yaml (layout_family budget_resolution), naming the
+PDF (saved in the sources folder's `folder`), its budget year, page, source URL and
+any reprint of it in a budget book.
 
 The PDFs are Excel printouts with a text layer that splits amounts
 ("$ 1 42,786,672"). As in county_rows.py, amounts are rebuilt by position: the
@@ -44,7 +46,7 @@ Checks against other documents (General Fund only):
   - a reprint of the resolution in a budget book (Res 83 on p3 of the 2025
     book) must print every figure the same.
 
-A difference over $5 fails the run unless data/county/known_issues.csv lists it
+A difference over $5 fails the run unless governments/lancaster-county/notes/known_issues.csv lists it
 (same source_doc, page and label); it is still written with the note.
 
 Writes, to data/processed/county/:
@@ -54,7 +56,6 @@ Writes, to data/processed/county/:
 
 import argparse
 import csv
-import json
 import re
 import sys
 from datetime import date
@@ -64,13 +65,11 @@ import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from county_rows import _cluster  # noqa: E402  (rows of words by position)
+import govconfig  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG_DIR = ROOT / "config" / "county" / "resolutions"
-COUNTY_PDF_DIR = ROOT / "Budget PDFs - County"
-PDF_DIR = COUNTY_PDF_DIR / "Resolutions"
-OUT_DIR = ROOT / "data" / "processed" / "county"
-KNOWN_ISSUES_FILE = ROOT / "data" / "county" / "known_issues.csv"
+FAMILY = "budget_resolution"      # the layout family this script reads
+BOOK_FAMILY = "xposition_rows"    # the budget books whose printed Grand Totals the resolutions are checked against
 TOLERANCE = 5
 EDGE_SLACK = 3  # points: a right-aligned amount ends within this of its column's edge
 
@@ -252,10 +251,14 @@ def read_page(page):
     return out
 
 
-def load_known():
-    if not KNOWN_ISSUES_FILE.exists():
+def known_file(gov):
+    return gov.notes / "known_issues.csv"
+
+
+def load_known(gov):
+    if not known_file(gov).exists():
         return []
-    with KNOWN_ISSUES_FILE.open(newline="", encoding="utf-8") as f:
+    with known_file(gov).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -266,22 +269,32 @@ def write_csv(path, columns, rows):
         w.writerows(rows)
 
 
-def book_totals(year):
-    """[(book, page, side, printed)] for every County book that prints `year`'s General Fund Grand Totals."""
+def output_files(gov):
+    """(figures CSV, checks CSV) in the government's processed folder, named after its route."""
+    return (gov.processed / f"resolutions_{gov['route']}.csv",
+            gov.processed / f"validation_resolutions_{gov['route']}.csv")
+
+
+def book_totals(year, gov):
+    """[(book, page, side, printed)] for every budget book of the government that prints `year`'s primary-fund Grand
+    Totals (validation_<book>.csv, "grand total vs departments")."""
     out = []
-    for path in sorted(OUT_DIR.glob("validation_County-*-Budget-Book.csv")):
+    for stem, cfg in sorted(gov.books_of(BOOK_FAMILY).items()):
+        path = gov.processed / f"validation_{stem}.csv"
+        if not path.exists():
+            continue
         with path.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 if (r["check"] == "grand total vs departments" and r["column"] == f"budget_{year}"
                         and r["label"] in ("General Fund revenue", "General Fund expense")):
-                    out.append((path.stem[len("validation_"):] + ".pdf", int(r["source_page"]),
+                    out.append((cfg["source_doc"], int(r["source_page"]),
                                 r["label"].split()[-1], int(float(r["printed"]))))
     return out
 
 
-def run(cfg, known):
+def run(cfg, known, gov):
     doc, page_no, fy = cfg["source_doc"], cfg["page"], cfg["budget_year"]
-    with pdfplumber.open(PDF_DIR / doc) as pdf:
+    with pdfplumber.open(gov.pdf(doc)) as pdf:
         figs = read_page(pdf.pages[page_no - 1])
     rows = [{"budget_year": fy, "resolution": cfg["resolution"], **f, "source_doc": doc, "source_page": page_no}
             for f in figs]
@@ -338,13 +351,13 @@ def run(cfg, known):
     for (role, line), v in by_line.items():
         check("General Fund + Other Funds = Total", line, "total", v.get("total", 0),
               v.get("general_fund", 0) + v.get("other_funds", 0))
-    for book, page, side, printed in book_totals(fy):
+    for book, page, side, printed in book_totals(fy, gov):
         role = "receipts_total" if side == "revenue" else "exp_total"
         label = f"General Fund {side} Grand Total"
         check("budget book Grand Total", label, "general_fund", printed, one(role, "general_fund"),
               src_doc=book, src_page=page)
     for cp in cfg.get("copies", []):
-        with pdfplumber.open(COUNTY_PDF_DIR / cp["source_doc"]) as pdf:
+        with pdfplumber.open(gov.pdf(cp["source_doc"])) as pdf:
             copy = read_page(pdf.pages[cp["page"] - 1])
         mine = {(f["role"], f["line"], f["column"]): f["amount"] for f in figs if f["role"] != "footnote"}
         theirs = {(f["role"], f["line"], f["column"]): f["amount"] for f in copy if f["role"] != "footnote"}
@@ -362,16 +375,23 @@ def run(cfg, known):
     return rows, checks
 
 
-def main(argv=None):
+def configs(gov):
+    """{budget year: book config} for every budget_resolution book of the government, by year."""
+    return gov.books_by(FAMILY, "budget_year")
+
+
+def main(argv=None, gov=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("years", nargs="*", type=int)
+    ap.add_argument("--gov", help=f"government id (default: the only government with {FAMILY} books)")
     args = ap.parse_args(argv)
-    known = load_known()
-    cfgs = {int(p.stem): json.loads(p.read_text()) for p in sorted(CONFIG_DIR.glob("*.json"))}
+    gov = gov or govconfig.government_for_family(args.gov, FAMILY)
+    known = load_known(gov)
+    cfgs = configs(gov)
     years = args.years or sorted(cfgs)
     all_rows, all_checks, unlogged_n = [], [], 0
     for fy in years:
-        rows, checks = run(cfgs[fy], known)
+        rows, checks = run(cfgs[fy], known, gov)
         all_rows += rows
         all_checks += checks
         bad = [c for c in checks if not c["passed"]]
@@ -386,11 +406,12 @@ def main(argv=None):
             print(f"  {'KNOWN' if c['known_issue'] else 'FAIL '} {c['check']}: {c['label']} [{c['column']}] "
                   f"printed {c['printed']:,} computed {c['computed']:,} diff {c['diff']:+,} ({c['source_doc']} p{c['source_page']})")
     if not args.years:
-        write_csv(OUT_DIR / "resolutions_county.csv", COLUMNS, all_rows)
-        write_csv(OUT_DIR / "validation_resolutions_county.csv", VALIDATION_COLUMNS, all_checks)
-        print(f"wrote {len(all_rows)} figures and {len(all_checks)} checks to {OUT_DIR.relative_to(ROOT)}/")
+        figures_csv, checks_csv = output_files(gov)
+        write_csv(figures_csv, COLUMNS, all_rows)
+        write_csv(checks_csv, VALIDATION_COLUMNS, all_checks)
+        print(f"wrote {len(all_rows)} figures and {len(all_checks)} checks to {govconfig.rel(gov.processed)}/")
     if unlogged_n:
-        print(f"{unlogged_n} differences not in {KNOWN_ISSUES_FILE.relative_to(ROOT)}")
+        print(f"{unlogged_n} differences not in {govconfig.rel(known_file(gov))}")
     return 1 if unlogged_n else 0
 
 

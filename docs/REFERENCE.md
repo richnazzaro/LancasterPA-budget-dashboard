@@ -6,7 +6,7 @@ This is the index of everything someone might want to change on https://budget.n
 
 How to edit and check:
 - Preview locally with `python -m http.server 8765 --directory web` and open http://localhost:8765 (see [REBUILD.md](REBUILD.md#6-preview-locally)). Opening `index.html` from disk does not work.
-- `web/` files take effect on reload (Cmd-Shift-R skips the cache). Files under `data/` take effect only after a rebuild: `python scripts/build_dataset.py` and `python scripts/check_dataset.py` (add `--entity county` for the County).
+- `web/` files take effect on reload (Cmd-Shift-R skips the cache). Files under `data/` take effect only after a rebuild: `python scripts/build_dataset.py` and `python scripts/check_dataset.py` (add `--gov lancaster-county` for the County, or `--all` for both).
 - In `app.js`, page text sits inside template strings (`` `…` ``). Change the words, keep every `${…}` placeholder and HTML tag.
 - To find any phrase you see on screen: `grep -n "the phrase" web/app.js`.
 
@@ -16,7 +16,7 @@ Contents:
 3. [`web/styles.css`](#3-webstylescss): colors (light and dark), fonts, sizes, breakpoints
 4. [`web/app.js`](#4-webappjs): labels, constants and wording, by page
 5. [Data files the site reads](#5-data-files-the-site-reads-webdata): `web/data/` and `web/data/county/`
-6. [Hand-kept data files](#6-hand-kept-data-files-data): `data/` and `data/county/`
+6. [Hand-kept data files](#6-hand-kept-data-files-data): `data/` and `governments/<id>/` (`mapping/`, `notes/`, `content/`)
 7. [Pipeline settings that change what the site says](#7-pipeline-settings-that-change-what-the-site-says)
 
 ---
@@ -55,7 +55,7 @@ Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for
 | `fund_names` ([L58](../web/config.json#L58)) | (none) | `Fund B` → `Liquid Fuels (Fund B)`, `Fund E` → `Drug & Alcohol (Fund E)`, `Fund EI` → `Early Intervention (Fund EI)`, `Fund F` → `Domestic Relations (Fund F)`, `Fund G` → `Aging (Fund G)`, `Fund H` → `Behavioral Health (Fund H)`, `Fund R` → `Developmental Services (Fund R)`, `Fund Y` → `Children & Youth (Fund Y)`, `Fund H+R+EI` → `Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)` | How a fund letter is shown everywhere (Fund list, tables, Funds and terms). A fund not listed shows as printed. |
 | `budget_calendar` ([L32](../web/config.json#L32)) | `charter_title` "Home Rule Charter"; `charter_url` https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopted-Home-Rule-Charter.pdf; `old_rules_title` "2024 audited financial statements"; `old_rules_url` https://www.cityoflancasterpa.gov/wp-content/uploads/2025/12/COL-Financial-Statements-2024.pdf | (none) | The How the City budget is made page (`#/budget-calendar`): every § link opens `charter_url` at its page, and the Before 2025 section links `old_rules_url`. An entity without this block gets no nav link and a one-sentence note on that address; About links the page only when it is set. The page numbers are in `CHARTER_PAGE` and `OLD_RULES_PAGE` in `app.js`: check them if a URL changes to a different edition. |
 | `paths.data` | `data/` | `data/county/` | Folder the entity's JSON is loaded from. |
-| `paths.pdfs` | `pdfs/` | `pdfs/county/` | Folder every "open the source page" link points into. `web/pdfs` is a symlink to `Budget PDFs - City/`, which holds a `county` symlink to `Budget PDFs - County/`. |
+| `paths.pdfs` | `pdfs/` | `pdfs/county/` | Folder every "open the source page" link points into. `web/pdfs` is a symlink to `governments/lancaster-city/sources/`, which holds a `county` symlink to `governments/lancaster-county/sources/`. |
 
 ---
 
@@ -364,7 +364,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 |---|---|
 | Deck sentence's gap and the note under it | `countyGap` ([L1176](../web/app.js#L1176)), `countyGapNote()` ([L1178](../web/app.js#L1178)) |
 | Budget and Actual | `actualsHTML()` ([L1208](../web/app.js#L1208)); its note paragraphs are `actuals_note` in `web/data/county/budget.json` (written by `scripts/build_county.py`) |
-| The 2026 Budget in Context | `contextHTML()` ([L1317](../web/app.js#L1317)); the facts come from `data/county/context_facts.csv` |
+| The 2026 Budget in Context | `contextHTML()` ([L1317](../web/app.js#L1317)); the facts come from `governments/lancaster-county/notes/context_facts.csv` |
 | "Group" / "Department" in place of "Department" / "Bureau" | search `isCounty()` in `homeView()`, `deptPage()`, `ledgerHTML()` and `JT` |
 
 **About the data and Funds and terms**
@@ -380,7 +380,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 ## 5. Data files the site reads (`web/data/`)
 
-Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --entity county` (County, via `scripts/build_county.py`). Never edit them by hand: change the CSVs and rebuild. The City's are listed in `config.json` `entities.city.files`, the County's in `entities.county.files`; `budget.json` is always loaded.
+Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov lancaster-county` (County, via `scripts/build_county.py`, selected by its books' layout family). Never edit them by hand: change the CSVs and rebuild. The City's are listed in `config.json` `entities.city.files`, the County's in `entities.county.files`; `budget.json` is always loaded.
 
 | File | Top-level fields |
 |---|---|
@@ -418,14 +418,14 @@ These are edited by a person and committed; the pipeline reads them and never wr
 | `governments/lancaster-city/notes/sign_corrections.csv` | 60 | `source_doc`, `source_page`, `account_code`, `column`, `printed_value`, `corrected_value`, `section`, `section_page`, `printed_total`, `line_sum`, `gap`, `evidence` | Minus signs the City's books dropped, each proven by a printed total. |
 | `governments/lancaster-city/notes/ocr_corrections.csv` | 4 | `source_doc`, `source_page`, `row_label`, `column`, `ocr_text`, `corrected_value`, `evidence` | Amounts the OCR of the City's scanned 2026 book misread. |
 | `governments/lancaster-city/notes/staffing_corrections.csv` | 1 | `source_doc`, `source_page`, `org_code`, `object_code`, `position_title`, `column`, `printed_value`, `corrected_value`, `subtotal_label`, `printed_subtotal`, `line_sum`, `gap`, `evidence` | Staffing values proven wrong by a printed subtotal. |
-| `data/county/known_issues.csv` | 27 | `source_doc`, `source_page`, `label`, `kind`, `note` | County "Known problems" on About, ≠ notes and the General Fund Balance tie notes. `kind`: `rounding`, `source_error` or `basis_difference`. |
-| `data/county/context_facts.csv` | 34 | `id`, `group`, `label`, `value`, `unit`, `year`, `fund`, `source_doc`, `source_page`, `source_kind`, `find`, `also_in`, `note` | Every figure in "The 2026 Budget in Context" and the tax-rate chart. Checked by `scripts/verify_county_context.py`. |
-| `data/county/elected_offices.csv` | 12 | `department_code`, `department`, `label`, `line`, `source_doc`, `source_page`, `also_in`, `note` | The "Elected office" / "Elected judges" labels on departments, and About's "How the County is run". |
-| `data/county/org_units.csv` | 51 | `department_code`, `department`, `group_letter`, `group`, `book_section`, `section_page`, `department_page`, `source_doc` | County department names, codes and groups (General Government, Courts and Row Offices, Corrections, Human Services). |
-| `data/county/account_changes.csv` | 2 | `first_book`, `department_scope`, `from_accounts`, `to_account`, `to_name`, `evidence` | Accounts the County folded together between books; What changed compares them as one line ("Accounts merged: …"). |
-| `data/county/ocr_corrections.csv` | 177 | `source_doc`, `source_page`, `row_label`, `column`, `ocr_text`, `corrected_value`, `evidence` | Amounts the OCR of the County's scanned 2024 book misread. |
+| `governments/lancaster-county/notes/known_issues.csv` | 27 | `source_doc`, `source_page`, `label`, `kind`, `note` | County "Known problems" on About, ≠ notes and the General Fund Balance tie notes. `kind`: `rounding`, `source_error` or `basis_difference`. |
+| `governments/lancaster-county/notes/context_facts.csv` | 34 | `id`, `group`, `label`, `value`, `unit`, `year`, `fund`, `source_doc`, `source_page`, `source_kind`, `find`, `also_in`, `note` | Every figure in "The 2026 Budget in Context" and the tax-rate chart. Checked by `scripts/verify_county_context.py`. |
+| `governments/lancaster-county/content/elected_offices.csv` | 12 | `department_code`, `department`, `label`, `line`, `source_doc`, `source_page`, `also_in`, `note` | The "Elected office" / "Elected judges" labels on departments, and About's "How the County is run". |
+| `governments/lancaster-county/mapping/departments.csv` | 51 | `department_code`, `department`, `group_letter`, `group`, `book_section`, `section_page`, `department_page`, `source_doc` | County department names, codes and groups (General Government, Courts and Row Offices, Corrections, Human Services). |
+| `governments/lancaster-county/mapping/account_changes.csv` | 2 | `first_book`, `department_scope`, `from_accounts`, `to_account`, `to_name`, `evidence` | Accounts the County folded together between books; What changed compares them as one line ("Accounts merged: …"). |
+| `governments/lancaster-county/notes/ocr_corrections.csv` | 177 | `source_doc`, `source_page`, `row_label`, `column`, `ocr_text`, `corrected_value`, `evidence` | Amounts the OCR of the County's scanned 2024 book misread. |
 
-The 6% limit's settings are in `governments/lancaster-city/content/rules/tax_limit.yaml` (section 7). Book layouts, OCR settings and source addresses are in `config/*.json` (City), `config/county/*.json`, `config/county/acfr/<year>.json` and `config/county/resolutions/<budget year>.json`; see [PIPELINE.md](PIPELINE.md).
+The 6% limit's settings are in `governments/lancaster-city/content/rules/tax_limit.yaml` (section 7). Book layouts, OCR settings and source addresses are in each government's `books/*.yaml` (`governments/lancaster-city/books/`, `governments/lancaster-county/books/`: budget books, ACFRs, resolutions); see [PIPELINE.md](PIPELINE.md).
 
 ---
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "csv/county_account_changes.schema.json",
-  "title": "account_changes.csv (County)",
-  "description": "County accounts merged or renamed between books, so both years are compared as one combined line.",
+  "$id": "csv/account_changes.schema.json",
+  "title": "mapping/account_changes.csv",
+  "description": "Accounts merged or renamed between books, so both years are compared as one combined line (What changed).",
   "type": "object",
   "additionalProperties": false,
   "required": [

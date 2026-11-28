@@ -367,10 +367,7 @@ def figure_label(gov: dict | str, figure: str) -> str:
 
 
 def book_config(gov_id: str, pdf_name: str) -> dict | None:
-    """governments/<id>/books/<pdf stem>.yaml, checked; None when the book has no YAML yet.
-
-    Phase 0: no book has a YAML file yet (today's configs are config/*.json and config/county/*.json), so this returns
-    None for every book."""
+    """governments/<id>/books/<pdf stem>.yaml, checked; None when the book has no YAML yet."""
     path = books_dir(gov_id) / f"{Path(pdf_name).stem}.yaml"
     if not path.exists():
         return None
@@ -486,6 +483,51 @@ class Gov:
         """The site's JSON for this government (government.yaml data_path, under web/)."""
         return ROOT / "web" / self.data["data_path"]
 
+    def books_of(self, family: str) -> dict[str, dict]:
+        """This government's books read by one layout family: {pdf stem: normalised config}, by file name."""
+        return {stem: cfg for stem, cfg in load_books(self.id).items() if cfg.get("layout_family") == family}
+
+    def books_by(self, family: str, year_field: str) -> dict[int, dict]:
+        """This government's books of one family keyed by a year field (e.g. audited reports by fiscal_year,
+        resolutions by budget_year), in year order. Two books for the same year stop with a plain message."""
+        out = {}
+        for stem, cfg in self.books_of(family).items():
+            y = cfg.get(year_field)
+            if y is None:
+                raise ConfigError(f"{rel(self.books / (stem + '.yaml'))}: missing {year_field} (every {family} book has one)")
+            if y in out:
+                raise ConfigError(f"{rel(self.books)}: two {family} books for {year_field} {y}: "
+                                  f"{out[y]['source_doc']} and {cfg['source_doc']}")
+            out[y] = cfg
+        return dict(sorted(out.items()))
+
+    def pdf(self, doc: str) -> Path:
+        """Where a source PDF is saved: sources/<folder>/<doc> when its book YAML names a folder, else sources/<doc>,
+        else the first file of that name anywhere under sources/ (a document with no book YAML, e.g. a presentation)."""
+        cfg = book_config(self.id, doc) if (self.books / f"{Path(doc).stem}.yaml").exists() else None
+        here = self.sources / (cfg or {}).get("folder", "") / doc
+        if here.exists() or cfg:
+            return here
+        found = sorted(self.sources.rglob(doc))
+        return found[0] if found else here
+
+
+def governments_with_family(family: str) -> list[str]:
+    """Ids of every government (site.yaml order) with at least one book of this layout family."""
+    return [g for g in list_governments()
+            if any(read_yaml(p).get("layout_family") == family for p in book_files(g))]
+
+
+def government_for_family(gov_id: str | None, family: str) -> "Gov":
+    """The government a family's stand-alone script works on: the one given, else the only government with books of
+    that family. Stops with a plain message when none or several have them."""
+    if gov_id:
+        return government(gov_id)
+    ids = governments_with_family(family)
+    if len(ids) != 1:
+        raise ConfigError(f"{len(ids)} governments have {family} books ({', '.join(ids) or 'none'}); choose one with --gov")
+    return government(ids[0])
+
 
 @lru_cache(maxsize=None)
 def government(gov_id: str) -> Gov:
@@ -497,6 +539,20 @@ def government(gov_id: str) -> Gov:
 def default_government() -> str:
     """site.yaml default_government (the government the opening address shows)."""
     return load_site()["default_government"]
+
+
+def government_by_route(route: str) -> Gov:
+    """The government whose government.yaml `route` is this (the old --entity names are routes: city, county)."""
+    found = [g for g in list_governments() if read_yaml(government_file(g)).get("route") == route]
+    if len(found) != 1:
+        routes = ", ".join(sorted(str(read_yaml(government_file(g)).get("route")) for g in list_governments()))
+        raise ConfigError(f"no single government has route {route!r} (routes: {routes})")
+    return government(found[0])
+
+
+def routes() -> list[str]:
+    """Every government's route, in site.yaml order (the choices of the old --entity option)."""
+    return [read_yaml(government_file(g)).get("route") for g in list_governments()]
 
 
 def resolve_government(gov_id) -> Gov:
@@ -531,17 +587,11 @@ def book_files(gov_id: str) -> list[Path]:
 
 
 def load_books(gov_id: str) -> dict[str, dict]:
-    """Every book of a government: {pdf stem: normalised config}, each checked against book.schema.json.
-
-    A book in governments/<id>/books/ must say which family reads it and whether a person has reviewed it; the legacy
-    config/*.json files (County, until Phase 2) do not, so the requirement lives here rather than in the schema."""
+    """Every book of a government: {pdf stem: normalised config}, each checked against book.schema.json (which requires
+    layout_family, the family that reads it, and status, whether a person has reviewed it)."""
     out = {}
     for path in book_files(gov_id):
         cfg = _load(path, "book")
-        for field in ("layout_family", "status"):
-            if not cfg.get(field):
-                raise ConfigError(f"{rel(path)}, field {field}: missing; every book must say which family reads it "
-                                  f"(layout_family) and whether a person has checked it (status: draft or reviewed)")
         if Path(cfg["source_doc"]).stem != path.stem:
             raise ConfigError(f"{rel(path)}, field source_doc: {cfg['source_doc']!r} does not match the file name "
                               f"{path.stem + '.yaml'!r} (name the file after the PDF)")

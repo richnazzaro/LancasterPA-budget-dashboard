@@ -23,7 +23,7 @@ year before's row is carried forward as the base (`carried`). The page (config.j
 `next_year`) shows this year's tax beside next year's under each step.
 
 check() (run by check_dataset.py) validates every row, cross-checks the County's rate against
-data/county/context_facts.csv and each policy note's rate_from against the rate here, and fails when
+governments/lancaster-county/notes/context_facts.csv and each policy note's rate_from against the rate here, and fails when
 web/data/tax_rates.json is out of date. Standard library only.
 """
 from __future__ import annotations
@@ -54,11 +54,9 @@ def governments() -> list:
 
 
 def context_file(gov) -> Path | None:
-    """The government's context facts, where it keeps them (Phase 2 moves the County file into its folder)."""
-    for p in (gov.notes / "context_facts.csv", ROOT / "data" / gov["route"] / "context_facts.csv"):
-        if p.exists():
-            return p
-    return None
+    """The government's context facts (notes/context_facts.csv), or None when it has none."""
+    p = gov.notes / "context_facts.csv"
+    return p if p.exists() else None
 
 
 def load(paths=None) -> list[dict]:

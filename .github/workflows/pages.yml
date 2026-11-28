@@ -31,17 +31,15 @@ jobs:
       # The build reads YAML config files (governments/, site.yaml) and checks them against schemas/.
       - name: Install build dependencies
         run: python -m pip install -r requirements-build.txt
-      # Each step runs under bash -e, so a failed build or check for either entity stops the publish.
-      - name: Build and check City data
+      # One step for every government in site.yaml, so a new government needs no workflow edit. It runs under
+      # bash -e, so a failed build or check for any government stops the publish.
+      - name: Build and check every government
         run: |
-          python scripts/build_dataset.py
-          python scripts/check_dataset.py
-      - name: Build and check County data
-        run: |
-          python scripts/build_dataset.py --entity county
-          python scripts/check_dataset.py --entity county
+          python scripts/build_dataset.py --all
+          python scripts/check_dataset.py --all
       - name: Assemble site
-        # web/pdfs is a symlink to "Budget PDFs - City", which holds a "county" symlink to "Budget PDFs - County" (pdfs/county/); -L copies the PDFs themselves.
+        # web/pdfs is a symlink to governments/lancaster-city/sources, which holds a "county" symlink to
+        # governments/lancaster-county/sources (published as pdfs/county/); -L copies the PDFs themselves.
         run: |
           mkdir _site
           cp -RL web/. _site/

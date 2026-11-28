@@ -963,20 +963,40 @@ def check_spikes(budget: dict) -> int:
     return bad
 
 
+FAMILY_CHECKS = {"xposition_rows": "check_county"}   # as build_dataset.py FAMILY_BUILDERS: selected by book family
+
+
 def main() -> int:
-    global GOV
     import argparse
     import govconfig
     ap = argparse.ArgumentParser(description="Check the dashboard JSON against the processed CSVs.")
     ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
+    ap.add_argument("--all", action="store_true", help="check every government in site.yaml; fails if any fails")
     ap.add_argument("--entity", choices=["city", "county"],
                     help="old name for --gov: city = lancaster-city, county = lancaster-county")
     args = ap.parse_args()
+    if args.all:
+        if args.gov or args.entity:
+            ap.error("--all checks every government; leave out --gov/--entity")
+        failed = []
+        for gid in govconfig.list_governments():
+            print(f"== {gid}")
+            if check_one(govconfig.government(gid)):
+                failed.append(gid)
+        print(f"--all: {len(govconfig.list_governments()) - len(failed)} government(s) passed"
+              + (f"; FAILED: {', '.join(failed)}" if failed else ""))
+        return 1 if failed else 0
     gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
-    GOV = govconfig.resolve_government(gov_id)
-    if GOV.kind == "county":
-        import check_county
-        return check_county.main()
+    return check_one(govconfig.resolve_government(gov_id))
+
+
+def check_one(gov) -> int:
+    global GOV
+    from build_dataset import family_module
+    GOV = gov
+    module = family_module(GOV, FAMILY_CHECKS)
+    if module:
+        return module.main()
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
     shown = defaultdict(float)
@@ -1065,4 +1085,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import govconfig
+    try:
+        sys.exit(main())
+    except govconfig.ConfigError as e:   # a configuration mistake: say what and where, without a traceback
+        sys.exit(f"configuration error: {e}")
