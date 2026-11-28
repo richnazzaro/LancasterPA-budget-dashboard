@@ -1242,7 +1242,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-taxes > div:last-child { margin-bottom: 2px; }
 .mv-taxes dt { display: inline; font-weight: 700; }
 .mv-taxes dt::after { content: " \2014  "; font-weight: 400; color: var(--muted); }
-.mv-taxes dd { display: inline; margin: 0; }
+.mv-taxes dd { display: inline; margin: 0; text-wrap: pretty; }
 .mv-go { display: inline-block; margin-top: 3px; }
 
 .mv-flow { margin-top: 22px; }

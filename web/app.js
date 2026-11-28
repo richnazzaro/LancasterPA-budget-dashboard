@@ -1415,8 +1415,10 @@
   function mergedCostsHTML(k) {
     const taxes = taxTiles(k);
     if (!taxes.length) return '';
-    const clean = (s) => String(s).replace(/\s+$/, ''); // the tile's markup ends in a space before the full stop
-    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${clean(big)}.</b> <span class="mv-why">${sub
+    // The tile's figure is markup (an arrow span, a percent span); inline it as plain text so the line
+    // cannot break between the number and its full stop.
+    const plain = (s) => String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(big)}.</b> <span class="mv-why">${sub
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
     return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
