@@ -1280,7 +1280,7 @@
   }
 
   const mvPct = (v, base) => (base > 0 ? (v / base) * 100 : 0);
-  const mvRamp = (i, side) => `${side === 'in' ? 'iv' : 'gv'}${Math.min(i + 1, 5)}`;
+  const mvRamp = (i) => `rv${Math.min(i + 1, 5)}`; // one ink ramp; `side` still names the bar in its label
 
   // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
   function mvFold(all) {
@@ -1297,7 +1297,7 @@
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
       const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
-      return `<button type="button" class="mv-seg ${mvRamp(i, side)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
+      return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}></button>`;
     }).join('');
     return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${segs}</div>`;
@@ -1318,9 +1318,9 @@
       return share > 100 ? `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, more than the ${base} overall`
         : `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, ${share}% of the ${base}`;
     };
-    const a = half(inAll, inc.v, incCmp.v, 'income'), b = half(outAll, out.v, outCmp.v, 'spending');
-    if (!a && !b) return '';
-    return `<p class="mv-movers"><span class="mv-lbl">What moved</span> <span>${[a, b].filter(Boolean).join(' · ')}.</span></p>`;
+    const b = half(outAll, out.v, outCmp.v, 'spending');
+    if (!b) return '';
+    return `<p class="mv-movers"><span class="mv-lbl">What moved</span> <span>${b}.</span></p>`;
   }
 
   function mvChange(d, cmp) {
@@ -1337,7 +1337,7 @@
     const rows = groups.map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
-      return `<li class="mv-lrow"><i class="mv-sw ${mvRamp(i, side)}" aria-hidden="true"></i>
+      return `<li class="mv-lrow"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
         <span class="mv-nm"><a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
@@ -1409,12 +1409,19 @@
       ${gapNotes(notes)}</header>`;
   }
 
-  /* What it costs a resident, as a ruled row under the controls: the site's own tax tiles, unchanged. */
+  /* What it costs a resident, as a ruled row under the controls: every tax tile the site has for this figure,
+     not just the property tax. In 2027 the property rate holds but the earned income rate rises 1.10% → 1.30%,
+     which is a line on a resident's bill whether or not it is a line in the budget's story. */
   function mergedCostsHTML(k) {
-    const tax = taxTiles(k)[0];
-    if (!tax) return '';
+    const taxes = taxTiles(k);
+    if (!taxes.length) return '';
+    const clean = (s) => String(s).replace(/\s+$/, ''); // the tile's markup ends in a space before the full stop
+    const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${clean(big)}.</b> <span class="mv-why">${sub
+      .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
+      .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
     return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
-      <div class="mv-costs-body"><b>${tax[0]}: ${tax[1]}.</b> <span class="mv-why">${tax[2].replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></div></div>`;
+      <div class="mv-costs-body"><dl class="mv-taxes">${rows}</dl>
+      <a class="mv-go" href="${eh('tax')}">Estimate what you would pay →</a></div></div>`;
   }
 
 

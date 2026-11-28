@@ -39,12 +39,14 @@ Every figure comes from the site's existing helpers, not new arithmetic:
 
 ## Design decisions
 
-- **Two ramps, not eight colours.** Money out is tints of `--sel` (the figure being read); money in is tints of `--cmp` (the comparison). The category palette was tried first and fails in dark mode: `--cat-1` is ink, so the largest slice turns near-white. The ramps invert with the theme.
+- **One ink ramp for both bars, and colour only for the shortfall.** The first version put money out in green and money in in the comparison grey, which ranked one half of the same account as secondary and contradicted the site's own fund chart (income green, spending grey). Both bars are now ink, largest share strongest, and red is the only colour in the block. `--mv-tone` is the switch if a coloured side is ever wanted back.
+- The category palette was tried before either: it fails in dark mode, because `--cat-1` is ink and the largest slice turns near-white.
 - **One scale, one rule, one bracket.** The bars share a `$0`–max axis so their ends compare; the dashed rule is the income total; the bracket covers the part of spending past it.
 - **Folded at four.** Each bar names four groups and folds the rest into "Other n", with a disclosure under the ledger so every row is still reachable. The bar and the list share one key.
 - **The tax row moved up** from the Income view into the header block, which is the critique's P0.
 - **The bars read out and open.** Each segment is a button: hover shows name, amount and share in an ink chip (placed under the pointer so it never covers the In bar over an Out segment); a click opens what the segment stands for — a department page for money out, that source's history row in Income Sources for money in, the "Other n" disclosure for a folded group. Segments are out of the tab order and `aria-hidden`, like a pie slice: the ledger below is the keyboard path and the bar keeps one summary description.
-- **"What moved"** names the largest line on each side with its share of that side's change — earned income tax ▲ $4.6M, 70% of the $6.6M more income; Public Safety ▲ $3.2M, 65% of the $5.0M more spending. Computed from the same group values as the bars, so it cannot drift from them.
+- **"What moved"** names the largest line on the spending side with its share of the change — Public Safety ▲ $3.2M, 65% of the $5.0M more spending. The income side is not repeated here: it is a tax, and it is told properly in the row above.
+- **"What it costs you" carries every tax tile, not just the property tax** (`taxTiles()` returns both). In 2027 the property rate holds but the earned income rate rises 1.10% → 1.30% (+0.20 pts, +18.2%) — a line on a resident's bill, and not something to file under "what moved" in the budget.
 - **The What changed panel carries an Income change tile** on the merged page. With no Show switch, that panel is the only place income is totalled.
 
 ## Known limits of this build
@@ -52,5 +54,5 @@ Every figure comes from the site's existing helpers, not new arithmetic:
 - The old Income view still exists behind `?merged=0`; nothing was deleted.
 - `Income Sources` now renders with spending selected, so its own "Show" affordances are gone there — it is a money-in detail list under the merged block.
 - The `--cat-other` contrast trap and the other audit findings are untouched; this branch is about the view, not a cleanup.
-- The ramps' palest step is about 2.6:1 against the page in light mode (3.1:1 in dark). Segments adjoin through paper rules and the list is the key, so this is a deliberate trade-off, not an oversight.
+- The ink ramp's palest step is about 2.5:1 against the page in light mode (2.6:1 in dark). Segments adjoin through paper rules, the list is the key, and every segment reads its value on hover, so this is a deliberate trade-off, not an oversight.
 - `docs/REFERENCE.md` has not been updated; if this lands, it needs the `.mv-*` selectors and the `MERGED` switch in the same commit.
