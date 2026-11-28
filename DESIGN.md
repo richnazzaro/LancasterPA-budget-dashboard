@@ -248,6 +248,16 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 ### Charts (Chart.js)
 - Colors come from the tokens. Selected is green, comparison ink gray and thinner; Actual is a solid line and Projected dashed; Proposed is a hollow diamond and Revised a solid green dot joined to the last Projected point by a dashed line; the line chart's axis starts above zero and says so beneath the chart; the city's projection years (2028–2029) follow the newest year as a thin ink-gray dotted line with hollow points, continuing from the Revised point, over a quiet shaded band (`--proj-band`) labelled "Projection" at its foot, with muted year labels; in tables they are muted italic rows or columns labelled "Projection". Projections are never green (not the figure being read) and never red (tentative, not a warning), and a short muted note under the chart gives the city's assumptions; bars have 0 radius; diverging change bars are neutral deep ink; tooltips use paper with a hairline. Animation is 300ms and off under reduced motion.
 
+### Money in, money out (the Overview)
+
+- One ink ramp for both bars: five steps, largest share strongest, mixed toward `--mv-rest` (near paper, never `--bg`) so the palest step stays a mark in both themes (3.8:1 light, 7.0:1 dark). Red is the only colour in the block and means the shortfall.
+- Both totals are ink. Neither side of one account is "the selected figure", so neither claims the accent; the accent on one side and the grey on the other ranks them.
+- Both bars share one axis that ends on its last labelled tick (a multiple of the 20M step). The income total is a dashed rule across both rows; the deficit is a bracket whose caption is the reserve-draw sentence, and the bar's label carries the same sentence because the bracket is decorative.
+- Segments are buttons out of the tab order, with one `role="img"` label per bar and the ledger beneath as the keyboard path — the contract a pie slice has. Hover or focus reads out name · amount · share in a chip under the pointer; a click opens the thing the segment stands for; a coarse pointer's first tap only reads, and a second tap on the same segment opens it.
+- "What it costs you" is a section with a heading, not a labelled div, so it reaches the contents rail. Every cost the product has for that figure is listed, at one link, and a rate that lands on a resident's bill is the block's largest type — never filed under "What changed".
+- `2027: REVISED PROPOSAL, NOT ADOPTED` is the page's status line under the `h1`, linked to its definition; the comparison year lives in the change lines, the view bar and the tab title.
+- On a phone the heading block comes before the view bar, and a ledger row keeps its change and percent on one line under the amount.
+
 ## Do's and Don'ts
 
 ### Do:

@@ -1295,14 +1295,14 @@
      thing the segment stands for — a department page, that source's history in Income Sources, or the
      "Other n" disclosure. They are out of the tab order and aria-hidden, exactly like a pie slice: the
      ledger below is the keyboard path, and the bar keeps one summary description for screen readers. */
-  function mvBar(groups, total, axMax, side, what) {
+  function mvBar(groups, total, axMax, side, what, tail) {
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
       const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}></button>`;
     }).join('');
-    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${segs}</div>`;
+    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
   }
 
 
@@ -1334,7 +1334,9 @@
   }
 
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups) {
-    const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 1e7) * 1e7, 1e7);
+    // A multiple of the 20M tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
+    // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
+    const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 2e7) * 2e7, 2e7);
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
     const outG = mvFold(outAll), inG = mvFold(inAll);
@@ -1352,7 +1354,7 @@
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
           <div class="mv-row"><span class="mv-who">In</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Money in')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Out</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Money out')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Out</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Money out', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>

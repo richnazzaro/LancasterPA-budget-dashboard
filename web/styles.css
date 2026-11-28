@@ -484,8 +484,8 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   #view .page-head { order: -3; }
   #view .phone-toc { order: -2; }
   #view .wc-home, #view .sec-changes, #view .sec-changes-link { order: -1; }
-  /* The merged overview: the tax row and the money in/out block belong to the verdict, above What changed. */
-  #view .mv-costs, #view .mv-panel { order: -1; }
+  /* The merged overview: the tax section and the money in/out block belong to the verdict, above What changed. */
+  #view .mv-panel { order: -1; }
   /* The merged Overview opens with its own title: the view bar is a control, and on a phone it sat above the
      verdict. Head, then contents, then the bar. */
   body.mv-home #view .page-head { order: -5; }
@@ -1239,9 +1239,6 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   margin-top: 15px; text-wrap: pretty; }
 .mv-gap { color: var(--red); white-space: nowrap; }
 .mv-gap.mv-cover { color: var(--fg); }
-.mv-costs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; margin-top: 22px;
-  padding-top: 14px; border-top: 3px double var(--rule); }
-.mv-costs-body { font-size: 15.5px; line-height: 1.5; max-width: 78ch; }
 .mv-why { color: var(--muted); }
 /* One tax per line: the name in bold, then its change and note inline — reads as a sentence, not a list.
    The step itself is the largest type in the block; the note under it explains in words. */
@@ -1254,7 +1251,6 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-go { display: inline-block; margin-top: 3px; }
 
 .mv-flow { margin-top: 22px; }
-.mv-panel .panel-note { max-width: 68ch; }
 .mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--font); }
 .mv-scale { position: relative; height: 16px; }
 .mv-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
@@ -1365,16 +1361,15 @@ body.mv-home #view .panel-title { font-family: var(--serif); font-size: 23px; li
 html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .mv-flow { --mv-rest: #414a44; } }
 .rv1 { background: var(--mv-tone); }
-.rv2 { background: color-mix(in srgb, var(--mv-tone) 82%, var(--mv-rest)); }
-.rv3 { background: color-mix(in srgb, var(--mv-tone) 66%, var(--mv-rest)); }
-.rv4 { background: color-mix(in srgb, var(--mv-tone) 50%, var(--mv-rest)); }
-.rv5 { background: color-mix(in srgb, var(--mv-tone) 38%, var(--mv-rest)); }
+.rv2 { background: color-mix(in srgb, var(--mv-tone) 86%, var(--mv-rest)); }
+.rv3 { background: color-mix(in srgb, var(--mv-tone) 72%, var(--mv-rest)); }
+.rv4 { background: color-mix(in srgb, var(--mv-tone) 60%, var(--mv-rest)); }
+.rv5 { background: color-mix(in srgb, var(--mv-tone) 52%, var(--mv-rest)); }
 
 @media (max-width: 900px) {
   .mv-spread { grid-template-columns: 1fr; gap: 0; }
   .mv-side.mv-right { text-align: left; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
   .mv-axis { display: none; }
-  .mv-costs { grid-template-columns: 1fr; gap: 4px; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
   .mv-ticks, .mv-row { grid-template-columns: 40px 1fr 96px; }
