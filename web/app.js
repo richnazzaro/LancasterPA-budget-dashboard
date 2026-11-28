@@ -1300,9 +1300,11 @@
   // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
   // Re-sorted by size afterwards: the ramp says "largest share strongest", so a folded "Other" that is
   // bigger than a group it was folded after has to take its place in the order, not the palest step.
-  function mvFold(all) {
+  function mvFold(all, noun) {
     const top = all.slice(0, MV_TOP), rest = all.slice(MV_TOP);
-    if (rest.length) top.push({ name: `Other ${rest.length}`, v: rest.reduce((t, x) => t + x.v, 0), cmp: rest.reduce((t, x) => t + x.cmp, 0), other: rest, d: rest[0].d, p: rest[0].p });
+    // "Other 9" put a count where a word belongs and read like a code; the noun names the bucket and the
+    // disclosure below carries the number.
+    if (rest.length) top.push({ name: `Other ${noun}`, v: rest.reduce((t, x) => t + x.v, 0), cmp: rest.reduce((t, x) => t + x.cmp, 0), other: rest, d: rest[0].d, p: rest[0].p });
     return top.sort((a, b) => b.v - a.v || b.cmp - a.cmp);
   }
 
@@ -1314,7 +1316,7 @@
   // The bar's own label already lists every segment, so the caption is decorative for assistive tech.
   function mvBarCap(groups, total) {
     const g = groups[0], s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
-    return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(0)}%</p>` : '';
+    return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(1)}%</p>` : '';
   }
 
   function mvBar(groups, total, axMax, side, what, tail) {
@@ -1324,7 +1326,7 @@
       // The largest segment names itself: at rest the bar used to be anonymous, and matching a segment to a
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
-      const inBar = i === 0 && lead >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(0)}%</i></span>` : '';
+      const inBar = i === 0 && lead >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
     }).join('');
@@ -1339,7 +1341,8 @@
   }
 
   function mvLedgerHead(name, count, side) {
-    return `<h3 class="mv-lh"><b>${esc(name)}</b> <span>${count}</span><span class="mv-sort"><span class="sr-only">Sort by</span><button type="button" class="mv-sortb" data-sort="v" data-side="${side}" aria-pressed="true">Amount</button><button type="button" class="mv-sortb" data-sort="d" data-side="${side}" aria-pressed="false">Change</button></span></h3>`;
+    return `<div class="mv-lhead"><h3 class="mv-lh"><b>${esc(name)}</b> <span>${count}</span></h3>
+      <span class="mv-sort" role="group" aria-label="Sort ${esc(name)} by"><button type="button" class="mv-sortb" data-sort="v" data-side="${side}" aria-pressed="true">Amount</button><button type="button" class="mv-sortb" data-sort="d" data-side="${side}" aria-pressed="false">Change</button></span></div>`;
   }
 
   function mvLedger(groups, all, side, total, k, cmpTotal) {
@@ -1351,7 +1354,7 @@
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
-    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} in “${esc(folded.name)}”</summary><ul>
+    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(folded.name.replace(/^Other /, 'other '))}</summary><ul>
       ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm">${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
@@ -1365,7 +1368,7 @@
     const axMax = Math.max(Math.ceil(Math.max(out.v, inc.v) / 2e7) * 2e7, 2e7);
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
-    const outG = mvFold(outAll), inG = mvFold(inAll);
+    const outG = mvFold(outAll, isCounty() ? 'groups' : 'departments'), inG = mvFold(inAll, 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
     const bar = 'calc((100% - 208px) * ';
     const ticks = [];

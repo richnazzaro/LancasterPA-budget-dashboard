@@ -260,6 +260,7 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - The deck is the "What changed" sentence, not the accounting identity: what the year does to the fund, what it does to a resident's bill (the rate rise, named), and what pays for it. It is written once — the block below keeps its tiles but not its opening paragraph.
 - The view bar's comparison survives a figure change: the two halves of the pair swap rather than the comparison resetting to a default the reader never chose.
 - One vocabulary: the section, the spread's labels, the bars, the ledgers and the deck all say income and spending — the site's existing chart words — never money in / money out as well. A tax change is stated in one unit (points), with the rate step as the note under it.
+- A ledger row is the target, not the text in it: the name link's overlay covers the whole row (44px minimum), and the amount's source link sits above it so both remain reachable. The sort control sits beside the list's heading, never inside it.
 - The largest segment names itself inside the bar (name and share) so the bar is not anonymous at rest; on a phone that name rides under the bar as a caption, because a 41% segment cannot hold it. A collapsed "Read the bars as numbers" list gives every segment as text, and each ledger sorts by amount or by change while its swatches keep the bar's colours.
 - A folded "Other n" is re-sorted by size, so the ramp's promise (largest share strongest) holds for every segment, including the bucket.
 

@@ -1295,16 +1295,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 
 .mv-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 26px; }
 .mv-led { display: flex; flex-direction: column; }
-.mv-lh { display: flex; justify-content: space-between; gap: 10px; font: 600 11.5px/1 var(--font);
-  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-  padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.mv-lhead { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.mv-lh { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 600 11.5px/1 var(--font);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .mv-lh b { color: var(--fg); font-weight: 700; }
-.mv-lh > span:not(.mv-sort) { margin-right: auto; }
+.mv-sort { margin-left: auto; }
 /* Sort: the same rows, ordered by size or by change. The swatches keep the bar's order, so a re-sorted
    list still maps onto the bar by colour. */
 .mv-sort { display: flex; align-items: center; gap: 2px; }
-.mv-sortb { min-height: 32px; padding: 0 6px; border: 0; background: none; cursor: pointer; color: var(--muted);
-  font: 600 10.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.mv-sortb { min-height: 32px; padding: 0 8px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  font: 600 11px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
 .mv-sortb:hover { color: var(--fg); }
 .mv-sortb[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
 /* The bars as numbers: one tab stop for keyboard and screen-reader readers. */
@@ -1326,11 +1326,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .mv-textcols { grid-template-columns: 1fr; gap: 16px; }
 }
 .mv-ledger { list-style: none; margin: 0; padding: 0; }
-.mv-lrow { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
-  padding: 9px 0; border-bottom: 1px solid var(--border); }
+.mv-lrow { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
+  min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .mv-sw { width: 11px; height: 11px; transform: translateY(1px); }
-.mv-nm { font-size: 15px; line-height: 1.35; }
+.mv-nm { display: flex; align-items: center; font-size: 15px; line-height: 1.35; }
+/* The whole row is the target — the whole 66px row, not a 21px text run inside it. The amount keeps its own
+   source link by sitting above the row's overlay, so nothing is covered. */
 .mv-nm a { color: var(--fg); }
+.mv-nm a::after { content: ""; position: absolute; inset: 0; }
+.mv-nm a:hover { color: var(--sel); }
+.mv-v { position: relative; z-index: 1; }
 .mv-nm a:hover { color: var(--sel); }
 .mv-sh { color: var(--muted); font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
 .mv-v { text-align: right; font: 600 15px/1.35 var(--font); white-space: nowrap; }
@@ -1356,6 +1361,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 /* A thumb needs a taller row than a mouse: 44px, and the first tap only reads. */
 @media (hover: none), (pointer: coarse) {
   .mv-barwrap, .mv-bar { height: 44px; }
+  .mv-sortb { min-height: 44px; }
 }
 
 /* ---- The merged page's own chrome --------------------------------------------------------------
@@ -1413,10 +1419,10 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
-  .mv-ticks, .mv-row { grid-template-columns: 58px minmax(0,1fr) 92px; }
+  .mv-ticks, .mv-row { grid-template-columns: 64px minmax(0,1fr) 92px; }
   .mv-scale span:nth-child(even) { display: none; }
   .mv-barwrap, .mv-bar { height: 36px; }
-  .mv-who { font-size: 10px; letter-spacing: .06em; }
+  .mv-who { font-size: 11px; letter-spacing: .04em; }
   /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
      a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
   .mv-barwrap { height: auto; }
