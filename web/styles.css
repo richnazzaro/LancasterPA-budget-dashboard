@@ -1248,9 +1248,20 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
 .mv-who { font: 600 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .mv-barwrap { position: relative; height: 44px; }
-.mv-bar { display: flex; height: 44px; width: 100%; }
-.mv-bar i { display: block; height: 100%; flex: 0 0 auto; }
-.mv-bar i + i { border-left: 1.5px solid var(--bg); }
+.mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
+.mv-seg { appearance: none; display: block; height: 100%; flex: 0 0 auto; padding: 0; margin: 0; border: 0;
+  border-radius: 0; cursor: pointer; }
+.mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
+.mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
+.mv-seg:focus { outline: none; }
+/* The value chip, in the page's ink so it reads like a stamp rather than a browser tooltip. */
+.mv-tip { position: absolute; z-index: 6; pointer-events: none; background: var(--fg); color: var(--bg);
+  font: 600 11.5px/1.4 var(--sans); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
+.mv-movers { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule);
+  font-size: 14.5px; line-height: 1.55; max-width: 78ch; color: var(--fg); }
+.mv-movers .mv-lbl { display: inline-block; margin-right: 8px; vertical-align: 1px; }
+.mv-movers a { color: var(--sel); }
 .mv-amt { text-align: right; font: 600 16.5px/1 var(--sans); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--sel); }
 .mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
@@ -1281,16 +1292,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-more { list-style: none; border-bottom: 1px solid var(--border); }
 .mv-more summary { cursor: pointer; padding: 10px 0; font-size: 13.5px; color: var(--sel); }
 .mv-more ul { list-style: none; margin: 0 0 2px; padding: 0; }
-.mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; }
+.mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: 22px; }
 .mv-more .mv-sub:last-child { border-bottom: 0; }
 
 /* The two ramps: tints of the site's own money colours, anchored on the most contrasting tint, so the
    largest segment leads and every segment stays visible when the theme flips. */
 .iv1 { background: var(--cmp); }
-.iv2 { background: color-mix(in srgb, var(--cmp) 91%, var(--bg)); }
-.iv3 { background: color-mix(in srgb, var(--cmp) 82%, var(--bg)); }
-.iv4 { background: color-mix(in srgb, var(--cmp) 72%, var(--bg)); }
-.iv5 { background: color-mix(in srgb, var(--cmp) 62%, var(--bg)); }
+.iv2 { background: color-mix(in srgb, var(--cmp) 62%, var(--fg)); }
+.iv3 { background: color-mix(in srgb, var(--cmp) 42%, var(--fg)); }
+.iv4 { background: color-mix(in srgb, var(--cmp) 22%, var(--fg)); }
+.iv5 { background: color-mix(in srgb, var(--cmp) 6%, var(--fg)); }
 .gv1 { background: var(--sel); }
 .gv2 { background: color-mix(in srgb, var(--sel) 91%, var(--bg)); }
 .gv3 { background: color-mix(in srgb, var(--sel) 82%, var(--bg)); }

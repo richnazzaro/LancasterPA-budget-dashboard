@@ -43,6 +43,9 @@ Every figure comes from the site's existing helpers, not new arithmetic:
 - **One scale, one rule, one bracket.** The bars share a `$0`–max axis so their ends compare; the dashed rule is the income total; the bracket covers the part of spending past it.
 - **Folded at four.** Each bar names four groups and folds the rest into "Other n", with a disclosure under the ledger so every row is still reachable. The bar and the list share one key.
 - **The tax row moved up** from the Income view into the header block, which is the critique's P0.
+- **The bars read out and open.** Each segment is a button: hover shows name, amount and share in an ink chip (placed under the pointer so it never covers the In bar over an Out segment); a click opens what the segment stands for — a department page for money out, that source's history row in Income Sources for money in, the "Other n" disclosure for a folded group. Segments are out of the tab order and `aria-hidden`, like a pie slice: the ledger below is the keyboard path and the bar keeps one summary description.
+- **"What moved"** names the largest line on each side with its share of that side's change — earned income tax ▲ $4.6M, 70% of the $6.6M more income; Public Safety ▲ $3.2M, 65% of the $5.0M more spending. Computed from the same group values as the bars, so it cannot drift from them.
+- **The What changed panel carries an Income change tile** on the merged page. With no Show switch, that panel is the only place income is totalled.
 
 ## Known limits of this build
 

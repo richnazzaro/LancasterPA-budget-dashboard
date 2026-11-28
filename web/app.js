@@ -1289,9 +1289,38 @@
     return top;
   }
 
+  /* A bar's segments are buttons: hover (or focus) reads out the name, amount and share; a click opens the
+     thing the segment stands for — a department page, that source's history in Income Sources, or the
+     "Other n" disclosure. They are out of the tab order and aria-hidden, exactly like a pie slice: the
+     ledger below is the keyboard path, and the bar keeps one summary description for screen readers. */
   function mvBar(groups, total, axMax, side, what) {
-    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${groups
-      .map((g, i) => `<i class="${mvRamp(i, side)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"></i>`).join('')}</div>`;
+    const segs = groups.map((g, i) => {
+      const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
+      const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
+      return `<button type="button" class="mv-seg ${mvRamp(i, side)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
+        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}></button>`;
+    }).join('');
+    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}">${segs}</div>`;
+  }
+
+  /* The one line that says what moved each side: the largest line on the income side and on the spending
+     side, with its share of that side's change. Earned income tax +$4.6M is most of the 2027 income rise. */
+  function mvMoversLine(inc, incCmp, out, outCmp, inAll, outAll) {
+    if (!incCmp || !outCmp) return '';
+    const pick = (all) => { const m = all.map((x) => ({ ...x, d: x.v - x.cmp })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; return m && Math.abs(m.d) >= 1 ? m : null; };
+    const half = (all, total, cmpTotal, label) => {
+      const m = pick(all), delta = total - cmpTotal;
+      if (!m || !delta) return '';
+      const share = Math.round((Math.abs(m.d) / Math.abs(delta)) * 100);
+      const nm = m.href ? `<a href="${esc(m.href)}">${esc(m.name)}</a>` : `<a href="#sec-income-sources" data-scroll="sec-income-sources">${esc(m.name)}</a>`;
+      const base = `${mny(Math.abs(delta))} ${delta > 0 ? 'more' : 'less'} ${label}`;
+      // A line can move more than the total when others fell (the County's taxes: 118% of its income rise).
+      return share > 100 ? `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, more than the ${base} overall`
+        : `${nm} ${m.d > 0 ? '▲' : '▼'} ${mny(Math.abs(m.d))}, ${share}% of the ${base}`;
+    };
+    const a = half(inAll, inc.v, incCmp.v, 'income'), b = half(outAll, out.v, outCmp.v, 'spending');
+    if (!a && !b) return '';
+    return `<p class="mv-movers"><span class="mv-lbl">What moved</span> <span>${[a, b].filter(Boolean).join(' · ')}.</span></p>`;
   }
 
   function mvChange(d, cmp) {
@@ -1345,6 +1374,7 @@
           ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         <p class="mv-gapnote">${gap > 0 ? `${cap}.` : `Income covers spending, with ${money(-gap)} left over.`}</p>
+        ${mvMoversLine(inc, incCmp, out, outCmp, inAll, outAll)}
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Money in">${mvLedgerHead('Money in', `${inAll.length} sources`)}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Money out">${mvLedgerHead('Money out', `${outAll.length} ${isCounty() ? 'groups' : 'departments'}`)}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
@@ -1385,6 +1415,51 @@
     if (!tax) return '';
     return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
       <div class="mv-costs-body"><b>${tax[0]}: ${tax[1]}.</b> <span class="mv-why">${tax[2].replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></div></div>`;
+  }
+
+
+  /* Hover and click on the money bars: one tooltip per flow block, drawn in the page's own ink, and a
+     click that goes where the segment points — a department page, that source's history in Income
+     Sources, or the "Other n" disclosure. Runs after the page is drawn (the toggles must exist first). */
+  function mountMergedFlow() {
+    const flow = document.querySelector('.mv-flow');
+    if (!flow) return;
+    const bars = flow.querySelector('.mv-bars');
+    if (!bars || !flow.querySelector('.mv-seg')) return;
+    const tip = document.createElement('div');
+    tip.className = 'mv-tip';
+    tip.hidden = true;
+    bars.appendChild(tip);
+    // Sits under the pointer rather than over the row being read: a chip above an Out segment would cover
+    // the In bar, which is the comparison the reader is looking at.
+    const show = (seg, ev) => {
+      const r = seg.getBoundingClientRect(), host = bars.getBoundingClientRect();
+      tip.textContent = seg.dataset.tip;
+      tip.hidden = false;
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const px = ev && ev.clientX ? ev.clientX : r.left + r.width / 2;
+      const py = ev && ev.clientY ? ev.clientY : r.bottom;
+      tip.style.left = `${Math.max(2, Math.min(host.width - w - 2, px - host.left + 12))}px`;
+      tip.style.top = `${Math.max(2, Math.min(host.height - h - 2, py - host.top + 14))}px`;
+    };
+    const hide = () => { tip.hidden = true; };
+    flow.addEventListener('pointerover', (e) => { const s = e.target.closest('.mv-seg'); if (s) show(s, e); });
+    flow.addEventListener('pointerout', (e) => { const s = e.target.closest('.mv-seg'); if (s && !s.contains(e.relatedTarget)) hide(); });
+    flow.addEventListener('click', (e) => {
+      const s = e.target.closest('.mv-seg');
+      if (!s) return;
+      if (s.dataset.mvhref) { navigate(s.dataset.mvhref); return; }
+      if (s.dataset.mvmore) {
+        const d = flow.querySelector('.mv-more details');
+        if (d) { d.open = true; d.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); }
+        return;
+      }
+      const name = s.dataset.mvsrc;
+      const btn = [...document.querySelectorAll('#sec-income-sources .is-toggle')].find((b) => b.textContent.trim() === name);
+      if (btn) { btn.click(); btn.closest('tr').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); return; }
+      const sec = document.getElementById('sec-income-sources');
+      if (sec) sec.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
   }
 
   let homePies = []; // [canvas id, items] for the side pies homeView laid out; drawn after render
@@ -2644,7 +2719,9 @@
     }
     const dr = sc.revenue?.draw;
     // The Income tile: on the Income view always (first), otherwise only where there is no draw tile.
-    if (sc.revenue && (S.k === 'revenue' || !dr)) {
+    // The merged page shows both sides, so the income tile belongs here even when a draw tile exists:
+    // with no Show switch, this panel is the only place the income change is totalled.
+    if (sc.revenue && (S.k === 'revenue' || !dr || mergedHome())) {
       const rf = wcTotal(c.from, 'revenue'), rt = wcTotal(c.to, 'revenue');
       const t = ['Income change', deltaHTML(vOf(rt) - vOf(rf), vOf(rf), mny), `${esc(seriesLabel(c.from))} ${fx(rf, 'revenue')} → ${esc(seriesLabel(c.to))} ${fx(rt, 'revenue')}`];
       if (S.k === 'revenue') tiles.unshift(t, ...taxTiles(c.to)); else tiles.push(t);
@@ -3146,7 +3223,7 @@
     destroyCharts();
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountStaff(); mountIncomeSources(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
