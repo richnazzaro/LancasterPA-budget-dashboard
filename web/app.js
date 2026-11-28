@@ -1379,6 +1379,10 @@
         : (draw ? ` The gap comes out of the reserve: ${src(millions(draw.v), k, draw.d, draw.p)}.` : '')) // no draw lines: the book does not print where it comes from, so say nothing
       : '';
     const delta = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
+    // The rate rise the tax rows carry, said once in the verdict as well: the page's most consequential
+    // fact should not live only in a sub-row. Same source taxTiles() reads (changes.json `policy`).
+    const pol = !isCounty() && (CH?.policy || []).find((x) => x.year === S.y && x.figure === S.m && x.rate_to != null);
+    const rateRise = pol && Number.isFinite(+pol.rate_from) ? ` It also raises the ${pol.item.toLowerCase()} from ${(+pol.rate_from).toFixed(2)}% to ${(+pol.rate_to).toFixed(2)}%.` : '';
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
     // describing its own layout. The year and the comparison sit under it, the stamp beside.
@@ -1389,7 +1393,7 @@
         <div class="mv-axis" aria-hidden="true"></div>
         <div class="mv-side mv-right"><span class="mv-lbl">Money in</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} money in` })}</b>${delta(dIn, pIn)}</div>
       </div>
-      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${tail}` : 'It takes in more than it spends.'}</p>
+      <p class="mv-deck">Money in minus money out: <span class="mv-gap${gap <= 0 ? ' mv-cover' : ''}">${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}</span>. ${gap > 0 ? `It spends more than it takes in.${rateRise}${tail}` : `It takes in more than it spends.${rateRise}`}</p>
       ${gapNotes(notes)}</header>`;
   }
 
@@ -1409,9 +1413,10 @@
     const rows = taxes.map(([label, big, sub]) => `<div><dt>${label}</dt><dd><b>${plain(big)}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
-    return `<div class="mv-costs"><span class="mv-lbl">What it costs you</span>
-      <div class="mv-costs-body"><dl class="mv-taxes">${rows}</dl>
-      <a class="mv-go" href="${eh('tax')}">Estimate what you would pay →</a></div></div>`;
+    return `<section class="panel mv-panel" id="sec-costs" tabindex="-1" aria-labelledby="costs-t">
+      <h2 class="panel-title" id="costs-t">What it costs you</h2>
+      <dl class="mv-taxes">${rows}</dl>
+      <a class="mv-go" href="${eh('tax')}">Estimate what you would pay →</a></section>`;
   }
 
 
@@ -1429,9 +1434,10 @@
     bars.appendChild(tip);
     // Sits under the pointer rather than over the row being read: a chip above an Out segment would cover
     // the In bar, which is the comparison the reader is looking at.
+    const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
     const show = (seg, ev) => {
       const r = seg.getBoundingClientRect(), host = bars.getBoundingClientRect();
-      tip.textContent = seg.dataset.tip;
+      tip.textContent = coarse.matches ? `${seg.dataset.tip} · tap again to open` : seg.dataset.tip;
       tip.hidden = false;
       const w = tip.offsetWidth, h = tip.offsetHeight;
       const px = ev && ev.clientX ? ev.clientX : r.left + r.width / 2;
@@ -1442,9 +1448,23 @@
     const hide = () => { tip.hidden = true; };
     flow.addEventListener('pointerover', (e) => { const s = e.target.closest('.mv-seg'); if (s) show(s, e); });
     flow.addEventListener('pointerout', (e) => { const s = e.target.closest('.mv-seg'); if (s && !s.contains(e.relatedTarget)) hide(); });
+    // On a coarse pointer the first tap reads a segment out and a second tap on the same one opens it:
+    // a 9px sliver cannot be hit reliably, so nothing navigates by accident. The ledger rows below are the
+    // equivalent full-size control, which is the exception WCAG 2.2 2.5.8 allows for.
+    let armed = null, armTimer = null;
+    const disarm = () => { if (armed) { armed.classList.remove('on'); armed = null; } clearTimeout(armTimer); };
     flow.addEventListener('click', (e) => {
       const s = e.target.closest('.mv-seg');
       if (!s) return;
+      if (coarse.matches && s !== armed) {
+        e.preventDefault();
+        disarm();
+        armed = s; s.classList.add('on');
+        show(s, e);
+        armTimer = setTimeout(disarm, 4000);
+        return;
+      }
+      disarm();
       if (s.dataset.mvhref) { navigate(s.dataset.mvhref); return; }
       if (s.dataset.mvmore) {
         const d = flow.querySelector('.mv-more details');

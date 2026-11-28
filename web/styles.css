@@ -1223,7 +1223,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-fig a { color: inherit; text-decoration: none; }
 .mv-fig a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mv-fig .calc-tag { font-size: 11px; vertical-align: 8px; letter-spacing: .04em; }
-.mv-fig.mv-out, .mv-fig.mv-out a { color: var(--sel); }
+/* both totals in ink: neither side is "the selected figure", so neither claims the accent. */
 .mv-delta { display: block; margin-top: 8px; font: 500 14px/1.3 var(--font); color: var(--muted); }
 .mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
 .mv-subhead { margin-top: 8px; font: 500 13px/1.4 var(--font); color: var(--muted); }
@@ -1236,13 +1236,14 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   padding-top: 14px; border-top: 3px double var(--rule); }
 .mv-costs-body { font-size: 15.5px; line-height: 1.5; max-width: 78ch; }
 .mv-why { color: var(--muted); }
-/* One tax per line: the name in bold, then its change and note inline — reads as a sentence, not a list. */
-.mv-taxes { margin: 0; }
-.mv-taxes > div { margin: 0 0 6px; }
-.mv-taxes > div:last-child { margin-bottom: 2px; }
-.mv-taxes dt { display: inline; font-weight: 700; }
-.mv-taxes dt::after { content: " \2014  "; font-weight: 400; color: var(--muted); }
-.mv-taxes dd { display: inline; margin: 0; text-wrap: pretty; }
+/* One tax per line: the name in bold, then its change and note inline — reads as a sentence, not a list.
+   The step itself is the largest type in the block; the note under it explains in words. */
+.mv-taxes { margin: 0 0 14px; max-width: 74ch; }
+.mv-taxes > div { margin: 0 0 12px; }
+.mv-taxes dt { display: block; font: 600 11.5px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.mv-taxes dd { display: block; margin: 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.mv-taxes dd b { font-size: 17px; font-weight: 700; color: var(--fg); }
+.mv-taxes .mv-why { color: var(--muted); }
 .mv-go { display: inline-block; margin-top: 3px; }
 
 .mv-flow { margin-top: 22px; }
@@ -1301,6 +1302,11 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-more ul { list-style: none; margin: 0 0 2px; padding: 0; }
 .mv-more .mv-sub { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: 22px; }
 .mv-more .mv-sub:last-child { border-bottom: 0; }
+
+/* A thumb needs a taller row than a mouse: 44px, and the first tap only reads. */
+@media (hover: none), (pointer: coarse) {
+  .mv-barwrap, .mv-bar { height: 44px; }
+}
 
 /* ---- The merged page's own chrome --------------------------------------------------------------
    The controls start collapsed, as they already do on phones: one line naming the view, opened by tap.
