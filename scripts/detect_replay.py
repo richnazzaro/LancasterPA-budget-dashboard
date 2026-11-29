@@ -26,7 +26,7 @@ with no help, i.e. how much review the onboarding guide has to ask of a person.
 Usage:
     python scripts/detect_replay.py                     # every government with reviewed books
     python scripts/detect_replay.py --gov <id>          # one government
-    python scripts/detect_replay.py --county            # the government whose route is county
+    python scripts/detect_replay.py --route <route>     # the government whose government.yaml route is <route>
     python scripts/detect_replay.py --json <path>       # sidecar (default: data/processed/detect_replay.json)
 """
 
@@ -410,15 +410,15 @@ def write_json(path, records, sums, scope):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--gov", help="government id (default: every government with reviewed books)")
-    ap.add_argument("--county", action="store_true", help="the government whose route is county")
+    ap.add_argument("--route", metavar="ROUTE", help="the government whose government.yaml route is ROUTE")
     ap.add_argument("--json", type=Path, default=Path("data/processed/detect_replay.json"),
                     help="JSON sidecar (default: data/processed/detect_replay.json)")
     ap.add_argument("-v", "--verbose", action="store_true",
                     help="also show the detector's own log for each book (OCR progress, module notes)")
     args = ap.parse_args(argv)
 
-    if args.county:
-        govs = [govconfig.government_by_route("county")]
+    if args.route:
+        govs = [govconfig.government_by_route(args.route)]
     elif args.gov:
         govs = [govconfig.government(args.gov)]
     else:

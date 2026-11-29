@@ -142,7 +142,7 @@ class Book:
         self.grand = []          # printed grand totals in the detail reports
         self.bydept = []         # "by department" report rows
         self.byaccount = []      # "by account" report rows (accounts and group totals)
-        self.dept_pages = []     # department page lines and totals (2026 book onward)
+        self.dept_pages = []     # department page lines and totals (newer books only)
         self.groups = {}         # 2-digit account group -> printed name ("61" -> "Taxes")
         self.variance = []       # (page, label, y1, y2, printed variance)
         self.unparsed = []
@@ -581,6 +581,7 @@ def run(pdf, gov, quiet=False):
     items["category"] = [category(s, a, groups) for s, a in zip(items.side, items.account)]
     items.to_csv(out_dir / f"line_items_{pdf.stem}.csv", index=False)
 
+    primary = gov.primary_fund
     long_rows = []
     for _, r in items.iterrows():
         for y in (y1, y2):
@@ -589,7 +590,7 @@ def run(pdf, gov, quiet=False):
                 continue
             long_rows.append(dict(
                 fiscal_year=y, doc_type="budget",
-                fund="General Fund" if r.section == "General Fund" else f"Fund {r.fund}",
+                fund=primary if r.section == primary else f"Fund {r.fund}",
                 section=r.section, department_code=r.department_code, department=r.department,
                 account_code=f"{r.department_code}-{r.account}", account=r.account,
                 account_name=r.account_name, side=r.side, category=r.category, amount=v,
@@ -602,7 +603,7 @@ def run(pdf, gov, quiet=False):
     rep = []
     print = rep.append  # noqa: A001 - collect the report instead of printing
     print(f"{book.doc}: budgets {y1} and {y2}")
-    print(f"  line items: {len(items)}  (General Fund {sum(items.section == 'General Fund')}, "
+    print(f"  line items: {len(items)}  ({primary} {sum(items.section == primary)}, "
           f"Other Funds {sum(items.section == 'Other Funds')})")
     for (sec, side), g in items.groupby(["section", "side"]):
         print(f"  {sec:12s} {side:8s} {y1}: {g[f'budget_{y1}'].sum():>14,.0f}   {y2}: {g[f'budget_{y2}'].sum():>14,.0f}")

@@ -218,7 +218,8 @@ def extract(pdf_path, book):
                     check("surplus_lines", f"{fund} / Surplus/(Deficit) = revenue lines - expense lines",
                           page_no, len(fund_items), sums, values)
                     continue
-                if label == "Total - Revenue":         # General Fund revenue roll-up
+                if label == "Total - Revenue":
+                    # the primary fund's revenue roll-up
                     secs = [p for k, _, p in leaf if k == "revenue"]
                     check("rollup", f"{fund} / {label}", page_no, len(secs),
                           [sum(p[i] for p in secs) for i in range(2)], values)

@@ -66,6 +66,7 @@ DATA_FILES = {  # the government's hand-kept files this check reads (Phase 2.2: 
 }
 WEB = GOV.web_data
 PRIMARY = GOV.primary_fund   # the main fund's name (mapping/funds.csv role primary)
+PRESENTATION = ((GOV.get("context") or {}).get("presentation") or {}).get("file")   # government.yaml context.presentation.file
 TOLERANCE = 5
 
 
@@ -256,7 +257,7 @@ def main(extra_failures: int = 0) -> int:
 
 
 def check_fund_balance(budget) -> int:
-    print("\nGeneral Fund balance (budget.json reserve), recomputed from resolutions_county.csv and gaap_fund_balance_acfr.csv:")
+    print(f"\n{PRIMARY} balance (budget.json reserve), recomputed from resolutions_county.csv and gaap_fund_balance_acfr.csv:")
     cfgs = {c["source_doc"]: c for c in GOV.books_by("budget_resolution", "budget_year").values()}
     rpath, gpath, vpath = (PROCESSED / n for n in ("resolutions_county.csv", "gaap_fund_balance_acfr.csv", "validation_resolutions_county.csv"))
     res, docs = budget.get("reserve"), budget["docs"]
@@ -293,10 +294,10 @@ def check_fund_balance(budget) -> int:
                 want[(y, "budget", doc, t, gf[role]["line"], sign * int(gf[role]["amount"]), int(gf[role]["source_page"]))] += 1
         rec, exp = int(gf["receipts_total"]["amount"]), int(gf["exp_total"]["amount"])
         want[(y, "budget", doc, "surplus", "calc", rec - exp, None)] += 1
-        # every printed General Fund Grand Total in the books for this year
+        # every printed primary-fund Grand Total in the books for this year
         for vp in sorted(PROCESSED.glob("validation_County-*-Budget-Book.csv")):
             for c in read(vp):
-                if c["check"] == "grand total vs departments" and c["column"] == f"budget_{y}" and c["label"] in ("General Fund revenue", "General Fund expense"):
+                if c["check"] == "grand total vs departments" and c["column"] == f"budget_{y}" and c["label"] in (f"{PRIMARY} revenue", f"{PRIMARY} expense"):
                     mine = rec if c["label"].endswith("revenue") else exp
                     if abs(float(c["printed"]) - mine) > TOLERANCE:
                         bad += 1
@@ -332,7 +333,7 @@ def check_fund_balance(budget) -> int:
     bad += sum(diff.values())
     nb, na = sum(e["measure"] == "budget" for e in entries), sum(e["measure"] == "actual" for e in entries)
     print(f"{'ok  ' if not bad else 'FAIL'} {nb} Budget entries (one per resolution) and {na} Actual entries (one per ACFR) equal the CSVs; "
-          f"each Budget chain adds up and ties to the books' General Fund Grand Totals")
+          f"each Budget chain adds up and ties to the books' {PRIMARY} Grand Totals")
     vbad = n = 0
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
     years = {str(c["budget_year"]) for c in cfgs.values()}
@@ -379,26 +380,30 @@ def check_context(budget) -> int:
         if not GOV.pdf(r["source_doc"]).exists():
             bad += 1
             print(f"FAIL {r['id']}: {r['source_doc']} missing")
-        if r["source_doc"].endswith("Presentation.pdf") != (r["source_kind"] == "presentation"):
+        if (r["source_doc"] == PRESENTATION) != (r["source_kind"] == "presentation"):
             bad += 1
             print(f"FAIL {r['id']}: kind {r['source_kind']} cites {r['source_doc']}")
     grants = [r for r in rows if r["group"] == "agency_grants" and r["id"].startswith("grant_") and r["id"][6:].isdigit()]
     gf, a13 = sum(int(r["value"]) for r in grants if r["fund"] == PRIMARY), sum(int(r["value"]) for r in grants if r["fund"] == "Act 13")
-    ties = [("General Fund grants", gf, by["grants_gf"]), ("Act 13 grants", a13, by["grants_act13"]),
+    rbooks = GOV.books_by("budget_resolution", "budget_year")   # {budget year: resolution book}
+    newest = max(rbooks)
+    ties = [(f"{PRIMARY} grants", gf, by["grants_gf"]), ("Act 13 grants", a13, by["grants_act13"]),
             ("total request", by["grants_gf"] + by["grants_act13"], by["grants_request"]),
             ("Capital Improvement Fund", by["cip_2026"] + by["cip_rollover"], by["cip_total"])]
     res = read(rpath) if rpath.exists() else []
-    r79 = lambda role, line=None: [x for x in res if x["budget_year"] == "2026" and x["role"] == role and (line is None or x["line"] == line) and x["column"] in ("general_fund", "")]
+    rnew = lambda role, line=None: [x for x in res if x["budget_year"] == str(newest) and x["role"] == role and (line is None or x["line"] == line) and x["column"] in ("general_fund", "")]
     one = lambda lst: int(float(lst[0]["amount"])) if len(lst) == 1 else None
-    ties += [("Res 79 agency grants", by["grants_gf"], one(r79("expense_line", "Affiliated Agency/Capital Project Grants"))),
-             ("Res 79 RRTA funding", by["scta"], one(r79("expense_line", "RRTA Funding"))),
-             ("Res 79 assessed value", by["assessed_value"], one(r79("assessed_value"))),
-             ("Res 79 tax increase", by["tax_increase"], one(r79("tax_increase_pct"))),
-             ("Res 79 millage", by["millage_2026"], float(r79("millage")[0]["amount"])),
-             ("Res 83 millage", by["millage_2025"], float([x for x in res if x["budget_year"] == "2025" and x["role"] == "millage"][0]["amount"])),
-             ("Res 91 millage", by["millage_2024"], float([x for x in res if x["budget_year"] == "2024" and x["role"] == "millage"][0]["amount"])),
-             ("millage history", sorted(int(r["year"]) for r in rows if r["group"] == "millage_history"), list(range(2017, 2027))),
-             ("2026 millage history", by["millage_2026"], by["millage_hist_2026"])]
+    rno = lambda y: "Res " + re.findall(r"\d+", rbooks[y]["resolution"])[0]   # the resolution's number: "Res 83"
+    ties += [(f"{rno(newest)} agency grants", by["grants_gf"], one(rnew("expense_line", "Affiliated Agency/Capital Project Grants"))),
+             (f"{rno(newest)} RRTA funding", by["scta"], one(rnew("expense_line", "RRTA Funding"))),
+             (f"{rno(newest)} assessed value", by["assessed_value"], one(rnew("assessed_value"))),
+             (f"{rno(newest)} tax increase", by["tax_increase"], one(rnew("tax_increase_pct"))),
+             (f"{rno(newest)} millage", by[f"millage_{newest}"], float(rnew("millage")[0]["amount"]))]
+    ties += [(f"{rno(y)} millage", by[f"millage_{y}"], float([x for x in res if x["budget_year"] == str(y) and x["role"] == "millage"][0]["amount"]))
+             for y in sorted(rbooks, reverse=True)[1:]]
+    # the audited report's ten-year schedule: one rate for each of the ten years ending with the newest budget year
+    ties += [("millage history", sorted(int(r["year"]) for r in rows if r["group"] == "millage_history"), list(range(newest - 9, newest + 1))),
+             (f"{newest} millage history", by[f"millage_{newest}"], by[f"millage_hist_{newest}"])]
     for name, a, b in ties:
         if a != b:
             bad += 1
@@ -621,7 +626,7 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
     than max($5, $0.50 x lines summed), with the right sum, gap, line count, allowance and known issue."""
     print("\nPrinted totals as displayed (printed-totals rule) and their flags:")
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
-    acct_re = re.compile(r"(General Fund|Other Funds) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
+    acct_re = re.compile("(" + re.escape(PRIMARY) + r"|Other Funds) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
     want = {}
     for fy, doc in want_book.items():
         key = f"{fy}|budget"
@@ -778,10 +783,10 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
                 s_ = sum(v for (l, _), v in figs.items() if l == lv)
                 if s_ != tot:
                     fbad += 1
-                    print(f"FAIL {y} General Fund {lv} figures add to {s_:,}, total {tot:,}")
+                    print(f"FAIL {y} {PRIMARY} {lv} figures add to {s_:,}, total {tot:,}")
     bad += fbad
     print(f"{'ok  ' if not fbad else 'FAIL'} {len(by)} fund-years: net change = revenue - expenditure + transfers (printed figures); "
-          f"General Fund sources and functions add to its totals")
+          f"{PRIMARY} sources and functions add to its totals")
 
     # The books' totals shown beside the actuals.
     bbad = 0
@@ -838,10 +843,10 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
         gbad += sum(((w - h) + (h - w)).values())
         for y in sorted({k[0] for k in w}):
             val = {(k[1], k[2]): k[3] for k in w if k[0] == y}
-            if val[("General Fund", "Total general fund")] + val[("Other governmental funds", "Total all other governmental funds")] != \
+            if val[(PRIMARY, "Total general fund")] + val[("Other governmental funds", "Total all other governmental funds")] != \
                     val[("All governmental funds", "Total fund balances of all governmental funds")]:
                 gbad += 1
-                print(f"FAIL {y} GAAP fund balances: General Fund + other funds != total")
+                print(f"FAIL {y} GAAP fund balances: {PRIMARY} + other funds != total")
         gbad += "basis" not in g or "GAAP" not in g.get("basis", "") or any("fund_balance" in k for k in a)
         print(f"{'ok  ' if not gbad else 'FAIL'} fund_balance_gaap.json: {len(h)} GAAP fund balances equal the CSV and add up; kept out of the budgetary actuals")
     bad += gbad

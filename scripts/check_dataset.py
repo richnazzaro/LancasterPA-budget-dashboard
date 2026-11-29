@@ -55,6 +55,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any
 
 import build_pages
 import income_rules
@@ -64,7 +65,7 @@ from changes import counts_as_income
 
 ROOT = Path(__file__).resolve().parent.parent
 TOLERANCE = 5
-GOV = None          # the government being checked (set in main); its files and display rules come from it
+GOV: Any = None      # the government being checked (set in main); its files and display rules come from it
 
 
 def processed() -> Path:
@@ -78,15 +79,20 @@ def org_codes() -> Path:
 
 
 def primary_fund() -> str:
-    """The fund the site opens on (government.yaml display.primary_fund)."""
-    return GOV["display"]["primary_fund"]
+    """The government's main fund: mapping/funds.csv role primary (government.yaml display.primary_fund)."""
+    return GOV.primary_fund
+
+
+def reserve_name() -> str:
+    """The name the site lists the reserve page under (government.yaml display.reserve_name)."""
+    return GOV["display"]["reserve_name"]
 
 
 def check_reserve(budget: dict) -> int:
     """Reserve Fund: every line shown equals the CSV row (same book, column, year, type, label, page)
     and the entries follow the one-kind-per-year rule."""
     reserve = budget.get("reserve")
-    print("\nReserve Fund (General Fund balance):")
+    print(f"\n{reserve_name()} ({primary_fund()} balance):")
     if not reserve:
         print("     no fund_balance data")
         return 0
@@ -136,8 +142,8 @@ def check_reserve(budget: dict) -> int:
 
 
 def check_org(budget: dict) -> int:
-    print("\nOrg structure (2027 org chart):")
     org = budget.get("org")
+    print(f"\nOrg structure ({GOV['org'].get('as_of')} org chart):")
     if not org:
         print("FAIL budget.json has no org block")
         return 1
@@ -148,7 +154,7 @@ def check_org(budget: dict) -> int:
     built = {c: (depts[units[u]["dept"]]["name"], units[u]["name"]) for c, u in codes.items()}
     if built != table:
         diff = sorted(set(built.items()) ^ set(table.items()))
-        print(f"FAIL org.codes differs from org_structure_2027.csv: {diff[:10]}")
+        print(f"FAIL org.codes differs from {GOV['org']['codes']}: {diff[:10]}")
         bad += 1
     acc = budget["accounts"]
     unmapped = set()
@@ -235,32 +241,34 @@ def check_reserve_draw(budget: dict) -> int:
             line += f"  Reserve page drawdown {drawdown:,}, revenues+draw-GF revenue {gap_rev:+,.0f}: " + ("ties" if ties else f"DOES NOT TIE (drawdown off by {shown - drawdown:+,.0f}; revenues-expenditures off by {shown - op:+,.0f})" + ("  (page note: " + e["note"][:60] + "...)" if e.get("note") else ""))
             line = line.replace("ok  ", "NOTE", 1) if not ties and ok else line
         elif shown:
-            line += "  (no Reserve Fund page entry for this figure)"
+            line += f"  (no {reserve_name()} page entry for this figure)"
         print(line)
-        # The split the site shows (app.js drawParts): where the Fund Balance Projection prints a committed data center
-        # revenue adjustment and it plus the operating deficit equals the draw, the draw is shown as those two parts.
+        # The split the site shows (app.js drawParts): where the reserve page prints the dedicated-revenue adjustment
+        # named by government.yaml text.data_center_line, and it plus the operating deficit equals the draw, the draw
+        # is shown as those two parts.
         if e and shown:
+            dc_text = (GOV["text"].get("data_center_line") or "").lower()
             sur = next((ln for ln in e["lines"] if ln["t"] == "surplus"), None)
-            dc = next((ln for ln in e["lines"] if ln["t"] == "adjustment" and "data center" in ln["l"].lower()), None)
+            dc = next((ln for ln in e["lines"] if ln["t"] == "adjustment" and dc_text and dc_text in ln["l"].lower()), None)
             if sur and dc and sur["v"] < 0 and dc["v"] < 0 and abs(-(sur["v"] + dc["v"]) - shown) <= TOLERANCE:
                 doc = budget["docs"][e["doc"]]
                 fb = processed() / f"fund_balance_{doc[:-4]}.csv"
                 with fb.open(newline="", encoding="utf-8") as f:
                     rows = [r for r in csv.DictReader(f) if r["fiscal_year"] == str(s["year"]) and r["scenario"] in (e["sc"], "single")]
-                want = {t: [float(r["amount"]) for r in rows if r["line_type"] == t and (t != "adjustment" or "data center" in r["label"].lower())]
+                want = {t: [float(r["amount"]) for r in rows if r["line_type"] == t and (t != "adjustment" or dc_text in r["label"].lower())]
                         for t in ("surplus_deficit", "adjustment")}
                 parts = {"surplus_deficit": (sur, -sur["v"]), "adjustment": (dc, -dc["v"])}
                 for t, (ln, v) in parts.items():
                     ok = len(want[t]) == 1 and abs(-want[t][0] - v) < 0.5 and ln["p"] > 0
                     bad += not ok
-                    name = "drawn from reserves" if t == "surplus_deficit" else "committed data center revenue"
+                    name = "drawn from reserves" if t == "surplus_deficit" else dc_text
                     print(f"{'ok  ' if ok else 'FAIL'} {key:16s}   split: {v:>12,.0f} {name} = fund balance CSV {t} {want[t]} (p{ln['p']})")
                 total = parts["surplus_deficit"][1] + parts["adjustment"][1]
                 ok = abs(total - shown) < 0.5
                 bad += not ok
                 print(f"{'ok  ' if ok else 'FAIL'} {key:16s}   split parts add to {total:,.0f}, the draw shown {shown:,.0f}")
             else:
-                print(f"     {key:16s}   no split (the Fund Balance Projection prints no data center adjustment that, with the deficit, equals the draw)")
+                print(f"     {key:16s}   no split (the reserve page prints no {dc_text or 'dedicated revenue'} adjustment that, with the deficit, equals the draw)")
     return bad
 
 
@@ -349,7 +357,7 @@ def check_changes(budget: dict) -> int:
                     bad += 1
                     print(f"FAIL {cid} line {acc[ln[0]][0]} [{side}] {ln[off]:,} p{ln[off + 2]} not in series")
         g = c["scopes"].get(primary_fund(), {}).get("expense")
-        gl = f"; General Fund spending {val(g['total']['f']):,} -> {val(g['total']['t']):,} ({val(g['total']['t']) - val(g['total']['f']):+,})" if g else ""
+        gl = f"; {primary_fund()} spending {val(g['total']['f']):,} -> {val(g['total']['t']):,} ({val(g['total']['t']) - val(g['total']['f']):+,})" if g else ""
         print(f"ok   {cid:30s} {len(c['lines'])} changed lines, {n_checked} totals tied to the series{gl}")
 
     # Shifts between funds
@@ -560,7 +568,7 @@ def check_summaries(budget: dict) -> int:
                         n_checked += 1
                         touches = in_group(x["from"]["unit"]) or (x.get("to") and in_group(x["to"]["unit"]))
                         if funds[0] not in (x["from_fund"], x["to_fund"]) or not touches:
-                            fail(f"{name}: shift {x['from']['label']} does not touch the General Fund and this group")
+                            fail(f"{name}: shift {x['from']['label']} does not touch the {primary_fund()} and this group")
         if cid == ch["default"]:
             for g, s in sorted(Sm.get(primary_fund(), {}).get("d", {}).items(), key=lambda kv: int(kv[0])):
                 p = s.get("pos") or {}
@@ -970,8 +978,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Check the dashboard JSON against the processed CSVs.")
     ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
     ap.add_argument("--all", action="store_true", help="check every government in site.yaml; fails if any fails")
-    ap.add_argument("--entity", choices=["city", "county"],
-                    help="old name for --gov: city = lancaster-city, county = lancaster-county")
+    ap.add_argument("--entity", choices=[govconfig.government(g)["route"] for g in govconfig.published_governments()],
+                    help="old name for --gov: a published government's route (governments/<id>/government.yaml)")
     args = ap.parse_args()
     if args.all:
         if args.gov or args.entity:
@@ -984,7 +992,7 @@ def main() -> int:
         print(f"--all: {len(govconfig.published_governments()) - len(failed)} government(s) passed"
               + (f"; FAILED: {', '.join(failed)}" if failed else ""))
         return 1 if failed else 0
-    gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
+    gov_id = args.gov or (govconfig.government_by_route(args.entity).id if args.entity else None)
     return check_one(govconfig.resolve_government(gov_id))
 
 

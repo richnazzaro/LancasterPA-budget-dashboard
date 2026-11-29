@@ -235,7 +235,7 @@ def _layouts(result):
 
 
 FUND_PREFIX_DIGITS = 3      # a fund's code prefix, as in funds.csv / the book's `funds` map (e.g. 560)
-DEPT_PREFIX_DIGITS = 2      # a General Fund department's prefix, the first two digits of a 7-digit org code
+DEPT_PREFIX_DIGITS = 2      # a `general_fund_departments` key: the first two digits of a 7-digit org code
 
 
 def _template_from_codes(rows, notes):
@@ -247,7 +247,7 @@ def _template_from_codes(rows, notes):
             depts.setdefault(org[:DEPT_PREFIX_DIGITS], f"REVIEW: department {org[:DEPT_PREFIX_DIGITS]}")
         elif len(org) >= FUND_PREFIX_DIGITS:
             funds.setdefault(org[:FUND_PREFIX_DIGITS], f"REVIEW: fund {org[:FUND_PREFIX_DIGITS]}")
-    notes.append(f"no reviewed book to copy maps from: {len(depts)} General Fund department prefix(es) and "
+    notes.append(f"no reviewed book to copy maps from: {len(depts)} general_fund_departments prefix(es) and "
                  f"{len(funds)} fund prefix(es) were taken from the account codes; every name is a REVIEW "
                  f"placeholder to replace from the printed budget")
     return {"funds": dict(sorted(funds.items())), "general_fund_departments": dict(sorted(depts.items())),
@@ -290,7 +290,7 @@ def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=())
                      f"pages {u.get('pages', [])[:8]}")
     if unplaced:
         notes.append(f"{len(unplaced)} account code(s) not placed by mapping/org_structure.csv, funds.csv or the "
-                     f"General Fund department prefixes; see review/{QUEUE_NAME}")
+                     f"general_fund_departments prefixes; see review/{QUEUE_NAME}")
     if cover["government"] is None:
         notes.append("no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set")
     if cover["title"] is None:
@@ -470,7 +470,7 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     queue_path = Path(queue) if queue else gov.review / QUEUE_NAME
     added = append_queue(queue_path, pdf_path.name, unplaced,
                          "org code not in mapping/org_structure.csv, not under a funds.csv code_prefix, and not a "
-                         "General Fund department prefix")
+                         "general_fund_departments prefix")
     return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": cfg["kind"],
             "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg["budget_year"],
             "layouts": len(cfg["line_items"]["layouts"]), "account_codes": pattern, "unplaced": len(unplaced),

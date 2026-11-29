@@ -794,8 +794,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
     ap.add_argument("--all", action="store_true", help="build every government in site.yaml, one after another")
-    ap.add_argument("--entity", choices=["city", "county"],
-                    help="old name for --gov: city = lancaster-city, county = lancaster-county")
+    ap.add_argument("--entity", choices=[govconfig.government(g)["route"] for g in govconfig.published_governments()],
+                    help="old name for --gov: a published government's route (governments/<id>/government.yaml)")
     ap.add_argument("--processed", type=Path, default=None, help="the generated CSVs (default: the government's processed_dir)")
     ap.add_argument("--out", type=Path, default=None, help="where the site JSON goes (default: web/<data_path>)")
     args = ap.parse_args()
@@ -807,7 +807,7 @@ def main() -> None:
             build_one(govconfig.government(gid))
         write_manifest()
         return
-    gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)
+    gov_id = args.gov or (govconfig.government_by_route(args.entity).id if args.entity else None)
     build_one(govconfig.resolve_government(gov_id), args.processed, args.out)
     if not (args.processed or args.out):
         write_manifest()
