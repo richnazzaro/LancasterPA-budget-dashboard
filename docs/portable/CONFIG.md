@@ -13,6 +13,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`kinds/<kind>.yaml`](#kindskindyaml)
 - [`governments/<id>/books/<book>.yaml`](#governmentsidbooksbookyaml)
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
+- [`About page`](#about-page)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
@@ -308,6 +309,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `documents.<name>.title` | text | yes | The document's title. | `Home Rule Charter` |
 | `documents.<name>.url` | text | yes | Its public address (a PDF). | `https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopte...` |
 | `documents.<name>.section_pages` | map of name → whole number | no | Section number -&gt; PDF page, so a citation of a section opens the PDF at the right page. A sub-section such as 8.09(a) falls back to its section 8.09. | `{"8.02": 35, "8.08": 39}` |
+| `documents.<name>.link_text` | text | no | How the page names this document when it links to it, when that differs from its title. | `City's 2024 audited financial statements` |
 | `steps` | list | yes | The steps, in time order. |  |
 | `steps[].month` | one of: `Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`, (empty) | no | The month band the step sits in (shown only when it changes from the step before). Empty for a step tied to another step rather than a date. | `Oct` |
 | `steps[].deadline` | true/false | no | true = a date the rules require. | `true` |
@@ -322,6 +324,21 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].cite.doc` | text | yes | A document id from documents. | `charter` |
 | `steps[].cite.section` | text | yes | The section number. | `8.05(e)` |
 | `steps[].cite.page` | whole number | no | The PDF page, when the section is not in section_pages. | `39` |
+| `sections` | list | no | The page's panels, in the order shown. Each is its own &lt;section&gt; markup, so a government's calendar can have the panels it needs. |  |
+| `sections[].id` | text | yes | The panel's anchor id (the contents rail links to it). | `cal-limit` |
+| `sections[].title` | text | yes | The panel's heading, as shown. | `The 6% limit on tax revenue` |
+| `sections[].html` | text | yes | The panel's markup. Citations are written [[8.05(e)]] (or [[8.05(e)\|link text]]) and linked to that section's page; {charter_title} and {old_rules_title} are replaced by the document's title; {{timeline}}, {{limit_test}}, {{projections_note}} and {{old_link:government}} / {{old_link:budget}} are filled from the data. |  |
+| `footer` | text | no | The closing paragraph, in the same markup as a panel's html. |  |
+
+## `About page`
+
+governments/&lt;id&gt;/content/about.yaml: the About page's words, section by section.
+
+Schema: `schemas/about.schema.json`. Edited by: whoever writes the government's About page: the site's sources, checks and limits, in its own words.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `text` | map of name → text | yes | The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
 

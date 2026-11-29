@@ -7,11 +7,11 @@ This is the index of everything someone might want to change on https://budget.n
 How to edit and check:
 - Preview locally with `python -m http.server 8765 --directory web` and open http://localhost:8765 (see [REBUILD.md](REBUILD.md#6-preview-locally)). Opening `index.html` from disk does not work.
 - `web/` files take effect on reload (Cmd-Shift-R skips the cache). Files under `data/` take effect only after a rebuild: `python scripts/build_dataset.py` and `python scripts/check_dataset.py` (add `--gov lancaster-county` for the County, or `--all` for both).
-- In `app.js`, page text sits inside template strings (`` `…` ``). Change the words, keep every `${…}` placeholder and HTML tag.
-- To find any phrase you see on screen: `grep -n "the phrase" web/app.js`.
+- In `app.js`, the labels and sentences that remain sit inside template strings (`` `…` ``). Change the words, keep every `${…}` placeholder and HTML tag. In `content/*.yaml`, keep the `{0}`, `{1}` … slots and the HTML.
+- To find any phrase you see on screen: `grep -rn "the phrase" web/ governments/*/content/ kinds/` — the page text now lives in the `content/*.yaml` files (About, the budget calendar, Funds and terms) and in each `government.yaml`, not in `app.js`.
 
 Contents:
-1. [`web/config.json`](#1-webconfigjson): names, wording and paths for each entity
+1. [Where the settings live](#1-where-the-settings-live-siteyaml-governmentyaml-manifestjson): `site.yaml`, `government.yaml`, `manifest.json`
 2. [`web/index.html`](#2-webindexhtml): page title, description, header, navigation
 3. [`web/styles.css`](#3-webstylescss): colors (light and dark), fonts, sizes, breakpoints
 4. [`web/app.js`](#4-webappjs): labels, constants and wording, by page
@@ -21,47 +21,68 @@ Contents:
 
 ---
 
-## 1. `web/config.json`
+## 1. Where the settings live: `site.yaml`, `government.yaml`, `manifest.json`
 
-Read once at start-up by `boot()` and `loadEntity()` in `app.js`. The values for the entity in view (`entities.city` or `entities.county`) are merged over the top-level ones. `config.json` wins over the matching text hard-coded in `index.html`.
+The website reads one generated file, `web/data/manifest.json`. It is built by `scripts/manifest.py` from the hand-kept files below, so **edit those, never the manifest**: rebuild it with `python scripts/manifest.py` (the publish workflow does this on every push to `main`).
 
-### Top level
+| File | Holds |
+|---|---|
+| [`site.yaml`](../site.yaml) | Settings for the whole site: its name, contact address, repository, the order of the government switch and which one `/` opens, the tax-estimate settings |
+| `governments/<id>/government.yaml` | One government: its names, description, tagline, footer, where its data and PDFs are published, which optional parts it has, its vocabulary and its own wording |
+| `kinds/city.yaml`, `kinds/county.yaml` | The defaults for a kind of government (vocabulary such as `governing_body`, `self_reference`), overridden by the government's file |
+| `governments/<id>/content/*.yaml` and `mapping/*.csv` | The page text (About, the budget calendar, Funds and terms), the fund names and roles, the income rules |
+| [`web/data/manifest.json`](../web/data/manifest.json) | **Generated. Do not edit.** What `app.js` reads: every government's entry, and the site's settings |
+
+`python scripts/validate_config.py` checks every file above against its schema in `schemas/`; `python scripts/docs_config.py` regenerates [CONFIG.md](portable/CONFIG.md), the field-by-field schema reference.
+
+### `site.yaml`
 
 | Key | Current value | What it controls |
 |---|---|---|
-| `site_title` ([L2](../web/config.json#L2)) | `Lancaster Budget Dashboard` | The site name: wordmark in the header, last part of every browser tab title. |
-| `contact_email` ([L3](../web/config.json#L3)) | `budget@nazwel.net` | "Questions or corrections" in the footer and the Contact section of About. Remove the key to hide both. |
-| `default_entity` ([L5](../web/config.json#L5)) | `city` | Not read by the site today. A bare address opens the entity the visitor last chose (`localStorage` key `entity`), otherwise the City. |
-| `entities` ([L17](../web/config.json#L17)) | `city`, `county` | One block per entity, below. The City / County tabs in `index.html` link to these two ids. |
-| `tax_estimate` | `rates` `data/tax_rates.json`; `this_year` 2026; `next_year` 2027; `reassessment_year` 2027; `reassessment_source` the County's "Taxpayers Guide to the 2027 Reassessment" (https://co.lancaster.pa.us/DocumentCenter/View/17033/Taxpayers-Guide-to-the-2027-Reassessment-) | The What would you pay? page (`#/tax`, `#/county/tax`). `rates` is loaded once at start-up (shared by City and County; without it the page says the rates could not be loaded and the "Estimate what you would pay →" links are hidden). `this_year` and `next_year` are the two years compared (update both when a new budget year arrives). A property rate whose `assessed_year` is at or after `reassessment_year` asks for "The new value on your reassessment notice"; an earlier one for "The value on your {year} tax bill". `reassessment_source` is the "state law" link in the note on why the City's rate is lower. `lookup` lists the County's property search for each year of value (`assessed_year`, `name`, `search`: 2026 → Property Tax Inquiry, https://lancasterpa.devnetwedge.com/Search/ExecuteSearch; 2027 → 2027 Reassessment Inquiry, https://lancasterpa-reval.devnetwedge.com/Search/ExecuteSearch), used by Find your assessed values. |
+| `title` | `Lancaster Budget Dashboard` | The site name: wordmark in the header, every browser tab title, About. |
+| `contact_email` | `budget@nazwel.net` | "Questions or corrections" in the footer and the Contact section of About. Remove the key to hide both. |
+| `repository` | https://github.com/richnazzaro/LancasterPA-budget-dashboard | Every "the project repository" link. |
+| `default_government` | `lancaster-city` | Which government `/` opens on a first visit. A visitor's last choice wins after that (`localStorage` key `entity`). |
+| `governments` | `lancaster-city`, `lancaster-county` | The government switch, in this order. Each id is a folder under `governments/`. |
+| `tax_estimate` | `rates` `data/tax_rates.json`; `this_year` 2026; `next_year` 2027; `reassessment_year` 2027; `combinations` both / city / county with their labels; `default` per government; `lookup` the County's property search per year of value; `reassessment_source` the County's "Taxpayers Guide to the 2027 Reassessment" | The What would you pay? page (`#/tax`, `#/county/tax`). `rates` is loaded once at start-up; without it the page says the rates could not be loaded. `this_year` and `next_year` are the two years compared (update both when a new budget year arrives). A property rate whose `assessed_year` is at or after `reassessment_year` asks for "The new value on your reassessment notice". `combinations` is what the page can add up, `default` the one a government's page opens on, `lookup` the rows behind Find your assessed values. |
 
-### `entities.city` and `entities.county`
+### `governments/<id>/government.yaml`
+
+One file per government. The City's is [`governments/lancaster-city/government.yaml`](../governments/lancaster-city/government.yaml), the County's [`governments/lancaster-county/government.yaml`](../governments/lancaster-county/government.yaml). A new municipality copies one and edits it.
 
 | Key | City value | County value | What it controls |
 |---|---|---|---|
-| `label` | `City` | `County` | Not read by the site today (the tab text is in `index.html`). |
-| `title_suffix` ([L45](../web/config.json#L45)) | (none) | `: County` | Added to `site_title` for this entity (the County's wordmark and tab titles read "Lancaster Budget Dashboard: County"). |
-| `entity.name` | `City of Lancaster, PA` | `County of Lancaster, PA` | Not read by the site today. |
-| `entity.short` ([L22](../web/config.json#L22)) | `City of Lancaster` | `County of Lancaster` | The running head above every page heading, the first part of every browser tab title, the Funds and terms cross-link, and the fallback name in "Totals by Year" notes. |
-| `entity.kind` | `city` | `county` | Not read by the site today. |
-| `entity.possessive` | `the City of Lancaster's` | `the County of Lancaster's` | Funds and terms intro ("Which of the City of Lancaster's funds are paid for by taxes…") and About. |
-| `description` ([L26](../web/config.json#L26)) | "City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books." | "Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports." | The `<meta name="description">` once the page has loaded (search engines read the one in `index.html`). |
-| `tagline` | "This is an independent project, not associated with the City of Lancaster." | "… not associated with the County of Lancaster." | The disclaimer under the site name. |
-| `footer` | "An independent transparency project using the City of Lancaster's published budget books." | "… using the County of Lancaster's published budget books and annual financial reports." | Footer text. |
-| `default_fund` | `General Fund` | `General Fund` | The fund every page opens on. |
-| `files` | `["changes", "staffing"]` | `["changes", "fund_balance_gaap"]` | Which optional data files to load besides `budget.json`: `changes.json` (What changed), `staffing.json` (Staff section), `fund_balance_gaap.json` (County audited balances). |
-| `lazy_files` ([L31](../web/config.json#L31)) | `["positions"]` | (none) | Data files fetched only when the page that needs them first opens: `positions.json` when What changed is first drawn (`loadPositions()`). |
-| `adopted` ([L56](../web/config.json#L56)) | (none) | `{ "year": 2026, "text": "adopted Dec 24, 2025 (Resolution 79 of 2025)" }` | Added to the status stamp for that year ("2026: Budget, adopted Dec 24, 2025 (Resolution 79 of 2025)"), and used on Funds and terms and County About. Update it when a new County budget year arrives. |
-| `fund_names` ([L58](../web/config.json#L58)) | (none) | `Fund B` → `Liquid Fuels (Fund B)`, `Fund E` → `Drug & Alcohol (Fund E)`, `Fund EI` → `Early Intervention (Fund EI)`, `Fund F` → `Domestic Relations (Fund F)`, `Fund G` → `Aging (Fund G)`, `Fund H` → `Behavioral Health (Fund H)`, `Fund R` → `Developmental Services (Fund R)`, `Fund Y` → `Children & Youth (Fund Y)`, `Fund H+R+EI` → `Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)` | How a fund letter is shown everywhere (Fund list, tables, Funds and terms). A fund not listed shows as printed. |
-| `budget_calendar` ([L32](../web/config.json#L32)) | `charter_title` "Home Rule Charter"; `charter_url` https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopted-Home-Rule-Charter.pdf; `old_rules_title` "2024 audited financial statements"; `old_rules_url` https://www.cityoflancasterpa.gov/wp-content/uploads/2025/12/COL-Financial-Statements-2024.pdf | (none) | The How the City budget is made page (`#/budget-calendar`): every § link opens `charter_url` at its page, and the Before 2025 section links `old_rules_url`. An entity without this block gets no nav link and a one-sentence note on that address; About links the page only when it is set. The page numbers are in `CHARTER_PAGE` and `OLD_RULES_PAGE` in `app.js`: check them if a URL changes to a different edition. |
-| `paths.data` | `data/` | `data/county/` | Folder the entity's JSON is loaded from. |
-| `paths.pdfs` | `pdfs/` | `pdfs/county/` | Folder every "open the source page" link points into. `web/pdfs` is a symlink to `governments/lancaster-city/sources/`, which holds a `county` symlink to `governments/lancaster-county/sources/`. |
+| `id`, `kind`, `route` | `lancaster-city`, `city`, `city` | `lancaster-county`, `county`, `county` | The folder name, the kind it follows (`kinds/<kind>.yaml`), and its address (`#/`, `#/county/` today; `/city/`, `/county/` after 3B). |
+| `name` | `City of Lancaster, PA` | `County of Lancaster, PA` | The full name on About. |
+| `short_name` | `City of Lancaster` | `County of Lancaster` | The running head above every page heading, the first part of every tab title, the Funds and terms cross-link, and the fallback name in "Totals by Year" notes. |
+| `title_suffix` | (none) | `: County` | Added to the site name (the County's wordmark and tab titles read "Lancaster Budget Dashboard: County"). |
+| `possessive` | `the City of Lancaster's` | `the County of Lancaster's` | Funds and terms intro, About. |
+| `description` | "City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books." | "Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports." | The `<meta name="description">` once the page has loaded (search engines read the one in `index.html`). |
+| `tagline`, `footer` | the independence disclaimer | its County wording | The line under the site name, and the footer. |
+| `display.primary_fund`, `display.fund_names` | `General Fund`; (none) | `General Fund`; `Fund B` → `Liquid Fuels (Fund B)`, `Fund E` → `Drug & Alcohol (Fund E)`, … | The fund every page opens on (or `mapping/funds.csv` role `primary`), and how a fund letter is shown everywhere. A fund not listed shows as printed. |
+| `text.adopted` | (none) | `year: 2026`, `text: adopted Dec 24, 2025 (Resolution 79 of 2025)` | Added to the status stamp for that year, and used on Funds and terms and About. Update it when a new County budget year arrives. |
+| `text.*` | the site's other wording for this government | idem | Short page text: `years_note`, `figures_note`, `terms_*`, `calendar_missing`, and the rest listed in [CONFIG.md](portable/CONFIG.md). |
+| `features` | `auto` / `on` / `off` per optional part | idem | Which optional parts show: `staffing`, `changes`, `reserve_curve`, `elected_units`, `budget_calendar`, `context_facts`, `tax_estimate` … `auto` means "when the data has it". |
+| `vocabulary` | `governing_body: City Council`, `self_reference: the city`, `self_possessive: the City's`, … | `Commissioners`, `the County`, `the County's`, … | The words the pages use for this government and its parts. Pages read them (`V('governing_body')`), never a literal. Defaults are in `kinds/<kind>.yaml`. |
+| `data_files` | `changes`, `staffing`; `lazy: positions` | `changes`, `fund_balance_gaap` | Which optional data files to load besides `budget.json`, and which only when their page first opens (`positions.json`). |
+| `pdf_path`, `data_path` | `pdfs/`, `data/` | `pdfs/county/`, `data/county/` | Where the "open the source page" links point, and where the government's JSON is loaded from. `web/pdfs` is a symlink to `governments/lancaster-city/sources/`, which holds a `county` symlink to the County's sources. |
+
+### `governments/<id>/content/`: the page text
+
+The words on the pages that are not built from the data. Each is YAML with a schema in `schemas/`; `python scripts/validate_config.py` checks them, and [CONFIG.md](portable/CONFIG.md) gives every field.
+
+| File | Holds | Read by |
+|---|---|---|
+| `content/about.yaml` | The About page, section by section (`text:`), with `{0}`, `{1}` … filled from the data: the book lists, counts, fund and department names, links. A section with no data for that government is left out. | `renderAbout()` / `renderAboutCounty()` in `web/app.js`, through `AT(key, values)` |
+| `content/calendar.yaml` | The budget calendar page: `documents` (the PDFs, with the page printing each section), `steps` (the timeline), `sections` (the panels, written with `[[8.05(e)]]` citations and `{{timeline}}`, `{{limit_test}}`, `{{projections_note}}`, `{{old_link:…}}` slots) | `calendarPage()`, `calTimeline()`, `cite()` |
+| `content/terms.yaml` | Funds and terms: the figure words, the balance words, and what is not shown | `termsPage()` |
+| `content/rules/tax_limit.yaml` | The tax limit rule and the worked example | `calLimitTest()`, the tax pages |
 
 ---
 
 ## 2. `web/index.html`
 
-The page shell. `app.js` replaces the wordmark, tagline, description, footer and nav links once `config.json` loads, so the values here are what shows before that (and what search engines and link previews read).
+The page shell. `app.js` replaces the wordmark, tagline, description, footer and nav links once `data/manifest.json` loads, so the values here are what shows before that (and what search engines and link previews read).
 
 | What | Search for | Current value | Notes |
 |---|---|---|---|
@@ -75,7 +96,7 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 | Wordmark | `id="wordmark"` ([L33](../web/index.html#L33)) | "Lancaster Budget Dashboard" | Replaced by `site_title` (+ `title_suffix`). |
 | City / County tabs | `id="entity-switch"` ([L34](../web/index.html#L34)) | "City" (`#/`), "County" (`#/county/`); group label "Budget" | Their links are reset per page by `renderSwitch()` in `app.js`. |
 | Disclaimer | `id="tagline"` ([L35](../web/index.html#L35)) | "This is an independent project, not associated with the City of Lancaster." | Replaced by the entity's `tagline`. |
-| Header navigation | `id="site-nav"` ([L37](../web/index.html#L37)) | Overview · What changed · Your taxes · Home Rule and the Budget · Funds and terms · About the data (each `data-nav`: `home`, `changes`, `tax`, `calendar`, `terms`, `about`) | `applyChrome()` sets the links per entity, hides "Your taxes" (the What would you pay? page) when `tax_rates.json` did not load, and hides "Budget calendar" (the How the City budget is made page) for an entity with no `budget_calendar` block in `config.json` (the County). `onRoute()` keeps "What changed" pointing at the current fund and figure. The Reserve Fund (the County's General Fund Balance) has no header link: it is last in every Fund list, and while it is shown Overview is marked current. |
+| Header navigation | `id="site-nav"` ([L37](../web/index.html#L37)) | Overview · What changed · Your taxes · Home Rule and the Budget · Funds and terms · About the data (each `data-nav`: `home`, `changes`, `tax`, `calendar`, `terms`, `about`) | `applyChrome()` sets the links per entity, hides "Your taxes" (the What would you pay? page) when `tax_rates.json` did not load, and hides "Budget calendar" (the How the City budget is made page) for a government whose `features.budget_calendar` is off — no `content/calendar.yaml` and nothing in `government.yaml` (the County). `onRoute()` keeps "What changed" pointing at the current fund and figure. The Reserve Fund (the County's General Fund Balance) has no header link: it is last in every Fund list, and while it is shown Overview is marked current. |
 | Jump search label and placeholder | `id="jump-input"` ([L47](../web/index.html#L47)) | label "Jump to a department, bureau or line item"; placeholder "Jump to a department or line" | Results come from `buildJumpIndex()` in `app.js`. |
 | Theme button | `id="theme-toggle"` ([L52](../web/index.html#L52)) | moon icon and "Dark" while light; sun and "Light" while dark | Label and title set by `applyTheme()`. |
 | Loading text | `Loading budget…` ([L58](../web/index.html#L58)) | "Loading budget…" | Shown until the data arrives. |
@@ -186,7 +207,7 @@ Other colors outside the token blocks:
 | `LABEL` ([L23](../web/app.js#L23)) | `const LABEL` | `proposed` "Proposed", `revised` "Revised", `projected` "Projected", `actual` "Actual", `budget` "Budget", `projection` "Projection", `adopted` "Adopted", `amended` "Amended" | The figure word everywhere (controls, legends, tables, sentences). |
 | `ORDER` ([L25](../web/app.js#L25)) | `const ORDER` | `actual`, `projected`, `budget`, `proposed`, `revised` | The one kind of figure per year that the multi-year charts and tables draw, and a year's default figure (`defaultMeasure()`). |
 | `PICK_ORDER` ([L28](../web/app.js#L28)) | `const PICK_ORDER` | `revised`, `proposed`, `actual`, `projected`, `budget`, `amended`, `adopted` | Order of the figures within a year in the Budget year and Compare with lists (`figureKeys()`, `figuresFor()`). Amended / Adopted are selectable but never charted. |
-| `STATUS` ([L29](../web/app.js#L29)) | `const STATUS` | `proposed` "Proposed, not adopted"; `revised` "Revised proposal, not adopted"; `projected` "Projected year-end estimate"; `actual` "Actual spending"; `budget` "Budget"; `adopted` "Adopted budget"; `amended` "Amended budget" | The status stamp above the controls ("2027: Revised proposal, not adopted", "2026: Amended budget"); the County adds `adopted.text` from `config.json`. Built by `statusHTML()`. |
+| `STATUS` ([L29](../web/app.js#L29)) | `const STATUS` | `proposed` "Proposed, not adopted"; `revised` "Revised proposal, not adopted"; `projected` "Projected year-end estimate"; `actual` "Actual spending"; `budget` "Budget"; `adopted` "Adopted budget"; `amended` "Amended budget" | The status stamp above the controls ("2027: Revised proposal, not adopted", "2026: Amended budget"); the County adds `text.adopted` from its `government.yaml`. Built by `statusHTML()`. |
 | `CAT_ORDER` ([L34](../web/app.js#L34)) | `const CAT_ORDER` | Salaries & Wages, Benefits, Operating, Equipment & Capital, Debt, Transfers & Allocations, Revenue, Uncoded | Order of City categories in charts and tables, and which `--cat-*` color each gets. The names themselves come from the data (`category_for()` in `scripts/budget_common.py`; County: `scripts/build_county.py`). |
 | `PAGE_SIZE` ([L46](../web/app.js#L46)) | `const PAGE_SIZE` | `20` | Line-item rows shown at a time (the "Show 20 more" button adds this many). |
 | `PIE_SLICES` ([L47](../web/app.js#L47)) | `const PIE_SLICES` | `7` | How many categories, and how many rows of a side pie (departments, bureaus, funds), get their own color; the rest use `--cat-other` and fold into one "All other (n)" slice. |
@@ -210,13 +231,13 @@ Other colors outside the token blocks:
 | `drawLabel` ([L2468](../web/app.js#L2468)) | `const drawLabel` | "Drawn from savings (the “Fund Balance Reserve” lines)" / "Drawn from the reserve (the “Fund Balance Reserve” line)" | Row label on What changed. |
 | `countyGap` ([L1176](../web/app.js#L1176)) | `const countyGap` | ", spending $9.0M more than it expects to collect, covered from the General Fund's balance" | The County deck sentence's second half. |
 | `JT` ([L3206](../web/app.js#L3206)) | `const JT` | City: Department, Bureau, Line item; County: Group, Department, Line item | Result type labels in the Jump search. |
-| `FUND_INFO` ([L3421](../web/app.js#L3421)) | `const FUND_INFO` | see "Funds and terms" below | What pays for each fund, and what it is (Funds and terms and the "What do these mean?" panel, through `fundInfo()`). |
+| Fund rows | `fundInfo()` | see "Funds and terms" below | What pays for each fund, and what it is — `governments/<id>/mapping/funds.csv` `paid_by` / `description` / `long_description` (Funds and terms and the "What do these mean?" panel). Edit the CSV, not the code. |
 | Font wait ([L4088](../web/app.js#L4088)) | `setTimeout(r, 1500)` | 1.5 s | How long the first chart waits for the web font. |
 | Saved choices | `localStorage` | keys `theme`, `entity` | Theme, last entity. (`controlsOpen` is no longer used and is deleted on load.) |
 
 ### Funds and terms (`#/terms`, `#/county/terms`)
 
-`FUND_INFO` ([L3421](../web/app.js#L3421)): one row per fund, `[paid for by, what it is]`. A fund in the data with no row shows "See the books". The table follows the data's funds, so a fund is listed only if the data has it.
+One row per fund in `governments/<id>/mapping/funds.csv`: `paid_by` ("paid for by"), `description` ("what it is"), `long_description` (the longer Funds and terms text), `role` (`primary` is the fund every page opens on). A fund in the data with no row shows "See the books". The table follows the data's funds, so a fund is listed only if the data has it.
 
 | Entity | Fund | "Paid for by" | "What it is" starts |
 |---|---|---|---|
@@ -237,21 +258,21 @@ Other colors outside the token blocks:
 | County | Fund R | Grants, not taxes | "… for developmental services." |
 | County | Fund Y | Grants, not taxes | "… for children and youth services." |
 
-The wording shared with the "What do these mean?" panel sits just above the page: `FUND_INTRO` ([L3447](../web/app.js#L3447), "A fund is a separate account kept for a purpose. …"), `fundInfo()` (a fund's `FUND_INFO` row, or "See the books"), `balanceWord()` ([L3450](../web/app.js#L3450): the Reserve Fund / General Fund Balance definition, anchor `term-balance`) and `figureWords()` ([L3458](../web/app.js#L3458): the figure words, Actual, Projected, Proposed, Revised, Adopted, Amended, Projection, Income, calculated; County: Budget, Actual, Income, calculated; the Income text is the `income` entry, anchor `term-income`; Adopted and Amended are anchors `term-adopted` and `term-amended`). Edit a definition there and both places change. The rest of the page is `termsPage()` ([L3476](../web/app.js#L3476)): the heading "Funds and terms", the intro, those definitions and `notShown` (City: "Not shown", anchor `term-not-shown`: year-to-date columns and older books' own proposals; County: "Adopted and Amended", anchor `term-adopted`). The panel and the status stamp link to it through `termHref()`.
+The wording itself is `governments/<id>/content/terms.yaml` (schema `schemas/terms.schema.json`): its `figures` are the figure words, its `balance` the main fund's balance definition, `not_shown` the "Not shown" panel. `app.js` turns those into the page and the shared "What do these mean?" panel through `FUND_INTRO` ("A fund is a separate account kept for a purpose. …"), `fundInfo()` (a fund's `FUND_INFO` row, or "See the books"), `balanceWord()` ([L3450](../web/app.js#L3450): the Reserve Fund / General Fund Balance definition, anchor `term-balance`) and `figureWords()` ([L3458](../web/app.js#L3458): the figure words, Actual, Projected, Proposed, Revised, Adopted, Amended, Projection, Income, calculated; County: Budget, Actual, Income, calculated; the Income text is the `income` entry, anchor `term-income`; Adopted and Amended are anchors `term-adopted` and `term-amended`). Edit a definition there and both places change. The rest of the page is `termsPage()` ([L3476](../web/app.js#L3476)): the heading "Funds and terms", the intro, those definitions and `notShown` (City: "Not shown", anchor `term-not-shown`: year-to-date columns and older books' own proposals; County: "Adopted and Amended", anchor `term-adopted`). The panel and the status stamp link to it through `termHref()`.
 
 ### How the City budget is made (`#/budget-calendar`)
 
-City only (the County shows one sentence and a link: "This page covers the City of Lancaster's budget calendar; the County's has not been researched for this site."). Search `calendarPage` in `web/app.js`. The source PDFs are named in `config.json` `entities.city.budget_calendar`.
+City only (the County shows its `text.calendar_missing` sentence and a link, from its `government.yaml`). The page itself is `governments/lancaster-city/content/calendar.yaml`: its `documents` name the PDFs and the page each section is printed on, its `steps` are the timeline, and its `sections` are the panels, written with `[[8.05(e)]]` citations and `{{timeline}}`-style slots that `calendarPage()` fills.
 
-| Name | Search for | Current value | What it controls |
+| Name | In `content/calendar.yaml` | Current value | What it controls |
 |---|---|---|---|
-| `CHARTER_PAGE` | `const CHARTER_PAGE` | section → charter PDF page: `cover` 1; 8.01–8.04 (intro) 35; 8.04(a)–(f), 8.05(a) 36; 8.05(b)–(f) 37; 8.05(g)–(h), 8.06 38; 8.07, 8.08 39; 8.09, 8.10(a) 40; 8.10(b)–(d), 8.11(a) 41; 8.11(b) 42; 13.02 58; 13.14 61 | Which page each § link opens. A subsection not listed uses its section's page. Checked against the PDF text on 2026-11-27 (every cited section). |
-| `OLD_RULES_PAGE` | `const OLD_RULES_PAGE` | `government` 42, `budget` 58 | Pages of the 2024 audited financial statements cited in Before 2025 (the Optional Third Class City Charter Law; the November 30 / end of December rule). |
+| Charter pages | `documents.charter.section_pages` | `cover` 1; 8.01–8.04 (intro) 35; 8.04(a)–(f), 8.05(a) 36; 8.05(b)–(f) 37; 8.05(g)–(h), 8.06 38; 8.07, 8.08 39; 8.09, 8.10(a) 40; 8.10(b)–(d), 8.11(a) 41; 8.11(b) 42; 13.02 58; 13.14 61 | Which page each § link opens. A subsection not listed uses its section's page. Checked against the PDF text on 2026-11-27 (every cited section). |
+| Earlier rules pages | `documents.old_rules.section_pages` | `government` 42, `budget` 58 | Pages of the 2024 audited financial statements cited in Before 2025 (the Optional Third Class City Charter Law; the November 30 / end of December rule). |
 | `cite()`, `cites()` | `const cite = ` | "§ 8.05(e)" as a quiet dotted link; `cites()` wraps several in parentheses, muted 14px | Every charter citation. Title "Read it in the Home Rule Charter". |
-| `calSteps()` | `const calSteps` | ten steps: Capital program due (By June 30); Council adopts the capital program (By Sept 30); The Mayor presents the budget (By Council's last scheduled October meeting); Vote on a 6% waiver, if one is proposed (By the first Council meeting in November); Public hearings and questions (7 to 30 days after the notice); Answers published, changes made (At least 7 days before adoption); Council adopts the budget (By Dec 15); The Mayor signs or vetoes (Within 10 days; override by Dec 31); The budget year begins (Jan 1); A revised budget, if any (By Feb 15, only after a municipal election year) | The timeline. Each step: `month` (band label, or `null`), `deadline`, `when`, `at` (the section after the Deadline label), `title`, `who`, `body`, `missed` / `missedLabel` ("If it is missed" / "If it does not pass"). |
+| Timeline | `steps` | ten steps: Capital program due (By June 30); Council adopts the capital program (By Sept 30); The Mayor presents the budget (By Council's last scheduled October meeting); Vote on a 6% waiver, if one is proposed (By the first Council meeting in November); Public hearings and questions (7 to 30 days after the notice); Answers published, changes made (At least 7 days before adoption); Council adopts the budget (By Dec 15); The Mayor signs or vetoes (Within 10 days; override by Dec 31); The budget year begins (Jan 1); A revised budget, if any (By Feb 15, only after a municipal election year) | The timeline. Each step: `month` (band label, or `null`), `deadline`, `when`, `cite` (the section after the Deadline label), `title`, `who`, `body`, `missed` / `missed_label` ("If it is missed" / "If it does not pass"). The bodies write citations as `[[8.05(e)]]`. |
 | `WHO_TAG` | `const WHO_TAG` | "Mayor", "Council", "Public" (`.cal-who-tag`) | Who acts at a step. |
 | `calTimeline()` | `function calTimeline` | `<ol class="cal-line" aria-label="The budget calendar, in time order">` | Builds the list; shows a step's month only when it differs from the step before. |
-| Page text | `function calendarPage` | heading "How the City budget is made"; sections The budget calendar, The Mayor's budget, The 6% limit on tax revenue, Council's deadlines, When you can take part, During the budget year, Before 2025; the key under the timeline; the example ($30.0M, $1.8M, $31.8M, $33.0M, $1.2M, "An illustration only; these are not the City's figures."); the § 13.14 quotation | All wording on the page. |
+| Page text | `sections`, `title`, `intro`, `footer` | heading "How the City budget is made"; sections The budget calendar, The Mayor's budget, The 6% limit on tax revenue, Council's deadlines, When you can take part, During the budget year, Before 2025; the key under the timeline; the example ($30.0M, $1.8M, $31.8M, $33.0M, $1.2M, "An illustration only; these are not the City's figures."); the § 13.14 quotation | All wording on the page. |
 | `calLimitTest()` | `function calLimitTest` | heading "The City's budgets against the limit"; columns Budget · Tax revenue (calculated) · Year before (calculated) · Change · Against the 6% limit ("▲ Exceeds: needs a waiver" / "Within"); the note on the year before; "Which lines count" (from `tax_limit.lines`) | The test table in the 6% section (`id="cal-limit-test"`, linked from every flag as `#/budget-calendar?s=cal-limit-test`). Amounts open the book page that prints the lines; on phones each budget stacks into labelled rows. |
 | About link | `How the City budget is made</a>, the budget calendar` | "Who prepares and approves the budget, and by when: How the City budget is made, the budget calendar in the City's Home Rule Charter." | City About, under Sources. |
 
@@ -304,7 +325,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 | What you see | Where |
 |---|---|
-| Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3046](../web/app.js#L3046)); the name is `entity.short` in `config.json` |
+| Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3046](../web/app.js#L3046)); the name is `short_name` in `governments/<id>/government.yaml` |
 | Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Dashboard") | `pageTitle` ([L65](../web/app.js#L65)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L4038](../web/app.js#L4038)) |
 | City / County tab links (each opens the same kind of page in the other entity) | `renderSwitch()` ([L4056](../web/app.js#L4056)) |
@@ -391,16 +412,16 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 | What you see | Where |
 |---|---|
-| City About (Sources, Projections, Reserve Fund, Departments and bureaus, Validation, Printed and calculated totals, Known problems, Get the data, Contact) | `renderAbout()` ([L3356](../web/app.js#L3356)) |
-| County About (Context facts, Sources, Actual figures, Departments and funds, How the County is run, General Fund balance, Validation, Merged accounts, …) | `renderAboutCounty()` ([L3280](../web/app.js#L3280)) |
+| City About (Sources, Projections, Reserve Fund, Departments and bureaus, Validation, Printed and calculated totals, Known problems, Get the data, Contact) | `renderAbout()` ([L3666](../web/app.js#L3666)); the words are `governments/<id>/content/about.yaml` |
+| County About (Context facts, Sources, Actual figures, Departments and funds, How the County is run, General Fund balance, Validation, Merged accounts, …) | `renderAboutCounty()` ([L3618](../web/app.js#L3618)); the words are `governments/<id>/content/about.yaml` |
 | Funds and terms | `termsPage()` ([L3476](../web/app.js#L3476)), `FUND_INFO` |
-| How the City budget is made | `calendarPage()`, `calSteps()` (see the section above) |
+| How the City budget is made | `calendarPage()`, `calTimeline()` (see the section above); the words are `governments/lancaster-city/content/calendar.yaml` |
 
 ---
 
 ## 5. Data files the site reads (`web/data/`)
 
-Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov lancaster-county` (County, via `scripts/build_county.py`, selected by its books' layout family). Never edit them by hand: change the CSVs and rebuild. The City's are listed in `config.json` `entities.city.files`, the County's in `entities.county.files`; `budget.json` is always loaded.
+Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov lancaster-county` (County, via `scripts/build_county.py`, selected by its books' layout family). Never edit them by hand: change the CSVs and rebuild. Each government's are listed in its `government.yaml` `data_files`; `budget.json` is always loaded.
 
 | File | Top-level fields |
 |---|---|
@@ -408,7 +429,7 @@ Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov l
 | `web/data/changes.json` | `year`, `default` (the comparison What changed opens on), `note`, `comparisons` (one per pair, e.g. `2027|revised~2026|projected`), `shifts`, `policy`, `line_notes` |
 | `web/data/staffing.json` | `units`, `titles`, `books` (one staffing schedule each) |
 | `web/data/positions.json` | `note`, `schedules` (id → `label`, `doc`; ids `2027|proposed`, `2027|revised`, `2026` … `2022`), `pairs` (`"<to>~<from>"` for every ordered pair of schedules, 42: the same positions block as a changes.json comparison, plus `unplaced` artifacts for positions under org codes the org chart doesn't have). Built by `build_positions()` in `scripts/changes.py`; loaded lazily (`lazy_files`). |
-| `web/data/tax_rates.json` | `rates`: one per government, tax and year {`gov`, `tax`, `year`, `label`, `rate`, `unit`, `assessed_year`, `account`, `href` (source link: a PDF page under `pdfs/` or an https address; `null` when user-provided), `doc`, `user_provided`, `carried` (a base carried from the year before for a tax with a budget change and no row of its own), `steps` (the newest budget's changes from `governments/lancaster-city/notes/policy_notes.csv`: each {`figure`, `label`, `rate`, `tax`, `change_pct`, `calculated`, `href`, `doc`, `user_provided`, `change_href`})}. Built from `governments/<id>/mapping/tax_rates.csv` by `scripts/tax_rates.py`; shared by City and County, loaded at start-up from `config.json` `tax_estimate.rates`. |
+| `web/data/tax_rates.json` | `rates`: one per government, tax and year {`gov`, `tax`, `year`, `label`, `rate`, `unit`, `assessed_year`, `account`, `href` (source link: a PDF page under `pdfs/` or an https address; `null` when user-provided), `doc`, `user_provided`, `carried` (a base carried from the year before for a tax with a budget change and no row of its own), `steps` (the newest budget's changes from `governments/lancaster-city/notes/policy_notes.csv`: each {`figure`, `label`, `rate`, `tax`, `change_pct`, `calculated`, `href`, `doc`, `user_provided`, `change_href`})}. Built from `governments/<id>/mapping/tax_rates.csv` by `scripts/tax_rates.py`; shared by City and County, loaded at start-up from `site.yaml` `tax_estimate.rates` (carried in the manifest). |
 | `web/data/conflicts.json` | a list: one entry per figure two books print differently (empty today) |
 | `web/data/county/budget.json` | as the City's, plus `entity`, `context` (`year`, `presentation`, `facts`), `actuals` (`measure`, `basis`, `years`, `levels`, `sign`, `funds`, `sources`, `figures`, `book`) and `actuals_note`; `reserve` adds `entity`, `measures`, `basis`, `sources`; `org` adds `chart_page`, `unlisted`, `elected_chart`, `elected_list`. No `projection`. |
 | `web/data/county/changes.json` | `year`, `default`, `note`, `account_changes`, `comparisons`, `shifts`, `policy` |
