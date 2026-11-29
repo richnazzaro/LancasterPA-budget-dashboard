@@ -30,19 +30,40 @@ ACCOUNT_RE = re.compile(r"^(\d{4})(.*)$")
 DEPT_CODE_RE = re.compile(r"^[A-Z]\d{4}$")
 
 
-def page_kind(lines):
+# The report grouping every other fund is printed under. It is a printed phrase of the book layout, not a
+# fund name, so it is not in funds.csv; the consumers (build_county, check_county) name it the same way.
+OTHER_FUNDS = "Other Funds"
+
+
+class Primary:
+    """The primary fund as the book prints it: `name` is the configured fund name (the section value the
+    rows carry), `titles` the lower-case printed titles from the government's mapping/funds.csv."""
+
+    def __init__(self, gov):
+        self.name = gov.primary_fund
+        self.titles = []
+        with (gov.mapping / "funds.csv").open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["name"] == self.name:
+                    self.titles = [t.strip().lower() for t in (r["printed_names"] or "").split(";") if t.strip()]
+        if not self.titles:
+            self.titles = [self.name.lower()]
+
+
+def page_kind(lines, primary):
     """Classify a page from its first lines of text.
 
     Returns (kind, section, side): kind is one of 'detail', 'bydept',
-    'byaccount', 'deptpage', 'deptsummary' or None; section is 'General Fund'
-    or 'Other Funds' for the summary reports; side is 'revenue', 'expense' or
-    None (department pages carry both).
+    'byaccount', 'deptpage', 'deptsummary' or None; section is the primary
+    fund's configured name or 'Other Funds' for the summary reports; side is
+    'revenue', 'expense' or None (department pages carry both).
     """
     if not lines:
         return None, None, None
     first, head = lines[0], " ".join(lines[:3])
-    if "Budgeted" in first and (first.startswith("General Fund") or first.startswith("Other Funds")):
-        section = "General Fund" if first.startswith("General Fund") else "Other Funds"
+    printed = next((t for t in primary.titles if first.lower().startswith(t)), None)
+    if "Budgeted" in first and (printed or first.startswith(OTHER_FUNDS)):
+        section = primary.name if printed else OTHER_FUNDS
         side = "revenue" if "Revenues" in first else "expense"
         second = lines[1] if len(lines) > 1 else ""
         if "Department Account" in second:
@@ -319,13 +340,27 @@ def ocr_cell(cell, percent=False):
     return c
 
 
-def ocr_lines(words, years=None):
+def _title_end(texts, j, title_words):
+    """If the words from texts[j] read like the printed title words (OCR-garbled), the index after them."""
+    if j + len(title_words) > len(texts):
+        return None
+    for k, want in enumerate(title_words):
+        got = texts[j + k]
+        if k == len(title_words) - 1:  # the title's last word: a stricter match, and its plural
+            if not (_fuzzy(got, want.upper(), 0.75) or _fuzzy(got, want.upper() + "S", 0.75)):
+                return None
+        elif not _fuzzy(got, want.upper(), 0.7):
+            return None
+    return j + len(title_words)
+
+
+def ocr_lines(words, years, primary):
     """The page's text as lines, top to bottom, with the report title and the
     column header restored to their printed wording where OCR garbled them,
     so page_kind can classify the page.
 
-    The title is the first of the top three lines with a word like FUND
-    after one like GENERAL or OTHER; its side is whichever of REVENUES and
+    The title is the first of the top three lines with the primary fund's
+    printed title (words like it) or words like OTHER FUNDS; its side is whichever of REVENUES and
     EXPENDITURES a later word is closer to, or, when neither is close, the
     side of the page's account codes (6xxx revenue, 7xxx expense). The
     header is the first line with two words like BUDGET, VARIANCE, CHANGE.
@@ -335,17 +370,15 @@ def ocr_lines(words, years=None):
     title = None
     for i, r in enumerate(rows[:3]):
         texts = [w["text"] for w in r]
-        for j in range(1, len(texts)):
-            if not _fuzzy(texts[j], "FUND", 0.75) and not _fuzzy(texts[j], "FUNDS", 0.75):
-                continue
-            if _fuzzy(texts[j - 1], "GENERAL", 0.7):
-                section = "General Fund"
-            elif _fuzzy(texts[j - 1], "OTHER", 0.6) or _fuzzy(texts[j - 1], "THER", 0.75):
-                section = "Other Funds"
-            else:
-                continue
-            title = (i, section, texts[j + 1:])
-            break
+        for j in range(len(texts)):
+            end = _title_end(texts, j, primary.titles[0].split())
+            if end is not None:
+                title = (i, primary.titles[0], texts[end:])  # restored to the printed title
+                break
+            if j and (_fuzzy(texts[j], "FUND", 0.75) or _fuzzy(texts[j], "FUNDS", 0.75)) \
+                    and (_fuzzy(texts[j - 1], "OTHER", 0.6) or _fuzzy(texts[j - 1], "THER", 0.75)):
+                title = (i, OTHER_FUNDS, texts[j + 1:])
+                break
         if title:
             break
     if title is None:

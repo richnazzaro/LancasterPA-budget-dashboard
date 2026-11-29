@@ -36,7 +36,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from county_rows import (DEPT_CODE_RE, amount, ocr_bounds, ocr_lines,  # noqa: E402
+from county_rows import (DEPT_CODE_RE, Primary, amount, ocr_bounds, ocr_lines,  # noqa: E402
                          ocr_words, open_pdf, page_kind, read_page, read_words,
                          split_label)
 from ocr_pages import cache_dir, ocr_document  # noqa: E402
@@ -136,6 +136,7 @@ class Book:
         self.pdf = Path(pdf_path)
         self.doc = self.pdf.name
         self.corrections = Corrections(self.doc, gov)
+        self.primary = Primary(gov)
         self.years = None
         self.lines = []          # detail line items
         self.dept_totals = []    # printed department totals in the detail reports
@@ -164,7 +165,7 @@ class Book:
         ocr_document(self.pdf, dpi, fallback_rotate=ocr.get("fallback_rotate", 90), clean=clean)
         for tsv in sorted(cache_dir(self.pdf, dpi, clean).glob("page_*.tsv")):
             words = ocr_words(tsv, dpi)
-            yield (int(tsv.stem.split("_")[1]), ocr_lines(words, years),
+            yield (int(tsv.stem.split("_")[1]), ocr_lines(words, years, self.primary),
                    partial(read_words, words, find_header=partial(ocr_bounds, years=years)))
 
     def ordered_pages(self):
@@ -182,7 +183,7 @@ class Book:
         prev_kind, bounds = None, None
         dp_state = {}
         for page_no, text, reader in self.ordered_pages():
-            kind, section, side = page_kind(text)
+            kind, section, side = page_kind(text, self.primary)
             if kind == "deptpage-cont" and prev_kind not in ("deptpage", "deptpage-cont"):
                 kind = None
             if kind is None and prev_kind in ("deptpage", "deptpage-cont") and text \
