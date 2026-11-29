@@ -1,0 +1,44 @@
+# Replay City: a scratch government for testing the owner flow (inbox -> read -> detect -> review -> parse).
+# Not published. Schema: schemas/government.schema.json.
+id: replay-city
+name: Replay City (scratch)
+short_name: Replay City
+kind: school_district
+route: school
+fiscal_year:
+  start_month: 7
+  label: "{start}–{end_short}"
+sources_dir: governments/replay-city/sources
+pdf_path: pdfs/replay-city/
+data_path: data/replay-city/
+processed_dir: data/processed/replay-city
+display:
+  figures:
+    - years: all
+      show: [budget]
+      note: Scratch government; one Budget figure per year.
+  measures:
+    budget:
+      label: Budget
+      columns: [proposed]
+  primary_fund: General Fund
+  reserve_name: Reserve Fund
+features:
+  reserve: "off"
+  staffing: "off"
+  actuals: "off"
+  projections: "off"
+  tax_limit: "off"
+  tax_estimate: "off"
+  budget_calendar: "off"
+  context_facts: "off"
+  unit_descriptions: "off"
+  income_sources: "off"
+text:
+  switch_label: Replay
+  possessive: Replay City's
+  description: Scratch government used to replay the owner flow on a real PDF. Not published.
+  tagline: Scratch test government.
+  footer: Scratch test government.
+org:
+  units: mapping/units.csv

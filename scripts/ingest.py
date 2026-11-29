@@ -1,5 +1,9 @@
 """One command for any government's budget books: detect, extract, check.
 
+Thin wrapper: the command line lives in scripts/budget.py (no subcommand = run_books). The helpers below
+(READERS, ingest(), report_books(), neighbour_checks(), ...) stay here and are imported by budget.py and by
+downstream code.
+
 Usage:
     python scripts/ingest.py "governments/lancaster-city/sources/2026-Adopted-Budget-2026.pdf"
     python scripts/ingest.py --all                 # every PDF of the default government (site.yaml)
@@ -26,7 +30,8 @@ For each per-book PDF:
      11/14/2025", "2026 PROPOSED", ...) and the staffing header, write it,
      and say so: an inferred config must be reviewed before it is trusted.
   3. Extract and validate (extract_layout.py, or extract_budget.py for the
-     2027-style book) and cross-check against the neighbouring books:
+     2027-style book; both write staffing_<doc>.csv in long form: one row per
+     position and staffing column, with fiscal_year, figure, count, salary) and cross-check against the neighbouring books:
      book B-1's PROPOSED vs this book's ORIGINAL BUDGET, and this book's
      PROPOSED vs book B+1's ORIGINAL BUDGET.
   4. Print a short report.
@@ -36,7 +41,6 @@ any book has unreviewed failed checks; 2 when a config was inferred this run
 (review it, then run again) or a PDF could not be processed.
 """
 
-import argparse
 import contextlib
 import io
 import json
@@ -228,6 +232,9 @@ def infer_config(pdf_path, source, gov):
                        if c["doc_type"] == "proposed"),
                       default=max(c["fiscal_year"] for c in main["columns"]))
     template = _newest_layout_config(gov)
+    if template is None:        # a government with no reviewed book: nothing to copy the fund/department maps from
+        raise SystemExit(f"{gov.id} has no reviewed book to copy fund and department maps from; "
+                         f"use scripts/budget.py detect, which drafts without one.")
     row = list(staff_rows.most_common(1)[0][0]) if staff_rows else None
     if row is None:
         notes.append("no staffing header found; staffing.row is a guess")
@@ -274,8 +281,9 @@ def budget_year(cfg):
 
 
 def _newest_layout_config(gov):
+    """The newest reviewed book config of the government, or None when it has no reviewed book yet."""
     cfgs = [c for c in _layout_configs(gov).values() if "funds" in c and c.get("status") != "draft"]
-    return max(cfgs, key=lambda c: budget_year(c) or 0)
+    return max(cfgs, key=lambda c: budget_year(c) or 0) if cfgs else None
 
 
 # --------------------------------------------------------------------------
@@ -518,70 +526,11 @@ def report_books(reports, gov, args) -> int:
             print(r["log"])
     return status
 
-
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("pdf", nargs="*", type=Path)
-    ap.add_argument("--all", action="store_true", help="every PDF of the government (its sources folder and the folders "
-                                                       "its book YAMLs name)")
-    ap.add_argument("--dir", type=Path, help="a folder of PDFs (default: the government's sources folder)")
-    ap.add_argument("--gov", help="government id (default: site.yaml default_government, or the government whose "
-                                  "sources folder holds the PDFs given)")
-    ap.add_argument("-v", "--verbose", action="store_true", help="show each extractor's log")
-    ap.add_argument("--county", action="store_true",
-                    help="old name for --gov <the government whose route is county> --all")
-    args = ap.parse_args()
-    if args.county:
-        args.gov, args.all = govconfig.government_by_route("county").id, True
-    if args.gov or args.all or not args.pdf:
-        gov = govconfig.resolve_government(args.gov)
-    else:
-        gov = government_of(args.pdf[0], govconfig.resolve_government(None))
-        if any(government_of(p, gov).id != gov.id for p in args.pdf):
-            ap.error("give one government's PDFs per run")
-
-    if args.all:
-        pdfs = sorted((args.dir or gov.sources).glob("*.pdf"))
-        pdfs += [gov.pdf(c["source_doc"]) for c in _layout_configs(gov).values() if c.get("folder")]
-    else:
-        pdfs = list(args.pdf)
-    named = non_book_documents(gov)
-    others = [p for p in pdfs if p.name in named]
-    if others and not args.all:
-        ap.error("not a budget book: " + ", ".join(p.name for p in others))
-    for p in others:
-        print(f"skipping {p.name}: not a budget book (named in government.yaml as another document)")
-    pdfs = [p for p in pdfs if p not in others]
-    if not pdfs:
-        ap.error("give a PDF or --all")
-
-    # Per-book readers (and PDFs with no book YAML yet, whose YAML is inferred) vs. family readers.
-    by_family, book_pdfs = {}, []
-    for p in pdfs:
-        cfg = govconfig.book_config(gov.id, p.name)
-        reader = READERS.get(reader_key(cfg)) if cfg else None
-        if reader and reader.scope == "family":
-            by_family.setdefault(cfg["layout_family"], []).append(p)
-        else:
-            book_pdfs.append(p)
-
-    status = 0
-    if book_pdfs:
-        reports = [ingest(p, gov) for p in book_pdfs]
-        fund_balance.crossbook(gov.processed)
-        status = report_books(reports, gov, args)
-    if by_family:
-        for family in list(by_family):
-            for also in RUNS_WITH.get(family, []):
-                if gov.books_of(also):
-                    by_family.setdefault(also, [])
-        for step in AFTER_BOOKS:
-            if step == "context_facts":
-                status = max(status, context_facts(gov, []))
-            elif step in by_family:
-                key = (step, None)
-                status = max(status, READERS[key].run(gov, by_family[step]))
-    sys.exit(status)
+    """The old command line (every flag of the docstring above). budget.py owns it: its no-subcommand path
+    (run_books) parses the flags and drives the helpers in this file. Exit status is unchanged: 0, 1, 2."""
+    import budget
+    sys.exit(budget.run_books(sys.argv[1:], prog="ingest.py"))
 
 
 if __name__ == "__main__":

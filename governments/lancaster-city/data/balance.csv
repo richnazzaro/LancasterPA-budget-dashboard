@@ -1,0 +1,19 @@
+fiscal_year,figure,fund,line_type,label,amount,as_of_date,basis,note,source_doc,source_page
+2022,single,General Fund,beginning_balance,Fund Balance 12/31/2022,11320379.0,2022-12-31,,,2024-Adopted-Budget.pdf,37
+2023,single,General Fund,ending_balance,Projected Fund Balance 12/31/2023,11654038.0,2023-12-31,projected,,2024-Adopted-Budget.pdf,37
+2023,single,General Fund,expenditures,Projected Expenditures: 2023,-69660702.0,,projected,,2024-Adopted-Budget.pdf,37
+2023,single,General Fund,revenues,Projected Revenues: 2023,69994362.0,,projected,,2024-Adopted-Budget.pdf,37
+2023,single,General Fund,surplus_deficit,Projected Current Operating Surplus/(Deficit) 2023 (Addition to Fund Balance),333659.24,,projected,,2024-Adopted-Budget.pdf,37
+2024,single,General Fund,beginning_balance,Fund Balance 12/31/2024 (Unaudited fund balance),12125420,2024-12-31,unaudited,,2026-Adopted-Budget-2026.pdf,37
+2024,single,General Fund,ending_balance,Projected Fund Balance 12/31/2024,9358023.0,2024-12-31,proposed,,2024-Adopted-Budget.pdf,37
+2024,single,General Fund,expenditures,Proposed Expenditures: 2024,-73473058.0,,proposed,,2024-Adopted-Budget.pdf,37
+2024,single,General Fund,revenues,Proposed Revenues: 2024,71177043.0,,proposed,,2024-Adopted-Budget.pdf,37
+2024,single,General Fund,surplus_deficit,Proposed Current Operating Surplus/(Deficit) 2024 (Reduction to Fund Balance),-2296015.0,,proposed,surplus line printed blank; amount is printed on the '(Reduction to Fund Balance)' line,2024-Adopted-Budget.pdf,37
+2025,single,General Fund,ending_balance,Projected Fund Balance 12/31/2025,17081504,2025-12-31,projected,,2026-Adopted-Budget-2026.pdf,37
+2025,single,General Fund,expenditures,Projected Expenditures: 2025,-74923177,,projected,,2026-Adopted-Budget-2026.pdf,37
+2025,single,General Fund,revenues,Projected Revenues: 2025,79879262,,projected,,2026-Adopted-Budget-2026.pdf,37
+2025,single,General Fund,surplus_deficit,Projected Current Operating Surplus/(Deficit) 2025 (Addition to Fund Balance),4956084,,projected,,2026-Adopted-Budget-2026.pdf,37
+2026,single,General Fund,ending_balance,Projected Fund Balance 12/31/2026,15290972,2026-12-31,proposed,,2026-Adopted-Budget-2026.pdf,37
+2026,single,General Fund,expenditures,Proposed Expenditures: 2026,-79477063,,proposed,,2026-Adopted-Budget-2026.pdf,37
+2026,single,General Fund,revenues,Proposed Revenues: 2026,77686531,,proposed,,2026-Adopted-Budget-2026.pdf,37
+2026,single,General Fund,surplus_deficit,Proposed Current Operating Surplus/(Deficit) 2026 (Reduction to Fund Balance),-1790532,,proposed,surplus line printed blank; amount is printed on the '(Reduction to Fund Balance)' line,2026-Adopted-Budget-2026.pdf,37

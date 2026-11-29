@@ -36,7 +36,7 @@ Outputs (web/data/):
   budget.json     dimension tables + one column-oriented series per (year, measure)
                   + an `org` block: 2027 org-chart departments/bureaus, org code -> unit,
                   and description text with source pages (scripts/org_structure.py)
-  staffing.json   positions per book (Staff section; newest book: proposed and revised)
+  staffing.json   positions per book, counted by bureau (Staff section; newest book: proposed and revised)
   conflicts.json  disagreements between overlapping books
   changes.json    "What changed" in the newest year (scripts/changes.py): line-level comparisons,
                   totals by fund, category, department and bureau, shifts between funds found in the
@@ -705,42 +705,41 @@ def member_sum(s: dict, accounts: list, item: dict, doc: int, revenue_cat):
 def staffing(processed: Path, designated: dict, newest: int) -> dict:
     """Positions from each designated book's own-year schedule.
 
-    Older years have one budgeted schedule per book ("budgeted"). The newest book prints the
-    proposed and the revised schedule side by side; both are kept, as "proposed" and "revised".
+    staffing_<stem>.csv is long: one row per position and printed (count, salary) column, with `fiscal_year` and
+    `figure`. Older years have one budgeted schedule per book ("budgeted"). The newest book prints the proposed and
+    the revised schedule side by side; both are kept, as "proposed" and "revised". Positions are counted by bureau
+    (org code); titles are not carried.
     """
-    result = {"units": [], "titles": [], "books": []}
-    units, titles = Interner(), Interner()
+    result = {"units": [], "books": []}
+    units = Interner()
     for by, book in sorted(designated.items()):
         path = processed / f"staffing_{book['stem']}.csv"
         if not path.exists():
             continue
-        rows = read_csv(path)
-        if not rows:
-            continue
-        cols = rows[0].keys()
-        if by == newest and f"count_{by}_proposed_revised" in cols and f"count_{by}_proposed" in cols:
-            picks = [(f"{by}_proposed", "proposed"), (f"{by}_proposed_revised", "revised")]
+        rows = [r for r in read_csv(path) if r["fiscal_year"] == str(by)]
+        figures = {r["figure"] for r in rows}
+        if by == newest and {"proposed_revised", "proposed"} <= figures:
+            picks = [("proposed", "proposed"), ("proposed_revised", "revised")]
         else:
-            suffix = next((s for s in (f"{by}_proposed_revised", f"{by}_proposed", f"{by}_adopted")
-                           if f"count_{s}" in cols), None)
-            if suffix is None:
+            figure = next((f for f in ("proposed_revised", "proposed", "adopted") if f in figures), None)
+            if figure is None:
                 continue
-            picks = [(suffix, "budgeted" if by != newest else "proposed")]
-        for suffix, measure in picks:
+            picks = [(figure, "budgeted" if by != newest else "proposed")]
+        for figure, measure in picks:
             positions = []
             for r in rows:
-                count = parse_amount(r[f"count_{suffix}"])
-                salary = parse_amount(r[f"salary_{suffix}"])
+                if r["figure"] != figure:
+                    continue
+                count = parse_amount(r["count"])
+                salary = parse_amount(r["salary"])
                 if count is None:
                     continue
-                positions.append([units((r["fund"], r["department"], r["unit"])),
-                                  titles(r["position_title"]), r["ft_pt"], r["org_code"],
+                positions.append([units((r["fund"], r["department"], r["unit"])), r["ft_pt"], r["org_code"],
                                   r["object_code"], count, salary, int(r["source_page"])])
-            result["books"].append({"doc": book["doc"], "year": by, "column": suffix, "measure": measure,
-                                    # [unit, title, ft_pt, org, object, count, salary, page]
+            result["books"].append({"doc": book["doc"], "year": by, "column": f"{by}_{figure}", "measure": measure,
+                                    # [unit, ft_pt, org, object, count, salary, page]
                                     "positions": positions})
     result["units"] = [list(u) for u in units.items]
-    result["titles"] = titles.items
     return result
 
 
@@ -803,7 +802,7 @@ def main() -> None:
     if args.all:
         if args.gov or args.entity or args.processed or args.out:
             ap.error("--all builds every government into its own folders; leave out --gov/--entity/--processed/--out")
-        for gid in govconfig.list_governments():
+        for gid in govconfig.published_governments():
             print(f"== {gid}")
             build_one(govconfig.government(gid))
         write_manifest()
