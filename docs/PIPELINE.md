@@ -98,6 +98,19 @@ A page whose header matches no configured layout stops the run.
 
 `scripts/budget_common.py` holds the parts both extractors share.
 
+### The review page (`budget.py review`)
+
+`python scripts/budget.py review --gov <id> "<pdf>"` writes `governments/<id>/review/<stem>/index.html`: one block per PDF page with its detected kind, confidence, headings, a word cloud and a link to the page's text file. It is the screen a person reads first for a new book.
+
+`python scripts/check_review.py <id> <stem>` checks that page (standard library only, no browser, so CI can run it). It fails, one line per problem, with exit status 1, when:
+- the summary's page, per-kind or low-confidence counts differ from the counts recomputed from the page blocks;
+- a page block is missing, duplicated, out of order, or has no kind badge, confidence, headings (or the "No headings detected" note) or word count;
+- the nav does not list every page;
+- a page's text-file link points at a file that does not exist, or a page is marked "no page text file" while its file exists;
+- a block's kind, confidence or headings differ from `headings.csv` beside it.
+
+It prints one `OK` line otherwise. Run it after regenerating a review page. It does not look at the numbers or at where unmatched lines fall, because this page has no such marks: it is a page-kind overview, not a line-by-line comparison.
+
 ## County of Lancaster
 The County is a second entity with its own folders: books in `governments/lancaster-county/sources/` (`ACFR/` for the audited reports, `Resolutions/` for the budget resolutions), book configs in `governments/lancaster-county/books/` (one YAML per PDF), extracted CSVs in `data/processed/county/`, reviewed files in `data/county/`, and site data in `web/data/county/`. Source addresses for every PDF are in [REBUILD.md](REBUILD.md#the-source-pdfs).
 
