@@ -203,7 +203,7 @@
       const a = D.accounts[acct];
       const unit = O.codes[a[0].split('-')[0]];
       return { ai: acct, code: a[0], name: a[1], fund: a[2], dept: a[3], bureau: a[4], cat: a[5], v: s.v[i], p: s.p[i], d: Array.isArray(s.doc) ? s.doc[i] : s.doc,
-        unit, od: O.units[unit].dept }; // od: department on the 2027 org chart
+        unit, od: O.units[unit].dept }; // od: department on the org chart
     });
     rowCache.set(k, out);
     return out;
@@ -1485,8 +1485,8 @@
   }
 
   /* What it costs a resident, as a ruled row under the controls: every tax tile the site has for this figure,
-     not just the property tax. In 2027 the property rate holds but the earned income rate rises 1.10% → 1.30%,
-     which is a line on a resident's bill whether or not it is a line in the budget's story. */
+   * not just the property tax. The property rate holds while the earned income rate rises, which is a line on
+   * a resident's bill whether or not it is a line in the budget's story. */
   function mergedCostsHTML(k) {
     const taxes = taxTiles(k);
     if (!taxes.length) return '';
@@ -1684,7 +1684,7 @@
     const capital = `<h3 class="wc-h3">Capital Improvement Fund, ${y}</h3>
       <p class="panel-note">Capital projects are counted apart from the operating budget above.</p>
       <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Capital Improvement Fund, ${y}"><tbody>
-      ${row('Projects begun in 2025, carried over', ctxFig(cip[1], money(cip[1].v)))}
+      ${row(`Projects begun in ${y - 1}, carried over`, ctxFig(cip[1], money(cip[1].v)))}
       ${row(`${y} projects`, ctxFig(cip[2], money(cip[2].v)))}</tbody>
       <tfoot><tr><th scope="row">Total ${y} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table></div>`;
     const grants = F.filter((f) => f.group === 'agency_grants' && /^grant_\d+$/.test(f.id));
@@ -2016,13 +2016,13 @@
       ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its positions year by year.</p>' : ''}
       ${posTable}${titles}
       <h3 class="wc-h3">Salaries and wages${where}</h3>
-      <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through 2025, Projected for 2026, Proposed and Revised for 2027${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
+      <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${D.newest_year - 2}, Projected for ${D.newest_year - 1}, Proposed and Revised for ${D.newest_year}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
       ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its salaries and wages year by year.</p>' : ''}
       ${salTable}</section>`;
   }
   /* Home page Staff panel: budgeted positions by department and year, city-wide (or in the selected fund), with a chart
      of the total and a toggle on each department. Positions whose account number in that year's book matches no office
-     on the 2027 organizational chart are shown on their own row, so the total is every position in the schedules. */
+     on the current organizational chart are shown on their own row, so the total is every position in the schedules. */
   function homeStaffHTML() {
     staffPts = new Map(); staffPies = [];
     if (!ST || !has('staffing') || S.k === 'revenue') return '';
@@ -2062,11 +2062,11 @@
     const where = S.f ? ` in the ${esc(fn(S.f))}` : '';
     return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
       <h3 class="wc-h3">Budgeted positions${where}</h3>
-      <p class="panel-note">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Departments follow the 2027 organizational chart in every year. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). The totals are this site's sums of the schedules' lines.</p>
+      <p class="panel-note">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Departments follow the ${CFG.org_as_of} organizational chart in every year. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). The totals are this site's sums of the schedules' lines.</p>
       ${staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart')}
       ${rows.length > 1 ? '<p class="hint li-hint">Select a department\'s name to see its positions year by year.</p>' : ''}
       ${table}
-      ${off.size ? '<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the 2027 organizational chart.</p>' : ''}
+      ${off.size ? `<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the ${CFG.org_as_of} organizational chart.</p>` : ''}
       <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p></section>`;
   }
 
@@ -2444,7 +2444,7 @@
   function aboutHTML(question, entries, extra = '') {
     if (!entries.length && !extra) return '';
     const body = entries.map((e) => `<div class="org-entry">${e.h ? `<h2 class="org-h">${esc(e.h)}</h2>` : ''}${descBody(e.t)}
-        <a class="org-src" href="${esc(descHref(e.p))}" target="_blank" rel="noopener" aria-label="${esc(e.h || question.replace(/\?$/, ''))}: open in the city's 2027 organization descriptions (PDF)" title="Open in the city's 2027 organization descriptions">Source document ↗</a></div>`).join('');
+        <a class="org-src" href="${esc(descHref(e.p))}" target="_blank" rel="noopener" aria-label="${esc(e.h || question.replace(/\?$/, ''))}: open in the city's ${CFG.org_as_of} organization descriptions (PDF)" title="Open in the city's ${CFG.org_as_of} organization descriptions">Source document ↗</a></div>`).join('');
     return `<details class="org-about"${aboutOpen ? ' open' : ''}><summary>${esc(question)}</summary><div class="org-about-body">${extra}${body}</div></details>`;
   }
   /* Old bureau links named a fund and a printed budget group ("general-fund--accounting-expense").
@@ -2527,7 +2527,7 @@
     let about;
     if (unit.kind === 'department-wide') {
       const groupsShown = [...new Set([...selRows, ...cmpRows].map((r) => bureauName(r.bureau)))].sort();
-      about = aboutHTML('What is this?', [], `<p>These budget lines are not a bureau on the city's 2027 org chart. They are budget groups the ${esc(O.departments[di].name)} department manages${groupsShown.length ? `, printed in the budget book as: ${esc(groupsShown.join('; '))}` : ''}.</p>`);
+      about = aboutHTML('What is this?', [], `<p>These budget lines are not a bureau on the city's ${CFG.org_as_of} org chart. They are budget groups the ${esc(O.departments[di].name)} department manages${groupsShown.length ? `, printed in the budget book as: ${esc(groupsShown.join('; '))}` : ''}.</p>`);
     } else {
       const q = /^Bureau\b/.test(unit.name) ? 'What does this bureau do?' : /^Office\b/.test(unit.name) ? 'What does this office do?' : `What does ${unit.name} do?`;
       about = aboutHTML(q, unit.desc);
@@ -2582,8 +2582,8 @@
   /* Positions for a pair changes.json doesn't hold: positions.json (scripts/changes.py build_positions) has the same
      positions block for every pair of position schedules. It is fetched the first time What changed is drawn (never on
      the other pages), then the page is drawn again. seriesSchedule(k): the newest year's figure uses its own column of
-     the newest book's schedule ("2027|revised"); any other year's figure (Actual, Amended, Projected…) that year's
-     book's schedule ("2025"). pairPositions() returns { positions } or a one-line { posNote }, or { posLoading }. */
+   * the newest book's schedule ("<newest year>|revised"); any other year's figure (Actual, Amended, Projected…) that year's
+   * book's schedule ("<year>"). pairPositions() returns { positions } or a one-line { posNote }, or { posLoading }. */
   let POS; // undefined: not asked for yet; 'loading'; null: none for this entity (or it failed); else positions.json
   const seriesSchedule = (k) => { const { y } = parseKey(k); return y === D.newest_year ? k : String(y); };
   function loadPositions() {
@@ -2711,7 +2711,7 @@
   const revisionCmp = () => (CH ? CH.comparisons[`${D.newest_year}|revised~${D.newest_year}|proposed`] || null : null);
   const kindOf = (k) => parseKey(k).m;
   const crossYear = (c) => parseKey(c.from).y !== parseKey(c.to).y;
-  const bud = (k) => (kindOf(k) === 'budget' ? `${parseKey(k).y} budget` : `${seriesLabel(k)} budget`); // "2026 budget" (a plain Budget figure is already called Budget)
+  const bud = (k) => (kindOf(k) === 'budget' ? `${parseKey(k).y} budget` : `${seriesLabel(k)} budget`); // "<year> budget" (a plain Budget figure is already called Budget)
   const labelIsBudget = (k) => /budget$/i.test(seriesLabel(k)); // the series' own label already ends in "budget"
   function fromPhrase(c, spend = true) {
     const { y, m } = parseKey(c.from);
@@ -3013,7 +3013,7 @@
       const pg = (i) => { const ps = rows.map((r) => r[i]).filter((x) => x != null); return ps.length ? Math.min(...ps) : null; };
       const n = (v, doc, page) => (page != null ? srcDoc(fmtN(v), doc, page) : fmtN(v));
       const lbl = (l) => esc(l.replace(/ budget book's position schedule$/, ' budget book').replace(/ position schedule$/, ''));
-      const schedName = (l) => (/ budget book's position schedule$/.test(l) ? lbl(l) : `${lbl(l)} schedule`); // "2025 budget book", "2027 Revised schedule"
+      const schedName = (l) => (/ budget book's position schedule$/.test(l) ? lbl(l) : `${lbl(l)} schedule`); // "<year> budget book", "<year> Revised schedule"
       const count = (cls) => { const x = T?.[cls]; return x ? `${n(x.t, P.to_doc, pg(8))} in the ${schedName(P.to_label)}, against ${n(x.f, P.from_doc, pg(7))} in the ${lbl(P.from_label)}` : ''; };
       const main = posClass(P), mv = movedPositions(P, main, fund);
       const moved = [mv.into && `${fmtN(mv.into)} moved in from other funds with their work`, mv.out && `${fmtN(mv.out)} moved out to other funds`].filter(Boolean);
@@ -3879,7 +3879,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   /* ---------- What would you pay? (/<route>/tax) ----------
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
-     next year (`next_year`) under the newest budget's latest figure (2027 Revised; the Proposal is not shown), from web/data/tax_rates.json
+   * next year (`next_year`) under the newest budget's latest figure (the newest year's Revised; the Proposal is not shown), from web/data/tax_rates.json
      (data/tax_rates.csv and the budget's tax changes in data/policy_notes.csv, via scripts/tax_rates.py). A tax with no
      rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Your taxes", in place
    * of the Reserve Fund, which stays in every Fund list), and linked from the property and earned income tax notes on
