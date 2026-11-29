@@ -16,6 +16,16 @@
 #   known         the reviewed notes on the source books
 #   data          the files the site publishes
 #   contact       the email address, when the site has one
+#
+# layout names the sections in the order they appear: `columns` is the two-column block at the top
+# (a list of columns, each a list of section keys), `after` the full-width sections below it. A key
+# whose data the government lacks renders as nothing.
+
+layout:
+  columns:
+    - [sources, projections, reserve, books]
+    - [departments, validation, totals, income, known, data, contact]
+  after: []
 
 text:
   sources: |
@@ -59,7 +69,7 @@ text:
 
   departments: |
     <h2 class="about-h">Departments and bureaus</h2>
-    <p>Departments and bureaus follow {0} <a href="{1}" target="_blank" rel="noopener">{2}</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from {0} <a href="{3}" target="_blank" rel="noopener">{4}</a>.</p>
+    <p>Departments and bureaus follow {0} <a href="{1}" target="_blank" rel="noopener">{4} organizational chart</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from {0} <a href="{3}" target="_blank" rel="noopener">{4} organization descriptions</a>.</p>
 
   validation: |
     <h2 class="about-h">Validation</h2>

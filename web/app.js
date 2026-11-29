@@ -817,7 +817,7 @@
       const now = D.context && y === D.context.year ? ctxFact(`millage_${y}`) : null, was = now ? ctxFact(`millage_${y - 1}`) : null;
       if (now && was) {
         const mills = (n) => `${n.toFixed(3)} mills`;
-        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${y - 1} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML('county', 'real_estate')}`,
+        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${y - 1} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML(CFG.route, 'real_estate')}`,
           { from: was.v, to: now.v, unit: 'mills' }]);
       }
       return out;
@@ -826,7 +826,7 @@
     for (const it of [...new Set(ps.map((x) => x.item))]) {
       const x = ps.find((q) => q.item === it);
       const at = (t) => (x.d != null ? srcDoc(t, x.d, x.p) : t);
-      const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML('city', null, x.account);
+      const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML(CFG.route, null, x.account);
       if (x.rate_to != null) {
         const r = (n) => `${n.toFixed(2)}${x.unit}`;
         out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
@@ -3054,7 +3054,7 @@
         traj = `<p class="wc-traj">${esc(rows(base?.k || fromK).find((r) => r.code === code)?.name || code)}: ${pts.map((x, i) => `${esc(seriesLabel(x.k))} ${src(money(x.v), x.k, x.d, x.p)}${i && base ? ` <span class="muted">(${fmtPct(((x.v - base.v) / base.v) * 100, true)} vs. ${esc(seriesLabel(base.k))})</span>` : ''}`).join(' → ')}</p>`;
       }
       const li = ns.map((p) => `<li><span class="wc-fig">${esc(LABEL[p.figure] || p.figure)}:</span> ${esc(p.text)} <span class="wc-srcnote">${p.d != null ? srcDoc('Budget book', p.d, p.p) : /^user-provided/i.test(p.source) ? 'From the city\'s proposal; not printed in the budget book.' : `Source: ${esc(p.source)}`}</span></li>`).join('');
-      return `<div class="wc-policy"><h3>${esc(it)}</h3>${traj}<ul>${li}</ul>${code ? taxLinkHTML('city', null, code, 'p') : ''}</div>`;
+      return `<div class="wc-policy"><h3>${esc(it)}</h3>${traj}<ul>${li}</ul>${code ? taxLinkHTML(CFG.route, null, code, 'p') : ''}</div>`;
     }).join('');
     return `<div class="wc-policies"><p class="wc-note">Tax rates are not printed in the budget tables. These notes say what the proposal and the revision did to them, next to the revenue line each one affects.</p>${blocks}</div>`;
   }
@@ -3654,103 +3654,85 @@
      "the city" / "the City's" for the City, "the County" / "the County's" for the County). */
   const selfWord = (k, cap) => { const w = V(k); return esc(cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); };
   const selfRef = (cap) => selfWord('self_reference', cap), selfPos = (cap) => selfWord('self_possessive', cap);
-  function renderAboutCounty() {
-    const A = D.actuals, ac = CFG.adopted, pdf = (rel) => `${CFG.pdf_path}${rel.split('/').map(encodeURIComponent).join('/')}`;
-    const RS = D.reserve?.sources || [];
-    const prime = esc(fn(CFG.primary_fund)), primePos = `${prime}'s`;
-    const nameOf = Object.fromEntries([...D.books.map((b) => [b.doc, `${b.year} Budget Book`]), ...A.sources.map((x) => [x.file, `${x.year} audited annual report`]), ...RS.map((x) => [x.file, x.resolution])]);
-    const resols = RS.map((x) => `<li><a href="${pdf(`Resolutions/${x.file}`)}" target="_blank" rel="noopener">${esc(x.resolution)}</a> (<a href="${pdf(`Resolutions/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County page</a>): the ${x.budget_year} budget.</li>`).join('');
-    const books = D.books.filter((b) => b.used).map((b) => `<li><a href="${pdf(b.doc)}" target="_blank" rel="noopener">${esc(nameOf[b.doc])}</a> (<a href="${pdf(b.doc)}" download>download PDF</a>): supplies ${b.figures.map((y) => `${y} Budget`).join(' and ')}.</li>`).join('');
-    const acfrs = A.sources.map((x) => `<li><a href="${pdf(`ACFR/${x.file}`)}" target="_blank" rel="noopener">${esc(nameOf[x.file])}</a> (<a href="${pdf(`ACFR/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County archive page</a>).</li>`).join('');
-    const shownIssues = D.known_issues.filter((i) => !noOriginal(i.note)), nOrig = D.known_issues.length - shownIssues.length;
-    const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(cleanNote(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
-    const groups = O.departments.map((g) => `${esc(g.name)} (${g.letter})`).join(', ');
-    const fundList = CFG.fund_names.filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
-    const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
-    const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
-    const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${y}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-    const PR = D.context?.presentation;
-    const ctxRes = RS.find((x) => x.budget_year === D.context.year);
-    const merges = (CH?.account_changes || []).map((m) => `<li>${esc(m.from.join(' and '))} → ${esc(m.to)} ${esc(m.to_name)}: ${esc(m.evidence)}</li>`).join('');
-    const ctx = PR ? AT('context', [D.context.year, pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
-      A.years[A.years.length - 1], selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]) : '';
-    $('about-body').innerHTML = `
-      <div class="about-grid">
-        <div class="about-col">
-          ${AT('sources', [esc(CFG.possessive), D.newest_year, ac ? `, ${esc(ac.text)}` : '',
-            years().filter((y) => y < D.newest_year).sort((a, b) => a - b).join(', '), books])}
-        </div>
-        <div class="about-col">
-          ${AT('actuals', [eh('terms'), A.years[0], A.years[A.years.length - 1], selfPos(),
-            D.actuals_note.map((t) => cleanNote(t)).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join(''), acfrs])}
-          ${ctx}
-        </div>
-      </div>
-      ${AT('departments', [selfPos(), pdf(O.chart_doc), D.newest_year, groups, selfRef(true)])}
-      ${O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
-        D.context?.year || D.newest_year, O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''}
-      ${AT('funds', [selfPos(true), selfPos(), fundList])}
-      ${D.reserve ? AT('balance', [esc(D.reserve.name), primePos, esc(V('governing_body')), selfRef(), selfPos(), selfPos(true), resols, prime])
-        : AT('balance_absent', [prime, selfPos(true), selfPos()])}
-      ${gbTable}
-      ${AT('validation', [D.conflict_count])}
-      ${AT('merges', [selfRef(), merges || '<li>None recorded.</li>'])}
-      ${AT('totals', [selfRef(), GAP_SIGN])}
-      ${AT('income', [ownFunds(), termHref('term-income')])}
-      ${AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>'])}
-      ${AT('data', [CFG.data_path, D.newest_year, CFG.repository])}
-      ${CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''}`;
-    groupAbout();
-  }
+  /* The About page: one body for every government. The sections shown, and their order, are the government's own
+     `layout` in content/about.yaml (manifest `about.layout`); each section's words are its `text`. A section's slot
+     values come from the data, and a section whose data the government lacks renders as nothing. */
   function renderAbout() {
-    if (isCounty()) { renderAboutCounty(); return; }
-    const used = D.books.filter((b) => b.used);
+    const A = D.actuals, ac = CFG.adopted, P = D.projection, pdf = (rel) => `${CFG.pdf_path}${rel.split('/').map(encodeURIComponent).join('/')}`;
+    const RS = D.reserve?.sources || [];
+    const prime = esc(fn(CFG.primary_fund)), primePos = `${prime}'s`, resv = esc(CFG.reserve_name || '');
     const yrsOf = (m) => Object.values(D.series).filter((x) => x.measure === m).map((x) => x.year).sort((a, b) => a - b);
     const actualYears = yrsOf('actual'), projYears = yrsOf('projected'), am = yrsOf('amended'), ad = yrsOf('adopted');
-    const P = D.projection;
-    const prime = esc(fn(CFG.primary_fund)), resv = esc(CFG.reserve_name || '');
     const figs = (b) => Object.values(D.series).filter((s) => s.year + D.rule[s.measure].book_offset === b.year && D.docs[Array.isArray(s.doc) ? s.doc[0] : s.doc] === b.doc)
       .sort((a, c) => a.year - c.year || PICK_ORDER.indexOf(c.measure) - PICK_ORDER.indexOf(a.measure)).map((s) => `${s.year} ${LABEL[s.measure].toLowerCase()}`);
-    const bookName = (b) => `${b.year} ${/revised|proposed/i.test(b.doc) ? 'Revised Proposed Budget' : 'Adopted Budget'}`;
-    const nameOf = Object.fromEntries(D.books.map((b) => [b.doc, bookName(b)]));
-    const books = used.map((b) => {
-      const f = figs(b), href = `${CFG.pdf_path}${encodeURIComponent(b.doc)}`;
-      return `<li><a href="${href}" target="_blank" rel="noopener">${esc(bookName(b))}</a> (<a href="${href}" download>download PDF</a>): ${f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule'}.</li>`;
+    // A book that lists the years it supplies (`figures`) is named and described by those; one that does not is described from the series.
+    const bookName = (b) => (b.figures ? `${b.year} Budget Book` : `${b.year} ${/revised|proposed/i.test(b.doc) ? 'Revised Proposed Budget' : 'Adopted Budget'}`);
+    const nameOf = Object.fromEntries([...D.books.map((b) => [b.doc, bookName(b)]), ...(A?.sources || []).map((x) => [x.file, `${x.year} audited annual report`]), ...RS.map((x) => [x.file, x.resolution])]);
+    const books = D.books.filter((b) => b.used).map((b) => {
+      const f = b.figures ? [] : figs(b);
+      const supplies = b.figures ? `supplies ${b.figures.map((y) => `${y} Budget`).join(' and ')}` : (f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule');
+      return `<li><a href="${pdf(b.doc)}" target="_blank" rel="noopener">${esc(nameOf[b.doc])}</a> (<a href="${pdf(b.doc)}" download>download PDF</a>): ${supplies}.</li>`;
     }).join('');
     const projBookLi = P ? (() => {
       const href = `${CFG.pdf_path}${encodeURIComponent(D.docs[P.doc])}`;
       return `<li><a href="${href}" target="_blank" rel="noopener">${esc(P.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${P.years.map((y) => `${y} projection`).join(', ')}.</li>`;
     })() : '';
-    const issues = D.known_issues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(scrubPages(i.note))}</li>`).join('');
     const cal = calB();
+    const resols = RS.map((x) => `<li><a href="${pdf(`Resolutions/${x.file}`)}" target="_blank" rel="noopener">${esc(x.resolution)}</a> (<a href="${pdf(`Resolutions/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County page</a>): the ${x.budget_year} budget.</li>`).join('');
+    const acfrs = (A?.sources || []).map((x) => `<li><a href="${pdf(`ACFR/${x.file}`)}" target="_blank" rel="noopener">${esc(nameOf[x.file])}</a> (<a href="${pdf(`ACFR/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County archive page</a>).</li>`).join('');
+    // Notes that quote the audited reports (a government with `actuals`) are cleaned of page numbers and file names, and the ones about the audit's own "original" column are counted rather than listed; other notes only lose their page numbers.
+    const tidy = A ? cleanNote : scrubPages;
+    const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
+    const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
+    const groups = (O.departments || []).map((g) => `${esc(g.name)} (${g.letter})`).join(', ');
+    const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
+    const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
+    const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
+    const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${y}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const PR = D.context?.presentation;
+    const merges = (CH?.account_changes || []).map((m) => `<li>${esc(m.from.join(' and '))} → ${esc(m.to)} ${esc(m.to_name)}: ${esc(m.evidence)}</li>`).join('');
+    const part = {
+      sources: () => AT('sources', [esc(CFG.possessive), `${actualYears[0]}–${actualYears[actualYears.length - 1]}`,
+        projYears.length ? AT('sources_projected', [projYears.join(', '), selfPos(), projYears.length > 1 ? 'these years is' : 'this year is']) : '',
+        D.newest_year,
+        projectionYears().length ? AT('sources_projection', [projectionYears().join(' and '), selfPos(), P.after_year, srcDoc(esc(projBook()), P.doc, 1), D.newest_year]) : '',
+        am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : '',
+        ac ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).join(', '), books]),
+      projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.join(' and '),
+        (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, D.newest_year]) : ''),
+      reserve: () => (D.reserve ? AT('reserve', [resv, prime]) : ''),
+      books: () => AT('books', [books, projBookLi, eh('terms'),
+        cal ? AT('calendar_note', [eh('budget-calendar'), esc(cal.title), selfPos(), esc((cal.documents || {}).charter?.title || '')]) : '']),
+      actuals: () => (A ? AT('actuals', [eh('terms'), A.years[0], A.years[A.years.length - 1], selfPos(),
+        D.actuals_note.map((t) => cleanNote(t)).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join(''), acfrs]) : ''),
+      context: () => {
+        if (!PR) return '';
+        const ctxRes = RS.find((x) => x.budget_year === D.context.year);
+        return AT('context', [D.context.year, pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
+          A.years[A.years.length - 1], selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
+      },
+      departments: () => AT('departments', [selfPos(), pdf(O.chart_doc), D.newest_year, O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
+      elected: () => (O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
+        D.context?.year || D.newest_year, O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
+      funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),
+      balance: () => (D.reserve ? AT('balance', [esc(D.reserve.name), primePos, esc(V('governing_body')), selfRef(), selfPos(), selfPos(true), resols, prime])
+        : AT('balance_absent', [prime, selfPos(true), selfPos()])),
+      balance_table: () => gbTable,
+      validation: () => AT('validation', [D.conflict_count]),
+      merges: () => AT('merges', [selfRef(), merges || '<li>None recorded.</li>']),
+      totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
+      income: () => AT('income', [ownFunds(), termHref('term-income')]),
+      known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
+      data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', D.newest_year, CFG.repository]),
+      contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),
+    };
+    const L = CFG.about?.layout || { columns: [], after: [] }, show = (k) => (part[k] ? part[k]() : '');
     $('about-body').innerHTML = `
       <div class="about-grid">
-        <div class="about-col">
-          ${AT('sources', [esc(CFG.possessive), `${actualYears[0]}–${actualYears[actualYears.length - 1]}`,
-            projYears.length ? AT('sources_projected', [projYears.join(', '), selfPos(), projYears.length > 1 ? 'these years is' : 'this year is']) : '',
-            D.newest_year,
-            projectionYears().length ? AT('sources_projection', [projectionYears().join(' and '), selfPos(), P.after_year, srcDoc(esc(projBook()), P.doc, 1), D.newest_year]) : '',
-            am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : ''])}
-          ${P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.join(' and '),
-            (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, D.newest_year]) : ''}
-          ${D.reserve ? AT('reserve', [resv, prime]) : ''}
-          ${(() => {
-            const href = (rel) => `${CFG.pdf_path}${encodeURIComponent(rel)}`;
-            return AT('books', [books, projBookLi, eh('terms'),
-              cal ? AT('calendar_note', [eh('budget-calendar'), esc(cal.title), selfPos(), esc((cal.documents || {}).charter?.title || '')]) : '']);
-          })()}
-        </div>
-        <div class="about-col">
-          ${AT('departments', [selfPos(), `${CFG.pdf_path}${encodeURIComponent(O.chart_doc)}`, `${CFG.org_as_of} organizational chart`,
-            `${CFG.pdf_path}${encodeURIComponent(O.desc_doc)}`, `${CFG.org_as_of} organization descriptions`])}
-          ${AT('validation', [D.conflict_count])}
-          ${AT('totals', [selfRef(), selfPos(), GAP_SIGN])}
-          ${AT('income', [ownFunds(), termHref('term-income')])}
-          ${AT('known', [selfPos(), D.known_issues.length, issues || '<li>None recorded.</li>'])}
-          ${AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', D.newest_year, CFG.repository])}
-          ${CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''}
-        </div>
-      </div>`;
+${L.columns.map((keys) => `        <div class="about-col">
+          ${keys.map(show).join('\n          ')}
+        </div>`).join('\n')}
+      </div>${(L.after || []).map((k) => `\n      ${show(k)}`).join('')}`;
     groupAbout();
   }
 
@@ -3892,10 +3874,12 @@
   const TX = { who: null, av: {}, inc: '' };
   const taxYears = () => ({ now: BASE.site.tax_estimate?.this_year, next: BASE.site.tax_estimate?.next_year });
   const taxRow = (gov, tax, year) => (TAXR?.rates || []).find((r) => r.gov === gov && r.tax === tax && r.year === year) || null;
+  // The governments (their route ids, in the manifest's order) that have a rate row matching `pred` in the tax data.
+  const taxRateGovs = (pred = () => true) => govIds().map((id) => GOV(id).route).filter((g) => (TAXR?.rates || []).some((r) => r.gov === g && pred(r)));
   const taxKinds = (gov) => [...new Set((TAXR?.rates || []).filter((r) => r.gov === gov).map((r) => r.tax))].sort((x, y) => (x === 'real_estate' ? -1 : y === 'real_estate' ? 1 : 0));
   // Next year's column for the governments shown: the newest budget's latest figure (the City's 2027 Revised; the
   // Proposal is not shown), or one "next year" column (the County alone: the City's budget does not apply to it).
-  function taxNextCols(govs = ['city', 'county']) {
+  function taxNextCols(govs = taxRateGovs((r) => r.year === taxYears().next)) {
     const { next } = taxYears();
     const steps = (TAXR?.rates || []).filter((x) => x.year === next && govs.includes(x.gov) && x.steps?.length).map((x) => x.steps[x.steps.length - 1]);
     const last = steps.reduce((m, s) => (!m || ['proposed', 'revised'].indexOf(s.figure) > ['proposed', 'revised'].indexOf(m.figure) ? s : m), null);
@@ -3933,7 +3917,7 @@
   // reassessed value, next year), with the governments that use it.
   function taxValueYears() {
     const { now, next } = taxYears(), ys = new Map();
-    for (const g of ['city', 'county']) for (const y of [now, next]) {
+    for (const g of taxRateGovs((r) => r.tax === 'real_estate')) for (const y of [now, next]) {
       const r = taxRow(g, 'real_estate', y);
       if (r && !(ys.get(r.assessed_year) || []).includes(g)) ys.set(r.assessed_year, [...(ys.get(r.assessed_year) || []), g]);
     }
@@ -3954,8 +3938,9 @@
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
       R && y >= R ? 'The new value on your reassessment notice.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
-    const eitNow = taxRow('city', 'earned_income', now);
-    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, ['city']) : '';
+    // The earned income tax belongs to the government whose rates include one for this year (the field's note below words it for the City: slice B).
+    const eitGov = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now)[0], eitNow = eitGov ? taxRow(eitGov, 'earned_income', now) : null;
+    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, [eitGov]) : '';
     const html = `${head}
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
@@ -4138,10 +4123,11 @@
     foot.push(totRow(gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
     // Notes: why the City's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
-    const cNow = G.city ? taxRow('city', 'real_estate', now) : null, cNext = G.city ? taxRow('city', 'real_estate', next) : null;
+    const reval = R ? gs.map((g) => [taxRow(g, 'real_estate', now), taxRow(g, 'real_estate', next)]).find(([a, b]) => a && b && b.assessed_year >= R && a.assessed_year < R) : null;
+    const [cNow, cNext] = reval || [null, null];
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
-    if (R && cNow && cNext && cNext.assessed_year >= R && cNow.assessed_year < R) notes.push(`<strong>Why the City's property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the City's rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+    if (cNow && cNext) notes.push(`<strong>Why the City's property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the City's rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
     const calc = M.lines.map((L) => L.rx).find((x) => x?.calculated);
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the City's budget described. The budget book does not print it.`);
     const unprinted = [];

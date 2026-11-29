@@ -74,7 +74,7 @@ The words on the pages that are not built from the data. Each is YAML with a sch
 
 | File | Holds | Read by |
 |---|---|---|
-| `content/about.yaml` | The About page, section by section (`text:`), with `{0}`, `{1}` … filled from the data: the book lists, counts, fund and department names, links. A section with no data for that government is left out. | `renderAbout()` / `renderAboutCounty()` in `web/app.js`, through `AT(key, values)` |
+| `content/about.yaml` | The About page, section by section (`text:`), with `{0}`, `{1}` … filled from the data: the book lists, counts, fund and department names, links. A section with no data for that government is left out. | `renderAbout()` in `web/app.js`, through `AT(key, values)`; the sections and their order come from the `layout:` key of the same file |
 | `content/calendar.yaml` | The budget calendar page: `documents` (the PDFs, with the page printing each section), `steps` (the timeline), `sections` (the panels, written with `[[8.05(e)]]` citations and `{{timeline}}`, `{{limit_test}}`, `{{projections_note}}`, `{{old_link:…}}` slots) | `calendarPage()`, `calTimeline()`, `cite()` |
 | `content/terms.yaml` | Funds and terms: the figure words, the balance words, and what is not shown | `termsPage()` |
 | `content/rules/tax_limit.yaml` | The tax limit rule and the worked example | `calLimitTest()`, the tax pages |
@@ -102,7 +102,7 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 | Theme button | `id="theme-toggle"` ([L56](../web/index.html#L56)) | moon icon and "Dark" while light; sun and "Light" while dark | Label and title set by `applyTheme()`. |
 | Loading text | `Loading budget…` ([L62](../web/index.html#L62)) | "Loading budget…" | Shown until the data arrives. |
 | View announcement | `id="view-status"` ([L63](../web/index.html#L63)) | empty; `aria-live="polite"`, visually hidden | After a control changes, `announceView()` writes one sentence here ("Showing 2027 Revised compared with 2026 Projected, General Fund, spending."); cleared when you open another page. |
-| About heading | `id="about-title"` ([L66](../web/index.html#L66)) | "About the data" | The body is written by `renderAbout()` / `renderAboutCounty()`. |
+| About heading | `id="about-title"` ([L66](../web/index.html#L66)) | "About the data" | The body is written by `renderAbout()`. |
 | Footer | `id="site-footer"` ([L71](../web/index.html#L71)) | three spans: `footer-text`, `generated`, `footer-contact` | Filled from `footer`, the data's build date and `contact_email`. |
 | Chart library | `Chart.js/4.4.1` ([L77](../web/index.html#L77)) | Chart.js 4.4.1 from cdnjs, with an `integrity` hash | A new version needs its new hash. |
 
@@ -415,7 +415,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | What you see | Where |
 |---|---|
 | City About (Sources, Projections, Reserve Fund, Departments and bureaus, Validation, Printed and calculated totals, Known problems, Get the data, Contact) | `renderAbout()` ([L3705](../web/app.js#L3705)); the words are `governments/<id>/content/about.yaml` |
-| County About (Context facts, Sources, Actual figures, Departments and funds, How the County is run, General Fund balance, Validation, Merged accounts, …) | `renderAboutCounty()` ([L3657](../web/app.js#L3657)); the words are `governments/<id>/content/about.yaml` |
+| County About (Context facts, Sources, Actual figures, Departments and funds, How the County is run, General Fund balance, Validation, Merged accounts, …) | `renderAbout()` (the County's list is its `layout:` in about.yaml); the words are `governments/<id>/content/about.yaml` |
 | Funds and terms | `termsPage()` ([L3796](../web/app.js#L3796)), `FUND_INFO` |
 | How the City budget is made | `calendarPage()`, `calTimeline()` (see the section above); the words are `governments/lancaster-city/content/calendar.yaml` |
 

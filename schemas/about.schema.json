@@ -7,6 +7,35 @@
   "text"
  ],
  "properties": {
+  "layout": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "columns"
+   ],
+   "description": "Which sections the page shows and in what order: `columns` is the two-column block at the top, `after` the full-width sections below it. Each entry is a section key.",
+   "properties": {
+    "columns": {
+     "type": "array",
+     "description": "The columns, left to right; each is a list of section keys.",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     }
+    },
+    "after": {
+     "type": "array",
+     "description": "Full-width section keys under the columns, in order.",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     }
+    }
+   }
+  },
   "text": {
    "type": "object",
    "minProperties": 1,
@@ -20,5 +49,5 @@
    }
   }
  },
- "$comment": "Sections app.js knows: sources, sources_projected, sources_projection, sources_budget_figure, projections, reserve, books, calendar_note, departments, validation, totals, income, known, data, contact."
+ "$comment": "Sections app.js knows: sources, sources_projected, sources_projection, sources_budget_figure, projections, reserve, books, calendar_note, actuals, context, departments, elected, funds, balance, balance_absent, balance_table (layout only), validation, merges, totals, income, known, data, contact."
 }

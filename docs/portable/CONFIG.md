@@ -338,6 +338,9 @@ Schema: `schemas/about.schema.json`. Edited by: whoever writes the government's 
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
+| `layout` | group of fields | no | Which sections the page shows and in what order: `columns` is the two-column block at the top, `after` the full-width sections below it. Each entry is a section key. |  |
+| `layout.columns` | list of list of text | yes | The columns, left to right; each is a list of section keys. |  |
+| `layout.after` | list of text | no | Full-width section keys under the columns, in order. |  |
 | `text` | map of name → text | yes | The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
