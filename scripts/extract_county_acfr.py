@@ -318,10 +318,10 @@ def tieouts(rows, cfg, add, gov):
         brev = sum(book[(f, "revenue")] for f in sched["book_funds"])
         bexp = sum(book[(f, "expense")] for f in sched["book_funds"])
         f = sched["fund"]
-        if f == "General Fund":
-            add("ACFR original vs book", f, f"{fy} General Fund original revenue vs {doc}", "original",
+        if f == gov.primary_fund:
+            add("ACFR original vs book", f, f"{fy} {f} original revenue vs {doc}", "original",
                 rev, round(brev), page)
-            add("ACFR original vs book", f, f"{fy} General Fund original expenditure + transfers out vs {doc}", "original",
+            add("ACFR original vs book", f, f"{fy} {f} original expenditure + transfers out vs {doc}", "original",
                 exp + tout, round(bexp), page)
         else:
             add("ACFR original vs book", f, f"{fy} {f} original revenue + transfers in vs {doc}", "original",
@@ -412,7 +412,8 @@ def write_csv(path, columns, rows):
 
 
 def run(cfg, known, gov):
-    pdf_path = gov.pdf(cfg["source_doc"])
+    pdf_path = gov.source_path(cfg["source_doc"])
+    primary = gov.primary_fund
     checks = []
 
     def add(check, fund, label, column, printed, computed, page):
@@ -431,7 +432,7 @@ def run(cfg, known, gov):
             srows, below = parse_schedule(page, sched, cfg)
             rows.extend(srows)
             extra = schedule_checks(srows, below, add)
-            if sched["fund"] == "General Fund":
+            if sched["fund"] == primary:
                 gf_mod = extra["modified_accrual"]
         gp = cfg["gaap_statement_page"]
         gaap_out = gaap_transfers_out(pdf.pages[gp - 1])
@@ -439,13 +440,13 @@ def run(cfg, known, gov):
         gaap = fund_balance_table(pdf.pages[t3 - 1], cfg)
     fy = cfg["fiscal_year"]
     gf_t3 = next(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] == "Total general fund")
-    add("Table 3 vs General Fund schedule", "General Fund", f"{fy} Total general fund (Table 3) vs schedule modified accrual balance",
+    add(f"Table 3 vs {primary} schedule", primary, f"{fy} Total general fund (Table 3) vs schedule modified accrual balance",
         "actual", gf_t3, gf_mod, t3)
     # Transfers are the same on both bases (2025 Notes to RSI): the schedule's actual must equal the statement's.
-    sched_out = next(v(r, "actual") for r in rows if r["fund"] == "General Fund" and r["line"] == "Transfers out")
-    gf_page = next(s["page"] for s in cfg["schedules"] if s["fund"] == "General Fund")
-    add("schedule vs governmental funds statement", "General Fund",
-        f"{fy} General Fund Transfers out actual vs governmental funds statement p{gp}", "actual", sched_out, gaap_out, gf_page)
+    sched_out = next(v(r, "actual") for r in rows if r["fund"] == primary and r["line"] == "Transfers out")
+    gf_page = next(s["page"] for s in cfg["schedules"] if s["fund"] == primary)
+    add("schedule vs governmental funds statement", primary,
+        f"{fy} {primary} Transfers out actual vs governmental funds statement p{gp}", "actual", sched_out, gaap_out, gf_page)
     tieouts(rows, cfg, add, gov)
     gov.processed.mkdir(parents=True, exist_ok=True)
     write_csv(gov.processed / f"actuals_acfr_{fy}.csv", COLUMNS, rows)

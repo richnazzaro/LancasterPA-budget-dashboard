@@ -520,7 +520,7 @@ class Gov:
             out[y] = cfg
         return dict(sorted(out.items()))
 
-    def pdf(self, doc: str) -> Path:
+    def source_path(self, doc: str) -> Path:
         """Where a source PDF is saved: sources/<folder>/<doc> when its book YAML names a folder, else sources/<doc>,
         else the first file of that name anywhere under sources/ (a document with no book YAML, e.g. a presentation)."""
         cfg = book_config(self.id, doc) if (self.books / f"{Path(doc).stem}.yaml").exists() else None

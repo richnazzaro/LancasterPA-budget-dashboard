@@ -792,8 +792,8 @@
   // Label under a draw line: which part it is, where its amount matches one.
   function drawLineLabel(k, v) {
     const P = drawParts(k, reserveDraw(k, D.funds.indexOf(DEFAULT_FUND))?.v);
-    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from savings: ${dcSource()} (Fund Balance Projection)`;
-    if (P && Math.abs(v - P.res.v) < 0.5) return 'Drawn from savings (Fund Balance Projection)';
+    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from savings: ${dcSource()} (${V('reserve_document')})`;
+    if (P && Math.abs(v - P.res.v) < 0.5) return `Drawn from savings (${V('reserve_document')})`;
     return 'Money drawn from the reserve';
   }
   function drawNote(k) {
@@ -803,7 +803,7 @@
     const dr = reserveDraw(k, gf);
     if (!dr) return '';
     const P = drawParts(k, dr.v);
-    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the Fund Balance Projection shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
+    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the ${esc(V('reserve_document'))} shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
   }
   const ownFunds = () => V('self_possessive', 'its');
   const andList = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -2858,7 +2858,7 @@
     if (dr && S.k !== 'revenue') { // the draw is not income: shown with spending only
       const Pt = drawParts(c.to, vOf(dr.t)), Pf = drawParts(c.from, vOf(dr.f));
       tiles.push([Pt ? 'Drawn from savings' : 'Drawn from the reserve', `<span>${lnk(dr.t, mny(vOf(dr.t)))}</span>`,
-        Pt ? `Of it, ${srcDoc(mny(Pt.dc.v), Pt.dc.d, Pt.dc.p)} from ${dcSource()} (Fund Balance Projection). ${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}${Pf ? ` ${drawDC(Pf, mny)}` : ''}. The budget's ${drawQuoted()} lines.`
+        Pt ? `Of it, ${srcDoc(mny(Pt.dc.v), Pt.dc.d, Pt.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}). ${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}${Pf ? ` ${drawDC(Pf, mny)}` : ''}. The budget's ${drawQuoted()} lines.`
           : `${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}. Money taken from savings; the budget's ${drawQuoted()} line.`]);
     }
     const P = c.positions;
@@ -3071,7 +3071,7 @@
     document.title = pageTitle(`What changed: ${seriesLabel(c.to)} · ${name}`);
     const h1 = `<h1 id="page-h" tabindex="-1">${wcTitle(c)}</h1>`;
     if (!to || !from) {
-      return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">The ${esc(name)} has no Fund Balance Projection figures for ${esc(seriesLabel(to ? c.from : c.to))}, so there is nothing to compare.</p></header>${changesFiltersHTML(c)}` };
+      return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">The ${esc(name)} has no ${esc(V('reserve_document'))} figures for ${esc(seriesLabel(to ? c.from : c.to))}, so there is nothing to compare.</p></header>${changesFiltersHTML(c)}` };
     }
     const te = resEnd(to), fe = resEnd(from), d = te.v - fe.v, p = fe.v ? Math.abs(d / fe.v) * 100 : null;
     const endWord = (e) => (e.measure === 'actual' ? `the city ended ${e.year} with` : e.measure === 'projected' ? `the city expects at the end of ${e.year}` : `the ${esc(resLabel(e))} budget leaves`);
@@ -3096,11 +3096,11 @@
       const lbl = t === 'beginning' ? 'Beginning balance' : t === 'ending' ? 'Ending balance' : resLineLabel(b || a, b ? to : from);
       return `<tr><td>${esc(lbl)}</td>${both ? `<td class="num">${amt(from, a)}</td>` : ''}<td class="num">${amt(to, b)}</td>${both ? `<td class="num">${a && b ? deltaHTML(b.v - a.v, a.v) : '—'}</td>` : ''}</tr>`;
     }).join('');
-    const only = both ? '' : `<p class="wc-note">For ${esc(resLabel(from))} the Fund Balance Projection prints only the closing balance (${srcDoc(money(fe.v), from.doc, fe.p)}), so there are no lines to compare. The table shows the ${esc(resLabel(to))} lines.</p>`;
+    const only = both ? '' : `<p class="wc-note">For ${esc(resLabel(from))} the ${esc(V('reserve_document'))} prints only the closing balance (${srcDoc(money(fe.v), from.doc, fe.p)}), so there are no lines to compare. The table shows the ${esc(resLabel(to))} lines.</p>`;
     const table = `<section class="panel" aria-labelledby="wc-res"><h2 class="total-label" id="wc-res">What moves the balance</h2>${only}
-      <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Fund Balance Projection line</th>${both ? `<th scope="col" class="num">${esc(resLabel(from))}</th>` : ''}<th scope="col" class="num">${esc(resLabel(to))}</th>${both ? '<th scope="col" class="num">Effect on the balance</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
+      <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">${esc(V('reserve_document'))} line</th>${both ? `<th scope="col" class="num">${esc(resLabel(from))}</th>` : ''}<th scope="col" class="num">${esc(resLabel(to))}</th>${both ? '<th scope="col" class="num">Effect on the balance</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
       <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from savings as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
-    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (Fund Balance Projection).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
+    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
     return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">${lede}</p>${badgeHTML(c)}${start}</header>${changesFiltersHTML(c)}${tiles}${table}` };
   }
 

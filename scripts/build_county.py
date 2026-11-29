@@ -100,21 +100,7 @@ MEASURE = "budget"
 REVENUE = "Revenue"  # the category app.js and changes.compare read as income
 ORG = GOV.get("org") or {}   # departments, groups and the org chart page (government.yaml org)
 ACTUAL = "actual"
-ACTUALS_NOTE = [
-    "Actual figures come from the County's audited Annual Comprehensive Financial Report. They are reported by fund, "
-    "revenue source and function, not by department or account line, so they appear next to budget totals and not next "
-    "to line items.",
-    "Actuals are on the County's budgetary (cash-like) basis, and include grant revenue and spending added after the "
-    "budget was adopted (ARPA, ERAP, opioid funds). Actual revenue ran 10-15% above the adopted budget in 2023-2025, "
-    "largely for that reason. Compare actual with the final budget in the ACFR, not only with the adopted budget.",
-    "Behavioral Health, Developmental Services (Intellectual Disabilities) and Early Intervention are reported together.",
-    "2026 has no actuals yet: the 2026 ACFR will be published around mid-2027.",
-    "The budget books count transfers to other funds (the County match) as General Fund expenditure, and count them "
-    "again as revenue of the receiving special funds. The ACFR reports transfers separately from revenue and "
-    "expenditure, so compare a book's total with the actual total plus transfers.",
-    "The budget shown is the County's adopted budget from its budget books. The ACFR's own 'original budget' column is "
-    "not used: for 2023 and 2024 it does not match the adopted budget.",
-]
+ACTUALS_NOTE = (GOV.get("text") or {}).get("actuals_note", [])   # government.yaml text.actuals_note
 
 
 def fund_order() -> list[str]:
@@ -326,8 +312,9 @@ def closing_fund(book: dict, fy: int, department: str, side: str, page: int) -> 
     return max(last, key=lambda f: (last[f], f)) if last else None
 
 
-ACCOUNT_RE = re.compile(r"(General Fund|Other Funds) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
-ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding is at most $5 a cell or $0.50 a line summed
+SECTIONS = "(" + re.escape(GOV.primary_fund) + "|Other Funds)"   # the two sections a book prints: the primary fund and the rest
+ACCOUNT_RE = re.compile(SECTIONS + r" (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
+ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding is at most 5 dollars a cell or 50 cents a line summed
 
 
 def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set) -> list:
@@ -364,15 +351,15 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
                 else:
                     item["account_group"] = am.group(4)
                 continue
-            lm = re.fullmatch(r"(General Fund|Other Funds) (revenue|expense)(?:: (.+))?", r["label"])
+            lm = re.fullmatch(SECTIONS + r" (revenue|expense)(?:: (.+))?", r["label"])
             if lm:
                 item["group"], item["kind"] = lm.group(1), lm.group(2)
                 if lm.group(3):
                     item["department"] = lm.group(3)
                     if lm.group(1) == "Other Funds":  # a department can print a total in each fund it spends from
                         item["dept_fund"] = closing_fund(book, fy, lm.group(3), lm.group(2), int(r["source_page"]))
-                elif lm.group(1) == "General Fund":
-                    item["fund"] = "General Fund"
+                elif lm.group(1) == PRIMARY:
+                    item["fund"] = PRIMARY
         out.extend(items.values())
     return out
 
@@ -388,7 +375,7 @@ def members(item: dict, r: dict) -> bool:
         return r["account"] == item["account"]
     if "account_group" in item:
         return r["account"][:2] == item["account_group"]
-    return True  # a General Fund / Other Funds grand total
+    return True  # a primary fund / Other Funds grand total
 
 
 def flag_printed(printed: list, fig_book: dict, known: list, docs) -> None:
@@ -758,7 +745,7 @@ def report(budget: dict, out: Path) -> None:
         for y in a["years"]:
             figs = [f for f in a["figures"] if f["year"] == y]
             gf = {f["line"]: f["v"] for f in figs if f["fund"] == PRIMARY and f["level"] == "fund_total"}
-            print(f"  {y}|actual  {len(figs):4d} figures  General Fund revenue {gf.get('Total revenues', 0):>14,}  "
+            print(f"  {y}|actual  {len(figs):4d} figures  {PRIMARY} revenue {gf.get('Total revenues', 0):>14,}  "
                   f"expenditure {gf.get('Total expenditures', 0):>14,}  from {budget['docs'][figs[0]['doc']] if figs else '-'}")
     r = budget.get("reserve")
     if r:

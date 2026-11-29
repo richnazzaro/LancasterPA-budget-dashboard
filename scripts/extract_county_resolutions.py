@@ -286,7 +286,7 @@ def book_totals(year, gov):
         with path.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 if (r["check"] == "grand total vs departments" and r["column"] == f"budget_{year}"
-                        and r["label"] in ("General Fund revenue", "General Fund expense")):
+                        and r["label"] in (f"{gov.primary_fund} revenue", f"{gov.primary_fund} expense")):
                     out.append((cfg["source_doc"], int(r["source_page"]),
                                 r["label"].split()[-1], int(float(r["printed"]))))
     return out
@@ -294,7 +294,7 @@ def book_totals(year, gov):
 
 def run(cfg, known, gov):
     doc, page_no, fy = cfg["source_doc"], cfg["page"], cfg["budget_year"]
-    with pdfplumber.open(gov.pdf(doc)) as pdf:
+    with pdfplumber.open(gov.source_path(doc)) as pdf:
         figs = read_page(pdf.pages[page_no - 1])
     rows = [{"budget_year": fy, "resolution": cfg["resolution"], **f, "source_doc": doc, "source_page": page_no}
             for f in figs]
@@ -325,7 +325,7 @@ def run(cfg, known, gov):
 
     for role in ("receipts_total", "fb_start", "resources_total", "exp_total", "fb_end", "uses_total"):
         if not cell.get((role, "general_fund")):
-            raise ValueError(f"{doc}: no General Fund {role} row")
+            raise ValueError(f"{doc}: no {gov.primary_fund} {role} row")
     for c in COLS:
         if cell.get(("tax_total", c)):
             check("tax lines", "Total County Tax Receipts", c, one("tax_total", c), total("tax_line", c))
@@ -349,15 +349,15 @@ def run(cfg, known, gov):
         if r["column"]:
             by_line.setdefault((r["role"], r["line"]), {})[r["column"]] = r["amount"]
     for (role, line), v in by_line.items():
-        check("General Fund + Other Funds = Total", line, "total", v.get("total", 0),
+        check(f"{gov.primary_fund} + Other Funds = Total", line, "total", v.get("total", 0),
               v.get("general_fund", 0) + v.get("other_funds", 0))
     for book, page, side, printed in book_totals(fy, gov):
         role = "receipts_total" if side == "revenue" else "exp_total"
-        label = f"General Fund {side} Grand Total"
+        label = f"{gov.primary_fund} {side} Grand Total"
         check("budget book Grand Total", label, "general_fund", printed, one(role, "general_fund"),
               src_doc=book, src_page=page)
     for cp in cfg.get("copies", []):
-        with pdfplumber.open(gov.pdf(cp["source_doc"])) as pdf:
+        with pdfplumber.open(gov.source_path(cp["source_doc"])) as pdf:
             copy = read_page(pdf.pages[cp["page"] - 1])
         mine = {(f["role"], f["line"], f["column"]): f["amount"] for f in figs if f["role"] != "footnote"}
         theirs = {(f["role"], f["line"], f["column"]): f["amount"] for f in copy if f["role"] != "footnote"}
@@ -399,7 +399,7 @@ def main(argv=None, gov=None):
         unlogged_n += len(unlogged)
         gf = {r["role"]: r["amount"] for r in rows if r["column"] == "general_fund"}
         print(f"{cfgs[fy]['source_doc']} ({fy} budget): {len(rows)} figures, {len(checks)} checks, "
-              f"{len(bad)} over ${TOLERANCE} ({len(bad) - len(unlogged)} in known_issues.csv). General Fund: "
+              f"{len(bad)} over ${TOLERANCE} ({len(bad) - len(unlogged)} in known_issues.csv). {gov.primary_fund}: "
               f"receipts {gf['receipts_total']:,}, expenditures {gf['exp_total']:,}, balance at start "
               f"{gf['fb_start']:,}, remaining {gf['fb_end']:,}")
         for c in bad:

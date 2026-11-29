@@ -13,6 +13,12 @@ vocabulary:
   category: Object               # generic default; confirm from the district's own documents (PLAN.md Phase 5: categories ~ objects)
   line_item: Line item           # generic default; confirm from the district's own documents
   budget_document: budget        # generic default; confirm from the district's own documents
+  reserve_document: Fund Balance Summary   # generic default; confirm from the district's own documents
+  unit: Program                  # generic default; confirm from the district's own documents
+  self_possessive: the District's   # generic default; confirm from the district's own documents
+  department_plural: Functions   # generic default; confirm from the district's own documents
+  unit_plural: Programs          # generic default; confirm from the district's own documents
+  division_suffix: ""            # generic default; confirm from the district's own documents (empty: the book prints a division name as it is)
 figure_labels:
   budget: Budget                 # generic default; confirm from the district's own documents (PLAN.md Phase 5: one "Budget" figure per year)
   actual: Actual                 # generic default; confirm from the district's own documents

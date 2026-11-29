@@ -36,7 +36,8 @@
     "vocabulary": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Default words for this kind of government.",
+      "description": "Default words for this kind of government. The keys in `required` are read by web/app.js with no fallback, so every kind must define them (scripts/check_vocabulary.py checks that every no-fallback key app.js reads is defined in each government's manifest vocabulary).",
+      "required": ["department", "department_plural", "division_suffix", "governing_body", "reserve_document", "self_possessive", "unit", "unit_plural"],
       "properties": {
         "governing_body": {"type": "string", "description": "Who passes the budget.", "examples": ["Council"]},
         "executive": {"type": "string", "description": "Who proposes the budget.", "examples": ["Mayor"]},
@@ -45,6 +46,7 @@
         "category": {"type": "string", "description": "The word for a spending category.", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
         "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]},
+        "reserve_document": {"type": "string", "description": "The name of the document that prints the reserve fund's balance.", "examples": ["Fund Balance Projection"]},
         "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
         "self_possessive": {
       "type": "string",

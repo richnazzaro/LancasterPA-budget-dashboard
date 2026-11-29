@@ -98,6 +98,20 @@ A page whose header matches no configured layout stops the run.
 
 `scripts/budget_common.py` holds the parts both extractors share.
 
+### The review page (`budget.py review`)
+
+`python scripts/budget.py review --gov <id> "<pdf>"` writes `governments/<id>/review/<stem>/index.html`: one block per PDF page with its detected kind, confidence, headings, a word cloud and a link to the page's text file. It is the screen a person reads first for a new book.
+
+`python scripts/check_review.py <id> <stem>` checks that page (standard library only, no browser; not yet run in CI). It fails, one line per problem, with exit status 1, when:
+- the summary's page, per-kind or low-confidence counts differ from the counts recomputed from the page blocks;
+- a page block is duplicated or out of order (pages with no text, such as blank pages, get no block, so a gap in the numbering is not an error);
+- a page block has no kind badge, confidence, headings (or the "No headings detected" note) or word count;
+- the nav does not list every page;
+- a page's text-file link points at a file that does not exist, or a page is marked "no page text file" while its file exists;
+- a block's kind, confidence or headings differ from `headings.csv` beside it.
+
+It prints one `OK` line otherwise. Run it after regenerating a review page. It does not look at the numbers or at where unmatched lines fall, because this page has no such marks: it is a page-kind overview, not a line-by-line comparison.
+
 ## County of Lancaster
 The County is a second entity with its own folders: books in `governments/lancaster-county/sources/` (`ACFR/` for the audited reports, `Resolutions/` for the budget resolutions), book configs in `governments/lancaster-county/books/` (one YAML per PDF), extracted CSVs in `data/processed/county/`, reviewed files in `data/county/`, and site data in `web/data/county/`. Source addresses for every PDF are in [REBUILD.md](REBUILD.md#the-source-pdfs).
 
@@ -115,6 +129,7 @@ The County is a second entity with its own folders: books in `governments/lancas
 ```bash
 python scripts/build_dataset.py   # data/processed/budget_long_*.csv + fund_balance_*.csv -> web/data/*.json
 python scripts/check_dataset.py   # every shown figure vs the CSVs, every printed total and gap flag, plus the org structure; must report 0 mismatches
+python scripts/check_vocabulary.py   # every word web/app.js reads with no fallback (V('key')) is defined for every government in web/data/manifest.json; fix a gap in kinds/<kind>.yaml, then run scripts/manifest.py
 ```
 `build_dataset.py` writes `budget.json` (every figure shown), `staffing.json`, `changes.json`, `positions.json` and `conflicts.json`; after every government is built it writes `manifest.json` (`scripts/manifest.py`) and then the page at every address (`scripts/build_pages.py`: a copy of `web/index.html` at `web/<route>/index.html`, `web/<route>/changes/index.html`, `web/<route>/department/<slug>/bureau/<slug>/index.html`, … and `web/404.html`, so GitHub Pages answers `/city/…` and `/county/…`; `check_dataset.py` fails on a missing or stale page). It also writes `tax_rates.json` for the What would you pay? page from the hand-kept `governments/<id>/mapping/tax_rates.csv` (`scripts/tax_rates.py`): one row per government, tax and year (the rate in force before any budget change), each with its source, plus the newest budget's changes from `governments/lancaster-city/notes/policy_notes.csv` as `steps` (a note's `rate_to`, or `change_pct` applied to the year's rate, flagged calculated); a tax with notes for a year but no row carries the year before's rate forward. `check_dataset.py` validates the rows, compares the County's rate with `governments/lancaster-county/notes/context_facts.csv` and each note's `rate_from` with the rate it changes, and fails when the JSON is stale. Update the CSV when a new rate is set (for example the County's 2027 rate on the reassessed values). It picks **one kind of figure per year**:
 - the newest year gets **proposed** and **revised**;

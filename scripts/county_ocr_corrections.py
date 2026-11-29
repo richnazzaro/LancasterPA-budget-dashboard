@@ -121,7 +121,7 @@ def main():
     book = Book(args.pdf, cfg, gov)
     out, unresolved = [], 0
     for page_no, text, reader in book.pages():
-        kind, _, _ = page_kind(text)
+        kind, _, _ = page_kind(text, book.primary)
         if kind not in ("detail", "bydept", "byaccount"):
             continue
         b, rows = reader(None)

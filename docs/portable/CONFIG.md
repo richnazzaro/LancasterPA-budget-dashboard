@@ -147,6 +147,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `vocabulary.category` | text | no | The word for a spending category (salaries, benefits, operating...). | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the government's budget document is called in running text. | `budget book` |
+| `vocabulary.reserve_document` | text | no | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
 | `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | group of fields | yes | Reader-facing text about this government used around the site. |  |
@@ -159,6 +160,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
 | `text.data_center_line` | text | no | The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total. | `Committed data center revenue` |
 | `text.data_center_source` | text | no | What that dedicated revenue is called in a sentence ("... of it from &lt;this&gt;"). Required in practice whenever data_center_line is set. | `dedicated data center revenue` |
+| `text.actuals_note` | list of text | no | Plain notes shown under the Actuals section, one paragraph each: what the audited figures cover and how to compare them with the budget. Leave out for none. | `["Actual figures come from the audited annual report, by fund."]` |
 | `text.source_labels` | list | no | How a source document's file name reads in a note of the government's own, in words. Each note's file names are replaced by the label; {year} stands for a four-digit year in both. Leave out when the notes name no files. |  |
 | `text.source_labels[].file` | text | yes | The file name as the note writes it, with {year} for the year. | `County-ACFR-{year}.pdf` |
 | `text.source_labels[].label` | text | yes | The words shown instead, with {year} for the same year. | `the {year} audited report` |
@@ -188,20 +190,21 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `fiscal_year` | group of fields | no | The usual budget year for this kind. A government sets its own in government.yaml. |  |
 | `fiscal_year.start_month` | whole number | no | The month the budget year usually starts. | `7` |
 | `fiscal_year.label` | text | no | How a year is usually shown (same tokens as government.yaml). | `{start}–{end_short}` |
-| `vocabulary` | group of fields | yes | Default words for this kind of government. |  |
-| `vocabulary.governing_body` | text | no | Who passes the budget. | `Council` |
+| `vocabulary` | group of fields | yes | Default words for this kind of government. The keys in `required` are read by web/app.js with no fallback, so every kind must define them (scripts/check_vocabulary.py checks that every no-fallback key app.js reads is defined in each government's manifest vocabulary). |  |
+| `vocabulary.governing_body` | text | yes | Who passes the budget. | `Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
-| `vocabulary.department` | text | no | The word for the top level of the organisation. | `Department` |
-| `vocabulary.unit` | text | no | The word for the level under a department. | `Bureau` |
+| `vocabulary.department` | text | yes | The word for the top level of the organisation. | `Department` |
+| `vocabulary.unit` | text | yes | The word for the level under a department. | `Bureau` |
 | `vocabulary.category` | text | no | The word for a spending category. | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the budget document is called in running text. | `budget book` |
+| `vocabulary.reserve_document` | text | yes | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
 | `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
-| `vocabulary.self_possessive` | text | no | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
-| `vocabulary.department_plural` | text | no | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
-| `vocabulary.unit_plural` | text | no | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
+| `vocabulary.self_possessive` | text | yes | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
+| `vocabulary.department_plural` | text | yes | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
+| `vocabulary.unit_plural` | text | yes | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
 | `vocabulary.levels` | list of text | no | The drill-down levels, widest first, for breadcrumbs and buttons: department, unit, line item. | `["Department", "Bureau", "Line item"]` |
-| `vocabulary.division_suffix` | text | no | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
+| `vocabulary.division_suffix` | text | yes | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | map of name → text | no | Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one. | `{"departments_title": "Departments"}` |
 | `figure_labels` | map of name → text | yes | Default label for each figure name (stored name -&gt; label shown). | `{"proposed": "Proposed", "revised": "Revised"}` |
@@ -453,7 +456,7 @@ Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments
 
 Every fund of one government, with its role and a plain description. Code is the org-code prefix the book uses for the fund (empty for the tax-funded main fund). Roles: primary = the fund the site opens on and the pages treat as the tax-funded one; enterprise = a self-supporting utility; special = a small fund with its own revenue; capital = a capital-projects fund; reserve = a savings fund shown last in a list. printed_names are the words a printed roll-up label uses for the fund (semicolon-separated, lower case), so a printed total can be matched to its fund.
 
-Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`.
+Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`, `governments/replay-city/mapping/funds.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -470,7 +473,7 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 
 Revenue lines that are not income: draws from savings, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
 
-Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`.
+Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/replay-city/mapping/income_rules.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -484,7 +487,7 @@ Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/la
 
 Revenue object code -&gt; the income source it is shown under in the Income Sources panel (taxes one by one, grants, one-time federal money). Lines not listed fall back to the newest book's printed revenue group.
 
-Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_sources.csv`.
+Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_sources.csv`, `governments/replay-city/mapping/income_sources.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -497,7 +500,7 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 
 Reviewed errors and oddities in the source PDFs (a printed total that does not add up, a missing page). A failed check is accepted only when a row here explains it. The site lists these notes on its About panel.
 
-Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`.
+Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`, `governments/replay-city/notes/known_issues.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -572,7 +575,7 @@ Schema: `schemas/csv/org_structure.schema.json`. Today's file(s): `governments/l
 
 The units on the newest City org chart: departments and the bureaus under them, with chart pages and links to their descriptions.
 
-Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`.
+Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`, `governments/replay-city/mapping/units.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

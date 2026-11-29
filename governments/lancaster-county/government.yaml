@@ -78,6 +78,13 @@ text:                                    # web/config.json entities.county
   adopted:                               # web/config.json entities.county.adopted
     year: 2026
     text: adopted Dec 24, 2025 (Resolution 79 of 2025)
+  actuals_note:                          # budget.json actuals_note: the notes under the Actuals section (was scripts/build_county.py ACTUALS_NOTE)
+    - "Actual figures come from the County's audited Annual Comprehensive Financial Report. They are reported by fund, revenue source and function, not by department or account line, so they appear next to budget totals and not next to line items."
+    - "Actuals are on the County's budgetary (cash-like) basis, and include grant revenue and spending added after the budget was adopted (ARPA, ERAP, opioid funds). Actual revenue ran 10-15% above the adopted budget in 2023-2025, largely for that reason. Compare actual with the final budget in the ACFR, not only with the adopted budget."
+    - "Behavioral Health, Developmental Services (Intellectual Disabilities) and Early Intervention are reported together."
+    - "2026 has no actuals yet: the 2026 ACFR will be published around mid-2027."
+    - "The budget books count transfers to other funds (the County match) as General Fund expenditure, and count them again as revenue of the receiving special funds. The ACFR reports transfers separately from revenue and expenditure, so compare a book's total with the actual total plus transfers."
+    - "The budget shown is the County's adopted budget from its budget books. The ACFR's own 'original budget' column is not used: for 2023 and 2024 it does not match the adopted budget."
 
 data_files:                              # web/config.json entities.county.files
   eager: [changes, fund_balance_gaap]

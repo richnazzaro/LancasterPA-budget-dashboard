@@ -36,7 +36,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from county_rows import (DEPT_CODE_RE, amount, ocr_bounds, ocr_lines,  # noqa: E402
+from county_rows import (DEPT_CODE_RE, Primary, amount, ocr_bounds, ocr_lines,  # noqa: E402
                          ocr_words, open_pdf, page_kind, read_page, read_words,
                          split_label)
 from ocr_pages import cache_dir, ocr_document  # noqa: E402
@@ -136,13 +136,14 @@ class Book:
         self.pdf = Path(pdf_path)
         self.doc = self.pdf.name
         self.corrections = Corrections(self.doc, gov)
+        self.primary = Primary(gov)
         self.years = None
         self.lines = []          # detail line items
         self.dept_totals = []    # printed department totals in the detail reports
         self.grand = []          # printed grand totals in the detail reports
         self.bydept = []         # "by department" report rows
         self.byaccount = []      # "by account" report rows (accounts and group totals)
-        self.dept_pages = []     # department page lines and totals (2026 book onward)
+        self.dept_pages = []     # department page lines and totals (newer books only)
         self.groups = {}         # 2-digit account group -> printed name ("61" -> "Taxes")
         self.variance = []       # (page, label, y1, y2, printed variance)
         self.unparsed = []
@@ -164,7 +165,7 @@ class Book:
         ocr_document(self.pdf, dpi, fallback_rotate=ocr.get("fallback_rotate", 90), clean=clean)
         for tsv in sorted(cache_dir(self.pdf, dpi, clean).glob("page_*.tsv")):
             words = ocr_words(tsv, dpi)
-            yield (int(tsv.stem.split("_")[1]), ocr_lines(words, years),
+            yield (int(tsv.stem.split("_")[1]), ocr_lines(words, years, self.primary),
                    partial(read_words, words, find_header=partial(ocr_bounds, years=years)))
 
     def ordered_pages(self):
@@ -182,7 +183,7 @@ class Book:
         prev_kind, bounds = None, None
         dp_state = {}
         for page_no, text, reader in self.ordered_pages():
-            kind, section, side = page_kind(text)
+            kind, section, side = page_kind(text, self.primary)
             if kind == "deptpage-cont" and prev_kind not in ("deptpage", "deptpage-cont"):
                 kind = None
             if kind is None and prev_kind in ("deptpage", "deptpage-cont") and text \
@@ -581,6 +582,7 @@ def run(pdf, gov, quiet=False):
     items["category"] = [category(s, a, groups) for s, a in zip(items.side, items.account)]
     items.to_csv(out_dir / f"line_items_{pdf.stem}.csv", index=False)
 
+    primary = gov.primary_fund
     long_rows = []
     for _, r in items.iterrows():
         for y in (y1, y2):
@@ -589,7 +591,7 @@ def run(pdf, gov, quiet=False):
                 continue
             long_rows.append(dict(
                 fiscal_year=y, doc_type="budget",
-                fund="General Fund" if r.section == "General Fund" else f"Fund {r.fund}",
+                fund=primary if r.section == primary else f"Fund {r.fund}",
                 section=r.section, department_code=r.department_code, department=r.department,
                 account_code=f"{r.department_code}-{r.account}", account=r.account,
                 account_name=r.account_name, side=r.side, category=r.category, amount=v,
@@ -602,7 +604,7 @@ def run(pdf, gov, quiet=False):
     rep = []
     print = rep.append  # noqa: A001 - collect the report instead of printing
     print(f"{book.doc}: budgets {y1} and {y2}")
-    print(f"  line items: {len(items)}  (General Fund {sum(items.section == 'General Fund')}, "
+    print(f"  line items: {len(items)}  ({primary} {sum(items.section == primary)}, "
           f"Other Funds {sum(items.section == 'Other Funds')})")
     for (sec, side), g in items.groupby(["section", "side"]):
         print(f"  {sec:12s} {side:8s} {y1}: {g[f'budget_{y1}'].sum():>14,.0f}   {y2}: {g[f'budget_{y2}'].sum():>14,.0f}")

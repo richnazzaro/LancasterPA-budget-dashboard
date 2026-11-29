@@ -13,6 +13,7 @@ vocabulary:
   unit: Bureau                   # web/app.js JT() and UW ('bureau') for the City
   line_item: Line item           # web/app.js JT()
   budget_document: budget book   # web/config.json footer: "published budget books"
+  reserve_document: Fund Balance Projection   # web/app.js reserve notes and What changed: the document that prints the reserve fund's balance
   self_reference: the city       # running text: "the city expects to spend", "the city's projections"
   self_possessive: the City's     # "X in the City's budget" (capitalised as it is shown)
   division: Division             # a unit's division as "<name> Division"

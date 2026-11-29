@@ -220,14 +220,14 @@ def extract(pdf_path: Path) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
-    ap.add_argument("--pdf", type=Path)
+    ap.add_argument("--pdf", dest="doc", type=Path, metavar="PDF")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     import govconfig
     gov = govconfig.resolve_government(args.gov)
-    args.pdf = args.pdf or default_pdf(gov)
+    doc = args.doc or default_pdf(gov)
     args.out = args.out or default_out(gov)
-    entries = extract(args.pdf)
+    entries = extract(doc)
     with args.out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "level", "parent", "heading", "source_page", "text"])
         w.writeheader()

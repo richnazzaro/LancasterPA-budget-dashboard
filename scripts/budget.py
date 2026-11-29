@@ -250,12 +250,6 @@ def _gov_for(gov_id, pdfs=()):
     return gov
 
 
-def _source_path(gov, doc):
-    """Where a book named in a book YAML is saved (Gov.pdf: its folder under sources/). Called by name because the
-    checker's `*.pdf` file-name pattern would mistake the attribute for a source file."""
-    return getattr(gov, "pdf")(doc)
-
-
 def _pdfs_of(gov, given, use_all, folder=None):
     """PDFs named on the command line (a path, a file name or a stem), or every PDF of a folder."""
     import parse_book
@@ -465,7 +459,7 @@ def cmd_build(argv) -> int:
             import ingest
             if args.extract:
                 pdfs = sorted(gov.sources.glob("*.pdf"))
-                pdfs += [_source_path(gov, c["source_doc"]) for c in govconfig.load_books(gov.id).values() if c.get("folder")]
+                pdfs += [gov.source_path(c["source_doc"]) for c in govconfig.load_books(gov.id).values() if c.get("folder")]
                 named = ingest.non_book_documents(gov)
                 pdfs = [p for p in pdfs if p.name not in named]
             else:
@@ -690,7 +684,7 @@ def run_books(argv, prog: str = "budget.py") -> int:
 
     if args.all:
         pdfs = sorted((args.dir or gov.sources).glob("*.pdf"))
-        pdfs += [_source_path(gov, c["source_doc"]) for c in govconfig.load_books(gov.id).values() if c.get("folder")]
+        pdfs += [gov.source_path(c["source_doc"]) for c in govconfig.load_books(gov.id).values() if c.get("folder")]
     else:
         pdfs = list(args.documents)
     named = ingest.non_book_documents(gov)

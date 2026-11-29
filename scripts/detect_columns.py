@@ -7,8 +7,14 @@ return the same config for the same book). On top of that, `detect_columns()` re
   family     the layout family whose signature the pages match (None when none or several do: reported, not guessed)
   layouts    each distinct column header block: columns {header, fiscal_year, figure}, `header_last_line`, pages
   pages      page ranges by role (`line_items`, `staffing`) in the `pages:` shape of schemas/book.schema.json
+  years      a family read by x-position: its two year columns in printed order (None for lineitem_columns)
   staffing   the field order of the staffing schedule header
   unplaced   every header or column the detector could not place (no year, no figure, duplicate), with its pages
+
+A family read by x-position (report books: one report title and one column header line per page, amounts
+placed by position) has no stacked column headers; its FAMILY_SIGNATURES entry carries a `line_items` spec instead,
+and `_report_pages` finds the line-item report pages and printed years from it. Pages with the family's column
+header that are not line items are listed in `notes`.
 
 Nothing here names a government or a year: the headers are read from the pages, and `FAMILY_SIGNATURES` below is the
 one table where a new family is described (engine code, once).
@@ -303,7 +309,18 @@ FAMILY_SIGNATURES = {
         "min_pages": 2},
     "xposition_rows": {
         "page": r"\d{4}\s*BU\s*DGET\W+\d{4}\s*BU\s*DGET\W+VARIANCE",      # tolerant of OCR noise
-        "min_pages": 3},
+        "min_pages": 3,
+        # Where the line items are (`_report_pages`): a report page prints a title line, then a column header line
+        # with two year columns and a variance. Words are matched loosely (scanned books misread them).
+        "line_items": {
+            "header_words": ["BUDGET", "VARIANCE"],     # every one of them on the column header line
+            "title_words": ["BUDGETED"],                # one of them on a line above the header: a report title
+            # The label columns left of the years that make a report a line-item report (a summary report prints
+            # only one of them). A label may also be proven by its codes: at least LABEL_CODE_ROWS rows that start
+            # with a token of this shape (a scan can garble the printed label itself).
+            "labels": {"DEPARTMENT": None, "ACCOUNT": r"^\W?\d{4}(?!\d)"},
+            "figure": "budget",                         # what each year column prints (the header word BUDGET)
+        }},
     "audited_report": {
         "page": r"ANNUAL\s+COMPREHENSIVE\s+FINANCIAL\s+REPORT",
         "min_pages": 2},
@@ -354,6 +371,116 @@ def page_ranges(pages):
         out.append(pages[i] if i == j else [pages[i], pages[j]])
         i = j + 1
     return out
+
+
+# --------------------------------------------------------------------------
+# Report pages of a family read by x-position (its signature's `line_items` entry)
+# --------------------------------------------------------------------------
+
+HEADER_SEARCH_LINES = 6         # the column header is among a page's first lines
+WORD_MATCH = 0.6                # how alike a read word must be to a header or title word (scans misread letters)
+LABEL_MATCH = 0.7               # ... and to a label column's word
+LABEL_CODE_ROWS = 3             # rows starting with a code that prove a label column whose word the scan garbled
+GROUPS_SHOWN = 8                # report titles listed in the notes; more than this are not grouped (titles misread)
+RE_YEAR_ANY = re.compile(r"(?<!\d)(20\d\d)")     # a year inside a misread token: glued to BUDGET, or one digit too many
+
+
+def _likeness(token, word):
+    """How alike a read token is to a printed word, letters only (difflib ratio; 0 for under three letters)."""
+    from difflib import SequenceMatcher
+    t = re.sub(r"[^A-Za-z]", "", token).upper()
+    return SequenceMatcher(None, t, word).ratio() if len(t) >= 3 else 0
+
+
+def _has_word(tokens, word, cutoff):
+    """Is `word` among the tokens, or two neighbouring tokens read apart ('Acco int')?"""
+    return any(_likeness(t, word) >= cutoff for t in list(tokens) + [a + b for a, b in zip(tokens, tokens[1:])])
+
+
+def _report_page(lines, spec):
+    """One page against a `line_items` spec -> {kind, header, title, years} or None when it has no column header.
+
+    kind: 'line_items', or why not: 'no title' (a header with no report title above it), 'labels' (a summary report:
+    not every label column of a line-item report)."""
+    header_at = None
+    for i, line in enumerate(lines[:HEADER_SEARCH_LINES]):
+        if all(_has_word(line.split(), w, WORD_MATCH) for w in spec["header_words"]):
+            header_at = i
+            break
+    if header_at is None:
+        return None
+    header = lines[header_at].split()
+    first_year = next((k for k, t in enumerate(header) if RE_YEAR_ANY.search(t)), len(header))
+    years = [int(y) for t in header for y in RE_YEAR_ANY.findall(t)][:2]
+    title = next((ln for ln in lines[:header_at]
+                  if any(_has_word(ln.split(), w, WORD_MATCH) for w in spec["title_words"])), None)
+    body = [ln.split() for ln in lines[header_at + 1:]]
+    lead = [next((t for t in toks if re.search(r"[A-Za-z0-9]", t)), "") for toks in body]   # each row's first token
+    missing = []
+    for word, code in spec["labels"].items():
+        if _has_word(header[:first_year], word, LABEL_MATCH):
+            continue
+        if code and sum(bool(re.match(code, t)) for t in lead) >= LABEL_CODE_ROWS:
+            continue
+        missing.append(word)
+    kind = "no title" if title is None else ("labels" if missing else "line_items")
+    return {"kind": kind, "header": " ".join(header), "title": title, "years": years, "missing": missing}
+
+
+def _report_pages(page_texts, spec):
+    """The line-item report pages of a book read by x-position, its printed years and what was left out.
+
+    Returns {pages, years, layout, groups, notes}: `years` the two year columns in printed order (the pair most
+    header lines print), `layout` the columns in detect's layout shape, `groups` (title as read, pages) for runs of
+    pages under one report title, `notes` every page with a column header that is not placed, with the reason."""
+    found = {p: r for p in sorted(page_texts)
+             if (r := _report_page([ln for ln in page_texts[p].splitlines() if ln.strip()], spec))}
+    pages = [p for p, r in found.items() if r["kind"] == "line_items"]
+    notes = []
+    pairs = Counter(tuple(found[p]["years"]) for p in pages if len(found[p]["years"]) == 2)
+    years = list(pairs.most_common(1)[0][0]) if pairs else None
+    if pages and years is None:
+        notes.append(f"line-item pages found but no header printed two years; years not placed (pages "
+                     f"{page_ranges(pages)[:8]})")
+    odd = [p for p in pages if years and len(found[p]["years"]) == 2 and found[p]["years"] != years]
+    short = [p for p in pages if len(found[p]["years"]) < 2]
+    if odd:
+        notes.append(f"line-item pages {page_ranges(odd)} print years other than {years}; check them")
+    if short and years:
+        notes.append(f"line-item pages {page_ranges(short)}: header years misread; {years} assumed from the other "
+                     f"pages")
+    for why, text in (("no title", "a column header but no report title above it (a department page?)"),
+                      ("labels", "a column header without every line-item label column (a summary report?)")):
+        left = [p for p, r in found.items() if r["kind"] == why]
+        if left:
+            labels = sorted({w for p in left for w in found[p]["missing"]})
+            notes.append(f"not placed: pages {page_ranges(left)}: {text}"
+                         + (f"; missing {', '.join(labels)}" if labels else ""))
+    groups = []
+    for p in pages:
+        title = re.sub(r"\s+", " ", found[p]["title"] or "").strip()
+        if groups and groups[-1]["title"] == title and groups[-1]["pages"][-1] == p - 1:
+            groups[-1]["pages"].append(p)
+        elif groups and groups[-1]["title"] == title and all(q not in page_texts or not page_texts[q].strip()
+                                                             for q in range(groups[-1]["pages"][-1] + 1, p)):
+            groups[-1]["pages"].append(p)        # a blank page inside a report does not end it
+        else:
+            groups.append({"title": title, "pages": [p]})
+    groups = [{"title": g["title"], "pages": page_ranges(g["pages"])} for g in groups]
+    if len(groups) > GROUPS_SHOWN:
+        notes.append(f"report groupings not placed: the title above the header reads differently on {len(groups)} "
+                     f"runs of pages (a scanned book?); group the line-item pages by fund and side by hand")
+    elif groups:
+        notes.append("line-item reports: " + "; ".join(f"{g['title']!r} pages {g['pages']}" for g in groups))
+    layout = None
+    if pages and years:
+        texts = [f"{y} {spec['figure'].upper()}" for y in years]
+        layout = {"name": "layout_1",
+                  "columns": [{"text": t, "header": f"^{t}$", "fiscal_year": y, "figure": spec["figure"]}
+                              for t, y in zip(texts, years)],
+                  "header_last_line": ".*".join(spec["header_words"]), "pages_seen": len(pages),
+                  "example_page": pages[0], "pages": page_ranges(pages), "continuation_pages": []}
+    return {"pages": pages, "years": years, "layout": layout, "groups": groups, "notes": notes}
 
 
 def _staffing_like(text):
@@ -436,7 +563,18 @@ def detect_columns(pdf_path, source="text", gov=None):
 
     taken = set(line_pages) | {p for ps in pages_of.values() for p in ps} | set(continued)
     staffing_pages = _with_continuations(staffing_pages, page_texts, taken)
-    if family and family != LINEITEM_FAMILY:
+    years = None
+    spec = FAMILY_SIGNATURES.get(family or "", {}).get("line_items")
+    if spec:
+        # A family read by x-position: its line-item report pages and printed years come from its signature's
+        # `line_items` entry, not from stacked column headers (it has none of those).
+        rep = _report_pages(page_texts, spec)
+        line_pages, years = rep["pages"], rep["years"]
+        notes.extend(rep["notes"])
+        out_layouts = [rep["layout"]] if rep["layout"] else []
+        if not line_pages:
+            notes.append(f"{family}: no page matches the line-item report of the family signature; pages not placed")
+    elif family and family != LINEITEM_FAMILY:
         notes.append(f"{family}: this module places the printed columns of lineitem_columns books only; "
                      f"the columns of a {family} book are not read here")
     staff_row = list(staff_rows.most_common(1)[0][0]) if staff_rows else None
@@ -451,7 +589,7 @@ def detect_columns(pdf_path, source="text", gov=None):
         "source_doc": Path(pdf_path).name, "source": source, "page_count": len(page_texts),
         "layout_family": family,
         "inherit_header": bool(continued) and any(p in line_pages for p in continued), "family_evidence": evidence,
-        "layouts": out_layouts, "pages": pages,
+        "layouts": out_layouts, "pages": pages, "years": years,
         "staffing": {"row": staff_row, "pages": page_ranges(staffing_pages)} if staffing_pages else None,
         "unplaced": unplaced, "notes": notes,
     }

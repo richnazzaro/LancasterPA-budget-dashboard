@@ -35,8 +35,11 @@ jobs:
       # bash -e, so a failed build or check for any government stops the publish.
       - name: Build and check every government
         run: |
+          python scripts/validate_config.py
+          python scripts/check_portable.py --strict
           python scripts/build_dataset.py --all
           python scripts/check_dataset.py --all
+          python scripts/check_vocabulary.py
       - name: Assemble site
         # web/pdfs is a symlink to governments/lancaster-city/sources, which holds a "county" symlink to
         # governments/lancaster-county/sources (published as pdfs/county/); -L copies the PDFs themselves.
