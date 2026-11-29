@@ -9,7 +9,9 @@ Loaded by `budget.py detect`. For one PDF it:
      pattern from the most common token shapes;
   4. writes governments/<id>/books/<stem>.yaml with status: draft, the keys ingest.infer_config writes (layout_family,
      reading, source, _generated, _review_notes, funds and department maps copied from the newest reviewed book via
-     ingest._newest_layout_config), plus entity, title, kind, pages and what it found on the cover;
+     ingest._newest_layout_config), plus entity, title, kind, pages and what it found on the cover. A book of a family
+     read by x-position (its FAMILY_SIGNATURES entry has `line_items`) gets the keys that family's reviewed books carry
+     instead: entity, book_year, years, pages and, when scanned, ocr (`draft_report_book`); steps 3 and 5 do not apply;
   5. appends each account code that the government's mapping files cannot place to review/review_queue.csv, as a
      status: review row (mapping CSVs keep their headers).
 
@@ -333,6 +335,52 @@ def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=())
     return cfg
 
 
+def draft_report_book(pdf_path, source, result, cover):
+    """The book YAML (status: draft) for a family read by x-position (its signature has a `line_items` entry): the
+    keys its reviewed books carry -- book_year, years, the line-item pages and, for a scanned book, the OCR settings
+    detection read it with and the years in printed order (`ocr.column_years`). No column block: the family's reader
+    finds its columns on each page from the printed years."""
+    notes = list(result["notes"])
+    years = result.get("years")
+    family = result["layout_family"]
+    cfg = {
+        "status": "draft",
+        "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the PDF's report headers and cover. "
+                       f"REVIEW BEFORE TRUSTING: check the line-item pages, the printed years and the book year "
+                       f"against the PDF, and the entity against the cover. Set status: reviewed once checked."),
+        "_review_notes": notes,
+        "source_doc": Path(pdf_path).name,
+        "layout_family": family,
+    }
+    if cover["government"]:
+        cfg["entity"] = cover["government"]["name"]
+    else:
+        notes.append("no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set")
+    if cover["title"]:
+        cfg["title"] = cover["title"]
+    if years:
+        newest = max(years)
+        by = cover["budget_year"] or newest
+        if cover["budget_year"] and cover["budget_year"] != newest:
+            notes.append(f"budget year {cover['budget_year']} from the cover differs from the newest printed year "
+                         f"({newest}); the cover year is used. Check both.")
+        if cover["budget_year"] is None:
+            notes.append(f"no budget year on the cover; {by} taken from the newest printed year")
+        cfg["book_year"] = by
+        cfg["years"] = sorted(years)
+    else:
+        notes.append("no printed years placed; book_year and years not set")
+    if result["pages"].get("line_items"):
+        cfg["pages"] = {"line_items": result["pages"]["line_items"]}
+    if source == "ocr":
+        # the settings detection itself read the scan with (detect_columns._pages); a person may tune them
+        ocr = {"dpi": 300, "fallback_rotate": 90}
+        cfg["ocr"] = {**ocr, "column_years": list(years)} if years else ocr
+    cfg["_cover"] = {"government": cover["government"], "government_evidence": cover["government_evidence"],
+                     "budget_year_votes": {str(y): w for y, w in sorted(cover["votes"].items())}}
+    return cfg
+
+
 def append_queue(queue_path, source_doc, unplaced, pattern_note):
     """Append one status: review row per unplaced code not already listed for this document. Returns rows added."""
     queue_path = Path(queue_path)
@@ -363,6 +411,40 @@ def append_queue(queue_path, source_doc, unplaced, pattern_note):
     return len(new_rows)
 
 
+def _write_draft(pdf_path, gov, cfg, out_dir):
+    """Write a draft book YAML (never over an existing one) -> (path, schema problems)."""
+    out_path = Path(out_dir or gov.books) / f"{Path(pdf_path).stem}.yaml"
+    if out_path.exists():
+        raise SystemExit(f"{govconfig.rel(out_path)} exists: a book is never overwritten by a draft. "
+                         f"Move it aside or use --out-dir.")
+    problems = govconfig.schema_problems(cfg, govconfig.SCHEMA_FOR["book"], govconfig.rel(out_path))
+    if problems:
+        raise SystemExit("draft does not match schemas/book.schema.json:\n  " + "\n  ".join(problems))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    header = (f"# {Path(pdf_path).stem}.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by "
+              f"scripts/detect_cover.py; a person reviews it and sets status: reviewed.\n"
+              f"# Schema: schemas/book.schema.json.\n")
+    import yaml
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True, width=120))
+    _, check = govconfig.check_file(out_path, "book")
+    return out_path, check
+
+
+def _run_report_book(pdf_path, source, gov, result, out_dir):
+    """A family read by x-position: the draft carries its pages and printed years. Its rows have no org + object
+    code, so no account-code pattern is derived and no review-queue row is added."""
+    if not result["pages"].get("line_items"):
+        return {"book": None, "reason": "no line-item report pages found; no draft written", "notes": result["notes"]}
+    cover_lines, _rows = scan_pdf(pdf_path, source, set())
+    cfg = draft_report_book(pdf_path, source, result, read_cover(cover_lines))
+    out_path, check = _write_draft(pdf_path, gov, cfg, out_dir)
+    return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": "budget",
+            "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg.get("book_year"),
+            "layouts": len(result["layouts"]), "account_codes": None, "unplaced": 0, "queue": None,
+            "queue_rows_added": 0, "notes": cfg["_review_notes"]}
+
+
 def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     """Detect one PDF: writes the draft book and the queue rows, returns a summary dict (for budget.py detect)."""
     pdf_path = Path(pdf_path)
@@ -371,6 +453,8 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
         import ingest
         source = "text" if ingest.text_share(pdf_path)[0] >= ingest.TEXT_BOOK_SHARE else "ocr"
     result = dc.detect_columns(pdf_path, source, gov)
+    if dc.FAMILY_SIGNATURES.get(result["layout_family"] or "", {}).get("line_items"):
+        return _run_report_book(pdf_path, source, gov, result, out_dir)
     if not result["layouts"]:
         return {"book": None, "reason": "no line-item column headers found; no draft written",
                 "notes": result["notes"]}
@@ -382,21 +466,7 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     unplaced = unplaced_codes(rows, known_orgs, fund_prefixes, dept_prefixes)
     cfg = draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows)
 
-    out_path = Path(out_dir or gov.books) / f"{pdf_path.stem}.yaml"
-    if out_path.exists():
-        raise SystemExit(f"{govconfig.rel(out_path)} exists: a book is never overwritten by a draft. "
-                         f"Move it aside or use --out-dir.")
-    problems = govconfig.schema_problems(cfg, govconfig.SCHEMA_FOR["book"], govconfig.rel(out_path))
-    if problems:
-        raise SystemExit("draft does not match schemas/book.schema.json:\n  " + "\n  ".join(problems))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    header = (f"# {pdf_path.stem}.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by "
-              f"scripts/detect_cover.py; a person reviews it and sets status: reviewed.\n"
-              f"# Schema: schemas/book.schema.json.\n")
-    import yaml
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(header + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True, width=120))
-    _, check = govconfig.check_file(out_path, "book")
+    out_path, check = _write_draft(pdf_path, gov, cfg, out_dir)
     queue_path = Path(queue) if queue else gov.review / QUEUE_NAME
     added = append_queue(queue_path, pdf_path.name, unplaced,
                          "org code not in mapping/org_structure.csv, not under a funds.csv code_prefix, and not a "
@@ -427,10 +497,14 @@ def main(argv=None):
           f"family {res['layout_family']}, {res['layouts']} layout(s)")
     print(f"  title {res['title']!r}")
     ac = res["account_codes"]
-    print(f"  account codes: {ac['distinct_codes']} distinct, {ac['rows']} rows, pattern {ac['pattern']} "
-          f"matches {ac['rows_matching_pattern']}/{ac['rows']}; dominant: {ac['dominant']}")
-    print(f"  not placed by the mapping: {res['unplaced']} code(s); queue {govconfig.rel(res['queue'])}: "
-          f"{res['queue_rows_added']} row(s) added")
+    if ac:
+        print(f"  account codes: {ac['distinct_codes']} distinct, {ac['rows']} rows, pattern {ac['pattern']} "
+              f"matches {ac['rows_matching_pattern']}/{ac['rows']}; dominant: {ac['dominant']}")
+        print(f"  not placed by the mapping: {res['unplaced']} code(s); queue {govconfig.rel(res['queue'])}: "
+              f"{res['queue_rows_added']} row(s) added")
+    else:
+        print(f"  account codes: not read for a {res['layout_family']} book (no org + object code rows); "
+              f"no review-queue rows")
     for p in res["problems"]:
         print("  SCHEMA:", p)
     for n in res["notes"]:
