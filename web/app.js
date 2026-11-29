@@ -50,7 +50,9 @@
 
   let D = null, O = null; // O = D.org (departments, units, org code -> unit)
   let rowCache = new Map(), memberCache = new Map();
-  const isCounty = () => CFG.route === 'county';
+  // A government whose books give one plain "Budget" figure per year (display.measures has `budget`), worded "from the 2025 Budget"
+  // with the fund named, rather than the staged proposed/revised/projected figures.
+  const singleBudget = () => !!D?.rule?.budget;
   /* Every page lives under its government's route, a real path from the manifest (/<route>/, /<route>/changes, …); / alone
      is the default government's overview. Old #/… links are moved to their path once at start-up (oldHashPath). */
   const GOV = (id) => BASE.governments[id];
@@ -745,16 +747,22 @@
     return `${name}${fund} ${kindWordPlain().toLowerCase()}`;
   }
 
-  /* ---------- Reserve draw: the General Fund's revenue includes money taken from the reserve ----------
-     These are the "Fund Balance Reserve" revenue lines (object 499000). The amount is summed from the lines
-   * of the chosen figure, never typed in. scripts/check_dataset.py checks it against the CSVs and the Reserve Fund page. */
+  /* ---------- Reserve draw: the primary fund's revenue includes money taken from the reserve ----------
+     These are the revenue lines the government's income rules class `draw`. The amount is summed from the lines
+   * of the chosen figure, never typed in. scripts/check_dataset.py checks it against the CSVs and the reserve page. */
   /* The government's own "money drawn from savings" rule, from mapping/income_rules.csv (class `draw`), carried as
-     budget.json `not_income` over the accounts list. No account number is written here. */
-  let drawSet = null;
+     budget.json `not_income` over the accounts list. No account number is written here, and the lines' printed name
+     is the one the accounts list carries for them (drawName). */
+  let drawSet = null, drawNm = '', drawFor = null;
   const drawCodes = () => {
-    if (!drawSet) drawSet = new Set(Object.entries(D.not_income || {}).filter(([, c]) => c === 'draw').map(([i]) => (D.accounts[+i] || [])[0]));
+    if (!drawSet || drawFor !== D) {
+      const dl = Object.entries(D.not_income || {}).filter(([, c]) => c === 'draw').map(([i]) => D.accounts[+i] || []);
+      drawSet = new Set(dl.map((a) => a[0])); drawNm = (dl[0] || [])[1] || ''; drawFor = D;
+    }
     return drawSet;
   };
+  const drawName = () => { drawCodes(); return drawNm; }; // the draw lines' printed name, as the budget books spell it
+  const drawQuoted = () => `“${drawName()}”`; // that name in typographic quotes, for the sentences that quote it
   const isDraw = (r) => drawCodes().has(r.code);
   function reserveDraw(k, fundIdx) {
     const l = rows(k).filter((r) => isDraw(r) && (fundIdx == null || r.fund === fundIdx));
@@ -763,25 +771,28 @@
     return v > 0 ? { v, ...firstPage(l) } : null;
   }
   const millions = (n) => `$${(n / 1e6).toFixed(1)}M`;
-  /* Where the draw comes from, as the Fund Balance Projection page prints it (D.reserve, from data/processed/fund_balance_*.csv):
-     when the page has a "Committed data center revenue" adjustment and that plus the operating deficit equals the draw, the
-     draw is shown as its total with the data center part in parentheses. Otherwise null: the total alone, as before.
-     check_dataset.py checks both parts against the fund balance CSV and that they add up to the draw. */
+  /* Where the draw comes from, as the reserve page prints it (D.reserve, from data/processed/fund_balance_*.csv):
+     when the page has an adjustment line named by the government's text `data_center_line` and that plus the operating
+     deficit equals the draw, the draw is shown as its total with the dedicated part in parentheses. Otherwise null: the
+     total alone, as before (always, for a government with no such line). The page's line matches when its label
+     contains that name, whatever the capitalisation. check_dataset.py checks both parts against the fund balance CSV
+     and that they add up to the draw. */
+  const dcLine = () => SENT('data_center_line').toLowerCase(), dcSource = () => SENT('data_center_source');
   function drawParts(k, drawV) {
-    if (!D.reserve || !drawV) return null;
+    if (!D.reserve || !drawV || !dcLine()) return null;
     const { y, m } = parseKey(k), e = resFind(y, m);
-    const sur = e?.lines.find((l) => l.t === 'surplus'), dc = e?.lines.find((l) => l.t === 'adjustment' && /data center/i.test(l.l));
+    const sur = e?.lines.find((l) => l.t === 'surplus'), dc = e?.lines.find((l) => l.t === 'adjustment' && l.l.toLowerCase().includes(dcLine()));
     if (!sur || !dc || sur.v >= 0 || dc.v >= 0 || Math.abs(-(sur.v + dc.v) - drawV) > 5) return null;
     return { res: { v: -sur.v, d: e.doc, p: sur.p }, dc: { v: -dc.v, d: e.doc, p: dc.p } };
   }
-  // "($1.9M of it from dedicated data center revenue)" and "$4.7M drawn from savings ($1.9M of it from dedicated data center
-  // revenue)": the total first, the data center part in parentheses, both linked to the Fund Balance Projection.
-  const drawDC = (P, f = millions) => `(${srcDoc(f(P.dc.v), P.dc.d, P.dc.p)} of it from dedicated data center revenue)`;
+  // "($1.9M of it from <the dedicated revenue>)" and "$4.7M drawn from savings ($1.9M of it from <the dedicated revenue>)":
+  // the total first, the dedicated part in parentheses, both linked to the reserve page.
+  const drawDC = (P, f = millions) => `(${srcDoc(f(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()})`;
   const drawSplit = (P, f = millions) => `${srcDoc(f(P.res.v + P.dc.v), P.res.d, P.res.p)} drawn from savings ${drawDC(P, f)}`;
-  // Label under a "Fund Balance Reserve" line: which part it is, where its amount matches one.
+  // Label under a draw line: which part it is, where its amount matches one.
   function drawLineLabel(k, v) {
     const P = drawParts(k, reserveDraw(k, D.funds.indexOf(DEFAULT_FUND))?.v);
-    if (P && Math.abs(v - P.dc.v) < 0.5) return 'Drawn from savings: dedicated data center revenue (Fund Balance Projection)';
+    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from savings: ${dcSource()} (Fund Balance Projection)`;
     if (P && Math.abs(v - P.res.v) < 0.5) return 'Drawn from savings (Fund Balance Projection)';
     return 'Money drawn from the reserve';
   }
@@ -792,7 +803,7 @@
     const dr = reserveDraw(k, gf);
     if (!dr) return '';
     const P = drawParts(k, dr.v);
-    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the Fund Balance Projection shows (the budget's “Fund Balance Reserve” lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's “Fund Balance Reserve” line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
+    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the Fund Balance Projection shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
   }
   const ownFunds = () => V('self_possessive', 'its');
   const andList = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -856,15 +867,17 @@
   const tlScope = () => !S.f || S.f === DEFAULT_FUND; // the primary fund or All funds, where the taxes are
   const tlCite = (s) => (calB() ? cites(s) : `(§&nbsp;${esc(s)})`);
   const tlSec = (s) => (calB() ? cite(s, s) : esc(s)); // "Section 13.14", the number linked
+  const tlFill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)); // the limit's sentences from tax_limit.yaml: {cite}, {section}
   function taxLimitFlag(t) {
     if (!t) return '';
     const T = TLIM(), pct = fmtPct(t.change_pct, true);
     const more = calB() ? ` <a class="tl-more" href="${esc(eh('budget-calendar?s=cal-limit-test'))}">How this is worked out</a>` : '';
     if (!t.over) return `<p class="tl-flag tl-within">${esc(tlLabel(t))}: within the ${T.limit_pct}% tax revenue limit, ${pct} from ${esc(tlBase(t))}.${more}</p>`;
-    const tr = T.transition && T.transition.budget_years.includes(t.year)
-      ? `<p class="tl-note">Section ${tlSec(T.transition.section)} may waive the limit for budgets adopted in the charter's first two years, if passed by a simple majority of Council. This site does not say whether it applies to this budget.</p>` : '';
+    const tr = T.transition && T.transition_note && T.transition.budget_years.includes(t.year)
+      ? `<p class="tl-note">${tlFill(T.transition_note, { section: tlSec(T.transition.section) })}</p>` : '';
+    const wv = T.waiver_note ? `${tlFill(T.waiver_note, { cite: tlCite(T.section) })} ` : '';
     return `<div class="tl-flag tl-over"><p class="tl-head"><span class="tl-sign" aria-hidden="true">▲</span> Exceeds the ${T.limit_pct}% tax revenue limit</p>
-      <p class="tl-sub">Needs a Council waiver vote, majority of the whole Council plus one ${tlCite(T.section)}. In the ${esc(tlLabel(t).replace(/ budget$/, ''))} budget, ${pfName()} tax revenue is up ${fmtPct(t.change_pct)} from ${esc(tlBase(t))}.${more}</p>${tr}</div>`;
+      <p class="tl-sub">${wv}In the ${esc(tlLabel(t).replace(/ budget$/, ''))} budget, ${pfName()} tax revenue is up ${fmtPct(t.change_pct)} from ${esc(tlBase(t))}.${more}</p>${tr}</div>`;
   }
   function incomeHighlights(k, scope = {}) {
     if (S.k !== 'revenue' || !series(k)) return '';
@@ -1236,10 +1249,12 @@
     if (!g || hasDeck) return '';
     return `<p class="draw-note">The ${esc(seriesLabel(k))} spends ${mny(g.gap)} more than it expects to collect${countyGapCover(k) ? `, covered from the ${pfName()}'s balance` : ''}.${countyGapLink(k)}</p>`;
   }
-  /* County notes as shown: no page numbers, file names as plain words, "Budget" in place of "adopted budget", no
-     Actual-versus-Budget percentage, and nothing about the audit report's own Original column (it is not used). */
-  const cleanNote = (t) => t
-    .replace(/County-ACFR-(\d{4})\.pdf/g, 'the $1 audited report').replace(/County-(\d{4})-Budget-Book\.pdf/g, 'the $1 budget book')
+  /* County notes as shown: no page numbers, file names as plain words (the government's text `source_labels`), "Budget"
+     in place of "adopted budget", no Actual-versus-Budget percentage, and nothing about the audit report's own Original
+     column (it is not used). */
+  const fileLabelSteps = () => (SENT('source_labels', []) || []).map((s) => [
+    new RegExp(s.file.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{year}', '(\\d{4})'), 'g'), s.label.replace('{year}', '$1')]);
+  const cleanNote = (t) => fileLabelSteps().reduce((x, [rx, to]) => x.replace(rx, to), t)
     .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed')
     .replace(/\s*\bpp?\.?\s*\d+(?:\s*[-–]\s*\d+)?/g, '').replace(/\(\s*\)/g, '').replace(/\s+([,.;)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
   const noOriginal = (t) => /original/i.test(t);
@@ -1605,7 +1620,7 @@
       if (!cmp.v || Math.round(d) === 0) return '';
       // On Income the draw is not part of the total; the income note under the deck says it is left out.
       const gf = D.funds.indexOf(DEFAULT_FUND), dr = D.reserve && gf >= 0 && S.f === D.funds[gf] && S.k !== 'revenue' ? reserveDraw(k, gf) : null;
-      if (isCounty()) return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${fn(S.f) ? `${fn(S.f)} ` : ''}${S.k === 'revenue' ? (fn(S.f) ? 'income' : 'Income') : (fn(S.f) ? 'spending' : 'Spending')} ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from the ${esc(seriesLabel(S.c))}${countyGap(k)}.${countyGap(k) ? countyGapLink(k) : ''}</p>`;
+      if (singleBudget()) return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${fn(S.f) ? `${fn(S.f)} ` : ''}${S.k === 'revenue' ? (fn(S.f) ? 'income' : 'Income') : (fn(S.f) ? 'spending' : 'Spending')} ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from the ${esc(seriesLabel(S.c))}${countyGap(k)}.${countyGap(k) ? countyGapLink(k) : ''}</p>`;
       return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? 'Up' : 'Down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from ${esc(seriesLabel(S.c))}${dr ? `, with ${drawParts(k, dr.v) ? drawSplit(drawParts(k, dr.v)) : `${src(millions(dr.v), k, dr.d, dr.p)} drawn from savings`}. <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a>` : '.'}</p>`;
     })();
     // Where the "What changed" panel is shown, its tiles carry the tax changes; otherwise the income highlights
@@ -2696,7 +2711,8 @@
   const revisionCmp = () => (CH ? CH.comparisons[`${D.newest_year}|revised~${D.newest_year}|proposed`] || null : null);
   const kindOf = (k) => parseKey(k).m;
   const crossYear = (c) => parseKey(c.from).y !== parseKey(c.to).y;
-  const bud = (k) => (kindOf(k) === 'budget' ? `${parseKey(k).y} budget` : `${seriesLabel(k)} budget`); // "2026 budget" (the County's figure is already called Budget)
+  const bud = (k) => (kindOf(k) === 'budget' ? `${parseKey(k).y} budget` : `${seriesLabel(k)} budget`); // "2026 budget" (a plain Budget figure is already called Budget)
+  const labelIsBudget = (k) => /budget$/i.test(seriesLabel(k)); // the series' own label already ends in "budget"
   function fromPhrase(c, spend = true) {
     const { y, m } = parseKey(c.from);
     if (m === 'projected') return `the city expects to ${spend ? 'spend' : 'collect'} in ${y}`;
@@ -2706,11 +2722,11 @@
   /* The start of the headline: what the Budget year's figure spends or takes in. An Actual or Projected figure is what the
      city spent or expects to spend, not a budget. */
   function toSubject(c, t, where, spend = true) {
-    const { y, m } = parseKey(c.to), amt = t ? fig(t, { text: mny(t.v) }) : '$0';
+    const { y, m } = parseKey(c.to), amt = t ? fig(t, { text: mny(t.v) }) : money(0);
     if (m === 'actual') return `In ${y} the city ${spend ? 'spent' : 'collected'} ${amt} ${where}`;
     if (m === 'projected') return `In ${y} the city expects to ${spend ? 'spend' : 'collect'} ${amt} ${where}`;
     if (spend) return `The ${esc(bud(c.to))} spends ${amt} ${where}`;
-    return `The ${esc(seriesLabel(c.to))}${isCounty() ? '' : ' budget'} takes in ${amt} ${where}`;
+    return `The ${esc(seriesLabel(c.to))}${labelIsBudget(c.to) ? '' : ' budget'} takes in ${amt} ${where}`;
   }
   const scopeName = () => S.f || 'all';
   const fundWords = () => (S.f ? `from the ${esc(fn(S.f))}` : 'across all funds');
@@ -2793,7 +2809,7 @@
   const ledeFor = (c, sc) => (S.k === 'revenue' && sc.revenue ? incomeSentence(c) : headlineSentence(c, sc));
 
   /* A line far above the years either side of it (lineSpikes) in either budget being compared: the generated note, and
-     how much of the change it accounts for ("Leaving that line out, income rises $5.7M rather than falling $1.0M"). */
+     how much of the change it accounts for ("Leaving that line out, income rises rather than falling"). */
   function spikeWCNote(c, kind, { brief = false } = {}) {
     const word = kind === 'revenue' ? 'income' : 'spending';
     return [c.from, c.to].flatMap((k) => spikesIn(kind, {}, k)).map((s) => {
@@ -2810,10 +2826,10 @@
   }
 
   /* The draw's label and its parts in a comparison (see drawParts). */
-  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? 'Drawn from savings (the “Fund Balance Reserve” lines)' : 'Drawn from the reserve (the “Fund Balance Reserve” line)');
+  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? `Drawn from savings (the ${drawQuoted()} lines)` : `Drawn from the reserve (the ${drawQuoted()} line)`);
   function drawSplitNote(c, dr) {
     const parts = [[c.from, dr.f], [c.to, dr.t]].map(([k, x]) => [k, drawParts(k, vOf(x))]).filter(([, P]) => P);
-    return parts.length ? ` (${parts.map(([k, P]) => `${esc(seriesLabel(k))}: ${srcDoc(money(P.dc.v), P.dc.d, P.dc.p)} of it from dedicated data center revenue`).join('; ')})` : '';
+    return parts.length ? ` (${parts.map(([k, P]) => `${esc(seriesLabel(k))}: ${srcDoc(money(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()}`).join('; ')})` : '';
   }
 
   /* Two different kinds of figure in different years (e.g. a proposal against actual spending): say so, and offer the
@@ -2837,7 +2853,7 @@
   function tilesHTML(c, sc, { foot = true } = {}) {
     const tiles = [];
     const ex = sc.expense, notes = new Map();
-    const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : '$0');
+    const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
     if (ex && !(S.k === 'revenue' && sc.revenue)) {
       const tf = wcTotal(c.from, 'expense'), tt = wcTotal(c.to, 'expense');
       tiles.push(['Spending change', deltaHTML(vOf(tt) - vOf(tf), vOf(tf), mny), `<span class="nb">${esc(seriesLabel(c.from))}</span> ${fx(tf, 'expense')} → <span class="nb">${esc(seriesLabel(c.to))}</span> ${fx(tt, 'expense')}`]);
@@ -2854,8 +2870,8 @@
     if (dr && S.k !== 'revenue') { // the draw is not income: shown with spending only
       const Pt = drawParts(c.to, vOf(dr.t)), Pf = drawParts(c.from, vOf(dr.f));
       tiles.push([Pt ? 'Drawn from savings' : 'Drawn from the reserve', `<span>${lnk(dr.t, mny(vOf(dr.t)))}</span>`,
-        Pt ? `Of it, ${srcDoc(mny(Pt.dc.v), Pt.dc.d, Pt.dc.p)} from dedicated data center revenue (Fund Balance Projection). ${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : '$0')}${Pf ? ` ${drawDC(Pf, mny)}` : ''}. The budget's “Fund Balance Reserve” lines.`
-          : `${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : '$0')}. Money taken from savings; the budget's “Fund Balance Reserve” line.`]);
+        Pt ? `Of it, ${srcDoc(mny(Pt.dc.v), Pt.dc.d, Pt.dc.p)} from ${dcSource()} (Fund Balance Projection). ${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}${Pf ? ` ${drawDC(Pf, mny)}` : ''}. The budget's ${drawQuoted()} lines.`
+          : `${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}. Money taken from savings; the budget's ${drawQuoted()} line.`]);
     }
     const P = c.positions;
     if (P && S.k !== 'revenue') {
@@ -2908,7 +2924,7 @@
     if (!fund) return block('Moved between funds', list, 'wc-mv');
     return block(`Moved into the ${esc(fund)}`, into, 'wc-in') + block(`Moved out of the ${esc(fund)}`, out, 'wc-out');
   }
-  const defineMoved = () => `<details class="define"><summary>Why this matters</summary><p>The ${pfName()} is paid for mostly by taxes. The Water, Sewer, Stormwater and Solid Waste funds are paid for by their own fees. Work moved into the ${pfName()} is paid for from taxes from now on; work moved out of it is paid for by fees.</p><p class="define-more"><a href="${termHref('terms-funds')}">Every fund, and which are paid for by taxes →</a></p></details>`;
+  const defineMoved = () => (SENT('moved_definition') ? `<details class="define"><summary>Why this matters</summary><p>${SENT('moved_definition').replace(/\{primary\}/g, () => pfName())}</p><p class="define-more"><a href="${termHref('terms-funds')}">Every fund, and which are paid for by taxes →</a></p></details>` : '');
 
   /* Diverging bars: one row per group, the bar grows right for an increase and left for a decrease. */
   function divBars(rows, c, id, { title, note = '' }) {
@@ -3021,7 +3037,7 @@
     const rcc = { ...rc, id: `${D.newest_year}|revised~${D.newest_year}|proposed` };
     const sc = rc.scopes[scopeName()];
     const parts = [];
-    const fact = (label, kind) => { const f = wcTotal(rc.from, kind), t = wcTotal(rc.to, kind); return `<li>${label}: ${f ? fig(f) : '$0'} → ${t ? fig(t) : '$0'}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}</li>`; };
+    const fact = (label, kind) => { const f = wcTotal(rc.from, kind), t = wcTotal(rc.to, kind); return `<li>${label}: ${f ? fig(f) : money(0)} → ${t ? fig(t) : money(0)}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}</li>`; };
     if (sc?.expense) parts.push(fact('Spending', 'expense'));
     if (sc?.revenue) parts.push(fact('Income', 'revenue'));
     if (sc?.revenue?.draw && S.k !== 'revenue') parts.push(`<li>${drawLabel(rc, sc.revenue.draw)}: ${lnk(sc.revenue.draw.f)} → ${lnk(sc.revenue.draw.t)}${drawSplitNote(rc, sc.revenue.draw)}</li>`);
@@ -3060,10 +3076,10 @@
     return `<div class="wc-policies"><p class="wc-note">Tax rates are not printed in the budget tables. These notes say what the proposal and the revision did to them, next to the revenue line each one affects.</p>${blocks}</div>`;
   }
 
-  /* What changed for the Reserve Fund: the year-end balance in the newest figure against the comparison's, and the lines of
-     the Fund Balance Projection page that move it (beginning balance, revenues, expenditures, the operating deficit, the
-     committed data center revenue, ending balance), side by side where both figures print them. Every amount links to its
-     page; the draw is worded as everywhere else ("$4.7M drawn from savings ($1.9M of it from dedicated data center revenue)"). */
+  /* What changed for the reserve fund: the year-end balance in the newest figure against the comparison's, and the lines of
+       the reserve page that move it (beginning balance, revenues, expenditures, the operating deficit, the dedicated
+       revenue where the page prints one, ending balance), side by side where both figures print them. Every amount links to
+       its page; the draw is worded as everywhere else (see drawSplit). */
   function reserveChangesPage(c) {
     const name = D.reserve.name, to = resFind(parseKey(c.to).y, parseKey(c.to).m), from = resFind(parseKey(c.from).y, parseKey(c.from).m);
     document.title = pageTitle(`What changed: ${seriesLabel(c.to)} · ${name}`);
@@ -3097,8 +3113,8 @@
     const only = both ? '' : `<p class="wc-note">For ${esc(resLabel(from))} the Fund Balance Projection prints only the closing balance (${srcDoc(money(fe.v), from.doc, fe.p)}), so there are no lines to compare. The table shows the ${esc(resLabel(to))} lines.</p>`;
     const table = `<section class="panel" aria-labelledby="wc-res"><h2 class="total-label" id="wc-res">What moves the balance</h2>${only}
       <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Fund Balance Projection line</th>${both ? `<th scope="col" class="num">${esc(resLabel(from))}</th>` : ''}<th scope="col" class="num">${esc(resLabel(to))}</th>${both ? '<th scope="col" class="num">Effect on the balance</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from savings as revenue (its “Fund Balance Reserve” lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit and the committed data center revenue. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
-    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from dedicated data center revenue (Fund Balance Projection).` : 'The budget\'s “Fund Balance Reserve” lines.'}</p></li>` : ''}</ul>`;
+      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from savings as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
+    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (Fund Balance Projection).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
     return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">${lede}</p>${badgeHTML(c)}${start}</header>${changesFiltersHTML(c)}${tiles}${table}` };
   }
 
@@ -3160,7 +3176,7 @@
     }
     if (rv) {
       income += `<section class="panel" aria-labelledby="wc-inc"><h2 class="total-label" id="wc-inc">How it's paid for</h2>
-        <ul class="wc-facts">${(() => { const { f, t } = grp('revenue', null), notes = new Map(); return `<li>Income: ${f ? fig(f, { notes, what: wcWhat('revenue') }) : '$0'} → ${t ? fig(t, { notes, what: wcWhat('revenue') }) : '$0'}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}${gapNotes(notes)}</li>`; })()}
+        <ul class="wc-facts">${(() => { const { f, t } = grp('revenue', null), notes = new Map(); return `<li>Income: ${f ? fig(f, { notes, what: wcWhat('revenue') }) : money(0)} → ${t ? fig(t, { notes, what: wcWhat('revenue') }) : money(0)}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}${gapNotes(notes)}</li>`; })()}
 </ul>
         ${spikeWCNote(c, 'revenue')}
         ${divBars(rv.by_group.map(([g]) => ({ label: plainName(D.bureaus[g]), ...grp('revenue', (r) => r.bureau === g) })), c, 'wc-inc-b', { title: 'Income source' })}
@@ -3271,7 +3287,7 @@
     if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${V('self_reference', 'this government')} →`)}</p>`;
     const name = unitPage ? unitLabel(ui) : O.departments[di].name, word = S.k === 'revenue' ? 'takes in' : 'spends';
     const d = vOf(dr[2]) - vOf(dr[1]), p = vOf(dr[1]) ? Math.abs(d / vOf(dr[1])) * 100 : null;
-    const lede = `In the ${esc(bud(c.to))}, ${esc(name)} ${word} ${dr[2] ? fig(dr[2], { text: mny(dr[2].v) }) : '$0'}${fund ? ` from the ${esc(fund)}` : ''}, ${d === 0 ? 'the same as' : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than`} ${isCounty() ? `the ${esc(bud(c.from))}` : esc(seriesLabel(c.from))}.`;
+    const lede = `In the ${esc(bud(c.to))}, ${esc(name)} ${word} ${dr[2] ? fig(dr[2], { text: mny(dr[2].v) }) : money(0)}${fund ? ` from the ${esc(fund)}` : ''}, ${d === 0 ? 'the same as' : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than`} ${labelIsBudget(c.from) ? `the ${esc(bud(c.from))}` : esc(seriesLabel(c.from))}.`;
     const units = unitPage ? [] : b.by_unit.filter((r) => O.units[r[0]].dept === di).map(([u]) => ({ label: unitLabel(u), f: wcTotal(c.from, S.k, fund, (r) => r.unit === u), t: wcTotal(c.to, S.k, fund, (r) => r.unit === u), href: O.departments[di].bureaus ? unitHash(u) : null }));
     const fi = fund ? D.funds.indexOf(fund) : null;
     const mine = c.lines.map((ln, i) => i).filter((i) => { const ln = c.lines[i], a = acctOf(ln); return O.units[unitOfLine(ln)].dept === di && (!unitPage || unitOfLine(ln) === ui) && (fi == null || a[2] === fi) && acctKindOk(ln[0], S.k, fi == null); })
@@ -3857,7 +3873,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <div class="table-scroll" tabindex="0" role="region" aria-label="The City's budgets against the 6% limit, scrollable"><table class="table tl-table" aria-label="The City's budgets against the ${T.limit_pct}% tax revenue limit">
           <thead><tr><th scope="col">Budget</th><th scope="col" class="num">Tax revenue<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Year before<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Change</th><th scope="col">Against the ${T.limit_pct}% limit</th></tr></thead>
           <tbody>${rowsH}</tbody></table></div>
-        <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one), the figure this site compares a new budget with. Amounts open the page of the budget book that prints the lines. A budget over the limit needs Council's waiver vote, majority of the whole Council plus one ${cites(T.section)}; this site does not track the votes.${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § 13.14 above.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
+        <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one), the figure this site compares a new budget with. Amounts open the page of the budget book that prints the lines.${T.calendar_note ? ` ${tlFill(T.calendar_note, { cite: cites(T.section) })}` : ''}${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § ${esc(T.transition.section)} above.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
         <details class="values tl-lines"><summary>Which lines count</summary><ul>${counted.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): counted. ${esc(l[3])}</li>`).join('')}${left.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): not counted. ${esc(l[3])}</li>`).join('')}</ul></details>
       </div>`;
   }
@@ -3901,7 +3917,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const govByRoute = (r) => GOV(govIds().find((id) => GOV(id).route === r) || '');
   const govName = (g) => govByRoute(g)?.short || g;
-  const govShort = (g) => govName(g).replace(/ of Lancaster$/, '');
+  const govShort = (g) => govByRoute(g)?.label || g; // the government's switch label ("City", "County"), from text.switch_label
   const rateNum = (n) => String(+n.toFixed(4));
   const rateText = (r) => (r.unit === '%' ? `${rateNum(r.rate)}%` : `${rateNum(r.rate)} mills`);
   // A rate, linked to its source. A calculated rate says so, and a rate the budget book does not print says where it is
@@ -3924,7 +3940,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
     return [...ys.entries()].sort((a, b) => a[0] - b[0]);
   }
-  const signMoney = (n) => (Math.round(n) === 0 ? '$0' : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
+  const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -4249,14 +4265,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
     document.documentElement.setAttribute('data-entity', CFG.route);
     document.title = pageTitle('Overview');
     $('wordmark').textContent = SITE; $('wordmark').setAttribute('href', eh(''));
-    document.querySelector('meta[name=description]')?.setAttribute('content', CFG.description);
+    document.querySelector('meta[name=description]')?.setAttribute('content', CFG.description || BASE.site.description || '');
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
     const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
-      if (a.dataset.nav === 'calendar') a.closest('li').hidden = !has('budget_calendar'); // only a government with a budget calendar
+      if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
+        a.closest('li').hidden = !has('budget_calendar');
+        a.textContent = CFG.calendar?.nav_label || '';
+      }
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length; // What would you pay? needs web/data/tax_rates.json
     });
     jumpIndexReset();

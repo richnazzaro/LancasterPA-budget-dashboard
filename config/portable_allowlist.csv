@@ -1,3 +1,10 @@
 file,category,pattern,reason
 scripts/check_portable.py,*,.,The checker's own pattern table names what it looks for; it is not engine behaviour.
 scripts/validate_config.py,*,data/|org_|_2027|county,"Temporary: today's CSV paths, mapped to their schemas until Phase 1/2 move the files into governments/<id>/ and the loader resolves them."
+web/app.js,money_or_wording,"l\.l\.replace\(/\^",Generic text idiom: strips the parentheses a printed line label is wrapped in; the `$1` is a regex backreference and no money or government wording is involved.
+web/app.js,money_or_wording,"new RegExp\(s\.file\.replace","Generic pattern builder for a government's text `source_labels`: escapes the file pattern and turns {year} into a capture group; `$&` and `$1` are replacement tokens, not money."
+web/app.js,money_or_wording,"replace\(/\\s\*\\bpp\?","Generic note-tidying idiom (drops page references, empty parentheses and doubled spaces); the `$1` and `$2` are regex backreferences, and no government wording is in the pattern."
+web/app.js,money_or_wording,const bindRate = ,"Generic regex: keeps a rate's link on the same line as the word before it with a non-breaking space; `$1` and `$2` are backreferences, no money."
+web/app.js,money_or_wording,"more per \$1,000 of earned income","Unit wording: a percentage rate is dollars per $1,000 of income, ten to the point. It is how any earned-income rate reads, not a figure of any government."
+web/app.js,money_or_wording,"more per \$1,000 of assessed value","Unit wording: a millage is dollars per $1,000 of assessed value by definition. It is how any millage reads, not a figure of any government."
+web/app.js,money_or_wording,"Breakdown\$/i","Generic heading rewrite for the in-page section list (""Spending Breakdown"" becomes ""Spending breakdown""); `$1` is a regex backreference, no money or government wording."

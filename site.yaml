@@ -2,6 +2,7 @@
 # scripts/manifest.py turns this file into web/data/manifest.json, which the website reads (Phase 3A);
 # scripts/validate_config.py checks it against schemas/site.schema.json.
 title: Lancaster Budget Dashboard                 # the site's name: header, browser tab, About page
+description: County and City of Lancaster budget information, straight from their published materials.   # the page description until a government's own replaces it (web/index.html meta, filled by app.js)
 contact_email: budget@nazwel.net                 # web/config.json contact_email
 repository: https://github.com/richnazzaro/LancasterPA-budget-dashboard   # web/config.json project_repository
 default_government: lancaster-city               # PLAN.md "Opening view": / always opens the City (web/config.json default_entity: city)

@@ -21,6 +21,14 @@
     "Lancaster Budget Dashboard"
    ]
   },
+  "description": {
+   "type": "string",
+   "minLength": 1,
+   "description": "One sentence about the whole site, used as the page description (search engines, link previews) until a government's own description replaces it. Leave out for none.",
+   "examples": [
+    "County and City of Lancaster budget information, straight from their published materials."
+   ]
+  },
   "contact_email": {
    "type": "string",
    "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",

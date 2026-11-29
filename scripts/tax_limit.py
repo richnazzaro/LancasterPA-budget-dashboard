@@ -26,6 +26,8 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
+import markdown_lite
+
 TAX_GROUP = "tax revenue"  # the books' revenue group ("Tax Revenue" / "Tax Revenues"), for the unreviewed-line check
 
 
@@ -118,6 +120,9 @@ def build(designated: dict, rule: dict, docs, gov=None) -> dict | None:
         "section": cfg["section"],
         "baseline_measure": cfg["baseline_measure"],
         "transition": cfg.get("transition"),
+        # The government's own sentences about the limit (reader text, inline Markdown; {cite} and {section} are filled
+        # by the website): said in the schema's words, only when the file has them.
+        **{k: markdown_lite.inline(cfg[k]) for k in ("waiver_note", "transition_note", "calendar_note") if cfg.get(k)},
         # [object code, name, counts (bool), reason]
         "lines": [[r["code"], r["name"], r["counts"] == "yes", r["reason"]] for r in lines],
         "tests": tests,

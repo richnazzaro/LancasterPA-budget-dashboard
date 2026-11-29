@@ -94,7 +94,7 @@
     },
     "footer": "<p class=\"hint\">The details of notices and hearings are set in the City's Administrative Code, which this page does not cover. Words used on this site: <a href=\"/city/terms\">Funds and terms</a>. Where the figures come from: <a href=\"/city/about\">About the data</a>.</p>",
     "intro": "Who prepares the City's budget, who approves it, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.",
-    "nav_label": "Budget calendar",
+    "nav_label": "Home Rule and the Budget",
     "sections": [
      {
       "html": "<section class=\"panel\" id=\"cal-year\" tabindex=\"-1\" aria-labelledby=\"cal-year-t\"><h2 class=\"panel-title\" id=\"cal-year-t\">The budget calendar</h2>\n        <p class=\"cal-lead\"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[8.01]], so each year's budget is made during the year before it. The Mayor proposes; City Council changes and adopts; the public can read, ask and be heard along the way.</p>\n        <div class=\"cal-wrap\">{{timeline}}</div>\n        <ul class=\"cal-key\">\n          <li><span class=\"cal-deadline-tag\">Deadline</span> A date the charter sets. Where it says what happens if the date is missed, the step says so.</li>\n          <li><span class=\"cal-who-tag\">Mayor</span> <span class=\"cal-who-tag\">Council</span> <span class=\"cal-who-tag\">Public</span> Who acts at that step.</li>\n          <li>Steps with no month have no fixed date: the charter ties them to another step instead.</li>\n        </ul>\n      </section>",
@@ -462,10 +462,13 @@
     }
    },
    "text": {
+    "data_center_line": "Committed data center revenue",
+    "data_center_source": "dedicated data center revenue",
     "department_figure_word": "Budget",
     "departments_note": "Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.",
     "departments_title": "Departments",
     "figures_note": "Every figure you can pick on the City pages is one of these.",
+    "moved_definition": "The {primary} is paid for mostly by taxes. The Water, Sewer, Stormwater and Solid Waste funds are paid for by their own fees. Work moved into the {primary} is paid for from taxes from now on; work moved out of it is paid for by fees.",
     "units_note": "Bureaus as on the city's 2027 org chart. Select one to see its line items.",
     "units_title": "Spending by Bureau",
     "years_note": "Each year shows one kind of figure: actual, projected or proposed{projections}."
@@ -740,6 +743,16 @@
     "departments_note": "The County's departments are grouped as in its budget book. Select a group to see its departments, or the arrow beside it to see it year by year.",
     "departments_title": "Departments by Group",
     "figures_note": "Every figure on the County pages is one of these.",
+    "source_labels": [
+     {
+      "file": "County-ACFR-{year}.pdf",
+      "label": "the {year} audited report"
+     },
+     {
+      "file": "County-{year}-Budget-Book.pdf",
+      "label": "the {year} budget book"
+     }
+    ],
     "units_note": "Departments as the County's 2026 budget book groups them. Select one to see its line items.",
     "units_title": "Spending by Department",
     "years_note": "Each year shows the County's budget."
@@ -767,6 +780,7 @@
  "site": {
   "contact_email": "budget@nazwel.net",
   "default_government": "lancaster-city",
+  "description": "County and City of Lancaster budget information, straight from their published materials.",
   "governments": [
    "lancaster-city",
    "lancaster-county"

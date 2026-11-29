@@ -59,6 +59,9 @@
       "description": "The figure for the year before that the budget is compared with.",
       "examples": ["projected"]
     },
+    "waiver_note": {"type": "string", "description": "The sentence under an over-limit budget saying what a waiver takes. Inline Markdown; {cite} becomes the linked section reference of the limit. Leave out for no sentence.", "examples": ["Needs a Council waiver vote, majority of the whole Council plus one {cite}."]},
+    "transition_note": {"type": "string", "description": "The note under an over-limit budget in a transition year, said in the government's words. Inline Markdown; {section} becomes the linked transition section number. Used only when `transition` is set.", "examples": ["Section {section} may waive the limit for budgets adopted in the charter's first two years."]},
+    "calendar_note": {"type": "string", "description": "The sentence under the tax limit table on the budget calendar page: what it compares, what a waiver takes. Inline Markdown; {cite} becomes the linked section reference of the limit.", "examples": ["A budget over the limit needs Council's waiver vote, majority of the whole Council plus one {cite}; this site does not track the votes."]},
     "transition": {
       "type": "object",
       "additionalProperties": false,

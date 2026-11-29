@@ -40,6 +40,8 @@ WEB = ROOT / "web"
 # The order figure words are listed in the controls' "What do these mean?" panel: a generic order of every figure kind,
 # filtered to the ones a government defines under display.measures (the engine's own list, not a fact about anyone).
 FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
+# government.yaml `text` keys that are one sentence each, carried into the manifest's `text` (schemas/government.schema.json).
+GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source")
 
 
 def _read_json(path: Path):
@@ -109,6 +111,13 @@ def _text(gov: govconfig.Gov, kind: dict) -> dict:
     content/*.md block of this government (block Markdown; the website takes a one-paragraph block inline where a sentence
     is needed). A file holds one block, or several under `<!-- block: name -->` markers (markdown_lite.blocks)."""
     out = {k: markdown_lite.inline(v) for k, v in (kind.get("text") or {}).items()}
+    # The government's own sentences from government.yaml `text` (the moved-work definition, the dedicated-revenue names):
+    # inline Markdown, under the same names. source_labels is data, not a sentence: it is carried as written.
+    for k in GOVERNMENT_SENTENCES:
+        if gov["text"].get(k):
+            out[k] = markdown_lite.inline(gov["text"][k])
+    if gov["text"].get("source_labels"):
+        out["source_labels"] = gov["text"]["source_labels"]
     seen = set()
     for path in sorted(gov.content.glob("*.md")):
         for name, html in markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).items():
