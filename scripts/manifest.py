@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Write web/data/manifest.json: everything the website needs to know about the site and each government
+(docs/portable/PLAN.md Phase 3A).
+
+The website (web/app.js) names no government. It reads this file at start-up and takes from it the site's title and
+contact, the government switch, each government's route, names, words, figure labels, funds, data and PDF paths,
+which optional sections it has (features) and its reader-facing text. Everything here comes from:
+
+  site.yaml                                   title, contact, repository, default government, order, tax estimate
+  kinds/<kind>.yaml                           default words for the kind (vocabulary, figure labels)
+  governments/<id>/government.yaml            names, route, text, display rules, features, data files
+  governments/<id>/mapping/funds.csv          the fund list: role, who pays for it, what it is
+  governments/<id>/content/*.md               reader-facing text blocks (Markdown, converted here)
+  governments/<id>/content/calendar.yaml      the budget calendar page, when the government has one
+  web/<data_path>budget.json (built first)    to resolve each `auto` feature: shown when its data exists
+
+A government appears only when its budget.json exists (the switch lists governments with data). The file is
+deterministic: keys sorted, no build time, so a rebuild with no change writes the same bytes.
+
+Usage:
+    python scripts/manifest.py            write web/data/manifest.json (build_dataset.py calls write() after building)
+    python scripts/manifest.py --check    exit 1 when web/data/manifest.json is not what the files say now
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+import govconfig
+import markdown_lite
+
+ROOT = govconfig.ROOT
+OUT = ROOT / "web" / "data" / "manifest.json"
+WEB = ROOT / "web"
+
+# The order figure words are listed in the controls' "What do these mean?" panel: a generic order of every figure kind,
+# filtered to the ones a government defines under display.measures (the engine's own list, not a fact about anyone).
+FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+
+
+def _funds(gov: govconfig.Gov) -> list[dict]:
+    """mapping/funds.csv as the site shows it, in file order."""
+    path = gov.mapping / "funds.csv"
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    out = []
+    for r in rows:
+        out.append({
+            "name": r["name"],
+            "role": r["role"],
+            "paid_by": r["paid_by"],
+            "paid_short": (r.get("paid_short") or "").strip(),
+            # Funds and terms shows `long_description` where a government keeps `description` as a short name.
+            "about": (r.get("long_description") or "").strip() or r["description"],
+        })
+    return out
+
+
+def _feature(mode, present: bool) -> bool:
+    if mode is True or mode == "on":
+        return True
+    if mode is False or mode == "off":
+        return False
+    return bool(present)
+
+
+def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
+    """Each feature resolved to true/false: `on`/`off` as set, `auto` = its data or file exists."""
+    data = gov.web_data
+    changes = _read_json(data / "changes.json") or {}
+    present = {
+        "reserve": bool(budget.get("reserve")),
+        # A reserve shown as a projection curve (proposed/revised/projected figures) or as budget-and-actual balances:
+        # the shape of the government's own reserve data decides, not its kind.
+        "reserve_curve": any(e.get("measure") in ("proposed", "revised", "projected", "projection")
+                             for e in (budget.get("reserve") or {}).get("entries") or []),
+        "elected_units": any((u or {}).get("elected") for u in (budget.get("org") or {}).get("units") or []),
+        "staffing": (data / "staffing.json").exists(),
+        "actuals": bool(budget.get("actuals")),
+        "projections": bool(budget.get("projection")),
+        "tax_limit": bool(budget.get("tax_limit")),
+        "tax_estimate": any(r.get("gov") == gov["route"] for r in tax_rows),
+        "budget_calendar": (gov.content / "calendar.yaml").exists() or bool(gov["text"].get("budget_calendar_links")),
+        "context_facts": bool(budget.get("context")),
+        "unit_descriptions": bool((budget.get("org") or {}).get("desc_doc")),
+        "income_sources": "income_sources" in budget,
+        # The What changed page either offers every pair of figures the site has (more than one comparison in the
+        # changes data) or only the pairs the government's data holds.
+        "changes_any_pair": len(changes.get("comparisons") or {}) > 1,
+    }
+    return {name: _feature(mode, present.get(name, False)) for name, mode in gov["features"].items()}
+
+
+def _text(gov: govconfig.Gov, kind: dict) -> dict:
+    """The government's reader-facing text: {name: HTML}. The kind's `text` sentences (inline Markdown) first, then every
+    content/*.md block of this government (block Markdown; the website takes a one-paragraph block inline where a sentence
+    is needed). A file holds one block, or several under `<!-- block: name -->` markers (markdown_lite.blocks)."""
+    out = {k: markdown_lite.inline(v) for k, v in (kind.get("text") or {}).items()}
+    seen = set()
+    for path in sorted(gov.content.glob("*.md")):
+        for name, html in markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).items():
+            if name in seen:
+                raise govconfig.ConfigError(f"{govconfig.rel(path)}: block {name!r} is defined twice")
+            seen.add(name)
+            out[name] = html
+    return out
+
+
+def _doc_folders(gov: govconfig.Gov) -> dict:
+    """{PDF file name: subfolder of sources/} for books saved in a subfolder (book YAML `folder`), so the website links
+    them at <pdf_path><folder>/<file>."""
+    return {cfg["source_doc"]: cfg["folder"] for cfg in govconfig.load_books(gov.id).values() if cfg.get("folder")}
+
+
+def _inline(html: str) -> str:
+    """A definition sits inside a <dd> as it always has: a single paragraph loses its <p> wrapper."""
+    m = re.fullmatch(r"<p>(.*)</p>", html.strip(), re.S)
+    return m.group(1) if m and "<p>" not in m.group(1) else html
+
+
+TERMS_SKIP = {"id"}
+SLOT_KEYS = {"balance"}   # top-level strings that are Markdown with {{slots}}
+
+
+def _terms(gov: govconfig.Gov) -> dict | None:
+    """content/terms.yaml with every definition converted from Markdown; {{slots}} are left for the site."""
+    path = gov.content / "terms.yaml"
+    if not path.exists():
+        return None
+    data = govconfig.read_yaml(path)
+    out: dict = {"figures": [{"id": f["id"], "text": _inline(markdown_lite.convert(f["text"]))} for f in data["figures"]]}
+    if data.get("balance"):
+        out["balance"] = _inline(markdown_lite.convert(data["balance"]))
+    if data.get("not_shown"):
+        out["not_shown"] = {k: (_inline(markdown_lite.convert(v)) if k == "text" else v) for k, v in data["not_shown"].items()}
+    return out
+
+
+def _calendar(gov: govconfig.Gov) -> dict | None:
+    cal = govconfig.calendar(gov.id)
+    if cal is None:
+        return None
+    return markdown_lite.convert_tree(cal, skip={"documents", "month", "who", "deadline", "new_year", "cite",
+                                                  "when", "title", "nav_label", "missed_label", "id", "section_pages",
+                                                  "html"})  # `sections[].html` is markup, not markdown: it is passed through as written
+
+
+def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | None:
+    budget = _read_json(gov.web_data / "budget.json")
+    if budget is None:
+        return None
+    kind = govconfig.load_kind(gov.kind)
+    words = govconfig.vocabulary(gov.data)
+    text = gov["text"]
+    measures = gov["display"]["measures"]
+    files = gov.get("data_files", {})
+    entry = {
+        "id": gov.id,
+        "route": gov["route"],
+        "kind": gov.kind,
+        "kind_name": kind["name"],
+        "label": text["switch_label"],
+        "name": gov["name"],
+        "short": gov["short_name"],
+        "possessive": text["possessive"],
+        "description": text["description"],
+        "tagline": text["tagline"],
+        "footer": text["footer"],
+        "vocabulary": words,
+        "figures": {m: {"label": govconfig.figure_label(gov.data, m), **({"status": v["status"]} if v.get("status") else {})}
+                    for m, v in measures.items()},
+        "figure_labels": {**kind.get("figure_labels", {}), **{m: govconfig.figure_label(gov.data, m) for m in measures}},
+        "explain_figures": [m for m in FIGURE_ORDER if m in measures],
+        "primary_fund": gov.primary_fund,
+        "funds": _funds(gov),
+        # government.yaml display.fund_names, in its order: the funds whose shown name differs from the book's
+        "fund_names": [[k, v] for k, v in gov["display"].get("fund_names", {}).items()],
+        "data_path": gov["data_path"],
+        "pdf_path": gov["pdf_path"],
+        "files": list(files.get("eager", [])),
+        "lazy_files": list(files.get("lazy", [])),
+        "features": _features(gov, budget, tax_rows),
+        "terms": _terms(gov),
+        "text": _text(gov, kind),
+        "doc_folders": _doc_folders(gov),
+    }
+    if (gov.get("org") or {}).get("as_of"):
+        entry["org_as_of"] = gov["org"]["as_of"]
+    if gov["display"].get("reserve_name"):
+        entry["reserve_name"] = gov["display"]["reserve_name"]
+    if text.get("title_suffix"):
+        entry["title_suffix"] = text["title_suffix"]
+    if text.get("adopted"):
+        entry["adopted"] = text["adopted"]
+    cal = _calendar(gov)
+    if cal is not None:
+        entry["calendar"] = cal
+    ab = govconfig.about(gov.id)
+    if ab is not None:
+        entry["about"] = ab
+    return entry
+
+
+def build() -> dict:
+    site = govconfig.load_site()
+    tax = site.get("tax_estimate")
+    tax_rows = ((_read_json(WEB / tax["rates"]) or {}).get("rates", [])) if tax else []
+    govs = {}
+    for gid in site["governments"]:
+        e = government_entry(govconfig.government(gid), site, tax_rows)
+        if e is not None:
+            govs[gid] = e
+    if site["default_government"] not in govs:
+        raise govconfig.ConfigError(f"site.yaml, field default_government: {site['default_government']!r} has no "
+                                    f"built data (web/<data_path>budget.json); build it first")
+    out_site = {
+        "title": site["title"],
+        "contact_email": site["contact_email"],
+        "repository": site["repository"],
+        "default_government": site["default_government"],
+        "governments": [g for g in site["governments"] if g in govs],
+    }
+    if site.get("description"):
+        out_site["description"] = site["description"]
+    if tax:
+        out_site["tax_estimate"] = tax
+    return {"site": out_site, "governments": govs}
+
+
+def render(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+
+
+def write(path: Path = OUT) -> Path:
+    path.write_text(render(build()), encoding="utf-8")
+    return path
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Write web/data/manifest.json from site.yaml, kinds/ and governments/.")
+    ap.add_argument("--check", action="store_true", help="exit 1 when the written manifest is out of date")
+    a = ap.parse_args()
+    if a.check:
+        now = render(build())
+        old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+        if now != old:
+            print(f"{govconfig.rel(OUT)} is out of date: run python scripts/manifest.py")
+            return 1
+        print(f"{govconfig.rel(OUT)} is up to date")
+        return 0
+    p = write()
+    print(f"Manifest: {govconfig.rel(p)} ({p.stat().st_size:,} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except govconfig.ConfigError as e:
+        sys.exit(f"configuration error: {e}")

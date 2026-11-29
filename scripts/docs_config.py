@@ -28,6 +28,7 @@ FILES = [
     ("kind.schema.json", "rarely edited; shared by every government of the kind"),
     ("book.schema.json", "the reviewer of each new PDF (drafted by the detect step from Phase 4)"),
     ("calendar.schema.json", "whoever writes the government's budget calendar from its own documents"),
+    ("about.schema.json", "whoever writes the government's About page: the site's sources, checks and limits, in its own words"),
     ("tax_limit.schema.json", "whoever sets up a legal tax limit test"),
 ]
 

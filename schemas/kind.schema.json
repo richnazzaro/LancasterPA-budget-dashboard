@@ -44,8 +44,44 @@
         "unit": {"type": "string", "description": "The word for the level under a department.", "examples": ["Bureau"]},
         "category": {"type": "string", "description": "The word for a spending category.", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
-        "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]}
+        "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]},
+        "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
+        "self_possessive": {
+      "type": "string",
+      "description": "The government's own name with 's, as shown in a sentence ('the City's', 'the County's').",
+      "examples": ["the City's"]
+    },
+    "department_plural": {
+      "type": "string",
+      "description": "The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city).",
+      "examples": ["Departments"]
+    },
+    "unit_plural": {
+      "type": "string",
+      "description": "The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city).",
+      "examples": ["Bureaus"]
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"type": "string"},
+      "description": "The drill-down levels, widest first, for breadcrumbs and buttons: department, unit, line item.",
+      "examples": [["Department", "Bureau", "Line item"]]
+    },
+    "division_suffix": {
+      "type": "string",
+      "description": "What follows a unit's division name (' Division'); empty when the books print it as it is.",
+      "examples": [" Division"]
+    },
+    "division": {"type": "string", "description": "The word written after a unit's division name (\"Police Division\"); leave out to show the division name alone.", "examples": ["Division"]}
       }
+    },
+    "text": {
+      "type": "object",
+      "description": "Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one.",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {"type": "string"},
+      "examples": [{"departments_title": "Departments"}]
     },
     "figure_labels": {
       "type": "object",

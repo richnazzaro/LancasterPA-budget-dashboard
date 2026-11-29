@@ -42,7 +42,9 @@
         "unit": {"type": "string", "description": "The word for the level under a department.", "examples": ["Bureau"]},
         "category": {"type": "string", "description": "The word for a spending category (salaries, benefits, operating...).", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
-        "budget_document": {"type": "string", "description": "What the government's budget document is called in running text.", "examples": ["budget book"]}
+        "budget_document": {"type": "string", "description": "What the government's budget document is called in running text.", "examples": ["budget book"]},
+        "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
+        "division": {"type": "string", "description": "The word written after a unit's division name (\"Police Division\"); leave out to show the division name alone.", "examples": ["Division"]}
       }
     }
   },
@@ -299,6 +301,24 @@
       "description": "Optional pages and sections. Each is auto, on or off.",
       "required": ["reserve", "staffing", "actuals", "projections", "tax_limit", "tax_estimate", "budget_calendar", "context_facts", "unit_descriptions", "income_sources"],
       "properties": {
+        "changes_any_pair": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds.",
+          "examples": ["auto"]
+        },
+        "reserve_curve": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances.",
+          "examples": ["auto"]
+        },
+        "elected_units": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "Units that are elected offices (the org data marks them). auto = shown when at least one unit is marked.",
+          "examples": ["auto"]
+        },
         "reserve": {"$ref": "#/$defs/feature_mode", "description": "The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off.", "examples": ["auto"]},
         "staffing": {"$ref": "#/$defs/feature_mode", "description": "Staff sections: budgeted positions from the books' staffing schedules. auto, on or off.", "examples": ["auto"]},
         "actuals": {"$ref": "#/$defs/feature_mode", "description": "Audited actual figures from annual financial reports, shown beside the budget. auto, on or off.", "examples": ["off"]},

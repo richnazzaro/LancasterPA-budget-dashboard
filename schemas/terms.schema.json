@@ -1,0 +1,64 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "terms.schema.json",
+ "title": "content/terms.yaml",
+ "description": "What the Funds and terms page says about this government's figures and its main fund's balance. Markdown, with {{slots}} the website fills at display time.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "figures"
+ ],
+ "properties": {
+  "balance": {
+   "type": "string",
+   "description": "What the main fund's balance is, shown after the fund table. {{open}} is a link to the fund's page."
+  },
+  "not_shown": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "title",
+    "text"
+   ],
+   "description": "The term that says which figures the site leaves out (or, for a government whose books label figures differently, why).",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Anchor id, used in links from other pages."
+    },
+    "title": {
+     "type": "string",
+     "description": "The term's heading."
+    },
+    "text": {
+     "type": "string",
+     "description": "The definition. {{newest_year}}, {{adopted_text}} and {{adopted_years}} are filled by the site."
+    }
+   }
+  },
+  "figures": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Every figure word the site shows for this government, in display order.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The figure's id (a `display.measures` key, plus income and calculated)."
+     },
+     "text": {
+      "type": "string",
+      "description": "The definition. {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}} and {{totals_link}} are filled by the site."
+     }
+    }
+   }
+  }
+ }
+}

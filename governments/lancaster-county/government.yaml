@@ -51,13 +51,16 @@ display:
     Fund H+R+EI: Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)
 
 features:
-  reserve: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
+  reserve: auto
+  changes_any_pair: auto
+  reserve_curve: auto
+  elected_units: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
   staffing: "off"                          # scripts/build_county.py: "No staffing.json: the County books print no positions"
   actuals: auto                          # data/processed/county/actuals_acfr_*.csv
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # data/tax_rates.csv has County rows
-  budget_calendar: "off"                   # City only today (web/config.json has budget_calendar for the City only)
+  budget_calendar: "off"                   # City only today (content/calendar.yaml.json has budget_calendar for the City only)
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
   unit_descriptions: "off"                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)

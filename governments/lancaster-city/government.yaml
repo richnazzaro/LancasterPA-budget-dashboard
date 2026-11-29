@@ -78,13 +78,16 @@ display:
   reserve_name: Reserve Fund             # web/data/budget.json reserve.name; listed last in every Fund list (AGENTS.md)
 
 features:
-  reserve: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
+  reserve: auto
+  changes_any_pair: auto
+  reserve_curve: auto
+  elected_units: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
   staffing: auto                         # web/data/staffing.json from the books' staffing schedules
   actuals: "off"                           # the City has no audited-actuals view today (web/app.js shows D.actuals only for the County)
   projections: auto                      # data/processed/budget_long_2028-2029-Budget-Projections.csv
   tax_limit: auto                        # config/tax_limit.json + data/tax_limit_lines.csv (Charter § 8.08 6% test)
   tax_estimate: auto                     # data/tax_rates.csv has City rows
-  budget_calendar: auto                  # web/config.json entities.city.budget_calendar; page "How the City budget is made"
+  budget_calendar: auto                  # content/calendar.yaml; the page "How the City budget is made"
   context_facts: "off"                     # County only today (data/county/context_facts.csv)
   unit_descriptions: auto                # data/org_descriptions_2027.csv
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not data/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
@@ -98,11 +101,6 @@ text:                                    # web/config.json entities.city
   description: City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books.
   tagline: This is an independent project, not associated with the City of Lancaster.
   footer: An independent transparency project using the City of Lancaster's published budget books.
-  budget_calendar_links:                 # web/config.json entities.city.budget_calendar
-    charter_title: Home Rule Charter
-    charter_url: https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopted-Home-Rule-Charter.pdf
-    old_rules_title: 2024 audited financial statements
-    old_rules_url: https://www.cityoflancasterpa.gov/wp-content/uploads/2025/12/COL-Financial-Statements-2024.pdf
 
 data_files:                              # web/config.json entities.city.files / lazy_files
   eager: [changes, staffing]

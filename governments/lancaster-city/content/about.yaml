@@ -1,0 +1,89 @@
+# The About page (#/about) — the City's own words.
+# scripts/manifest.py copies this into web/data/manifest.json (`about`); web/app.js renders it.
+#
+# Each section is markup with positional slots: {0}, {1}, … are filled, in order, with the values
+# web/app.js passes for that section (links, counts, the lists built from the data). A section the
+# government has no data for is left out altogether (see `when` in app.js renderAbout()).
+#
+#   sources       the reader-facing account of where the figures come from
+#   projections   only when the books print multi-year estimates
+#   reserve       only when the books have a fund balance page
+#   books         the books in use, then how to read a word or fund
+#   departments   how lines are grouped, from the organizational chart
+#   validation    how the extraction was checked, and how many conflicts are logged
+#   totals        printed totals, the gap sign and calculated sums
+#   income        what counts as income, and what does not
+#   known         the reviewed notes on the source books
+#   data          the files the site publishes
+#   contact       the email address, when the site has one
+
+text:
+  sources: |
+    <h2 class="about-h">Sources</h2>
+    <p>Every figure comes from {0} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
+    <ul>
+      <li><strong>{1}: Actual</strong>, the audited spending reported in the budget book published two years later.</li>
+      {2}
+      <li><strong>{3}: Proposed and Revised</strong>, both from the {3} book, so you can compare what changed between them. Neither is an adopted budget.</li>
+      {4}
+    </ul>
+    {5}
+    <p>Year-to-date columns and an older book's own-year proposal are not shown.</p>
+
+  sources_projected: |
+    <li><strong>{0}: Projected</strong>, {1} year-end estimate (the revised projection when present) from the next year's book. The actual for {2} not published yet.</li>
+
+  sources_projection: |
+    <li><strong>{0}: Projection</strong>, {1} own multi-year estimates made with the {2} budget, from its {3}. They appear only at the end of the multi-year charts and tables (Totals by Year and the Staff salaries table), drawn lighter and labelled "Projection"; they are never the year you pick, and the headline, the change sentence and What changed stay on {4}.</li>
+
+  sources_budget_figure: |
+    <p>Each year also has <strong>one budget figure</strong> you can pick in Budget year or Compare with: the <strong>Amended</strong> budget where the next year's book prints one{0}, otherwise the <strong>Adopted</strong> budget{1}; never both. It is not drawn on the multi-year charts.</p>
+
+  projections: |
+    <h2 class="about-h">Projections</h2>
+    <p>The {0} prints every account line of the {1} and the four utility funds for {2}, with each fund's total income, total spending and surplus or deficit. The site checks every section and fund total against its lines, as it does for the budget books. Its {3}: no water, sewer, stormwater or trash rate increases; 3% salary increases; {4} costs following each department's history; and, in the utility funds, 5% medical and 2% operating cost increases. {5} notes that actual results will differ where costs depart from past trends.</p>
+    <p>The projections list no money drawn from savings (their "Fund Balance Reserve" lines are blank), so where spending is higher than income they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
+
+  reserve: |
+    <h2 class="about-h">{0}</h2>
+    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the budget book's Fund Balance Projection page. Each book prints the actual balance at the end of the year two years earlier; that is the <strong>actual</strong> year-end balance for that year (unaudited for recent years). The newest book also prints a projected balance for the prior year and proposed and revised balances for the newest year. The same one-kind-per-year rule applies. Where a book prints two columns that disagree, the revised column is used and the difference is stated on the page.</p>
+
+  books: |
+    <p>Books in use:</p><ul>{0}{1}</ul>
+    <p>Years appear as soon as the books that report them have been processed.</p>
+    <p>Not sure what a word or fund means? See <a href="{2}">Funds and terms</a>.</p>
+    {3}
+
+  calendar_note: |
+    <p>Who prepares and approves the budget, and by when: <a href="{0}">{1}</a>, the budget calendar in {2} {3}.</p>
+
+  departments: |
+    <h2 class="about-h">Departments and bureaus</h2>
+    <p>Departments and bureaus follow {0} <a href="{1}" target="_blank" rel="noopener">{2}</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from {0} <a href="{3}" target="_blank" rel="noopener">{4}</a>.</p>
+
+  validation: |
+    <h2 class="about-h">Validation</h2>
+    <p>Line items were extracted from the PDFs by script (scanned books were OCR'd first). Figures are shown as printed, never adjusted. Where overlapping books disagree on the same figure, the rule above decides and the disagreement is logged ({0} so far). Lines of $0 are left out.</p>
+
+  totals: |
+    <h2 class="about-h" id="about-totals">Printed and calculated totals</h2>
+    <p>Every total is shown exactly as {0} printed it, and links to its page. The site adds up the line items under each printed total (each section, department roll-up and fund) only to check it. A difference of up to $5 on a section total, or up to 50 cents for each line in a larger roll-up, is {1} rounding to whole dollars and is not mentioned.</p>
+    <p>Where the lines add up to something else, the printed total is still the one shown. It carries a <span class="gap-mark" aria-hidden="true">{2}</span> sign, and a note beside it gives what the lines add up to, the difference, and the reviewed explanation from the list of known problems below.</p>
+    <p>Where the book prints no total for exactly what you are looking at, the figure is this site's own sum of the line items, labelled <span class="calc-tag">calculated</span>. That covers all funds together, departments and bureaus regrouped to the 2027 org chart, spending categories, and line items narrowed by a search.</p>
+
+  income: |
+    <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
+    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from savings and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
+
+  known: |
+    <h2 class="about-h">Known problems in the source books</h2>
+    <p>These come from errors in {0} documents, not the extraction. A person reviewed each one.</p>
+    <details class="values" id="about-issues" tabindex="-1"><summary>Show all {1} notes</summary><ul>{2}</ul></details>
+
+  data: |
+    <h2 class="about-h">Get the data</h2>
+    <p><a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}staffing.json">staffing.json</a> (budgeted positions), <a href="{0}conflicts.json">conflicts.json</a>, <a href="{0}changes.json">changes.json</a> (what changed in {2}, with the fund shifts and position counts). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+
+  contact: |
+    <h2 class="about-h">Contact</h2>
+    <p>Found an error, or have a question about a figure? Email <a href="mailto:{0}">{0}</a>.</p>

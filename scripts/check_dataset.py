@@ -56,6 +56,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import build_pages
 import income_rules
 import tax_limit
 import tax_rates
@@ -996,7 +997,7 @@ def check_one(gov) -> int:
     GOV = gov
     module = family_module(GOV, FAMILY_CHECKS)
     if module:
-        return module.main()
+        return module.main(extra_failures=build_pages.check(GOV.id))
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
     shown = defaultdict(float)
@@ -1079,6 +1080,7 @@ def check_one(gov) -> int:
     failures += check_projection(budget)
     failures += tax_limit.check(budget, gov=GOV)
     failures += tax_rates.check()
+    failures += build_pages.check(GOV.id)   # a page at every address of this government (scripts/build_pages.py)
 
     print(f"\n{failures} series mismatches")
     return 1 if failures else 0

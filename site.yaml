@@ -1,6 +1,7 @@
 # Settings for the whole site. Schema: schemas/site.schema.json.
-# Phase 0: nothing reads this file yet except scripts/validate_config.py; the website still reads web/config.json.
-title: Lancaster Budget Dashboard                 # web/config.json site_title
+# scripts/manifest.py turns this file into web/data/manifest.json, which the website reads (Phase 3A);
+# scripts/validate_config.py checks it against schemas/site.schema.json.
+title: Lancaster Budget Dashboard                 # the site's name: header, browser tab, About page
 contact_email: budget@nazwel.net                 # web/config.json contact_email
 repository: https://github.com/richnazzaro/LancasterPA-budget-dashboard   # web/config.json project_repository
 default_government: lancaster-city               # PLAN.md "Opening view": / always opens the City (web/config.json default_entity: city)
@@ -12,6 +13,19 @@ tax_estimate:                                    # web/config.json tax_estimate,
   this_year: 2026
   next_year: 2027
   reassessment_year: 2027
+  combinations:                                  # what the tax page can add up: each with its label and governments
+    - id: both
+      label: Both (property in the City)
+      governments: [lancaster-city, lancaster-county]
+    - id: city
+      label: City only
+      governments: [lancaster-city]
+    - id: county
+      label: County only (outside the City)
+      governments: [lancaster-county]
+  default:                                       # the combination a government's tax page opens on
+    lancaster-city: both
+    lancaster-county: county
   lookup:
     - assessed_year: 2026
       name: Property Tax Inquiry

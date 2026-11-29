@@ -1,11 +1,11 @@
-code_prefix,name,role,paid_by,description,printed_names
-,General Fund,primary,,The County's main operating fund.,general fund
-B,Fund B,special,,Liquid Fuels (Fund B),liquid fuels
-E,Fund E,special,,Drug & Alcohol (Fund E),drug & alcohol
-F,Fund F,special,,Domestic Relations (Fund F),domestic relations
-G,Fund G,special,,Aging (Fund G),aging
-EI,Fund EI,special,,Early Intervention (Fund EI),early intervention
-H,Fund H,special,,Behavioral Health (Fund H),behavioral health
-R,Fund R,special,,Developmental Services (Fund R),developmental services
-H+R+EI,Fund H+R+EI,special,,"Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI); the ACFR reports the three as one fund.",
-Y,Fund Y,special,,Children & Youth (Fund Y),children & youth
+code_prefix,name,role,paid_by,description,long_description,paid_short,printed_names
+,General Fund,primary,,The County's main operating fund.,"Pays for most County services. Paid for mostly by property taxes, plus fees, state and federal payments and other income.",Mostly taxes,general fund
+B,Fund B,special,,Liquid Fuels (Fund B),"The County's share of the state's liquid fuels (motor fuel) money, which its books list as a state grant, spent on County bridges and roads.","State money, not County taxes",liquid fuels
+E,Fund E,special,,Drug & Alcohol (Fund E),"Federal and state grants, fees and transfers from other funds, for drug and alcohol programs.","Grants, not taxes",drug & alcohol
+F,Fund F,special,,Domestic Relations (Fund F),"Federal incentive payments and fees, with transfers from other funds, for the domestic relations (child support) office.","Fees and grants, not taxes",domestic relations
+G,Fund G,special,,Aging (Fund G),"Federal and state grants, fees, contributions and transfers from other funds, for aging services.","Grants, not taxes",aging
+EI,Fund EI,special,,Early Intervention (Fund EI),"Federal and state grants, Medical Assistance and transfers from other funds, for early intervention services for young children.","Grants, not taxes",early intervention
+H,Fund H,special,,Behavioral Health (Fund H),"Federal and state grants, Medical Assistance and transfers from other funds, for behavioral health services.","Grants, not taxes",behavioral health
+R,Fund R,special,,Developmental Services (Fund R),"Federal and state grants and Medical Assistance, for developmental services.","Grants, not taxes",developmental services
+H+R+EI,Fund H+R+EI,special,,"Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI); the ACFR reports the three as one fund.",,,
+Y,Fund Y,special,,Children & Youth (Fund Y),"Federal and state grants and transfers from other funds, for children and youth services.","Grants, not taxes",children & youth

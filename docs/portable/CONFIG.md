@@ -13,6 +13,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`kinds/<kind>.yaml`](#kindskindyaml)
 - [`governments/<id>/books/<book>.yaml`](#governmentsidbooksbookyaml)
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
+- [`About page`](#about-page)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
@@ -57,6 +58,11 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 | `tax_estimate.lookup[].name` | text | yes | The lookup site's name as the page shows it. | `Property Tax Inquiry` |
 | `tax_estimate.lookup[].search` | text | yes | The lookup site's search address. The page sends the reader there; it never fetches values itself. | `https://lancasterpa.devnetwedge.com/Search/ExecuteSearch` |
 | `tax_estimate.reassessment_source` | text | no | A public document that explains the reassessment, linked from the page. | `https://co.lancaster.pa.us/DocumentCenter/View/17033/Taxpayers-Guid...` |
+| `tax_estimate.combinations` | list | no | The groupings the tax page can add up (each a set of governments), in the order they are offered. |  |
+| `tax_estimate.combinations[].id` | text | yes |  |  |
+| `tax_estimate.combinations[].label` | text | yes | What the option says, e.g. 'Both'. |  |
+| `tax_estimate.combinations[].governments` | list of text | yes | Government ids to add up. |  |
+| `tax_estimate.default` | map of name → text | no | Government id -&gt; the combination id its tax page opens on. |  |
 
 ## `governments/<id>/government.yaml`
 
@@ -119,6 +125,9 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
+| `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
+| `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
+| `features.elected_units` | one of: `auto`, `on`, `off` | no | Units that are elected offices (the org data marks them). auto = shown when at least one unit is marked. | `auto` |
 | `features.reserve` | one of: `auto`, `on`, `off` | yes | The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off. | `auto` |
 | `features.staffing` | one of: `auto`, `on`, `off` | yes | Staff sections: budgeted positions from the books' staffing schedules. auto, on or off. | `auto` |
 | `features.actuals` | one of: `auto`, `on`, `off` | yes | Audited actual figures from annual financial reports, shown beside the budget. auto, on or off. | `off` |
@@ -137,6 +146,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `vocabulary.category` | text | no | The word for a spending category (salaries, benefits, operating...). | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the government's budget document is called in running text. | `budget book` |
+| `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
+| `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | group of fields | yes | Reader-facing text about this government used around the site. |  |
 | `text.switch_label` | text | yes | The government's label in the City / County / School switch. | `City` |
 | `text.title_suffix` | text | no | Added to the site title in the browser tab when this government is shown. Leave out for none. | `: County` |
@@ -178,6 +189,14 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `vocabulary.category` | text | no | The word for a spending category. | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the budget document is called in running text. | `budget book` |
+| `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
+| `vocabulary.self_possessive` | text | no | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
+| `vocabulary.department_plural` | text | no | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
+| `vocabulary.unit_plural` | text | no | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
+| `vocabulary.levels` | list of text | no | The drill-down levels, widest first, for breadcrumbs and buttons: department, unit, line item. | `["Department", "Bureau", "Line item"]` |
+| `vocabulary.division_suffix` | text | no | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
+| `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
+| `text` | map of name → text | no | Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one. | `{"departments_title": "Departments"}` |
 | `figure_labels` | map of name → text | yes | Default label for each figure name (stored name -&gt; label shown). | `{"proposed": "Proposed", "revised": "Revised"}` |
 
 ## `governments/<id>/books/<book>.yaml`
@@ -290,6 +309,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `documents.<name>.title` | text | yes | The document's title. | `Home Rule Charter` |
 | `documents.<name>.url` | text | yes | Its public address (a PDF). | `https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopte...` |
 | `documents.<name>.section_pages` | map of name → whole number | no | Section number -&gt; PDF page, so a citation of a section opens the PDF at the right page. A sub-section such as 8.09(a) falls back to its section 8.09. | `{"8.02": 35, "8.08": 39}` |
+| `documents.<name>.link_text` | text | no | How the page names this document when it links to it, when that differs from its title. | `City's 2024 audited financial statements` |
 | `steps` | list | yes | The steps, in time order. |  |
 | `steps[].month` | one of: `Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`, (empty) | no | The month band the step sits in (shown only when it changes from the step before). Empty for a step tied to another step rather than a date. | `Oct` |
 | `steps[].deadline` | true/false | no | true = a date the rules require. | `true` |
@@ -304,6 +324,21 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].cite.doc` | text | yes | A document id from documents. | `charter` |
 | `steps[].cite.section` | text | yes | The section number. | `8.05(e)` |
 | `steps[].cite.page` | whole number | no | The PDF page, when the section is not in section_pages. | `39` |
+| `sections` | list | no | The page's panels, in the order shown. Each is its own &lt;section&gt; markup, so a government's calendar can have the panels it needs. |  |
+| `sections[].id` | text | yes | The panel's anchor id (the contents rail links to it). | `cal-limit` |
+| `sections[].title` | text | yes | The panel's heading, as shown. | `The 6% limit on tax revenue` |
+| `sections[].html` | text | yes | The panel's markup. Citations are written [[8.05(e)]] (or [[8.05(e)\|link text]]) and linked to that section's page; {charter_title} and {old_rules_title} are replaced by the document's title; {{timeline}}, {{limit_test}}, {{projections_note}} and {{old_link:government}} / {{old_link:budget}} are filled from the data. |  |
+| `footer` | text | no | The closing paragraph, in the same markup as a panel's html. |  |
+
+## `About page`
+
+governments/&lt;id&gt;/content/about.yaml: the About page's words, section by section.
+
+Schema: `schemas/about.schema.json`. Edited by: whoever writes the government's About page: the site's sources, checks and limits, in its own words.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `text` | map of name → text | yes | The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
 
@@ -415,6 +450,8 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 | `paid_by` | text | column yes, value may be empty | Who pays for the fund's spending (fees, taxes, a grant), in a few words. | `Wastewater charges to users` |
 | `description` | text | yes | What the fund is for, in one sentence for readers. | `Wastewater collection, pumping stations and treatment.` |
 | `printed_names` | text | column yes, value may be empty | Words a printed roll-up label uses for this fund, lower case and semicolon-separated (matched anywhere in the label). More specific words come first. | `wastewater;sewer` |
+| `long_description` | text | optional column | The sentence or two the Funds and terms page shows for this fund, and the controls' 'What do these mean?' panel. Empty when the government has none. | `Paid for by sewage treatment charges to customers.` |
+| `paid_short` | text | optional column | The short answer to 'what is this fund paid for with?' on the Funds and terms page ('Mostly taxes', 'Fees, not taxes'). Empty when the government has none. | `Mostly taxes` |
 
 ### income_rules.csv
 
