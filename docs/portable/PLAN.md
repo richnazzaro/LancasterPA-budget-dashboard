@@ -12,10 +12,11 @@
 
 | Phase | Status | Last commit | Next action |
 |---|---|---|---|
-| 0 Contracts | Built; **PR #22 open, not merged** | 442d37a | Owner runs the Phase 0 owner check and merges PR #22 |
-| 1 City into its folder | Built (1.3 finished; staffing long form moved to Phase 4); re-verified by Hermes; **owner check pending** | `1b9c5e4` (local `feature/portable-phase1`) | Owner runs the Phase 1 owner check; PR after PR #22 merges |
-| 2 County into its folder | Built (2.1–2.7), re-verified by Hermes; **owner check pending** | local `feature/portable-phase2` | Owner runs the Phase 2 owner check; push + PR |
-| 3 Website reads the manifest | 3A.1–3A.3 built; docs updated (CONFIG.md regenerated with `about.yaml`, REFERENCE.md and SITE.md no longer describe `web/config.json`). **3B built** (path addresses `/city/…`, `/county/…`, a page file at every address, old `#/` links redirected); screenshots 84/84 identical to the 3A head | 3B: pending commit (on local `feature/portable-phase3a`, after `b148d09`) | Hermes verifies and commits 3B; `check_portable --strict` on `web/` (200 code hits left, mostly comments and the remaining prose in the other page renderers), owner check, PR |
+| 0 Contracts | **Merged PR #22** (2026-11-28) | 442d37a | — |
+| 1 City into its folder | **Merged PR #23** (2026-11-28) | 1b9c5e4 (squashed; see PR #23) | — |
+| 2 County into its folder | **Merged PR #24** (2026-11-28) | PR #24 | — |
+| 3 Website reads the manifest | 3A + 3B built and verified (84/84 screenshots; page at every address; old `#/` links redirect); **merged PR #26** (2026-11-29, merge commit `124d3c0` on `main`) | 124d3c0 | Phase 3 close-out on `feature/portable-phase3c`: PLAN housekeeping (this commit), calendar.yaml `#/` links → real paths, the About `isCounty()` split, the tax page's `['city','county']` iterables, then `check_portable --strict` on `web/` (200 hits left, ~95 in `web/app.js`) |
+| 3 single view (separate feature) | **Merged PR #25** (2026-11-28); portable branch re-based on it (Trial merge verified before merging) | 33cbec4 | — |
 | 4 Read / Detect / Review tools | Not started | — | — |
 | 5 Pilot: School District of Lancaster (owner runs it) | Not started | — | — |
 | 6 Docs and hand-over | Not started | — | — |
