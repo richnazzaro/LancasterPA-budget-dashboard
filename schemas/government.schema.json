@@ -347,6 +347,22 @@
         "description": {"type": "string", "description": "One sentence describing what the site shows for this government (used as the page description for search engines and link previews).", "examples": ["City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books."]},
         "tagline": {"type": "string", "description": "The independence statement under the site header.", "examples": ["This is an independent project, not associated with the City of Lancaster."]},
         "footer": {"type": "string", "description": "The sentence in the page footer.", "examples": ["An independent transparency project using the City of Lancaster's published budget books."]},
+        "moved_definition": {"type": "string", "description": "The \"Why this matters\" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn).", "examples": ["The {primary} is paid for mostly by taxes. The Water fund is paid for by its own fees."]},
+        "data_center_line": {"type": "string", "description": "The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total.", "examples": ["Committed data center revenue"]},
+        "data_center_source": {"type": "string", "description": "What that dedicated revenue is called in a sentence (\"... of it from <this>\"). Required in practice whenever data_center_line is set.", "examples": ["dedicated data center revenue"]},
+        "source_labels": {
+          "type": "array",
+          "description": "How a source document's file name reads in a note of the government's own, in words. Each note's file names are replaced by the label; {year} stands for a four-digit year in both. Leave out when the notes name no files.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "label"],
+            "properties": {
+              "file": {"type": "string", "pattern": "\\.pdf$", "description": "The file name as the note writes it, with {year} for the year.", "examples": ["County-ACFR-{year}.pdf"]},
+              "label": {"type": "string", "description": "The words shown instead, with {year} for the same year.", "examples": ["the {year} audited report"]}
+            }
+          }
+        },
         "adopted": {
           "type": "object",
           "additionalProperties": false,

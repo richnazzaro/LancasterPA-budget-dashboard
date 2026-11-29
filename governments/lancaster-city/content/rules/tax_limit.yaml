@@ -11,6 +11,9 @@ tested:
 - column: proposed_revised
   measure: revised
 baseline_measure: projected
+waiver_note: Needs a Council waiver vote, majority of the whole Council plus one {cite}.
+transition_note: Section {section} may waive the limit for budgets adopted in the charter's first two years, if passed by a simple majority of Council. This site does not say whether it applies to this budget.
+calendar_note: A budget over the limit needs Council's waiver vote, majority of the whole Council plus one {cite}; this site does not track the votes.
 transition:
   section: '13.14'
   budget_years:

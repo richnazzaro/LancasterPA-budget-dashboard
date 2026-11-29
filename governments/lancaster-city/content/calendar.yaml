@@ -1,4 +1,4 @@
-# The City's budget calendar page (#/budget-calendar): how the budget is made under the Home Rule Charter.
+# The City's budget calendar page (/city/budget-calendar): how the budget is made under the Home Rule Charter.
 # scripts/manifest.py copies this into web/data/manifest.json (`calendar`); web/app.js renders it.
 #
 # documents   the PDFs the page cites, each with the page that prints each section (section_pages).
@@ -14,7 +14,7 @@
 # footer      the closing paragraph.
 
 title: How the City budget is made
-nav_label: Budget calendar
+nav_label: Home Rule and the Budget
 intro: Who prepares the City's budget, who approves it, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
 documents:
   charter:
@@ -94,7 +94,7 @@ steps:
   title: The Mayor presents the budget
   who:
   - Mayor
-  body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="#/budget-calendar" data-scroll="cal-mayor">What must be in it</a>
+  body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="/city/budget-calendar" data-scroll="cal-mayor">What must be in it</a>
 - month: Nov
   deadline: true
   when: By the first Council meeting in November
@@ -104,7 +104,7 @@ steps:
   title: Vote on a 6% waiver, if one is proposed
   who:
   - Council
-  body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="#/budget-calendar" data-scroll="cal-limit">The 6% limit</a>
+  body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="/city/budget-calendar" data-scroll="cal-limit">The 6% limit</a>
   missed: General Fund tax revenue may not rise more than 6% over the year before [[8.08]].
   missed_label: If it does not pass
 - month: null
@@ -267,7 +267,7 @@ sections:
               <li><strong>Monthly reports.</strong> Within 21 days of each month's end, the Mayor gives Council, at an advertised public meeting, and makes public a cash flow report and a statement of revenues and spending by department, bureau and line item: the amount budgeted, the amount collected or spent so far and the percent [[8.11(a)]].</li>
               <li><strong>Quarterly reviews.</strong> After each quarter the Mayor and department heads appear before Council at an advertised public meeting to review programs, revenues and spending [[8.11(b)]].</li>
               <li><strong>Changes after adoption.</strong> Council may make emergency appropriations for a sudden danger to life or property [[8.07(a)]]; add spending when revenue comes in above the estimates [[8.07(b)]]; and cut appropriations, except debt service, when the Mayor reports that revenue will fall short [[8.07(c)]].</li>
-              <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies within 45 days of the year's start; it must be adopted by February 15 and replaces the budget then in effect [[8.06(a), 8.06(b)]]. This is not the <a href="#/terms?s=term-revised">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
+              <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies within 45 days of the year's start; it must be adopted by February 15 and replaces the budget then in effect [[8.06(a), 8.06(b)]]. This is not the <a href="/city/terms?s=term-revised">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
             </ul>
           </section>
 - id: cal-before
@@ -278,4 +278,4 @@ sections:
             <p>Through 2024 the City ran under the Optional Third Class City Charter Law ({{old_link:government}}). Under those rules the proposed budget went to City Council before November 30, and Council had to approve it by the end of December ({{old_link:budget}}).</p>
             <p>The budget books on this site for 2022, 2023 and 2024 were made under those earlier rules.</p>
           </section>
-footer: '<p class="hint">The details of notices and hearings are set in the City''s Administrative Code, which this page does not cover. Words used on this site: <a href="#/terms">Funds and terms</a>. Where the figures come from: <a href="#/about">About the data</a>.</p>'
+footer: '<p class="hint">The details of notices and hearings are set in the City''s Administrative Code, which this page does not cover. Words used on this site: <a href="/city/terms">Funds and terms</a>. Where the figures come from: <a href="/city/about">About the data</a>.</p>'

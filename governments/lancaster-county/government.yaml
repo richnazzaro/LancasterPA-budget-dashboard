@@ -72,6 +72,9 @@ text:                                    # web/config.json entities.county
   description: Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports.
   tagline: This is an independent project, not associated with the County of Lancaster.
   footer: An independent transparency project using the County of Lancaster's published budget books and annual financial reports.
+  source_labels:                         # how the County's notes name its documents (web/app.js cleanNote)
+    - {file: "County-ACFR-{year}.pdf", label: "the {year} audited report"}
+    - {file: "County-{year}-Budget-Book.pdf", label: "the {year} budget book"}
   adopted:                               # web/config.json entities.county.adopted
     year: 2026
     text: adopted Dec 24, 2025 (Resolution 79 of 2025)

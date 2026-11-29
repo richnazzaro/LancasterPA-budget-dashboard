@@ -44,6 +44,7 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
 | `title` | text | yes | The site's name, shown in the header and the browser tab. | `Lancaster Budget Dashboard` |
+| `description` | text | no | One sentence about the whole site, used as the page description (search engines, link previews) until a government's own description replaces it. Leave out for none. | `County and City of Lancaster budget information, straight from thei...` |
 | `contact_email` | text | yes | The public email address readers can write to. Never a personal address. | `budget@nazwel.net` |
 | `repository` | text | yes | Web address of the project's public code repository, linked from the About page. | `https://github.com/richnazzaro/LancasterPA-budget-dashboard` |
 | `default_government` | text | yes | The government the site opens on when a reader visits the home address. Must be one of the ids listed under governments. | `lancaster-city` |
@@ -155,6 +156,12 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.description` | text | yes | One sentence describing what the site shows for this government (used as the page description for search engines and link previews). | `City of Lancaster, PA budget by department, bureau and line item, f...` |
 | `text.tagline` | text | yes | The independence statement under the site header. | `This is an independent project, not associated with the City of Lan...` |
 | `text.footer` | text | yes | The sentence in the page footer. | `An independent transparency project using the City of Lancaster's p...` |
+| `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
+| `text.data_center_line` | text | no | The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total. | `Committed data center revenue` |
+| `text.data_center_source` | text | no | What that dedicated revenue is called in a sentence ("... of it from &lt;this&gt;"). Required in practice whenever data_center_line is set. | `dedicated data center revenue` |
+| `text.source_labels` | list | no | How a source document's file name reads in a note of the government's own, in words. Each note's file names are replaced by the label; {year} stands for a four-digit year in both. Leave out when the notes name no files. |  |
+| `text.source_labels[].file` | text | yes | The file name as the note writes it, with {year} for the year. | `County-ACFR-{year}.pdf` |
+| `text.source_labels[].label` | text | yes | The words shown instead, with {year} for the same year. | `the {year} audited report` |
 | `text.adopted` | group of fields | no | How the newest budget was adopted, quoted in the figure explanations. |  |
 | `text.adopted.year` | whole number | yes | The budget year this describes. | `2026` |
 | `text.adopted.text` | text | yes | The wording, starting with "adopted". | `adopted Dec 24, 2025 (Resolution 79 of 2025)` |
@@ -338,6 +345,9 @@ Schema: `schemas/about.schema.json`. Edited by: whoever writes the government's 
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
+| `layout` | group of fields | no | Which sections the page shows and in what order: `columns` is the two-column block at the top, `after` the full-width sections below it. Each entry is a section key. |  |
+| `layout.columns` | list of list of text | yes | The columns, left to right; each is a list of section keys. |  |
+| `layout.after` | list of text | no | Full-width section keys under the columns, in order. |  |
 | `text` | map of name → text | yes | The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
@@ -357,6 +367,9 @@ Schema: `schemas/tax_limit.schema.json`. Edited by: whoever sets up a legal tax 
 | `tested[].column` | one of: `proposed`, `proposed_revised`, `adopted`, `amended`, `budget` | yes | The printed column tested. | `proposed_revised` |
 | `tested[].measure` | text | yes | The figure name the result is shown under. | `revised` |
 | `baseline_measure` | text | yes | The figure for the year before that the budget is compared with. | `projected` |
+| `waiver_note` | text | no | The sentence under an over-limit budget saying what a waiver takes. Inline Markdown; {cite} becomes the linked section reference of the limit. Leave out for no sentence. | `Needs a Council waiver vote, majority of the whole Council plus one...` |
+| `transition_note` | text | no | The note under an over-limit budget in a transition year, said in the government's words. Inline Markdown; {section} becomes the linked transition section number. Used only when `transition` is set. | `Section {section} may waive the limit for budgets adopted in the ch...` |
+| `calendar_note` | text | no | The sentence under the tax limit table on the budget calendar page: what it compares, what a waiver takes. Inline Markdown; {cite} becomes the linked section reference of the limit. | `A budget over the limit needs Council's waiver vote, majority of th...` |
 | `transition` | group of fields | no | A transition rule that may waive the limit for some years. The site quotes it and does not decide whether it applies. |  |
 | `transition.section` | text | yes | The section with the transition rule. | `13.14` |
 | `transition.budget_years` | list of whole number | yes | The budget years the transition note is shown for. | `[2025, 2026, 2027]` |

@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -44,6 +45,19 @@ NOT_FOUND = WEB / "404.html"
 def slug(s: str) -> str:
     """slug() in web/app.js: lowercase, '&' -> ' and ', every run of other characters -> '-', no '-' at either end."""
     return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", str(s).lower().replace("&", " and ")))
+
+
+_META = re.compile(r'(<meta name="description" content=")[^"]*(">)')
+
+
+def stamp(page: str, manifest: dict) -> str:
+    """web/index.html with the site's description (site.yaml, via the manifest) in its meta tag, so link previews and
+    crawlers that do not run app.js read it; app.js still replaces it with the open government's own description."""
+    text = html.escape(manifest["site"].get("description") or "", quote=True)
+    stamped, n = _META.subn(lambda m: m.group(1) + text + m.group(2), page, count=1)
+    if n != 1:
+        raise govconfig.ConfigError(f"{govconfig.rel(TEMPLATE)} has no <meta name=\"description\" content=\"...\"> tag to fill")
+    return stamped
 
 
 def _read_json(path: Path) -> dict:
@@ -112,7 +126,9 @@ def write() -> int:
     """Write every page; remove pages for addresses that no longer exist. Returns the number of pages."""
     manifest = _read_json(MANIFEST)
     want = expected(manifest)
-    page = TEMPLATE.read_text(encoding="utf-8")
+    page = stamp(TEMPLATE.read_text(encoding="utf-8"), manifest)
+    if TEMPLATE.read_text(encoding="utf-8") != page:
+        TEMPLATE.write_text(page, encoding="utf-8")
     for path in want:
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_text(encoding="utf-8") != page:
@@ -136,6 +152,9 @@ def check(gov_id: str | None = None) -> int:
     scope = None if gov_id is None else {gov_id} | ({None} if gov_id == default else set())
     page = TEMPLATE.read_text(encoding="utf-8")
     bad = 0
+    if stamp(page, manifest) != page:
+        print(f"FAIL {govconfig.rel(TEMPLATE)}: the meta description is not the site description in site.yaml")
+        bad += 1
     mine = [p for p, g in want.items() if scope is None or g in scope]
     for path in mine:
         if not path.exists():

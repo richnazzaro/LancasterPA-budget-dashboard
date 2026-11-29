@@ -101,6 +101,11 @@ text:                                    # web/config.json entities.city
   description: City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books.
   tagline: This is an independent project, not associated with the City of Lancaster.
   footer: An independent transparency project using the City of Lancaster's published budget books.
+  # The Fund Balance Projection page prints a dedicated-revenue adjustment inside the draw on the primary fund (web/app.js drawParts).
+  data_center_line: Committed data center revenue
+  data_center_source: dedicated data center revenue
+  # "Why this matters" under the moved-between-funds lists (web/app.js defineMoved); {primary} = the primary fund's name.
+  moved_definition: The {primary} is paid for mostly by taxes. The Water, Sewer, Stormwater and Solid Waste funds are paid for by their own fees. Work moved into the {primary} is paid for from taxes from now on; work moved out of it is paid for by fees.
 
 data_files:                              # web/config.json entities.city.files / lazy_files
   eager: [changes, staffing]
