@@ -487,6 +487,7 @@
      "Line item"
     ],
     "line_item": "Line item",
+    "reserve_document": "Fund Balance Projection",
     "self_possessive": "the City's",
     "self_reference": "the city",
     "unit": "Bureau",
@@ -770,6 +771,7 @@
      "Line item"
     ],
     "line_item": "Line item",
+    "reserve_document": "Fund Balance Projection",
     "self_possessive": "the County's",
     "self_reference": "the County",
     "unit": "Department",

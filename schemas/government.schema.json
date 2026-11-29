@@ -43,6 +43,7 @@
         "category": {"type": "string", "description": "The word for a spending category (salaries, benefits, operating...).", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
         "budget_document": {"type": "string", "description": "What the government's budget document is called in running text.", "examples": ["budget book"]},
+        "reserve_document": {"type": "string", "description": "The name of the document that prints the reserve fund's balance.", "examples": ["Fund Balance Projection"]},
         "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
         "division": {"type": "string", "description": "The word written after a unit's division name (\"Police Division\"); leave out to show the division name alone.", "examples": ["Division"]}
       }

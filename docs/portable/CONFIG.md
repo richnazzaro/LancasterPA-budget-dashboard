@@ -147,6 +147,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `vocabulary.category` | text | no | The word for a spending category (salaries, benefits, operating...). | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the government's budget document is called in running text. | `budget book` |
+| `vocabulary.reserve_document` | text | no | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
 | `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | group of fields | yes | Reader-facing text about this government used around the site. |  |
@@ -197,6 +198,7 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `vocabulary.category` | text | no | The word for a spending category. | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the budget document is called in running text. | `budget book` |
+| `vocabulary.reserve_document` | text | no | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
 | `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
 | `vocabulary.self_possessive` | text | no | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
 | `vocabulary.department_plural` | text | no | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |

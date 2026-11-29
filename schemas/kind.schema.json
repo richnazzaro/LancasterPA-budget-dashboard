@@ -45,6 +45,7 @@
         "category": {"type": "string", "description": "The word for a spending category.", "examples": ["Category"]},
         "line_item": {"type": "string", "description": "The word for one budget line.", "examples": ["Line item"]},
         "budget_document": {"type": "string", "description": "What the budget document is called in running text.", "examples": ["budget book"]},
+        "reserve_document": {"type": "string", "description": "The name of the document that prints the reserve fund's balance.", "examples": ["Fund Balance Projection"]},
         "self_reference": {"type": "string", "description": "How running text names the government in the third person (\"the city spent\", \"the County expects\"); the site capitalises it at the start of a sentence.", "examples": ["the city"]},
         "self_possessive": {
       "type": "string",
