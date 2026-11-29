@@ -16,6 +16,7 @@ vocabulary:
   reserve_document: Fund Balance Projection   # web/app.js reserve notes and What changed: the document that prints the reserve fund's balance
   self_reference: the County     # running text: "What changed across the County"
   self_possessive: the County's
+  division_suffix: ""            # what follows a unit's division name; empty because the County's books print it as is (the County has no divisions)
   department_plural: Groups
   unit_plural: Departments
   levels: [Group, Department, Line item]    # the drill-down levels, widest first (JT() in web/app.js)

@@ -763,6 +763,7 @@
     "budget_document": "budget book",
     "department": "Group",
     "department_plural": "Groups",
+    "division_suffix": "",
     "executive": "Commissioners",
     "governing_body": "Commissioners",
     "levels": [

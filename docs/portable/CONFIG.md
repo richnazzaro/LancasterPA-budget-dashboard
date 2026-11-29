@@ -190,21 +190,21 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `fiscal_year` | group of fields | no | The usual budget year for this kind. A government sets its own in government.yaml. |  |
 | `fiscal_year.start_month` | whole number | no | The month the budget year usually starts. | `7` |
 | `fiscal_year.label` | text | no | How a year is usually shown (same tokens as government.yaml). | `{start}–{end_short}` |
-| `vocabulary` | group of fields | yes | Default words for this kind of government. |  |
-| `vocabulary.governing_body` | text | no | Who passes the budget. | `Council` |
+| `vocabulary` | group of fields | yes | Default words for this kind of government. The keys in `required` are read by web/app.js with no fallback, so every kind must define them (scripts/check_vocabulary.py checks the list against app.js). |  |
+| `vocabulary.governing_body` | text | yes | Who passes the budget. | `Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
-| `vocabulary.department` | text | no | The word for the top level of the organisation. | `Department` |
-| `vocabulary.unit` | text | no | The word for the level under a department. | `Bureau` |
+| `vocabulary.department` | text | yes | The word for the top level of the organisation. | `Department` |
+| `vocabulary.unit` | text | yes | The word for the level under a department. | `Bureau` |
 | `vocabulary.category` | text | no | The word for a spending category. | `Category` |
 | `vocabulary.line_item` | text | no | The word for one budget line. | `Line item` |
 | `vocabulary.budget_document` | text | no | What the budget document is called in running text. | `budget book` |
-| `vocabulary.reserve_document` | text | no | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
+| `vocabulary.reserve_document` | text | yes | The name of the document that prints the reserve fund's balance. | `Fund Balance Projection` |
 | `vocabulary.self_reference` | text | no | How running text names the government in the third person ("the city spent", "the County expects"); the site capitalises it at the start of a sentence. | `the city` |
-| `vocabulary.self_possessive` | text | no | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
-| `vocabulary.department_plural` | text | no | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
-| `vocabulary.unit_plural` | text | no | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
+| `vocabulary.self_possessive` | text | yes | The government's own name with 's, as shown in a sentence ('the City's', 'the County's'). | `the City's` |
+| `vocabulary.department_plural` | text | yes | The plural of `department`, as a list heading ('Groups' for a county, 'Departments' for a city). | `Departments` |
+| `vocabulary.unit_plural` | text | yes | The plural of `unit`, as a list heading ('Departments' for a county, 'Bureaus' for a city). | `Bureaus` |
 | `vocabulary.levels` | list of text | no | The drill-down levels, widest first, for breadcrumbs and buttons: department, unit, line item. | `["Department", "Bureau", "Line item"]` |
-| `vocabulary.division_suffix` | text | no | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
+| `vocabulary.division_suffix` | text | yes | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | map of name → text | no | Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one. | `{"departments_title": "Departments"}` |
 | `figure_labels` | map of name → text | yes | Default label for each figure name (stored name -&gt; label shown). | `{"proposed": "Proposed", "revised": "Revised"}` |
