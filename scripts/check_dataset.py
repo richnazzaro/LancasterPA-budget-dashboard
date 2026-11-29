@@ -143,7 +143,7 @@ def check_reserve(budget: dict) -> int:
 
 def check_org(budget: dict) -> int:
     org = budget.get("org")
-    print(f"\nOrg structure ({GOV['org'].get('as_of')} org chart):")
+    print(f"\nOrg structure ({(GOV.get('org') or {}).get('as_of')} org chart):")
     if not org:
         print("FAIL budget.json has no org block")
         return 1

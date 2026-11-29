@@ -190,7 +190,7 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `fiscal_year` | group of fields | no | The usual budget year for this kind. A government sets its own in government.yaml. |  |
 | `fiscal_year.start_month` | whole number | no | The month the budget year usually starts. | `7` |
 | `fiscal_year.label` | text | no | How a year is usually shown (same tokens as government.yaml). | `{start}–{end_short}` |
-| `vocabulary` | group of fields | yes | Default words for this kind of government. The keys in `required` are read by web/app.js with no fallback, so every kind must define them (scripts/check_vocabulary.py checks the list against app.js). |  |
+| `vocabulary` | group of fields | yes | Default words for this kind of government. The keys in `required` are read by web/app.js with no fallback, so every kind must define them (scripts/check_vocabulary.py checks that every no-fallback key app.js reads is defined in each government's manifest vocabulary). |  |
 | `vocabulary.governing_body` | text | yes | Who passes the budget. | `Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
 | `vocabulary.department` | text | yes | The word for the top level of the organisation. | `Department` |

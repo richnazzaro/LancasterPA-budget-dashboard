@@ -102,9 +102,10 @@ A page whose header matches no configured layout stops the run.
 
 `python scripts/budget.py review --gov <id> "<pdf>"` writes `governments/<id>/review/<stem>/index.html`: one block per PDF page with its detected kind, confidence, headings, a word cloud and a link to the page's text file. It is the screen a person reads first for a new book.
 
-`python scripts/check_review.py <id> <stem>` checks that page (standard library only, no browser, so CI can run it). It fails, one line per problem, with exit status 1, when:
+`python scripts/check_review.py <id> <stem>` checks that page (standard library only, no browser; not yet run in CI). It fails, one line per problem, with exit status 1, when:
 - the summary's page, per-kind or low-confidence counts differ from the counts recomputed from the page blocks;
-- a page block is missing, duplicated, out of order, or has no kind badge, confidence, headings (or the "No headings detected" note) or word count;
+- a page block is duplicated or out of order (pages with no text, such as blank pages, get no block, so a gap in the numbering is not an error);
+- a page block has no kind badge, confidence, headings (or the "No headings detected" note) or word count;
 - the nav does not list every page;
 - a page's text-file link points at a file that does not exist, or a page is marked "no page text file" while its file exists;
 - a block's kind, confidence or headings differ from `headings.csv` beside it.

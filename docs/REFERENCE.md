@@ -407,7 +407,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | What you see | Where |
 |---|---|
 | Deck sentence's gap and the note under it | `countyGap` ([L1245](../web/app.js#L1245)), `countyGapNote()` ([L1247](../web/app.js#L1247)) |
-| Budget and Actual | `actualsHTML()` ([L1279](../web/app.js#L1279)); its note paragraphs are `actuals_note` in `web/data/county/budget.json` (written by `scripts/build_county.py`) |
+| Budget and Actual | `actualsHTML()` ([L1279](../web/app.js#L1279)); its note paragraphs are `actuals_note` in `web/data/county/budget.json`, copied by `scripts/build_county.py` from `text.actuals_note` in `governments/lancaster-county/government.yaml` |
 | The 2026 Budget in Context | `contextHTML()` ([L1669](../web/app.js#L1669)); the facts come from `governments/lancaster-county/notes/context_facts.csv` |
 | "Group" / "Department" in place of "Department" / "Bureau" | search `isCounty()` in `homeView()`, `deptPage()`, `ledgerHTML()` and `JT` |
 
