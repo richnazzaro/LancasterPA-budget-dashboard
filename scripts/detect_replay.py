@@ -211,7 +211,7 @@ def expand_ranges(spec):
 
 def replay_book(gov, stem, cfg):
     """Re-run detect on one reviewed book and compare it with the reviewed record. Returns the book's record."""
-    pdf = gov.pdf(cfg["source_doc"])
+    pdf = gov.source_path(cfg["source_doc"])
     reader = "/".join(str(p) for p in ingest.reader_key(cfg) if p)
     rec = {"government": gov.id, "stem": stem, "pdf": cfg["source_doc"], "reader": reader,
            "reviewed_family": cfg.get("layout_family"), "error": None}

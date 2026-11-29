@@ -280,7 +280,7 @@ def check_fund_balance(budget) -> int:
     entries = res["entries"]
     want, got = Counter(), Counter()
     for doc, cfg in cfgs.items():
-        if not GOV.pdf(doc).exists():
+        if not GOV.source_path(doc).exists():
             bad += 1
             print(f"FAIL {doc}: PDF missing")
         gf = {r["role"]: r for r in rows if r["source_doc"] == doc and r["column"] == "general_fund"}
@@ -377,7 +377,7 @@ def check_context(budget) -> int:
             print(f"FAIL {'missing' if k in want else 'extra'} {k}")
     by = {r["id"]: num(r["value"]) for r in rows}
     for r in rows:
-        if not GOV.pdf(r["source_doc"]).exists():
+        if not GOV.source_path(r["source_doc"]).exists():
             bad += 1
             print(f"FAIL {r['id']}: {r['source_doc']} missing")
         if (r["source_doc"] == PRESENTATION) != (r["source_kind"] == "presentation"):

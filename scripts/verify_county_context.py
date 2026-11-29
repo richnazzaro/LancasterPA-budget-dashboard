@@ -44,7 +44,7 @@ _pages: dict = {}
 
 def page_text(gov, doc: str, page: int) -> str:
     if (doc, page) not in _pages:
-        path = gov.pdf(doc)
+        path = gov.source_path(doc)
         if not path.exists():
             raise FileNotFoundError(doc)
         with pdfplumber.open(path) as pdf:

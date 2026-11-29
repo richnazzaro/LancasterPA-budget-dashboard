@@ -412,7 +412,7 @@ def write_csv(path, columns, rows):
 
 
 def run(cfg, known, gov):
-    pdf_path = gov.pdf(cfg["source_doc"])
+    pdf_path = gov.source_path(cfg["source_doc"])
     primary = gov.primary_fund
     checks = []
 

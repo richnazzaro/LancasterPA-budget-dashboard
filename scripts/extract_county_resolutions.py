@@ -294,7 +294,7 @@ def book_totals(year, gov):
 
 def run(cfg, known, gov):
     doc, page_no, fy = cfg["source_doc"], cfg["page"], cfg["budget_year"]
-    with pdfplumber.open(gov.pdf(doc)) as pdf:
+    with pdfplumber.open(gov.source_path(doc)) as pdf:
         figs = read_page(pdf.pages[page_no - 1])
     rows = [{"budget_year": fy, "resolution": cfg["resolution"], **f, "source_doc": doc, "source_page": page_no}
             for f in figs]
@@ -357,7 +357,7 @@ def run(cfg, known, gov):
         check("budget book Grand Total", label, "general_fund", printed, one(role, "general_fund"),
               src_doc=book, src_page=page)
     for cp in cfg.get("copies", []):
-        with pdfplumber.open(gov.pdf(cp["source_doc"])) as pdf:
+        with pdfplumber.open(gov.source_path(cp["source_doc"])) as pdf:
             copy = read_page(pdf.pages[cp["page"] - 1])
         mine = {(f["role"], f["line"], f["column"]): f["amount"] for f in figs if f["role"] != "footnote"}
         theirs = {(f["role"], f["line"], f["column"]): f["amount"] for f in copy if f["role"] != "footnote"}
