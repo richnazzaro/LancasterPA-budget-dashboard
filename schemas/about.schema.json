@@ -1,0 +1,24 @@
+{
+ "title": "About page",
+ "description": "governments/<id>/content/about.yaml: the About page's words, section by section.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "text"
+ ],
+ "properties": {
+  "text": {
+   "type": "object",
+   "minProperties": 1,
+   "description": "The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data.",
+   "propertyNames": {
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+   }
+  }
+ },
+ "$comment": "Sections app.js knows: sources, sources_projected, sources_projection, sources_budget_figure, projections, reserve, books, calendar_note, departments, validation, totals, income, known, data, contact."
+}

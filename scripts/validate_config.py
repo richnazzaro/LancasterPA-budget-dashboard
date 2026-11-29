@@ -76,6 +76,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
         out += [(p, "book") for p in sorted((g / "books").glob("*.yaml"))]
         if (g / "content" / "calendar.yaml").exists():
             out.append((g / "content" / "calendar.yaml", "calendar"))
+        if (g / "content" / "about.yaml").exists():
+            out.append((g / "content" / "about.yaml", "about"))
         if (g / "content" / "terms.yaml").exists():
             out.append((g / "content" / "terms.yaml", "terms"))
         out += [(p, "tax_limit") for p in sorted((g / "content" / "rules").glob("tax_limit.yaml"))]
@@ -154,6 +156,8 @@ def guess_kind(path: Path) -> str | None:
         return "terms"
     if name.startswith("calendar"):
         return "calendar"
+    if name.startswith("about"):
+        return "about"
     if name.startswith("tax_limit"):
         return "tax_limit"
     if parent == "books":

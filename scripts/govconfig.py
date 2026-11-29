@@ -52,6 +52,7 @@ SCHEMA_FOR = {
     "kind": "kind.schema.json",
     "book": "book.schema.json",
     "calendar": "calendar.schema.json",
+    "about": "about.schema.json",
     "terms": "terms.schema.json",
     "tax_limit": "tax_limit.schema.json",
 }
@@ -383,6 +384,12 @@ def calendar(gov_id: str) -> dict | None:
     """governments/<id>/content/calendar.yaml, checked; None when the government has none."""
     path = content_dir(gov_id) / "calendar.yaml"
     return _load(path, "calendar") if path.exists() else None
+
+
+def about(gov_id: str) -> dict | None:
+    """governments/<id>/content/about.yaml, checked; None when the government has none."""
+    path = content_dir(gov_id) / "about.yaml"
+    return _load(path, "about") if path.exists() else None
 
 
 def tax_limit(gov_id: str) -> dict | None:

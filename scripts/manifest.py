@@ -208,6 +208,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
     cal = _calendar(gov)
     if cal is not None:
         entry["calendar"] = cal
+    ab = govconfig.about(gov.id)
+    if ab is not None:
+        entry["about"] = ab
     return entry
 
 
