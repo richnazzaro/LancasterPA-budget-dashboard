@@ -1,0 +1,246 @@
+page,heading,guessed_role,confidence
+1,,narrative,0.45
+2,2024 Budget Address,narrative,0.45
+3,,narrative,0.45
+4,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+5,EXECUTIVE DEPARTMENT,narrative,0.45
+6,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+7,DEPARTMENT OF ADMINISTRATIVE SERVICES,narrative,0.45
+8,BUREAU OF HUMAN RESOURCES,narrative,0.45
+9,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+10,DEPARTMENT OF NEIGHBORHOOD ENGAGEMENT,narrative,0.45
+11,BUREAU OF CIVIC ENGAGEMENT,narrative,0.45
+12,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+13,BUREAU OF POLICE,narrative,0.45
+14,,narrative,0.45
+15,CRIMINAL INVESTIGATION DIVISION,narrative,0.45
+16,ADMINISTRATIVE SERVICES DIVISION,narrative,0.45
+17,,narrative,0.45
+18,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+19,BUREAU OF FIRE,narrative,0.45
+20,SPECIAL OPERATIONS DIVISION,narrative,0.45
+21,ADMINISTRATIVE SERVICES DIVISION,narrative,0.45
+22,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+23,DEPARTMENT OF COMMUNITY PLANNING,narrative,0.45
+24,BUREAU OF BUILDING CODE ADMINISTRATION,narrative,0.45
+25,BUREAU OF LEAD SAFETY,narrative,0.45
+26,CITY OF LANCASTER ORGANIZATIONAL CHART,narrative,0.45
+27,DEPARTMENT OF PUBLIC WORKS,narrative,0.45
+28,CONSTRUCTION AND OPERATIONS DIVISION,narrative,0.45
+29,BUREAU OF PARKS AND PUBLIC PROPERTY,narrative,0.45
+30,CONSTRUCTION SERVICES,narrative,0.45
+31,UTILITIES DIVISION,narrative,0.45
+32,SUSTAINABILITY AND THE ENVIRONMENT DIVISION,narrative,0.45
+33,GENERAL FUND,narrative,0.45
+34,GENERAL FUND REVENUE SUMMARY,summary,0.85
+35,GENERAL FUND EXPENSE SUMMARY,narrative,0.45
+36,TOTAL GENERAL,narrative,0.45
+37,FUND BALANCE PROJECTION,balance,0.98
+38,CITY OF LANCASTER,narrative,0.45
+39,General Fund - Revenues,line_items,0.90
+40,,line_items,0.90
+41,General Fund - Revenues,line_items,0.90
+42,General Fund - Revenues,line_items,0.90
+43,,line_items,0.90
+44,General Fund - Revenues,line_items,0.90
+45,General Fund - Revenues,line_items,0.90
+46,,line_items,0.90
+47,General Fund - Revenues,line_items,0.90
+48,,line_items,0.90
+49,,line_items,0.90
+50,General Fund - Expenses,line_items,0.90
+51,STAFFING SCHEDULE,staffing,0.92
+52,General Fund - Expenses,line_items,0.90
+53,,narrative,0.45
+54,STAFFING SCHEDULE,staffing,0.92
+55,General Fund - Expenses,line_items,0.90
+56,STAFFING SCHEDULE,staffing,0.92
+57,General Fund - Expenses,line_items,0.90
+58,STAFFING SCHEDULE,staffing,0.92
+59,General Fund - Expenses,line_items,0.90
+60,STAFFING SCHEDULE,staffing,0.92
+61,General Fund - Expenses,line_items,0.90
+62,,line_items,0.90
+63,General Fund - Expenses,line_items,0.90
+64,,line_items,0.90
+65,STAFFING SCHEDULE,staffing,0.92
+66,General Fund - Expenses,line_items,0.90
+67,,line_items,0.90
+68,General Fund - Expenses,line_items,0.90
+69,,line_items,0.90
+70,STAFFING SCHEDULE,staffing,0.92
+71,General Fund - Expenses,line_items,0.90
+72,,line_items,0.90
+73,STAFFING SCHEDULE,staffing,0.92
+74,General Fund - Expenses,line_items,0.90
+75,,line_items,0.90
+76,STAFFING SCHEDULE,staffing,0.92
+77,General Fund - Expenses,line_items,0.90
+78,,line_items,0.90
+79,STAFFING SCHEDULE,staffing,0.92
+80,General Fund - Expenses,line_items,0.90
+81,,line_items,0.90
+82,STAFFING SCHEDULE,staffing,0.92
+83,General Fund - Expenses,line_items,0.90
+84,,line_items,0.90
+85,STAFFING SCHEDULE,staffing,0.92
+86,General Fund - Expenses,line_items,0.90
+87,,line_items,0.90
+88,STAFFING SCHEDULE,staffing,0.92
+89,General Fund - Expenses,line_items,0.90
+90,General Fund - Expenses,line_items,0.90
+91,General Fund - Expenses,line_items,0.90
+92,General Fund - Expenses,line_items,0.90
+93,General Fund - Expenses,line_items,0.90
+94,,line_items,0.90
+95,,line_items,0.90
+96,,line_items,0.90
+97,,line_items,0.90
+98,,line_items,0.90
+99,STAFFING SCHEDULE,staffing,0.92
+100,STAFFING SCHEDULE,staffing,0.92
+101,STAFFING SCHEDULE,staffing,0.92
+102,STAFFING SCHEDULE,staffing,0.92
+103,STAFFING SCHEDULE,staffing,0.92
+104,STAFFING SCHEDULE,staffing,0.92
+105,STAFFING SCHEDULE,staffing,0.92
+106,STAFFING SCHEDULE,staffing,0.92
+107,STAFFING SCHEDULE,staffing,0.92
+108,STAFFING SCHEDULE,staffing,0.92
+109,STAFFING SCHEDULE,staffing,0.92
+110,STAFFING SCHEDULE,staffing,0.92
+111,General Fund - Expenses,line_items,0.90
+112,,line_items,0.90
+113,,line_items,0.90
+114,,line_items,0.90
+115,,line_items,0.90
+116,STAFFING SCHEDULE,staffing,0.92
+117,STAFFING SCHEDULE,staffing,0.92
+118,STAFFING SCHEDULE,staffing,0.92
+119,STAFFING SCHEDULE,staffing,0.92
+120,STAFFING SCHEDULE,staffing,0.92
+121,General Fund - Expenses,line_items,0.90
+122,,line_items,0.90
+123,,line_items,0.90
+124,STAFFING SCHEDULE,staffing,0.92
+125,General Fund - Expenses,line_items,0.90
+126,,line_items,0.90
+127,,line_items,0.90
+128,STAFFING SCHEDULE,staffing,0.92
+129,General Fund - Expenses,line_items,0.90
+130,,line_items,0.90
+131,STAFFING SCHEDULE,staffing,0.92
+132,General Fund - Expenses,line_items,0.90
+133,,line_items,0.90
+134,,line_items,0.90
+135,STAFFING SCHEDULE,staffing,0.92
+136,General Fund - Expenses,line_items,0.90
+137,STAFFING SCHEDULE,staffing,0.92
+138,General Fund - Expenses,line_items,0.90
+139,,line_items,0.90
+140,STAFFING SCHEDULE,staffing,0.92
+141,General Fund - Expenses,line_items,0.90
+142,,line_items,0.90
+143,STAFFING SCHEDULE,staffing,0.92
+144,General Fund - Expenses,line_items,0.90
+145,,line_items,0.90
+146,STAFFING SCHEDULE,staffing,0.92
+147,General Fund - Expenses,line_items,0.90
+148,,line_items,0.90
+149,General Fund - Expenses,line_items,0.90
+150,STAFFING SCHEDULE,staffing,0.92
+151,General Fund - Expenses,line_items,0.90
+152,,line_items,0.90
+153,,line_items,0.90
+154,STAFFING SCHEDULE,staffing,0.92
+155,General Fund - Expenses,line_items,0.90
+156,,line_items,0.90
+157,STAFFING SCHEDULE,staffing,0.92
+158,General Fund - Expenses,line_items,0.90
+159,,line_items,0.90
+160,General Fund - Expenses,line_items,0.90
+161,,line_items,0.90
+162,STAFFING SCHEDULE,staffing,0.92
+163,General Fund - Expenses,line_items,0.90
+164,,line_items,0.90
+165,STAFFING SCHEDULE,staffing,0.92
+166,STORMWATER,narrative,0.45
+167,STORMWATER MANAGEMENT FUND REVENUE SUMMARY,summary,0.85
+168,STORMWATER MANAGEMENT FUND EXPENSE SUMMARY,summary,0.85
+169,Stormwater Management - Revenues,line_items,0.90
+170,Stormwater Management - Expenses,line_items,0.90
+171,,line_items,0.90
+172,,line_items,0.90
+173,,line_items,0.90
+174,STAFFING SCHEDULE,staffing,0.92
+175,Stormwater Management - Expenses,line_items,0.90
+176,STAFFING SCHEDULE,staffing,0.92
+177,Stormwater Management - Expenses,line_items,0.90
+178,,line_items,0.90
+179,STAFFING SCHEDULE,staffing,0.92
+180,Stormwater Management - Expenses,line_items,0.90
+181,,line_items,0.90
+182,STAFFING SCHEDULE,staffing,0.92
+183,SEWER FUND,narrative,0.45
+184,SEWER FUND REVENUE SUMMARY,summary,0.85
+185,SEWER FUND EXPENSE SUMMARY,summary,0.85
+186,Sewer - Revenues,line_items,0.90
+187,,line_items,0.90
+188,Sewer - Expenses,line_items,0.90
+189,,line_items,0.90
+190,,line_items,0.90
+191,,line_items,0.90
+192,STAFFING SCHEDULE,staffing,0.92
+193,STAFFING SCHEDULE,staffing,0.92
+194,Sewer - Expenses,line_items,0.90
+195,,line_items,0.90
+196,STAFFING SCHEDULE,staffing,0.92
+197,STAFFING SCHEDULE,staffing,0.92
+198,Sewer - Expenses,line_items,0.90
+199,,line_items,0.90
+200,STAFFING SCHEDULE,staffing,0.92
+201,Sewer - Expenses,line_items,0.90
+202,,line_items,0.90
+203,,line_items,0.90
+204,STAFFING SCHEDULE,staffing,0.92
+205,Sewer - Expenses,line_items,0.90
+206,WATER FUND,narrative,0.45
+207,WATER FUND REVENUE SUMMARY,summary,0.85
+208,WATER FUND EXPENSE SUMMARY,summary,0.85
+209,Water - Revenues,line_items,0.90
+210,Water - Expenses,line_items,0.90
+211,,line_items,0.90
+212,,line_items,0.90
+213,,line_items,0.90
+214,,line_items,0.90
+215,STAFFING SCHEDULE,staffing,0.92
+216,Water - Expenses,line_items,0.90
+217,,line_items,0.90
+218,,line_items,0.90
+219,STAFFING SCHEDULE,staffing,0.92
+220,Water - Expenses,line_items,0.90
+221,,line_items,0.90
+222,,line_items,0.90
+223,STAFFING SCHEDULE,staffing,0.92
+224,Water - Expenses,line_items,0.90
+225,,line_items,0.90
+226,,line_items,0.90
+227,STAFFING SCHEDULE,staffing,0.92
+228,Water - Expenses,line_items,0.90
+229,STAFFING SCHEDULE,staffing,0.92
+230,Water - Expenses,line_items,0.90
+231,,narrative,0.45
+232,STAFFING SCHEDULE,staffing,0.92
+233,Water - Expenses,line_items,0.90
+234,STAFFING SCHEDULE,staffing,0.92
+235,RECYCLING FUND,narrative,0.45
+236,SOLID WASTE & RECYCLING FUND REVENUE SUMMARY,summary,0.85
+237,SOLID WASTE & RECYCLING FUND EXPENSE SUMMARY,summary,0.85
+238,Solid Waste & Recycling - Revenues,line_items,0.90
+239,Solid Waste & Recycling - Expenses,line_items,0.90
+240,,line_items,0.90
+241,,line_items,0.90
+242,,line_items,0.90
+243,,narrative,0.45
+244,STAFFING SCHEDULE,staffing,0.92
+245,,staffing,0.92

@@ -6,7 +6,7 @@ so they produce the same tables and apply the same checks:
 
     line_items_<doc>.csv   one row per account line, every amount column (wide)
     budget_long_<doc>.csv  the dashboard's long table: one row per line x column
-    staffing_<doc>.csv     one row per budgeted position
+    staffing_<doc>.csv     long: one row per budgeted position x printed (count, salary) column
     validation_<doc>.csv   every printed TOTAL row vs. the sum of what we parsed
 """
 
@@ -160,6 +160,33 @@ def to_long(items, amount_columns, amount_keys, source_doc):
                 "source_page": it["source_page"],
             })
     return pd.DataFrame(rows, columns=LONG_COLUMNS)
+
+
+STAFF_LONG_COLUMNS = ["org_code", "object_code", "fund", "department", "unit", "position_title",
+                      "bargaining_unit", "ft_pt", "fiscal_year", "figure", "count", "salary",
+                      "source_page", "as_printed", "ocr_flags"]
+
+
+def staffing_long(staff, staff_columns):
+    """staffing_<doc>.csv in long form: one row per position x printed (count, salary) column.
+
+    The extractors read a row into `count_<year>_<figure>` / `salary_<year>_<figure>` keys, one pair per printed
+    column (`staffing.columns` of the book YAML: `staff_columns` is [(fiscal_year, figure), ...]); this turns each
+    pair into its own row `fiscal_year, figure, count, salary`, so a book with more columns adds rows, not columns.
+    A pair the position does not print (neither cell) gets no row. `as_printed` and `ocr_flags` ride on every row of
+    the position; they are in the file only when the reader sets them. Row order: position, then column.
+    """
+    rows = []
+    for pos in staff:
+        for fy, figure in staff_columns:
+            count, salary = pos.get(f"count_{fy}_{figure}"), pos.get(f"salary_{fy}_{figure}")
+            if all(v is None or v != v for v in (count, salary)):
+                continue
+            rows.append({**{k: pos[k] for k in STAFF_LONG_COLUMNS[:8] if k in pos},
+                         "fiscal_year": fy, "figure": figure, "count": count, "salary": salary,
+                         **{k: pos[k] for k in STAFF_LONG_COLUMNS[12:] + ["source_page"] if k in pos}})
+    present = {k for r in rows for k in r}
+    return pd.DataFrame(rows, columns=[c for c in STAFF_LONG_COLUMNS if c in present])
 
 
 def acknowledge_known_issues(checks, source_doc, gov=None):

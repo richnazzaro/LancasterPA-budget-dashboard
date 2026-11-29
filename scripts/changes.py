@@ -20,7 +20,7 @@ For each comparison:
            the page where the city prints the fund roll-up).
   positions  position counts per org-chart bureau from the staffing schedules, raw and adjusted,
            with an explicit list of artifacts (missing schedules from known_issues.csv, full-/part-time
-           relabels, org-code moves, renamed titles, positions moved between funds).
+           relabels, org-code moves, positions moved between funds).
 Shifts between funds are detected from the city's own line notes ("Budget has been moved to the
 General Fund ...", "... being transferred from Property Maintenance to Solid Waste ...") plus the
 matching zero-outs, new lines, and direct-bill reimbursements. See detect_shifts().
@@ -334,18 +334,20 @@ def plain(name: str) -> str:
 # ---------------------------------------------------------------------------------------------
 # Positions
 # ---------------------------------------------------------------------------------------------
-def load_schedule(path: Path, column: str, doc_idx: int, org_fund: dict, codes: dict, strict: bool = True) -> dict | None:
-    """One position schedule, per (org, class). strict (changes.json): an org code the org chart doesn't have stops
-    the build. Lenient (positions.json, which also uses older books): its positions go to `unplaced` instead, so the
-    schedule's total still counts them."""
-    rows = read_csv(path)
-    if not rows or f"count_{column}" not in rows[0]:
+def load_schedule(path: Path, fiscal_year: int, figure: str, doc_idx: int, org_fund: dict, codes: dict,
+                  strict: bool = True) -> dict | None:
+    """One position schedule, per (org, class): the rows of staffing_<stem>.csv (long) for one fiscal_year and figure.
+    strict (changes.json): an org code the org chart doesn't have stops the build. Lenient (positions.json, which also
+    uses older books): its positions go to `unplaced` instead, so the schedule's total still counts them. Positions
+    are counted per org (bureau); the title printed on a row is not read."""
+    rows = [r for r in read_csv(path) if r["fiscal_year"] == str(fiscal_year) and r["figure"] == figure]
+    if not rows:
         return None
     has_ftpt = any(r.get("ft_pt") in ("FT", "PT") for r in rows)
-    by = defaultdict(lambda: {"n": 0.0, "p": None, "titles": Counter()})
+    by = defaultdict(lambda: {"n": 0.0, "p": None})
     remapped, unplaced = [], []
     for r in rows:
-        n = num(r[f"count_{column}"])
+        n = num(r["count"])
         if not n:
             continue
         org = r["org_code"]
@@ -356,21 +358,16 @@ def load_schedule(path: Path, column: str, doc_idx: int, org_fund: dict, codes: 
             if len(near) != 1:
                 if strict:
                     raise SystemExit(f"staffing org {org} ({path.name}) is not in mapping/org_structure.csv")
-                unplaced.append({"org": org, "cls": cls, "n": n, "p": int(r["source_page"]), "title": r["position_title"]})
+                unplaced.append({"org": org, "cls": cls, "n": n, "p": int(r["source_page"])})
                 continue
-            remapped.append({"printed": org, "used": near[0], "n": n, "p": int(r["source_page"]), "title": r["position_title"]})
+            remapped.append({"printed": org, "used": near[0], "n": n, "p": int(r["source_page"])})
             org = near[0]
         e = by[(org, cls)]
         e["n"] += n
         p = int(r["source_page"])
         e["p"] = p if e["p"] is None else min(e["p"], p)
-        e["titles"][norm_title(r["position_title"])] += n
-    return {"doc": doc_idx, "column": column, "ftpt": has_ftpt, "orgs": dict(by), "remapped": remapped,
+    return {"doc": doc_idx, "column": f"{fiscal_year}_{figure}", "ftpt": has_ftpt, "orgs": dict(by), "remapped": remapped,
             "unplaced": unplaced, "fund": {o: org_fund[o] for o, _ in by}}
-
-
-def norm_title(t: str) -> str:
-    return re.sub(r"[^A-Z0-9]+", " ", t.upper()).strip()
 
 
 def staff_org(budget_org: str, schedule_orgs) -> str | None:
@@ -385,12 +382,11 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
     cls_list = ["FT", "PT"] if frm["ftpt"] and to["ftpt"] else ["ALL"]
 
     def collapse(sched):
-        out = defaultdict(lambda: {"n": 0.0, "p": None, "titles": Counter()})
+        out = defaultdict(lambda: {"n": 0.0, "p": None})
         for (org, cls), e in sched["orgs"].items():
             c = cls if cls_list != ["ALL"] else "ALL"
             x = out[(org, c)]
             x["n"] += e["n"]
-            x["titles"].update(e["titles"])
             x["p"] = e["p"] if x["p"] is None else min(x["p"], e["p"])
         return out
 
@@ -430,19 +426,19 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
                                           (f" The city's position summary lists {n_issue.group(1)}." if n_issue else "")})
 
     # 2. Full-time / part-time relabels: an org's full-time count falls by exactly what its part-time count
-    #    gains, with the same titles.
+    #    gains (or the reverse), so the org's total does not change.
     if cls_list == ["FT", "PT"]:
         for o in orgs:
-            fF, fP, tF, tP = (S.get((o, c), {"n": 0, "titles": Counter()}) for S, c in ((F, "FT"), (F, "PT"), (T, "FT"), (T, "PT")))
+            fF, fP, tF, tP = (S.get((o, c), {"n": 0}) for S, c in ((F, "FT"), (F, "PT"), (T, "FT"), (T, "PT")))
             for a, b, c, d, label in ((fF, tP, "FT", "PT", "full-time → part-time"), (fP, tF, "PT", "FT", "part-time → full-time")):
                 drop = a["n"] - S_get(T, o, c)
                 gain = b["n"] - S_get(F, o, d)
-                if drop > 0 and abs(drop - gain) < 1e-6 and set(a["titles"]) == set(b["titles"]):
+                if drop > 0 and abs(drop - gain) < 1e-6:
                     adjF[(o, c)] = adjF.get((o, c), 0) - drop
                     adjF[(o, d)] = adjF.get((o, d), 0) + drop
                     artifacts.append({"kind": "relabel", "orgs": [o], "unit": codes[o], "fund": org_fund[o], "n": clean(drop),
                                       "d": to["doc"], "p": T[(o, d)]["p"],
-                                      "text": f"{clean(drop)} position{'s' if drop != 1 else ''} with the same titles are marked {label} "
+                                      "text": f"{clean(drop)} position{'s' if drop != 1 else ''} are marked {label} "
                                               f"(org {o}). Counted as relabelled, not cut or added."})
 
     # 3. Positions moved between funds with a detected shift.
@@ -474,9 +470,10 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
             artifacts.append({"kind": "org_typo", "orgs": [m["printed"], m["used"]], "unit": codes[m["used"]], "fund": org_fund[m["used"]],
                               "n": clean(m["n"]), "d": sched["doc"], "p": m["p"],
                               "text": f"The {ctx[side + '_label']} prints org {m['printed']}, which is not a budget org, for "
-                                      f"{fmt_n(m['n'])} position ({m['title'].title()}). Counted under org {m['used']}."})
+                                      f"{fmt_n(m['n'])} position. Counted under org {m['used']}."})
 
-    # 4. Org-code moves inside one bureau, and renamed titles (both need no adjustment at bureau level).
+    # 4. Org-code moves inside one bureau (no adjustment is needed at bureau level): an org whose positions are all
+    #    gone from the older schedule, in a bureau where another org gained at least as many.
     moved_orgs = {o for a in artifacts if a["kind"] == "moved" for o in a["orgs"]}
     by_unit_orgs = defaultdict(set)
     for o in orgs:
@@ -485,36 +482,13 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
         gone = [o for o in sorted(os_) if tot(F, o) and not tot(T, o) and o not in moved_orgs]   # sorted: not set order,
         came = [o for o in sorted(os_) if tot(T, o) > tot(F, o)]                                 # which follows PYTHONHASHSEED
         for g in gone:
-            tg = Counter()
-            for (o, _), e in F.items():
-                if o == g:
-                    tg.update(e["titles"])
             for c in came:
-                tc = Counter()
-                for (o, _), e in T.items():
-                    if o == c:
-                        tc.update(e["titles"])
-                if set(tg) & set(tc) and not any(a.get("kind") == "missing_schedule" and g in a["orgs"] for a in artifacts):
+                if tot(T, c) - tot(F, c) >= tot(F, g) - 1e-6 \
+                        and not any(a.get("kind") == "missing_schedule" and g in a["orgs"] for a in artifacts):
                     artifacts.append({"kind": "org_move", "orgs": [g, c], "unit": u, "fund": fund, "n": clean(tot(F, g)),
                                       "d": to["doc"], "p": min(e["p"] for (o, _), e in T.items() if o == c),
                                       "text": f"Org {g}'s {fmt_n(tot(F, g))} positions are printed under org {c} in the {ctx['to_label']}, "
                                               f"in the same bureau. No change is counted for the move."})
-        tf, tt = Counter(), Counter()
-        for (o, _), e in F.items():
-            if o in os_ and not any(a.get("kind") == "missing_schedule" and o in a["orgs"] for a in artifacts):
-                tf.update(e["titles"])
-        for (o, _), e in T.items():
-            if o in os_ and not any(a.get("kind") == "missing_schedule" and o in a["orgs"] for a in artifacts):
-                tt.update(e["titles"])
-        old = sorted(set(tf) - set(tt))
-        new = sorted(set(tt) - set(tf))
-        if old and new:
-            artifacts.append({"kind": "titles", "unit": u, "fund": fund, "orgs": sorted(os_), "old": old[:4], "new": new[:4],
-                              "n_old": len(old), "n_new": len(new), "d": to["doc"], "p": None,
-                              "text": f"{len(old)} title{'s' if len(old) != 1 else ''} in the {ctx['from_label']} "
-                                      f"(e.g. {', '.join(old[:2])}) are not printed in the {ctx['to_label']}, which has "
-                                      f"{len(new)} other{'s' if len(new) != 1 else ''} (e.g. {', '.join(new[:2])}). Titles are renamed "
-                                      f"or reworded between books, so positions are compared per bureau, not per title."})
 
     # 5. Positions under org codes the org chart doesn't have (older books' misread codes; lenient schedules only):
     #    counted in the all-funds totals, raw and adjusted alike (they are real positions in that schedule, and the
@@ -532,7 +506,7 @@ def compare_positions(budget, frm, to, codes, units, known_issues, shifts, ctx) 
         orgs_up = list(dict.fromkeys(m["org"] for m in up))
         artifacts.append({"kind": "unplaced", "side": side, "orgs": orgs_up, "unit": None, "fund": "",
                           "n": {c: clean(v) for c, v in n_cls.items()}, "d": sched["doc"], "p": min(m["p"] for m in up),
-                          "pages": sorted({m["p"] for m in up}), "titles": sorted({m["title"] for m in up}),
+                          "pages": sorted({m["p"] for m in up}),
                           "text": f"{fmt_n(n)} position{'s' if n != 1 else ''} in the {ctx[side + '_label']} "
                                   f"{'are' if n != 1 else 'is'} under org codes the {ctx.get('org_chart', 'org chart')} doesn't have "
                                   f"({', '.join(orgs_up)}); they are counted in the total but not in a bureau."})
@@ -589,42 +563,11 @@ def fmt_n(n):
 # ---------------------------------------------------------------------------------------------
 # Department and bureau summaries
 # ---------------------------------------------------------------------------------------------
-# Position titles are abbreviated and reworded between books ("POL OFF 8HR", "POLICE OFFICER";
-# "EO1", "EO 1"). For naming titles in a summary they are compared by a canonical form: shift lengths
-# and "part time" dropped, letters and digits split, and these printed abbreviations spelled out.
-TITLE_WORDS = {
-    "POL": "POLICE", "OFF": "OFFICER", "SGT": "SERGEANT", "DET": "DETECTIVE", "LT": "LIEUTENANT",
-    "POLSGT": "POLICE SERGEANT", "POLLT": "POLICE LIEUTENANT", "SCH": "SCHOOL", "CROSS": "CROSSING",
-    "MAINT": "MAINTENANCE", "MAIN": "MAINTENANCE", "MGR": "MANAGER", "ASST": "ASSISTANT", "ASSIS": "ASSISTANT",
-    "DEP": "DEPUTY", "DIR": "DIRECTOR", "TEC": "TECH", "PW": "PUBLIC WORKS", "PWENGINEER": "PUBLIC WORKS ENGINEER",
-    "PWENVIRON": "PUBLIC WORKS ENVIRON", "PRKS": "PARKS", "ADMIN": "ADMINISTRATIVE",
-}
-TITLE_DROP = re.compile(r"\b\d+\s*HR\b|\bPART\s*TIME\b")
-SMALL = {"OF", "AND", "THE", "TO", "FOR", "IN"}
 DRIVER_SHARE = 0.15  # a line is a driver when it is at least this share of the net change (the largest always is)
 DRIVER_COVER = 0.5   # below this share of the net change, the summary names categories instead of lines
-TITLE_MIN = 1        # titles are named only when their count changes by at least one position
 
 
-def title_key(t: str) -> str:
-    t = TITLE_DROP.sub(" ", re.sub(r"[^A-Z0-9]+", " ", t.upper()))
-    t = re.sub(r"(?<=[A-Z])(?=\d)|(?<=\d)(?=[A-Z])", " ", t)
-    return " ".join(TITLE_WORDS.get(w, w) for w in t.split())
-
-
-def title_name(key: str) -> str:
-    out = []
-    for i, w in enumerate(key.split()):
-        if w in SMALL and i:
-            out.append(w.lower())
-        elif len(w) <= 2 or re.fullmatch(r"[IVX]+", w):
-            out.append(w)
-        else:
-            out.append(w.capitalize())
-    return " ".join(out)
-
-
-def summaries(budget: dict, comp: dict, shifts: list, frm: dict, to: dict, codes: dict, units: list) -> dict:
+def summaries(budget: dict, comp: dict, shifts: list, codes: dict, units: list) -> dict:
     """Per department ("d") and org-chart bureau ("u"), per fund scope ("all" and each fund; bureaus
     "all" only, as bureau pages cover all their funds), what a short summary needs beyond the total:
       net      the change summed from the comparison's changed lines (spending)
@@ -632,12 +575,10 @@ def summaries(budget: dict, comp: dict, shifts: list, frm: dict, to: dict, codes
       pos      positions in both schedules (all classes): f, t, adjusted af, at, and why they differ:
                moved_in / moved_out (positions moved between funds with their work) and missing
                (positions on an org one book has no schedule page for: + when only the newer has it)
-      titles   up to 3 [name, f, t]: titles whose count changed, where the books' titles can be matched
       shifts   indexes into the shifts list that move money into or out of the General Fund"""
     acc, cats, funds = budget["accounts"], budget["categories"], budget["funds"]
     rev_cat = cats.index("Revenue") if "Revenue" in cats else -1
     P = comp.get("positions")
-    org_fund = {**frm["fund"], **to["fund"]} if frm and to else {}
     gf = funds[0] if funds else ""
 
     def line_info(ln):
@@ -646,22 +587,6 @@ def summaries(budget: dict, comp: dict, shifts: list, frm: dict, to: dict, codes
         return fund, u, cat
 
     infos = [line_info(ln) for ln in comp["lines"]]
-
-    def titles_of(sched, keep):
-        c = Counter()
-        for (org, _cls), e in sched["orgs"].items():
-            if keep(org):
-                for t, n in e["titles"].items():
-                    c[title_key(t)] += n
-        return c
-
-    def org_titles(sched, org):
-        c = Counter()
-        for (o, _cls), e in sched["orgs"].items():
-            if o == org:
-                for t, n in e["titles"].items():
-                    c[title_key(t)] += n
-        return c
 
     out = {}
     scope_names = ["all"] + [s for s in comp["scopes"] if s != "all"]
@@ -705,7 +630,6 @@ def summaries(budget: dict, comp: dict, shifts: list, frm: dict, to: dict, codes
                     pos["by_cls"] = {c: [clean(sum(r[3] for r in rows if r[2] == c)), clean(sum(r[4] for r in rows if r[2] == c))]
                                      for c in P["classes"] if any(r[2] == c for r in rows)}
                     mi = mo = miss = 0.0
-                    missing_orgs, moves = set(), []
                     for a in P["artifacts"]:
                         if a["kind"] == "moved":
                             n = sum(a["n"].values())
@@ -713,40 +637,12 @@ def summaries(budget: dict, comp: dict, shifts: list, frm: dict, to: dict, codes
                             src_in = in_group(a["from_unit"]) and (fi is None or funds[fi] == a["from_fund"])
                             if dest_in and not src_in:
                                 mi += n
-                                moves.append((a["orgs"][0], 1))
                             elif src_in and not dest_in:
                                 mo += n
-                                moves.append((a["orgs"][0], -1))
                         elif a["kind"] == "missing_schedule" and in_group(a["unit"]) and (fi is None or funds[fi] == a["fund"]):
                             miss += a["n_other"] if a["side"] == "from" else -a["n_other"]
-                            missing_orgs.update(a["orgs"])
                     pos |= {"moved_in": clean(mi), "moved_out": clean(mo), "missing": clean(miss)}
                     s["pos"] = pos
-                    # titles, on the adjusted basis: moved positions count where they work now; orgs a book has no
-                    # schedule page for are left out of both sides
-                    keep = lambda o: (o in org_fund and o in codes and o not in missing_orgs and in_group(codes[o])
-                                      and (fi is None or org_fund[o] == funds[fi]))
-                    tf, tt = titles_of(frm, keep), titles_of(to, keep)
-                    for org, sg in moves:
-                        moved = org_titles(frm, org) - org_titles(to, org)
-                        for k, n in moved.items():
-                            tf[k] += n * sg
-                    tf = Counter({k: n for k, n in tf.items() if n > 1e-9})
-                    gone = [k for k in tf if k not in tt]
-                    new = [k for k in tt if k not in tf]
-                    clear = [k for k in tf if k in tt and abs(tf[k] - tt[k]) >= TITLE_MIN - 1e-9]
-                    if not (gone and new):  # titles only on one side are named only when nothing could be a rename
-                        clear += [k for k in gone + new if max(tf.get(k, 0), tt.get(k, 0)) >= TITLE_MIN - 1e-9]
-                    # Two titles that start with the same two words and change in opposite directions may be one
-                    # title worded two ways ("Plant Maintenance Mech 3", "Plant Maintenance Mechanic"): name neither.
-                    dt = lambda k: tt.get(k, 0) - tf.get(k, 0)
-                    twin = {k for k in clear for j in clear if j != k and k.split()[:2] == j.split()[:2] and dt(k) * dt(j) < 0}
-                    clear = [k for k in clear if k not in twin]
-                    clear.sort(key=lambda k: (-abs(tt.get(k, 0) - tf.get(k, 0)), k))
-                    if clear:
-                        s["titles"] = [[title_name(k), clean(tf.get(k, 0)), clean(tt.get(k, 0))] for k in clear[:3]]
-                    if gone and new:
-                        s["titles_renamed"] = True
             # shifts into or out of the General Fund that touch this group
             if parse_year(comp["from"]) != parse_year(comp["to"]):
                 sh = [j for j, x in enumerate(shifts) if gf in (x["from_fund"], x["to_fund"])
@@ -839,13 +735,13 @@ def build_changes(budget: dict, processed: Path, designated: dict, newest: int, 
     codes, units = budget["org"]["codes"], budget["org"]["units"]
     known = budget.get("known_issues", [])
 
-    # Staffing schedules: the newest book's proposed / revised columns, and each earlier book's own-year column.
+    # Staffing schedules: the newest book's proposed / revised figures, and each earlier book's own-year figure.
     schedules = {}
     for k in to_keys:
-        col = f"{newest}_proposed_revised" if k.endswith("revised") else f"{newest}_proposed"
+        figure = "proposed_revised" if k.endswith("revised") else "proposed"
         path = processed / f"staffing_{newest_book['stem']}.csv"
         if path.exists():
-            sc = load_schedule(path, col, newest_doc, org_fund, codes)
+            sc = load_schedule(path, newest, figure, newest_doc, org_fund, codes)
             if sc:
                 schedules[k] = sc | {"label": f"{label(k)} position schedule"}
     for k in from_keys:
@@ -853,7 +749,7 @@ def build_changes(budget: dict, processed: Path, designated: dict, newest: int, 
         book = designated.get(y)
         path = processed / f"staffing_{book['stem']}.csv" if book else None
         if path and path.exists():
-            sc = load_schedule(path, f"{y}_proposed", docs.index(book["doc"]), org_fund, codes)
+            sc = load_schedule(path, y, "proposed", docs.index(book["doc"]), org_fund, codes)
             if sc:
                 schedules[k] = sc | {"label": f"{y} budget book's position schedule"}
 
@@ -872,9 +768,9 @@ def build_changes(budget: dict, processed: Path, designated: dict, newest: int, 
     for cid, comp in comparisons.items():
         t, f = comp["to"], comp["from"]
         if comp.get("positions"):
-            comp["summary"] = summaries(budget, comp, shifts, schedules[f], schedules[t], codes, units)
+            comp["summary"] = summaries(budget, comp, shifts, codes, units)
         else:
-            comp["summary"] = summaries(budget, comp, shifts, {}, {}, codes, units)
+            comp["summary"] = summaries(budget, comp, shifts, codes, units)
     for s in shifts:
         s.setdefault("positions", {})
     return {
@@ -904,8 +800,8 @@ def build_positions(budget: dict, processed: Path, designated: dict, newest: int
     scheds = {}
     nb = designated[newest]
     path = processed / f"staffing_{nb['stem']}.csv"
-    for m, col in (("proposed", f"{newest}_proposed"), ("revised", f"{newest}_proposed_revised")):
-        sc = load_schedule(path, col, docs.index(nb["doc"]), org_fund, codes, strict=False) if path.exists() else None
+    for m, figure in (("proposed", "proposed"), ("revised", "proposed_revised")):
+        sc = load_schedule(path, newest, figure, docs.index(nb["doc"]), org_fund, codes, strict=False) if path.exists() else None
         if sc:
             scheds[f"{newest}|{m}"] = sc | {"label": f"{newest} {m.capitalize()} position schedule", "year": newest}
     for y in sorted(designated, reverse=True):
@@ -913,7 +809,7 @@ def build_positions(budget: dict, processed: Path, designated: dict, newest: int
             continue
         book = designated[y]
         path = processed / f"staffing_{book['stem']}.csv"
-        sc = load_schedule(path, f"{y}_proposed", docs.index(book["doc"]), org_fund, codes, strict=False) if path.exists() else None
+        sc = load_schedule(path, y, "proposed", docs.index(book["doc"]), org_fund, codes, strict=False) if path.exists() else None
         if sc:
             scheds[str(y)] = sc | {"label": f"{y} budget book's position schedule", "year": y}
     pairs = {}

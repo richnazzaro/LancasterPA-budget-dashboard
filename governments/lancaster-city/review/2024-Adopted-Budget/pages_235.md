@@ -1,0 +1,8 @@
+# Page 235
+
+CITY OF LANCASTER
+SOLID WASTE &
+RECYCLING FUND
+2024 BUDGET
+---
+*Extracted from 2024-Adopted-Budget.pdf*

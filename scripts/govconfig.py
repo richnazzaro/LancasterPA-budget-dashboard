@@ -337,6 +337,17 @@ def list_governments() -> list[str]:
     return [g for g in order if g in found] + [g for g in found if g not in order]
 
 
+def published_governments() -> list[str]:
+    """The governments site.yaml lists: what --all builds and checks. A government folder not listed there (a scratch
+    one such as replay-city, or one being onboarded) is read and parsed on its own with --gov but is never published."""
+    found = set(list_governments())
+    try:
+        order = read_yaml(SITE_FILE).get("governments", [])
+    except (ConfigError, AttributeError):
+        order = []
+    return [g for g in order if g in found]
+
+
 def load_kind(kind: str) -> dict:
     """kinds/<kind>.yaml, checked."""
     return _load(KINDS_DIR / f"{kind}.yaml", "kind")

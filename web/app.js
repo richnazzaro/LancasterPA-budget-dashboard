@@ -1931,11 +1931,11 @@
     for (const c of pcols) {
       const d = D.docs.indexOf(c.b.doc);
       for (const x of c.b.positions) {
-        const u = O.codes[x[3]];
+        const u = O.codes[x[2]];
         if (u == null || !inScope(u) || (fsel && ST.units[x[0]][0] !== fsel)) continue;
         if (!pos.has(u)) pos.set(u, new Map());
-        const cell = pos.get(u).get(c.k) || { n: 0, d, p: x[7] };
-        cell.n += x[5]; cell.p = Math.min(cell.p, x[7]);
+        const cell = pos.get(u).get(c.k) || { n: 0, d, p: x[6] };
+        cell.n += x[4]; cell.p = Math.min(cell.p, x[6]);
         pos.get(u).set(c.k, cell);
       }
     }
@@ -1996,25 +1996,13 @@
       rows: salIds.map((u) => unitRow(u, 's', salOf(u, sk)?.v ?? null, salOf(u, S.c)?.v ?? null, salCell(u, sk), S.c ? salCell(u, S.c) : '')),
       all: multi ? { sel: sTot(sk), cmp: S.c ? sTot(S.c) : null, selHtml: sTot(sk) == null ? none : money(sTot(sk)), cmpHtml: S.c ? (sTot(S.c) == null ? none : money(sTot(S.c))) : '' } : null,
     }) : '';
-    // Titles in the newest schedule (bureau pages only).
-    let titles = '';
-    if (scope.unit != null && last) {
-      const b = pcols[pcols.length - 1].b, by = new Map();
-      for (const x of b.positions) {
-        if (O.codes[x[3]] !== scope.unit) continue;
-        const t = ST.titles[x[1]], g = by.get(t) || { n: 0, s: 0, ft: new Set() };
-        g.n += x[5]; g.s += x[6]; if (x[2]) g.ft.add(x[2]); by.set(t, g);
-      }
-      if (by.size) titles = `<details class="values"><summary>Positions in ${esc(pcols[pcols.length - 1].label)} (${by.size} titles)</summary><div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Title</th><th scope="col">Full or part time</th><th scope="col" class="num">Positions</th><th scope="col" class="num">Salaries</th></tr></thead>
-        <tbody>${[...by].sort((a, b) => b[1].s - a[1].s).map(([t, g]) => `<tr><td>${esc(t)}</td><td>${esc([...g.ft].join(', ') || 'Not printed')}</td><td class="num">${fmtN(g.n)}</td><td class="num">${money(g.s)}</td></tr>`).join('')}</tbody></table></div></details>`;
-    }
     const where = fsel ? ` in the ${esc(fsel)}` : '';
     return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
       <h3 class="wc-h3">Budgeted positions${where}</h3>
       <p class="panel-note">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). Counts open the schedule page in the budget book.</p>
       ${staffPts.has('scope') ? staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart') : ''}
       ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its positions year by year.</p>' : ''}
-      ${posTable}${titles}
+      ${posTable}
       <h3 class="wc-h3">Salaries and wages${where}</h3>
       <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${D.newest_year - 2}, Projected for ${D.newest_year - 1}, Proposed and Revised for ${D.newest_year}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
       ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its salaries and wages year by year.</p>' : ''}
@@ -2030,12 +2018,12 @@
     for (const c of pcols) {
       for (const x of c.b.positions) {
         if (S.f && ST.units[x[0]][0] !== S.f) continue;
-        const u = O.codes[x[3]];
-        if (u == null) { off.set(c.k, { n: (off.get(c.k)?.n || 0) + x[5] }); continue; }
+        const u = O.codes[x[2]];
+        if (u == null) { off.set(c.k, { n: (off.get(c.k)?.n || 0) + x[4] }); continue; }
         const dp = O.units[u].dept;
         if (!pos.has(dp)) pos.set(dp, new Map());
         const cell = pos.get(dp).get(c.k) || { n: 0 };
-        cell.n += x[5];
+        cell.n += x[4];
         pos.get(dp).set(c.k, cell);
       }
     }
@@ -2984,7 +2972,7 @@
       if (!show.length && !up.length) return compact ? '' : `<p class="wc-note">${cls === 'PT' ? 'Part-time p' : 'P'}ositions: no bureau changed (${fmtN(rs.reduce((t, r) => t + r[4], 0))} in all).</p>`;
       const same = rs.length - show.length;
       const body = show.map((r) => {
-        const notes = r[9].filter((i) => P.artifacts[i].kind !== 'titles').map((i) => `<a class="wc-ref" href="#wc-note-${ref(i)}" aria-label="Note ${ref(i)}">${ref(i)}</a>`).join('');
+        const notes = r[9].map((i) => `<a class="wc-ref" href="#wc-note-${ref(i)}" aria-label="Note ${ref(i)}">${ref(i)}</a>`).join('');
         const fl = r[7] != null ? srcDoc(fmtN(r[3]), P.from_doc, r[7]) : fmtN(r[3]);
         const tl = r[8] != null ? srcDoc(fmtN(r[4]), P.to_doc, r[8]) : fmtN(r[4]);
         const nm = unitLabel(r[1]) + (fi == null ? ` · ${fn(D.funds[r[0]])}` : '');
@@ -3004,8 +2992,6 @@
       const a = P.artifacts[i];
       return `<li id="wc-note-${n}" value="${n}">${esc(a.text)}${a.p ? ` ${srcDoc('Source page', a.d, a.p)}` : ''}</li>`;
     }).join('');
-    const titles = compact ? [] : P.artifacts.filter((a) => a.kind === 'titles' && (fi == null || a.fund === fund) && (dept == null || O.units[a.unit].dept === dept) && (unit == null || a.unit === unit));
-    const titleNote = titles.length ? `<details class="values"><summary>Renamed titles in ${titles.length} bureau${titles.length === 1 ? '' : 's'}</summary><ul class="wc-notes">${titles.map((a) => `<li><strong>${esc(O.units[a.unit].name)}:</strong> ${esc(a.text)}</li>`).join('')}</ul></details>` : '';
     // The page's own explanation (the "How this is counted" link lands here): the count first, then how it is made.
     let explain = '';
     if (!compact) {
@@ -3022,7 +3008,7 @@
         <p class="wc-note"><strong>How positions are counted.</strong> Each budget book has a position schedule: pages listing every job title the budget pays for, office by office. Each line there counts as one position, or as the share of one paid from that office's budget, so a job split between two offices or funds counts as part of a position in each (for example 0.5). Full-time and part-time are as the schedule marks them. These are positions the budget pays for, not a count of people employed.</p>
         <p class="wc-note">“Schedule change” is the difference between the two schedules, line for line. “Real change” leaves out what is not a real change: positions that moved between funds with their work (counted as moved, not added in one fund and cut in the other), positions marked full-time in one book and part-time in the other, and offices a book has no schedule page for. Each is listed in the notes under the table.</p>`;
     }
-    return `${explain}${tables}${notes ? `<ol class="wc-notes">${notes}</ol>` : ''}${titleNote}`;
+    return `${explain}${tables}${notes ? `<ol class="wc-notes">${notes}</ol>` : ''}`;
   }
 
   function benefitsLine(c, sc) {
@@ -3230,7 +3216,6 @@
       if (p.missing > 0) why.push(`${fmtN(p.missing)} are in an office the ${fy} book prints no schedule page for`);
       if (p.missing < 0) why.push(`${fmtN(-p.missing)} are in an office the ${esc(seriesLabel(c.to))} book prints no schedule page for`);
       if (why.length) t += ` ${listWords(why)}; without those, the change is ${sgn(p.at - p.af, fmtN) || '0'}.`;
-      if (s.titles) t += ` Titles that changed: ${s.titles.map(([nm, f, to]) => `${esc(nm)} <span class="nb">(${fmtN(f)} → ${fmtN(to)})</span>`).join(', ')}${s.titles_renamed ? '; other titles are worded differently in the two books' : ''}.`;
       items.push(t);
     }
     const up = s.net > 0, dir = up ? 'increases' : 'decreases';

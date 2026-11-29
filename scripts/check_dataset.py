@@ -29,7 +29,7 @@
    listed artifacts (moves between funds net to zero across funds).
 7. Department and bureau summaries (changes.json `summary`): every number a summary uses is re-derived from
    the series and the staffing CSVs: the net change, the driver lines and categories, position counts and why
-   raw and adjusted differ, named titles' counts, and the fund shifts named.
+   raw and adjusted differ, and the fund shifts named.
 8. Lines far above the years either side of them (the site's "stands out" notes, app.js lineSpikes()): listed with
    the same rule (SPIKE_X, SPIKE_SHARE); every row of notes/line_notes.csv names a line printed in that year and
    figure (FAIL otherwise), and is reported as matching a listed line or not.
@@ -387,9 +387,25 @@ def check_changes(budget: dict) -> int:
     for p in sorted(processed().glob("staffing_*.csv")):
         with p.open(newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        for col in (rows[0].keys() if rows else []):
-            if col.startswith("count_"):
-                staffing_sum[(p.name, col[6:])] = sum(float(r[col]) for r in rows if r[col].strip())
+        for fy_fig in dict.fromkeys(f"{r['fiscal_year']}_{r['figure']}" for r in rows):  # long form: one sum per (year, figure)
+            staffing_sum[(p.name, fy_fig)] = sum(float(r["count"]) for r in rows
+                                                 if f"{r['fiscal_year']}_{r['figure']}" == fy_fig and r["count"].strip())
+    # The staffing CSVs are long (fiscal_year, figure, count, salary): no count_/salary_ columns, and every row's
+    # (fiscal_year, figure) is a staffing column its book's YAML declares.
+    import govconfig
+    for p in sorted(processed().glob("staffing_*.csv")):
+        with p.open(newline="", encoding="utf-8") as f:
+            rd = csv.DictReader(f)
+            rows, head = list(rd), rd.fieldnames or []
+        cfg = govconfig.book_config(GOV.id, p.name[len("staffing_"):-len(".csv")] + ".pdf") or {}
+        declared = {(str(c["fiscal_year"]), c["doc_type"]) for c in (cfg.get("staffing") or {}).get("columns", [])}
+        used = {(r["fiscal_year"], r["figure"]) for r in rows}
+        wide = [c for c in head if c.startswith(("count_", "salary_"))]
+        ok = not wide and {"fiscal_year", "figure", "count", "salary"} <= set(head) and used <= declared \
+            and all(re.fullmatch(r"-?\d+(\.\d+)?", r[k]) for r in rows for k in ("count", "salary") if r[k].strip())
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {p.name}: long form, {len(rows)} rows, columns {sorted(used)}"
+              + ("" if ok else f" (declared {sorted(declared)}; wide columns {wide})"))
     for cid, c in ch["comparisons"].items():
         P = c.get("positions")
         if not P:
@@ -409,7 +425,7 @@ def check_changes(budget: dict) -> int:
             want = [v for (fn, cn), v in staffing_sum.items() if cn == colname and fn and budget_stem(doc) in fn]
             ok = len(want) == 1 and abs(want[0] - n) < 0.01
             bad += not ok
-            print(f"{'ok  ' if ok else 'FAIL'} {cid:30s} {side:4s} positions {n:,.2f} = staffing CSV count_{colname} {want}")
+            print(f"{'ok  ' if ok else 'FAIL'} {cid:30s} {side:4s} positions {n:,.2f} = staffing CSV count, {colname.replace('_', ' ')} {want}")
         missing = {side: sum(a["n_other"] for a in P["artifacts"] if a["kind"] == "missing_schedule" and a["side"] != side) for side in ("from", "to")}
         ok = abs(adj_f - (raw_f - missing["from"])) < 0.01 and abs(adj_t - (raw_t - missing["to"])) < 0.01
         bad += not ok
@@ -421,9 +437,7 @@ def check_changes(budget: dict) -> int:
             print(f"       {name:30s} " + "  ".join(parts))
         if cid == ch["default"]:
             for a in P["artifacts"]:
-                if a["kind"] != "titles":
-                    print(f"       artifact [{a['kind']}] {a['text']}")
-            print(f"       + {sum(1 for a in P['artifacts'] if a['kind'] == 'titles')} bureaus with renamed titles (compared per bureau)")
+                print(f"       artifact [{a['kind']}] {a['text']}")
 
     bad += check_position_pairs(budget, ch, staffing_sum)
 
@@ -438,11 +452,8 @@ def check_summaries(budget: dict) -> int:
     series and the staffing CSVs rather than from changes.json's own groups: the net change; that each driver
     line is in the department or bureau, moves the same way as the net and is among the largest moves (no line
     left out is larger); each category driver's change; position counts from both schedules; that raw minus
-    adjusted equals the moved and missing-schedule positions; each named title's counts; and that each fund
+    adjusted equals the moved and missing-schedule positions; and that each fund
     shift named touches the General Fund and the department or bureau."""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from changes import title_key  # the canonical title form only; counts are re-added from the CSVs here
-
     print("\nDepartment and bureau summaries (What changed):")
     ch = json.loads((GOV.web_data / "changes.json").read_text())
     acc, cats, funds = budget["accounts"], budget["categories"], budget["funds"]
@@ -461,19 +472,21 @@ def check_summaries(budget: dict) -> int:
         doc = budget["docs"][doc_i]
         m = re.search(r"(\d{4}) (Revised|Proposed)", label)
         yr = m.group(1) if m else re.search(r"(\d{4})", label).group(1)
-        col = f"count_{yr}_proposed_revised" if m and m.group(2) == "Revised" else f"count_{yr}_proposed"
+        figure = "proposed_revised" if m and m.group(2) == "Revised" else "proposed"
         path = next(p for p in processed().glob("staffing_*.csv") if budget_stem(doc) in p.name)
-        out = []  # (org, title key, n)
+        out = []  # (org, n)
         with path.open(newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                n = float(r[col]) if r.get(col, "").strip() else 0.0
+                if r["fiscal_year"] != yr or r["figure"] != figure:
+                    continue
+                n = float(r["count"]) if r["count"].strip() else 0.0
                 if not n:
                     continue
                 org = r["org_code"]
                 if org not in codes:
                     near = [c for c in codes if len(c) == len(org) and c[:-1] == org[:-1]]
                     org = near[0]
-                out.append((org, title_key(r["position_title"]), n))
+                out.append((org, n))
         return out
 
     def fail(msg):
@@ -527,7 +540,7 @@ def check_summaries(budget: dict) -> int:
                     if pos and P:
                         keep = lambda o: in_group(codes[o]) and (fi is None or org_fund[o] == funds[fi])
                         for side, rows in (("f", SF), ("t", ST)):
-                            want = sum(n for o, _t, n in rows if keep(o))
+                            want = sum(n for o, n in rows if keep(o))
                             n_checked += 1
                             if abs(want - pos[side]) > 0.005:
                                 fail(f"{name}: positions[{side}] {pos[side]} vs staffing CSV {want:g}")
@@ -542,22 +555,6 @@ def check_summaries(budget: dict) -> int:
                             fail(f"{name}: moved/missing {pos['moved_in']}/{pos['moved_out']}/{pos['missing']} vs artifacts {mi:g}/{mo:g}/{ms:g}")
                         if abs((pos["t"] - pos["f"]) - (pos["at"] - pos["af"]) - (mi - mo + ms)) > 0.005:
                             fail(f"{name}: raw change {pos['t'] - pos['f']:+g} - adjusted {pos['at'] - pos['af']:+g} is not moved and missing {mi - mo + ms:+g}")
-                        miss_orgs = {o for a in missing for o in a["orgs"]}
-                        for nm, tf, tt in s.get("titles", []):
-                            key = re.sub(r"\s+", " ", nm.upper())
-                            k2 = lambda o: keep(o) and o not in miss_orgs
-                            want_t = sum(n for o, t, n in ST if k2(o) and t == key)
-                            want_f = sum(n for o, t, n in SF if k2(o) and t == key)
-                            for a in moved:
-                                org = a["orgs"][0]
-                                dest_in = in_group(a["unit"]) and (fi is None or a["fund"] == funds[fi])
-                                src_in = in_group(a["from_unit"]) and (fi is None or a["from_fund"] == funds[fi])
-                                if dest_in != src_in:
-                                    n = max(0.0, sum(x for o, t, x in SF if o == org and t == key) - sum(x for o, t, x in ST if o == org and t == key))
-                                    want_f += n if dest_in else -n
-                            n_checked += 1
-                            if abs(want_f - tf) > 0.005 or abs(want_t - tt) > 0.005:
-                                fail(f"{name}: title {nm} {tf:g} -> {tt:g} vs staffing CSV {want_f:g} -> {want_t:g}")
                     for j in s.get("shifts", []):
                         x = ch["shifts"][j]
                         n_checked += 1
@@ -570,7 +567,7 @@ def check_summaries(budget: dict) -> int:
                 drv = [f"{acc[c['lines'][i][0]][1]} {((c['lines'][i][4] or 0) - (c['lines'][i][1] or 0)):+,}" for i in s.get("drivers", [])]
                 drv += [f"{cats[ci]} {v:+,}" for ci, v, _d, _p in s.get("cat_drivers", [])]
                 print(f"     {depts[int(g)]['name'][:34]:34s} net {s['net']:>+12,}  positions {p.get('f', '-')} -> {p.get('t', '-')}"
-                      f"  drivers: {'; '.join(drv) or '-'}" + (f"  titles: {', '.join(f'{n} {a:g}->{b:g}' for n, a, b in s['titles'])}" if s.get("titles") else ""))
+                      f"  drivers: {'; '.join(drv) or '-'}" )
     print(f"{'ok  ' if not bad else 'FAIL'} {n_checked} summary figures re-derived from the series and the staffing CSVs")
     return bad
 
@@ -853,20 +850,20 @@ def check_position_pairs(budget: dict, ch: dict, staffing_sum: dict, override: d
             return csv_cache[sid]
         doc = docs[pos["schedules"][sid]["doc"]]
         y, _, m = sid.partition("|")
-        col = f"count_{y}_proposed_revised" if m == "revised" else f"count_{y}_proposed"
+        col = f"{y}_proposed_revised" if m == "revised" else f"{y}_proposed"
         path = next(p for p in processed().glob("staffing_*.csv") if budget_stem(doc) in p.name)
         with path.open(newline="", encoding="utf-8") as f:
-            rows = list(csv.DictReader(f))
+            rows = [r for r in csv.DictReader(f) if f"{r['fiscal_year']}_{r['figure']}" == col]
         ftpt = any(r.get("ft_pt") in ("FT", "PT") for r in rows)
         out = []
         for r in rows:
-            n = float(r[col]) if r.get(col, "").strip() else 0.0
+            n = float(r["count"]) if r["count"].strip() else 0.0
             if not n:
                 continue
             org = r["org_code"]
             placed = org in codes or len([c for c in codes if len(c) == len(org) and c[:-1] == org[:-1]]) == 1
             out.append(("PT" if ftpt and r["ft_pt"] == "PT" else "FT" if ftpt else "ALL", n, placed))
-        csv_cache[sid] = (out, sum(v for (fn, cn), v in staffing_sum.items() if cn == col[6:] and budget_stem(doc) in fn))
+        csv_cache[sid] = (out, sum(v for (fn, cn), v in staffing_sum.items() if cn == col and budget_stem(doc) in fn))
         return csv_cache[sid]
 
     sk = lambda k: k if k.startswith(f"{newest}|") else k.split("|")[0]
@@ -882,7 +879,7 @@ def check_position_pairs(budget: dict, ch: dict, staffing_sum: dict, override: d
                 if abs(T[c][raw] - want) > 0.005:
                     fails.append(f"{side} {c} total {T[c][raw]:g} vs staffing CSV {want:g}")
             if abs(sum(T[c][raw] for c in P["classes"]) - col_sum) > 0.005:
-                fails.append(f"{side} total {sum(T[c][raw] for c in P['classes']):g} vs staffing CSV column sum {col_sum:g}")
+                fails.append(f"{side} total {sum(T[c][raw] for c in P['classes']):g} vs staffing CSV sum of counts {col_sum:g}")
             up_csv = sum(n for _, n, placed in rows if not placed)
             up_art = sum(sum(a["n"].values()) for a in P["artifacts"] if a["kind"] == "unplaced" and a["side"] == side)
             if abs(up_csv - up_art) > 0.005:
@@ -980,11 +977,11 @@ def main() -> int:
         if args.gov or args.entity:
             ap.error("--all checks every government; leave out --gov/--entity")
         failed = []
-        for gid in govconfig.list_governments():
+        for gid in govconfig.published_governments():
             print(f"== {gid}")
             if check_one(govconfig.government(gid)):
                 failed.append(gid)
-        print(f"--all: {len(govconfig.list_governments()) - len(failed)} government(s) passed"
+        print(f"--all: {len(govconfig.published_governments()) - len(failed)} government(s) passed"
               + (f"; FAILED: {', '.join(failed)}" if failed else ""))
         return 1 if failed else 0
     gov_id = args.gov or {"city": "lancaster-city", "county": "lancaster-county"}.get(args.entity)

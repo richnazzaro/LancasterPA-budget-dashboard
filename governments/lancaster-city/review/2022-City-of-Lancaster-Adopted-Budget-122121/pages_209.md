@@ -1,0 +1,20 @@
+# Page 209
+
+CITY OF LANCASTER
+WATER FUND EXPENSE SUMMARY
+2021 BUDGET VS. 2022 BUDGET
+$ INCREASE % INCREASE
+2021 BUDGET 2021 PROJECTED 2022 BUDGET (DECREASE) (DECREASE)
+BUREAU (as amended) (proposed) (vs. 2021 Budget) (vs. 2021 Budget)
+Administration $18,581,475 $16,958,859 $19,021,247 $439,772 2.4%
+Transfer to General Fund $4,000,000 $4,000,000 $4,000,000 $0 0.0%
+Susquehanna Treatment Plant $3,547,890 $3,238,666 $3,845,688 $297,798 8.4%
+Conestoga Treatment Plant $3,164,835 $2,823,798 $3,048,544 ($116,291) -3.7%
+Transmission & Distribution $3,331,553 $3,455,558 $3,374,977 $43,424 1.3%
+Meter Shop $704,215 $628,374 $725,927 $21,712 3.1%
+Grounds Maintenance $220,813 $326,580 $357,197 $136,384 61.8%
+Laboratory $351,074 $357,064 $425,817 $74,743 21.3%
+TOTAL WATER FUND
+EXPENSES $33,901,855 $31,788,898 $34,799,397 $897,542 2.6%
+---
+*Extracted from 2022-City-of-Lancaster-Adopted-Budget-122121.pdf*

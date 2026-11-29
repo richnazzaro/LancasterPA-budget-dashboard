@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Detect C: the government's name, kind and budget year from the cover, the account-code shapes, and a draft book.
+
+Loaded by `budget.py detect`. For one PDF it:
+  1. reads the layout with detect_columns (column headers, layout family, page ranges, staffing row);
+  2. reads the cover pages (before the first line-item page) for the government's name and kind, the budget year
+     and the document title;
+  3. reads every line-item row (org code + object code) outside the staffing pages, and derives the account-code
+     pattern from the most common token shapes;
+  4. writes governments/<id>/books/<stem>.yaml with status: draft, the keys ingest.infer_config writes (layout_family,
+     reading, source, _generated, _review_notes, funds and department maps copied from the newest reviewed book via
+     ingest._newest_layout_config), plus entity, title, kind, pages and what it found on the cover;
+  5. appends each account code that the government's mapping files cannot place to review/review_queue.csv, as a
+     status: review row (mapping CSVs keep their headers).
+
+Nothing here names a government, year, fund or account code: the cover words come from the PDF, the mapping from
+the government's own files. An existing book YAML is never overwritten (a reviewed book is replaced only by a person).
+
+    python scripts/detect_cover.py <pdf> [--gov ID] [--source text|ocr] [--out-dir DIR] [--queue FILE]
+"""
+
+import argparse
+import csv
+import re
+import sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+import detect_columns as dc
+import govconfig
+
+COVER_MAX_PAGES = 4           # the cover, title and contents pages: never read past this (or the first line-item page)
+SHAPE_MIN_SHARE = 0.05        # an org-code length or object-code kind carrying at least this share joins the pattern
+QUEUE_NAME = "review_queue.csv"
+QUEUE_HEADER = ["status", "source_doc", "account_code", "org_code", "object_code", "account_name", "rows", "pages",
+                "evidence"]
+
+RE_ORG = re.compile(r"^\d{7,9}$")
+RE_OBJ = re.compile(r"^(?:\d{6}|TBD)$")
+RE_AMOUNT = re.compile(r"^\(?-?[\d,]+(?:\.\d+)?\)?$")
+# "City of Lancaster, PA" / "COUNTY OF LANCASTER" on a line of its own (the kind word is read, not assumed)
+RE_GOV = re.compile(r"\b(City|County|Borough|Township|Town)\s+of\s+([A-Za-z][A-Za-z .'&-]*[A-Za-z])\s*"
+                    r"(?:,\s*(PA|Pennsylvania)\b.*)?$", re.I)
+RE_SCHOOL = re.compile(r"^([A-Za-z][A-Za-z .'&-]*?)\s+School\s+District\s*(?:,\s*(PA|Pennsylvania)\b.*)?$", re.I)
+RE_SCHOOL_OF = re.compile(r"^School\s+District\s+of\s+([A-Za-z][A-Za-z .'&-]*[A-Za-z])\s*(?:,\s*(PA|Pennsylvania)\b.*)?$",
+                          re.I)
+KIND_WORDS = {"city": "city", "county": "county", "borough": "borough", "township": "township", "town": "town"}
+# (pattern, weight): a printed "FISCAL YEAR 2027" counts double a "2027 ... BUDGET" title line
+RE_BUDGET_YEAR = [
+    (re.compile(r"\bFISCAL\s+YEAR\s+(20\d\d)\b", re.I), 2),
+    (re.compile(r"\b(20\d\d)\b(?:\s+[A-Za-z'’-]+){0,4}?\s+BUDGET\b", re.I), 1),
+    (re.compile(r"\bBUDGET\s+(?:FOR\s+)?(20\d\d)\b", re.I), 1),
+]
+
+
+# --------------------------------------------------------------------------
+# Reading the PDF (one pass over the cover and the line-item rows)
+# --------------------------------------------------------------------------
+
+def _expand(spec):
+    """Page ranges as written in a book (`[3, 5]`, `9`) -> a set of page numbers."""
+    out = set()
+    for p in spec or []:
+        if isinstance(p, list):
+            out.update(range(p[0], p[1] + 1))
+        else:
+            out.add(p)
+    return out
+
+
+def _code_of(line):
+    """(org code, object code, account name) when the line starts with an org code and an object code, else None."""
+    words = [w.text for w in line.words]
+    if len(words) < 2 or not RE_ORG.match(words[0]) or not RE_OBJ.match(words[1]):
+        return None
+    name = []
+    for t in words[2:]:
+        if RE_AMOUNT.match(t):
+            break
+        name.append(t)
+    return words[0], words[1], " ".join(name)
+
+
+def scan_pdf(pdf_path, source, staffing_pages):
+    """-> (cover_lines [(page, text)], code_rows [(page, org, obj, name)]).
+
+    Cover lines run from page 1 to the first page with a coded row (or COVER_MAX_PAGES). Code rows skip the staffing
+    pages, whose rows repeat the line items' codes."""
+    cover, rows, cover_open = [], [], True
+    for page_no, lines, _unit in dc._pages(pdf_path, source):
+        if cover_open:
+            if page_no > COVER_MAX_PAGES or any(_code_of(l) for l in lines):
+                cover_open = False
+            else:
+                cover.extend((page_no, l.text.strip()) for l in lines if l.text.strip())
+        if page_no in staffing_pages:
+            continue
+        for l in lines:
+            found = _code_of(l)
+            if found:
+                rows.append((page_no, *found))
+    return cover, rows
+
+
+# --------------------------------------------------------------------------
+# The cover: government name and kind, budget year, title
+# --------------------------------------------------------------------------
+
+def _title_case(name):
+    return " ".join(w[:1].upper() + w[1:].lower() if w.isupper() else w for w in name.split())
+
+
+def read_cover(cover_lines):
+    """Government name/kind, budget year (vote over the cover's year phrases) and the title line, with evidence."""
+    out = {"government": None, "government_evidence": None, "budget_year": None, "votes": {}, "title": None,
+           "projection_word": False}
+    for page, text in cover_lines:
+        s = text.strip()
+        if out["government"] is None:
+            m = RE_GOV.search(s)
+            if m:
+                name = _title_case(m.group(2))
+                pa = f", PA" if m.group(3) else ""
+                out["government"] = {"kind": KIND_WORDS[m.group(1).lower()], "name": f"{m.group(1).title()} of {name}{pa}"}
+                out["government_evidence"] = f"page {page}: {s!r}"
+            else:
+                m = RE_SCHOOL.search(s) or RE_SCHOOL_OF.search(s)
+                if m:
+                    pa = ", PA" if m.group(2) else ""
+                    out["government"] = {"kind": "school_district",
+                                         "name": f"{_title_case(m.group(1))} School District{pa}"}
+                    out["government_evidence"] = f"page {page}: {s!r}"
+        for pattern, weight in RE_BUDGET_YEAR:
+            for y in pattern.findall(s):
+                out["votes"][int(y)] = out["votes"].get(int(y), 0) + weight
+        if out["title"] is None and re.search(r"\b(BUDGET|PROJECTIONS?)\b", s, re.I) and len(s) <= 120 \
+                and not re.search(r"\bpage\b", s, re.I):
+            out["title"] = s
+            out["projection_word"] = bool(re.search(r"\bPROJECTIONS?\b", s, re.I))
+    if out["votes"]:
+        # most weight; ties go to the later year (a cover that also quotes the prior year's budget)
+        out["budget_year"] = max(out["votes"], key=lambda y: (out["votes"][y], y))
+    return out
+
+
+# --------------------------------------------------------------------------
+# Account codes: the pattern from the token shapes, and the codes the mapping cannot place
+# --------------------------------------------------------------------------
+
+def code_pattern(rows):
+    """Account-code shapes (org-code digits x object kind) and the pattern built from the common ones."""
+    shapes = Counter((len(org), obj == "TBD") for _, org, obj, _ in rows)
+    total = sum(shapes.values())
+    listed = []
+    for (n, tbd), k in shapes.most_common():
+        listed.append({"org_digits": n, "object": "TBD or 6 digits" if tbd else "6 digits",
+                       "rows": k, "share": round(k / total, 4) if total else 0})
+    common = [(n, tbd) for (n, tbd), k in shapes.items() if total and k / total >= SHAPE_MIN_SHARE]
+    org_lens = sorted({n for n, _ in common})
+    org_part = "(?:" + "|".join(f"\\d{{{n}}}" for n in org_lens) + ")" if org_lens else "\\d{7,9}"
+    obj_part = "(?:\\d{6}|TBD)" if any(t for _, t in common) else "\\d{6}"
+    pattern = f"^{org_part}\\s+{obj_part}\\b"
+    rx = re.compile(pattern)
+    matched = sum(bool(rx.match(f"{org} {obj}")) for _, org, obj, _ in rows)
+    dominant = listed[0] if listed else None
+    return {"pattern": pattern,
+            "dominant": (f"{dominant['org_digits']}-digit org code, {dominant['object']} object code"
+                         if dominant else None),
+            "shapes": listed, "rows": total, "rows_matching_pattern": matched,
+            "distinct_codes": len({(org, obj) for _, org, obj, _ in rows})}
+
+
+def load_mapping(gov):
+    """What the government's own mapping files place: org codes, fund code prefixes, department prefixes."""
+    known_orgs, fund_prefixes = set(), []
+    org_file = gov.mapping / "org_structure.csv"
+    if org_file.exists():
+        with open(org_file, newline="", encoding="utf-8") as f:
+            known_orgs = {r["org_code"].strip() for r in csv.DictReader(f) if r.get("org_code", "").strip()}
+    funds_file = gov.mapping / "funds.csv"
+    if funds_file.exists():
+        with open(funds_file, newline="", encoding="utf-8") as f:
+            fund_prefixes = [r["code_prefix"].strip() for r in csv.DictReader(f) if r.get("code_prefix", "").strip()]
+    return known_orgs, fund_prefixes
+
+
+def placed(org, known_orgs, fund_prefixes, dept_prefixes):
+    """A code is placed when its org code is listed, a fund's prefix starts it, or a General Fund department prefix
+    (the first two digits of a 7-digit code) covers it."""
+    if org in known_orgs:
+        return True
+    if any(org.startswith(p) for p in fund_prefixes):
+        return True
+    return len(org) == 7 and org[:2] in dept_prefixes
+
+
+def unplaced_codes(rows, known_orgs, fund_prefixes, dept_prefixes):
+    """Distinct account codes (org-object) the mapping cannot place, with their rows, pages and a sample name."""
+    found = {}
+    for page, org, obj, name in rows:
+        if placed(org, known_orgs, fund_prefixes, dept_prefixes):
+            continue
+        key = f"{org}-{obj}"
+        rec = found.setdefault(key, {"account_code": key, "org_code": org, "object_code": obj, "account_name": "",
+                                     "rows": 0, "pages": set()})
+        rec["rows"] += 1
+        rec["pages"].add(page)
+        if not rec["account_name"] and name:
+            rec["account_name"] = name
+    return [found[k] for k in sorted(found)]
+
+
+def _page_list(pages):
+    pages = sorted(pages)
+    shown = ", ".join(str(p) for p in pages[:12])
+    return shown + (", ..." if len(pages) > 12 else "")
+
+
+# --------------------------------------------------------------------------
+# The draft book and the review queue
+# --------------------------------------------------------------------------
+
+def _layouts(result):
+    """detect_columns' layouts in the shape infer_config writes (header regex, fiscal_year, doc_type)."""
+    out = []
+    for lay in result["layouts"]:
+        out.append({"name": lay["name"], "pages_seen": lay["pages_seen"], "example_page": lay["example_page"],
+                    "columns": [{"header": c["header"], "fiscal_year": c["fiscal_year"], "doc_type": c["figure"]}
+                                for c in lay["columns"]],
+                    "header_last_line": lay["header_last_line"]})
+    return out
+
+
+FUND_PREFIX_DIGITS = 3      # a fund's code prefix, as in funds.csv / the book's `funds` map (e.g. 560)
+DEPT_PREFIX_DIGITS = 2      # a General Fund department's prefix, the first two digits of a 7-digit org code
+
+
+def _template_from_codes(rows, notes):
+    """Fund and department maps for a government with no reviewed book: keys from the org codes detected in the PDF,
+    values are placeholders a person must name. 7-digit org codes are General Fund departments, others funds."""
+    funds, depts = {}, {}
+    for _, org, _obj, _name in rows:
+        if len(org) == 7:
+            depts.setdefault(org[:DEPT_PREFIX_DIGITS], f"REVIEW: department {org[:DEPT_PREFIX_DIGITS]}")
+        elif len(org) >= FUND_PREFIX_DIGITS:
+            funds.setdefault(org[:FUND_PREFIX_DIGITS], f"REVIEW: fund {org[:FUND_PREFIX_DIGITS]}")
+    notes.append(f"no reviewed book to copy maps from: {len(depts)} General Fund department prefix(es) and "
+                 f"{len(funds)} fund prefix(es) were taken from the account codes; every name is a REVIEW "
+                 f"placeholder to replace from the printed budget")
+    return {"funds": dict(sorted(funds.items())), "general_fund_departments": dict(sorted(depts.items())),
+            "other_fund_department": "REVIEW: department the other funds belong to",
+            "source_doc": "the account codes in this PDF"}
+
+
+def _template_of(gov, rows, notes):
+    return dc._newest_layout_config(gov) or _template_from_codes(rows, notes)
+
+
+def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=()):
+    """The book YAML as a dict (status: draft), before any file is written."""
+    notes = list(result["notes"])
+    layouts = _layouts(result)
+    main = layouts[0]
+    col_years = [c["fiscal_year"] for c in main["columns"] if c["doc_type"] == "proposed"]
+    col_budget = max(col_years, default=max(c["fiscal_year"] for c in main["columns"]))
+    by = cover["budget_year"] or col_budget
+    if cover["budget_year"] and cover["budget_year"] != col_budget:
+        notes.append(f"budget year {cover['budget_year']} from the cover differs from the newest proposed column "
+                     f"({col_budget}); the cover year is used. Check both.")
+    if cover["budget_year"] is None:
+        notes.append(f"no budget year on the cover; {by} taken from the newest proposed column")
+    family = result["layout_family"]
+    if family is None:
+        family = dc.LINEITEM_FAMILY
+        notes.append("no layout family signature met; lineitem_columns assumed because line-item headers were found")
+    kind = "projection" if family == "projection_book" else "budget"
+    if cover["projection_word"] and kind == "budget":
+        notes.append("the cover says PROJECTION but the layout is a budget layout; check the kind")
+    row = result["staffing"]["row"] if result["staffing"] else None
+    if row is None:
+        notes.append("no staffing header found; staffing.row is a guess")
+        row = ["title", "count", "salary"]
+    elif "ft_pt" not in row:
+        notes.append(f"staffing.row {row} has no ft_pt field; check the staffing header")
+    for u in result["unplaced"]:
+        notes.append(f"NOT PLACED: {u.get('what', 'column')} {u.get('text', '')!r} ({u.get('reason', '')}) "
+                     f"pages {u.get('pages', [])[:8]}")
+    if unplaced:
+        notes.append(f"{len(unplaced)} account code(s) not placed by mapping/org_structure.csv, funds.csv or the "
+                     f"General Fund department prefixes; see review/{QUEUE_NAME}")
+    if cover["government"] is None:
+        notes.append("no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set")
+    if cover["title"] is None:
+        notes.append("no title line with BUDGET or PROJECTION on the cover; title not set")
+    template = _template_of(gov, rows, notes)
+    cfg = {
+        "status": "draft",
+        "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the PDF's column headers, cover and "
+                       f"account codes. REVIEW BEFORE TRUSTING: check each column's fiscal_year/doc_type against the "
+                       f"printed header, the staffing row order, the entity, kind and budget year against the cover, "
+                       f"and the fund/department maps (copied from {template['source_doc']}). Set status: reviewed "
+                       f"once checked."),
+        "_review_notes": notes,
+        "source_doc": Path(pdf_path).name,
+        "layout_family": family,
+        "kind": kind,
+    }
+    if cover["government"]:
+        cfg["entity"] = cover["government"]["name"]
+    if cover["title"]:
+        cfg["title"] = cover["title"]
+    cfg.update({
+        "reading": "word_boxes",
+        "source": source,
+        "budget_year": by,
+        "line_items": {"layouts": layouts, "total_prefix": "^TOTAL\\b\\s*[-_]?\\s*",
+                       "inherit_header": bool(result["inherit_header"])},
+        "staffing": {"columns": [{"fiscal_year": by, "doc_type": "proposed"}], "row": row},
+        "funds": template.get("funds", {}),
+        "general_fund_departments": template.get("general_fund_departments", {}),
+        "general_fund_department_overrides": template.get("general_fund_department_overrides", {}),
+    })
+    if template.get("other_fund_department"):
+        cfg["other_fund_department"] = template["other_fund_department"]
+    if result["pages"]:
+        cfg["pages"] = result["pages"]
+    if source == "ocr":
+        cfg["ocr"] = {"dpi": 300, "fallback_rotate": 90}
+    cfg["_cover"] = {"government": cover["government"], "government_evidence": cover["government_evidence"],
+                     "budget_year_votes": {str(y): w for y, w in sorted(cover["votes"].items())}}
+    cfg["_account_code"] = pattern
+    return cfg
+
+
+def append_queue(queue_path, source_doc, unplaced, pattern_note):
+    """Append one status: review row per unplaced code not already listed for this document. Returns rows added."""
+    queue_path = Path(queue_path)
+    existing = set()
+    if queue_path.exists():
+        with open(queue_path, newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            if header != QUEUE_HEADER:
+                raise SystemExit(f"{govconfig.rel(queue_path)}: header {header} is not {QUEUE_HEADER}")
+            existing = {(r[1], r[2]) for r in reader if len(r) > 2}
+    new_rows = []
+    for u in unplaced:
+        if (source_doc, u["account_code"]) in existing:
+            continue
+        new_rows.append({"status": "review", "source_doc": source_doc, "account_code": u["account_code"],
+                         "org_code": u["org_code"], "object_code": u["object_code"],
+                         "account_name": u["account_name"], "rows": u["rows"], "pages": _page_list(u["pages"]),
+                         "evidence": pattern_note})
+    if not queue_path.exists():
+        queue_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(queue_path, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(QUEUE_HEADER)
+    if new_rows:
+        with open(queue_path, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=QUEUE_HEADER)
+            w.writerows(new_rows)
+    return len(new_rows)
+
+
+def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
+    """Detect one PDF: writes the draft book and the queue rows, returns a summary dict (for budget.py detect)."""
+    pdf_path = Path(pdf_path)
+    gov = govconfig.resolve_government(gov)
+    if source is None:
+        import ingest
+        source = "text" if ingest.text_share(pdf_path)[0] >= ingest.TEXT_BOOK_SHARE else "ocr"
+    result = dc.detect_columns(pdf_path, source, gov)
+    if not result["layouts"]:
+        return {"book": None, "reason": "no line-item column headers found; no draft written",
+                "notes": result["notes"]}
+    cover_lines, rows = scan_pdf(pdf_path, source, _expand(result["pages"].get("staffing")))
+    cover = read_cover(cover_lines)
+    pattern = code_pattern(rows)
+    known_orgs, fund_prefixes = load_mapping(gov)
+    dept_prefixes = set((dc._newest_layout_config(gov) or {}).get("general_fund_departments", {}))
+    unplaced = unplaced_codes(rows, known_orgs, fund_prefixes, dept_prefixes)
+    cfg = draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows)
+
+    out_path = Path(out_dir or gov.books) / f"{pdf_path.stem}.yaml"
+    if out_path.exists():
+        raise SystemExit(f"{govconfig.rel(out_path)} exists: a book is never overwritten by a draft. "
+                         f"Move it aside or use --out-dir.")
+    problems = govconfig.schema_problems(cfg, govconfig.SCHEMA_FOR["book"], govconfig.rel(out_path))
+    if problems:
+        raise SystemExit("draft does not match schemas/book.schema.json:\n  " + "\n  ".join(problems))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    header = (f"# {pdf_path.stem}.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by "
+              f"scripts/detect_cover.py; a person reviews it and sets status: reviewed.\n"
+              f"# Schema: schemas/book.schema.json.\n")
+    import yaml
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True, width=120))
+    _, check = govconfig.check_file(out_path, "book")
+    queue_path = Path(queue) if queue else gov.review / QUEUE_NAME
+    added = append_queue(queue_path, pdf_path.name, unplaced,
+                         "org code not in mapping/org_structure.csv, not under a funds.csv code_prefix, and not a "
+                         "General Fund department prefix")
+    return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": cfg["kind"],
+            "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg["budget_year"],
+            "layouts": len(cfg["line_items"]["layouts"]), "account_codes": pattern, "unplaced": len(unplaced),
+            "queue": queue_path, "queue_rows_added": added, "notes": cfg["_review_notes"]}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Detect the cover, account codes and layout of one budget PDF; "
+                                             "write a draft book YAML and review rows.")
+    ap.add_argument("pdf", type=Path, metavar="PDF")
+    ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
+    ap.add_argument("--source", choices=["text", "ocr"], help="default: decided from the text share of the pages")
+    ap.add_argument("--out-dir", type=Path, help="where the draft YAML goes (default: the government's books/)")
+    ap.add_argument("--queue", type=Path, help=f"the review queue (default: the government's review/{QUEUE_NAME})")
+    args = ap.parse_args(argv)
+    res = run(args.pdf, args.gov, args.source, args.out_dir, args.queue)
+    if res.get("book") is None:
+        print(res["reason"])
+        for n in res["notes"]:
+            print("  note:", n)
+        return 2
+    print(f"draft: {govconfig.rel(res['book'])}")
+    print(f"  entity {res['entity']!r}, kind {res['kind']}, budget year {res['budget_year']}, "
+          f"family {res['layout_family']}, {res['layouts']} layout(s)")
+    print(f"  title {res['title']!r}")
+    ac = res["account_codes"]
+    print(f"  account codes: {ac['distinct_codes']} distinct, {ac['rows']} rows, pattern {ac['pattern']} "
+          f"matches {ac['rows_matching_pattern']}/{ac['rows']}; dominant: {ac['dominant']}")
+    print(f"  not placed by the mapping: {res['unplaced']} code(s); queue {govconfig.rel(res['queue'])}: "
+          f"{res['queue_rows_added']} row(s) added")
+    for p in res["problems"]:
+        print("  SCHEMA:", p)
+    for n in res["notes"]:
+        print("  note:", n)
+    return 1 if res["problems"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

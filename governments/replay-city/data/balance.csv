@@ -1,0 +1,22 @@
+fiscal_year,figure,fund,line_type,label,amount,as_of_date,basis,note,source_doc,source_page
+2025,proposed,General Fund,beginning_balance,Fund Balance 12/31/2025 (Unaudited fund balance),13479257,2025-12-31,unaudited,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2025,revised,General Fund,beginning_balance,Fund Balance 12/31/2025 (Unaudited fund balance),25604677,2025-12-31,unaudited,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,proposed,General Fund,ending_balance,Projected Fund Balance 12/31/2026,13599863,2026-12-31,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,proposed,General Fund,expenditures,Projected Expenditures: 2026,-78535475,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,proposed,General Fund,revenues,Projected Revenues: 2026,78656081,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,proposed,General Fund,surplus_deficit,Projected Current Operating Surplus/(Deficit) 2026 (Addition to Fund Balance),120606,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,revised,General Fund,adjustment,(Committed data center revenue for Debt Service Expense 2016 Bond),-4162525,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,revised,General Fund,ending_balance,Projected Fund Balance 12/31/2026,19289624,2026-12-31,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,revised,General Fund,expenditures,Projected Expenditures: 2026,-82733589,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,revised,General Fund,revenues,Projected Revenues: 2026,76418536,,projected,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2026,revised,General Fund,surplus_deficit,Projected Current Operating Surplus/(Deficit) 2026 (Reduction to Fund Balance),-2152528,,projected,surplus line printed blank; amount is printed on the '(Reduction to Fund Balance)' line,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,proposed,General Fund,adjustment,(Committed data center revenue),-1459343,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,proposed,General Fund,ending_balance,Projected Fund Balance 12/31/2027,9806110,2027-12-31,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,proposed,General Fund,expenditures,Proposed Expenditures: 2027,-89021598,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,proposed,General Fund,revenues,Proposed Revenues: 2027,84752845,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,proposed,General Fund,surplus_deficit,Proposed Current Operating Surplus/(Deficit) 2027 (Reduction to Fund Balance),-2334410,,proposed,surplus line printed blank; amount is printed on the '(Reduction to Fund Balance)' line,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,revised,General Fund,adjustment,(Committed data center revenue),-1934343,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,revised,General Fund,ending_balance,Projected Fund Balance 12/31/2027,14554536,2027-12-31,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,revised,General Fund,expenditures,Proposed Expenditures: 2027,-87718539,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,revised,General Fund,revenues,Proposed Revenues: 2027,82983451,,proposed,,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35
+2027,revised,General Fund,surplus_deficit,Proposed Current Operating Surplus/(Deficit) 2027 (Reduction to Fund Balance),-2800745,,proposed,surplus line printed blank; amount is printed on the '(Reduction to Fund Balance)' line,2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf,35

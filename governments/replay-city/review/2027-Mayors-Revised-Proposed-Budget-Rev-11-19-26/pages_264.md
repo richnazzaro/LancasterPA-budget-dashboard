@@ -1,0 +1,49 @@
+# Page 264
+
+1607000 732000 Dues & Subscriptions 1,018 910
+1607000 734000 Postage 4,020 3,591
+1607000 735000 Printing 3,127 2,793
+1607000 736000 Telephone 0 0
+1607000 737000 Travel 2,233 1,995
+1607000 740500 Abatement of Nuisances 4,466 3,990
+1607000 741000 Professional Services 447 399
+1607000 744000 Contract Services 4,466 3,990
+1607000 744500 Training/Education 2,680 2,394
+1607000 760300 Office Supplies 1,787 1,596
+1607000 760600 Operating Supplies 3,127 2,793
+1607000 765400 Gas Oil & Diesel 0 0
+1607000 820000 Minor Equipment 3,127 2,793
+1607000 TBD Energy Efficiency Pilot Program 0 0
+1607000 843800 Critical Housing Repairs 0 0
+Bureau of Health Exp 934,831 955,922
+Director Public Works Exp
+1810000 610900 Salary - Director 187,658 193,288
+1810000 611000 Salary - Bureau Chiefs 276,624 284,923
+1810000 611500 Salaried Personnel 61,951 63,810
+1810000 620200 Medical Insurance 988,753 923,580
+1810000 620300 Dental/Vision 38,351 37,100
+1810000 731000 Advertising 8,707 8,423
+1810000 732000 Dues & Subscriptions 484 468
+1810000 734000 Postage 242 234
+1810000 735000 Printing 1,741 1,685
+1810000 736000 Telephone 0 0
+1810000 737000 Travel 967 936
+1810000 738000 Miscellaneous Expenses 1,451 1,404
+1810000 741000 Professional Services 19,348 18,717
+1810000 744500 Training & School 967 936
+1810000 760300 Office Supplies 580 562
+Director Public Works Exp 1,587,825 1,536,065
+Engineering Exp
+1820000 611000 Salary - Bureau Chief 113,097 116,490
+1820000 611500 Salaried Personnel 445,164 458,519
+1820000 612000 Salary Temporary 19,440 18,896
+1820000 618500 Overtime 2,722 2,645
+1820000 718000 Rental of Uniforms 1,458 1,417
+1820000 729000 Maint. - Vehicles 1,750 1,701
+1820000 732000 Dues & Subscriptions 5,346 5,196
+1820000 734000 Postage 3,888 3,779
+1820000 735000 Printing 5,832 5,669
+1820000 736000 Telephone 0 0
+1820000 737000 Travel 1,458 1,417
+---
+*Extracted from 2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf*

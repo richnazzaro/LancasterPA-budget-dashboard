@@ -1,0 +1,49 @@
+# Page 265
+
+1820000 741000 Professional Services 291,600 251,056
+1820000 744000 Contract Services 19,440 18,896
+1820000 744500 Training & School 4,860 4,724
+1820000 760300 Office Supplies 1,458 1,417
+1820000 760600 Operating Supplies 4,860 4,724
+1820000 765400 Gas Oil & Diesel 972 945
+1820000 820000 Minor Equipment 2,916 2,834
+1820000 820200 Safety Equipment 1,458 1,417
+Engineering Exp 927,718 901,742
+Traffic Exp
+1830000 611500 Salaried Personnel 343,177 353,472
+1830000 618500 Overtime 14,570 14,152
+1830000 618600 On Call Stipen 8,839 8,585
+1830000 718000 Rental of Uniforms 3,351 3,255
+1830000 723000 Maint. - Equipment 1,457 1,415
+1830000 729000 Maint. - Vehicles 7,770 7,548
+1830000 736000 Telephone 0 0
+1830000 737000 Travel 826 802
+1830000 741000 Professional Services 17,969 17,454
+1830000 744000 Contract Services 45,166 43,870
+1830000 744500 Training & School 1,748 1,698
+1830000 754000 Street Lighting 325,389 295,913
+1830000 754500 Traffic Signals 38,852 37,738
+1830000 760300 Office Supplies 971 943
+1830000 760600 Operating Supplies 5,342 5,189
+1830000 765400 Gas Oil & Diesel 7,770 7,548
+1830000 767800 Sign Materials 67,992 66,041
+1830000 768100 Marking Materials 116,557 113,213
+1830000 768700 Traffic Signal Parts 33,996 33,021
+1830000 820000 Minor Equipment 24,283 23,586
+1830000 824500 Street Light Standards 4,857 4,717
+1830000 827100 Vehicle-Lease Purchase 49,943 48,510
+Traffic Exp 1,120,825 1,088,669
+Streets Admin Exp
+1841000 620100 Educational Incentive 11,847 11,696
+1841000 718000 Rental of Uniforms 7,493 7,398
+1841000 723000 Maint. - Equipment 494 487
+1841000 729000 Maint. - Vehicles 103,661 102,339
+1841000 735000 Printing 3,949 3,899
+1841000 736000 Telephone 0 0
+1841000 737000 Travel 2,468 2,437
+1841000 741000 Professional Services 0 0
+1841000 744000 Contract Services 4,936 4,873
+1841000 744500 Training & School 7,898 7,797
+1841000 760300 Office Supplies 1,234 1,218
+---
+*Extracted from 2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf*

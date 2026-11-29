@@ -1,0 +1,48 @@
+# Page 254
+
+1810001 422000 WaterGrnds Exp Reimb 180,582 180,582
+1810001 420200 SWMF Admin Indirect Costs 624,819 652,936
+Public Works Fees 3,881,699 3,934,267
+1000004 405500 Administrative Sundry 6,312 6,640
+1000004 405700 Sale of City Property/Svc 178,840 188,140
+1000004 405800 Police Sundry 52,386 55,110
+1000004 405900 Fire Sundry 91,114 95,852
+1000004 406000 CPED Sundry 52,600 55,335
+1000004 406100 Public Works Sundry 10,520 11,067
+1000004 406300 Interest on Investment 599,601 630,780
+1000004 406600 Federal Reimb-Salaries 827,209 870,224
+1000004 406601 Lead Reimb - Salaries 421,696 443,625
+1000004 406700 Federal Reimb-Fringes 418,849 440,630
+1000004 406701 Lead Reimb - Fringes 220,969 232,459
+1000004 406900 Fed.Reimb-Indirect Costs 46,814 49,248
+1000004 407100 Pension State Fund 4,591,654 4,830,420
+1000004 407500 Liquid Fuels Reimb. 75,849 79,793
+1000004 415100 Anti-Auto Theft grant 0 0
+1000004 415500 Misc Grants & Gifts 7,951 8,365
+1000004 415501 ARPA Revenue Replacement 0 0
+1000004 418100 Tax Certification Fees 84,160 88,536
+1000004 419600 Marketing 15,780 16,601
+1000004 419900 Merchandise Sales 10,520 11,067
+1000004 430000 Treasury Allocation 1,995,368 2,099,128
+1000004 430400 IT Allocation 640,710 674,027
+1000004 499000 Fund Balance Reserve
+1000004 499000 Fund Balance Reserve
+Other Income 10,348,903 10,887,046
+Total - Revenue 85,524,701 88,252,603
+Mayor's Office Exp
+1101000 610500 Elected Official 111,966 115,325
+1101000 611500 Salaried Personnel 422,947 435,635
+1101000 618500 Overtime 0 0
+1101000 732000 Dues & Subscriptions 0 0
+1101000 734000 Postage 457 418
+1101000 735000 Printing 1,371 1,253
+1101000 736000 Telephone 0 0
+1101000 737000 Travel 0 0
+1101000 741000 Professional Services 6,855 6,266
+1101000 744500 Training & School 2,742 2,506
+1101000 760300 Office Supplies 686 627
+Mayor's Office Exp 547,024 562,031
+City Solicitor Exp
+1102000 610900 Salary - Director 153,734 158,346
+---
+*Extracted from 2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf*

@@ -1,0 +1,12 @@
+# Page 38
+
+2026 2026 2026
+2025 ACTUAL YTD 2026 2027 2027 REVISED
+ORIGINAL AMENDED REVISED
+ACTUAL 11/10/2026 PROJECTED PROPOSED PROPOSED
+BUDGET BUDGET PROJECTED
+Revenue is derived from the sale of prior year real estate tax claims to a
+third party.
+TOTAL - Tax Revenue 56,593,075 57,511,387 57,511,387 46,645,209 57,630,124 57,183,111 63,555,409 61,879,120
+---
+*Extracted from 2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf*

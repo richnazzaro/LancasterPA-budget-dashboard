@@ -35,7 +35,7 @@ import pandas as pd
 
 from budget_common import (
     OUT_DIR, ROOT, acknowledge_known_issues, category_for, find_rollup,
-    make_fund_mapper, print_summary, staff_check, to_long, to_number,
+    make_fund_mapper, print_summary, staff_check, staffing_long, to_long, to_number,
     total_check, check_counts,
 )
 from ocr_pages import cache_dir, ocr_document
@@ -884,7 +884,7 @@ def run(pdf, config=None, out=OUT_DIR, gov=None):
     wide.to_csv(args.out / f"line_items_{doc}.csv", index=False)
     to_long(items, columns, keys, args.pdf.name).to_csv(
         args.out / f"budget_long_{doc}.csv", index=False)
-    pd.DataFrame(staff).drop(columns=["_count_seen"], errors="ignore").to_csv(
+    staffing_long(staff, [(c["fiscal_year"], c["doc_type"]) for c in cfg["staffing"]["columns"]]).to_csv(
         args.out / f"staffing_{doc}.csv", index=False)
     pd.DataFrame(cell_log).to_csv(args.out / f"ocr_cells_{doc}.csv", index=False)
 

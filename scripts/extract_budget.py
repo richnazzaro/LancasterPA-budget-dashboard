@@ -11,7 +11,7 @@ names a government, a year or a fund.
 Writes to data/processed/ (or --out):
     line_items_<doc>.csv   one row per account line, every amount column (wide)
     budget_long_<doc>.csv  the dashboard's long table: one row per line x column
-    staffing_<doc>.csv     one row per budgeted position
+    staffing_<doc>.csv     long: one row per budgeted position x printed (count, salary) column
     validation_<doc>.csv   every printed TOTAL row vs. the sum of what we parsed
 
 Works on PDFs that have a text layer. Scanned PDFs must be OCR'd first (see README). Every printed TOTAL row is
@@ -29,7 +29,7 @@ import pdfplumber
 
 from budget_common import (
     OUT_DIR, ROUNDING_TOLERANCE, acknowledge_known_issues, category_for,
-    find_rollup, make_fund_mapper, print_summary, staff_check, to_long,
+    find_rollup, make_fund_mapper, print_summary, staff_check, staffing_long, to_long,
     to_number, total_check, check_counts,
 )
 
@@ -328,7 +328,8 @@ def run(pdf, out=OUT_DIR, gov=None, cfg=None):
     wide.to_csv(Path(out) / f"line_items_{doc}.csv", index=False)
     to_long(items, book["amount_columns"], book["amount_keys"], pdf.name).to_csv(
         Path(out) / f"budget_long_{doc}.csv", index=False)
-    pd.DataFrame(staff).to_csv(Path(out) / f"staffing_{doc}.csv", index=False)
+    staffing_long(staff, [(c["fiscal_year"], c["doc_type"]) for c in cfg["staffing"]["columns"]]).to_csv(
+        Path(out) / f"staffing_{doc}.csv", index=False)
     checks = pd.DataFrame(sections + staff_checks)
 
     checks = acknowledge_known_issues(checks, pdf.name, gov)
