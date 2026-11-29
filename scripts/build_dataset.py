@@ -819,6 +819,10 @@ def write_manifest() -> None:
     import manifest
     p = manifest.write()
     print(f"Manifest: {govconfig.rel(p)} ({p.stat().st_size:,} bytes)")
+    # Then a page at every address the manifest and the data give (/<route>/, /<route>/department/<slug>, ...).
+    import build_pages
+    n = build_pages.write()
+    print(f"Pages: {n - 1} address pages + web/404.html under web/ (scripts/build_pages.py)")
 
 
 if __name__ == "__main__":

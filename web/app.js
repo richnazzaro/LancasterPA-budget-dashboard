@@ -1,15 +1,17 @@
 /* Budget Explorer: plain JS, no build step. Entity name, title and data paths come from config.json;
  * brand and chart colors (light and dark) come from the CSS variables in styles.css. Data: <paths.data>budget.json (scripts/build_dataset.py).
- * Routes (hash-based, so GitHub Pages needs no server rules):
- *   #/                                        all departments
- *   #/department/<dept>                       one department
- *   #/department/<dept>/bureau/<unit>         one bureau (org-chart unit)
- *   #/changes                                 what changed in the newest year (changes.json, scripts/changes.py)
- *   #/terms                                   funds and terms: which funds are tax-funded, what each figure word means
- *   #/budget-calendar                         how the City budget is made: the Home Rule Charter's budget calendar (City only)
+ * Routes: real paths under each government's manifest `route` (/ alone = the default government's overview). Every
+ * address has its own copy of index.html on disk (scripts/build_pages.py), since GitHub Pages has no server rules;
+ * old #/… addresses are moved to their path at start-up (oldHashPath).
+ *   /<route>/                                 all departments
+ *   /<route>/department/<dept>                one department
+ *   /<route>/department/<dept>/bureau/<unit>  one bureau (org-chart unit)
+ *   /<route>/changes                          what changed in the newest year (changes.json, scripts/changes.py)
+ *   /<route>/terms                            funds and terms: which funds are tax-funded, what each figure word means
+ *   /<route>/budget-calendar                  how the budget is made (features.budget_calendar)
  * Departments and bureaus follow the city's 2027 org chart (budget.json `org` block, built by
  * scripts/org_structure.py): every line's org code maps to one unit, and each unit to one department.
- * Older bureau links (#/department/<dept>/bureau/<fund--printed group>) redirect to the unit.
+ * Older bureau links (/<route>/department/<dept>/bureau/<fund--printed group>) redirect to the unit.
  * Shared query: y=year m=measure c=compare k=revenue f=fund. The Budget year select sets y and m together (e.g.
  * y=2026&m=amended); Compare with sets c (<year>-<measure>, e.g. c=2026-projected, or c=none). Addresses made before the
  * selects (…?y=2027&m=proposed&c=2026-projected) use the same parameters, so they still open the same view.
@@ -49,12 +51,14 @@
   let D = null, O = null; // O = D.org (departments, units, org code -> unit)
   let rowCache = new Map(), memberCache = new Map();
   const isCounty = () => CFG.route === 'county';
-  /* Every route lives under #/ (the default government) or #/<route>/ (any other, e.g. #/county/); a plain #/ link is the
-     default government, so old links keep working. */
+  /* Every page lives under its government's route, a real path from the manifest (/<route>/, /<route>/changes, …); / alone
+     is the default government's overview. Old #/… links are moved to their path once at start-up (oldHashPath). */
   const GOV = (id) => BASE.governments[id];
   const govIds = () => BASE.site.governments;
-  const routeOf = (id) => (id === BASE.site.default_government ? '' : `${GOV(id).route}/`);
-  const eh = (path = '') => `#/${routeOf(ENT)}${path}`;
+  const ehFor = (id, path = '') => `/${GOV(id).route}/${path}`;
+  const eh = (path = '') => ehFor(ENT, path);
+  // A manifest path (data/, pdfs/county/, data/tax_rates.json) from the site's root, so it works from any address's depth.
+  const rootPath = (p) => (/^(\/|[a-z][a-z0-9+.-]*:)/i.test(p) ? p : `/${p}`);
   const fn = (f) => (CFG?.fund_label || {})[f] || f; // a fund as shown (mapping/funds.csv names, with government.yaml display.fund_names on top)
   /* What this government is and has, all from the manifest: its words (kinds/<kind>.yaml overridden by its
      government.yaml), its sentences, and which features its data supports. Nothing here names a government. */
@@ -67,6 +71,7 @@
   function closeHist() { if (histChart) { histChart.destroy(); histChart = null; } }
   const S = { y: 0, m: '', c: '', k: 'expense', f: '' };
   let route = { name: 'home' };
+  let drawnAt = ''; // the address (path + query) onRoute() last drew
   let aboutOpen = false; // "What does this … do?" stays open when the page re-renders (theme, filters)
   const T = { sort: 'sel', dir: -1, q: '', shown: PAGE_SIZE };
 
@@ -260,14 +265,13 @@
 
   /* ---------- routing ---------- */
   function parseHash() {
-    const raw = location.hash.replace(/^#\/?/, '');
-    const [path, qs = ''] = raw.split('?');
-    const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
-    const q = new URLSearchParams(qs);
-    // #/<route>/... is the government with that route (any but the default); any other #/... is the default government.
-    const other = govIds().find((id) => id !== BASE.site.default_government && GOV(id).route === parts[0]);
-    const ent = other || BASE.site.default_government;
-    if (other) parts.shift();
+    const parts = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+    if (parts[parts.length - 1] === 'index.html') parts.pop();
+    const q = new URLSearchParams(location.search);
+    // /<route>/... is the government with that route (the default one included); any other path is the default government.
+    const named = govIds().find((id) => GOV(id).route === parts[0]);
+    const ent = named || BASE.site.default_government;
+    if (named) parts.shift();
     let r = { name: 'home' };
     if (parts[0] === 'changes') r = { name: 'changes' };
     else if (parts[0] === 'about') r = { name: 'about' };
@@ -276,7 +280,7 @@
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
       r = parts[2] === 'bureau' && parts[3] ? { name: 'bureau', dept: parts[1], bureau: parts[3] } : { name: 'dept', dept: parts[1] };
-    } else if (parts.length && location.hash.startsWith('#/')) r = { name: 'missing' }; // any other path is not a page
+    } else if (parts.length) r = { name: 'missing' }; // any other path is not a page
     return { r, q, ent };
   }
   function applyQuery(q) {
@@ -305,8 +309,26 @@
   const unitHash = (unit, over) => eh(`department/${O.departments[O.units[unit].dept].slug}/bureau/${O.units[unit].slug}?${query(over)}`);
   const homeHash = (over) => eh(`?${query(over)}`);
 
+  /* Every move within the site is a history entry (pushState) drawn in place, like a click on a link; the back and
+     forward buttons redraw the address they land on (popstate, wire()). An address equal to the current one does
+     nothing, as following a link to the page you are on did. */
   function navigate(hash, replace = false) {
-    if (replace) { history.replaceState(null, '', hash); onRoute(false); } else { location.hash = hash; }
+    if (replace) { history.replaceState(null, '', hash); onRoute(false); return; }
+    const to = new URL(hash, location.href);
+    if (to.pathname + to.search === location.pathname + location.search) return;
+    history.pushState(null, '', to.pathname + to.search);
+    onRoute(true);
+  }
+  // A same-site link the site draws itself: / or a path under a government's route (not data/, pdfs/ or another site).
+  const isAppPath = (u) => u.origin === location.origin && (u.pathname === '/' || govIds().some((id) => u.pathname === `/${GOV(id).route}` || u.pathname.startsWith(`/${GOV(id).route}/`)));
+  /* An old #/… address (shared before the site moved to paths) as its path: #/<page> meant the default government,
+     #/<route>/<page> any other one. */
+  function oldHashPath(h) {
+    const [path, qs = ''] = h.replace(/^#\/?/, '').split('?');
+    const parts = path.split('/').filter(Boolean);
+    const other = govIds().find((id) => id !== BASE.site.default_government && GOV(id).route === parts[0]);
+    if (other) parts.shift();
+    return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
   const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
@@ -1292,7 +1314,7 @@
      `?merged=0`) to the address to get the old two-mode page back. Nothing here computes a figure the site
      does not already compute: the totals, the draw and the tax line come from the same helpers as before. */
   const MERGED = true;
-  const mergedHome = () => MERGED && route.name === 'home' && !isReserve() && !/[?&]merged=0(&|$)/.test(location.hash);
+  const mergedHome = () => MERGED && route.name === 'home' && !isReserve() && !/[?&]merged=0(&|$)/.test(location.search);
   const MV_TOP = 4; // named segments and rows; the rest fold into one "Other n"
 
   // Money in, grouped the way the Income Sources table groups it: one row per source, named as the newest
@@ -1769,8 +1791,9 @@
   const crumbsHTML = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map((c, i) => (c.href
     ? `<li><a href="${esc(c.href)}">${esc(c.label)}</a></li>`
     : `<li aria-current="page">${esc(c.label)}</li>`)).join('')}</ol></nav>`;
-  /* In-page links (hash routing, so the data-scroll pattern, not href="#id"). */
-  const jumpNav = (items) => `<nav class="jump" aria-label="On this page"><ul>${items.map(([id, label]) => `<li><a href="${esc(location.hash || '#/')}" data-scroll="${id}">${esc(label)}</a></li>`).join('')}</ul></nav>`;
+  /* In-page links: the page's own address with data-scroll (the click handler scrolls), not href="#id". */
+  const selfHref = () => location.pathname + location.search;
+  const jumpNav = (items) => `<nav class="jump" aria-label="On this page"><ul>${items.map(([id, label]) => `<li><a href="${esc(selfHref())}" data-scroll="${id}">${esc(label)}</a></li>`).join('')}</ul></nav>`;
 
   /* ---------- Staff: budgeted positions and salary spending by year ----------
      Positions come from each book's staffing schedule (staffing.json). The city publishes budgeted positions only,
@@ -2497,7 +2520,7 @@
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountLines(selRows, cmpRows, true); } };
   }
 
-  /* ---------- What changed (#/changes) ----------
+  /* ---------- What changed (/<route>/changes) ----------
      Reads <paths.data>changes.json (scripts/changes.py): per comparison (newest Revised or Proposed against the
      prior year's Projected, the latest Actual, or the Proposal), totals by fund, category, department and bureau,
      every changed line, shifts between funds found in the city's line notes, and position counts per bureau with
@@ -3283,10 +3306,10 @@
       [...document.querySelectorAll('.crumbs a')].filter((a) => !/^home$/i.test(a.textContent.trim()))
         .forEach((a) => trail.push(`<li><a href="${esc(a.getAttribute('href'))}">${esc(a.textContent.trim())}</a></li>`));
       const cur = document.getElementById('page-h')?.textContent.trim();
-      if (cur) trail.push(`<li><a href="${esc(location.hash || '#/')}" aria-current="page">${esc(cur)}</a></li>`);
+      if (cur) trail.push(`<li><a href="${esc(selfHref())}" aria-current="page">${esc(cur)}</a></li>`);
     }
     if (!trail.length && !secs.length) return;
-    const list = secs.map((x) => `<li><a href="${esc(location.hash || '#/')}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('');
+    const list = secs.map((x) => `<li><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('');
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
     ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
     host.appendChild(ul);
@@ -3294,7 +3317,7 @@
     if (list) {
       const pageHead = document.querySelector('#view .page-head, #view header');
       const d = document.createElement('details'); d.className = 'phone-toc';
-      d.innerHTML = `<summary>On this page</summary><ul>${secs.map((x) => `<li><a href="${esc(location.hash || '#/')}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('')}</ul>`;
+      d.innerHTML = `<summary>On this page</summary><ul>${secs.map((x) => `<li><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('')}</ul>`;
       pageHead?.insertAdjacentElement('afterend', d);
     }
     if (secs.length) {
@@ -3312,6 +3335,7 @@
   /* ---------- render / events ---------- */
   async function onRoute(scroll = true) {
     if (!D) return;
+    drawnAt = selfHref();
     const { r, q, ent } = parseHash();
     if (ent !== ENT) { if (await loadEntity(ent)) onRoute(true); return; } // the other entity: load it, then draw this address
     route = r;
@@ -3438,7 +3462,22 @@
   }
 
   function wire() {
-    window.addEventListener('hashchange', () => { if (!location.hash || location.hash.startsWith('#/')) onRoute(true); });
+    // Back and forward redraw the page they land on; a move to a #note on the same page (a footnote link) is only a scroll.
+    window.addEventListener('popstate', () => { if (selfHref() !== drawnAt) onRoute(true); });
+    // Links to the site's own pages are drawn in place (navigate) instead of loading the page again; an old #/… link
+    // (content files still carry some) goes to its path. Handlers that already acted (in-page jumps) come first.
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const h = a.getAttribute('href');
+      if (h.startsWith('#/')) { e.preventDefault(); navigate(oldHashPath(h)); return; }
+      if (h.startsWith('#')) return;
+      const u = new URL(a.href);
+      if (!isAppPath(u)) return;
+      e.preventDefault();
+      navigate(u.pathname + u.search);
+    });
     // "Skip to content" moves focus to the main area without changing the page's address.
     // Rail links to this page's sections scroll like the in-page jumps do.
     $('site-nav')?.addEventListener('click', (e) => {
@@ -3559,7 +3598,7 @@
       list.querySelectorAll('[role=option]').forEach((o, n) => { o.setAttribute('aria-selected', String(n === i)); if (n === i) o.scrollIntoView({ block: 'nearest' }); });
       if (i >= 0) input.setAttribute('aria-activedescendant', `jump-opt-${i}`); else input.removeAttribute('aria-activedescendant');
     };
-    const go = (it) => { close(); input.value = ''; status.textContent = ''; location.hash = it.href; };
+    const go = (it) => { close(); input.value = ''; status.textContent = ''; navigate(it.href); };
     function render() {
       const q = input.value.trim().toLowerCase();
       if (!q) { close(); status.textContent = ''; return; }
@@ -3715,7 +3754,7 @@
     groupAbout();
   }
 
-  /* ---------- Funds and terms: the reference page (#/terms, #/county/terms) ----------
+  /* ---------- Funds and terms: the reference page (/<route>/terms) ----------
      What each fund is paid for with (taxes or something else) and what every figure word on the site means. One page per
      entity; the fund rows follow D.funds, so a fund the data does not have is not listed. Opened from the "What do these
      mean?" panel under the controls, from the status stamp, from About and from the contents. */
@@ -3773,12 +3812,12 @@
       <section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>
-      <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="#/${routeOf(o)}terms">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
+      <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="${ehFor(o, 'terms')}">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };
   }
   const termHref = (id) => eh(`terms?s=${id}`);
 
-  /* ---------- The budget calendar (#/budget-calendar) ----------
+  /* ---------- The budget calendar (/<route>/budget-calendar) ----------
      Every government's page lives in governments/<id>/content/calendar.yaml: the documents it cites with the page that
      prints each section, the timeline's steps, and the panels' markup. This code only fills in the data-driven parts
      ({{timeline}}, {{limit_test}}, {{projections_note}}, the old-rules links and the [[section]] citations). A government
@@ -3839,7 +3878,7 @@
         <details class="values tl-lines"><summary>Which lines count</summary><ul>${counted.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): counted. ${esc(l[3])}</li>`).join('')}${left.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): not counted. ${esc(l[3])}</li>`).join('')}</ul></details>
       </div>`;
   }
-  /* ---------- What would you pay? (#/tax, #/county/tax) ----------
+  /* ---------- What would you pay? (/<route>/tax) ----------
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
      next year (`next_year`) under the newest budget's latest figure (2027 Revised; the Proposal is not shown), from web/data/tax_rates.json
      (data/tax_rates.csv and the budget's tax changes in data/policy_notes.csv, via scripts/tax_rates.py). A tax with no
@@ -4125,7 +4164,7 @@
     if (!B) {
       const other = govIds().filter((o) => o !== ENT && GOV(o) && GOV(o).calendar)[0];
       return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Budget calendar</h1></header>
-        <p class="lede-sm">${CFG.text?.calendar_missing || `This site has no budget calendar for ${esc(GOV(ENT).label)} yet.`}${other ? ` <a href="#/${routeOf(other)}budget-calendar">See the ${esc(GOV(other).short)}'s budget calendar</a>.` : ''}</p>` };
+        <p class="lede-sm">${CFG.text?.calendar_missing || `This site has no budget calendar for ${esc(GOV(ENT).label)} yet.`}${other ? ` <a href="${ehFor(other, 'budget-calendar')}">See the ${esc(GOV(other).short)}'s budget calendar</a>.` : ''}</p>` };
     }
     const doc = (k) => (B.documents || {})[k] || {};
     const oldLink = (text, section) => {
@@ -4241,38 +4280,43 @@
   function buildSwitch() {
     const sw = $('entity-switch'), ids = govIds();
     if (ids.length < 2) { sw.remove(); return; } // one government: no switch
-    sw.innerHTML = ids.map((id) => `<a href="#/${routeOf(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
+    sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
     const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
-      a.setAttribute('href', `#/${routeOf(id)}${tail}`);
+      a.setAttribute('href', ehFor(id, tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
 
   async function boot() {
     try {
-      BASE = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
+      BASE = await (await fetch('/data/manifest.json', { cache: 'no-cache' })).json();
     } catch (err) {
       $('view').innerHTML = `<header class="page-head"><h1>Could not load the budget data</h1><p class="muted">manifest: ${esc(err.message)}. If you opened index.html from disk, serve the folder over HTTP instead.</p></header>`;
       return;
     }
     SITE = BASE.site.title;
+    // Data and PDF paths from the site's root: every address (/<route>/department/…/) is the same page at another depth.
+    Object.values(BASE.governments).forEach((g) => { g.data_path = rootPath(g.data_path); g.pdf_path = rootPath(g.pdf_path); });
+    // An old #/… address opens the same view at its path (replacing the entry, so Back does not return to the hash).
+    if (location.hash.startsWith('#/')) history.replaceState(null, '', oldHashPath(location.hash));
     buildSwitch();
     // The tax estimate page's rates (a few hundred bytes, shared by every government): optional, so a missing file
     // only hides the page's links.
     const TE = BASE.site.tax_estimate;
-    if (TE?.rates) TAXR = await fetch(TE.rates, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (TE?.rates) TAXR = await fetch(rootPath(TE.rates), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     // The controls used to fold behind "Change view" and remembered that as `controlsOpen`; they are always open now.
     try { localStorage.removeItem('controlsOpen'); } catch (e) { /* no storage */ }
-    // A bare address opens the government the visitor last chose (saved by its route); any #/... address says which one it means.
-    if (!location.hash || location.hash === '#') {
+    // The bare address (/) opens the government the visitor last chose (saved by its route); any /<route>/... address
+    // says which one it means.
+    if (location.pathname === '/') {
       let saved = null;
       try { saved = localStorage.getItem('entity'); } catch (e) { /* no storage */ }
       const id = govIds().find((g) => GOV(g).route === saved);
-      if (id && id !== BASE.site.default_government) history.replaceState(null, '', `#/${routeOf(id)}`);
+      if (id && id !== BASE.site.default_government) history.replaceState(null, '', ehFor(id) + location.search);
     }
     if (!(await loadEntity(parseHash().ent))) return;
     loadTokens();

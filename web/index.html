@@ -25,24 +25,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip" href="#main" id="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container header-row">
       <div class="brand">
-        <a class="wordmark" id="wordmark" href="#/"></a>
+        <a class="wordmark" id="wordmark" href="/"></a>
         <div class="entity-switch" id="entity-switch" role="group" aria-label="Budget"></div>
         <p class="tagline" id="tagline"></p>
       </div>
+      <!-- Every link here points at / until app.js sets each one to the open government's address (applyChrome). This
+           file is also copied to every address (scripts/build_pages.py), so its own links are root-absolute. -->
       <nav aria-label="Sections"><ul class="site-nav" id="site-nav">
-        <li><a href="#/" data-nav="home">Overview</a></li>
-        <li><a href="#/changes" data-nav="changes">What changed</a></li>
-        <li><a href="#/tax" data-nav="tax">Your taxes</a></li>
-        <li><a href="#/budget-calendar" data-nav="calendar">Home Rule and the Budget</a></li>
-        <li><a href="#/terms" data-nav="terms">Funds and terms</a></li>
-        <li><a href="#/about" data-nav="about">About the data</a></li>
+        <li><a href="/" data-nav="home">Overview</a></li>
+        <li><a href="/" data-nav="changes">What changed</a></li>
+        <li><a href="/" data-nav="tax">Your taxes</a></li>
+        <li><a href="/" data-nav="calendar">Home Rule and the Budget</a></li>
+        <li><a href="/" data-nav="terms">Funds and terms</a></li>
+        <li><a href="/" data-nav="about">About the data</a></li>
       </ul></nav>
       <div class="jump-search" role="search">
         <label class="sr-only" for="jump-input">Jump to a department, bureau or line item</label>
@@ -73,6 +75,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="app.js?v=20241128sv59"></script>
+  <script src="/app.js?v=20241128sv60"></script>
 </body>
 </html>

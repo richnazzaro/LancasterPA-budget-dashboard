@@ -79,12 +79,14 @@ def amt(text) -> float:
     return float(text) if text else 0.0
 
 
-def main() -> int:
+def main(extra_failures: int = 0) -> int:
+    """extra_failures: problems check_dataset.py already found for this government (its address pages), counted in the
+    final total."""
     budget = json.loads((WEB / "budget.json").read_text())
     changes = json.loads((WEB / "changes.json").read_text())
     conflicts = json.loads((WEB / "conflicts.json").read_text())
     acc, funds, cats, depts, bureaus, docs = (budget[k] for k in ("accounts", "funds", "categories", "departments", "bureaus", "docs"))
-    failures = 0
+    failures = extra_failures
 
     # ---- books and the figure rule --------------------------------------------------------------
     rows_by_doc = defaultdict(list)
