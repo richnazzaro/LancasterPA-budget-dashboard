@@ -4,13 +4,45 @@ The School District section of the onboarding guide (Phase 6 folds it into `docs
 
 Where the guide stops: **parse**. The site build for this kind of form does not exist yet (see [section 3](#3-taking-it-to-the-site)).
 
-In the commands, `<id>` is the district's short id (lower case letters, digits, dashes) and `<stem>` is a PDF's file name without `.pdf`. Run Python as the project does, for example `python scripts/budget.py ...`. File names contain spaces, so quote them.
+In the commands, `<id>` is the district's short id (lower case letters, digits, dashes) and `<stem>` is a PDF's file name without `.pdf`. File names contain spaces, so quote them. **Every `python` command below needs the project's virtual environment (venv) switched on first:** see [Python setup](#python-setup).
 
 ## 1. What you need
 
+- **Python with the project's packages:** see [Python setup](#python-setup).
 - **The PDE-2028 form for each year** ("Final General Fund Budget"). See [Finding the budget PDFs](#finding-the-budget-pdfs) below.
 - **The template folder:** `docs/portable/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
 - **Time:** each command runs in seconds. The time goes to reading the review page, deciding the mapping and writing the district's wording. Plan on a few hours for the first district (an estimate, not measured).
+
+### Python setup
+
+**Every command in this guide needs the venv.** All of them read the YAML files, and `budget.py` also reads PDFs, so they need packages that macOS doesn't have (`pdfplumber`, `pypdfium2`, `PyYAML` and others in `requirements.txt`). Without the venv you get one of these:
+
+- `zsh: command not found: python` (macOS only has `python3`, and it is version 3.9, too old)
+- `ModuleNotFoundError: No module named 'pypdfium2'` (or another package)
+- `govconfig: yaml is not installed`
+
+The venv is a folder called `.venv` in the repository root. It is git-ignored, so each computer makes its own.
+
+**Switch it on in every new Terminal window,** from the repository root:
+
+```bash
+cd "/path/to/Lancaster Dashboard"      # the repository root
+source .venv/bin/activate
+```
+
+The prompt now starts with `(.venv)`, and `which python` prints a path ending in `.venv/bin/python`. It stays on until you close the window or type `deactivate`.
+
+**If there is no `.venv` folder yet** (a new computer or a fresh clone), make it once. This needs Python 3.12 (`brew install python@3.12`); 3.13 and newer can't install the pinned packages:
+
+```bash
+/opt/homebrew/bin/python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](../REBUILD.md)) isn't needed: the state forms have a text layer.
+
+**Without activating,** you can call the venv's Python by its path instead of `python`, for example `.venv/bin/python scripts/validate_config.py`.
 
 ### Finding the budget PDFs
 
