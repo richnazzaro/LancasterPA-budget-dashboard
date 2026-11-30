@@ -90,7 +90,7 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 | What | Search for | Current value | Notes |
 |---|---|---|---|
 | Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Dashboard` | After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
-| Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "County and City of Lancaster budget information, straight from their published materials." | After load, replaced by the entity's `description`. |
+| Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "City, County, and School District of Lancaster's budget information, straight from their published materials." | After load, replaced by the entity's `description`. |
 | Light/dark support | `meta name="color-scheme"` ([L10](../web/index.html#L10)) | `light dark` | Kept in step with the theme toggle by the inline script below it and `applyTheme()`. |
 | Saved-theme script | `localStorage.getItem('theme')` ([L15](../web/index.html#L15)) | key `theme`, values `light` / `dark` | Applies the visitor's choice before the first paint. |
 | Favicon | `rel="icon"` ([L23](../web/index.html#L23)) | inline SVG: `%231d5a3a` (#1d5a3a green), `%23fcfcfa`, `%237fc99b` | Colors are URL-encoded (`%23` = `#`). |

@@ -7,7 +7,7 @@
 # --- Identity ---------------------------------------------------------------------------------------------------
 id: "lancaster-sd"                         # lower case letters, digits, dashes (a short name with dashes). MUST equal this folder's name under governments/
 name: "School District of Lancaster"                # the district's full name as its PDE-2028 cover prints it
-short_name: "the School District"         # running head above every page heading and the first part of every tab title
+short_name: "SDoL"         # running head above every page heading and the first part of every tab title
 kind: school_district                    # safe default: picks the words in kinds/school_district.yaml (School Board, Superintendent, Function, Object...)
 route: school                            # safe default (PLAN.md D6): addresses /school/... Only one School District can use this route per site
 

@@ -850,7 +850,7 @@
    "primary_fund": "General Fund",
    "reserve_name": "Fund Balance",
    "route": "school",
-   "short": "the School District",
+   "short": "SDoL",
    "tagline": "This is an independent project, not associated with the School District of Lancaster.",
    "terms": null,
    "text": {
@@ -900,7 +900,7 @@
  "site": {
   "contact_email": "budget@nazwel.net",
   "default_government": "lancaster-city",
-  "description": "County and City of Lancaster budget information, straight from their published materials.",
+  "description": "City, County and School District of Lancaster's budget information, straight from their published materials.",
   "governments": [
    "lancaster-city",
    "lancaster-county",
