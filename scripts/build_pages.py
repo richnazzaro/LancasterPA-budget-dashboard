@@ -163,7 +163,8 @@ def check(gov_id: str | None = None) -> int:
         elif path.read_text(encoding="utf-8") != page:
             print(f"FAIL page stale (differs from web/index.html): {govconfig.rel(path)}")
             bad += 1
-    routes = {manifest["governments"][g]["route"] for g in (scope or manifest["governments"]) if g}
+    routes = {manifest["governments"][g]["route"] for g in (scope or manifest["governments"])
+              if g and g in manifest["governments"]}   # a government site.yaml does not list has no pages
     for path in _generated(manifest):
         if path not in want and path.relative_to(WEB).parts[0] in routes:
             print(f"FAIL page for an address the site no longer has: {govconfig.rel(path)}")

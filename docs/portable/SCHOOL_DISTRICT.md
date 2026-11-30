@@ -416,7 +416,7 @@ Parse again: the check then counts as `acknowledged` rather than `UNREVIEWED`, a
 
 ### Step 9. Decide the mapping
 
-These are your decisions, written into three files in `governments/<id>/mapping/`. They use the files `parse` wrote in step 7, so write them once every year's form has parsed. Nothing reads these files yet: they take effect when the School District build exists (see [section 3](#3-taking-it-to-the-site)). Writing them now records your decisions with their evidence.
+These are your decisions, written into three files in `governments/<id>/mapping/`. They use the files `parse` wrote in step 7, so write them once every year's form has parsed. The School District build (section 3) applies them; a file that is missing or has only its header row means "no decisions yet" (every function is its own department, every revenue line counts as income, income is grouped by the printed groups).
 
 The parsed data keeps the form's own grammar. Each spending line's `department` is the printed function, its `category` the printed object, and its `account_code` is function-object. A line from `governments/lancaster-sd/data/spending.csv`:
 
@@ -447,7 +447,7 @@ The site shows two levels: departments, and units under them. You decide what th
 | Column | What to write | Example |
 |---|---|---|
 | `department` | The department's name, as the site shows it | `Instruction` |
-| `unit` | Empty on the department's own row; on a unit row, the function exactly as `spending.csv` prints it in `department` | `1100 Regular Programs - Elementary / Secondary` |
+| `unit` | Empty on the department's own row; on a unit row (and on a `whole-department` row), the function exactly as `spending.csv` prints it in `department` | `1100 Regular Programs - Elementary / Secondary` |
 | `kind` | `department` for the department's row; `bureau` for a unit under it; `whole-department` for a department with no units | `bureau` |
 | `division`, `chart_page`, `descriptions`, `aliases` | Leave empty (the City uses them for its org chart) | |
 | `notes` | Where on the form you found it | `Form function 1100 (p14).` |
@@ -461,8 +461,10 @@ Instruction,1100 Regular Programs - Elementary / Secondary,bureau,,,,,Form funct
 Instruction,1200 Special Programs - Elementary / Secondary,bureau,,,,,Form function 1200 (p14).
 Support Services,,department,,,,,"Form functions 2000-2999 (p15-16): student services, administration, buildings, buses."
 Support Services,2700 Student Transportation Services,bureau,,,,,Form function 2700 (p16).
-Other Financing Uses,,whole-department,,,,,"Form function 5100 (p17): debt payments and transfers out. One function, so no units under it."
+Other Financing Uses,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,"Form function 5100 (p17): debt payments and transfers out. One function, so no units under it; the row names the function in unit."
 ```
+
+A function the file does not list is shown as its own department, so you can start with a few rows. The committed fixture `governments/replay-school/mapping/units.csv` maps only the 1000s functions and 5100 this way.
 
 The site's words for these levels come from `kinds/school_district.yaml`: today "Function" for a department and "Program" for a unit. If you group as above, those words should change too (see [section 4](#4-decisions-you-make-in-the-pilot)). Write the decision down there either way.
 
@@ -550,7 +552,7 @@ governments/lancaster-sd/mapping/income_rules.csv, line 3, column 'class': 'tran
 1 problem(s) in 1 of 74 files
 ```
 
-Remember that, for now, nothing else reads the file: the rules take effect when the School District build exists (see the gaps in [section 3](#3-taking-it-to-the-site)). Until then, writing them records your decisions with their evidence.
+The School District build (section 3) applies the file: `check_dataset.py --gov <id>` then fails on any look-alike line without a row, for example `FAIL 7340 State Property Tax Reduction Allocation (General Fund): looks like a draw, transfer or charge but has no rule`.
 
 #### 9c. `mapping/income_sources.csv`: names for the income sources
 
@@ -591,7 +593,68 @@ To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`
 
 ## 3. Taking it to the site
 
-Everything above ends at the canonical CSVs and `checks.csv`. The site build for this form is not written. The list of what it does not do yet is in [PIPELINE.md, "Known gaps for the pilot"](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028). In short: no builder or checker for `pde2028`, the mapping files from step 9 not applied, the Reserve module not yet reading the form's July-June balances, tax pages not read, the review classifier blind to the form's sections, and the site entry and "July–June" labels still to do. During the pilot, Hermes fixes each as a generic engine change (no district name in code). You report what you hit.
+Once every year's form has parsed (step 7) and the mapping is written (step 9), build the district's site data and check it:
+
+```bash
+python scripts/build_dataset.py --gov <id>
+python scripts/check_dataset.py --gov <id>
+```
+
+`build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`). What the build does:
+
+- **One Budget figure per year**, from the form for that year. The year is the book file's `book_year` (step 6), never the PDF's name: a form saved as `25-26 budget.pdf` is still 2025-26.
+- **Spending** is grouped by your `mapping/units.csv` (step 9a): a function the file lists goes under its department; a function it does not list is shown as its own department. **Income** is grouped by the form's 1000s groups (`6000 Revenue from Local Sources`, …), or by your `mapping/income_sources.csv` names where it has rows (step 9c).
+- **What is not income** comes from your `mapping/income_rules.csv` (step 9b): those lines stay in the printed revenue, but not in the income figures.
+- **Every total the form prints** (each function's Total, each 1000s group's Total, each revenue group's subtotal, total revenue, total expenditures, on the detail and the summary pages) is kept as printed with its page. It is flagged only if the lines miss it by more than rounding.
+- **The Fund Balance Summary** becomes the district's balance page (named by `display.reserve_name` in `government.yaml`): for each form, the beginning balance, revenues, expenditures and ending balance with their July–June dates. One form's ending balance and the next form's beginning balance for the same day are two separate estimates; they are listed side by side with the difference, never joined into one chain.
+- **What changed**: the newest year against the year before, line by line.
+
+The check recomputes all of it from the parsed CSVs and must end **`0 series mismatches`**. Any `FAIL` line names what disagrees; a revenue line that looks like a transfer but has no row in `income_rules.csv` is one (step 9b).
+
+For Lancaster (both forms parsed; `income_rules.csv` with the three rows of step 9b; `units.csv` and `income_sources.csv` still header-only):
+
+```bash
+python scripts/build_dataset.py --gov lancaster-sd
+python scripts/check_dataset.py --gov lancaster-sd
+```
+
+```
+Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
+  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  printed totals: 112, flagged 0
+  not in mapping/units.csv (each its own department): 22
+  2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
+  2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
+  2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
+Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
+  budget.json: 63,811 bytes
+  conflicts.json: 3 bytes
+  changes.json: 12,086 bytes
+Manifest: web/data/manifest.json (55,255 bytes)
+Pages: 109 address pages + web/404.html under web/ (scripts/build_pages.py)
+```
+
+Read it as: in 2026-27 the form prints $301,400,000 of revenue (p5), of which $285,150,000 is income: the $16,000,000 of 9800 Intrafund Transfers In and the $250,000 of 9350 Enterprise Fund Transfers are left out by `income_rules.csv`. Spending is $300,800,000 (p13). All 112 printed totals match their lines. The 22 functions and revenue groups are each their own department until `units.csv` groups them. The 2025-26 form expects to end the year (June 30, 2026) with $6,738,584; the 2026-27 form starts from −$8,407,459 for the same day. Both are shown, with the difference.
+
+The check, shortened (it prints about 50 lines):
+
+```
+ok   2026|budget  from 25-26 budget.pdf (expected 25-26 budget.pdf, book_year 2026)
+ok   2027|budget  from 2026-27 gfb lancaster sd.pdf (expected 2026-27 gfb lancaster sd.pdf, book_year 2027)
+ok   2027|budget: 145 lines shown, 145 non-zero CSV rows
+ok   58 account codes in 22 units and 22 departments (22 not in units.csv); unit and department totals add up in every series
+ok   112 printed totals of 112 re-read with page and document, sums re-added; 0 over rounding
+ok   2026-27 gfb lancaster sd.pdf: beginning -8,407,459 + revenues 301,400,000 - expenditures 300,800,000 = -7,807,459; printed ending -7,807,459
+ok   2026-06-30: 2026 form ending 6,738,584 and 2027 form beginning -8,407,459 shown side by side (difference -15,146,043, two estimates, not chained)
+ok   128 changed lines (expected 128), values, documents and pages
+ok   all            revenue  2027|budget  changes.json    285,150,000  CSV    285,150,000
+ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look-alikes
+
+0 series mismatches
+```
+
+The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). The site does not show the district yet: what it still needs (the `site.yaml` entry below, the "July–June" year labels, the balance page reading the form's dates) is in [PIPELINE.md, "Known gaps for the pilot"](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028). Tax pages are not read, and the review page still classes the form's pages `narrative`. During the pilot, Hermes fixes each as a generic engine change (no district name in code). You report what you hit.
 
 When the build and `check_dataset.py` both work for the district and you want it published, add its id to the `governments:` list in `site.yaml`:
 

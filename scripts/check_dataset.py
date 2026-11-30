@@ -46,6 +46,7 @@
 Exits 1 on any failure of checks 1, 2, 3, 4, 6, 7, 8, 9, 10 and the CSV part of 5. Standard library only.
 Usage: python3 scripts/check_dataset.py [--entity city|county]
   --entity county checks web/data/county/ against data/processed/county/ (scripts/check_county.py).
+  --gov <id> --data DIR checks a `build_dataset.py --out DIR` folder (a family check that takes it: check_school.py).
 """
 from __future__ import annotations
 
@@ -969,7 +970,7 @@ def check_spikes(budget: dict) -> int:
     return bad
 
 
-FAMILY_CHECKS = {"xposition_rows": "check_county"}   # as build_dataset.py FAMILY_BUILDERS: selected by book family
+FAMILY_CHECKS = {"xposition_rows": "check_county", "pde2028": "check_school"}   # as build_dataset.py FAMILY_BUILDERS
 
 
 def main() -> int:
@@ -980,10 +981,13 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="check every government in site.yaml; fails if any fails")
     ap.add_argument("--entity", choices=[govconfig.government(g)["route"] for g in govconfig.published_governments()],
                     help="old name for --gov: a published government's route (governments/<id>/government.yaml)")
+    ap.add_argument("--data", type=Path, default=None,
+                    help="check the JSON in this folder instead of web/<data_path> (a build_dataset.py --out folder; "
+                         "only for a family check that takes it)")
     args = ap.parse_args()
     if args.all:
-        if args.gov or args.entity:
-            ap.error("--all checks every government; leave out --gov/--entity")
+        if args.gov or args.entity or args.data:
+            ap.error("--all checks every government; leave out --gov/--entity/--data")
         failed = []
         for gid in govconfig.published_governments():
             print(f"== {gid}")
@@ -993,16 +997,22 @@ def main() -> int:
               + (f"; FAILED: {', '.join(failed)}" if failed else ""))
         return 1 if failed else 0
     gov_id = args.gov or (govconfig.government_by_route(args.entity).id if args.entity else None)
-    return check_one(govconfig.resolve_government(gov_id))
+    return check_one(govconfig.resolve_government(gov_id), args.data)
 
 
-def check_one(gov) -> int:
+def check_one(gov, data: Path | None = None) -> int:
     global GOV
+    import inspect
     from build_dataset import family_module
     GOV = gov
     module = family_module(GOV, FAMILY_CHECKS)
+    takes = set(inspect.signature(module.main).parameters) if module else set()
+    if data is not None and "data" not in takes:
+        sys.exit("--data: this government's check reads only its web/<data_path> folder")
     if module:
-        return module.main(extra_failures=build_pages.check(GOV.id))
+        # A family check that serves several governments takes the government (and optionally the JSON folder).
+        own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
+        return module.main(extra_failures=build_pages.check(GOV.id), **own)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
     shown = defaultdict(float)

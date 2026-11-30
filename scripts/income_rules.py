@@ -39,7 +39,11 @@ WATCH_COUNTY_CATEGORY = re.compile(r"^Charges (to )?County Agencies$", re.I)
 
 
 def load(gov=None) -> list[dict]:
+    """The government's rules. A government with no mapping/income_rules.csv (or a header-only file) has no rules:
+    every revenue line counts as income, and check() still fails on any look-alike line."""
     file = path(gov)
+    if not file.exists():
+        return []
     with file.open(newline="") as f:
         rules = list(csv.DictReader(f))
     for r in rules:
@@ -85,7 +89,7 @@ def check(budget: dict, revenue: str = "Revenue", gov=None) -> int:
     rules = load(gov)
     classify, bad, seen = classifier(rules), 0, Counter()
     reviewed = {r["code"] for r in rules if r["class"] == "income"}
-    print(f"\nWhat counts as income ({govconfig.rel(path(gov))}):")
+    print(f"\nWhat counts as income ({govconfig.rel(path(gov))}{'' if path(gov).exists() else ': no file, so no rules'}):")
     for i, a in enumerate(acc):
         if cats[a[5]] != revenue:
             continue

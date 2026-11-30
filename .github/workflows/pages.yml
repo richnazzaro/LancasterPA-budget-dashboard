@@ -41,6 +41,12 @@ jobs:
           python scripts/check_dataset.py --all
           python scripts/check_vocabulary.py
           python scripts/check_review.py --all
+      # The school form's build and check (build_school.py / check_school.py) on the unpublished replay-school fixture,
+      # written to the runner's scratch folder so nothing of it is published.
+      - name: Build and check the school fixture (not published)
+        run: |
+          python scripts/build_dataset.py --gov replay-school --out "$RUNNER_TEMP/replay-school"
+          python scripts/check_dataset.py --gov replay-school --data "$RUNNER_TEMP/replay-school"
       - name: Assemble site
         # web/pdfs is a symlink to governments/lancaster-city/sources, which holds a "county" symlink to
         # governments/lancaster-county/sources (published as pdfs/county/); -L copies the PDFs themselves.

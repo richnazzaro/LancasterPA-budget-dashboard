@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import inspect
 import json
 import re
 import sys
@@ -138,7 +139,8 @@ def parse_amount(text: str):
 
 
 def book_year(doc: str, rows: list[dict]) -> int:
-    """The book's own year: its proposed column, else the year in the file name."""
+    """The book's own year: its proposed column, else the year in the file name. (City-style books only: the school
+    form's build, build_school.py, takes each book's year from its book YAML `book_year`, never the file name.)"""
     years = {int(r["fiscal_year"]) for r in rows if r["doc_type"].startswith("proposed")}
     if len(years) == 1:
         return years.pop()
@@ -754,7 +756,9 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
     module = family_module(gov, FAMILY_BUILDERS)
     if module:
         out = out or gov.web_data
-        module.report(module.build(processed or gov.processed, out), out)
+        # A family module that serves several governments takes the government; the County's reads its own.
+        own = {"gov": gov} if "gov" in inspect.signature(module.build).parameters else {}
+        module.report(module.build(processed or gov.processed, out, **own), out)
         return
     processed = processed or gov.processed
     out = out or gov.web_data
@@ -776,9 +780,10 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
 
 
 # Layout families whose books carry a different site build (departments by code letter, audited actuals beside the
-# budget, a resolution-based fund balance, context facts). A government is built by the module of the family its
-# budget books use; there is no test on its name or kind. Same table shape in check_dataset.py (FAMILY_CHECKS).
-FAMILY_BUILDERS = {"xposition_rows": "build_county"}
+# budget, a resolution-based fund balance, context facts; or the state school form's one Budget column per year and
+# its Fund Balance Summary). A government is built by the module of the family its budget books use; there is no
+# test on its name or kind. Same table shape in check_dataset.py (FAMILY_CHECKS).
+FAMILY_BUILDERS = {"xposition_rows": "build_county", "pde2028": "build_school"}
 
 
 def family_module(gov, table: dict):
