@@ -42,6 +42,9 @@ WEB = ROOT / "web"
 FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
 # government.yaml `text` keys that are one sentence each, carried into the manifest's `text` (schemas/government.schema.json).
 GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source")
+# The generated data files the website knows how to read besides budget.json (web/app.js loadEntity, loadPositions).
+# A government.yaml without `data_files` loads the ones its build wrote: these, in this order, when they exist.
+DATA_FILES = {"eager": ("changes", "staffing", "fund_balance_gaap"), "lazy": ("positions",)}
 
 
 def _read_json(path: Path):
@@ -175,7 +178,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
     words = govconfig.vocabulary(gov.data)
     text = gov["text"]
     measures = gov["display"]["measures"]
-    files = gov.get("data_files", {})
+    files = gov.get("data_files")
+    if files is None:   # not listed: every file the site reads that the build wrote for this government
+        files = {when: [n for n in names if (gov.web_data / f"{n}.json").exists()] for when, names in DATA_FILES.items()}
     entry = {
         "id": gov.id,
         "route": gov["route"],
@@ -206,6 +211,10 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         "text": _text(gov, kind),
         "doc_folders": _doc_folders(gov),
     }
+    # A year that does not start in January is shown by its label (a July-June year stored as 2027 shows as "2026–27",
+    # PLAN.md D1); a calendar year needs nothing, and the site shows the stored year as it is.
+    if gov["fiscal_year"]["start_month"] != 1:
+        entry["fiscal_year"] = {"start_month": gov["fiscal_year"]["start_month"], "label": gov["fiscal_year"]["label"]}
     if (gov.get("org") or {}).get("as_of"):
         entry["org_as_of"] = gov["org"]["as_of"]
     if gov["display"].get("reserve_name"):

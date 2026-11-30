@@ -154,17 +154,20 @@ Check it:
 python scripts/validate_config.py
 ```
 
-With a marker still in place it stops, which is the check working:
+With markers still in place it stops and lists every one with its file and line, which is the check working. Straight after copying the template:
 
 ```
 governments/lancaster-sd/government.yaml, field id: '<FILL: id>' is not in the expected form: The government's id: lower case letters, digits and dashes.
-1 problem(s) in 1 of 72 files
+governments/lancaster-sd/government.yaml, line 8: template marker '<FILL: id>' not filled in
+governments/lancaster-sd/government.yaml, line 9: template marker '<FILL: full name>' not filled in
+...
+15 problem(s) in 3 of 74 files
 ```
 
-After filling every marker:
+Fill the lines it names until none is left. After filling every marker:
 
 ```
-OK: 72 files valid (35 CSVs, 37 YAML/JSON)
+OK: 74 files valid (37 CSVs, 37 YAML/JSON)
 ```
 
 To find a marker you missed: `grep -rn "FILL" governments/lancaster-sd` (it also lists template comments that mention FILL; only quoted `"<FILL: ...>"` values matter).
@@ -654,7 +657,77 @@ ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look
 0 series mismatches
 ```
 
-The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). The site does not show the district yet: what it still needs (the `site.yaml` entry below, the "July–June" year labels, the balance page reading the form's dates) is in [PIPELINE.md, "Known gaps for the pilot"](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028). Tax pages are not read, and the review page still classes the form's pages `narrative`. During the pilot, Hermes fixes each as a generic engine change (no district name in code). You report what you hit.
+The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax pages are not read (the tax estimate stays off for the district), and the review page still classes the form's pages `narrative`. During the pilot, Hermes fixes what you hit as a generic engine change (no district name in code). You report what you hit.
+
+### Previewing the district on your computer
+
+The site shows a government only when `site.yaml` lists it, and the committed `site.yaml` must not list your district until its folder is committed (the publish workflow would fail without it). To look at it first, list it in your copy only, build everything, and serve the `web/` folder:
+
+1. Add `  - <id>` under `governments:` in `site.yaml` (the same line as in the publishing step below).
+2. Build and check every listed government, then start a local web server:
+
+```bash
+python scripts/build_dataset.py --all
+python scripts/check_dataset.py --all
+python -m http.server 8765 --directory web
+```
+
+3. Open `http://localhost:8765/school/` (the district's `route`). Stop the server with Ctrl+C.
+4. **Undo it before you commit anything**: take the line out of `site.yaml` again, delete what the preview wrote, and rebuild without it:
+
+```bash
+rm -rf web/data/<id> web/school
+python scripts/build_dataset.py --all
+git checkout -- web/data          # the rebuild changes only the "generated" time stamps
+git status --short                # no <id> or school/ paths may be listed
+```
+
+For Lancaster, with `  - lancaster-sd` added after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged) and writes 50 more address pages, 159 in all:
+
+```
+== lancaster-sd
+Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
+  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  printed totals: 112, flagged 0
+  not in mapping/units.csv (each its own department): 22
+  2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
+  2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
+  2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
+Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
+  budget.json: 63,811 bytes
+  conflicts.json: 3 bytes
+  changes.json: 12,086 bytes
+Manifest: web/data/manifest.json (58,528 bytes)
+Pages: 159 address pages + web/404.html under web/ (scripts/build_pages.py)
+```
+
+`check_dataset.py --all` checks the three governments; the district's part starts with its pages and ends like the City's and the County's:
+
+```
+== lancaster-sd
+ok   pages: 50 address pages for lancaster-sd match web/index.html
+...
+0 series mismatches
+--all: 3 government(s) passed
+```
+
+and the server answers:
+
+```
+Serving HTTP on :: port 8765 (http://[::]:8765/) ...
+```
+
+What you should see at `http://localhost:8765/school/`:
+
+- the switch at the top of the left rail has a third tab with your `text.switch_label`, and every page of the district is under `/school/…`;
+- every year as a school year: **2026–27 Budget**, "What changed in 2026–27", "2025–26 Budget" in Compare with, 2025–26 and 2026–27 on the Totals by Year chart;
+- Spending $300,800,000 as printed, and Income $285,150,000 marked *calculated* (it leaves out the two transfers); the spending list is the 18 functions, the income list the four revenue groups, and a revenue group's own page (`/school/department/6000-revenue-from-local-sources/`) opens on Income;
+- **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
+- no Staff section, no "Your taxes" link, no budget calendar link, and no Figure words on Funds and terms until the district has `content/terms.yaml`;
+- About shows the sections your `content/about.yaml` lists.
+
+The words on these pages come from `kinds/school_district.yaml` (Function, Program, budget form, Fund Balance Summary, School Board) unless your `government.yaml` sets its own; the names, tagline and footer are your `government.yaml` `text`, and `short_name` is the running head above every heading.
 
 When the build and `check_dataset.py` both work for the district and you want it published, add its id to the `governments:` list in `site.yaml`:
 

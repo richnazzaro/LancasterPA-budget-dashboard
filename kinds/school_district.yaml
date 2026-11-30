@@ -12,13 +12,28 @@ vocabulary:
   department: Function           # generic default; confirm from the district's own documents (PLAN.md Phase 5: departments ~ functions; owner decides in review)
   category: Object               # generic default; confirm from the district's own documents (PLAN.md Phase 5: categories ~ objects)
   line_item: Line item           # generic default; confirm from the district's own documents
-  budget_document: budget        # generic default; confirm from the district's own documents
+  budget_document: budget form   # generic default; confirm from the district's own documents (web/app.js source links: "the 2026–27 budget form")
   reserve_document: Fund Balance Summary   # generic default; confirm from the district's own documents
   unit: Program                  # generic default; confirm from the district's own documents
+  self_reference: the District   # generic default; confirm from the district's own documents (running text: "What changed across the District")
   self_possessive: the District's   # generic default; confirm from the district's own documents
   department_plural: Functions   # generic default; confirm from the district's own documents
   unit_plural: Programs          # generic default; confirm from the district's own documents
   division_suffix: ""            # generic default; confirm from the district's own documents (empty: the book prints a division name as it is)
+  levels: [Function, Program, Line item]   # generic default; the drill-down levels, widest first (JT() in web/app.js: the Jump to… list)
+text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  departments_title: Spending by Function   # generic default; the heading of the functions list (web/app.js homeView)
+  departments_note: Spending as the budget form groups it, by function. Select a function to see its line items, or the arrow beside it to see it year by year.
+  units_title: Spending by Program          # generic default; the heading of a function's program list
+  units_note: Programs as the budget form prints them. Select one to see its line items.
+  figures_note: Every figure on the District pages is one of these.
+  years_note: Each year shows the District's budget for that school year.
+  department_figure_word: Spending
+  department_label: Function               # generic default; one function as a label: the list that switches between functions on a function's page, "Function not found"
+  all_departments: All functions           # generic default; the link back to the overview from a page that is not found
+  jump_label: Jump to a function or line item   # generic default; the Jump to… box, read by screen readers
+  jump_placeholder: Jump to a function or line  # generic default; the Jump to… box's placeholder
+  income_sources_note: Sources are the revenue groups the budget form prints.   # generic default; the Income Sources note when mapping/income_sources.csv is empty
 figure_labels:
   budget: Budget                 # generic default; confirm from the district's own documents (PLAN.md Phase 5: one "Budget" figure per year)
   actual: Actual                 # generic default; confirm from the district's own documents

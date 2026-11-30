@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -174,11 +175,28 @@ def run_one(path: Path, kind: str | None, csv_schema: str | None) -> list[str]:
         if not name:
             return [f"{rel(path)}: no CSV schema is mapped to this file; add --csv-schema NAME "
                     f"(one of: {', '.join(CSV_SCHEMAS)})"]
-        return check_csv(path, name)
+        return check_csv(path, name) + unfilled(path)
     if kind not in govconfig.SCHEMA_FOR:
         return [f"{rel(path)}: cannot tell which schema checks this file; add --schema "
                 f"(one of: {', '.join(govconfig.SCHEMA_FOR)})"]
-    return govconfig.check_file(path, kind)[1]
+    return govconfig.check_file(path, kind)[1] + unfilled(path)
+
+
+FILL = re.compile(r"<FILL:[^>]*>")
+
+
+def unfilled(path: Path) -> list[str]:
+    """A template marker (`<FILL: ...>`) left in a value: the schema accepts it as text, but it would show on the site.
+    Comments (after `#` in a YAML file) may mention markers."""
+    out = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if path.suffix != ".csv" and line.lstrip().startswith("#"):
+            continue
+        value = line if path.suffix == ".csv" else re.split(r"\s#", line, maxsplit=1)[0]   # drop a YAML comment
+        m = FILL.search(value)
+        if m:
+            out.append(f"{rel(path)}, line {n}: template marker {m.group(0)!r} not filled in")
+    return out
 
 
 def main() -> int:
