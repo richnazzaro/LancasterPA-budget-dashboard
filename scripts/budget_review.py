@@ -35,7 +35,6 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import detect_pages
 import govconfig
 
 KINDS = ("line_items", "summary", "staffing", "balance", "narrative")
@@ -187,6 +186,7 @@ def run(stem, review_dir):
     if not words_path.exists():
         raise FileNotFoundError(f"{words_path} missing: run the read step first")
     if not heads_path.exists():
+        import detect_pages   # here, not at the top: check_review.py imports this module in CI, where pandas is absent
         detect_pages.run(words_path, heads_path)
     words = load_words(words_path)
     headings = load_headings(heads_path)

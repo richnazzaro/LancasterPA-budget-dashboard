@@ -259,12 +259,45 @@ def check(page_path, headings_csv=None):
     return fails, ok
 
 
+def check_all():
+    """Check every committed review/<stem>/index.html of the published governments, then of any other government
+    folder that has them (a scratch one such as replay-city).  One OK or FAIL line per page; returns the exit code."""
+    published = govconfig.published_governments()
+    ids = published + [g for g in govconfig.list_governments() if g not in published]
+    bad = total = 0
+    for gid in ids:
+        review = govconfig.GOVERNMENTS_DIR / gid / "review"
+        for page in sorted(review.glob("*/index.html")):
+            total += 1
+            label = f"{gid}/{page.parent.name}"
+            fails, ok = check(page)
+            if fails:
+                bad += 1
+                for f in fails:
+                    print(f"FAIL {label}: {f}")
+            else:
+                print(ok)
+    if not total:
+        print("FAIL no review pages found")
+        return 1
+    print(f"--all: {total - bad} of {total} review page(s) passed")
+    return 1 if bad else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Structural check of a generated review page")
-    ap.add_argument("gov", help="government id (a folder under governments/)")
-    ap.add_argument("stem", help="book stem (the review/<stem> folder)")
+    ap.add_argument("gov", nargs="?", help="government id (a folder under governments/)")
+    ap.add_argument("stem", nargs="?", help="book stem (the review/<stem> folder)")
     ap.add_argument("--file", help="page to check instead of review/<stem>/index.html")
+    ap.add_argument("--all", action="store_true",
+                    help="check every committed review page of every government folder")
     args = ap.parse_args(argv)
+    if args.all:
+        if args.gov or args.stem or args.file:
+            ap.error("--all takes no gov, stem or --file")
+        return check_all()
+    if not (args.gov and args.stem):
+        ap.error("give <gov> <stem>, or --all")
     gov = govconfig.resolve_government(args.gov)
     page = Path(args.file) if args.file else gov.review / args.stem / "index.html"
     if not page.is_file():

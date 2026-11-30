@@ -7,7 +7,8 @@ For each reviewed book of the government (every book YAML with `status: reviewed
      and the layout family, with no knowledge of the reviewed config;
   3. compares what it found with what the reviewed record holds: the book YAML's columns (fiscal_year + figure) and
      its fund/department maps, and the pages the reviewed book's extraction actually read (`source_page` in the
-     processed CSVs, since the book YAMLs do not record page numbers). A book YAML with no map of its own is compared
+     processed CSVs, since the book YAMLs do not record page numbers; a reader that records each row's page `role`,
+     such as a form's, is compared role by role). A book YAML with no map of its own is compared
      with the government's mapping files: mapping/funds.csv only when that book's extracted line items carry a fund
      (a resolution or an audited report does not, and the whole fund list would measure the document's scope, not
      detection), mapping/departments.csv for the rows whose source_doc names the book;
@@ -88,12 +89,38 @@ def _csv_pages(path):
     return pages or None
 
 
+def _role_pages(path):
+    """{role: set(pages)} from a processed CSV whose rows carry the `role` of the page each was read from (a form's
+    reader: revenue, spending, balance, ...); {} when the file or the column is absent."""
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if "role" not in (reader.fieldnames or []) or "source_page" not in (reader.fieldnames or []):
+            return {}
+        out = {}
+        for r in reader:
+            v = (r.get("source_page") or "").strip()
+            if v.isdigit() and (r.get("role") or "").strip():
+                out.setdefault(r["role"].strip(), set()).add(int(v))
+    return out
+
+
 def reviewed_pages(gov, stem):
-    """The pages the reviewed book's extraction read: {role: set(pages)} from the processed CSVs."""
-    return {
-        "line_items": _csv_pages(gov.processed / f"line_items_{stem}.csv"),
+    """The pages the reviewed book's extraction read: {role: set(pages)} from the processed CSVs.
+
+    A reader that records each row's page role (a form's reader) is compared role by role; its line items are then
+    not also counted under the generic `line_items` role."""
+    by_role = {}
+    for name in ("line_items", "fund_balance"):
+        for role, pages in _role_pages(gov.processed / f"{name}_{stem}.csv").items():
+            by_role.setdefault(role, set()).update(pages)
+    out = {
+        "line_items": None if by_role else _csv_pages(gov.processed / f"line_items_{stem}.csv"),
         "staffing": _csv_pages(gov.processed / f"staffing_{stem}.csv"),
     }
+    out.update(by_role)
+    return out
 
 
 def _map_codes(mapping):
@@ -238,7 +265,7 @@ def replay_book(gov, stem, cfg):
     rec["family"] = {"found": result["layout_family"] == cfg.get("layout_family"),
                      "evidence": result["family_evidence"]}
 
-    # columns: the detector reads the printed columns of lineitem_columns books only
+    # columns: the detector reads the printed columns of lineitem_columns books and the one column of a form
     done = reviewed_columns(cfg)
     found = detect_columns.columns_of(result)
     rec["columns"] = {
@@ -247,7 +274,7 @@ def replay_book(gov, stem, cfg):
         "found": [list(p) for p in done if p in found],
         "missing": [list(p) for p in done if p not in found],
         "extra": [list(p) for p in found if p not in done],
-        "in_scope": bool(done) and cfg.get("layout_family") == detect_columns.LINEITEM_FAMILY,
+        "in_scope": bool(done) and cfg.get("layout_family") in detect_columns.COLUMN_FAMILIES,
     }
 
     # page ranges: compared with the pages the reviewed book's extraction read. A book whose extraction read pages
@@ -304,12 +331,12 @@ def _print_book(rec, verbose=False):
         if c["missing"]:
             print(f"               missing: " + ", ".join(f"{y} {f}" for y, f in c["missing"]))
     elif c["reviewed"]:
-        print(f"  columns      {len(c['reviewed'])} reviewed, detector reads "
-              f"{detect_columns.LINEITEM_FAMILY} columns only -- not in scope")
+        print(f"  columns      {len(c['reviewed'])} reviewed, detector reads the columns of "
+              f"{', '.join(sorted(detect_columns.COLUMN_FAMILIES))} books only -- not in scope")
     else:
         print("  columns      no columns declared in the reviewed config -- not in scope")
     for role, p in rec["pages"].items():
-        label = "line items" if role == "line_items" else "staffing  "
+        label = f"{role.replace('_', ' '):<16}"
         if p["in_scope"]:
             print(f"  pages        {label} {_share(p['covered'], p['reviewed_count'])} of the read pages covered "
                   f"(detected {p['detected_count']}, {p['extra']} extra)")
@@ -361,9 +388,10 @@ def totals(records):
             out["columns"]["of"] += len(rec["columns"]["reviewed"])
             out["columns"]["found"] += len(rec["columns"]["found"])
             out["columns"]["books"] += 1
-        for role, key in (("line_items", "line_items_pages"), ("staffing", "staffing_pages")):
-            p = rec["pages"][role]
+        for role, p in rec["pages"].items():
+            key = f"{role}_pages"
             if p["in_scope"]:
+                out.setdefault(key, {"found": 0, "of": 0, "books": 0})
                 out[key]["of"] += p["reviewed_count"]
                 out[key]["found"] += p["covered"]
                 out[key]["books"] += 1
@@ -386,6 +414,10 @@ def _print_totals(records, sums):
           f"   [{sums['line_items_pages']['books']} book(s)]")
     print(f"  staffing pages  {_share(sums['staffing_pages']['found'], sums['staffing_pages']['of'])}"
           f"   [{sums['staffing_pages']['books']} book(s)]")
+    for key in sums:
+        if key.endswith("_pages") and key not in ("line_items_pages", "staffing_pages"):
+            name = key[:-len("_pages")].replace("_", " ") + " pages"
+            print(f"  {name:<22} {_share(sums[key]['found'], sums[key]['of'])}   [{sums[key]['books']} book(s)]")
     print(f"  fund codes      {_share(sums['funds']['found'], sums['funds']['of'])}"
           f"   [{sums['funds']['books']} book(s) whose reviewed record names funds]")
     print(f"  dept codes      {_share(sums['departments']['found'], sums['departments']['of'])}"

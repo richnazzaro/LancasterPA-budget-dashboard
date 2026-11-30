@@ -389,7 +389,7 @@ def check_context(budget) -> int:
     newest = max(rbooks)
     ties = [(f"{PRIMARY} grants", gf, by["grants_gf"]), ("Act 13 grants", a13, by["grants_act13"]),
             ("total request", by["grants_gf"] + by["grants_act13"], by["grants_request"]),
-            ("Capital Improvement Fund", by["cip_2026"] + by["cip_rollover"], by["cip_total"])]
+            ("Capital Improvement Fund", by[f"cip_{newest}"] + by["cip_rollover"], by["cip_total"])]
     res = read(rpath) if rpath.exists() else []
     rnew = lambda role, line=None: [x for x in res if x["budget_year"] == str(newest) and x["role"] == role and (line is None or x["line"] == line) and x["column"] in ("general_fund", "")]
     one = lambda lst: int(float(lst[0]["amount"])) if len(lst) == 1 else None
