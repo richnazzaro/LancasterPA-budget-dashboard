@@ -25,7 +25,7 @@ of the site; use `--gov <id>` to work on it.
 
 | File | Marker | Where to find it |
 |---|---|---|
-| `government.yaml` | `<FILL: id>` (once, plus three paths: `sources_dir`, `pdf_path`, `data_path`, `processed_dir` repeat it) | you choose; must equal the folder name |
+| `government.yaml` | `<FILL: id>` (once, plus four paths that repeat it: `sources_dir`, `pdf_path`, `data_path`, `processed_dir`) | you choose; must equal the folder name |
 | `government.yaml` | `<FILL: full name>` | the PDE-2028 cover |
 | `government.yaml` | `<FILL: short name>` | you choose |
 | `government.yaml` | `<FILL: switch label>` | the label in the site's government switch |

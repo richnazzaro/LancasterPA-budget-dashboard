@@ -405,7 +405,9 @@ def unread_checks(sections) -> list[dict]:
     out = []
     for role, sec in sections.items():
         for r in sec["unread"]:
-            out.append(check("unread", f"{role}: amount on a line not read: {r.raw[:80]}", r.page, 1, r.amount, 0))
+            c = check("unread", f"{role}: amount on a line not read: {r.raw[:80]}", r.page, 1, r.amount, 0)
+            c["passed"] = False         # any unread amount fails, however small: the rounding tolerance is for sums
+            out.append(c)
     return out
 
 

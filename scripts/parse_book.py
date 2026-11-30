@@ -49,6 +49,9 @@ BALANCE_COLUMNS = ["fiscal_year", "figure", "fund", "line_type", "label", "amoun
 # The printed revenue category. It is an accounting word, not a government, fund or department name.
 REVENUE_CATEGORY = "Revenue"
 INCOME_SIDE = "income"          # the `side` value a reader writes for an income row
+# Every `side` value a reader's long table may carry: a reader's own words for the two sides (the County's family
+# reader writes revenue/expense) map onto income/spending; anything else stops the parse instead of guessing.
+SIDE_WORDS = {"income": True, "revenue": True, "spending": False, "expense": False}
 CHECK_CORE = ["stage", "level", "label", "source_page", "members", "max_abs_diff",
               "passed", "acknowledged"]
 
@@ -117,8 +120,11 @@ def line_rows(long_path: Path) -> tuple[list[dict], list[dict]]:
             "source_doc": r.get("source_doc", ""),
             "source_page": r.get("source_page", ""),
         }
-        side = (r.get("side") or "").strip()
-        is_income = side == INCOME_SIDE if side else row["category"] == REVENUE_CATEGORY
+        side = (r.get("side") or "").strip().lower()
+        if side and side not in SIDE_WORDS:
+            raise Refused(f"{long_path.name}: unknown side {side!r} in the reader's long table (expected one of "
+                          f"{', '.join(sorted(SIDE_WORDS))})")
+        is_income = SIDE_WORDS[side] if side else row["category"] == REVENUE_CATEGORY
         (income if is_income else spending).append(row)
     return spending, income
 
