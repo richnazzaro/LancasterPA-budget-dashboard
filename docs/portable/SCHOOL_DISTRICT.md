@@ -8,15 +8,44 @@ In the commands, `<id>` is the district's short id (lower case letters, digits, 
 
 ## 1. What you need
 
-- **The PDE-2028 form for each year** ("Final General Fund Budget"). The state hosts every district's copy at one address pattern:
-
-  ```
-  https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/finances/gfbdata/<YYYY-YY>/<YYYY-YY>%20gfb%20<district>.pdf
-  ```
-
-  For example `2026-27/2026-27%20gfb%20manheim%20township%20sd.pdf`. A header request to that address returned `200 application/pdf` (2,667,104 bytes). Use the state's copy, not the district's own site: a district's site may block scripts (the pilot district's returned 403 when checked on 2026-11-28, and its "Budget 2026-2027" link pointed at another document). Save each file under its pa.gov name (`2026-27 gfb <district>.pdf`).
+- **The PDE-2028 form for each year** ("Final General Fund Budget"). See [Finding the budget PDFs](#finding-the-budget-pdfs) below.
 - **The template folder:** `docs/portable/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
 - **Time:** each command runs in seconds. The time goes to reading the review page, deciding the mapping and writing the district's wording. Plan on a few hours for the first district (an estimate, not measured).
+
+### Finding the budget PDFs
+
+The state (Pennsylvania Department of Education, PDE) keeps every district's filed form as a PDF, but **no web page links to them**. The state's [General Fund Budget (GFB) Data page](https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/school-finances/financial-data/general-fund-budget-gfb-data) only offers one Excel file per year with every district's numbers. You build each PDF's address yourself. It takes three steps.
+
+**1. Find the district's name exactly as the state spells it.** On the GFB Data page, download any year's Excel file (for example "GFB Data 2026-27 (Excel)"). Open it and look in the `InstName` column. School districts end in `SD`, for example `Lancaster SD` or `Eastern Lancaster County SD`. If you can't find the district, search the column for one word of its name; the state's spelling can differ from the district's own name ("Area", "Township", "City" and the like).
+
+**2. Put it into the address.** Write the name in **lower case** (capitals give "page not found"), replace each space with `%20`, and put the school year in twice, as `YYYY-YY`:
+
+```
+https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/finances/gfbdata/<YYYY-YY>/<YYYY-YY>%20gfb%20<name>.pdf
+```
+
+For `Lancaster SD` and the 2026-27 school year that gives:
+
+```
+https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/finances/gfbdata/2026-27/2026-27%20gfb%20lancaster%20sd.pdf
+```
+
+Paste it into a browser: the form opens as a PDF. Change both `2026-27` parts for the other years.
+
+**3. Save each file under the state's name**, with spaces: `2026-27 gfb lancaster sd.pdf`. The browser usually suggests this name. Or download all the years from Terminal in one go (set `name` to the lower-case name with spaces):
+
+```bash
+name="lancaster sd"
+for y in 2021-22 2022-23 2023-24 2024-25 2025-26 2026-27; do
+  curl -fsS -o "$y gfb $name.pdf" \
+    "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/finances/gfbdata/$y/$y%20gfb%20${name// /%20}.pdf" \
+    && echo "saved $y" || echo "not found: $y"
+done
+```
+
+**If you get "page not found":** check the name is all lower case and matches `InstName` letter for letter, and that the year is written `2026-27` (not `2026-2027`). The newest year appears after the state posts it (its page says new files go up at the end of August). Checked on 2026-11-30: 2021-22 through 2026-27 were there for `lancaster sd`; 2017-18 was not.
+
+Use the state's copy rather than the district's own website: a district's site may block downloads by script (the pilot district's returned 403 when checked on 2026-11-28, and its "Budget 2026-2027" link pointed at a different document).
 
 ## 2. Steps
 
