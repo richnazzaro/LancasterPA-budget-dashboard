@@ -4,7 +4,7 @@ How the City of Lancaster's and the County of Lancaster's budget documents becom
 
 Run it by hand, about once a year, when a new budget book (or County resolution or audited report) is published. Paths below are relative to the repository root. To rebuild everything from a fresh clone, step by step, see [REBUILD.md](REBUILD.md).
 
-**Adding a School District:** copy the starter in [`docs/portable/templates/school_district/`](portable/templates/school_district/README.md) to `governments/<id>/`, fill in its `FILL` placeholders, then run the read, detect, review and parse steps with `--gov <id>`.
+**Adding a School District:** the owner's step-by-step page is [`docs/portable/SCHOOL_DISTRICT.md`](portable/SCHOOL_DISTRICT.md). The starter is in [`docs/portable/templates/school_district/`](portable/templates/school_district/README.md): copy it to `governments/<id>/`, fill in its `FILL` placeholders, then run the read, detect, review and parse steps with `--gov <id>`.
 
 ## Setup
 Python 3.12 (also what the publish workflow uses) and, for the scanned books (the City's 2026 book and the County's 2024 book), Tesseract:
