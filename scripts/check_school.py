@@ -204,11 +204,23 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
                 bad += 1
                 print(f"FAIL {key} {kd}: departments {ds:,.0f} != series {shown_tot[(key, kd)]:,.0f}")
     unmapped = sorted({u["name"] for u in org["units"]} - set(unit_rows))
+    # A department is income-only when every line shown under it is revenue (org.departments[].income).
+    side = defaultdict(set)
+    for fy in want_book:
+        for r in csv_rows(fy):
+            if amt(r["amount"]):
+                side[dept_of(group_of(r))].add(rev_of(r))
+    for d in org["departments"]:
+        want_income = side.get(d["name"]) == {True}
+        if bool(d.get("income")) != want_income:
+            bad += 1
+            print(f"FAIL department {d['name']}: income flag {d.get('income')}, expected {want_income} "
+                  f"({'only revenue lines' if want_income else 'it has spending lines'})")
     if sorted(org.get("unmapped", [])) != unmapped:
         bad += 1
         print(f"FAIL unmapped list {sorted(org.get('unmapped', []))} != {unmapped}")
     print(f"{mark(not bad)} {len(org['codes'])} account codes in {len(org['units'])} units and {len(org['departments'])} "
-          f"departments ({len(unmapped)} not in units.csv); unit and department totals add up in every series")
+          f"departments ({len(unmapped)} not in units.csv); unit and department totals add up in every series; income flags match the lines")
     failures += bad
 
     # ---- 4. printed totals ---------------------------------------------------------------------------------
@@ -288,13 +300,17 @@ def check_printed(gov, budget, want_book, csv_rows, rev_of, kind_of) -> int:
         subject = m.group(1) if m else None
         if r["level"].startswith("function"):
             member = lambda x: not rev_of(x) and x["department"] == subject
+            covers = {"function": subject}
         elif r["level"].startswith("group"):
             lead = subject.split()[0].rstrip("0")
             member = lambda x: not rev_of(x) and x["account_code"].split("-")[0].startswith(lead)
+            covers = {"prefix": lead}
         elif r["level"] in ("revenue_group", "revenue_summary"):
             member = lambda x: rev_of(x) and x["category"] == subject
+            covers = {"category": subject}
         else:
             member = lambda x: kind_of(x) == kind
+            covers = None
         vals = [amt(x["amount"]) for x in csv_rows(fy) if member(x)]
         total, n = sum(vals), sum(1 for v in vals if v)
         printed = amt(r["printed"])
@@ -306,7 +322,8 @@ def check_printed(gov, budget, want_book, csv_rows, rev_of, kind_of) -> int:
               and abs(p["sum"][key] - total) < 0.5 and p["n"][key] == n and bool(p.get("flags")) == over
               and (not over or p["flags"][key]["gap"] == round(printed - total, 2))
               and p.get("issue") == (ki[0] if ki else None) and p["passed"] == (r["passed"] == "True")
-              and (subject is None or p.get("name") == subject))
+              and (subject is None or p.get("name") == subject) and p.get("covers") == covers
+              and not {"function", "group", "category"} & set(p))
         if over and not ki:
             ok = False
             print(f"FAIL {doc} p{p['page']} {p['label']}: printed {printed:,.0f} vs lines {total:,.0f} "
@@ -412,6 +429,11 @@ def check_reserve(gov, budget, live, want_book) -> int:
                        for x in res.get("same_date", []))
     diffs_ok = all(x["difference"] == x["beginning"]["v"] - x["ending"]["v"] and x.get("calc") for x in res.get("same_date", []))
     ok = sorted(pairs) == got_pairs and diffs_ok
+    fy_ok = all(x.get("fy") == fy_of(x["as_of"]) for x in res.get("same_date", []))
+    for x in res.get("same_date", []):
+        if x.get("fy") != fy_of(x["as_of"]):
+            print(f"FAIL same-date pair {x['as_of']}: fiscal year {x.get('fy')}, expected {fy_of(x['as_of'])}")
+    ok = ok and fy_ok
     bad += not ok
     for p in sorted(pairs):
         print(f"{mark(ok)} {p[0]}: {p[1]} form ending {p[2]:,} and {p[3]} form beginning {p[4]:,} shown side by side "

@@ -603,7 +603,19 @@ python scripts/build_dataset.py --gov <id>
 python scripts/check_dataset.py --gov <id>
 ```
 
-`build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`). What the build does:
+`build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`).
+
+**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These files are committed only when the district is published (listed in `site.yaml`; the publishing step below). Until then they are a preview and must not be committed: after you have looked at them, delete the folder, for Lancaster:
+
+```bash
+rm -rf web/data/lancaster-sd          # for another district: rm -rf web/data/<id>
+git checkout -- web/data              # manifest.json changes only its "generated" time stamp
+git status --short                    # no <id> path may be listed
+```
+
+Do not add a `.gitignore` rule for `web/data/<id>/`: once the district is published, its data files are committed with it.
+
+What the build does:
 
 - **One Budget figure per year**, from the form for that year. The year is the book file's `book_year` (step 6), never the PDF's name: a form saved as `25-26 budget.pdf` is still 2025-26.
 - **Spending** is grouped by your `mapping/units.csv` (step 9a): a function the file lists goes under its department; a function it does not list is shown as its own department. **Income** is grouped by the form's 1000s groups (`6000 Revenue from Local Sources`, …), or by your `mapping/income_sources.csv` names where it has rows (step 9c).
@@ -646,7 +658,7 @@ The check, shortened (it prints about 50 lines):
 ok   2026|budget  from 25-26 budget.pdf (expected 25-26 budget.pdf, book_year 2026)
 ok   2027|budget  from 2026-27 gfb lancaster sd.pdf (expected 2026-27 gfb lancaster sd.pdf, book_year 2027)
 ok   2027|budget: 145 lines shown, 145 non-zero CSV rows
-ok   58 account codes in 22 units and 22 departments (22 not in units.csv); unit and department totals add up in every series
+ok   58 account codes in 22 units and 22 departments (22 not in units.csv); unit and department totals add up in every series; income flags match the lines
 ok   112 printed totals of 112 re-read with page and document, sums re-added; 0 over rounding
 ok   2026-27 gfb lancaster sd.pdf: beginning -8,407,459 + revenues 301,400,000 - expenditures 300,800,000 = -7,807,459; printed ending -7,807,459
 ok   2026-06-30: 2026 form ending 6,738,584 and 2027 form beginning -8,407,459 shown side by side (difference -15,146,043, two estimates, not chained)

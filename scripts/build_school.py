@@ -32,8 +32,8 @@ Shapes follow the City and County JSON so web/app.js can reuse its code:
              year): each function's Total (detail page) and its summary line, each 1000s group's Total (detail and
              summary), each revenue group's subtotal and its summary line, total revenue and total expenditures
              (detail and summary). Per item: level (section | rollup), label (the check's label, which is also the
-             key known_issues.csv uses), page, doc, kind (revenue | expense), what it covers (function | group |
-             category, none for a grand total), fund for the grand totals, values {key: printed}, sum and n (our sum
+             key known_issues.csv uses), page, doc, kind (revenue | expense), `covers` (what it totals: {function: name} |
+             {prefix: leading digits of a 1000s group} | {category: name}; none for a grand total, which has `fund`), fund for the grand totals, values {key: printed}, sum and n (our sum
              of the shown lines it covers and how many), passed (the parse check), flags {key: {sum, gap, lines,
              allowance}} only where our sum misses the printed figure by more than rounding ($5 for a section,
              max($5, $0.50 per line) for a roll-up), and issue (index into known_issues) when one matches.
@@ -258,13 +258,14 @@ def covers(item: dict, r: dict) -> bool:
     """Whether a budget_long row is one of the lines a printed total adds up."""
     if is_revenue(r) != (item["kind"] == "revenue"):
         return False
-    if "function" in item:
-        return r["department"] == item["function"]
-    if "group" in item:
-        return r["account_code"].split("-")[0].startswith(item["group"])
-    if "category" in item:
-        return r["category"] == item["category"]
-    return True
+    cv = item.get("covers")
+    if cv is None:
+        return True
+    if "function" in cv:
+        return r["department"] == cv["function"]
+    if "prefix" in cv:
+        return r["account_code"].split("-")[0].startswith(cv["prefix"])
+    return r["category"] == cv["category"]
 
 
 def printed_totals(processed: Path, live: list, fig_book: dict, docs, primary: str, known: list) -> list:
@@ -289,12 +290,14 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, primary: s
             if what and not m:
                 sys.exit(f"{path.name}: cannot read what {r['label']!r} totals")
             if what == "function":
-                item["function"] = item["name"] = m.group("name")
+                item["name"] = m.group("name")
+                item["covers"] = {"function": item["name"]}
             elif what == "category":
-                item["category"] = item["name"] = m.group("name")
+                item["name"] = m.group("name")
+                item["covers"] = {"category": item["name"]}
             elif what == "group":
                 item["name"] = m.group("name")
-                item["group"] = group_prefix(m.group("name").split()[0])
+                item["covers"] = {"prefix": group_prefix(m.group("name").split()[0])}
             else:
                 item["fund"] = primary
             members = [x for x in book["rows"] if int(x["fiscal_year"]) == fy and covers(item, x)]
@@ -312,6 +315,14 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, primary: s
                 item["issue"] = ki
             out.append(item)
     return out
+
+
+def kind_text(gov, key: str) -> str:
+    """A reader-facing phrase from the kind file's `text` (kinds/<kind>.yaml): no wording lives in this script."""
+    text = govconfig.load_kind(gov["kind"]).get("text") or {}
+    if key not in text:
+        sys.exit(f"kinds/{gov['kind']}.yaml: text.{key} is missing (build_school.py needs it)")
+    return text[key]
 
 
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
@@ -345,7 +356,7 @@ def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict |
         if exp:
             lines.append(line("expenditures", exp, -1))
         if rev and exp:
-            lines.append({"t": "surplus", "l": "Revenues minus expenditures",
+            lines.append({"t": "surplus", "l": kind_text(gov, "form_surplus_label"),
                           "v": int(parse_amount(rev["amount"])) - int(parse_amount(exp["amount"])), "calc": True})
         if end:
             lines.append(line("ending", end))
@@ -370,7 +381,7 @@ def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict |
                               "beginning": {"year": b["year"], "v": beg["v"], "doc": b["doc"], "p": beg["p"], "l": beg["l"]},
                               "difference": beg["v"] - end["v"], "calc": True})
     return {"name": gov["display"]["reserve_name"], "entity": gov["route"], "measures": [MEASURE],
-            "basis": {MEASURE: "budget form (estimated)"}, "fiscal_year": dict(gov["fiscal_year"]),
+            "basis": {MEASURE: kind_text(gov, "form_basis")}, "fiscal_year": dict(gov["fiscal_year"]),
             "entries": entries, "same_date": same_date}
 
 

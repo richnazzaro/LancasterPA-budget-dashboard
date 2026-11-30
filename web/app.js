@@ -142,14 +142,14 @@
       return true;
     };
   }
-  /* A state budget form's printed items (scripts/build_school.py) name what they total: a function's Total (`function`, the
-     lines printed under it), a revenue group's subtotal (`category`, the lines of that printed group), a 1000s group
-     (`group`, the account codes that start with its digits) or the whole side of a fund (`fund`, no subject). Each item
-     with a subject carries its printed `name`. */
-  function formMember(x) {
-    if (x.function != null) return (r) => D.bureaus[r.bureau] === x.function;
-    if (x.category != null) return (r) => D.bureaus[r.bureau] === x.category;
-    if (x.group != null) return (r) => r.code.split('-')[0].startsWith(x.group);
+  /* A state budget form's printed items (scripts/build_school.py) say what they total in `covers`, a field no City or
+     County item has: a function's Total (`function`, the lines printed under it), a revenue group's subtotal
+     (`category`, the lines of that printed group) or a 1000s group (`prefix`, the account codes that start with its
+     digits). The whole side of a fund (`fund`, no subject) has no `covers`. */
+  function formMember(c) {
+    if (c.function != null) return (r) => D.bureaus[r.bureau] === c.function;
+    if (c.category != null) return (r) => D.bureaus[r.bureau] === c.category;
+    if (c.prefix != null) return (r) => r.code.split('-')[0].startsWith(c.prefix);
     return () => false;
   }
   const isFlag = (x, k) => (x.flags ? !!x.flags[k] : (x.flag || []).includes(k));
@@ -158,7 +158,7 @@
     if (memberCache.has(id)) return memberCache.get(id);
     const x = D.printed[i], rev = x.kind === 'revenue';
     const test = x.m ? (r) => x.m.some(([f, b, lo, hi]) => r.fund === f && (b === -1 || r.bureau === b) && r.p >= lo && r.p <= hi)
-      : x.name != null ? formMember(x) : x.fund != null && x.group == null && x.department == null ? (r) => D.funds[r.fund] === x.fund : countyMember(x);
+      : x.covers != null ? formMember(x.covers) : x.fund != null && x.group == null && x.department == null ? (r) => D.funds[r.fund] === x.fund : countyMember(x);
     const set = new Set(rows(k).filter((r) => r.d === x.doc && isRevenue(r) === rev && test(r)));
     memberCache.set(id, set);
     return set;
@@ -1080,7 +1080,7 @@
      do not tie to the audited ones; a quiet note under each Budget year gives the audited figure for the same date. */
   const cbFind = (y, m) => D.reserve.entries.find((e) => e.year === y && e.measure === m);
   // The controls' stamp on a balance page: the County's budget and audited balances, or a form's own estimates.
-  const balStamp = () => (formRes() ? 'Budget estimates of the balance' : 'Budget and Actual balances');
+  const balStamp = () => (formRes() ? SENT('form_balance_stamp') : 'Budget and Actual balances');
   const cbLine = (e, t) => (e ? e.lines.find((l) => l.t === t) : null);
   const cbYears = () => [...new Set(D.reserve.entries.map((e) => e.year))].sort((a, b) => a - b);
   const cbRes = (e) => (D.reserve.sources.find((x) => x.doc === e.doc) || {}).resolution || 'the budget resolution';
@@ -1182,8 +1182,8 @@
   const formWord = (y) => `${yl(y)} ${bookWord()}`;
   function formLineLabel(l) {
     if (l.t === 'beginning') return `Balance at the start (estimated, ${longDate(l.as_of)})`;
-    if (l.t === 'revenues') return 'Revenues and other financing sources';
-    if (l.t === 'expenditures') return 'Expenditures and other financing uses';
+    if (l.t === 'revenues') return SENT('form_revenues_line');
+    if (l.t === 'expenditures') return SENT('form_expenditures_line');
     if (l.t === 'surplus') return l.v < 0 ? 'Expenditures more than revenues' : 'Revenues more than expenditures';
     if (l.t === 'ending') return `Balance at the end (estimated, ${longDate(l.as_of)})`;
     return l.l;
@@ -1208,13 +1208,13 @@
     const pairs = R.same_date.map((x) => `<tr><th scope="row">${longDate(x.as_of)}</th><td class="num">${balAmt(x.ending.v, x.ending.doc, x.ending.p)}<span class="tx-sub">${esc(formWord(x.ending.year))}: balance at the end</span></td><td class="num">${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}<span class="tx-sub">${esc(formWord(x.beginning.year))}: balance at the start</span></td><td class="num">${x.difference < 0 ? `<span class="neg nb">${money(x.difference)}</span>` : `<span class="nb">${x.difference > 0 ? '+' : ''}${money(x.difference)}</span>`} <span class="calc-tag">calculated</span></td></tr>`).join('');
     const pairNotes = R.same_date.map((x) => `<p class="draw-note">The ${esc(formWord(x.ending.year))} estimated the balance at ${longDate(x.as_of)} at ${balAmt(x.ending.v, x.ending.doc, x.ending.p)}. The ${esc(formWord(x.beginning.year))}, made a year later, estimates the same date at ${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}, ${mny(Math.abs(x.difference))} ${x.difference < 0 ? 'lower' : 'higher'}. These are two estimates of one date, made at different times: this site shows both and does not join them or correct one with the other.</p>`).join('');
     const same = R.same_date.length ? `<section class="panel" aria-labelledby="rs-t"><h2 class="total-label" id="rs-t">Two Estimates for the Same Date</h2>
-        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">The earlier form</th><th scope="col" class="num">The later form</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
+        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">${SENT('form_earlier')}</th><th scope="col" class="num">${SENT('form_later')}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
     const dates = formDates();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
       ${filtersHTML()}
-      <p class="hint" style="margin-top:0">The ${pfName()}'s balance as each year's ${esc(V('reserve_document'))} estimates it, at the start and at the end of that school year. Each year's form makes its own estimates; where two forms give a balance for the same date, both are shown side by side. ${knownLink()}</p>
+      <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Estimated Balance at Each Date</h2>
         <ul class="trend-legend" aria-hidden="true">${ents.map((x, i) => `<li><i class="sw hatched" style="--c:${PALETTE[i % PALETTE.length]}"></i>${esc(formWord(x.year))}</li>`).join('')}</ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
