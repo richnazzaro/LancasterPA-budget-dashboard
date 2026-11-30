@@ -14,7 +14,8 @@ Usage:
 Each PDF is read by the reader its book YAML (governments/<id>/books/<pdf stem>.yaml) names with layout_family
 (the READERS table below). PDFs that government.yaml names as other documents (an org chart, unit descriptions, a
 budget presentation) are skipped by --all. Two kinds of reader:
-  - per book (lineitem_columns, projection_book): steps 1-4 below, one PDF at a time;
+  - per book (lineitem_columns, projection_book, pde2028): steps 1-4 below, one PDF at a time (a pde2028 form's
+    reader reads its own Fund Balance Summary, so the fund balance step uses its result);
   - per family (xposition_rows, budget_resolution, audited_report): all of the government's books of the family at
     once, then the next family (AFTER_BOOKS): budget books read by x-position (extract_county.py) and every pair of
     them that print the same year compared line by line; budget resolutions (extract_county_resolutions.py, checked
@@ -332,10 +333,17 @@ def _audited_reports(gov, pdfs):
     return extract_county_acfr.main([], gov=gov)
 
 
+def _pde2028(pdf, cfg, gov):
+    """A state's uniform school budget form: one book at a time; the reader writes its own fund balance tables."""
+    import extract_pde2028
+    return extract_pde2028.run(pdf, gov.processed, gov=gov, cfg=cfg)
+
+
 READERS = {
     ("lineitem_columns", "word_boxes"): Reader("book", lambda pdf, cfg, gov: extract_layout.run(pdf, None, gov.processed, gov=gov)),
     ("lineitem_columns", "char_rows"): Reader("book", lambda pdf, cfg, gov: extract_budget.run(pdf, gov.processed, gov=gov, cfg=cfg)),
     ("projection_book", None): Reader("book", lambda pdf, cfg, gov: extract_projections.run(pdf, gov.processed, gov=gov, cfg=cfg)),
+    ("pde2028", None): Reader("book", _pde2028),
     ("xposition_rows", None): Reader("family", _xposition_books),
     ("budget_resolution", None): Reader("family", _resolutions),
     ("audited_report", None): Reader("family", _audited_reports),
@@ -364,6 +372,8 @@ def extract_one(pdf_path, cfg, gov):
 
 def neighbour_checks(stem, cfgs, gov):
     year = budget_year(cfgs[stem])
+    if year is None:              # a book with no proposed column (a one-figure form): no PROPOSED/ORIGINAL pair
+        return []
     by_year = {budget_year(c): s for s, c in cfgs.items()}
     li = lambda s: gov.processed / f"line_items_{s}.csv"
     results = []
@@ -414,6 +424,9 @@ def ingest(pdf_path, gov):
     rep.update(stats=stats, log=log)
     if cfg.get("kind") == "projection":   # no Fund Balance page, no neighbouring budget books
         rep["projection"] = True
+        return rep
+    if "fund_balance" in stats:           # the book's reader read its fund balance page itself
+        rep["fund_balance"], rep["fb_log"] = stats["fund_balance"], ""
         return rep
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

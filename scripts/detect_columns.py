@@ -16,6 +16,10 @@ placed by position) has no stacked column headers; its FAMILY_SIGNATURES entry c
 and `_report_pages` finds the line-item report pages and printed years from it. Pages with the family's column
 header that are not line items are listed in `notes`.
 
+A uniform state form (a FAMILY_SIGNATURES entry with `form`, e.g. pde2028) names its section in a title line on every
+page: `_form_pages` places each page by role (revenue, spending, balance, ...), reads the year span from the title and
+returns the form's one amount column; the result's `form` key carries the entity and title the form prints.
+
 Nothing here names a government or a year: the headers are read from the pages, and `FAMILY_SIGNATURES` below is the
 one table where a new family is described (engine code, once).
 
@@ -327,6 +331,57 @@ FAMILY_SIGNATURES = {
     "budget_resolution": {
         "page": r"^\s*TOTAL\s+\d{4}\s+RECEIPTS\b",
         "min_pages": 1, "max_doc_pages": 3},
+    # A state's uniform school budget form (PDE-2028, "Final General Fund Budget"): every page of the form opens with
+    # the same title line, "<start>-<end> Final General Fund Budget <section>". Everything under `form` is the form's
+    # printed grammar -- its section names, line labels and the fund balance account codes it prints -- read by
+    # `_form_pages` (detect) and scripts/extract_pde2028.py (the reader). None of it is a fact about one district.
+    "pde2028": {
+        "page": r"^\d{4}-\d{4}\s+Final\s+General\s+Fund\s+Budget\b",
+        "min_pages": 3,
+        "form": {
+            # the title line; the section name follows it on the same line or, when the text layer splits the line,
+            # on the line just above or below it
+            "title": r"^(?P<title>(?P<start>\d{4})-(?P<end>\d{4})\s+Final\s+General\s+Fund\s+Budget)\b",
+            # page role -> the printed section name after the title (the pages the reader needs)
+            "sections": {
+                "revenue_summary": r"^Estimated\s+Revenues\s+and\s+Other\s+Financing\s+Sources:\s+Budget\s+Summary$",
+                "revenue": r"^Estimated\s+Revenues\s+and\s+Other\s+Financing\s+Sources:\s+Detail$",
+                "spending_summary": r"^Estimated\s+Expenditures\s+and\s+Other\s+Financing\s+Uses:\s+Budget\s+Summary$",
+                "spending": r"^Estimated\s+Expenditures\s+and\s+Other\s+Financing\s+Uses:\s+Detail$",
+                "balance": r"^Fund\s+Balance\s+Summary\b",
+            },
+            "copy_start": "revenue_summary",   # a printing of the form starts its money pages here; a file may hold two
+            "printed": r"^Printed\s+(\d{1,2})/(\d{1,2})/(\d{4})\b",   # the print stamp: the latest printing is read
+            "entity": r"^LEA\s*:\s*\d+\s+(?P<name>\S.*?)\s*$",        # the district as the form names it
+            "kind": "school_district",
+            "figure": "budget",                # the form's one amount column: the budget year
+            "year": "end",                     # a July-June year is stored as its ending year (PLAN.md D1)
+            # lines that are page furniture, never data (header, print stamp, column heading, page number)
+            "skip": [r"^LEA\s*:", r"^Printed\b", r"^P+a+g+e+\s+\d+$",
+                     r"^(?:ITEM\s+|Description\s+|Account\s+Description\s+)?Amounts?$"],
+            "code": r"^(?P<code>\d{3,4})\s+(?P<name>\S.*?)$",    # a printed account code and its name
+            "group_digits": 1,                 # a 4-digit code's 1000s group: 6111 -> 6000, 1100 -> 1000
+            "object_digits": 3,                # an expenditure object code (100 Salaries, 200 Benefits, ...)
+            "function_digits": 4,              # an expenditure function code (1100 Regular Programs, ...)
+            "labels": {                        # printed total lines, matched case-insensitively
+                "revenue_total": r"^Total\s+Estimated\s+Revenues\s+And\s+Other\s+(?:Financing\s+)?Sources$",
+                "available_total": r"^Total\s+Estimated\s+Fund\s+Balance,\s+Revenues\b",
+                "beginning_total": r"^Total\s+Estimated\s+Beginning\b",
+                "spending_total": r"^(?:Total\s+Estimated\s+Expenditures\s+and\s+Other\s+Financing\s+Uses"
+                                  r"|TOTAL\s+EXPENDITURES)$",
+                "ending_balance": r"^Total\s+Ending\s+Fund\s+Balance\b",
+                "ending_total": r"^Total\s+Estimated\s+Ending\b",
+                "subtotal": r"^Total\s+(?P<name>\S.*?)$",
+            },
+            # Fund balance account codes as the form prints them, and which ones each printed total adds up
+            "balance": {
+                "components": ["0810", "0820", "0830", "0840", "0850"],
+                "reserve": "5900",
+                "beginning_total": ["0830", "0840", "0850"],     # 'Total Estimated Beginning Unreserved ...'
+                "ending_balance": ["0830", "0840", "0850"],      # 'Total Ending Fund Balance - Committed, ...'
+                "ending_total": ["0810", "0820", "0830", "0840", "0850", "5900"],
+            },
+        }},
 }
 LINEITEM_FAMILY = "lineitem_columns"
 LINEITEM_MIN_PAGES = 3          # header pages (with understood columns) that make a line-item book
@@ -483,6 +538,122 @@ def _report_pages(page_texts, spec):
     return {"pages": pages, "years": years, "layout": layout, "groups": groups, "notes": notes}
 
 
+# --------------------------------------------------------------------------
+# Pages of a uniform state form (its signature's `form` entry): every page names its section in a title line
+# --------------------------------------------------------------------------
+
+FORM_TITLE_LINES = 3            # the form's title line is among a page's first lines
+
+
+def _form_lines(text, form):
+    """A page's lines without the form's page furniture (header, print stamp, column heading, page number)."""
+    skip = [re.compile(p, re.I) for p in form["skip"]]
+    return [ln for ln in (s.strip() for s in text.splitlines()) if ln and not any(rx.search(ln) for rx in skip)]
+
+
+def _form_pages(page_texts, form):
+    """The pages of a uniform form, by role, from the section name each page prints after the form's title.
+
+    A file can hold the form more than once (a printing for public inspection and the final one): each printing
+    starts its money pages at the `copy_start` role. The printing with the latest print stamp is placed; every other
+    one is listed in the notes, with whether its money pages read the same.
+
+    Returns {pages, years, layout, title, entity, start, end, copies, notes}: `pages` {role: page ranges}, `years`
+    the stored year (the ending year of the printed `<start>-<end>`, or the start year when the form says so), and
+    `layout` the form's one amount column in detect's layout shape."""
+    title_rx = re.compile(form["title"], re.I)
+    roles = {r: re.compile(p, re.I) for r, p in form["sections"].items()}
+    printed_rx = re.compile(form["printed"], re.I)
+    entity_rx = re.compile(form["entity"], re.I)
+    info, notes = {}, []
+    for p in sorted(page_texts):
+        lines = [ln.strip() for ln in page_texts[p].splitlines() if ln.strip()]
+        head = lines[:FORM_TITLE_LINES]
+        at = next((i for i, ln in enumerate(head) if title_rx.match(ln)), None)
+        if at is None:
+            continue
+        m = title_rx.match(head[at])
+        section = head[at][m.end():].strip()
+        if not section:          # the title and its section name were read as two lines
+            near = [head[i] for i in (at - 1, at + 1) if 0 <= i < len(head)]
+            section = next((s for s in near if any(rx.search(s) for rx in roles.values())), near[0] if near else "")
+        stamps = [tuple(int(x) for x in s.groups()) for ln in lines if (s := printed_rx.match(ln))]
+        names = [e["name"] for ln in lines if (e := entity_rx.match(ln))]
+        info[p] = {"role": next((r for r, rx in roles.items() if rx.search(section)), None),
+                   "title": re.sub(r"\s+", " ", m["title"]), "start": int(m["start"]), "end": int(m["end"]),
+                   "printed": max(((y, mo, d) for mo, d, y in stamps), default=None), "entity": names}
+    copies = []
+    for p in sorted(info):
+        starts = info[p]["role"] == form["copy_start"]
+        if not copies or (starts and any(info[q]["role"] == form["copy_start"] for q in copies[-1])):
+            copies.append([p])
+        else:
+            copies[-1].append(p)
+    out = {"pages": {}, "years": None, "layout": None, "title": None, "entity": None, "start": None, "end": None,
+           "copies": [], "notes": notes}
+    if not copies:
+        notes.append("no page prints the form's title line; pages not placed")
+        return out
+
+    def role_pages(copy):
+        return {r: [p for p in copy if info[p]["role"] == r] for r in roles}
+
+    def stamp(copy):
+        return max((info[p]["printed"] for p in copy if info[p]["role"] and info[p]["printed"]), default=(0, 0, 0))
+
+    chosen = max(range(len(copies)), key=lambda i: (stamp(copies[i]), i))
+    pick = role_pages(copies[chosen])
+    for role, pages in pick.items():
+        if pages:
+            out["pages"][role] = page_ranges(pages)
+        else:
+            notes.append(f"form section {role!r} ({form['sections'][role]}) not found on any page")
+    for i, copy in enumerate(copies):
+        rp = role_pages(copy)
+        printed = stamp(copy)
+        out["copies"].append({"pages": page_ranges(copy), "printed": "%d-%02d-%02d" % printed if printed[0] else None,
+                              "placed": i == chosen})
+        if i == chosen:
+            continue
+        same = [r for r in roles if len(rp[r]) == len(pick[r]) and rp[r]
+                and all(_form_lines(page_texts[a], form) == _form_lines(page_texts[b], form)
+                        for a, b in zip(rp[r], pick[r]))]
+        differ = [r for r in roles if r not in same and (rp[r] or pick[r])]
+        notes.append(f"the form is printed more than once: pages {page_ranges(copy)} are another printing "
+                     f"(stamp {out['copies'][-1]['printed']}); the latest printing, pages "
+                     f"{page_ranges(copies[chosen])}, is placed. Its money pages read the same for "
+                     f"{', '.join(same) or 'no section'}"
+                     + (f"; DIFFERENT for {', '.join(differ)}: choose the printing to read" if differ else ""))
+    first = info[min(p for ps in pick.values() for p in ps)] if any(pick.values()) else info[copies[chosen][0]]
+    out.update(title=first["title"], start=first["start"], end=first["end"])
+    spans = {(info[p]["start"], info[p]["end"]) for p in copies[chosen]}
+    if len(spans) > 1:
+        notes.append(f"the title prints more than one year span: {sorted(spans)}; the first money page's is used")
+    if first["end"] != first["start"] + 1:
+        notes.append(f"the title prints {first['start']}-{first['end']}, not one fiscal year; check the book year")
+    names = Counter(n for p in copies[chosen] for n in info[p]["entity"])
+    if names:
+        out["entity"] = names.most_common(1)[0][0]
+        if len(names) > 1:
+            notes.append(f"the pages name more than one entity: {dict(names)}; the most common is used")
+    else:
+        notes.append("no page names the entity; entity not set")
+    year = first["end"] if form.get("year", "end") == "end" else first["start"]
+    out["years"] = [year]
+    placed = sorted(p for ps in pick.values() for p in ps)
+    if placed:
+        out["layout"] = {"name": "layout_1",
+                         "columns": [{"text": form["figure"].upper(), "header": "", "fiscal_year": year,
+                                      "figure": form["figure"]}],
+                         "header_last_line": "", "pages_seen": len(placed), "example_page": placed[0],
+                         "pages": page_ranges(placed), "continuation_pages": []}
+    return out
+
+
+COLUMN_FAMILIES = {LINEITEM_FAMILY} | {f for f, s in FAMILY_SIGNATURES.items() if "form" in s}
+# The families whose printed columns (year + figure) detection places: stacked headers, or a form's one column.
+
+
 def _staffing_like(text):
     """A page that is part of a staffing schedule though it has no STAFFING title (a continuation page, or one that
     holds only the closing 'TOTAL ... EMPLOYEES' rows). The same test extract_layout.extract() applies."""
@@ -564,7 +735,9 @@ def detect_columns(pdf_path, source="text", gov=None):
     taken = set(line_pages) | {p for ps in pages_of.values() for p in ps} | set(continued)
     staffing_pages = _with_continuations(staffing_pages, page_texts, taken)
     years = None
+    form_result = None
     spec = FAMILY_SIGNATURES.get(family or "", {}).get("line_items")
+    form = FAMILY_SIGNATURES.get(family or "", {}).get("form")
     if spec:
         # A family read by x-position: its line-item report pages and printed years come from its signature's
         # `line_items` entry, not from stacked column headers (it has none of those).
@@ -574,6 +747,13 @@ def detect_columns(pdf_path, source="text", gov=None):
         out_layouts = [rep["layout"]] if rep["layout"] else []
         if not line_pages:
             notes.append(f"{family}: no page matches the line-item report of the family signature; pages not placed")
+    elif form:
+        # A uniform form: every page names its section, so the pages are placed by role (revenue, spending, ...)
+        # and its one amount column (the budget year) comes from the title's printed year span.
+        form_result = _form_pages(page_texts, form)
+        line_pages, years = [], form_result["years"]
+        notes.extend(form_result["notes"])
+        out_layouts = [form_result["layout"]] if form_result["layout"] else []
     elif family and family != LINEITEM_FAMILY:
         notes.append(f"{family}: this module places the printed columns of lineitem_columns books only; "
                      f"the columns of a {family} book are not read here")
@@ -583,6 +763,8 @@ def detect_columns(pdf_path, source="text", gov=None):
     pages = {}
     if line_pages:
         pages["line_items"] = page_ranges(line_pages)
+    if form_result:
+        pages.update(form_result["pages"])
     if staffing_pages:
         pages["staffing"] = page_ranges(staffing_pages)
     return {
@@ -592,6 +774,8 @@ def detect_columns(pdf_path, source="text", gov=None):
         "layouts": out_layouts, "pages": pages, "years": years,
         "staffing": {"row": staff_row, "pages": page_ranges(staffing_pages)} if staffing_pages else None,
         "unplaced": unplaced, "notes": notes,
+        "form": ({k: form_result[k] for k in ("title", "entity", "start", "end", "copies")}
+                 | {"kind": (form or {}).get("kind")} if form_result else None),
     }
 
 

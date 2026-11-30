@@ -1,0 +1,16 @@
+source_doc,source_page,scenario,fiscal_year,as_of_date,line_type,label,amount,basis,note,role
+2026-27 gfb manheim township sd.pdf,5,budget,2027,2026-06-30,beginning_component,0810 Nonspendable Fund Balance,50000,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,2026-06-30,beginning_component,0830 Committed Fund Balance,11040000,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,2026-06-30,beginning_component,0840 Assigned Fund Balance,7500,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,2026-06-30,beginning_component,0850 Unassigned Fund Balance,10584483,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,2026-06-30,beginning_balance,Total Estimated Beginning Unreserved Fund Balance Available for Appropriation and Reserves Scheduled For Liquidation,21631983,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,,revenues,Total Estimated Revenues And Other Financing Sources,137579596,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,5,budget,2027,,available,"Total Estimated Fund Balance, Revenues, and Other Financing Sources Available for Appropriation",159211579,budget,,revenue_summary
+2026-27 gfb manheim township sd.pdf,13,budget,2027,,expenditures,Total Estimated Expenditures and Other Financing Uses,138528643,budget,,spending_summary
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_component,0810 Nonspendable Fund Balance,50000,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_component,0830 Committed Fund Balance,9590645,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_component,0840 Assigned Fund Balance,10000,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_component,0850 Unassigned Fund Balance,11082291,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_balance,"Total Ending Fund Balance - Committed, Assigned, and Unassigned",20682936,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,budgetary_reserve,5900 Budgetary Reserve,400000,budget,,balance
+2026-27 gfb manheim township sd.pdf,26,budget,2027,2027-06-30,ending_total,"Total Estimated Ending Committed, Assigned, and Unassigned Fund Balance and Budgetary Reserve",21132936,budget,,balance

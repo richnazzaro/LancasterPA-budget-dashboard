@@ -1,0 +1,42 @@
+# 2026-27 gfb manheim township sd.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: 'Checked against the PDF (pdfplumber text, 2026-11-29): entity, the 2026-2027 title (book_year 2027,
+  one Budget column), revenue summary p5, revenue detail pp6-7, expenditure summary p13, expenditure detail
+  pp14-17 and Fund Balance Summary p26 are as printed.'
+_review_notes:
+- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+source_doc: 2026-27 gfb manheim township sd.pdf
+layout_family: pde2028
+kind: budget
+entity: Manheim Township SD
+title: 2026-2027 Final General Fund Budget
+source: text
+book_year: 2027
+years:
+- 2027
+line_items:
+  columns:
+  - fiscal_year: 2027
+    figure: budget
+pages:
+  revenue_summary:
+  - 5
+  revenue:
+  - - 6
+    - 7
+  spending_summary:
+  - 13
+  spending:
+  - - 14
+    - 17
+  balance:
+  - 26
+_form:
+  kind: school_district
+  printings:
+  - pages:
+    - - 4
+      - 26
+    printed: '2026-07-01'
+    placed: true

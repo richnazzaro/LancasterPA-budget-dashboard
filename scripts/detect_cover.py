@@ -11,7 +11,9 @@ Loaded by `budget.py detect`. For one PDF it:
      reading, source, _generated, _review_notes, funds and department maps copied from the newest reviewed book via
      ingest._newest_layout_config), plus entity, title, kind, pages and what it found on the cover. A book of a family
      read by x-position (its FAMILY_SIGNATURES entry has `line_items`) gets the keys that family's reviewed books carry
-     instead: entity, book_year, years, pages and, when scanned, ocr (`draft_report_book`); steps 3 and 5 do not apply;
+     instead: entity, book_year, years, pages and, when scanned, ocr (`draft_report_book`); steps 3 and 5 do not apply.
+     A uniform form (its entry has `form`, e.g. pde2028) gets the entity and title the form prints, book_year, years,
+     its one column (year + figure) and the page of each section (`draft_form_book`); steps 3 and 5 do not apply;
   5. appends each account code that the government's mapping files cannot place to review/review_queue.csv, as a
      status: review row (mapping CSVs keep their headers).
 
@@ -123,15 +125,16 @@ def read_cover(cover_lines):
             m = RE_GOV.search(s)
             if m:
                 name = _title_case(m.group(2))
-                pa = f", PA" if m.group(3) else ""
-                out["government"] = {"kind": KIND_WORDS[m.group(1).lower()], "name": f"{m.group(1).title()} of {name}{pa}"}
+                state = f", {m.group(3)}" if m.group(3) else ""        # the state suffix as the cover prints it
+                out["government"] = {"kind": KIND_WORDS[m.group(1).lower()],
+                                     "name": f"{m.group(1).title()} of {name}{state}"}
                 out["government_evidence"] = f"page {page}: {s!r}"
             else:
                 m = RE_SCHOOL.search(s) or RE_SCHOOL_OF.search(s)
                 if m:
-                    pa = ", PA" if m.group(2) else ""
+                    state = f", {m.group(2)}" if m.group(2) else ""
                     out["government"] = {"kind": "school_district",
-                                         "name": f"{_title_case(m.group(1))} School District{pa}"}
+                                         "name": f"{_title_case(m.group(1))} School District{state}"}
                     out["government_evidence"] = f"page {page}: {s!r}"
         for pattern, weight in RE_BUDGET_YEAR:
             for y in pattern.findall(s):
@@ -381,6 +384,49 @@ def draft_report_book(pdf_path, source, result, cover):
     return cfg
 
 
+def draft_form_book(pdf_path, source, result):
+    """The book YAML (status: draft) for a uniform form (its signature has a `form` entry): the entity and title as
+    the form prints them, the stored year, the one amount column (year + figure) and the page of every section the
+    family's reader needs. No fund or department map: the form's codes are its own (function, object, revenue
+    source); the reader takes the fund from the government's mapping/funds.csv."""
+    notes = list(result["notes"])
+    form = result["form"] or {}
+    family = result["layout_family"]
+    cfg = {
+        "status": "draft",
+        "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the form's page titles. REVIEW "
+                       f"BEFORE TRUSTING: check the entity, the book year and figure, and each section's pages "
+                       f"against the PDF. Set status: reviewed once checked."),
+        "_review_notes": notes,
+        "source_doc": Path(pdf_path).name,
+        "layout_family": family,
+        "kind": "budget",
+    }
+    if form.get("entity"):
+        cfg["entity"] = form["entity"]
+    if form.get("title"):
+        cfg["title"] = form["title"]
+    cfg["source"] = source
+    years = result.get("years") or []
+    if years:
+        cfg["book_year"] = years[0]
+        cfg["years"] = list(years)
+        figure = result["layouts"][0]["columns"][0]["figure"] if result["layouts"] else None
+        if figure:
+            cfg["line_items"] = {"columns": [{"fiscal_year": years[0], "figure": figure}]}
+        if form.get("start") and form.get("end"):
+            notes.append(f"the title prints {form['start']}-{form['end']}; stored as book_year {years[0]} (a "
+                         f"July-June year is stored as its ending year, PLAN.md D1)")
+    else:
+        notes.append("no year span on the form's title; book_year and years not set")
+    if result["pages"]:
+        cfg["pages"] = result["pages"]
+    if source == "ocr":
+        cfg["ocr"] = {"dpi": 300, "fallback_rotate": 90}
+    cfg["_form"] = {"kind": form.get("kind"), "printings": form.get("copies") or []}
+    return cfg
+
+
 def append_queue(queue_path, source_doc, unplaced, pattern_note):
     """Append one status: review row per unplaced code not already listed for this document. Returns rows added."""
     queue_path = Path(queue_path)
@@ -445,6 +491,19 @@ def _run_report_book(pdf_path, source, gov, result, out_dir):
             "queue_rows_added": 0, "notes": cfg["_review_notes"]}
 
 
+def _run_form_book(pdf_path, source, gov, result, out_dir):
+    """A uniform form: the draft carries the form's entity, year, figure and section pages. Its codes are the form's
+    own chart of accounts, so no account-code pattern is derived and no review-queue row is added."""
+    if not result["pages"]:
+        return {"book": None, "reason": "no page of the form was placed; no draft written", "notes": result["notes"]}
+    cfg = draft_form_book(pdf_path, source, result)
+    out_path, check = _write_draft(pdf_path, gov, cfg, out_dir)
+    return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": cfg["kind"],
+            "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg.get("book_year"),
+            "layouts": len(result["layouts"]), "account_codes": None, "unplaced": 0, "queue": None,
+            "queue_rows_added": 0, "notes": cfg["_review_notes"]}
+
+
 def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     """Detect one PDF: writes the draft book and the queue rows, returns a summary dict (for budget.py detect)."""
     pdf_path = Path(pdf_path)
@@ -455,6 +514,8 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     result = dc.detect_columns(pdf_path, source, gov)
     if dc.FAMILY_SIGNATURES.get(result["layout_family"] or "", {}).get("line_items"):
         return _run_report_book(pdf_path, source, gov, result, out_dir)
+    if dc.FAMILY_SIGNATURES.get(result["layout_family"] or "", {}).get("form"):
+        return _run_form_book(pdf_path, source, gov, result, out_dir)
     if not result["layouts"]:
         return {"book": None, "reason": "no line-item column headers found; no draft written",
                 "notes": result["notes"]}

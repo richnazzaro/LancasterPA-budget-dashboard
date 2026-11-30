@@ -231,7 +231,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `amount_columns[].figure` | one of: `actual`, `adopted`, `amended`, `actual_ytd`, `projected`, `projected_revised`, `proposed`, `proposed_revised`, `projection`, `budget` | no | What kind of figure the column prints (the new name for doc_type; give one of the two). | `proposed_revised` |
 | `kind` | one of: `budget`, `projection` | no | projection = a multi-year projections book, not a budget book (no budget year, staffing or fund balance). Default budget. | `projection` |
 | `budget_year` | whole number | no | The budget year the book proposes or adopts. | `2027` |
-| `book_year` | whole number | no | The budget year of the book (County books). | `2026` |
+| `book_year` | whole number | no | The budget year of the book (County books, pde2028 forms). A July-June year is stored as the year it ends in: a 2026-2027 form has book_year 2027. | `2026` |
 | `fiscal_year` | whole number | no | The year an audited report covers. | `2025` |
 | `years` | list of whole number | no | Every year the book prints figures for. | `[2025, 2026]` |
 | `entity` | text | no | The government's name as recorded for the book (today's County files). | `County of Lancaster, PA` |
@@ -252,7 +252,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `copies` | list | no | Other documents that reprint the same page. |  |
 | `copies[].source_doc` | text | yes | The other PDF. | `County-2025-Budget-Book.pdf` |
 | `copies[].page` | whole number | yes | The page in it. | `3` |
-| `pages` | map of name → list of whole number or list | no | Page ranges by role (for example line_items, staffing, fund_balance, summary), each a list of single pages or [first, last] pairs. New in the portable layout; today these live in the extractors or in the layout prose. | `{"line_items": [[9, 28], [114, 123]], "fund_balance": [35]}` |
+| `pages` | map of name → list of whole number or list | no | Page ranges by role (for example line_items, staffing, fund_balance, summary), each a list of single pages or [first, last] pairs. New in the portable layout; today these live in the extractors or in the layout prose. A pde2028 form uses one role per section its reader reads: revenue_summary (Estimated Revenues and Other Financing Sources: Budget Summary), revenue (... : Detail), spending_summary (Estimated Expenditures and Other Financing Uses: Budget Summary), spending (... : Detail) and balance (Fund Balance Summary); detect places them from each page's printed title. | `{"line_items": [[9, 28], [114, 123]], "fund_balance": [35]}` |
 | `page_order` | list of list | no | Pages bound in the wrong order: each [a, b] pair is read in swapped order. | `[[111, 112]]` |
 | `ocr` | group of fields | no | Settings for reading scanned pages. |  |
 | `ocr.dpi` | whole number | no | Resolution the pages are rendered at before OCR. | `300` |
@@ -456,7 +456,7 @@ Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments
 
 Every fund of one government, with its role and a plain description. Code is the org-code prefix the book uses for the fund (empty for the tax-funded main fund). Roles: primary = the fund the site opens on and the pages treat as the tax-funded one; enterprise = a self-supporting utility; special = a small fund with its own revenue; capital = a capital-projects fund; reserve = a savings fund shown last in a list. printed_names are the words a printed roll-up label uses for the fund (semicolon-separated, lower case), so a printed total can be matched to its fund.
 
-Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`, `governments/replay-city/mapping/funds.csv`.
+Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`, `governments/replay-city/mapping/funds.csv`, `governments/replay-school/mapping/funds.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -500,7 +500,7 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 
 Reviewed errors and oddities in the source PDFs (a printed total that does not add up, a missing page). A failed check is accepted only when a row here explains it. The site lists these notes on its About panel.
 
-Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`, `governments/replay-city/notes/known_issues.csv`.
+Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`, `governments/replay-city/notes/known_issues.csv`, `governments/replay-school/notes/known_issues.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
