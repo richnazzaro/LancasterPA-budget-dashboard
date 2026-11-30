@@ -40,6 +40,7 @@ jobs:
           python scripts/build_dataset.py --all
           python scripts/check_dataset.py --all
           python scripts/check_vocabulary.py
+          python scripts/check_review.py --all
       - name: Assemble site
         # web/pdfs is a symlink to governments/lancaster-city/sources, which holds a "county" symlink to
         # governments/lancaster-county/sources (published as pdfs/county/); -L copies the PDFs themselves.
