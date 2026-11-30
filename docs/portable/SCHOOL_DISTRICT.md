@@ -191,10 +191,84 @@ fiscal_year,figure,fund,department,unit,account_code,account_name,category,amoun
 Decide, and write into the template's empty files:
 
 - `mapping/units.csv`: group the functions into departments (and programs under them), if you want the site grouped differently from the form's functions.
-- `mapping/income_rules.csv`: which revenue codes are not "money coming in" (the form's 9000 group, Other Financing Sources, is the first candidate; see the gaps list).
+- `mapping/income_rules.csv`: which revenue lines are not money coming in. See [Writing income_rules.csv](#writing-income_rulescsv) below.
 - `mapping/income_sources.csv`: names for the revenue sources the site shows.
 
 `parse` does not read these (it ran on the empty files), and no build reads them for this family yet. Write them during the pilot, with the build work, and cite the form line for each rule in `evidence`.
+
+#### Writing income_rules.csv
+
+The site's Income figures count only **money coming in from outside**: taxes, state and federal money, tuition, interest, donations. Some lines in the form's revenue section are not that. They are the district moving its own money around, and counting them would make income look bigger than it is. `income_rules.csv` lists those lines, one row each. **A line with no row is counted as income**, so you only write rows for exceptions.
+
+**Do this after step 8 (`parse`)**, because you need the parsed `data/income.csv` to see the lines. Find the lines to decide on with this command (one line; change `lancaster-sd` to your id):
+
+```bash
+grep -E 'ransfer|llocation|ndirect|und [Bb]alance|Financing' governments/lancaster-sd/data/income.csv
+```
+
+It prints every revenue line in the form's 9000 group ("Other Financing Sources"), plus any line whose name contains a word the site's check treats as suspicious (transfer, allocation, indirect, fund balance). For the School District of Lancaster's 2026-27 form it prints these four (columns: year, figure, fund, -, -, **code**, **name**, group, **amount**, PDF, **page**):
+
+```
+2027,budget,General Fund,,,7340,State Property Tax Reduction Allocation,7000 Revenue from State Sources,8723338,2026-27 gfb lancaster sd.pdf,6
+2027,budget,General Fund,,,9200,"Proceeds from Extended Term Financing, Leases, and Other Right-to-Use Arrangements",9000 Other Financing Sources,3000000,2026-27 gfb lancaster sd.pdf,7
+2027,budget,General Fund,,,9350,Enterprise Fund Transfers,9000 Other Financing Sources,250000,2026-27 gfb lancaster sd.pdf,7
+2027,budget,General Fund,,,9800,Intrafund Transfers In,9000 Other Financing Sources,16000000,2026-27 gfb lancaster sd.pdf,7
+```
+
+**For each line, decide what it is.** The state's [Chart of Accounts](https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/grants-and-funding/school-finances/comptrollers-office/chart%20of%20accounts%202026-2027.pdf) defines every code; search it for the four digits. Then pick a `class`:
+
+| `class` | Means | Effect on the site |
+|---|---|---|
+| `transfer` | Money moved in from another of the district's own funds, or between programs inside the same fund | Left out of income everywhere |
+| `charge` | A charge one of the district's funds pays another for services | Kept in the receiving fund's income, labelled, left out of the All funds total |
+| `draw` | Money taken from savings (fund balance) to balance the budget | Left out of income. The state form has no such revenue line (its savings are on the Fund Balance Summary page), so you shouldn't need it |
+| `income` | The name looks like one of the above, but it really is outside money | Counted as income. The row records that you checked it, so the check stops flagging it |
+
+**The row's five columns:**
+
+| Column | What to write | Example |
+|---|---|---|
+| `code` | The four-digit code, exactly as in `income.csv` | `9800` |
+| `fund` | Leave empty. The form has only the General Fund | |
+| `class` | One of the four above | `transfer` |
+| `lines` | The line's name as printed | `Intrafund Transfers In` |
+| `evidence` | Why, with the form page and the Chart of Accounts' own words. Put it in double quotes if it contains a comma | see below |
+
+**Worked examples, using the four Lancaster lines above:**
+
+1. **9800 Intrafund Transfers In ($16,000,000, p7) → `transfer`.** The Chart of Accounts says: "Proceeds received from one program or activity from another program or activity within the same fund ... reported here as a transfer in, NOT as revenues". It is the district's own money moving inside the General Fund.
+2. **9350 Enterprise Fund Transfers ($250,000, p7) → `transfer`.** "Fund transfers from an Enterprise Fund" (sub-code 9351 is the Food Service Fund). It is money from another of the district's own funds.
+3. **7340 State Property Tax Reduction Allocation ($8,723,338, p6) → `income`.** The word "Allocation" makes the check flag it, but it is real state money: "Revenue received from the Commonwealth of PA designated for school district property tax reduction" (Act 1 of 2006). The row marks it as checked.
+4. **9200 Proceeds from Extended Term Financing ($3,000,000, p7) → your decision.** This is borrowed money (loans and leases). It isn't a transfer, and it isn't taxes, grants or fees either. None of the four classes says "borrowed". Either write no row, so it is counted as income for now, or ask for a `borrowing` class to be added to the engine first. Record the choice in [section 4](#4-decisions-you-make-in-the-pilot) either way.
+
+The finished file for those decisions (9200 left out until you decide):
+
+```
+code,fund,class,lines,evidence
+9800,,transfer,Intrafund Transfers In,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: proceeds from another program within the same fund, reported as a transfer in, NOT as revenues."
+9350,,transfer,Enterprise Fund Transfers,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: fund transfers from an Enterprise Fund (9351 Food Service Fund)."
+7340,,income,State Property Tax Reduction Allocation,"Form p6, 7000 Revenue from State Sources. Chart of Accounts 2026-27: revenue from the Commonwealth designated for property tax reduction (Act 1 of 2006). Outside money; ""Allocation"" is only in the name."
+```
+
+Other lines you may meet in another district's or year's form:
+
+| Code and name | Usual decision | Why |
+|---|---|---|
+| 9100 Sale of Bonds / Notes | your decision, as for 9200 | borrowed money |
+| 9300 Interfund Transfers In (and other 93xx) | `transfer` | from another of the district's funds |
+| 9400 Sale of or Compensation for Loss of Fixed Assets | no row (income) | money from outside, for property sold or insured losses |
+| 9900 Other Financing Sources Not Listed Elsewhere | look it up in the district's own budget book; usually no row | the form gives no detail |
+| 6970 Services Provided Other Funds | `charge` | one of the district's funds paying another for services such as printing (rare in the General Fund) |
+
+Use the Chart of Accounts for the year of the form: codes and wording change a little each year.
+
+**Check the file** after saving it (the venv must be on):
+
+```bash
+python scripts/validate_config.py
+```
+
+It should end `OK: ... files valid`. A typo in `class`, a missing column or a code with letters is reported with the file and row. Remember that, for now, nothing else reads the file: the rules take effect when the School District build exists (see the gaps in [section 3](#3-taking-it-to-the-site)). Until then, writing them records your decisions with their evidence.
 
 ### Step 8. `parse`
 
