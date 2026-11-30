@@ -778,6 +778,123 @@
     "unit": "Department",
     "unit_plural": "Departments"
    }
+  },
+  "lancaster-sd": {
+   "about": {
+    "layout": {
+     "after": [],
+     "columns": [
+      [
+       "sources"
+      ]
+     ]
+    },
+    "text": {
+     "sources": "Facts and figures from General Fund Budget data posted on the Department of Education website"
+    }
+   },
+   "data_path": "data/lancaster-sd/",
+   "description": "School District of Lancaster, PA budget by function and object, from the district's state budget forms (PDE-2028).",
+   "doc_folders": {},
+   "explain_figures": [
+    "budget"
+   ],
+   "features": {
+    "actuals": false,
+    "budget_calendar": false,
+    "context_facts": false,
+    "income_sources": true,
+    "projections": false,
+    "reserve": true,
+    "staffing": false,
+    "tax_estimate": false,
+    "tax_limit": false,
+    "unit_descriptions": false
+   },
+   "figure_labels": {
+    "actual": "Actual",
+    "budget": "Budget"
+   },
+   "figures": {
+    "budget": {
+     "label": "Budget",
+     "status": "Budget"
+    }
+   },
+   "files": [
+    "changes"
+   ],
+   "fiscal_year": {
+    "label": "{start}–{end_short}",
+    "start_month": 7
+   },
+   "footer": "An independent project that uses the School District of Lancaster's published state budget forms.",
+   "fund_names": [],
+   "funds": [
+    {
+     "about": "Placeholder",
+     "name": "General Fund",
+     "paid_by": "Local property and Earned Income taxes and state and federal payments",
+     "paid_short": "Mostly taxes",
+     "role": "primary"
+    }
+   ],
+   "id": "lancaster-sd",
+   "kind": "school_district",
+   "kind_name": "School District",
+   "label": "School",
+   "lazy_files": [],
+   "name": "School District of Lancaster",
+   "pdf_path": "pdfs/lancaster-sd/",
+   "possessive": "the School District of Lancaster's",
+   "primary_fund": "General Fund",
+   "reserve_name": "Fund Balance",
+   "route": "school",
+   "short": "the School District",
+   "tagline": "This is an independent project, not associated with the School District of Lancaster.",
+   "terms": null,
+   "text": {
+    "all_departments": "All functions",
+    "department_figure_word": "Spending",
+    "department_label": "Function",
+    "departments_note": "Spending as the budget form groups it, by function. Select a function to see its line items, or the arrow beside it to see it year by year.",
+    "departments_title": "Spending by Function",
+    "figures_note": "Every figure on the District pages is one of these.",
+    "form_balance_hint": "The {fund}'s balance as each year's {document} estimates it, at the start and at the end of that school year. Each year's form makes its own estimates; where two forms give a balance for the same date, both are shown side by side.",
+    "form_balance_stamp": "Budget estimates of the balance",
+    "form_basis": "budget form (estimated)",
+    "form_earlier": "The earlier form",
+    "form_expenditures_line": "Expenditures and other financing uses",
+    "form_later": "The later form",
+    "form_revenues_line": "Revenues and other financing sources",
+    "form_surplus_label": "Revenues minus expenditures",
+    "income_sources_note": "Sources are the revenue groups the budget form prints.",
+    "jump_label": "Jump to a function or line item",
+    "jump_placeholder": "Jump to a function or line",
+    "units_note": "Programs as the budget form prints them. Select one to see its line items.",
+    "units_title": "Spending by Program",
+    "years_note": "Each year shows the District's budget for that school year."
+   },
+   "vocabulary": {
+    "budget_document": "budget form",
+    "category": "Object",
+    "department": "Function",
+    "department_plural": "Functions",
+    "division_suffix": "",
+    "executive": "Superintendent",
+    "governing_body": "School Board",
+    "levels": [
+     "Function",
+     "Program",
+     "Line item"
+    ],
+    "line_item": "Line item",
+    "reserve_document": "Fund Balance Summary",
+    "self_possessive": "the District's",
+    "self_reference": "the District",
+    "unit": "Program",
+    "unit_plural": "Programs"
+   }
   }
  },
  "site": {
@@ -786,7 +903,8 @@
   "description": "County and City of Lancaster budget information, straight from their published materials.",
   "governments": [
    "lancaster-city",
-   "lancaster-county"
+   "lancaster-county",
+   "lancaster-sd"
   ],
   "repository": "https://github.com/richnazzaro/LancasterPA-budget-dashboard",
   "tax_estimate": {

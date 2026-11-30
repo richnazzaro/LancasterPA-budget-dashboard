@@ -1,0 +1,11 @@
+source_doc,source_page,scenario,fiscal_year,as_of_date,line_type,label,amount,basis,note,role
+2026-27 gfb lancaster sd.pdf,5,budget,2027,2026-06-30,beginning_component,0810 Nonspendable Fund Balance,213979,budget,,revenue_summary
+2026-27 gfb lancaster sd.pdf,5,budget,2027,2026-06-30,beginning_component,0850 Unassigned Fund Balance,-8407459,budget,,revenue_summary
+2026-27 gfb lancaster sd.pdf,5,budget,2027,2026-06-30,beginning_balance,Total Estimated Beginning Unreserved Fund Balance Available for Appropriation and Reserves Scheduled For Liquidation,-8407459,budget,,revenue_summary
+2026-27 gfb lancaster sd.pdf,5,budget,2027,,revenues,Total Estimated Revenues And Other Financing Sources,301400000,budget,,revenue_summary
+2026-27 gfb lancaster sd.pdf,5,budget,2027,,available,"Total Estimated Fund Balance, Revenues, and Other Financing Sources Available for Appropriation",292992541,budget,,revenue_summary
+2026-27 gfb lancaster sd.pdf,13,budget,2027,,expenditures,Total Estimated Expenditures and Other Financing Uses,300800000,budget,,spending_summary
+2026-27 gfb lancaster sd.pdf,31,budget,2027,2027-06-30,ending_component,0810 Nonspendable Fund Balance,213979,budget,,balance
+2026-27 gfb lancaster sd.pdf,31,budget,2027,2027-06-30,ending_component,0850 Unassigned Fund Balance,-7807459,budget,,balance
+2026-27 gfb lancaster sd.pdf,31,budget,2027,2027-06-30,ending_balance,"Total Ending Fund Balance - Committed, Assigned, and Unassigned",-7807459,budget,,balance
+2026-27 gfb lancaster sd.pdf,31,budget,2027,2027-06-30,ending_total,"Total Estimated Ending Committed, Assigned, and Unassigned Fund Balance and Budgetary Reserve",-7593480,budget,,balance
