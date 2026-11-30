@@ -594,9 +594,49 @@ code,fund,source,evidence
 
 To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`).
 
+### Step 10. Tax rates: add them by hand
+
+**This step is manual.** Nothing in the pipeline reads a tax rate yet — not for a school district, not for a City or County budget book. The district's form does print its rates (Real Estate Tax Rate Report, pages 8–12), but `build_school.py` does not read those pages; the rates reach the site only from the hand-kept file below. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
+
+**What the form prints** (Lancaster's 2026-27 form; the letters are the form's own labels on p8–p9):
+
+| Line | What it is | 2025-26 | 2026-27 | Where |
+|---|---|---|---|---|
+| `b` | Real estate mills | 25.4775 | 25.4775 (prior year) | p8 |
+| `l` | Real Estate Tax Rate | — | **26.6749** | p8 |
+| `p` | Maximum mills based on the index | — | 26.7258 | p9 |
+| `q` | Mills in excess of the index | — | 0.0000 | p9 |
+| `s` | Millage rate within the index? | — | Yes (index 4.9%) | p9 |
+| — | Levy needed (`k`) / prior year's levy (`f`) | 93,724,352 | 98,328,963 | p8 |
+| — | Assessed value (`a` / `d`) | 3,678,710,700 | 3,686,198,000 | p8 |
+| — | Homestead exclusion per property | 33,271.85 | 32,153.56 | p9 |
+| — | Homestead/farmstead properties | 10,283 | 10,176 | p9 |
+| — | Median assessed value of homesteads | 115,000 | 115,200 | p9 |
+
+p12 states the change in words as well: `25.4775 → 26.6749, 4.70%, Yes, index 4.9%`. That line is the quickest check that you copied the right two numbers.
+
+**Write the rows** in `governments/<id>/mapping/tax_rates.csv`. One row per rate, in force for that year before any change the budget makes:
+
+```
+tax,year,label,rate,unit,assessed_year,account,source,evidence
+real_estate,2026,2025–26,25.4775,mills,2026,,2026-27 gfb lancaster sd.pdf#page=8,"b. Real Estate Mills 25.4775 (the 2025-26 rate this form compares against)"
+real_estate,2027,2026–27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=8,"l. 2026-27 Real Estate Tax Rate 26.6749"
+```
+
+- `tax`: `real_estate` (mills on assessed value) or `earned_income` (percent). A PDE-2028 form prints only real estate.
+- `year`: the tax year the site's tax page compares (`site.yaml` `tax_estimate.this_year` and `next_year`). **The form labels rates by school year, not tax year.** Work out which calendar year the county bills each rate in from the county's millage table (Lancaster's table prints `25.4776` for `2025-2026 School`), write the choice down, and if the district's 2026-27 rate is billed in 2026, both years move down by one from the example above.
+- `assessed_year`: the year whose assessed values the rate applies to (p8 `a` and `d`). It differs from `year` only across a reassessment.
+- `account`: **leave it empty.** The schema takes a City/County `org-object` code (`1000001-400000`); a school form's codes are plain (`6111`), so `validate_config.py` rejects them. An empty `account` also means a `policy_notes.csv` row cannot attach a step to this rate (see below).
+- `source`: `<pdf>#page=N` under `web/pdfs/<route>/`, an `https://` address, or `user-provided; …` when no document prints it (the page then says so).
+- `evidence`: the form's own words or table row, so the next reader can check it.
+
+**Then the site's own settings:** `government.yaml` gets `features.tax_estimate: auto`, and `site.yaml` needs the tax page's years and groupings — `this_year`, `next_year`, a `combinations` entry naming the governments whose rates add up for one property, `default.<id>` for the district's opening view, and a `lookup` address where a reader finds their assessed value. Without a combination that includes the district, its tax page has no grouping to show.
+
+**Check it:** `python scripts/validate_config.py` (the CSV against its schema) and `python scripts/check_dataset.py --all` (or `--gov <id>`), whose "Tax rates for the tax estimate page" section validates every row, cross-checks a rate the government also prints as a context fact, and fails when `web/data/tax_rates.json` is out of date. Our code does **not** yet check the index arithmetic: compare your rows with p9 by hand (`26.6749 ≤ 26.7258`, excess `0.0000`, "within index Yes") until it does.
+
 ## 3. Taking it to the site
 
-Once every year's form has parsed (step 7) and the mapping is written (step 9), build the district's site data and check it:
+Once every year's form has parsed (step 7) and the mapping is written (step 9), build the district's site data and check it. The tax page's rates are a separate, manual step (step 10):
 
 ```bash
 python scripts/build_dataset.py --gov <id>
@@ -757,7 +797,7 @@ Not before: once it is listed, every `--all` build and check, and the publish wo
 Write each decision down (here, in the pilot notes, or in the file's `notes`/`evidence` column) with its source.
 
 - **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
-- **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page.
+- **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page. The rates themselves are typed in by hand until the form's pages 8–12 are read: [Step 10](#step-10-tax-rates-add-them-by-hand).
 - **The switch label** (`text.switch_label` in `government.yaml`): the short word on the City / County / School switch. The others are `City` and `County`, so `School` reads naturally; an abbreviation such as `SDoL` is shorter but readers may not know it.
 - **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `unit` Program and `unit_plural` Programs, `department` Function and `department_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary".
   - **For this district only**, add a `vocabulary:` block to its `government.yaml`, just above `text:`. For example, if the district's own documents call its board the Board of School Directors:

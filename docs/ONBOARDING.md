@@ -14,7 +14,9 @@ governments/<id>/inbox/<stem>.pdf
   └─ parse   the reviewed book            → data/processed/<id>/*.csv, <id>/data/*.csv,
                                             review/<stem>/checks.csv, PDF moves to sources/
                                             │
-                                            └─ build + check → web/data/<id>/, the site's pages
+                                            ├─ build + check → web/data/<id>/, the site's pages
+                                            └─ tax rates (typed in by hand, mapping/tax_rates.csv)
+                                               → web/data/tax_rates.json → "What would you pay?"
 ```
 
 ## Before you start
@@ -170,6 +172,40 @@ python scripts/check_dataset.py --gov <id>
 ```
 
 The build turns the CSVs into `web/data/<id>/{budget,changes,conflicts}.json`; the check recomputes every figure from the CSVs without importing the build and must end `0 series mismatches`. A government not yet listed in `site.yaml` gets no address pages and stays out of the `--all` runs: pass `--gov`. Publishing is one line in `site.yaml`, and is described for a district in [SCHOOL_DISTRICT.md §3](portable/SCHOOL_DISTRICT.md#3-taking-it-to-the-site).
+
+## Tax rates are added by hand
+
+**None of the four commands reads a tax rate**, and most budget books do not print one: the City's 2027 book prints no millage at all, the County's rate comes from its adopting resolution, and a School District's form does print its rates but nothing reads those pages yet. So the tax estimate page ("What would you pay?") gets its rates from a file a person keeps.
+
+**`governments/<id>/mapping/tax_rates.csv`** — one row per tax and year, the rate in force for that year *before* any change the budget makes:
+
+| Column | What goes in it |
+|---|---|
+| `tax` | `real_estate` (mills on assessed value) or `earned_income` (percent) |
+| `year` | the tax year |
+| `label` | what the page calls the rate ("2026", "2026 Budget") |
+| `rate`, `unit` | the rate as published; `mills` or `%` |
+| `assessed_year` | `real_estate` only: whose assessed values the rate applies to (a reassessment changes every value, so a 2027 rate cannot be applied to a 2026 value) |
+| `account` | the budget line the tax is booked to, `org-object` (`1000001-400000`), so a change can be attached to it; empty is allowed, and then no change can attach |
+| `source` | `<pdf>#page=N` under `web/pdfs/`, an `https://` address, or `user-provided; …` (the page says the rate is not printed) |
+| `evidence` | the exact wording or table row that gives the rate |
+
+Real rows from the City and the County:
+
+```
+real_estate,2026,2026,12.64,mills,2026,1000001-400000,https://co.lancaster.pa.us/DocumentCenter/View/19105/2026-County-Municipal-and-2025-2026-School,"County millage table, 2026: ""331-339 Lancaster City 3.201 12.640000 25.4776 41.3186"""
+real_estate,2027,2027,5.71,mills,2027,1000001-400000,user-provided; not printed in the 2027 budget book,"Owner-provided 2027 revenue-neutral rate on the reassessed values"
+real_estate,2026,2026 Budget,3.201,mills,2026,,County-Resolution-79-of-2025.pdf#page=1,"""TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 3.201 MILLS"""
+```
+
+**`governments/<id>/notes/policy_notes.csv`** — what the newest budget does to a rate, matched to the row by `year` and `account`: `rate_to` is the new rate, or `change_pct` raises the row's rate by that percent (the page marks that one "calculated"). City 2027, for example: `1.10 → 1.30%` on the earned income tax, sourced to `…Rev-11-19-26.pdf#page=3`.
+
+**Then two settings:** `government.yaml` `features.tax_estimate: auto`, and in `site.yaml`'s `tax_estimate` block the `this_year` / `next_year` the page compares, a `combinations` entry listing the governments whose rates add up for one property, `default.<id>` for the government's opening view, and a `lookup` address per assessed year.
+
+**Check it:** `python scripts/check_dataset.py --all` prints a "Tax rates for the tax estimate page" section that validates every row against its schema, cross-checks a rate the government also prints as a context fact (the County's resolution), compares each note's `rate_from` with the row it changes, and fails when `web/data/tax_rates.json` is out of date. It does **not** check coverage: a new budget year with no rate row passes silently, so add the row when the rate is set.
+
+Two things to know before you write a school district's rates: the form's codes are plain (`6111`), not `org-object`, so `account` must stay empty and a change cannot attach; and its tax year runs July–June, so settle that and the homestead exclusion first — [SCHOOL_DISTRICT.md step 10](portable/SCHOOL_DISTRICT.md#step-10-tax-rates-add-them-by-hand) has the worked example and the pages the numbers come from.
+
 
 ## Common failures
 
