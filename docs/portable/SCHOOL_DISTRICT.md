@@ -324,9 +324,99 @@ REFUSED: 2026-27 gfb lancaster sd.pdf: book still carries its generated draft no
 
 Repeat steps 3 to 6 for every year's PDF.
 
-### Step 7. Decide the mapping
+### Step 7. `parse`
 
-These are your decisions, written into three files in `governments/<id>/mapping/`. **Do this after step 8 (`parse`)**, because you need the parsed data to see the lines. Nothing reads these files yet: they take effect when the School District build exists (see [section 3](#3-taking-it-to-the-site)). Writing them now records your decisions with their evidence.
+```bash
+python scripts/budget.py parse --gov <id> "governments/<id>/inbox/<stem>.pdf"
+```
+
+For Lancaster, both years:
+
+```bash
+python scripts/budget.py parse --gov lancaster-sd "governments/lancaster-sd/inbox/2025-26 gfb lancaster sd.pdf"
+python scripts/budget.py parse --gov lancaster-sd "governments/lancaster-sd/inbox/2026-27 gfb lancaster sd.pdf"
+```
+
+```
+2025-26 gfb lancaster sd.pdf: 147 line items, 0 positions; checks 61 passed, 0 acknowledged, 0 UNREVIEWED; income 38, spending 109, staffing 0, balance 14; checks -> governments/lancaster-sd/review/2025-26 gfb lancaster sd/checks.csv
+  moved to governments/lancaster-sd/sources/2025-26 gfb lancaster sd.pdf
+2026-27 gfb lancaster sd.pdf: 145 line items, 0 positions; checks 61 passed, 0 acknowledged, 0 UNREVIEWED; income 76, spending 216, staffing 0, balance 24; checks -> governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv
+  moved to governments/lancaster-sd/sources/2026-27 gfb lancaster sd.pdf
+```
+
+The line to look for is `0 UNREVIEWED`: every check passed or is explained. (The `income`, `spending` and `balance` counts are for the district's files so far, so the second year's include the first.) Parse writes:
+
+- `data/processed/<id>/` (`budget_long_*.csv`, `line_items_*.csv`, `validation_*.csv`, `fund_balance_*.csv`, `fund_balance_checks_*.csv`);
+- `governments/<id>/data/` (`income.csv`, `spending.csv`, `balance.csv`, `staffing.csv`);
+- `governments/<id>/review/<stem>/checks.csv`;
+- and it moves the PDF from `inbox/` to `sources/`.
+
+Open `checks.csv` (in a spreadsheet, or `open "governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv"`). Every row must have `passed` = `True`. `printed` is what the form says; `computed` is our sum of the lines; `max_abs_diff` is the gap, allowed up to $5 per cell. Rows from Lancaster's 2026-27 form:
+
+```
+stage,level,label,source_page,members,max_abs_diff,passed,acknowledged,printed,computed
+extract,function_total,function 1100 Regular Programs - Elementary / Secondary: object lines = printed Total,14,8,0,True,,118284282,118284282
+extract,function_summary,function 1100 Regular Programs - Elementary / Secondary: detail Total = summary line,13,1,0,True,,118284282,118284282
+extract,revenue_total,revenue: detail lines = printed detail total,7,38,0,True,,301400000,301400000
+extract,spending_total,spending: detail lines = printed detail total,17,107,0,True,,300800000,300800000
+balance,fund_balance_chain,ending balance = beginning balance + revenues - expenditures,31,3,0,True,,-7807459,-7807459
+```
+
+Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is in [PIPELINE.md](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028).
+
+If a row fails, compare `printed` with `computed` on the page in `source_page` and find which is wrong. A wrong page in the book's `pages:` block is the usual cause: fix it and parse again. **Never widen the $5 tolerance.** If the printed form itself is wrong, go to step 8. A printed amount on a section page that no rule reads is reported as a failed `unread` check, never dropped.
+
+To find failed rows quickly:
+
+```bash
+grep ",False," "governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv"
+```
+
+No output means none failed.
+
+After every parse, run both checks once more across everything:
+
+```bash
+python scripts/check_review.py --all
+python scripts/validate_config.py
+```
+
+```
+--all: 7 of 7 review page(s) passed
+OK: 74 files valid (35 CSVs, 39 YAML/JSON)
+```
+
+(`--all` also covers every unpublished government folder that has a review page, so your new `<id>` is included.)
+
+### Step 8. `known_issues.csv`: only for a real print error
+
+If the form itself misprints a total (the lines are right and the printed figure does not add up), add one row to `governments/<id>/notes/known_issues.csv`:
+
+| Column | What to write | Example |
+|---|---|---|
+| `source_doc` | The PDF's file name | `2026-27 gfb lancaster sd.pdf` |
+| `source_page` | The page of the wrong total | `7` |
+| `label` | The failed check's `label`, copied exactly from `checks.csv` | `revenue 9000 Other Financing Sources: detail lines = printed subtotal` |
+| `note` | What is wrong and how you know, in plain words | see below |
+
+A made-up example of the shape (Lancaster's forms needed none; every check passed):
+
+```
+source_doc,source_page,label,note
+2026-27 gfb lancaster sd.pdf,7,revenue 9000 Other Financing Sources: detail lines = printed subtotal,"EXAMPLE: the printed 9000 subtotal is $1,000 above the sum of its four lines; each line was read correctly and the digits were confirmed against the page."
+```
+
+A real one from the City's file, for the level of evidence expected:
+
+```
+2026-Adopted-Budget-2026.pdf,220,Water Expenses,"Printed 2026 PROPOSED Water - Expenses total 38,965,502 is 79,215 above the sum of the 7 Water bureau totals (38,886,287). Each bureau total matches its own line items. Other columns agree within $1. Digits confirmed against the page image."
+```
+
+Parse again: the check then counts as `acknowledged` rather than `UNREVIEWED`, and the site lists the note on its About panel. Do not use this to excuse a reader bug or a wrong page in your book file: only a misprint in the form belongs here.
+
+### Step 9. Decide the mapping
+
+These are your decisions, written into three files in `governments/<id>/mapping/`. They use the files `parse` wrote in step 7, so write them once every year's form has parsed. Nothing reads these files yet: they take effect when the School District build exists (see [section 3](#3-taking-it-to-the-site)). Writing them now records your decisions with their evidence.
 
 The parsed data keeps the form's own grammar. Each spending line's `department` is the printed function, its `category` the printed object, and its `account_code` is function-object. A line from `governments/lancaster-sd/data/spending.csv`:
 
@@ -337,7 +427,7 @@ fiscal_year,figure,fund,department,unit,account_code,account_name,category,amoun
 
 reads: in 2026-27, function 1100 (regular classroom teaching) budgets $55,417,121 for object 100 (salaries), printed on page 14. Income lines carry the four-digit revenue code as `account_code` and the printed 1000s group as `category` (`6000 Revenue from Local Sources`).
 
-#### 7a. `mapping/units.csv`: how spending is grouped
+#### 9a. `mapping/units.csv`: how spending is grouped
 
 The form spends through 18 functions in Lancaster's 2026-27 budget, from `1100 Regular Programs - Elementary / Secondary` ($118,284,282) to `5100 Debt Service / Other Expenditures and Financing Uses` ($20,420,508). To list your district's functions, year by year:
 
@@ -376,7 +466,7 @@ Other Financing Uses,,whole-department,,,,,"Form function 5100 (p17): debt payme
 
 The site's words for these levels come from `kinds/school_district.yaml`: today "Function" for a department and "Program" for a unit. If you group as above, those words should change too (see [section 4](#4-decisions-you-make-in-the-pilot)). Write the decision down there either way.
 
-#### 7b. `mapping/income_rules.csv`: what is not income
+#### 9b. `mapping/income_rules.csv`: what is not income
 
 The site's Income figures count only **money coming in from outside**: taxes, state and federal money, tuition, interest, donations. Some lines in the form's revenue section are not that. They are the district moving its own money around, and counting them would make income look bigger than it is. `income_rules.csv` lists those lines, one row each. **A line with no row is counted as income**, so you only write rows for exceptions.
 
@@ -462,7 +552,7 @@ governments/lancaster-sd/mapping/income_rules.csv, line 3, column 'class': 'tran
 
 Remember that, for now, nothing else reads the file: the rules take effect when the School District build exists (see the gaps in [section 3](#3-taking-it-to-the-site)). Until then, writing them records your decisions with their evidence.
 
-#### 7c. `mapping/income_sources.csv`: names for the income sources
+#### 9c. `mapping/income_sources.csv`: names for the income sources
 
 The site's Income Sources panel shows income by source (each tax, the big state payments). Lines with no row here fall back to their printed 1000s group (`7000 Revenue from State Sources`). Write one row per revenue code you want named; several codes can share one source name, and their amounts are added together.
 
@@ -499,99 +589,9 @@ code,fund,source,evidence
 
 To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`).
 
-### Step 8. `parse`
-
-```bash
-python scripts/budget.py parse --gov <id> "governments/<id>/inbox/<stem>.pdf"
-```
-
-For Lancaster, both years:
-
-```bash
-python scripts/budget.py parse --gov lancaster-sd "governments/lancaster-sd/inbox/2025-26 gfb lancaster sd.pdf"
-python scripts/budget.py parse --gov lancaster-sd "governments/lancaster-sd/inbox/2026-27 gfb lancaster sd.pdf"
-```
-
-```
-2025-26 gfb lancaster sd.pdf: 147 line items, 0 positions; checks 61 passed, 0 acknowledged, 0 UNREVIEWED; income 38, spending 109, staffing 0, balance 14; checks -> governments/lancaster-sd/review/2025-26 gfb lancaster sd/checks.csv
-  moved to governments/lancaster-sd/sources/2025-26 gfb lancaster sd.pdf
-2026-27 gfb lancaster sd.pdf: 145 line items, 0 positions; checks 61 passed, 0 acknowledged, 0 UNREVIEWED; income 76, spending 216, staffing 0, balance 24; checks -> governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv
-  moved to governments/lancaster-sd/sources/2026-27 gfb lancaster sd.pdf
-```
-
-The line to look for is `0 UNREVIEWED`: every check passed or is explained. (The `income`, `spending` and `balance` counts are for the district's files so far, so the second year's include the first.) Parse writes:
-
-- `data/processed/<id>/` (`budget_long_*.csv`, `line_items_*.csv`, `validation_*.csv`, `fund_balance_*.csv`, `fund_balance_checks_*.csv`);
-- `governments/<id>/data/` (`income.csv`, `spending.csv`, `balance.csv`, `staffing.csv`);
-- `governments/<id>/review/<stem>/checks.csv`;
-- and it moves the PDF from `inbox/` to `sources/`.
-
-Open `checks.csv` (in a spreadsheet, or `open "governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv"`). Every row must have `passed` = `True`. `printed` is what the form says; `computed` is our sum of the lines; `max_abs_diff` is the gap, allowed up to $5 per cell. Rows from Lancaster's 2026-27 form:
-
-```
-stage,level,label,source_page,members,max_abs_diff,passed,acknowledged,printed,computed
-extract,function_total,function 1100 Regular Programs - Elementary / Secondary: object lines = printed Total,14,8,0,True,,118284282,118284282
-extract,function_summary,function 1100 Regular Programs - Elementary / Secondary: detail Total = summary line,13,1,0,True,,118284282,118284282
-extract,revenue_total,revenue: detail lines = printed detail total,7,38,0,True,,301400000,301400000
-extract,spending_total,spending: detail lines = printed detail total,17,107,0,True,,300800000,300800000
-balance,fund_balance_chain,ending balance = beginning balance + revenues - expenditures,31,3,0,True,,-7807459,-7807459
-```
-
-Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is in [PIPELINE.md](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028).
-
-If a row fails, compare `printed` with `computed` on the page in `source_page` and find which is wrong. A wrong page in the book's `pages:` block is the usual cause: fix it and parse again. **Never widen the $5 tolerance.** If the printed form itself is wrong, go to step 9. A printed amount on a section page that no rule reads is reported as a failed `unread` check, never dropped.
-
-To find failed rows quickly:
-
-```bash
-grep ",False," "governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv"
-```
-
-No output means none failed.
-
-After every parse, run both checks once more across everything:
-
-```bash
-python scripts/check_review.py --all
-python scripts/validate_config.py
-```
-
-```
---all: 7 of 7 review page(s) passed
-OK: 74 files valid (35 CSVs, 39 YAML/JSON)
-```
-
-(`--all` also covers every unpublished government folder that has a review page, so your new `<id>` is included.)
-
-### Step 9. `known_issues.csv`: only for a real print error
-
-If the form itself misprints a total (the lines are right and the printed figure does not add up), add one row to `governments/<id>/notes/known_issues.csv`:
-
-| Column | What to write | Example |
-|---|---|---|
-| `source_doc` | The PDF's file name | `2026-27 gfb lancaster sd.pdf` |
-| `source_page` | The page of the wrong total | `7` |
-| `label` | The failed check's `label`, copied exactly from `checks.csv` | `revenue 9000 Other Financing Sources: detail lines = printed subtotal` |
-| `note` | What is wrong and how you know, in plain words | see below |
-
-A made-up example of the shape (Lancaster's forms needed none; every check passed):
-
-```
-source_doc,source_page,label,note
-2026-27 gfb lancaster sd.pdf,7,revenue 9000 Other Financing Sources: detail lines = printed subtotal,"EXAMPLE: the printed 9000 subtotal is $1,000 above the sum of its four lines; each line was read correctly and the digits were confirmed against the page."
-```
-
-A real one from the City's file, for the level of evidence expected:
-
-```
-2026-Adopted-Budget-2026.pdf,220,Water Expenses,"Printed 2026 PROPOSED Water - Expenses total 38,965,502 is 79,215 above the sum of the 7 Water bureau totals (38,886,287). Each bureau total matches its own line items. Other columns agree within $1. Digits confirmed against the page image."
-```
-
-Parse again: the check then counts as `acknowledged` rather than `UNREVIEWED`, and the site lists the note on its About panel. Do not use this to excuse a reader bug or a wrong page in your book file: only a misprint in the form belongs here.
-
 ## 3. Taking it to the site
 
-Everything above ends at the canonical CSVs and `checks.csv`. The site build for this form is not written. The list of what it does not do yet is in [PIPELINE.md, "Known gaps for the pilot"](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028). In short: no builder or checker for `pde2028`, the mapping files from step 7 not applied, the Reserve module not yet reading the form's July-June balances, tax pages not read, the review classifier blind to the form's sections, and the site entry and "July–June" labels still to do. During the pilot, Hermes fixes each as a generic engine change (no district name in code). You report what you hit.
+Everything above ends at the canonical CSVs and `checks.csv`. The site build for this form is not written. The list of what it does not do yet is in [PIPELINE.md, "Known gaps for the pilot"](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028). In short: no builder or checker for `pde2028`, the mapping files from step 9 not applied, the Reserve module not yet reading the form's July-June balances, tax pages not read, the review classifier blind to the form's sections, and the site entry and "July–June" labels still to do. During the pilot, Hermes fixes each as a generic engine change (no district name in code). You report what you hit.
 
 When the build and `check_dataset.py` both work for the district and you want it published, add its id to the `governments:` list in `site.yaml`:
 
@@ -608,7 +608,7 @@ Not before: once it is listed, every `--all` build and check, and the publish wo
 
 Write each decision down (here, in the pilot notes, or in the file's `notes`/`evidence` column) with its source.
 
-- **The function and object mapping** (step 7): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
+- **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
 - **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page.
 - **The switch label** (`text.switch_label` in `government.yaml`): the short word on the City / County / School switch. The others are `City` and `County`, so `School` reads naturally; an abbreviation such as `SDoL` is shorter but readers may not know it.
 - **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `unit` Program and `unit_plural` Programs, `department` Function and `department_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary".
@@ -619,8 +619,8 @@ Write each decision down (here, in the pilot notes, or in the file's `notes`/`ev
       governing_body: Board of School Directors
     ```
 
-    This block takes only the singular words (`governing_body`, `executive`, `department`, `unit`, `category`, `line_item`, `budget_document`, `reserve_document`, `division`, `self_reference`). Plurals and `self_possessive` can't be set here: `validate_config.py` stops with `unknown fields 'department_plural', 'unit_plural'`. If you change `department` or `unit` (for the grouping in step 7a), change the plurals in the kind file too.
-  - **For every school district**, edit `kinds/school_district.yaml` itself. For example, for the grouping in step 7a:
+    This block takes only the singular words (`governing_body`, `executive`, `department`, `unit`, `category`, `line_item`, `budget_document`, `reserve_document`, `division`, `self_reference`). Plurals and `self_possessive` can't be set here: `validate_config.py` stops with `unknown fields 'department_plural', 'unit_plural'`. If you change `department` or `unit` (for the grouping in step 9a), change the plurals in the kind file too.
+  - **For every school district**, edit `kinds/school_district.yaml` itself. For example, for the grouping in step 9a:
 
     ```yaml
       department: Area
