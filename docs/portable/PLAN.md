@@ -354,6 +354,7 @@ Base: `origin/main` `744eafd` (Phases 0–3 merged, PRs #22–#27). Worktree `La
 ## Phase 6: Docs and hand-over
 
 - `docs/ONBOARDING.md`: the process diagram, then one section per step with the command, what you see (screenshots from the owner's Phase 5 run), what to check, what to edit, and common failures.
+- **Examples everywhere (owner rule, 2026-11-30):** every instruction in the final docs gets a worked example: the command with placeholders, the same command filled in for a real government, and its real output; every file the owner edits gets a table of its columns with an example value and a filled-in example file. All of it run on a scratch copy before it is written down. `docs/portable/SCHOOL_DISTRICT.md` is the model.
 - `docs/portable/CONFIG.md`: generated from the schemas (Phase 0.7), regenerated in CI so it cannot go stale.
 - Update README, PIPELINE, REBUILD, SITE, REFERENCE, DESIGN; vault notes (`portable-engine`, `budget-pdf-onboarding`, `engine-architecture`, `project-overview`); AGENTS.md lines for the owner to paste.
 - Rename `scripts/` → `engine/` only if the owner wants it (many docs link to `scripts/`).
