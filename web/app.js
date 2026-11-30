@@ -1825,7 +1825,7 @@
   function closeStaffChart() { if (staffChart) { staffChart.destroy(); staffChart = null; } }
   function closeInlineRows(sec) {
     sec.querySelectorAll('tr.li-hist').forEach((r) => r.remove());
-    sec.querySelectorAll('.li-toggle[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    sec.querySelectorAll('.li-toggle[aria-expanded="true"], .staff-toggle[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
   }
   // A Staff history opens in a row under the clicked name, like a line item's history.
   function openInlineRow(btn, id, inner) {
@@ -1862,9 +1862,14 @@
     const chg = (sel, cmp) => (S.c && o.selOk && o.cmpOk ? deltaHTML(sel - cmp, cmp, o.fmt) : '');
     const head = `<tr><th scope="col">${esc(o.head)}</th>${S.c ? `<th scope="col" class="num hide-sm">${esc(seriesLabel(S.c))}</th>` : ''}<th scope="col" class="num">${esc(seriesLabel(sk))}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}${multi ? '<th scope="col" class="num hide-sm">Share</th>' : ''}</tr>`;
     const body = o.rows.map((r, i) => {
-      const nm = multi && r.id ? `<button type="button" class="li-toggle staff-toggle" data-st="${r.id}" aria-expanded="false">${esc(r.label)}</button>` : r.name;
+      // A row with its own page (a department on Home, a bureau on a department page) works like the money ledger: the
+      // name is a link, the whole row opens the page, and the year-by-year history has its own chevron before the name.
+      const go = r.href && multi && r.id;
+      const nm = go ? `<a href="${esc(r.href)}">${esc(r.label)}</a>`
+        : multi && r.id ? `<button type="button" class="li-toggle staff-toggle" data-st="${r.id}" aria-expanded="false">${esc(r.label)}</button>` : r.name;
+      const tog = go ? `<button type="button" class="hist-toggle staff-toggle" data-st="${r.id}" aria-expanded="false"><span class="sr-only">Show ${esc(r.label)} year by year</span></button>` : '';
       const sh = o.selOk && base > 0 ? (Math.max(0, r.sel || 0) / base) * 100 : null;
-      return `<tr><th scope="row">${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${r.cmpHtml}</td>` : ''}<td class="num">${r.selHtml}</td>${S.c ? `<td class="num">${chg(r.sel || 0, r.cmp || 0)}</td>` : ''}${multi ? `<td class="num share-cell hide-sm">${shareCell(sh)}</td>` : ''}</tr>`;
+      return `<tr${go ? ` data-go="${esc(r.href)}"` : ''}><th scope="row"${go ? ' class="has-hist"' : ''}>${tog}${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${r.cmpHtml}</td>` : ''}<td class="num">${r.selHtml}</td>${S.c ? `<td class="num">${chg(r.sel || 0, r.cmp || 0)}</td>` : ''}${multi ? `<td class="num share-cell hide-sm">${shareCell(sh)}</td>` : ''}</tr>`;
     }).join('');
     const a = o.all;
     const foot = multi && a ? `<tfoot><tr><th scope="row">All</th>${S.c ? `<td class="num hide-sm">${a.cmpHtml}</td>` : ''}<td class="num">${a.selHtml}</td>${S.c ? `<td class="num">${chg(a.sel || 0, a.cmp || 0)}</td>` : ''}<td class="num hide-sm">${o.selOk && a.sel ? '100%' : ''}</td></tr></tfoot>` : '';
@@ -1982,7 +1987,8 @@
       .sort((a, b) => (posOf(b, sch)?.n || 0) - (posOf(a, sch)?.n || 0) || (posOf(b, csch)?.n || 0) - (posOf(a, csch)?.n || 0) || byName(a, b));
     const salIds = ids.filter((u) => salOf(u, sk) || (S.c && salOf(u, S.c)))
       .sort((a, b) => (salOf(b, sk)?.v || 0) - (salOf(a, sk)?.v || 0) || (salOf(b, S.c)?.v || 0) - (salOf(a, S.c)?.v || 0) || byName(a, b));
-    const unitRow = (u, pre, sel, cmp, selHtml, cmpHtml) => ({ id: `${pre}${u}`, label: unitLabel(u, 'expense'), name: rowHead(u), sel, cmp, selHtml, cmpHtml });
+    const unitRow = (u, pre, sel, cmp, selHtml, cmpHtml) => ({ id: `${pre}${u}`, label: unitLabel(u, 'expense'), name: rowHead(u), sel, cmp, selHtml, cmpHtml,
+      href: scope.unit == null && O.departments[O.units[u].dept].bureaus ? unitHash(u) : null });
     const pTot = (k) => (k ? sumCol(pos, k, (c) => c.n) : null), sTot = (k) => sumCol(sal, k, (c) => c.v);
     const posTable = posIds.length ? staffLedger({
       aria: 'Budgeted positions by bureau', head: 'Bureau', pieId: 'pie-st-pos', fmt: fmtN, selOk: !!sch, cmpOk: !!csch,
@@ -2001,11 +2007,11 @@
       <h3 class="wc-h3">Budgeted positions${where}</h3>
       <p class="panel-note">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). Counts open the schedule page in the budget book.</p>
       ${staffPts.has('scope') ? staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart') : ''}
-      ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its positions year by year.</p>' : ''}
+      ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
       ${posTable}
       <h3 class="wc-h3">Salaries and wages${where}</h3>
       <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${D.newest_year - 2}, Projected for ${D.newest_year - 1}, Proposed and Revised for ${D.newest_year}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
-      ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau\'s name to see its salaries and wages year by year.</p>' : ''}
+      ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its salaries and wages year by year.</p>' : ''}
       ${salTable}</section>`;
   }
   /* Home page Staff panel: budgeted positions by department and year, city-wide (or in the selected fund), with a chart
@@ -2038,7 +2044,7 @@
     staffPts.set('scope', { name: scopeName, pts: staffPoints(pcols, (k) => total(k)) });
     const dash = '<span class="missing" title="Not in this year\'s schedule">—</span>';
     const pcell = (n, k, sc) => (!sc ? noSched(k) : n == null ? dash : fmtN(n));
-    const rows = ids.map((d) => ({ id: `d${d}`, label: O.departments[d].name, name: esc(O.departments[d].name), sel: nOf(d, sch) ?? null, cmp: nOf(d, csch) ?? null, selHtml: pcell(nOf(d, sch), sk, sch), cmpHtml: S.c ? pcell(nOf(d, csch), S.c, csch) : '' }));
+    const rows = ids.map((d) => ({ id: `d${d}`, label: O.departments[d].name, name: esc(O.departments[d].name), href: deptHash(d), sel: nOf(d, sch) ?? null, cmp: nOf(d, csch) ?? null, selHtml: pcell(nOf(d, sch), sk, sch), cmpHtml: S.c ? pcell(nOf(d, csch), S.c, csch) : '' }));
     const offSel = sch ? off.get(sch)?.n : undefined, offCmp = csch ? off.get(csch)?.n : undefined;
     if (offSel != null || offCmp != null) rows.push({ id: '', label: 'Not placed in a department', name: 'Not placed in a department', sel: offSel ?? null, cmp: offCmp ?? null, selHtml: pcell(offSel, sk, sch), cmpHtml: S.c ? pcell(offCmp, S.c, csch) : '' });
     const tS = total(sch), tC = total(csch);
@@ -2052,7 +2058,7 @@
       <h3 class="wc-h3">Budgeted positions${where}</h3>
       <p class="panel-note">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Departments follow the ${CFG.org_as_of} organizational chart in every year. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). The totals are this site's sums of the schedules' lines.</p>
       ${staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart')}
-      ${rows.length > 1 ? '<p class="hint li-hint">Select a department\'s name to see its positions year by year.</p>' : ''}
+      ${rows.length > 1 ? '<p class="hint li-hint">Select a department to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
       ${table}
       ${off.size ? `<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the ${CFG.org_as_of} organizational chart.</p>` : ''}
       <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p></section>`;
