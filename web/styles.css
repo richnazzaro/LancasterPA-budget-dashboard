@@ -815,7 +815,7 @@ a.src { white-space: nowrap; }
 .ledger { border-top: 1px solid var(--fg); }
 .ledger th:first-child, .ledger td:first-child { padding-left: 0; }
 .ledger tbody th { font-family: var(--serif); font-size: 18px; line-height: 26px; font-weight: 600; text-align: left; border-bottom: 1px solid var(--border); }
-.ledger tbody tr { cursor: pointer; }
+.ledger tbody tr[data-go] { cursor: pointer; } /* only a row that opens a page looks clickable */
 .ledger tfoot th, .ledger tfoot td { font-weight: 700; border-top: 2px solid var(--fg); border-bottom: 0; }
 .ledger .num { font-variant-numeric: tabular-nums; }
 
