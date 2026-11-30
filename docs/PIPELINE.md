@@ -193,11 +193,22 @@ Each figure keeps its `source_doc` and `source_page`, which the site turns into 
 The publish workflow (`.github/workflows/pages.yml`) runs the build and check for the City and for the County on every push to `main` (and the School District build and check on the unpublished `replay-school` fixture, written to a scratch folder), then publishes `web/` with the PDFs copied in.
 
 ## Adding a new budget book
-1. Put the PDF in `Budget PDFs - City/`. Keep it under GitHub's 100 MB file limit (compress it if needed).
-2. Run `python scripts/ingest.py "governments/lancaster-city/sources/<file>.pdf"`. If it infers a config (exit status 2), review `config/<file>.json`, delete its `_generated` key and run again.
-3. Clear every unreviewed failure (exit status 1). Either fix the parsing, or add a reviewed source error to `governments/lancaster-city/notes/known_issues.csv`, with evidence. Never widen the tolerance.
+
+Four commands, in order: `read` → `detect` → `review` → `parse`. [ONBOARDING.md](ONBOARDING.md) has the whole flow, with a real run of every command; the City's own run is:
+
+```bash
+python scripts/budget.py read   --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"
+python scripts/budget.py detect --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"
+python scripts/budget.py review --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"
+# read books/<file>.yaml: check entity, year and pages; set status: reviewed; delete _generated
+python scripts/budget.py parse  --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"
+```
+
+1. Keep the PDF under GitHub's 100 MB file limit (compress it if needed); `parse` moves it from `inbox/` to `sources/`.
+2. If `parse` exits 2 it had to infer part of the book: review `books/<file>.yaml`, delete its `_generated` key and run again.
+3. Exit 1 means an unreviewed failure. Either fix the parsing, or add a reviewed source error to `governments/lancaster-city/notes/known_issues.csv`, with evidence. Never widen the tolerance.
 4. Run `build_dataset.py` and `check_dataset.py`. The new year becomes Proposed/Revised, and the earlier years move forward automatically.
    If the build stops on an unmapped org code, add it to `governments/lancaster-city/mapping/org_structure.csv` (see "Org structure" above). When the city publishes a new org chart or descriptions, add the PDFs, rerun `scripts/extract_org_descriptions.py` (pointing `--pdf`/`--out` at the new edition) and review the unit and code tables.
-5. Commit the PDF, the config, `data/processed/` and `web/data/`, then push to `main`.
+5. Commit the PDF, the book YAML, `data/processed/` and `web/data/`, then push to `main`.
 
 To replace a book with an amended edition (as the 11/19/2026 2027 book replaced the 11/16 one), see [REBUILD.md](REBUILD.md#an-amended-edition-of-the-current-book).
