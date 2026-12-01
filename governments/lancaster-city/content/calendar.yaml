@@ -15,7 +15,7 @@
 
 title: How the City budget is made
 nav_label: Home Rule and the Budget
-intro: Who prepares the City's budget, who approves it, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
+intro: Who prepares the City's budget and capital program, who approves them, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
 documents:
   charter:
     title: Home Rule Charter
@@ -47,12 +47,16 @@ documents:
       '8.09': 40
       '8.10': 40
       8.10(a): 40
+      8.10(a)(iv): 41
       8.10(b): 41
       8.10(c): 41
       8.10(d): 41
       '8.11': 41
       8.11(a): 41
       8.11(b): 42
+      8.11(c): 42
+      8.11(c)(i): 42
+      8.11(c)(ii): 42
       '13.02': 58
       '13.14': 61
   old_rules:
@@ -66,16 +70,18 @@ steps:
 - month: Jun
   deadline: true
   when: By June 30
+  date: '06-30'
   cite:
     doc: charter
     section: 8.09(a)
   title: Capital program due
   who:
   - Mayor
-  body: 'The Mayor sends Council a five-year capital program: major projects for City buildings, infrastructure and equipment, with cost estimates and how each would be paid for [[8.09(a), 8.09(b)]].'
+  body: 'The Mayor sends Council a five-year capital program: the major projects for City buildings, infrastructure and equipment. For each one it gives a cost estimate, how it would be financed and a recommended schedule, and it says why the work is needed, what the finished facility will cost to run each year and what any borrowing will cost to repay [[8.09(a), 8.09(b)]].'
 - month: Sep
   deadline: true
   when: By Sept 30
+  date: '09-30'
   cite:
     doc: charter
     section: 8.10(d)
@@ -126,6 +132,7 @@ steps:
 - month: Dec
   deadline: true
   when: By Dec 15
+  date: '12-15'
   cite:
     doc: charter
     section: 8.05(e)
@@ -148,12 +155,34 @@ steps:
 - month: Jan
   deadline: false
   when: Jan 1
+  date: '01-01'
   title: The budget year begins
   who:
   - Mayor
   - Council
   body: The City's fiscal year is January 1 to December 31 [[8.01]]. The Mayor reports budget against spending every month, and Council reviews it in public every quarter [[8.11(a), 8.11(b)]].
   new_year: true
+- month: null
+  deadline: false
+  when: After each quarter ends
+  cite:
+    doc: charter
+    section: 8.11(c)(i)
+  title: Capital projects reported each quarter
+  who:
+  - Mayor
+  - Council
+  body: Every capital project in progress is reported to Council, with its cost, when it is due to finish and any change to what it will cost to run once it is open [[8.11(c)(i)]].
+- month: null
+  deadline: false
+  when: Within a reasonable time after a project is finished
+  cite:
+    doc: charter
+    section: 8.11(c)(ii)
+  title: A report on each finished project, published
+  who:
+  - Mayor
+  body: A complete and detailed report of what the project cost and how it was financed, explaining any material difference from the estimates. The charter requires it to be published and made available to the public [[8.11(c)(ii)]].
 - month: Feb
   deadline: true
   when: By Feb 15, only after a municipal election year
@@ -174,6 +203,7 @@ sections:
             <div class="cal-wrap">{{timeline}}</div>
             <ul class="cal-key">
               <li><span class="cal-deadline-tag">Deadline</span> A date the charter sets. Where it says what happens if the date is missed, the step says so.</li>
+              <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. Only a step the charter gives a fixed date can be marked.</li>
               <li><span class="cal-who-tag">Mayor</span> <span class="cal-who-tag">Council</span> <span class="cal-who-tag">Public</span> Who acts at that step.</li>
               <li>Steps with no month have no fixed date: the charter ties them to another step instead.</li>
             </ul>
@@ -201,6 +231,35 @@ sections:
               <li>Estimated revenues and spending for <strong>two more years</strong>, fund by fund, by office and department [[8.04(f)]].</li>
             </ul>
             <p class="cal-note">That last rule is why the City publishes estimates for the two years after the budget year.{{projections_note}}</p>
+          </section>
+- id: cal-capital
+  title: The capital program
+  html: |-
+    <section class="panel" id="cal-capital" tabindex="-1" aria-labelledby="cal-capital-t"><h2 class="panel-title" id="cal-capital-t">The capital program</h2>
+            <p>Alongside the yearly budget, Council adopts by ordinance a <strong>five-year capital program</strong>: the plans and objectives for acquiring, repairing and providing the City's equipment and infrastructure [[8.09]]. The Mayor, with the Director of Administrative Services, sends Council the report by <strong>June 30</strong> each year [[8.09(a)]].</p>
+            <h3 class="cal-h3">The report must contain</h3>
+            <ul class="cal-list">
+              <li>A clear general summary of its contents [[8.09(b)]].</li>
+              <li>The projects proposed for the next five years, with support for why each one is necessary [[8.09(b)]].</li>
+              <li>For each project, a cost estimate, <strong>how it would be financed</strong> and a recommended schedule [[8.09(b)]].</li>
+              <li>What each year will cost to operate and maintain the facilities once they are built or bought [[8.09(b)]].</li>
+              <li>What any borrowing will cost to repay each year [[8.09(b)]].</li>
+            </ul>
+            <p class="cal-note">Equipment with a useful life of two years or less is not in the capital program; it belongs in the yearly budget [[8.09(a)]].</p>
+            <p class="cal-note">Because each project carries its own cost, financing and schedule, the program can be read project by project rather than as one total.</p>
+            <h3 class="cal-h3">Reading it, and being heard</h3>
+            <ul class="cal-list">
+              <li>Council publicizes the general summary and a notice saying where copies can be read, when the public hearing is and how to ask questions [[8.10(a)]].</li>
+              <li>The hearing is held 15 to 30 days after that notice [[8.10(a)]].</li>
+              <li>The proposed program is available for public inspection at City Hall, and copies at no more than the cost of copying [[8.10(a)(iv)]].</li>
+              <li>The Mayor publishes the public's questions with answers at least 7 days before adoption [[8.10(b)]].</li>
+              <li>Council adopts it by <strong>September 30</strong>, with or without changes: it may add or increase projects, and delete or decrease them, by majority vote [[8.10(c), 8.10(d)]].</li>
+            </ul>
+            <h3 class="cal-h3">After it is adopted</h3>
+            <ul class="cal-list">
+              <li>Every capital project in progress is reported to Council each quarter, with its cost, its completion date and any revised operating cost [[8.11(c)(i)]].</li>
+              <li>When a project is finished, a complete and detailed report is published and made available to the public. It confirms the estimates of financing and cost and explains any material difference between them and what was actually spent [[8.11(c)(ii)]].</li>
+            </ul>
           </section>
 - id: cal-limit
   title: The 6% limit on tax revenue
@@ -255,6 +314,8 @@ sections:
               <li><strong>See big changes before they pass.</strong> Changes of more than 10% in total or 25% on one item are published for at least 10 days first [[8.05(d)]].</li>
               <li><strong>Watch a 6% waiver vote,</strong> held at a public meeting [[8.02(d)]].</li>
               <li><strong>Speak on the capital program</strong> at its hearing, 15 to 30 days after its notice, with a question period [[8.10(a)]], and read the answers at least 7 days before it is adopted [[8.10(b)]].</li>
+              <li><strong>Read the capital program itself</strong> at City Hall before it is adopted, with copies at no more than the cost of copying [[8.10(a)(iv)]], and read why each project is proposed, what it would cost, how it would be financed and when it would happen [[8.09(b)]].</li>
+              <li><strong>Read what a finished project actually cost.</strong> The charter requires a published report on each completed project that confirms the estimates and explains any material difference from what was spent [[8.11(c)(ii)]].</li>
               <li><strong>Follow the money during the year</strong> at the monthly reports and quarterly reviews, both at advertised public meetings [[8.11(a), 8.11(b)]].</li>
             </ul>
             <p class="cal-note">Dates and places are in the notices Council publishes, in the ways set by the City's Administrative Code [[8.05(a)]]. This site does not list them.</p>
@@ -266,6 +327,7 @@ sections:
             <ul class="cal-list">
               <li><strong>Monthly reports.</strong> Within 21 days of each month's end, the Mayor gives Council, at an advertised public meeting, and makes public a cash flow report and a statement of revenues and spending by department, bureau and line item: the amount budgeted, the amount collected or spent so far and the percent [[8.11(a)]].</li>
               <li><strong>Quarterly reviews.</strong> After each quarter the Mayor and department heads appear before Council at an advertised public meeting to review programs, revenues and spending [[8.11(b)]].</li>
+              <li><strong>Capital projects, quarter by quarter.</strong> Every project in progress is reported to Council with its cost, its completion date and any revised operating cost [[8.11(c)(i)]]. When a project is finished, a report on what it cost and how it was financed is published [[8.11(c)(ii)]].</li>
               <li><strong>Changes after adoption.</strong> Council may make emergency appropriations for a sudden danger to life or property [[8.07(a)]]; add spending when revenue comes in above the estimates [[8.07(b)]]; and cut appropriations, except debt service, when the Mayor reports that revenue will fall short [[8.07(c)]].</li>
               <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies within 45 days of the year's start; it must be adopted by February 15 and replaces the budget then in effect [[8.06(a), 8.06(b)]]. This is not the <a href="/city/terms?s=term-revised">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
             </ul>

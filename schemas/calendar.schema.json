@@ -146,6 +146,14 @@
        "By Dec 15"
       ]
      },
+     "date": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "The fixed month and day the rules set, as MM-DD, so the page can mark the step the calendar reaches next by the reader's own clock. Omit for a step the rules tie to a notice, a meeting or another step: a guessed date would put a deadline on the page the charter does not set.",
+      "examples": [
+       "12-15"
+      ]
+     },
      "title": {
       "type": "string",
       "description": "The step's short title.",

@@ -47,6 +47,9 @@
   --blue: #1d5a3a;        /* focus ring */
   --cal-deadline: #1d5a3a; /* budget calendar: the rule and "Deadline" label on a date the charter sets */
   --cal-deadline-fg: #fff;  /* text on that label */
+  --cal-next: #1a1d1b;      /* budget calendar: the header band and box on the step the calendar reaches next (ink, not the Deadline green, so the two do not blur) */
+  --cal-next-fg: #fcfcfa;   /* text on that band */
+  --cal-next-tint: #f0f2ee; /* the box behind that step */
   --font: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --rail-w: 260px;        /* left rail on wide screens (1100px+): fits the 26px wordmark on two lines and the longest rail entries on one */
@@ -64,6 +67,7 @@
   --cat-1: #eef1ec; --cat-2: #98a59c; --cat-3: #d0bd5e; --cat-4: #b8b09a; --cat-5: #8fb0c0; --cat-6: #8aa9c6; --cat-7: #d19a82; --cat-8: #c2cdc5;
   --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
   --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
+  --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -78,6 +82,7 @@
     --cat-1: #eef1ec; --cat-2: #98a59c; --cat-3: #d0bd5e; --cat-4: #b8b09a; --cat-5: #8fb0c0; --cat-6: #8aa9c6; --cat-7: #d19a82; --cat-8: #c2cdc5;
     --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
     --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
+    --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
   }
 }
 /* About section: grid layout with two columns for better readability */
@@ -1040,6 +1045,17 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-when-text { font-weight: 600; }
 .cal-when .cal-deadline-tag { display: block; width: fit-content; margin: 0 0 4px; }
 .cal-deadline-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-deadline); color: var(--cal-deadline-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-next-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* The step the calendar reaches next, by the reader's clock: a ruled box with a filled header, so it is the
+   first thing the eye finds in a long list. Ink, not the Deadline green, so the two never blur together. */
+.cal-step.is-next .cal-in { border: 2px solid var(--cal-next); background: var(--cal-next-tint); padding: 0 20px 18px; }
+.cal-step.is-next .cal-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -20px 16px; padding: 12px 18px; border-top: 0; background: var(--cal-next); color: var(--cal-next-fg); }
+.cal-step.is-next .cal-when .cal-when-text, .cal-step.is-next .cal-when a { color: var(--cal-next-fg); }
+.cal-step.is-next .cal-when .cal-when-text { font-weight: 700; }
+.cal-step.is-next .cal-when .cal-next-tag { margin: 0; padding: 2px 6px; background: none; color: var(--cal-next-fg); border: 1px solid currentColor; }
+.cal-step.is-next .cal-when .cal-deadline-tag { display: inline-block; margin: 0; }
+.cal-step.is-next .cal-title { margin-top: 0; }
+.cal-step.is-next .cal-band::after, .cal-step.is-next .cal-month { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--cal-next); }
 .cal-title { margin: 8px 0 6px; font-family: var(--serif); font-size: 20px; line-height: 26px; font-weight: 700; text-wrap: balance; }
 .cal-who { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px; }
 .cal-who-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--fg); font: 600 12px/18px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--fg); }
@@ -1204,6 +1220,14 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .calendar-page .panel { break-inside: auto; }
   .cal-step, .cal-dl dd, .cal-example { break-inside: avoid; }
   .cal-band::before, .cal-band::after, .cal-step::after, .cal-who-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* "Next" is a position in time, not a rule: it means nothing on paper read later, so the box goes with it. */
+  .cal-step.is-next .cal-when .cal-next-tag { display: none; }
+  .cal-step.is-next .cal-in { border: 0; background: none; padding: 0; }
+  .cal-step.is-next .cal-when { display: block; margin: 0; padding: 6px 0 0; border-top: 1px solid var(--border); background: none; color: inherit; }
+  .cal-step.is-next.is-deadline .cal-when { padding-top: 8px; border-top: 3px solid var(--cal-deadline); }
+  .cal-step.is-next .cal-when .cal-when-text, .cal-step.is-next .cal-when a { color: inherit; }
+  .cal-step.is-next .cal-title { margin-top: 8px; }
+  .cal-step.is-next .cal-month, .cal-step.is-next .cal-band::after { box-shadow: none; }
 }
 /* Printing the budget calendar always uses the light (paper and ink) tokens, whatever the screen theme. */
 @media print {
@@ -1212,6 +1236,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
     --bg: #fcfcfa; --card: #fff; --header-bg: #fcfcfa; --border: #d3d8d2; --border-strong: #7d867f; --track: #e6e9e4;
     --fg: #1a1d1b; --muted: #4a524d; --sel: #1d5a3a; --sel-ink: #1d5a3a; --cmp-ink: #4a524d; --rule: #1a1d1b; --link: #1d5a3a;
     --cal-deadline: #1d5a3a; --cal-deadline-fg: #fff;
+    --cal-next: #1a1d1b; --cal-next-fg: #fcfcfa; --cal-next-tint: #f0f2ee;
   }
 }
 

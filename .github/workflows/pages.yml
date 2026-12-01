@@ -37,6 +37,11 @@ jobs:
         with:
           path: data/ocr_cache
           key: ocr-${{ hashFiles('governments/*/sources/**/*.pdf') }}
+      # The review pages are rebuilt from the PDFs themselves, so this step needs the readers the pipeline uses
+      # (pypdfium2, pdfplumber, pandas). requirements-build.txt above covers only the site build and its checks:
+      # without these, `budget.py read` dies on `import pypdfium2` and the publish stops.
+      - name: Install the readers the review pages are rebuilt with
+        run: python -m pip install -r requirements.txt
       - name: Regenerate review page text
         run: python scripts/regen_review.py
       # One step for every government in site.yaml, so a new government needs no workflow edit. It runs under

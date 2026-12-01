@@ -3938,19 +3938,40 @@ ${L.columns.map((keys) => `        <div class="about-col">
      null for a step the charter ties to another step rather than a date); deadline: a date the charter requires;
      when: the date or timing in words; who: who acts; missed: what the charter says happens otherwise. */
   const calSteps = () => calB()?.steps || []; // content/calendar.yaml `steps`, in time order
+  /* The step the calendar reaches next, from the reader's own clock: the soonest charter-fixed date
+     (a step's `date`, MM-DD) on or after today, rolling into next year once this year's has passed.
+     A step the charter ties to a notice, a meeting or another step has no date and is never named
+     here: guessing one would put a deadline on the page that the rules do not set. */
+  function calNextIndex() {
+    const now = new Date(), y = now.getFullYear();
+    const today = y * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    let at = -1, best = Infinity;
+    calSteps().forEach((s, i) => {
+      const [m, d] = String(s.date || '').split('-').map(Number);
+      if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return;
+      let key = y * 10000 + m * 100 + d;
+      if (key < today) key += 10000; // this year's date has passed: the next one is a year on
+      if (key < best) { best = key; at = i; }
+    });
+    return at;
+  }
   const WHO_TAG = (w) => `<span class="cal-who-tag">${esc(w)}</span>`;
   function calTimeline() {
     let prev = null;
-    const items = calSteps().map((s) => {
+    const nextAt = calNextIndex();
+    const items = calSteps().map((s, i) => {
       const showMonth = s.month && s.month !== prev; if (s.month) prev = s.month;
-      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : ''].filter(Boolean).join(' ');
+      const isNext = i === nextAt;
+      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : '', isNext ? 'is-next' : ''].filter(Boolean).join(' ');
       return `<li class="${cls}">
         <div class="cal-band" aria-hidden="true">${showMonth ? `<span class="cal-month">${s.month}</span>` : ''}</div>
-        <p class="cal-when">${s.deadline ? `<span class="cal-deadline-tag">Deadline</span> ` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
+        <div class="cal-in">
+        <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${s.deadline ? `<span class="cal-deadline-tag">Deadline</span>` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
         <h3 class="cal-title">${esc(s.title)}</h3>
         <p class="cal-who"><span class="sr-only">Who acts: </span>${s.who.map(WHO_TAG).join(' ')}</p>
         <p class="cal-body">${s.body}</p>
         ${s.missed ? `<p class="cal-missed"><strong>${esc(s.missed_label || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}
+        </div>
       </li>`;
     }).join('');
     return `<ol class="cal-line" aria-label="The budget calendar, in time order">${items}</ol>`;

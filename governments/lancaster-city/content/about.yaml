@@ -65,7 +65,7 @@ text:
     {3}
 
   calendar_note: |
-    <p>Who prepares and approves the budget, and by when: <a href="{0}">{1}</a>, the budget calendar in {2} {3}.</p>
+    <p>Who prepares and approves the budget and the five-year capital program, and by when: <a href="{0}">{1}</a>, the budget calendar in {2} {3}.</p>
 
   departments: |
     <h2 class="about-h">Departments and bureaus</h2>
