@@ -168,7 +168,7 @@
      },
      "body": {
       "type": "string",
-      "description": "What happens (Markdown). Cite with [§ 8.05(e)](cite:charter) style links.",
+      "description": "What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link).",
       "examples": [
        "Council adopts the budget ordinance."
       ]

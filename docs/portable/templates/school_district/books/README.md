@@ -5,7 +5,7 @@ which year and figure, and its status. Do not write these by hand. Drop the PDF 
 
 ```bash
 python scripts/budget.py read   --gov <id> <pdf>
-python scripts/budget.py detect --gov <id> <pdf>    # writes the draft books/<stem>.yaml here
+python scripts/budget.py detect --gov <id> <pdf>    # writes the draft books/<pdf-name>.yaml here
 ```
 
 Then review the draft (`budget.py review`). To mark it reviewed, change `status: draft` to `status: reviewed` **and delete its `_generated:` line**: `parse` refuses a book that still carries the draft note. Then run `budget.py parse`. Leave this folder holding only this file until

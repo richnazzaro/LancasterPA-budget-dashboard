@@ -1,10 +1,10 @@
 # Rebuilding everything by hand
 
-One ordered path from a fresh copy of the repository to the published site, for both the **City of Lancaster** and the **County of Lancaster**: every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [PIPELINE.md](PIPELINE.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
+One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster** and the **County of Lancaster** (and the School District kept in a scratch folder): every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [PIPELINE.md](PIPELINE.md); for adding a year or a government, [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
 
 Commands run from the repository root on macOS (Linux works the same way with its own package manager). After step 2, every `python` below is the project's Python 3.12, from the activated `.venv`.
 
-**Last tested 2026-11-22:** a fresh clone of `main` (7696695), followed exactly as written here with no OCR cache. Step 3 took about 2 minutes, step 4 about 1¼ minutes (OCR of the scanned books included); both checks in step 5 reported 0 series mismatches, and every file matched the committed copy apart from the timestamps and float noise described in step 5.
+**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-01 (build/check for every government, `0 series mismatches`; school to a scratch folder, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
 
 ## 1. What you need
 
@@ -32,7 +32,7 @@ Activate the venv again (`source .venv/bin/activate`) in every new terminal befo
 
 ### The source PDFs
 
-`Budget PDFs - City/` comes with the clone. It holds every City source book:
+`governments/lancaster-city/sources/` comes with the clone. It holds every City source book:
 
 | File | Year | Text or scanned |
 |---|---|---|
@@ -45,12 +45,12 @@ Activate the venv again (`source .venv/bin/activate`) in every new terminal befo
 | `2028-2029-Budget-Projections.pdf` | 2028 and 2029 projections (made with the 2027 budget) | text; its own extractor, not a budget book |
 | `2027 Org Chart.pdf`, `Org Descriptions 2027.pdf` | org chart and unit descriptions | text; not budget books |
 
-`governments/lancaster-county/sources/` also comes with the clone (99 MB, every file under GitHub's 100 MB limit). If a file is ever missing, download it from the source below and save it under exactly the name in the table; the `config/county/` files are keyed by these names, and the books are byte-identical to the County's own downloads.
+`governments/lancaster-county/sources/` also comes with the clone (99 MB, every file under GitHub's 100 MB limit). If a file is ever missing, download it from the source below and save it under exactly the name in the table; the book YAMLs are keyed by these names, and the books are byte-identical to the County's own downloads.
 
 | File | Year | Text or scanned | Where it comes from |
 |---|---|---|---|
 | `governments/lancaster-county/sources/County-2024-Budget-Book.pdf` | 2024 (also prints the 2023 budget) | scanned photocopy (OCR) | <https://www.lancastercountypa.gov/DocumentCenter/View/16123/Lancaster-County-Budget-Book-2024> |
-| `governments/lancaster-county/sources/County-2025-Budget-Book.pdf` | 2025 (also prints the 2024 budget) | text | the County's budget index, <https://lancastercountypa.gov/591/Budget-Financial-Information> ("Budget Book 2025"; the County's own file name is in `config/county/County-2025-Budget-Book.json`) |
+| `governments/lancaster-county/sources/County-2025-Budget-Book.pdf` | 2025 (also prints the 2024 budget) | text | the County's budget index, <https://lancastercountypa.gov/591/Budget-Financial-Information> ("Budget Book 2025"; the County's own file name is in `governments/lancaster-county/books/County-2025-Budget-Book.yaml`) |
 | `governments/lancaster-county/sources/County-2026-Budget-Book.pdf` | 2026 (also prints the 2025 budget) | text | <https://www.lancastercountypa.gov/DocumentCenter/View/18342/Lancaster-County-Budget-Book-2026> (adopted Dec 24, 2025, Resolution 79 of 2025) |
 | `governments/lancaster-county/sources/ACFR/County-ACFR-2023.pdf` | 2023 audited annual report | text | <https://lancastercountypa.gov/ArchiveCenter/ViewFile/Item/3395> (archive page: `Archive.aspx?ADID=3395`) |
 | `governments/lancaster-county/sources/ACFR/County-ACFR-2024.pdf` | 2024 audited annual report | text | <https://lancastercountypa.gov/ArchiveCenter/ViewFile/Item/3399> |
@@ -60,17 +60,17 @@ Activate the venv again (`source .venv/bin/activate`) in every new terminal befo
 | `governments/lancaster-county/sources/County-2026-Budget-Presentation.pdf` | the County's 2026 budget presentation (21 slides = 21 pages); used only for the context facts, never as a primary source | slides | the County publishes it at <https://www.co.lancaster.pa.us/591/Budget-Financial-Information> (slide 21). The County's file is a pptx named `2026 Budget Presentation_202512180856433056.pptx`; this PDF was made from it with `soffice --headless --convert-to pdf` (LibreOffice) and saved under the clean name |
 | `governments/lancaster-county/sources/Resolutions/County-Resolution-79-of-2025.pdf` | 2026 budget resolution (one page) | text | <https://lancastercountypa.gov/DocumentCenter/View/18652/Resolution-No-79-of-2025> (the County's file name: `Resolution No. 79 of 2025.pdf`) |
 
-The `Archive.aspx?ADID=` addresses return an HTML page; the PDF itself is at the `ViewFile/Item/<ADID>` address. Each `governments/lancaster-county/books/County-ACFR-<year>.yaml` records both addresses and the schedule pages; each `governments/lancaster-county/books/County-Resolution-<number>-of-<year>.yaml` (keyed by its `budget_year`) records a resolution's address, the County's file name and any reprint in a book. The 2023 budget's resolution (Res 109 of 2022, <https://lancastercountypa.gov/DocumentCenter/View/14688/Resolution-No-109-of-2022>) is not used, so 2023 has no Budget balance. The County is a separate entity from the City: its books, configs, CSVs and web data all live in `county/` subfolders, and `Budget PDFs - City/county` is a symlink to `Budget PDFs - County` so that the site's `pdfs/county/` links resolve.
+The `Archive.aspx?ADID=` addresses return an HTML page; the PDF itself is at the `ViewFile/Item/<ADID>` address. Each `governments/lancaster-county/books/County-ACFR-<year>.yaml` records both addresses and the schedule pages; each `governments/lancaster-county/books/County-Resolution-<number>-of-<year>.yaml` (keyed by its `budget_year`) records a resolution's address, the County's file name and any reprint in a book. The 2023 budget's resolution (Res 109 of 2022, <https://lancastercountypa.gov/DocumentCenter/View/14688/Resolution-No-109-of-2022>) is not used, so 2023 has no Budget balance. The County is a separate entity from the City: its books, configs, CSVs and web data all live in `county/` subfolders, and `governments/lancaster-city/sources/county` is a symlink to `governments/lancaster-county/sources` so that the site's `pdfs/county/` links resolve.
 
-Each budget book has a book YAML in `governments/<government>/books/` with the same name (`.yaml`). If you start from the PDFs alone, `ingest.py` writes a first draft of the config for you to review (exit status 2, below).
+Each budget book has a book YAML in `governments/<government>/books/` with the same name (`.yaml`). If you start from the PDFs alone, `budget.py detect` writes a first draft of the book YAML for you to review (exit status 2, below).
 
 ## 3. Extract and validate the City books
 
 ```bash
-python scripts/ingest.py --all
+python scripts/budget.py --gov lancaster-city --all
 ```
 
-`--all` reads every PDF in `Budget PDFs - City/`: the six budget books (2022–2027) **and** the 2028–2029 projections book. It skips the org chart and descriptions PDFs, and it does not touch the County (step 4).
+`--all` reads every PDF in `governments/lancaster-city/sources/`: the six budget books (2022–2027) **and** the 2028–2029 projections book. It skips the org chart and descriptions PDFs, and it does not touch the County (step 4).
 
 For each budget book this detects text or scan, runs OCR where needed, extracts every line item, staffing row and the Fund Balance page, checks every printed total, and cross-checks the book against its neighbours. It prints one short report per book.
 
@@ -80,7 +80,7 @@ For each budget book this detects text or scan, runs OCR where needed, extracts 
 - **Exit status 1:** a check failed and has not been reviewed. Fix the cause; see "When a check fails" below.
 - **Exit status 2:** a config was inferred (review it, delete its `_generated` key, run again) or a PDF could not be read.
 
-Run one book at a time with `python scripts/ingest.py "governments/lancaster-city/sources/<file>.pdf"`.
+Run one book at a time with `python scripts/budget.py --gov lancaster-city "governments/lancaster-city/sources/<file>.pdf"`.
 
 ### The 2028–2029 projections book
 
@@ -97,10 +97,10 @@ This rewrites `governments/lancaster-city/content/org_descriptions.csv` from `Or
 ## 4. Extract and validate the County books, resolutions and audited reports
 
 ```bash
-python scripts/ingest.py --gov lancaster-county --all     # the old name, python scripts/ingest.py --county, does the same
+python scripts/budget.py --gov lancaster-county --all     # the old name, python scripts/ingest.py --county, does the same
 ```
 
-`ingest.py --gov lancaster-county --all` runs four things, in this order (`AFTER_BOOKS` in `scripts/ingest.py`: one reader per layout family), and exits 0 only when all pass:
+`budget.py --gov lancaster-county --all` runs four things, in this order (`AFTER_BOOKS` in `scripts/ingest.py`: one reader per layout family), and exits 0 only when all pass:
 1. **the budget books only:** every PDF in `governments/lancaster-county/sources/` that has a book YAML in `governments/lancaster-county/books/` with `layout_family: xposition_rows` (the three books). The budget presentation in the same folder is named in `government.yaml` `context.presentation`, has no book YAML and is skipped here;
 2. **the budget resolutions** in `governments/lancaster-county/sources/Resolutions/` (`extract_county_resolutions.py`);
 3. **the context facts** in `governments/lancaster-county/notes/context_facts.csv`, each checked against the page it cites (`verify_county_context.py`);
@@ -108,12 +108,12 @@ python scripts/ingest.py --gov lancaster-county --all     # the old name, python
 
 `extract_county_acfr.py` runs as the last step of the same command; on its own, `python scripts/extract_county_acfr.py`.
 
-- **`ingest.py --county`** extracts every budget book in `governments/lancaster-county/sources/` (each PDF with an `xposition_rows` book YAML in `governments/lancaster-county/books/`; the budget presentation has none and is skipped) with `scripts/extract_county.py` (not the City extractor), checks every printed department, fund and by-account total, then compares each pair of County books that print the same year line by line (`data/processed/county/crosscheck_*.csv`). Then it runs `scripts/extract_county_resolutions.py` on the budget resolutions and, last, `scripts/verify_county_context.py` on the context facts (both below). Output goes to `data/processed/county/`. Exit status as above: 0 when every check passes, 1 when one fails.
-- **`extract_county_resolutions.py`** (also run by `ingest.py --county`; on its own, `python scripts/extract_county_resolutions.py`) reads every printed figure of each budget resolution in `governments/lancaster-county/sources/Resolutions/` (General Fund, Other Funds and Total columns: receipts, fund balance available, expenditures, fund balance remaining, the tax rate and assessed value, and footnotes) into `data/processed/county/resolutions_county.csv`, and its 201 checks into `validation_resolutions_county.csv`: lines add to printed totals in every column, General Fund + Other Funds = Total, start + receipts − expenditures = remaining, the planned draw = expenditures − receipts, the General Fund totals match every book's printed Grand Totals for the year, and the 2025 book's reprint of Res 83 matches figure for figure. The text layer splits amounts (`$ 1 42,786,672`), so amounts are rebuilt by position, as in `county_rows.py`. It runs after the books because it reads their validation files.
+- **`budget.py --gov lancaster-county --all`** extracts every budget book in `governments/lancaster-county/sources/` (each PDF with an `xposition_rows` book YAML in `governments/lancaster-county/books/`; the budget presentation has none and is skipped) with `scripts/extract_county.py` (not the City extractor), checks every printed department, fund and by-account total, then compares each pair of County books that print the same year line by line (`data/processed/county/crosscheck_*.csv`). Then it runs `scripts/extract_county_resolutions.py` on the budget resolutions, `scripts/verify_county_context.py` on the context facts and `scripts/extract_county_acfr.py` on the audited reports, in that order (all below). Output goes to `data/processed/county/`. Exit status as above: 0 when every check passes, 1 when one fails.
+- **`extract_county_resolutions.py`** (also run by `budget.py --gov lancaster-county --all`; on its own, `python scripts/extract_county_resolutions.py`) reads every printed figure of each budget resolution in `governments/lancaster-county/sources/Resolutions/` (General Fund, Other Funds and Total columns: receipts, fund balance available, expenditures, fund balance remaining, the tax rate and assessed value, and footnotes) into `data/processed/county/resolutions_county.csv`, and its 201 checks into `validation_resolutions_county.csv`: lines add to printed totals in every column, General Fund + Other Funds = Total, start + receipts − expenditures = remaining, the planned draw = expenditures − receipts, the General Fund totals match every book's printed Grand Totals for the year, and the 2025 book's reprint of Res 83 matches figure for figure. The text layer splits amounts (`$ 1 42,786,672`), so amounts are rebuilt by position, as in `county_rows.py`. It runs after the books because it reads their validation files.
 - **The 2024 book is a scanned photocopy.** It is read by OCR with the settings in the `ocr` block of `governments/lancaster-county/books/County-2024-Budget-Book.yaml` (400 DPI, with the page cleaned first), and p111 and p112, which are bound in the wrong order, are put right by its `page_order`. The first OCR run takes a few minutes and is cached in `data/ocr_cache/` (not committed).
 - **OCR corrections.** `governments/lancaster-county/notes/ocr_corrections.csv` (177 rows) fixes amounts the OCR misread, each keeping the text OCR saw, the corrected value and the evidence (84 are proven by the row's printed variance and % change, 93 were read from the page image). A correction is keyed by the row as OCR read it, so a different Tesseract version can leave some rows stale; the check then fails with "ocr correction" and names the rows. To propose fixes for a new scan, run `python scripts/county_ocr_corrections.py "governments/lancaster-county/sources/County-2024-Budget-Book.pdf"` and review every row against the page image before copying it in.
-- **`verify_county_context.py`** (also run last by `ingest.py --county`; on its own, `python scripts/verify_county_context.py`) reads the page each row of `governments/lancaster-county/notes/context_facts.csv` cites and confirms the figure is printed there, and on the presentation slide named in `also_in`; it writes `data/processed/county/validation_context_county.csv` (64 checks). It needs the packages in `requirements.txt`. The facts file is kept by hand: to add or change a fact, edit the CSV, cite the primary page (resolution, budget book or audited report; the presentation only for a fact nothing else prints), then run this script and the build and check commands.
-- **`extract_county_acfr.py`** reads the budget-versus-actual schedules (General Fund, Children & Youth, Behavioral Health and Developmental Services, Domestic Relations, Aging, Drug & Alcohol, Liquid Fuels) and the GAAP fund balances from each audited report named in `config/county/acfr/<year>.json`, into `data/processed/county/actuals_acfr_<year>.csv`, `validation_acfr_<year>.csv` and `gaap_fund_balance_acfr.csv`. It runs 677 checks (lines add to printed totals, variances foot, balances roll forward, and each report agrees with the others). It needs the packages in `requirements.txt`.
+- **`verify_county_context.py`** (also run by `budget.py --gov lancaster-county --all`; on its own, `python scripts/verify_county_context.py`) reads the page each row of `governments/lancaster-county/notes/context_facts.csv` cites and confirms the figure is printed there, and on the presentation slide named in `also_in`; it writes `data/processed/county/validation_context_county.csv` (64 checks). It needs the packages in `requirements.txt`. The facts file is kept by hand: to add or change a fact, edit the CSV, cite the primary page (resolution, budget book or audited report; the presentation only for a fact nothing else prints), then run this script and the build and check commands.
+- **`extract_county_acfr.py`** reads the budget-versus-actual schedules (General Fund, Children & Youth, Behavioral Health and Developmental Services, Domestic Relations, Aging, Drug & Alcohol, Liquid Fuels) and the GAAP fund balances from each audited report named in `governments/lancaster-county/books/County-ACFR-<year>.yaml`, into `data/processed/county/actuals_acfr_<year>.csv`, `validation_acfr_<year>.csv` and `gaap_fund_balance_acfr.csv`. It runs 677 checks (lines add to printed totals, variances foot, balances roll forward, and each report agrees with the others). It needs the packages in `requirements.txt`.
 
 ### Hand-maintained files
 
@@ -121,7 +121,7 @@ These are reviewed by a person and committed; the scripts read them but never wr
 
 | File | What it holds |
 |---|---|
-| `config/*.json` | each book's column layout, staffing field order and code maps |
+| `governments/<id>/books/*.yaml` | each book's layout, columns, page ranges, staffing field order and code maps |
 | `governments/lancaster-city/notes/known_issues.csv` | reviewed errors in the city's books (shown on the site) |
 | `governments/lancaster-city/notes/sign_corrections.csv`, `governments/lancaster-city/notes/ocr_corrections.csv`, `governments/lancaster-city/notes/staffing_corrections.csv` | proven value fixes, each keeping the printed value and the evidence |
 | `governments/lancaster-city/mapping/units.csv`, `governments/lancaster-city/mapping/org_structure.csv` | departments and bureaus from the 2027 org chart, and which org code belongs to which |
@@ -153,13 +153,11 @@ For the County the same rules apply with its own files: fix `scripts/extract_cou
 ## 5. Build the site data and check it
 
 ```bash
-python scripts/build_dataset.py
-python scripts/check_dataset.py
-python scripts/build_dataset.py --gov lancaster-county   # or --all for every government; --entity county still works
-python scripts/check_dataset.py --gov lancaster-county
+python scripts/build_dataset.py --all
+python scripts/check_dataset.py --all
 ```
 
-The first pair is the City, the second the County; each check must end with **"0 series mismatches"**, and the publish workflow runs all four. `build_dataset.py` and `check_dataset.py` use only the Python standard library (plus PyYAML for the configuration files).
+`--all` builds and checks every government in `site.yaml` (today the City and the County); each check must end with **"0 series mismatches"** and the run ends `--all: 2 government(s) passed`. `build_dataset.py` and `check_dataset.py` use only the Python standard library (plus PyYAML for the configuration files).
 
 The publish workflow also builds and checks the committed but unpublished School District into a scratch folder, so nothing of it lands in `web/`:
 
@@ -217,34 +215,35 @@ Upload `_site/` to any static host. No server code or database is involved.
 ## 8. Every year, or when the City or County publishes a new or amended book
 
 ### A new budget year
-1. Put the PDF in `Budget PDFs - City/`. GitHub refuses files over 100 MB; compress the PDF first if needed.
-2. `python scripts/ingest.py "governments/lancaster-city/sources/<file>.pdf"`; review the inferred config (exit status 2) and clear every failure (exit status 1).
-3. `python scripts/build_dataset.py` and `python scripts/check_dataset.py`. The new year becomes Proposed/Revised and the earlier years move forward automatically. If the build stops on an unmapped org code, add the code to `governments/lancaster-city/mapping/org_structure.csv`.
-4. Look at the site locally (step 6), then commit the PDF, its config, `data/` and `web/data/`, and push to `main`.
+The full sequence, with a real run of every command, is [ONBOARDING.md](ONBOARDING.md) Part A. In short, for the City:
+1. Put the PDF in `governments/lancaster-city/inbox/`. GitHub refuses files over 100 MB; compress the PDF first if needed.
+2. Run `python scripts/budget.py read --gov lancaster-city "<pdf>"`, then `detect`, then `review`, on `governments/lancaster-city/inbox/<file>.pdf`; check the draft, set `status: reviewed`, then `python scripts/budget.py parse --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"`.
+3. `python scripts/build_dataset.py --gov lancaster-city` and `python scripts/check_dataset.py --gov lancaster-city`. The new year becomes Proposed/Revised and the earlier years move forward automatically. If the build stops on an unmapped org code, add the code to `governments/lancaster-city/mapping/org_structure.csv`.
+4. Look at the site locally (step 6), then commit the PDF, its book YAML, `data/processed/`, `governments/lancaster-city/data/` and `web/data/`, and push to `main`.
 
 ### New projections
 When the city publishes projections for later years (as `2028-2029-Budget-Projections.pdf` came with the 2027 budget):
 1. Add the PDF under a clean name and copy `governments/lancaster-city/books/2028-2029-Budget-Projections.yaml` to the new name, changing `source_doc`.
-2. `python scripts/ingest.py "governments/lancaster-city/sources/<file>.pdf"`. Clear every failure; read the cross-check list of lines that appear in only one book.
-3. Remove the old projections book (`git rm` its PDF, config and `data/processed/*<old>*.csv`): the build stops if two projections books both cover years after the newest year. A projections book whose first year is not after the newest budget year is ignored, so after a new budget book arrives the old projections drop off the site on their own.
+2. `python scripts/budget.py --gov lancaster-city "governments/lancaster-city/sources/<file>.pdf"`. Clear every failure; read the cross-check list of lines that appear in only one book.
+3. Remove the old projections book (`git rm` its PDF, book YAML and `data/processed/*<old>*.csv`): the build stops if two projections books both cover years after the newest year. A projections book whose first year is not after the newest budget year is ignored, so after a new budget book arrives the old projections drop off the site on their own.
 4. Rebuild, check, preview, commit, push.
 
 ### An amended edition of the current book
 This is how the 11/16/2026 2027 book was replaced by the 11/19/2026 one:
-1. Add the new PDF and copy the old book's config to the new file name (`config/<new name>.json`), changing `source_doc` and any page numbers in its comments.
-2. `python scripts/ingest.py "governments/lancaster-city/sources/<new file>.pdf"`.
+1. Add the new PDF and copy the old book's YAML to the new file name (`governments/lancaster-city/books/<new name>.yaml`), changing `source_doc` and any page numbers in its comments.
+2. `python scripts/budget.py --gov lancaster-city "governments/lancaster-city/sources/<new file>.pdf"`.
 3. Compare `data/processed/line_items_<old>.csv` with `line_items_<new>.csv` by `org_code` + `object_code`: only the amended lines should differ. If others differ, the new PDF is being read differently; fix that first. (The 11/19 book was re-saved through macOS, which renamed the note font; `extract_budget.py` now accepts both names.)
 4. Move rows in `governments/lancaster-city/notes/known_issues.csv` and `governments/lancaster-city/notes/policy_notes.csv` from the old file name and page to the new ones, and delete rows the new edition fixes.
-5. Remove the old book: `git rm` its PDF, `config/<old>.json` and every `data/processed/*<old>*.csv`.
+5. Remove the old book: `git rm` its PDF, `governments/lancaster-city/books/<old>.yaml` and every `data/processed/*<old>*.csv`.
 6. Rebuild and check (step 5), preview, commit, push.
 
 ### A new org chart
 Add the PDFs, run `python scripts/extract_org_descriptions.py --pdf "<new descriptions PDF>" --out data/org_descriptions_<year>.csv`, and review `governments/lancaster-city/mapping/units.csv` and `governments/lancaster-city/mapping/org_structure.csv` against the new chart (the file names and the build's references to them would move to the new year).
 
 ### A new County budget year or audited report
-1. Save the new County book as `governments/lancaster-county/sources/County-<year>-Budget-Book.pdf` (keep it under 100 MB) and give it a `governments/lancaster-county/books/County-<year>-Budget-Book.yaml` modelled on the 2026 one (a scan also needs the `ocr` block). Run `python scripts/ingest.py --county` and clear every failure: fix the parsing, or record a reviewed source error in `governments/lancaster-county/notes/known_issues.csv`. Never widen the tolerance.
+1. Save the new County book as `governments/lancaster-county/sources/County-<year>-Budget-Book.pdf` (keep it under 100 MB) and give it a `governments/lancaster-county/books/County-<year>-Budget-Book.yaml` modelled on the 2026 one (a scan also needs the `ocr` block). Run `python scripts/budget.py --gov lancaster-county --all` and clear every failure: fix the parsing, or record a reviewed source error in `governments/lancaster-county/notes/known_issues.csv`. Never widen the tolerance.
 2. Add rows to `governments/lancaster-county/mapping/departments.csv` for new departments (an unlisted code still builds, under its printed name, with a note) and to `governments/lancaster-county/mapping/account_changes.csv` when the County folds accounts together.
 3. For a new audited report, save it as `governments/lancaster-county/sources/ACFR/County-ACFR-<year>.pdf`, add `governments/lancaster-county/books/County-ACFR-<year>.yaml` (copy the 2025 one; update the addresses and schedule pages) and run `python scripts/extract_county_acfr.py`.
-4. For a new budget resolution, save it as `governments/lancaster-county/sources/Resolutions/County-Resolution-<number>-of-<year>.pdf`, add `governments/lancaster-county/books/County-Resolution-<number>-of-<year>.yaml` (copy the 2026 one, set `budget_year`; update the file name, resolution number, address and `copies`) and run `python scripts/ingest.py --county`. The General Fund Balance page gains the Budget year by itself.
+4. For a new budget resolution, save it as `governments/lancaster-county/sources/Resolutions/County-Resolution-<number>-of-<year>.pdf`, add `governments/lancaster-county/books/County-Resolution-<number>-of-<year>.yaml` (copy the 2026 one, set `budget_year`; update the file name, resolution number, address and `copies`) and run `python scripts/budget.py --gov lancaster-county --all`. The General Fund Balance page gains the Budget year by itself.
 5. Update `governments/lancaster-county/notes/context_facts.csv` for the new year (tax rate, assessed value, Capital Improvement Fund, agency grants and the rest, each from the resolution, book or audited report; add the new year's presentation to `governments/lancaster-county/sources/` the same way if the County publishes one) and run `python scripts/verify_county_context.py`.
-6. Run the four build and check commands in step 5. The County's newest year changes automatically; set `adopted` for it in `web/config.json` (`entities.county`) so the status line cites the adopting resolution.
+6. Run build and check (`build_dataset.py --all`, `check_dataset.py --all`). The County's newest year changes automatically: `display.measures.budget.book: newest_that_prints_the_year` picks it, and the status line cites the newest book.
