@@ -647,15 +647,14 @@ python scripts/check_dataset.py --gov <id>
 
 **Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it. Lancaster is built and checked but stays out of that list for now, so `--all` skips it and the site keeps the City's and County's pages. To verify it while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
 
-**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These files are committed only when the district is published (listed in `site.yaml`; the publishing step below). Until then they are a preview and must not be committed: after you have looked at them, delete the folder, for Lancaster:
+**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These are generated at build time and are not committed, published or not. Until the district is listed they are a preview: after you have looked at them, delete the folder, for Lancaster:
 
 ```bash
 rm -rf web/data/lancaster-sd          # for another district: rm -rf web/data/<id>
-git checkout -- web/data              # manifest.json changes only its "generated" time stamp
-git status --short                    # no <id> path may be listed
+git status --short                    # clean: web/data/ is not tracked
 ```
 
-Do not add a `.gitignore` rule for `web/data/<id>/`: once the district is published, its data files are committed with it.
+`web/data/` is already git-ignored (the site JSON is build output, never committed), so there is no rule to add here and nothing to take out of Git when you preview a district.
 
 What the build does:
 
@@ -732,8 +731,7 @@ python -m http.server 8765 --directory web
 ```bash
 rm -rf web/data/<id> web/school
 python scripts/build_dataset.py --all
-git checkout -- web/data          # the rebuild changes only the "generated" time stamps
-git status --short                # no <id> or school/ paths may be listed
+git status --short                # clean: web/data/ is not tracked
 ```
 
 For Lancaster, with `  - lancaster-sd` added after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged) and writes 50 more address pages, 159 in all:

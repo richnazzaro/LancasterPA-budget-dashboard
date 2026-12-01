@@ -166,7 +166,7 @@ python scripts/build_dataset.py --gov lancaster-sd --out "$TMPDIR/lancaster-sd"
 python scripts/check_dataset.py --gov lancaster-sd --data "$TMPDIR/lancaster-sd"   # must end "0 series mismatches"
 ```
 
-Without `--out`, `build_dataset.py --gov lancaster-sd` writes `web/data/lancaster-sd/` and the site pages; the district is not listed in `site.yaml`, so delete that folder rather than commit it while the district is unpublished.
+Without `--out`, `build_dataset.py --gov lancaster-sd` writes `web/data/lancaster-sd/` and the site pages; the district is not listed in `site.yaml`, and `web/data/` and the address pages are generated at build time and are not committed, so that output is a preview the build rewrites.
 
 `build_dataset.py` writes `web/data/budget.json`, `staffing.json`, `changes.json`, `positions.json` and `conflicts.json`, then `web/data/manifest.json` (`scripts/manifest.py`) and last a copy of `web/index.html` at every address of the site (`scripts/build_pages.py`: `web/city/…/index.html`, `web/county/…/index.html`, `web/404.html`; run it alone with `python scripts/build_pages.py`, check with `--check`). `check_dataset.py` also fails when one of those pages is missing or stale. `check_dataset.py` recomputes every figure the site shows from the CSVs, checks every printed total and gap flag (it lists each ≠ flag the site shows), and must end with **"0 series mismatches"**.
 
@@ -179,13 +179,15 @@ git status --short
 git diff --stat
 ```
 
-On a clean rebuild of an unchanged repository, every file in `data/processed/` and `data/processed/county/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content. To throw those away: `git checkout -- data/processed/ web/data/`.
+On a clean rebuild of an unchanged repository, every file in `data/processed/` and `data/processed/county/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
 
 ## 6. Preview locally
 
 ```bash
 python -m http.server 8765 --directory web
 ```
+
+On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
 
 Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/`, so the PDF links work for both entities. The City is at `#/` and the County at `#/county/`; the City / County tabs at the top of the left rail switch between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
 
@@ -219,7 +221,7 @@ The full sequence, with a real run of every command, is [ONBOARDING.md](ONBOARDI
 1. Put the PDF in `governments/lancaster-city/inbox/`. GitHub refuses files over 100 MB; compress the PDF first if needed.
 2. Run `python scripts/budget.py read --gov lancaster-city "<pdf>"`, then `detect`, then `review`, on `governments/lancaster-city/inbox/<file>.pdf`; check the draft, set `status: reviewed`, then `python scripts/budget.py parse --gov lancaster-city "governments/lancaster-city/inbox/<file>.pdf"`.
 3. `python scripts/build_dataset.py --gov lancaster-city` and `python scripts/check_dataset.py --gov lancaster-city`. The new year becomes Proposed/Revised and the earlier years move forward automatically. If the build stops on an unmapped org code, add the code to `governments/lancaster-city/mapping/org_structure.csv`.
-4. Look at the site locally (step 6), then commit the PDF, its book YAML, `data/processed/`, `governments/lancaster-city/data/` and `web/data/`, and push to `main`.
+4. Look at the site locally (step 6), then commit the PDF, its book YAML, `data/processed/` and `governments/lancaster-city/data/`, and push to `main`.
 
 ### New projections
 When the city publishes projections for later years (as `2028-2029-Budget-Projections.pdf` came with the 2027 budget):

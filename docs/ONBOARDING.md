@@ -72,7 +72,7 @@ governments/<id>/
   review/<pdf-name>/         generated: page text, words, headings, review page, checks
   data/                  generated per-book CSVs (income, spending, staffing, balance)
 data/processed/<id>/      generated canonical CSVs the site build reads
-web/data/<id>/            generated site JSON (budget, changes, conflicts)
+web/data/<id>/            generated site JSON (budget, changes, conflicts); not committed
 ```
 
 **One layout family per PDF kind.** The engine recognises six families (the first two rows are one family, `lineitem_columns`, with two readings); a new area reuses one:
@@ -445,15 +445,17 @@ python -m http.server 8765 --directory web
 open http://localhost:8765/city/
 ```
 
+On a fresh clone run the build once first (`python scripts/build_dataset.py --all`, about 2 seconds): `web/data/`, `web/city/`, `web/county/` and `web/404.html` are generated at build time and are not committed, so `web/` has nothing to serve until the build has run.
+
 Check the new year on the summary, Income, What changed and the Reserve/Fund Balance page, in light and dark, at desktop and 375 px.
 
 ### A10. Commit and publish
 
-Commit the PDF (now in `sources/`), the book YAML, `data/processed/<id>/`, `governments/<id>/data/`, the review page and `web/data/`:
+Commit the PDF (now in `sources/`), the book YAML, `data/processed/<id>/`, `governments/<id>/data/` and the review page:
 
 ```bash
 git add governments/<id>/sources governments/<id>/books governments/<id>/mapping governments/<id>/notes \
-        governments/<id>/data governments/<id>/review data/processed/<id> web/data
+        governments/<id>/data governments/<id>/review data/processed/<id>
 git commit -m "Budget year <year>: <government>"
 git push
 ```
@@ -626,7 +628,7 @@ python -m http.server 8765 --directory web
 open http://localhost:8765/
 ```
 
-The build writes `web/data/<id>/` and, because the government is now listed, the address pages under `web/<route>/`. Commit both with the data.
+The build writes `web/data/<id>/` and, because the government is now listed, the address pages under `web/<route>/`. Both are generated at build time and are not committed: commit the CSVs and config under `data/processed/<id>/` and `governments/<id>/`, and the build regenerates them.
 
 ### B10. Publish
 
@@ -644,9 +646,7 @@ For a site that is only your area, delete the example governments and their outp
 ```bash
 git rm -r governments/lancaster-city governments/lancaster-county governments/lancaster-sd
 git rm -r data/processed/county data/processed/lancaster-sd data/processed/*.csv
-git rm -r web/data/lancaster-sd web/data/county web/data/budget.json web/data/changes.json \
-          web/data/conflicts.json web/data/positions.json web/data/staffing.json web/data/tax_rates.json \
-          web/city web/county web/school
+rm -rf web/data web/city web/county web/school web/404.html   # generated output: not tracked, so not `git rm`
 ```
 
 The City's canonical CSVs sit in the root of `data/processed/` (its older convention); `data/processed/*.csv` removes them. Then:
@@ -703,9 +703,9 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `governments/<id>/review/<pdf-name>/` | yes | `read`/`detect`/`review`/`parse` | review page, headings and checks (committed); page text and words (generated, not committed — run `scripts/regen_review.py`) |
 | `governments/<id>/data/*.csv` | yes | `parse` | per-book rows as printed |
 | `data/processed/<id>/*.csv` | yes | `parse`/family run | canonical CSVs the build reads |
-| `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data |
-| `web/data/manifest.json` | yes | `manifest.py` | the only file the site reads |
-| `web/<route>/…/index.html`, `web/404.html` | yes | `build_pages.py` | one page per address |
+| `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data (not committed; rebuilt at build time) |
+| `web/data/manifest.json` | yes | `manifest.py` | the only file the site reads (not committed) |
+| `web/<route>/…/index.html`, `web/404.html` | yes | `build_pages.py` | one page per address (not committed) |
 | `docs/CONFIG.md` | yes | `scripts/docs_config.py` | every field, from the schemas |
 
 ## Appendix 3 — Common failures
