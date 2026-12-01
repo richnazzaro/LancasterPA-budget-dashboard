@@ -1,7 +1,0 @@
-# Scratch About page. Schema: schemas/about.schema.json.
-layout:
-  columns:
-    - [sources]
-  after: []
-text:
-  sources: Scratch school district used only to test the owner flow. Figures come from PDE-2028 forms copied from another school district (Manheim Township SD, pa.gov).

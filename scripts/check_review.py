@@ -261,7 +261,7 @@ def check(page_path, headings_csv=None):
 
 def check_all():
     """Check every committed review/<stem>/index.html of the published governments, then of any other government
-    folder that has them (a scratch one such as replay-city).  One OK or FAIL line per page; returns the exit code."""
+    folder that has them (a scratch government).  One OK or FAIL line per page; returns the exit code."""
     published = govconfig.published_governments()
     ids = published + [g for g in govconfig.list_governments() if g not in published]
     bad = total = 0

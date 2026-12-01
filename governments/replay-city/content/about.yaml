@@ -1,7 +1,0 @@
-# Scratch About page. Schema: schemas/about.schema.json.
-layout:
-  columns:
-    - [sources]
-  after: []
-text:
-  sources: Scratch government used only to test the owner flow. Figures come from a PDF copied from another government.

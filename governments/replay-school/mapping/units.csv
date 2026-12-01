@@ -1,8 +1,0 @@
-department,unit,kind,division,chart_page,descriptions,aliases,notes
-Instruction,,department,,,,,"Fixture: form functions 1000-1999 (expenditure detail p14 of both forms). Only these and function 5100 are listed, so the build's default (a function this file does not list is its own department) stays tested."
-Instruction,1100 Regular Programs - Elementary / Secondary,bureau,,,,,Form function 1100 (p14).
-Instruction,1200 Special Programs - Elementary / Secondary,bureau,,,,,Form function 1200 (p14).
-Instruction,1300 Vocational Education,bureau,,,,,Form function 1300 (p14).
-Instruction,1400 Other Instructional Programs - Elementary / Secondary,bureau,,,,,Form function 1400 (p14).
-Instruction,1500 Nonpublic School Programs,bureau,,,,,Form function 1500 (p14).
-Debt Service,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,"Form function 5100 (p16): one function, so no units under it; a whole-department row names the function in unit."
