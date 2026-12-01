@@ -12,7 +12,7 @@ vocabulary:
   department: Group              # web/app.js JT(): ['Group', 'Department', 'Line item'] for the County
   unit: Department               # web/app.js JT() and UW ('department') for the County
   line_item: Line item           # web/app.js JT()
-  budget_document: budget book   # web/config.json County footer: "published budget books"
+  budget_document: budget book
   reserve_document: Fund Balance Projection   # web/app.js reserve notes and What changed: the document that prints the reserve fund's balance
   self_reference: the County     # running text: "What changed across the County"
   self_possessive: the County's

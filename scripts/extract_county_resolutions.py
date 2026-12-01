@@ -10,7 +10,7 @@ Agencies", Total) of receipts, the fund balance available at the start of the
 year, expenditures and the fund balance remaining at the end. It is the only
 County document that says how the General Fund's budget gap is covered: by the
 fund balance (docs/COUNTY_RESEARCH.md section 3). Each resolution has a book YAML,
-governments/<id>/books/<pdf stem>.yaml (layout_family budget_resolution), naming the
+governments/<id>/books/<pdf-name>.yaml (layout_family budget_resolution), naming the
 PDF (saved in the sources folder's `folder`), its budget year, page, source URL and
 any reprint of it in a budget book.
 

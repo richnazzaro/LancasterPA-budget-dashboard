@@ -380,7 +380,7 @@ def figure_label(gov: dict | str, figure: str) -> str:
 
 
 def book_config(gov_id: str, pdf_name: str) -> dict | None:
-    """governments/<id>/books/<pdf stem>.yaml, checked; None when the book has no YAML yet."""
+    """governments/<id>/books/<pdf-name>.yaml, checked; None when the book has no YAML yet."""
     path = books_dir(gov_id) / f"{Path(pdf_name).stem}.yaml"
     if not path.exists():
         return None

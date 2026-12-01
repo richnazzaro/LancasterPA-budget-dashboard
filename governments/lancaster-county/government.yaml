@@ -1,10 +1,10 @@
 # The County of Lancaster, PA. Schema: schemas/government.schema.json.
-# Since Phase 2 the County pipeline reads this folder (books/, mapping/, notes/, content/, sources/) through
-# scripts/govconfig.py; the website still reads web/config.json until Phase 3.
+# scripts/govconfig.py reads this folder (books/, mapping/, notes/, content/, sources/); scripts/manifest.py
+# turns it into the County's entry in web/data/manifest.json, the file the website reads.
 id: lancaster-county                     # PLAN.md decision D6
-name: County of Lancaster, PA            # web/config.json entities.county.entity.name
-short_name: County of Lancaster          # web/config.json entities.county.entity.short
-kind: county                             # web/config.json entities.county.entity.kind
+name: County of Lancaster, PA
+short_name: County of Lancaster
+kind: county
 route: county                            # PLAN.md decision D6 (/county/...); today #/county/...
 
 fiscal_year:
@@ -13,8 +13,8 @@ fiscal_year:
 
 sources_dir: governments/lancaster-county/sources   # the processed PDFs (books at the top, ACFR/, Resolutions/); published at pdf_path
 source_path_label: Budget PDFs - County  # written before ACFR/ and Resolutions/ in budget.json `path` fields (was build_county.py ACFR_PDF_DIR, RESOLUTION_PDF_DIR; the PDFs' folder until Phase 2)
-pdf_path: pdfs/county/                   # web/config.json entities.county.paths.pdfs
-data_path: data/county/                  # web/config.json entities.county.paths.data
+pdf_path: pdfs/county/                   # published as web/pdfs/county/
+data_path: data/county/                  # where this government's JSON is written under web/
 processed_dir: data/processed/county     # generated CSVs the build reads
 
 display:
@@ -37,9 +37,9 @@ display:
     actual:
       label: Actual
       source: audited_reports            # web/data/county/budget.json rule.actual.source: "County ACFR, budget-vs-actual schedules (budgetary basis)"
-  primary_fund: General Fund             # web/config.json entities.county.default_fund
+  primary_fund: General Fund
   reserve_name: General Fund Balance     # web/data/county/budget.json reserve.name
-  fund_names:                            # web/config.json entities.county.fund_names
+  fund_names:
     Fund B: Liquid Fuels (Fund B)
     Fund E: Drug & Alcohol (Fund E)
     Fund EI: Early Intervention (Fund EI)
@@ -65,7 +65,7 @@ features:
   unit_descriptions: "off"                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)
 
-text:                                    # web/config.json entities.county
+text:
   switch_label: County
   title_suffix: ": County"
   possessive: the County of Lancaster's
@@ -75,7 +75,7 @@ text:                                    # web/config.json entities.county
   source_labels:                         # how the County's notes name its documents (web/app.js cleanNote)
     - {file: "County-ACFR-{year}.pdf", label: "the {year} audited report"}
     - {file: "County-{year}-Budget-Book.pdf", label: "the {year} budget book"}
-  adopted:                               # web/config.json entities.county.adopted
+  adopted:
     year: 2026
     text: adopted Dec 24, 2025 (Resolution 79 of 2025)
   actuals_note:                          # budget.json actuals_note: the notes under the Actuals section (was scripts/build_county.py ACTUALS_NOTE)
@@ -86,7 +86,7 @@ text:                                    # web/config.json entities.county
     - "The budget books count transfers to other funds (the County match) as General Fund expenditure, and count them again as revenue of the receiving special funds. The ACFR reports transfers separately from revenue and expenditure, so compare a book's total with the actual total plus transfers."
     - "The budget shown is the County's adopted budget from its budget books. The ACFR's own 'original budget' column is not used: for 2023 and 2024 it does not match the adopted budget."
 
-data_files:                              # web/config.json entities.county.files
+data_files:
   eager: [changes, fund_balance_gaap]
 
 org:                                     # departments and groups (was scripts/build_county.py CHART_DOC, CHART_PAGE, GROUPS_ORDER)

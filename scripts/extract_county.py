@@ -2,7 +2,7 @@
 
     python scripts/extract_county.py "governments/lancaster-county/sources/County-2026-Budget-Book.pdf"
 
-The book's settings come from governments/<id>/books/<pdf stem>.yaml (layout_family xposition_rows); --gov picks the
+The book's settings come from governments/<id>/books/<pdf-name>.yaml (layout_family xposition_rows); --gov picks the
 government when more than one has books of this family.
 
 The County books print each year's budget beside the prior year's, with the
@@ -559,7 +559,7 @@ def crossbook(gov):
 
 def run(pdf, gov, quiet=False):
     """Extract and validate one book of the government `gov`; return (exit status, report lines). The book's settings
-    come from governments/<id>/books/<pdf stem>.yaml."""
+    come from governments/<id>/books/<pdf-name>.yaml."""
     pdf = Path(pdf)
     cfg = govconfig.book_config(gov.id, pdf.name) or {}
     out_dir = gov.processed

@@ -11,7 +11,7 @@ Usage:
     python scripts/ingest.py --all --dir "/path/to/folder of PDFs"
     python scripts/ingest.py --county              # old name for --gov <route county> --all
 
-Each PDF is read by the reader its book YAML (governments/<id>/books/<pdf stem>.yaml) names with layout_family
+Each PDF is read by the reader its book YAML (governments/<id>/books/<pdf-name>.yaml) names with layout_family
 (the READERS table below). PDFs that government.yaml names as other documents (an org chart, unit descriptions, a
 budget presentation) are skipped by --all. Two kinds of reader:
   - per book (lineitem_columns, projection_book, pde2028): steps 1-4 below, one PDF at a time (a pde2028 form's

@@ -12,7 +12,7 @@ config's "source" picks where word boxes come from:
 Steps:
   1. Get word boxes for every page.
   2. Read each page's column header and check it against the book's config
-     (governments/<id>/books/<pdf stem>.yaml). Assign every number to a column by its
+     (governments/<id>/books/<pdf-name>.yaml). Assign every number to a column by its
      x-position on the page, not by its order in the line.
   3. Rebuild line items, section TOTAL rows and staffing schedules, and
      re-check every printed total exactly as extract_budget.py does.
@@ -854,7 +854,7 @@ def main():
 
 def run(pdf, config=None, out=OUT_DIR, gov=None):
     """Extract and validate one book. Returns a stats dict ("ok" = no
-    unreviewed failures). The layout comes from the government's books/<pdf stem>.yaml."""
+    unreviewed failures). The layout comes from the government's books/<pdf-name>.yaml."""
     import govconfig
     gov = govconfig.resolve_government(gov)
     args = argparse.Namespace(pdf=Path(pdf), config=config, out=Path(out))
