@@ -325,7 +325,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].deadline` | true/false | no | true = a date the rules require. | `true` |
 | `steps[].new_year` | true/false | no | true = the step where the budget year begins. | `false` |
 | `steps[].when` | text | yes | The date or timing in words. | `By Dec 15` |
-| `steps[].date` | text | no | The fixed month and day the rules set, as MM-DD, so the page can mark the step the calendar reaches next by the reader's own clock. Omit for a step the rules tie to a notice, a meeting or another step: a guessed date would put a deadline on the page the charter does not set. | `12-15` |
+| `steps[].date` | text | no | The date the page marks as next by the reader's own clock. MM-DD repeats every year, for a day the rules fix (Jan 1, Dec 31); YYYY-MM-DD is one year's date only, for a date a government posts for a single cycle, and stops being marked once it has passed. Omit for a step tied to a notice, a meeting or another step: a guessed date would put a deadline on the page that the rules do not set. | `12-15` |
 | `steps[].title` | text | yes | The step's short title. | `Council adopts the budget` |
 | `steps[].who` | list of text | yes | Who acts. | `["Council"]` |
 | `steps[].body` | text | yes | What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link). | `Council adopts the budget ordinance.` |
