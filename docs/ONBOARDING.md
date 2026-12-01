@@ -512,21 +512,20 @@ cp -R docs/templates/school_district/. governments/<id>/
 
 The template's [README](templates/school_district/README.md) lists every marker and what to put there. `validate_config.py` refuses a marker until it is filled.
 
-**City or County:** there is no separate template, because the mapping files are the area's own chart of accounts. Start from the closest sibling and delete its data:
+**City or County:** copy the template for the kind, then fill every `FILL` marker.
 
 ```bash
-cp -R governments/lancaster-city/{government.yaml,mapping,notes,content,books} governments/<id>/
+cp -R docs/templates/city/. governments/<id>/      # or docs/templates/county/.
 ```
 
-Then:
+The [City template](templates/city/README.md) and [County template](templates/county/README.md) are neutral: `government.yaml`,
+the mapping CSV headers, one primary-fund row, `content/about.yaml` and the `notes/` headers. They contain no Lancaster
+fund, department, unit or org-code rows and no book YAMLs, so there is nothing to empty. The README lists the fill order;
+the next two steps are the same field table as for a School District.
 
-1. delete `books/*.yaml` (or keep one as a model under a new name);
-2. empty the mapping CSVs of Lancaster rows (keep the header; keep the column shapes);
-3. set `id`, `route`, the names and the paths in `government.yaml` (next step).
-
-For a County, copy `lancaster-county` the same way and keep one book YAML, one resolution YAML and one ACFR YAML as models.
-
-**Do not copy `sources/`, `data/`, `review/`, or `data/processed/<id>/`.** They are this area's PDFs and output, and copying them makes a build that looks right but describes Lancaster.
+If you would rather start from a real book, copy **one** `books/<pdf-name>.yaml` from the nearest sibling as a model and
+change its values; do not copy the sibling's `mapping/` rows, `sources/`, `data/`, `review/`, or `data/processed/<id>/`.
+They are its chart of accounts, PDFs and output, and copying them makes a build that looks right but describes Lancaster.
 
 ### B4. Fill `government.yaml`
 
@@ -577,6 +576,8 @@ The minimum for a first build:
 |---|---|---|
 | `mapping/funds.csv` | one row with `role: primary` for the main fund | another fund appears |
 | `mapping/units.csv` (City, School) or `mapping/departments.csv` (County) | header only; unmapped units show as their own department | you want to group printed units |
+| `mapping/org_structure.csv` (City) | header only; `parse` stops on an org code until a row maps it | the first book is parsed |
+| `content/org_descriptions.csv` (City) | header only | you want the org chart's "what it does" text on the site |
 | `mapping/income_rules.csv` | header only; the parse fails on a look-alike line until a rule explains it | a transfer/draw line appears |
 | `mapping/income_sources.csv` | header only; the printed groups are used | you want reader-facing source names |
 | `mapping/tax_rates.csv` | header only until a rate is known | you turn the tax page on |

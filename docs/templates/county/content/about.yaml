@@ -1,0 +1,8 @@
+# About page. Schema: schemas/about.schema.json. `text` keys are sections the page knows (see CONFIG.md "About page").
+# Replace the placeholder with the county's own wording, or copy sections from another government's about.yaml.
+layout:
+  columns:
+    - [sources]
+  after: []
+text:
+  sources: "<FILL: where the figures come from, in the county's own terms>"
