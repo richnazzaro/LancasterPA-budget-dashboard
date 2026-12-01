@@ -467,7 +467,7 @@ Support Services,2700 Student Transportation Services,bureau,,,,,Form function 2
 Other Financing Uses,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,"Form function 5100 (p17): debt payments and transfers out. One function, so no units under it; the row names the function in unit."
 ```
 
-A function the file does not list is shown as its own department, so you can start with a few rows. The committed fixture `governments/replay-school/mapping/units.csv` maps only the 1000s functions and 5100 this way.
+A function the file does not list is shown as its own department, so you can start with a few rows; Lancaster's `mapping/units.csv` is header-only (every function its own department), and the rows above show how a district that groups them writes the file.
 
 The site's words for these levels come from `kinds/school_district.yaml`: today "Function" for a department and "Program" for a unit. If you group as above, those words should change too (see [section 4](#4-decisions-you-make-in-the-pilot)). Write the decision down there either way.
 
@@ -825,6 +825,6 @@ Write each decision down (here, in the pilot notes, or in the file's `notes`/`ev
 
 - Step 6 needs two edits, not one (`status` and deleting `_generated`); the draft's own header comment mentions only the status.
 - The review page shows the form's pages as `narrative` with low confidence; `check_review.py` still passes.
-- `governments/<id>/sources/` and `inbox/` are git-ignored only for `replay-school`; a real district's PDFs are meant to be committed (they are what the site links to), so check the file sizes (GitHub's limit is 100 MB) before committing. Lancaster's forms are about 3 MB each.
+- A district's `sources/` and `inbox/` hold PDFs meant to be committed (they are what the site links to), so check the file sizes (GitHub's limit is 100 MB) before committing. Lancaster's forms are about 3 MB each.
 - The `parse` step writes into `data/processed/<id>/`, outside the government folder. If you remove a scratch government, remove that folder too.
 - A government's `vocabulary:` block can't set plurals or `self_possessive`; only the kind file can.

@@ -456,7 +456,7 @@ Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments
 
 Every fund of one government, with its role and a plain description. Code is the org-code prefix the book uses for the fund (empty for the tax-funded main fund). Roles: primary = the fund the site opens on and the pages treat as the tax-funded one; enterprise = a self-supporting utility; special = a small fund with its own revenue; capital = a capital-projects fund; reserve = a savings fund shown last in a list. printed_names are the words a printed roll-up label uses for the fund (semicolon-separated, lower case), so a printed total can be matched to its fund.
 
-Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`, `governments/replay-city/mapping/funds.csv`, `governments/replay-school/mapping/funds.csv`.
+Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/funds.csv`, `governments/lancaster-county/mapping/funds.csv`, `governments/lancaster-sd/mapping/funds.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -473,7 +473,7 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 
 Revenue lines that are not income: draws from savings, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
 
-Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/replay-city/mapping/income_rules.csv`, `governments/replay-school/mapping/income_rules.csv`.
+Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/lancaster-sd/mapping/income_rules.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -487,7 +487,7 @@ Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/la
 
 Revenue object code -&gt; the income source it is shown under in the Income Sources panel (taxes one by one, grants, one-time federal money). Lines not listed fall back to the newest book's printed revenue group.
 
-Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_sources.csv`, `governments/replay-city/mapping/income_sources.csv`.
+Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_sources.csv`, `governments/lancaster-sd/mapping/income_sources.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -500,7 +500,7 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 
 Reviewed errors and oddities in the source PDFs (a printed total that does not add up, a missing page). A failed check is accepted only when a row here explains it. The site lists these notes on its About panel.
 
-Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`, `governments/replay-city/notes/known_issues.csv`, `governments/replay-school/notes/known_issues.csv`.
+Schema: `schemas/csv/known_issues.schema.json`. Today's file(s): `governments/lancaster-city/notes/known_issues.csv`, `governments/lancaster-county/notes/known_issues.csv`, `governments/lancaster-sd/notes/known_issues.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -575,7 +575,7 @@ Schema: `schemas/csv/org_structure.schema.json`. Today's file(s): `governments/l
 
 The units on the newest City org chart: departments and the bureaus under them, with chart pages and links to their descriptions.
 
-Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`, `governments/replay-city/mapping/units.csv`, `governments/replay-school/mapping/units.csv`.
+Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`, `governments/lancaster-sd/mapping/units.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

@@ -339,7 +339,7 @@ def list_governments() -> list[str]:
 
 def published_governments() -> list[str]:
     """The governments site.yaml lists: what --all builds and checks. A government folder not listed there (a scratch
-    one such as replay-city, or one being onboarded) is read and parsed on its own with --gov but is never published."""
+    one such as a scratch government, or one being onboarded) is read and parsed on its own with --gov but is never published."""
     found = set(list_governments())
     try:
         order = read_yaml(SITE_FILE).get("governments", [])
