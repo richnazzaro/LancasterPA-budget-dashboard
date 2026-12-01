@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every portable configuration file and hand-kept CSV against its schema (docs/portable/PLAN.md step 0.4).
+"""Check every configuration file and hand-kept CSV against its schema.
 
 What it checks:
   site.yaml, kinds/*.yaml, governments/*/government.yaml, and when present governments/*/books/*.yaml,

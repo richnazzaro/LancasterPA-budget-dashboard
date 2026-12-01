@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Write a page for every address of the site, so each real path (/<route>/, /<route>/changes, ...) opens the site
-(docs/portable/PLAN.md step 3.3, Phase 3B).
+"""Write a page for every address of the site, so each real path (/<route>/, /<route>/changes, ...) opens the site.
 
 The site is one page (web/index.html) that draws every view in the browser from the address. GitHub Pages has no
 server rewrites, so an address works only when a file sits at that path: this script copies web/index.html, byte for

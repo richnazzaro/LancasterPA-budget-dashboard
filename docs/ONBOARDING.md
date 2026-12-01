@@ -9,7 +9,7 @@ Both parts use the same engine: a government folder, a YAML description of each 
 
 Every command is shown twice: with the placeholders, then filled in for Lancaster with the output the run printed. The outputs were copied from real runs (the City and County read/detect/review runs on scratch copies of the repository on 2026-11-30; the school runs on the committed district; the committed City parse numbers from the Phase 4 run). Another area's pages, totals and counts will differ.
 
-For the School District's own deep dive (finding the state's PDFs, the form's pages, the wording), see [SCHOOL_DISTRICT.md](portable/SCHOOL_DISTRICT.md).
+For the School District's own deep dive (finding the state's PDFs, the form's pages, the wording), see [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md).
 
 ## The placeholders in this guide
 
@@ -221,7 +221,7 @@ python scripts/budget.py detect --gov lancaster-sd "governments/lancaster-sd/inb
 draft: governments/lancaster-sd/books/25-26 budget.yaml
   entity 'Lancaster SD', kind budget, budget year 2026, family pde2028, 1 layout(s)
   title '2025-2026 Final General Fund Budget'
-  note: the title prints 2025-2026; stored as book_year 2026 (a July-June year is stored as its ending year, PLAN.md D1)
+  note: the title prints 2025-2026; stored as book_year 2026 (a July-June year is stored as its ending year)
 ```
 
 City (scratch run on the 2027 book):
@@ -385,7 +385,7 @@ The draft copies the previous book's maps. Anything new in this year's book is r
 
 The build stops on an unmapped City org code; add it to `org_structure.csv`. A County department with no row still builds under its printed name with a note. `income_rules.csv` is the file that changes most years: a transfer or a draw counted as income distorts the income totals, so the parse fails until a rule row explains it.
 
-Detailed column tables for every mapping file are in [CONFIG.md](portable/CONFIG.md).
+Detailed column tables for every mapping file are in [CONFIG.md](CONFIG.md).
 
 ### A8. Tax rates and policy notes
 
@@ -418,7 +418,7 @@ Then the settings: `government.yaml` `features.tax_estimate: auto`, and in `site
 
 `check_dataset.py` validates the rows, cross-checks rates printed elsewhere, and fails if `web/data/tax_rates.json` is stale. It does **not** check coverage: a new year with no rate row passes silently, so add the row when the rate is set.
 
-School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then write the rows ([SCHOOL_DISTRICT.md step 10](portable/SCHOOL_DISTRICT.md#step-10-tax-rates-add-them-by-hand)).
+School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then write the rows ([SCHOOL_DISTRICT.md step 10](SCHOOL_DISTRICT.md#step-10-tax-rates-add-them-by-hand)).
 
 ### A9. Build, check, preview
 
@@ -505,10 +505,10 @@ mkdir -p governments/<id>/{books,mapping,notes,content,inbox,sources}
 **School District:** copy the template, then fill every `FILL` marker.
 
 ```bash
-cp -R docs/portable/templates/school_district/. governments/<id>/
+cp -R docs/templates/school_district/. governments/<id>/
 ```
 
-The template's [README](portable/templates/school_district/README.md) lists every marker and what to put there. `validate_config.py` refuses a marker until it is filled.
+The template's [README](templates/school_district/README.md) lists every marker and what to put there. `validate_config.py` refuses a marker until it is filled.
 
 **City or County:** there is no separate template, because the mapping files are the area's own chart of accounts. Start from the closest sibling and delete its data:
 
@@ -528,7 +528,7 @@ For a County, copy `lancaster-county` the same way and keep one book YAML, one r
 
 ### B4. Fill `government.yaml`
 
-Every value is data; the schema is in `schemas/government.schema.json` and the field reference in [CONFIG.md](portable/CONFIG.md). The fields that matter first:
+Every value is data; the schema is in `schemas/government.schema.json` and the field reference in [CONFIG.md](CONFIG.md). The fields that matter first:
 
 | Field | Example (school) | What it does |
 |---|---|---|
@@ -703,7 +703,7 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data |
 | `web/data/manifest.json` | yes | `manifest.py` | the only file the site reads |
 | `web/<route>/…/index.html`, `web/404.html` | yes | `build_pages.py` | one page per address |
-| `docs/portable/CONFIG.md` | yes | `scripts/docs_config.py` | every field, from the schemas |
+| `docs/CONFIG.md` | yes | `scripts/docs_config.py` | every field, from the schemas |
 
 ## Appendix 3 — Common failures
 

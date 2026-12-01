@@ -416,7 +416,7 @@ def draft_form_book(pdf_path, source, result):
             cfg["line_items"] = {"columns": [{"fiscal_year": years[0], "figure": figure}]}
         if form.get("start") and form.get("end"):
             notes.append(f"the title prints {form['start']}-{form['end']}; stored as book_year {years[0]} (a "
-                         f"July-June year is stored as its ending year, PLAN.md D1)")
+                         f"July-June year is stored as its ending year, decision D1)")
     else:
         notes.append("no year span on the form's title; book_year and years not set")
     if result["pages"]:

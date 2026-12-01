@@ -1,6 +1,6 @@
 # Adding a School District
 
-The School District's own deep dive: finding the PDE-2028 PDFs, the form's pages, the income rules, the district's wording and its tax rates. The shared five steps are in [ONBOARDING.md](../ONBOARDING.md) Part A; this page covers what only a district has. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
+The School District's own deep dive: finding the PDE-2028 PDFs, the form's pages, the income rules, the district's wording and its tax rates. The shared five steps are in [ONBOARDING.md](ONBOARDING.md) Part A; this page covers what only a district has. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
 Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
 
@@ -23,7 +23,7 @@ File names contain spaces, so keep the quotes. **Each line in a code block is on
 
 - **Python with the project's packages:** see [Python setup](#python-setup).
 - **The PDE-2028 form for each year** ("Final General Fund Budget"). See [Finding the budget PDFs](#finding-the-budget-pdfs) below.
-- **The template folder:** `docs/portable/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
+- **The template folder:** `docs/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
 - **Time:** each command runs in seconds. The time goes to reading the review page, deciding the mapping and writing the district's wording. Plan on a few hours for the first district (an estimate, not measured).
 
 ### Python setup
@@ -53,7 +53,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](../REBUILD.md)) isn't needed: the state forms have a text layer.
+Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](REBUILD.md)) isn't needed: the state forms have a text layer.
 
 **Without activating,** you can call the venv's Python by its path instead of `python`, for example `.venv/bin/python scripts/validate_config.py`.
 
@@ -97,7 +97,7 @@ Use the state's copy rather than the district's own website: a district's site m
 ### Step 1. Copy the template and fill the markers
 
 ```bash
-cp -R docs/portable/templates/school_district governments/<id>
+cp -R docs/templates/school_district governments/<id>
 rm governments/<id>/README.md
 mkdir -p governments/<id>/inbox governments/<id>/sources
 ```
@@ -105,7 +105,7 @@ mkdir -p governments/<id>/inbox governments/<id>/sources
 For Lancaster:
 
 ```bash
-cp -R docs/portable/templates/school_district governments/lancaster-sd
+cp -R docs/templates/school_district governments/lancaster-sd
 rm governments/lancaster-sd/README.md
 mkdir -p governments/lancaster-sd/inbox governments/lancaster-sd/sources
 ```
@@ -234,7 +234,7 @@ draft: governments/lancaster-sd/books/2026-27 gfb lancaster sd.yaml
   entity 'Lancaster SD', kind budget, budget year 2027, family pde2028, 1 layout(s)
   title '2026-2027 Final General Fund Budget'
   account codes: not read for a pde2028 book (no org + object code rows); no review-queue rows
-  note: the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+  note: the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
 It writes `review/<pdf-name>/headings.csv` and a **draft** book, `books/<pdf-name>.yaml`. Check the summary against the PDF's cover:
@@ -307,7 +307,7 @@ status: draft
 _generated: 'Written by scripts/detect_cover.py on 2026-11-30 from the form''s page titles. REVIEW BEFORE TRUSTING: check
   the entity, the book year and figure, and each section''s pages against the PDF. Set status: reviewed once checked.'
 _review_notes:
-- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
 After:
@@ -316,7 +316,7 @@ After:
 status: reviewed
 _reviewed: Checked entity, book year 2027 and the pages block against the PDF (revenue p5-7, spending p13-17, Fund Balance Summary p31).
 _review_notes:
-- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
 Leave `_review_notes` as it is. Changing the status alone is not enough. Parse refuses a book that still has `_generated`, and says so:
@@ -365,7 +365,7 @@ extract,spending_total,spending: detail lines = printed detail total,17,107,0,Tr
 balance,fund_balance_chain,ending balance = beginning balance + revenues - expenditures,31,3,0,True,,-7807459,-7807459
 ```
 
-Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is in [PIPELINE.md](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028).
+Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is written by `scripts/extract_pde2028.py` into `review/<pdf-name>/checks.csv`.
 
 If a row fails, compare `printed` with `computed` on the page in `source_page` and find which is wrong. A wrong page in the book's `pages:` block is the usual cause: fix it and parse again. **Never widen the $5 tolerance.** If the printed form itself is wrong, go to step 8. A printed amount on a section page that no rule reads is reported as a failed `unread` check, never dropped.
 

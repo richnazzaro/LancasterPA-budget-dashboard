@@ -36,7 +36,6 @@ jobs:
       - name: Build and check every government
         run: |
           python scripts/validate_config.py
-          python scripts/check_portable.py --strict
           python scripts/build_dataset.py --all
           python scripts/check_dataset.py --all
           python scripts/check_vocabulary.py

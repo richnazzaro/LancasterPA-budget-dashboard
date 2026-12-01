@@ -1,6 +1,6 @@
 # Rebuilding everything by hand
 
-One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster** and the **County of Lancaster** (and the School District kept in a scratch folder): every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [PIPELINE.md](PIPELINE.md); for adding a year or a government, [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
+One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster** and the **County of Lancaster** (and the School District kept in a scratch folder): every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
 
 Commands run from the repository root on macOS (Linux works the same way with its own package manager). After step 2, every `python` below is the project's Python 3.12, from the activated `.venv`.
 

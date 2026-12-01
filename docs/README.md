@@ -1,38 +1,42 @@
-# Documentation map
+# Documentation
 
-Which file answers which question. The engine itself is described in [PORTABLE.md](portable/README.md); the full instructions are [ONBOARDING.md](ONBOARDING.md).
+What each document answers. Planning and status are kept in the Obsidian vault (`Wiki/Features/portable-engine`), not in this repository.
 
-## Start here
+## The site
 
 | Question | Read |
 |---|---|
-| How do I add a budget year, or set this up for my own area? | [ONBOARDING.md](ONBOARDING.md) — Part A (a year) and Part B (a new area) |
-| What does the site show, page by page? | [SITE.md](SITE.md) |
-| How do PDFs become the numbers? | [PIPELINE.md](PIPELINE.md) |
-| How do I rebuild and publish everything by hand? | [REBUILD.md](REBUILD.md) |
+| What is the site, who is it for, and what does it promise? | [README.md](../README.md), [PRODUCT.md](../PRODUCT.md) |
+| How does it look, and why? | [DESIGN.md](../DESIGN.md) |
+| What does each page show, and which file does it read? | [SITE.md](SITE.md) |
 | Where is every setting, label, colour and value? | [REFERENCE.md](REFERENCE.md) |
-| What is the portable engine, and where does it live? | [portable/README.md](portable/README.md) |
-| How do I add a School District? | [portable/SCHOOL_DISTRICT.md](portable/SCHOOL_DISTRICT.md) |
-| What is planned, decided and done? | [portable/PLAN.md](portable/PLAN.md) |
-| Every field of every YAML/CSV | [portable/CONFIG.md](portable/CONFIG.md) — generated, do not edit |
+| How do I rebuild and publish everything by hand? | [REBUILD.md](REBUILD.md) |
 
-## Generated files
+## Adding data, or a new area
 
-- [portable/CONFIG.md](portable/CONFIG.md) is generated from `schemas/` by `scripts/docs_config.py`; `pages.yml` runs `--check` so it cannot go stale.
+| Question | Read |
+|---|---|
+| How do I add a budget year? | [ONBOARDING.md](ONBOARDING.md) Part A |
+| How do I stand this up for my own city, county or school district? | [ONBOARDING.md](ONBOARDING.md) Part B |
+| How do I add a School District? | [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md) |
+| What files does a government need? | [CONFIG.md](CONFIG.md) (every field, generated) and [templates/](templates/) |
+
+## Generated
+
+- [CONFIG.md](CONFIG.md) is generated from `schemas/` by `scripts/docs_config.py`; `pages.yml` runs `--check` so it cannot go stale.
 - The `[L####]` anchors in [REFERENCE.md](REFERENCE.md) point into `web/app.js`; re-read the row you change.
 
 ## History
 
-These record completed work and are kept for reference, not as current instructions:
+Completed work, kept for reference only:
 
-- [COUNTY_PLAN.md](COUNTY_PLAN.md) and [COUNTY_RESEARCH.md](COUNTY_RESEARCH.md) — the County build.
-- [SINGLE_VIEW.md](SINGLE_VIEW.md) — the single-view home page.
-- [portable/baseline-inventory.csv](portable/baseline-inventory.csv) — the Phase-0 count of hardcoded values.
-- [portable/PLAN.md](portable/PLAN.md) — the phase log; the Status table is the current state.
+- [history/COUNTY_PLAN.md](history/COUNTY_PLAN.md) and [history/COUNTY_RESEARCH.md](history/COUNTY_RESEARCH.md) — the County build.
+- [history/SINGLE_VIEW.md](history/SINGLE_VIEW.md) — the single-view home page.
+- [history/baseline-inventory.csv](history/baseline-inventory.csv) — the old count of hardcoded values.
 
 ## Outside `docs/`
 
-- `README.md` — for visitors (what the site is, where the numbers come from, known limits).
-- `DESIGN.md`, `PRODUCT.md` — the design system and the audience.
+- `README.md` — visitors: what the site is, where the numbers come from, known limits.
+- `PRODUCT.md`, `DESIGN.md` — audience, goals and design system.
 - `AGENTS.md` — local-only instructions for an AI agent (never committed).
 - `EDITING.md` — the owner's local how-to for wording, fonts and colours (never committed).

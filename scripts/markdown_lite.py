@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A small Markdown-to-HTML converter for the governments' content files (docs/portable/PLAN.md decision D5).
+"""A small Markdown-to-HTML converter for the governments' content files (decision D5).
 
 Standard library only. The subset:
 
