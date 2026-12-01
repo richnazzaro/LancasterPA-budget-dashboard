@@ -60,7 +60,7 @@ features:
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # data/tax_rates.csv has County rows
-  budget_calendar: "off"                   # City only today (content/calendar.yaml.json has budget_calendar for the City only)
+  budget_calendar: auto                   # governments/lancaster-county/content/calendar.yaml: "How the County budget is made"
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
   unit_descriptions: "off"                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)

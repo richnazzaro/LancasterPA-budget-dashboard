@@ -1,0 +1,243 @@
+# The County's budget calendar page (/county/budget-calendar): how the budget is made under the County Code.
+# scripts/manifest.py copies this into web/data/manifest.json (`calendar`); web/app.js renders it.
+#
+# The County Code sets the intervals
+# around the adoption date, and the Commissioners set that date each year in their agendas. The timeline's
+# steps carry both: the Code's requirement, and the date the Board has posted for the 2027 budget. The Code's
+# days (Jan 1, Dec 31) carry MM-DD dates, which repeat every year; the posted December dates carry
+# YYYY-MM-DD, so the page marks each as next only in the cycle it was posted for and never rolls a past
+# cycle's date into the next year.
+#
+# REFRESH EACH YEAR (November), when the new agenda is posted: the December steps' `when` and body dates, the
+# year in `intro` and in the note under the timeline, the agenda `section_pages`, and the footer's date. Then
+# any prose that names 2026 or 2027.
+#
+# documents   the PDFs the page cites, each with the page that prints each section (section_pages).
+# steps       the timeline, in time order: month, deadline, when, title, who, body, missed, cite.
+# sections    the page's panels, in order: id, title, html. In the html:
+#               [[1782(a)]]          a citation, linked to that section's page
+#               [[1782(a)|text]]     ... with the link text replaced
+#               {code_title}         the document's title, inside prose
+#               {{timeline}}         the timeline drawn from `steps`
+# footer      the closing paragraph.
+
+title: How the County budget is made
+nav_label: The Budget Calendar
+intro: >-
+  Lancaster County's fiscal year is the calendar year. The Board of Commissioners prepares the budget,
+  adopts it on or before December 31 and fixes the tax rate with it, under the County Code. The timeline
+  carries the dates the Board has posted for the 2027 budget, and every rule links to the section that
+  sets it.
+documents:
+  code:
+    title: County Code, Article XVII
+    link_text: the County Code
+    url: https://www.palegis.us/statutes/unconsolidated/law-information/view-statute&txtType=PDF&SessYr=1955&SessInd=0&ActNum=0130.&chpt=017.&subchpt=000.
+    section_pages:
+      '1780': 35
+      '1782': 36
+      '1782.1': 36
+      '1782.3': 37
+      '1783': 37
+      '1784.2': 37
+  agenda:
+    title: Commissioners' agenda for November 18, 2026
+    link_text: the November 18, 2026 agenda
+    url: https://prison.co.lancaster.pa.us/AgendaCenter/ViewFile/Agenda/_11182026-3734
+    section_pages:
+      dates: 1
+      res.74: 12
+      cap-defs: 15
+      cap-fund: 16
+      cap-process: 18
+      cap-group: 19
+      cap-matrix: 21
+  book:
+    title: 2026 budget book
+    link_text: the 2026 budget book
+    url: https://lancastercountypa.gov/DocumentCenter/View/18342/Lancaster-County-Budget-Book-2026
+    section_pages:
+      capital: 149
+steps:
+- month: Jan
+  deadline: false
+  new_year: true
+  when: Jan 1
+  date: '01-01'
+  title: The budget year begins
+  who:
+  - Commissioners
+  body: >-
+    The County's fiscal year is the calendar year [[1780(a)]]. Spending runs against the budget adopted in
+    December, until the next one takes effect, and the books for the year are audited after it ends.
+- month: null
+  deadline: true
+  when: At least 90 days before adoption
+  cite:
+    doc: code
+    section: 1780(a.1)
+  title: Preparation of the budget begins
+  who:
+  - Commissioners
+  body: >-
+    The Board begins preparing the next year's budget at least ninety days before it adopts it [[1780(a.1)]].
+    The budget is prepared from the Controller's figures, or by the Commissioners' own finance department or a
+    person they employ for it.
+- month: null
+  deadline: true
+  when: At least 60 days before adoption
+  cite:
+    doc: code
+    section: 1780(b)
+  title: The Controller's figures go to the Board
+  who:
+  - Controller
+  - Commissioners
+  body: >-
+    The Controller gives the Board a comparative statement of revenue and of spending for the current year
+    and the year before, and the appropriation requests of every County office and agency, not less than
+    sixty days before adoption [[1780(b)]].
+- month: null
+  deadline: true
+  when: At least 20 days before adoption
+  cite:
+    doc: code
+    section: 1782(a)(1)
+  title: Published notice of the budget, and the adoption date
+  who:
+  - Commissioners
+  - Public
+  body: >-
+    A notice is published in a newspaper of general circulation at least twenty days before the date set
+    for adopting the budget. It says that the proposed budget is available for public inspection and gives
+    the adoption date [[1782(a)(1)]]. That date is what the rest of the calendar counts back from.
+- month: Dec
+  deadline: false
+  when: Wednesday, December 2, 2026
+  date: '2026-12-02'
+  title: The proposed budget is open to inspection
+  who:
+  - Public
+  body: >-
+    The proposed 2027 budget is available for public inspection from this date, following the Commissioners'
+    meeting that morning; the date is announced in [[dates|the agenda]]. A revision that raises the published
+    total by more than 10% cannot be adopted with those increases unless the revised budget is published
+    again and open for at least ten more days [[1782(b)]].
+- month: Dec
+  deadline: false
+  when: Tuesday, December 8, 2026, 6:00 p.m.
+  date: '2026-12-08'
+  title: Public meeting on the budget
+  who:
+  - Commissioners
+  - Public
+  body: >-
+    A special Commissioners' meeting presents the budget at the Government Center Annex, Conference Room
+    102/104. Questions go to the Finance Team beforehand, and the County posts the meeting to watch online
+    ([[dates|the agenda]]; <a class="src" href="https://lancasteronline.com/publicnotices/public-notice-the-board-of-county-commissioners-will-hold-a-public-meeting-on-december-8/article_0a7cc2fa-f90d-51bd-95c2-ffda1eb3d4d7.html" target="_blank" rel="noopener">the notice</a>
+    published on November 30, 2026). The County Code requires no hearing; the Board holds this meeting as
+    its own practice.
+- month: Dec
+  deadline: true
+  when: Wednesday, December 23, 2026 (Dec 31 at the latest)
+  date: '12-31'
+  cite:
+    doc: code
+    section: 1782(a)(2)
+  title: The Board adopts the budget
+  who:
+  - Commissioners
+  body: >-
+    The budget is adopted on or before December 31 [[1782(a)(2)]], and on adopting it the Board adopts the
+    appropriation measures that put it into effect and fixes the tax rate for the year [[1783]]. The date
+    posted for the 2027 budget is December 23, 2026, at the Commissioners' meeting in Conference Room 701
+    of the Government Center ([[dates|the agenda]]).
+  missed: >-
+    The County Code names no other outcome. The budget remains due on or before December 31, and the Code
+    sets no consequence for a later adoption [[1782(a)(2)]].
+  missed_label: If the date passes
+- month: Jan
+  deadline: true
+  when: By Feb 15, only after a municipal election year
+  cite:
+    doc: code
+    section: '1782.1'
+  title: A revised budget, if any
+  who:
+  - Commissioners
+  body: >-
+    In the January after a municipal election the Board may amend the budget, the levy and the tax rate. It
+    publishes a notice that the amended budget is open to inspection for ten days, and adopts it after that
+    period and no later than February 15. An amendment may not raise the total by more than 10% [[1782.1]].
+- month: null
+  deadline: false
+  when: Before the tax duplicates are sent
+  cite:
+    doc: code
+    section: '1782.3'
+  title: A change to the levy and rate
+  who:
+  - Commissioners
+  body: >-
+    Unanticipated revenue arriving before the year's tax duplicates go out allows the Board to amend the
+    budget and lower the levy and tax rate to match [[1782.3]].
+sections:
+- id: cal-year
+  title: The budget calendar
+  html: |-
+    <section class="panel" id="cal-year" tabindex="-1" aria-labelledby="cal-year-t"><h2 class="panel-title" id="cal-year-t">The budget calendar</h2>
+            <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[1780(a)]]. The Board of Commissioners prepares the budget in the last months of the year before it takes effect, adopts it in December, and fixes the tax rate with it.</p>
+            <div class="cal-wrap">{{timeline}}</div>
+            <p class="cal-note"><strong>The December dates on the timeline are the 2026 dates posted for the 2027 budget:</strong> December 2, December 8 and December 23, 2026, from the Commissioners' agenda of November 18, 2026. They are the Board's dates, not the Code's, and next year's will differ; the Code's deadlines count back from whichever adoption date the published notice names.</p>
+            <ul class="cal-key">
+              <li><span class="cal-deadline-tag">Deadline</span> A date or timing the County Code sets. Where the Code fixes a day, the step carries it.</li>
+              <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. A posted date counts only in the year it was posted for; once that day has passed it is never marked again.</li>
+              <li><span class="cal-who-tag">Commissioners</span> <span class="cal-who-tag">Controller</span> <span class="cal-who-tag">Public</span> Who acts at that step.</li>
+              <li>Steps with no month hang on another step (the adoption date, or the notice) rather than on a day of their own.</li>
+            </ul>
+          </section>
+- id: cal-code
+  title: What the County Code requires
+  html: |-
+    <section class="panel" id="cal-code" tabindex="-1" aria-labelledby="cal-code-t"><h2 class="panel-title" id="cal-code-t">What the County Code requires</h2>
+            <p>Lancaster County has no home rule charter, so its budget rules are the County Code's (Act of August 9, 1955, P.L. 323, No. 130, Article XVII):</p>
+            <dl class="terms-dl cal-dl">
+              <dt>At least 90 days before adoption</dt><dd>The Board begins preparing the proposed budget [[1780(a.1)]].</dd>
+              <dt>At least 60 days before adoption</dt><dd>The Controller's comparative statements and the offices' appropriation requests reach the Board [[1780(b)]].</dd>
+              <dt>At least 20 days before adoption</dt><dd>The published notice: the budget is open to inspection, and the adoption date is named [[1782(a)(1)]].</dd>
+              <dt>More than 10% above the published total</dt><dd>A revision may not be adopted with increases that large unless the revised budget is published again and open to protest for at least 10 days [[1782(b)]].</dd>
+              <dt>On or before December 31</dt><dd>The budget is adopted, with the appropriation measures and the tax rate for the year [[1782(a)(2), 1783]].</dd>
+              <dt>January after a municipal election</dt><dd>The Board may amend the budget, levy and rate: 10 days' inspection, adoption by February 15, and no more than 10% upward [[1782.1]].</dd>
+              <dt>Before the tax duplicates go out</dt><dd>The levy and rate may be lowered again if unanticipated revenue arrives [[1782.3]].</dd>
+            </dl>
+            <h3 class="cal-h3">What the Code leaves out</h3>
+            <ul class="cal-list">
+              <li><strong>A public hearing.</strong> The Code requires publication and inspection. The evening meeting in December is the Board's own practice [[1782(a)(1)]].</li>
+              <li><strong>A further outcome if December 31 passes.</strong> The Code requires adoption on or before that date and names nothing else [[1782(a)(2)]].</li>
+              <li><strong>A capital plan, or a date for one.</strong> The capital plan rests on a Board policy; the Code covers only a capital reserve fund, and caps an annual appropriation into it from general county funds at 10% of the operating budget [[1784.2]].</li>
+            </ul>
+            <p class="cal-note">The section numbers are the ones the General Assembly prints for Act 130. The 90- and 60-day timings come from the 2018 amendment (Act 154 of 2018), which also repealed the separate section on preparing the budget (§ 1781).</p>
+          </section>
+- id: cal-capital
+  title: The capital plan and budget
+  html: |-
+    <section class="panel" id="cal-capital" tabindex="-1" aria-labelledby="cal-capital-t"><h2 class="panel-title" id="cal-capital-t">The capital plan and budget</h2>
+            <p>The County's capital plan and budget rest on the Commissioners' policy: the Capital Improvement Policy and Plan, adopted on January 26, 2022 (Resolution No. 11 of 2022) and re-adopted with amendments by [[res.74|Resolution No. 74 of 2026]].</p>
+            <h3 class="cal-h3">What the policy sets up</h3>
+            <ul class="cal-list">
+              <li><strong>The plan.</strong> A rolling five-year list of capital needs. A capital asset is, in the policy's words [[cap-defs|(the definitions)]], an item or project over $50,000 with a useful life of at least five years (three where a rule requires it).</li>
+              <li><strong>The capital budget.</strong> A multi-year budget of at least five years, approved annually by the Board. The first year of the plan is the capital budget for the coming year ([[cap-defs|the definitions]]).</li>
+              <li><strong>The money.</strong> A separate Capital Improvement Reserve Fund. The policy keeps the unrestricted General Fund balance at no less than 25% of budgeted General Fund revenue; at year-end, whatever stands above both the prior year's ending balance and that 25% may move to the fund, on the Controller's and CFO's recommendation while the audited report is prepared, approved at a public meeting (see [[cap-fund|the reserve fund rules]]).</li>
+              <li><strong>The choosing.</strong> Each department files an agency capital plan. A workgroup — the Chief Clerk, Controller, CFO, and the heads of General Services, Purchasing and IT, with the Court Administrator — scores every request on a seven-part decision matrix and ranks the list ([[cap-group|the workgroup]]; [[cap-matrix|the matrix]]).</li>
+            </ul>
+            <h3 class="cal-h3">When it happens</h3>
+            <p>The policy sets no dates. It ties the plan to the annual budget: the plan is drafted with the departments, presented to the Board as part of the annual budget process, reviewed and revised with it each year, and any recommended change goes to the Board in writing before the vote on annual funding (see [[cap-process|where the policy ties the plan to the budget]]). The capital list therefore arrives with the budget in the autumn, and its year-one projects are appropriated in the December resolution.</p>
+            <h3 class="cal-h3">Where it shows in the books</h3>
+            <p>The County's books keep capital project spending in a separate Capital Improvement Fund, outside the operating funds charted on this site: the 2026 book prints $5,900,000 of 2026 project cost and $4,209,623 rolled over from 2025, $10,109,623 together ([[capital|the capital lines]]).</p>
+          </section>
+footer: >-
+  <p class="hint">This page cites the County Code as the General Assembly publishes it, the Board's capital
+  policy, and the Commissioners' agendas. The December 2026 dates come from the November 18, 2026 agenda and
+  the notice published on November 30, 2026. Words used on this site:
+  <a href="/county/terms">Funds and terms</a>. Where the figures come from:
+  <a href="/county/about">About the data</a>.</p>

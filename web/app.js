@@ -3938,19 +3938,30 @@ ${L.columns.map((keys) => `        <div class="about-col">
      null for a step the charter ties to another step rather than a date); deadline: a date the charter requires;
      when: the date or timing in words; who: who acts; missed: what the charter says happens otherwise. */
   const calSteps = () => calB()?.steps || []; // content/calendar.yaml `steps`, in time order
-  /* The step the calendar reaches next, from the reader's own clock: the soonest charter-fixed date
-     (a step's `date`, MM-DD) on or after today, rolling into next year once this year's has passed.
-     A step the charter ties to a notice, a meeting or another step has no date and is never named
-     here: guessing one would put a deadline on the page that the rules do not set. */
+  /* The step the calendar reaches next, from the reader's own clock: the soonest dated step on or after
+     today. A step's `date` is MM-DD for a day the rules fix, which repeats every year (rolling into next
+     year once this year's has passed), or YYYY-MM-DD for one year's date only — a date a government posts
+     for a single cycle (a County's December dates) — which stops being marked once that day has passed
+     rather than reappearing a year later as if it were still the posted date.
+     A step tied to a notice, a meeting or another step has no date and is never named here: guessing one
+     would put a deadline on the page that the rules do not set. */
   function calNextIndex() {
     const now = new Date(), y = now.getFullYear();
     const today = y * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
     let at = -1, best = Infinity;
     calSteps().forEach((s, i) => {
-      const [m, d] = String(s.date || '').split('-').map(Number);
+      const m0 = String(s.date || '').match(/^(?:(\d{4})-)?(\d{2})-(\d{2})$/);
+      if (!m0) return;
+      const m = Number(m0[2]), d = Number(m0[3]);
       if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return;
-      let key = y * 10000 + m * 100 + d;
-      if (key < today) key += 10000; // this year's date has passed: the next one is a year on
+      let key;
+      if (m0[1]) {
+        key = Number(m0[1]) * 10000 + m * 100 + d; // one year's date: no rolling on into the next year
+        if (key < today) return;                   // that cycle's date has passed: never mark it again
+      } else {
+        key = y * 10000 + m * 100 + d;
+        if (key < today) key += 10000; // this year's date has passed: the next one is a year on
+      }
       if (key < best) { best = key; at = i; }
     });
     return at;

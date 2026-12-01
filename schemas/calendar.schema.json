@@ -148,11 +148,12 @@
      },
      "date": {
       "type": "string",
-      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
-      "description": "The fixed month and day the rules set, as MM-DD, so the page can mark the step the calendar reaches next by the reader's own clock. Omit for a step the rules tie to a notice, a meeting or another step: a guessed date would put a deadline on the page the charter does not set.",
-      "examples": [
-       "12-15"
-      ]
+      "pattern": "^(\\d{4}-)?(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+           "description": "The date the page marks as next by the reader's own clock. MM-DD repeats every year, for a day the rules fix (Jan 1, Dec 31); YYYY-MM-DD is one year's date only, for a date a government posts for a single cycle, and stops being marked once it has passed. Omit for a step tied to a notice, a meeting or another step: a guessed date would put a deadline on the page that the rules do not set.",
+           "examples": [
+            "12-15",
+            "2026-12-02"
+           ]
      },
      "title": {
       "type": "string",
