@@ -1,6 +1,6 @@
 # Adding a School District
 
-The School District section of the onboarding guide (Phase 6 folds it into `docs/ONBOARDING.md`). It takes a Pennsylvania school district from its state budget form to checked data files. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
+The School District's own deep dive: finding the PDE-2028 PDFs, the form's pages, the income rules, the district's wording and its tax rates. The shared five steps are in [ONBOARDING.md](ONBOARDING.md) Part A; this page covers what only a district has. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
 Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
 
@@ -9,9 +9,9 @@ In the commands, two placeholders stand for your district's names. Type your own
 | Placeholder | Means | Example |
 |---|---|---|
 | `<id>` | The district's short id: lower case letters, digits and dashes. It becomes the folder name under `governments/` | `lancaster-sd` |
-| `<stem>` | A PDF's file name without `.pdf` | `2026-27 gfb lancaster sd` |
+| `<pdf-name>` | A PDF's file name without `.pdf` (the scripts call this the file's *stem*) | `2026-27 gfb lancaster sd` |
 
-So `python scripts/budget.py read --gov <id> "governments/<id>/inbox/<stem>.pdf"` becomes:
+So `python scripts/budget.py read --gov <id> "governments/<id>/inbox/<pdf-name>.pdf"` becomes:
 
 ```bash
 python scripts/budget.py read --gov lancaster-sd "governments/lancaster-sd/inbox/2026-27 gfb lancaster sd.pdf"
@@ -23,7 +23,7 @@ File names contain spaces, so keep the quotes. **Each line in a code block is on
 
 - **Python with the project's packages:** see [Python setup](#python-setup).
 - **The PDE-2028 form for each year** ("Final General Fund Budget"). See [Finding the budget PDFs](#finding-the-budget-pdfs) below.
-- **The template folder:** `docs/portable/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
+- **The template folder:** `docs/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
 - **Time:** each command runs in seconds. The time goes to reading the review page, deciding the mapping and writing the district's wording. Plan on a few hours for the first district (an estimate, not measured).
 
 ### Python setup
@@ -53,7 +53,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](../REBUILD.md)) isn't needed: the state forms have a text layer.
+Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](REBUILD.md)) isn't needed: the state forms have a text layer.
 
 **Without activating,** you can call the venv's Python by its path instead of `python`, for example `.venv/bin/python scripts/validate_config.py`.
 
@@ -97,7 +97,7 @@ Use the state's copy rather than the district's own website: a district's site m
 ### Step 1. Copy the template and fill the markers
 
 ```bash
-cp -R docs/portable/templates/school_district governments/<id>
+cp -R docs/templates/school_district governments/<id>
 rm governments/<id>/README.md
 mkdir -p governments/<id>/inbox governments/<id>/sources
 ```
@@ -105,7 +105,7 @@ mkdir -p governments/<id>/inbox governments/<id>/sources
 For Lancaster:
 
 ```bash
-cp -R docs/portable/templates/school_district governments/lancaster-sd
+cp -R docs/templates/school_district governments/lancaster-sd
 rm governments/lancaster-sd/README.md
 mkdir -p governments/lancaster-sd/inbox governments/lancaster-sd/sources
 ```
@@ -177,7 +177,7 @@ The new district is not in `site.yaml`, so it stays out of `--all` builds, check
 ### Step 2. Put the PDFs in `inbox/`
 
 ```bash
-cp "<download folder>/<stem>.pdf" governments/<id>/inbox/
+cp "<download folder>/<pdf-name>.pdf" governments/<id>/inbox/
 ```
 
 For Lancaster, with both years saved in the Downloads folder:
@@ -199,7 +199,7 @@ Steps 3 to 6 are done once per PDF. The examples use the 2026-27 form; repeat th
 ### Step 3. `read`
 
 ```bash
-python scripts/budget.py read --gov <id> "governments/<id>/inbox/<stem>.pdf"
+python scripts/budget.py read --gov <id> "governments/<id>/inbox/<pdf-name>.pdf"
 ```
 
 For Lancaster:
@@ -213,12 +213,12 @@ Processed 1 PDF(s):
   2026-27 gfb lancaster sd.pdf: text source, 31 pages, 5133 words -> .../governments/lancaster-sd/review/2026-27 gfb lancaster sd
 ```
 
-It writes `governments/<id>/review/<stem>/`, with one `pages_NNN.md` text file per page and `words.tsv`. Look for `text source`: the form has a text layer. `ocr source` would mean a scanned copy; download it again from pa.gov.
+It writes `governments/<id>/review/<pdf-name>/`, with one `pages_NNN.md` text file per page and `words.tsv`. Look for `text source`: the form has a text layer. `ocr source` would mean a scanned copy; download it again from pa.gov.
 
 ### Step 4. `detect`
 
 ```bash
-python scripts/budget.py detect --gov <id> "governments/<id>/inbox/<stem>.pdf"
+python scripts/budget.py detect --gov <id> "governments/<id>/inbox/<pdf-name>.pdf"
 ```
 
 For Lancaster:
@@ -234,16 +234,16 @@ draft: governments/lancaster-sd/books/2026-27 gfb lancaster sd.yaml
   entity 'Lancaster SD', kind budget, budget year 2027, family pde2028, 1 layout(s)
   title '2026-2027 Final General Fund Budget'
   account codes: not read for a pde2028 book (no org + object code rows); no review-queue rows
-  note: the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+  note: the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
-It writes `review/<stem>/headings.csv` and a **draft** book, `books/<stem>.yaml`. Check the summary against the PDF's cover:
+It writes `review/<pdf-name>/headings.csv` and a **draft** book, `books/<pdf-name>.yaml`. Check the summary against the PDF's cover:
 
 - `entity 'Lancaster SD'`: the state's name for the district, as printed on the form.
 - `budget year 2027`: correct for 2026-27. A July-June year is stored as the year it ends in.
 - `family pde2028`: the state form was recognised. Anything else means the file is not a PDE-2028 form.
 
-Then open `books/<stem>.yaml` and compare its `pages:` block with the PDF. Lancaster's 2026-27 draft says:
+Then open `books/<pdf-name>.yaml` and compare its `pages:` block with the PDF. Lancaster's 2026-27 draft says:
 
 ```yaml
 pages:
@@ -266,8 +266,8 @@ Open the PDF at each page and check the heading is the section named. If one is 
 ### Step 5. `review`
 
 ```bash
-python scripts/budget.py review --gov <id> "governments/<id>/inbox/<stem>.pdf"
-open "governments/<id>/review/<stem>/index.html"
+python scripts/budget.py review --gov <id> "governments/<id>/inbox/<pdf-name>.pdf"
+open "governments/<id>/review/<pdf-name>/index.html"
 ```
 
 For Lancaster (two commands, one per line):
@@ -281,12 +281,12 @@ open "governments/lancaster-sd/review/2026-27 gfb lancaster sd/index.html"
 2026-27 gfb lancaster sd: .../governments/lancaster-sd/review/2026-27 gfb lancaster sd/index.html
 ```
 
-The first command writes `review/<stem>/index.html`: one block per page with its detected kind, confidence, headings and word cloud, and a link to the page text. The second opens it in the browser. If the two get joined into one line, `budget.py` treats `open` and the `index.html` path as more PDFs and prints `Error reviewing open: ... words.tsv missing` and `Error reviewing index: ...`. The review page was still written; run `open` on its own.
+The first command writes `review/<pdf-name>/index.html`: one block per page with its detected kind, confidence, headings and word cloud, and a link to the page text. The second opens it in the browser. If the two get joined into one line, `budget.py` treats `open` and the `index.html` path as more PDFs and prints `Error reviewing open: ... words.tsv missing` and `Error reviewing index: ...`. The review page was still written; run `open` on its own.
 
 Optionally check the page itself:
 
 ```bash
-python scripts/check_review.py <id> "<stem>"
+python scripts/check_review.py <id> "<pdf-name>"
 python scripts/check_review.py lancaster-sd "2026-27 gfb lancaster sd"
 ```
 
@@ -298,7 +298,7 @@ Do not worry that every page reads `narrative` with low confidence (the 2025-26 
 
 ### Step 6. Mark the book reviewed
 
-Open `governments/<id>/books/<stem>.yaml`. Make two edits at the top: change `status: draft` to `status: reviewed`, **and delete the `_generated:` note** (it runs over two lines). You may put a `_reviewed:` line in its place saying what you checked.
+Open `governments/<id>/books/<pdf-name>.yaml`. Make two edits at the top: change `status: draft` to `status: reviewed`, **and delete the `_generated:` note** (it runs over two lines). You may put a `_reviewed:` line in its place saying what you checked.
 
 Before (Lancaster's 2026-27 draft):
 
@@ -307,7 +307,7 @@ status: draft
 _generated: 'Written by scripts/detect_cover.py on 2026-11-30 from the form''s page titles. REVIEW BEFORE TRUSTING: check
   the entity, the book year and figure, and each section''s pages against the PDF. Set status: reviewed once checked.'
 _review_notes:
-- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
 After:
@@ -316,7 +316,7 @@ After:
 status: reviewed
 _reviewed: Checked entity, book year 2027 and the pages block against the PDF (revenue p5-7, spending p13-17, Fund Balance Summary p31).
 _review_notes:
-- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year, PLAN.md D1)
+- the title prints 2026-2027; stored as book_year 2027 (a July-June year is stored as its ending year)
 ```
 
 Leave `_review_notes` as it is. Changing the status alone is not enough. Parse refuses a book that still has `_generated`, and says so:
@@ -330,7 +330,7 @@ Repeat steps 3 to 6 for every year's PDF.
 ### Step 7. `parse`
 
 ```bash
-python scripts/budget.py parse --gov <id> "governments/<id>/inbox/<stem>.pdf"
+python scripts/budget.py parse --gov <id> "governments/<id>/inbox/<pdf-name>.pdf"
 ```
 
 For Lancaster, both years:
@@ -351,7 +351,7 @@ The line to look for is `0 UNREVIEWED`: every check passed or is explained. (The
 
 - `data/processed/<id>/` (`budget_long_*.csv`, `line_items_*.csv`, `validation_*.csv`, `fund_balance_*.csv`, `fund_balance_checks_*.csv`);
 - `governments/<id>/data/` (`income.csv`, `spending.csv`, `balance.csv`, `staffing.csv`);
-- `governments/<id>/review/<stem>/checks.csv`;
+- `governments/<id>/review/<pdf-name>/checks.csv`;
 - and it moves the PDF from `inbox/` to `sources/`.
 
 Open `checks.csv` (in a spreadsheet, or `open "governments/lancaster-sd/review/2026-27 gfb lancaster sd/checks.csv"`). Every row must have `passed` = `True`. `printed` is what the form says; `computed` is our sum of the lines; `max_abs_diff` is the gap, allowed up to $5 per cell. Rows from Lancaster's 2026-27 form:
@@ -365,7 +365,7 @@ extract,spending_total,spending: detail lines = printed detail total,17,107,0,Tr
 balance,fund_balance_chain,ending balance = beginning balance + revenues - expenditures,31,3,0,True,,-7807459,-7807459
 ```
 
-Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is in [PIPELINE.md](../PIPELINE.md#school-districts-the-pde-2028-form-pde2028).
+Read the first row as: function 1100's 8 object lines on page 14 add up to $118,284,282, which is the printed Total. The second: that Total matches function 1100's line on the summary page 13. The last: the Fund Balance Summary on page 31 adds up (a negative ending balance is what this form prints, not an error). The full list of checks is written by `scripts/extract_pde2028.py` into `review/<pdf-name>/checks.csv`.
 
 If a row fails, compare `printed` with `computed` on the page in `source_page` and find which is wrong. A wrong page in the book's `pages:` block is the usual cause: fix it and parse again. **Never widen the $5 tolerance.** If the printed form itself is wrong, go to step 8. A printed amount on a section page that no rule reads is reported as a failed `unread` check, never dropped.
 

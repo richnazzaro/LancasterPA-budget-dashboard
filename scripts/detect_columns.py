@@ -355,7 +355,7 @@ FAMILY_SIGNATURES = {
             "entity": r"^LEA\s*:\s*\d+\s+(?P<name>\S.*?)\s*$",        # the district as the form names it
             "kind": "school_district",
             "figure": "budget",                # the form's one amount column: the budget year
-            "year": "end",                     # a July-June year is stored as its ending year (PLAN.md D1)
+            "year": "end",                     # a July-June year is stored as its ending year (decision D1)
             # lines that are page furniture, never data (header, print stamp, column heading, page number)
             "skip": [r"^LEA\s*:", r"^Printed\b", r"^P+a+g+e+\s+\d+$",
                      r"^(?:ITEM\s+|Description\s+|Account\s+Description\s+)?Amounts?$"],

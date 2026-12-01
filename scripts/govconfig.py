@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load and check the portable configuration files (Phase 0 of docs/portable/PLAN.md).
+"""Load and check the government configuration files.
 
 The files:
   site.yaml                                   the whole site (schemas/site.schema.json)

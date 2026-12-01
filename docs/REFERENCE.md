@@ -34,7 +34,7 @@ The website reads one generated file, `web/data/manifest.json`. It is built by `
 | [`web/data/manifest.json`](../web/data/manifest.json) | **Generated. Do not edit.** What `app.js` reads: every government's entry, and the site's settings |
 | `web/<route>/…/index.html`, `web/404.html` | **Generated. Do not edit.** One copy of `web/index.html` per address (`/city/`, `/city/changes`, `/city/department/<slug>/bureau/<slug>`, …, the same under `/county/`), written by [`scripts/build_pages.py`](../scripts/build_pages.py) from each government's `route` and its `budget.json` departments and units (one page per page, department and bureau, `budget-calendar` included), so GitHub Pages (no server rewrites) answers every address. `404.html` is what Pages serves for any other path; the site then shows "Page not found". `check_dataset.py` (and `build_pages.py --check`) fails on a missing, stale or leftover page. Edit `web/index.html` and rebuild |
 
-`python scripts/validate_config.py` checks every file above against its schema in `schemas/`; `python scripts/docs_config.py` regenerates [CONFIG.md](portable/CONFIG.md), the field-by-field schema reference.
+`python scripts/validate_config.py` checks every file above against its schema in `schemas/`; `python scripts/docs_config.py` regenerates [CONFIG.md](CONFIG.md), the field-by-field schema reference.
 
 ### `site.yaml`
 
@@ -62,7 +62,7 @@ One file per government. The City's is [`governments/lancaster-city/government.y
 | `tagline`, `footer` | the independence disclaimer | its County wording | The line under the site name, and the footer. |
 | `display.primary_fund`, `display.fund_names` | `General Fund`; (none) | `General Fund`; `Fund B` → `Liquid Fuels (Fund B)`, `Fund E` → `Drug & Alcohol (Fund E)`, … | The fund every page opens on (or `mapping/funds.csv` role `primary`), and how a fund letter is shown everywhere. A fund not listed shows as printed. |
 | `text.adopted` | (none) | `year: 2026`, `text: adopted Dec 24, 2025 (Resolution 79 of 2025)` | Added to the status stamp for that year, and used on Funds and terms and About. Update it when a new County budget year arrives. |
-| `text.*` | the site's other wording for this government | idem | Short page text: `years_note`, `figures_note`, `terms_*`, `calendar_missing`, and the rest listed in [CONFIG.md](portable/CONFIG.md). |
+| `text.*` | the site's other wording for this government | idem | Short page text: `years_note`, `figures_note`, `terms_*`, `calendar_missing`, and the rest listed in [CONFIG.md](CONFIG.md). |
 | `features` | `auto` / `on` / `off` per optional part | idem | Which optional parts show: `staffing`, `changes`, `reserve_curve`, `elected_units`, `budget_calendar`, `context_facts`, `tax_estimate` … `auto` means "when the data has it". |
 | `vocabulary` | `governing_body: City Council`, `self_reference: the city`, `self_possessive: the City's`, … | `Commissioners`, `the County`, `the County's`, … | The words the pages use for this government and its parts. Pages read them (`V('governing_body')`), never a literal. Defaults are in `kinds/<kind>.yaml`. A word `app.js` reads with no fallback (`V('key')` with one argument) must be defined in every kind: `schemas/kind.schema.json` lists them under `vocabulary.required`, and `python scripts/check_vocabulary.py` fails on any government whose manifest lacks one. |
 | `vocabulary.reserve_document` | `reserve_document: Fund Balance Projection` | `Fund Balance Projection` (a school district's default is `Fund Balance Summary`) | The name of the document that prints the reserve fund's balance. Read as `V('reserve_document')` in the draw-from-savings labels and note (`drawLineLabel()`, `drawNote()`), the What changed reserve page (empty state, note, table header "… line", Drawn-from-savings tile) and the Reserve Fund's draw sentence. Schema: `schemas/government.schema.json`, `schemas/kind.schema.json`. |
@@ -72,7 +72,7 @@ One file per government. The City's is [`governments/lancaster-city/government.y
 
 ### `governments/<id>/content/`: the page text
 
-The words on the pages that are not built from the data. Each is YAML with a schema in `schemas/`; `python scripts/validate_config.py` checks them, and [CONFIG.md](portable/CONFIG.md) gives every field.
+The words on the pages that are not built from the data. Each is YAML with a schema in `schemas/`; `python scripts/validate_config.py` checks them, and [CONFIG.md](CONFIG.md) gives every field.
 
 | File | Holds | Read by |
 |---|---|---|
@@ -308,7 +308,7 @@ CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles
 
 ### The Overview: income and spending (`/city/` or `/`, `/county/`)
 
-The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](SINGLE_VIEW.md).
+The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](history/SINGLE_VIEW.md).
 
 | Function | Where | What it writes |
 |---|---|---|
@@ -446,9 +446,9 @@ Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov l
 | `web/data/county/changes.json` | `year`, `default`, `note`, `account_changes`, `comparisons`, `shifts`, `policy` |
 | `web/data/county/conflicts.json` | a list (11 entries today): `kind`, `account_code`, `fund`, `fiscal_year`, `measure`, `account_name`, `used`, `used_doc`, `used_page`, `other`, `other_doc`, `other_page`, … |
 | `web/data/county/fund_balance_gaap.json` | `basis`, `note`, `sources`, `rows` (audited year-end fund balances) |
-| `web/data/<school>/budget.json` (a School District, `scripts/build_school.py`; none is published yet, see [SCHOOL_DISTRICT.md](portable/SCHOOL_DISTRICT.md) §3 for the local preview) | as the County's, plus `fiscal_year`; one `budget` series per year (the year is the July–June year's end); `org.departments[].income` (`true` for a department made only of revenue groups); `printed` items say what they total in `covers` (`{function}`, `{category}`, `{prefix}`; none, but `fund`, for a side's grand total) and carry the printed `name`; `reserve` has `entries` (one per form: `lines` with `as_of` dates, `parts`) and `same_date` (two estimates of one date, with the `difference`). With `changes.json` and `conflicts.json`; no `staffing.json`. |
+| `web/data/<school>/budget.json` (a School District, `scripts/build_school.py`; none is published yet, see [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md) §3 for the local preview) | as the County's, plus `fiscal_year`; one `budget` series per year (the year is the July–June year's end); `org.departments[].income` (`true` for a department made only of revenue groups); `printed` items say what they total in `covers` (`{function}`, `{category}`, `{prefix}`; none, but `fund`, for a side's grand total) and carry the printed `name`; `reserve` has `entries` (one per form: `lines` with `as_of` dates, `parts`) and `same_date` (two estimates of one date, with the `difference`). With `changes.json` and `conflicts.json`; no `staffing.json`. |
 
-What each field holds in detail: [PIPELINE.md](PIPELINE.md#building-the-site-data).
+What each field holds in detail: [REBUILD.md](REBUILD.md#5-build-the-site-data-and-check-it) and [CONFIG.md](CONFIG.md).
 
 ---
 
@@ -478,7 +478,7 @@ These are edited by a person and committed; the pipeline reads them and never wr
 | `governments/lancaster-county/mapping/account_changes.csv` | 2 | `first_book`, `department_scope`, `from_accounts`, `to_account`, `to_name`, `evidence` | Accounts the County folded together between books; What changed compares them as one line ("Accounts merged: …"). |
 | `governments/lancaster-county/notes/ocr_corrections.csv` | 177 | `source_doc`, `source_page`, `row_label`, `column`, `ocr_text`, `corrected_value`, `evidence` | Amounts the OCR of the County's scanned 2024 book misread. |
 
-The 6% limit's settings are in `governments/lancaster-city/content/rules/tax_limit.yaml` (section 7). Book layouts, OCR settings and source addresses are in each government's `books/*.yaml` (`governments/lancaster-city/books/`, `governments/lancaster-county/books/`: budget books, ACFRs, resolutions); see [PIPELINE.md](PIPELINE.md).
+The 6% limit's settings are in `governments/lancaster-city/content/rules/tax_limit.yaml` (section 7). Book layouts, OCR settings and source addresses are in each government's `books/*.yaml` (`governments/lancaster-city/books/`, `governments/lancaster-county/books/`: budget books, ACFRs, resolutions); see each government's `books/*.yaml` and [CONFIG.md](CONFIG.md).
 
 ---
 

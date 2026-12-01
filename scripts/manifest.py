@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write web/data/manifest.json: everything the website needs to know about the site and each government
-(docs/portable/PLAN.md Phase 3A).
+(the site build).
 
 The website (web/app.js) names no government. It reads this file at start-up and takes from it the site's title and
 contact, the government switch, each government's route, names, words, figure labels, funds, data and PDF paths,
@@ -212,7 +212,7 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         "doc_folders": _doc_folders(gov),
     }
     # A year that does not start in January is shown by its label (a July-June year stored as 2027 shows as "2026–27",
-    # PLAN.md D1); a calendar year needs nothing, and the site shows the stored year as it is.
+    # decision D1); a calendar year needs nothing, and the site shows the stored year as it is.
     if gov["fiscal_year"]["start_month"] != 1:
         entry["fiscal_year"] = {"start_month": gov["fiscal_year"]["start_month"], "label": gov["fiscal_year"]["label"]}
     if (gov.get("org") or {}).get("as_of"):

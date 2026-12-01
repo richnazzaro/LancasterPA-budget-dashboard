@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parity harness: prove a refactor left the generated data unchanged (docs/portable/PLAN.md step 0.6).
+"""Parity harness: prove a refactor left the generated data unchanged .
 
 Two commands:
 

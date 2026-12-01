@@ -9,7 +9,7 @@ A copyable starter for one Pennsylvania school district that publishes its budge
 From the repository root, with `<id>` a lower case id of letters, digits and dashes:
 
 ```bash
-cp -R docs/portable/templates/school_district governments/<id>
+cp -R docs/templates/school_district governments/<id>
 rm governments/<id>/README.md
 mkdir -p governments/<id>/inbox governments/<id>/sources
 ```

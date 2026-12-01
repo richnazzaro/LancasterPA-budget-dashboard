@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Write docs/portable/CONFIG.md from the JSON Schemas in schemas/ (docs/portable/PLAN.md step 0.7).
+"""Write docs/CONFIG.md from the JSON Schemas in schemas/.
 
 For every configuration file and hand-kept CSV: a short introduction (the schema's description), then a table
 field | type | required | meaning | example. The text comes only from the schemas, so edit a schema's
 `description`/`examples` and rerun this script; never edit CONFIG.md by hand.
 
-Usage: python scripts/docs_config.py [--out docs/portable/CONFIG.md] [--check]
+Usage: python scripts/docs_config.py [--out docs/CONFIG.md] [--check]
   --check   do not write; exit 1 if CONFIG.md is out of date with the schemas
 Standard library only, but run it with the project venv: the CSV-to-file table comes from
 scripts/validate_config.py, which needs PyYAML and jsonschema (without them the CSV sections list no file paths).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schemas"
-OUT = ROOT / "docs" / "portable" / "CONFIG.md"
+OUT = ROOT / "docs" / "CONFIG.md"
 
 # Configuration files in reading order: (schema file, who edits it).
 FILES = [
@@ -203,7 +203,7 @@ def build() -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate docs/portable/CONFIG.md from schemas/.")
+    ap = argparse.ArgumentParser(description="Generate docs/CONFIG.md from schemas/.")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--check", action="store_true", help="exit 1 if the file is out of date; do not write")
     a = ap.parse_args()

@@ -327,7 +327,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].when` | text | yes | The date or timing in words. | `By Dec 15` |
 | `steps[].title` | text | yes | The step's short title. | `Council adopts the budget` |
 | `steps[].who` | list of text | yes | Who acts. | `["Council"]` |
-| `steps[].body` | text | yes | What happens (Markdown). Cite with [§ 8.05(e)](cite:charter) style links. | `Council adopts the budget ordinance.` |
+| `steps[].body` | text | yes | What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link). | `Council adopts the budget ordinance.` |
 | `steps[].missed` | text | no | What the rules say happens when the deadline is missed. | `The Mayor's proposed budget becomes the official budget for the year.` |
 | `steps[].missed_label` | text | no | The heading for missed, if not the default. | `If it does not pass` |
 | `steps[].cite` | group of fields | no | The main rule behind the step. |  |

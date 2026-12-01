@@ -19,7 +19,7 @@ unreviewed draft into data. A reviewed book whose checks fail still writes its r
 reviewer can see what is wrong) but is not moved.
 
 The PDF is moved from the government's `inbox/` to its `sources/` only when the book is reviewed and every check
-passed or was acknowledged as a known source-document issue (PLAN.md decision D4). A PDF already in `sources/` is
+passed or was acknowledged as a known source-document issue (decision D4). A PDF already in `sources/` is
 left where it is.
 
 Usage:

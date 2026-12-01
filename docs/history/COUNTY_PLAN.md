@@ -1,6 +1,6 @@
 # Plan: County of Lancaster budget data
 
-**Status: complete (2026-11-22).** The County pages are live at https://budget.nazwel.net/#/county/ (PR #5, with the County ingest fix in PR #7): Budget 2023–2026, audited Actual 2023–2025, the General Fund Balance, The 2026 Budget in Context, elected offices, and Funds and terms. This file is kept as the history of how it was planned and built; for the current state see [SITE.md](SITE.md), [PIPELINE.md](PIPELINE.md#county-of-lancaster) and [REBUILD.md](REBUILD.md). Open items are listed under "Still open" in Progress.
+**Status: complete (2026-11-22).** The County pages are live at https://budget.nazwel.net/#/county/ (PR #5, with the County ingest fix in PR #7): Budget 2023–2026, audited Actual 2023–2025, the General Fund Balance, The 2026 Budget in Context, elected offices, and Funds and terms. This file is kept as the history of how it was planned and built; for the current state see [SITE.md](../SITE.md), [PIPELINE.md](../ONBOARDING.md) and [REBUILD.md](../REBUILD.md). Open items are listed under "Still open" in Progress.
 
 Original status line: step 1 done (see Progress at the end). Written 2026-11-20 from a survey of the three books in `Budget PDFs - County/` and the project's Impeccable context (PRODUCT.md, DESIGN.md, `.impeccable/surfaces/web-index-html.md`).
 

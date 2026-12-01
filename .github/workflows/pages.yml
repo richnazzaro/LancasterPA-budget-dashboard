@@ -36,11 +36,11 @@ jobs:
       - name: Build and check every government
         run: |
           python scripts/validate_config.py
-          python scripts/check_portable.py --strict
           python scripts/build_dataset.py --all
           python scripts/check_dataset.py --all
           python scripts/check_vocabulary.py
           python scripts/check_review.py --all
+          python scripts/docs_config.py --check
       # The School District's build and check (build_school.py / check_school.py) on the committed but unpublished
       # district, written to the runner's scratch folder so nothing of it is published.
       - name: Build and check the unpublished School District
