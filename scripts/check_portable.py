@@ -9,7 +9,7 @@ category) and is classed by where it sits:
   docstring  inside a Python docstring
   comment    a Python/YAML line starting with #, or a JS/HTML line starting with //, /*, * or <!--
   code       anything else; only these count towards the total
-A code hit is not counted when config/portable_allowlist.csv (file,category,pattern,reason) allows it: same file
+A code hit is not counted when scripts/portable_allowlist.csv (file,category,pattern,reason) allows it: same file
 (or a glob such as scripts/*.py), same category (or *), and `pattern` (a regular expression) found in the line.
 
 Report mode (default) always exits 0. --strict exits 1 when any code hit is left (Phase 3 turns this on in CI).
@@ -35,7 +35,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALLOWLIST = Path("config/portable_allowlist.csv")
+ALLOWLIST = Path("scripts/portable_allowlist.csv")
 
 CATEGORIES = {
     "government": r"\bLancaster\b|Pennsylvania|cityoflancaster|co\.lancaster|nazwel",

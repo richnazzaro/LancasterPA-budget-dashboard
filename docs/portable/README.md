@@ -40,7 +40,7 @@ flowchart LR
 | `governments/<id>/notes/*.csv` | Printed errors (`known_issues`), corrections, context facts, policy notes |
 | `governments/<id>/content/*.yaml` | About, terms, budget calendar — reader-facing text |
 | `kinds/<kind>.yaml` | Shared vocabulary for a kind of government (who passes the budget, department/function, figure words) |
-| `config/portable_allowlist.csv` | Reviewed exceptions for `check_portable.py`, each with a reason |
+| `scripts/portable_allowlist.csv` | Reviewed exceptions for `check_portable.py`, each with a reason |
 
 ## Files the pipeline generates
 

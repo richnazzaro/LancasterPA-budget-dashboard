@@ -124,4 +124,8 @@ Spotted an error or have a question about a figure? Write to **budget@nazwel.net
 
 ## For maintainers
 
-How the site is built and kept up to date is in [`docs/`](docs/): [how each page works](docs/SITE.md), [how the PDFs become data](docs/PIPELINE.md), [adding a budget year or setting up a new area](docs/ONBOARDING.md), and [rebuilding and publishing from scratch](docs/REBUILD.md). To find and change any setting, label, color or text on the site, see the reference sheet, [docs/REFERENCE.md](docs/REFERENCE.md).
+How the site is built and kept up to date is in [`docs/`](docs/); [docs/README.md](docs/README.md) is the map. The main paths: [how each page works](docs/SITE.md), [how the PDFs become data](docs/PIPELINE.md), [adding a budget year or setting up a new area](docs/ONBOARDING.md), and [rebuilding and publishing from scratch](docs/REBUILD.md). To find and change any setting, label, color or text on the site, see the reference sheet, [docs/REFERENCE.md](docs/REFERENCE.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE). The budget documents themselves remain the property of the City of Lancaster, the County of Lancaster and the School District of Lancaster; this project only links to and excerpts them.
