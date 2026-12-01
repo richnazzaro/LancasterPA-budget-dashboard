@@ -31,8 +31,8 @@ The website reads one generated file, `web/data/manifest.json`. It is built by `
 | `governments/<id>/government.yaml` | One government: its names, description, tagline, footer, where its data and PDFs are published, which optional parts it has, its vocabulary and its own wording |
 | `kinds/city.yaml`, `kinds/county.yaml`, `kinds/school_district.yaml` | The defaults for a kind of government (vocabulary such as `governing_body`, `self_reference`; the kind's `text` sentences), overridden by the government's file |
 | `governments/<id>/content/*.yaml` and `mapping/*.csv` | The page text (About, the budget calendar, Funds and terms), the fund names and roles, the income rules |
-| [`web/data/manifest.json`](../web/data/manifest.json) | **Generated. Do not edit.** What `app.js` reads: every government's entry, and the site's settings |
-| `web/<route>/…/index.html`, `web/404.html` | **Generated. Do not edit.** One copy of `web/index.html` per address (`/city/`, `/city/changes`, `/city/department/<slug>/bureau/<slug>`, …, the same under `/county/`), written by [`scripts/build_pages.py`](../scripts/build_pages.py) from each government's `route` and its `budget.json` departments and units (one page per page, department and bureau, `budget-calendar` included), so GitHub Pages (no server rewrites) answers every address. `404.html` is what Pages serves for any other path; the site then shows "Page not found". `check_dataset.py` (and `build_pages.py --check`) fails on a missing, stale or leftover page. Edit `web/index.html` and rebuild |
+| [`web/data/manifest.json`](../web/data/manifest.json) | **Generated at build time; not committed. Do not edit.** What `app.js` reads: every government's entry, and the site's settings |
+| `web/<route>/…/index.html`, `web/404.html` | **Generated at build time; not committed. Do not edit.** One copy of `web/index.html` per address (`/city/`, `/city/changes`, `/city/department/<slug>/bureau/<slug>`, …, the same under `/county/`), written by [`scripts/build_pages.py`](../scripts/build_pages.py) from each government's `route` and its `budget.json` departments and units (one page per page, department and bureau, `budget-calendar` included), so GitHub Pages (no server rewrites) answers every address. `404.html` is what Pages serves for any other path; the site then shows "Page not found". `check_dataset.py` (and `build_pages.py --check`) fails on a missing, stale or leftover page. Edit `web/index.html` and rebuild |
 
 `python scripts/validate_config.py` checks every file above against its schema in `schemas/`; `python scripts/docs_config.py` regenerates [CONFIG.md](CONFIG.md), the field-by-field schema reference.
 
@@ -432,7 +432,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 ## 5. Data files the site reads (`web/data/`)
 
-Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov lancaster-county` (County, via `scripts/build_county.py`, selected by its books' layout family). Never edit them by hand: change the CSVs and rebuild. Each government's are listed in its `government.yaml` `data_files`; `budget.json` is always loaded.
+Built by `scripts/build_dataset.py` (City) and `scripts/build_dataset.py --gov lancaster-county` (County, via `scripts/build_county.py`, selected by its books' layout family). Never edit them by hand: change the CSVs and rebuild. They are generated at build time and are not committed. Each government's are listed in its `government.yaml` `data_files`; `budget.json` is always loaded.
 
 | File | Top-level fields |
 |---|---|
