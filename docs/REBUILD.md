@@ -159,7 +159,16 @@ python scripts/build_dataset.py --gov lancaster-county   # or --all for every go
 python scripts/check_dataset.py --gov lancaster-county
 ```
 
-The first pair is the City, the second the County; each check must end with **"0 series mismatches"**, and the publish workflow runs all four. `build_dataset.py` and `check_dataset.py` use only the Python standard library.
+The first pair is the City, the second the County; each check must end with **"0 series mismatches"**, and the publish workflow runs all four. `build_dataset.py` and `check_dataset.py` use only the Python standard library (plus PyYAML for the configuration files).
+
+The publish workflow also builds and checks the unpublished School District fixture into a scratch folder, so nothing of it lands in `web/`:
+
+```bash
+python scripts/build_dataset.py --gov replay-school --out "$TMPDIR/replay-school"
+python scripts/check_dataset.py --gov replay-school --data "$TMPDIR/replay-school"   # must end "0 series mismatches"
+```
+
+Without `--out`, `build_dataset.py --gov replay-school` writes `web/data/replay-school/`, which `.gitignore` keeps out of the repository.
 
 `build_dataset.py` writes `web/data/budget.json`, `staffing.json`, `changes.json`, `positions.json` and `conflicts.json`, then `web/data/manifest.json` (`scripts/manifest.py`) and last a copy of `web/index.html` at every address of the site (`scripts/build_pages.py`: `web/city/…/index.html`, `web/county/…/index.html`, `web/404.html`; run it alone with `python scripts/build_pages.py`, check with `--check`). `check_dataset.py` also fails when one of those pages is missing or stale. `check_dataset.py` recomputes every figure the site shows from the CSVs, checks every printed total and gap flag (it lists each ≠ flag the site shows), and must end with **"0 series mismatches"**.
 

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -174,11 +175,57 @@ def run_one(path: Path, kind: str | None, csv_schema: str | None) -> list[str]:
         if not name:
             return [f"{rel(path)}: no CSV schema is mapped to this file; add --csv-schema NAME "
                     f"(one of: {', '.join(CSV_SCHEMAS)})"]
-        return check_csv(path, name)
+        return check_csv(path, name) + unfilled(path)
     if kind not in govconfig.SCHEMA_FOR:
         return [f"{rel(path)}: cannot tell which schema checks this file; add --schema "
                 f"(one of: {', '.join(govconfig.SCHEMA_FOR)})"]
-    return govconfig.check_file(path, kind)[1]
+    return govconfig.check_file(path, kind)[1] + unfilled(path)
+
+
+FILL = re.compile(r"<FILL:[^>]*>")
+
+
+def unfilled(path: Path) -> list[str]:
+    """A template marker (`<FILL: ...>`) left in a value: the schema accepts it as text, but it would show on the site.
+    Looks at the parsed values (every YAML scalar, every CSV cell), so comments are skipped, a marker after a quoted
+    ` #` or inside a block scalar is found, and a `#page=3` in a URL is not mistaken for a comment."""
+    import yaml
+    out = []
+    text = path.read_text(encoding="utf-8")
+
+    def report(line: int, value: str) -> None:
+        for m in FILL.finditer(value):
+            out.append(f"{rel(path)}, line {line}: template marker {m.group(0)!r} not filled in")
+
+    if path.suffix == ".csv":
+        reader = csv.reader(text.splitlines(keepends=True))
+        for row in reader:
+            for cell in row:
+                report(reader.line_num, cell)
+        return out
+
+    def walk(node) -> None:
+        if isinstance(node, yaml.ScalarNode):
+            literal = node.style in ("|", ">")
+            for m in FILL.finditer(node.value):
+                # a block scalar's text starts on the line after its `|` / `>` header
+                line = node.start_mark.line + 1 + (1 + node.value.count("\n", 0, m.start()) if literal else 0)
+                out.append(f"{rel(path)}, line {line}: template marker {m.group(0)!r} not filled in")
+        elif isinstance(node, yaml.SequenceNode):
+            for child in node.value:
+                walk(child)
+        elif isinstance(node, yaml.MappingNode):
+            for _key, child in node.value:      # a key is a name, not a value the site shows
+                walk(child)
+
+    try:
+        docs = list(yaml.compose_all(text))
+    except yaml.YAMLError:
+        return out                               # the schema check reports a file that does not parse
+    for d in docs:
+        if d is not None:
+            walk(d)
+    return out
 
 
 def main() -> int:

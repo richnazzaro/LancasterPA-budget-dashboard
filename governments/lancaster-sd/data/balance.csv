@@ -1,0 +1,25 @@
+fiscal_year,figure,fund,line_type,label,amount,as_of_date,basis,note,source_doc,source_page
+2026,budget,General Fund,available,"Total Estimated Fund Balance, Revenues, and Other Financing Sources Available for Appropriation",288287294,,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,beginning_balance,Total Estimated Beginning Unreserved Fund Balance Available for Appropriation and Reserves Scheduled For Liquidation,5288662,2025-06-30,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,beginning_component,0810 Nonspendable Fund Balance,367109,2025-06-30,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,beginning_component,0830 Committed Fund Balance,2500000,2025-06-30,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,beginning_component,0840 Assigned Fund Balance,2002130,2025-06-30,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,beginning_component,0850 Unassigned Fund Balance,786532,2025-06-30,budget,,25-26 budget.pdf,5
+2026,budget,General Fund,ending_balance,"Total Ending Fund Balance - Committed, Assigned, and Unassigned",6738584,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,ending_component,0810 Nonspendable Fund Balance,367109,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,ending_component,0830 Committed Fund Balance,2500000,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,ending_component,0840 Assigned Fund Balance,2002130,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,ending_component,0850 Unassigned Fund Balance,2236454,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,ending_total,"Total Estimated Ending Committed, Assigned, and Unassigned Fund Balance and Budgetary Reserve",7105693,2026-06-30,budget,,25-26 budget.pdf,33
+2026,budget,General Fund,expenditures,Total Estimated Expenditures and Other Financing Uses,281548710,,budget,,25-26 budget.pdf,13
+2026,budget,General Fund,revenues,Total Estimated Revenues And Other Financing Sources,282998632,,budget,,25-26 budget.pdf,5
+2027,budget,General Fund,available,"Total Estimated Fund Balance, Revenues, and Other Financing Sources Available for Appropriation",292992541,,budget,,2026-27 gfb lancaster sd.pdf,5
+2027,budget,General Fund,beginning_balance,Total Estimated Beginning Unreserved Fund Balance Available for Appropriation and Reserves Scheduled For Liquidation,-8407459,2026-06-30,budget,,2026-27 gfb lancaster sd.pdf,5
+2027,budget,General Fund,beginning_component,0810 Nonspendable Fund Balance,213979,2026-06-30,budget,,2026-27 gfb lancaster sd.pdf,5
+2027,budget,General Fund,beginning_component,0850 Unassigned Fund Balance,-8407459,2026-06-30,budget,,2026-27 gfb lancaster sd.pdf,5
+2027,budget,General Fund,ending_balance,"Total Ending Fund Balance - Committed, Assigned, and Unassigned",-7807459,2027-06-30,budget,,2026-27 gfb lancaster sd.pdf,31
+2027,budget,General Fund,ending_component,0810 Nonspendable Fund Balance,213979,2027-06-30,budget,,2026-27 gfb lancaster sd.pdf,31
+2027,budget,General Fund,ending_component,0850 Unassigned Fund Balance,-7807459,2027-06-30,budget,,2026-27 gfb lancaster sd.pdf,31
+2027,budget,General Fund,ending_total,"Total Estimated Ending Committed, Assigned, and Unassigned Fund Balance and Budgetary Reserve",-7593480,2027-06-30,budget,,2026-27 gfb lancaster sd.pdf,31
+2027,budget,General Fund,expenditures,Total Estimated Expenditures and Other Financing Uses,300800000,,budget,,2026-27 gfb lancaster sd.pdf,13
+2027,budget,General Fund,revenues,Total Estimated Revenues And Other Financing Sources,301400000,,budget,,2026-27 gfb lancaster sd.pdf,5

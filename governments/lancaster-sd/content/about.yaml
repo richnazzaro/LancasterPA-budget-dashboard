@@ -1,0 +1,8 @@
+# About page. Schema: schemas/about.schema.json. `text` keys are sections the page knows (see CONFIG.md "About page").
+# Replace the placeholder with the district's own wording, or copy sections from another government's about.yaml.
+layout:
+  columns:
+    - [sources]
+  after: []
+text:
+  sources: "Facts and figures from General Fund Budget data posted on the Department of Education website"

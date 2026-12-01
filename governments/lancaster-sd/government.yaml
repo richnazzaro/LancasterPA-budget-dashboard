@@ -1,0 +1,70 @@
+# TEMPLATE: a Pennsylvania School District (state form PDE-2028, "Final General Fund Budget").
+# Copy this folder to governments/<id>/ and replace every placeholder that starts with FILL (list and steps: README.md).
+# Each placeholder sits inside quotes so the file stays valid YAML; keep the quotes around the text you type.
+# Schema: schemas/government.schema.json. Check with: python scripts/validate_config.py
+# Nothing here is a fact about a specific district. A value marked "safe default" can stay as it is.
+
+# --- Identity ---------------------------------------------------------------------------------------------------
+id: "lancaster-sd"                         # lower case letters, digits, dashes (a short name with dashes). MUST equal this folder's name under governments/
+name: "School District of Lancaster"                # the district's full name as its PDE-2028 cover prints it
+short_name: "SDoL"         # running head above every page heading and the first part of every tab title
+kind: school_district                    # safe default: picks the words in kinds/school_district.yaml (School Board, Superintendent, Function, Object...)
+route: school                            # safe default (PLAN.md D6): addresses /school/... Only one School District can use this route per site
+
+# --- Fiscal year ------------------------------------------------------------------------------------------------
+# July 1 to June 30 (PLAN.md D1). A year is stored as the calendar year it ends in (a July-June year shows as "start–end", stored as its end year).
+fiscal_year:
+  start_month: 7                         # safe default for a Pennsylvania school district (the PDE-2028 cover prints the budget year)
+  label: "{start}–{end_short}"           # safe default: shown as start year, dash, last two digits of the end year
+
+# --- Where files live -------------------------------------------------------------------------------------------
+# Each path below repeats the id: write the same id you gave above.
+sources_dir: "governments/lancaster-sd/sources"   # processed PDFs; the parse step moves a book here from inbox/ once its checks pass
+pdf_path: "pdfs/lancaster-sd/"             # where the PDFs are published on the site (ends with /). Never change it after publishing: every number links here
+data_path: "data/lancaster-sd/"            # where the generated data files are published on the site (ends with /)
+processed_dir: "data/processed/lancaster-sd"   # generated CSVs the build reads (the parse step writes here)
+
+# --- Which figure the site shows for each year ------------------------------------------------------------------
+# A PDE-2028 form prints only its own budget year, so every year gets one "Budget" figure, taken from the newest
+# form that prints that year. No Actual/Proposed/Revised figure until audited reports are added.
+display:
+  figures:
+    - years: all
+      show: [budget]
+      note: One Budget figure per year, from the newest PDE-2028 form that prints the year.
+  measures:
+    budget:
+      label: Budget                      # safe default (kinds/school_district.yaml figure_labels)
+      columns: [budget]                  # the printed column kind the PDE-2028 reader writes
+      book: newest_that_prints_the_year
+      status: Budget
+  primary_fund: General Fund             # the form is the General Fund budget; must equal the primary row of mapping/funds.csv
+  reserve_name: Fund Balance             # safe default: the name of the savings view (fed by the form's Fund Balance Summary page). Reword in review
+
+# --- Optional pages ---------------------------------------------------------------------------------------------
+# auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
+features:
+  reserve: auto                          # the form's Fund Balance Summary page feeds balance.csv; shown once the parse step writes it
+  staffing: "off"                        # the form prints no staffing schedule (PLAN.md Phase 5)
+  actuals: "off"                         # audited reports are not part of the first pass
+  projections: "off"                     # no projections book
+  tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
+  tax_estimate: "off"                    # keep off until D2 is verified: the district's rates, its July-June tax year and the homestead exclusion; then add mapping/tax_rates.csv and switch to auto
+  budget_calendar: "off"                 # needs content/calendar.yaml written from the district's own documents
+  context_facts: "off"                   # needs notes/context_facts.csv
+  unit_descriptions: "off"               # needs description text from the district's own documents
+  income_sources: auto                   # shown when mapping/income_sources.csv has rows
+
+# --- Words and site text ----------------------------------------------------------------------------------------
+# Words come from kinds/school_district.yaml. Add a `vocabulary:` block here only to override one for this district.
+text:
+  switch_label: "School"   # the short label in the City / County / School switch
+  possessive: "the School District of Lancaster's"  # the name as a possessive for running text
+  description: "School District of Lancaster, PA budget by function and object, from the district's state budget forms (PDE-2028)."   # what the site shows for this district (search engines and link previews)
+  tagline: "This is an independent project, not associated with the School District of Lancaster."   # a sentence saying this is an independent project, not associated with the district
+  footer: "An independent project that uses the School District of Lancaster's published state budget forms."      # a sentence saying the site is an independent project using the district's published budget forms
+
+# --- Org chart --------------------------------------------------------------------------------------------------
+# Departments are the form's functions (1000 Instruction, 2000 Support Services...); the owner decides the map in review.
+org:
+  units: mapping/units.csv               # safe default: starts empty; the review step fills it

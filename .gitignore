@@ -14,3 +14,5 @@ governments/replay-city/sources/
 # replay-school owner-check scaffold: its PDE-2028 PDFs are another district's, copied in for testing (same rule)
 governments/replay-school/inbox/
 governments/replay-school/sources/
+# its site JSON from `build_dataset.py --gov replay-school` (unpublished; web/ is what the site publishes)
+web/data/replay-school/

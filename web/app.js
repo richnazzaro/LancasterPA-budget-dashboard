@@ -93,23 +93,35 @@
   const slug = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const key = (y, m) => `${y}|${m}`;
   const parseKey = (k) => { const [y, m] = k.split('|'); return { y: +y, m }; };
+  /* A stored year as the government shows it: a July–June year is stored as the year it ends and shown by the label in
+     government.yaml `fiscal_year` ("{start}–{end_short}": the start year, a dash and the end year's last two digits;
+     PLAN.md D1), carried as the manifest's `fiscal_year`. A calendar year has no manifest `fiscal_year` and shows as
+     stored. Every year on a page goes through here. */
+  const yl = (y) => {
+    const fy = CFG?.fiscal_year, n = Number(y);
+    if (!fy || y == null || y === '' || !Number.isInteger(n)) return String(y);
+    return fy.label.replace(/\{end_short\}/g, String(n % 100).padStart(2, '0')).replace(/\{end\}/g, String(n))
+      .replace(/\{start\}/g, String(fy.start_month === 1 ? n : n - 1));
+  };
+  // What the government calls its budget document in running text ("budget book"; "budget form" for a state form).
+  const bookWord = () => V('budget_document', 'budget book');
   const series = (k) => D.series[k] || D.projection?.series[k];
   // Projection years (budget.json `projection`): shown after the newest year, never selectable.
   const projectionYears = () => (D.projection ? D.projection.years.filter((y) => D.projection.series[key(y, 'projection')]) : []);
   const isProjKey = (k) => !!k && parseKey(k).m === 'projection';
   const projBook = () => `${D.projection.years[0]}–${D.projection.years[D.projection.years.length - 1]} projections book`;
   // "the 2027 budget book" / "the 2028–2029 projections book": the book a source document is.
-  const docLabel = (d) => (D.projection && d === D.projection.doc ? projBook() : `${(D.books.find((b) => b.doc === D.docs[d]) || {}).year} budget book`);
-  const seriesLabel = (k) => { const { y, m } = parseKey(k); return `${y} ${LABEL[m]}`; };
+  const docLabel = (d) => (D.projection && d === D.projection.doc ? projBook() : `${yl((D.books.find((b) => b.doc === D.docs[d]) || {}).year)} ${bookWord()}`);
+  const seriesLabel = (k) => { const { y, m } = parseKey(k); return `${yl(y)} ${LABEL[m]}`; };
   const sum = (list) => list.reduce((t, r) => t + r.v, 0);
   /* Source links: the amount itself links to its page in the budget book (no page text is shown). */
   const bookYearOf = (k) => { const s = series(k); return s.book_year != null ? s.book_year : s.year + D.rule[s.measure].book_offset; };
-  const bookOf = (k) => (isProjKey(k) ? projBook() : `${bookYearOf(k)} budget book`);
+  const bookOf = (k) => (isProjKey(k) ? projBook() : `${yl(bookYearOf(k))} ${bookWord()}`);
   // County audited reports sit in the ACFR/ folder of the County PDFs, budget resolutions in Resolutions/.
   const docRel = (d) => (/^County-ACFR-/.test(D.docs[d]) ? `ACFR/${D.docs[d]}` : /^County-Resolution-/.test(D.docs[d]) ? `Resolutions/${D.docs[d]}` : D.docs[d]);
   const pdfHref = (d, p) => `${CFG.pdf_path}${docRel(d).split('/').map(encodeURIComponent).join('/')}#page=${p}`;
   const src = (text, k, d, p) => (d == null || !k ? text
-    : `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in budget book" aria-label="${esc(text)}: open source page in the ${esc(docLabel(d))}">${text}</a>`);
+    : `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in ${esc(bookWord())}" aria-label="${esc(text)}: open source page in the ${esc(docLabel(d))}">${text}</a>`);
   const firstPage = (list) => { let d = null, p = Infinity; for (const r of list) { if (d == null) d = r.d; if (r.d === d && r.p < p) p = r.p; } return { d, p }; };
   /* ---------- printed totals ----------
      A total is shown exactly as the city printed it when the book prints a total for exactly the lines in view
@@ -130,12 +142,23 @@
       return true;
     };
   }
+  /* A state budget form's printed items (scripts/build_school.py) say what they total in `covers`, a field no City or
+     County item has: a function's Total (`function`, the lines printed under it), a revenue group's subtotal
+     (`category`, the lines of that printed group) or a 1000s group (`prefix`, the account codes that start with its
+     digits). The whole side of a fund (`fund`, no subject) has no `covers`. */
+  function formMember(c) {
+    if (c.function != null) return (r) => D.bureaus[r.bureau] === c.function;
+    if (c.category != null) return (r) => D.bureaus[r.bureau] === c.category;
+    if (c.prefix != null) return (r) => r.code.split('-')[0].startsWith(c.prefix);
+    return () => false;
+  }
   const isFlag = (x, k) => (x.flags ? !!x.flags[k] : (x.flag || []).includes(k));
   function membersOf(i, k) {
     const id = `${i}|${k}`;
     if (memberCache.has(id)) return memberCache.get(id);
     const x = D.printed[i], rev = x.kind === 'revenue';
-    const test = x.m ? (r) => x.m.some(([f, b, lo, hi]) => r.fund === f && (b === -1 || r.bureau === b) && r.p >= lo && r.p <= hi) : countyMember(x);
+    const test = x.m ? (r) => x.m.some(([f, b, lo, hi]) => r.fund === f && (b === -1 || r.bureau === b) && r.p >= lo && r.p <= hi)
+      : x.covers != null ? formMember(x.covers) : x.fund != null && x.group == null && x.department == null ? (r) => D.funds[r.fund] === x.fund : countyMember(x);
     const set = new Set(rows(k).filter((r) => r.d === x.doc && isRevenue(r) === rev && test(r)));
     memberCache.set(id, set);
     return set;
@@ -339,7 +362,7 @@
   function statusHTML() {
     const draft = S.m === 'proposed' || S.m === 'revised';
     const ad = CFG.adopted && CFG.adopted.year === S.y && S.m === 'budget' ? `, ${CFG.adopted.text}` : ''; // the County's newest budget cites its resolution
-    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${S.y}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
+    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
   const knownLink = () => `<a class="known-link" href="${eh('about?s=about-issues')}">Known issues for this view</a>`;
@@ -401,7 +424,7 @@
     }).join('');
     return `<div class="controls-define"><button type="button" class="explain-toggle" id="explain-toggle" aria-expanded="${explainOpen}" aria-controls="explain">What do these mean?</button></div>
       <div class="explain" id="explain" role="region" aria-label="What these mean" tabindex="0"${explainOpen ? '' : ' hidden'}>
-        <h2 class="explain-h">Figures</h2><dl class="explain-grid">${figs}</dl>
+        ${figs ? `<h2 class="explain-h">Figures</h2><dl class="explain-grid">${figs}</dl>` : ''}
         <h2 class="explain-h">Funds</h2><p class="explain-intro">${FUND_INTRO()}</p>${fundItems ? `<dl class="explain-grid">${fundItems}</dl>` : ''}
         <p class="define-more"><a href="${eh('terms')}">More in Funds and terms →</a></p></div>`;
   }
@@ -414,7 +437,7 @@
   function controlsSummary(fields) {
     if (route.name === 'home' && isReserve()) {
       const e = has('reserve_curve') ? resCur() : null;
-      return [e ? resLabel(e) : `${S.y}: Budget and Actual balances`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
+      return [e ? resLabel(e) : `${yl(S.y)}: ${balStamp()}`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
@@ -439,10 +462,10 @@
 
   function filtersHTML({ fund = true, scope = null } = {}) {
     const allFunds = () => fundChoices(new Set(measuresFor(S.y)[0] ? rows(key(S.y, measuresFor(S.y)[0])).map((r) => r.fund) : D.funds.map((f, i) => i)), null).map(([v]) => v);
-    if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${S.y}: Budget and Actual balances<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: ['budget', 'actual'], funds: allFunds() }));
+    if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${yl(S.y)}: ${balStamp()}<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: formRes() ? ['budget'] : ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
       const e = resCur();
-      const stamp = e ? `<a class="status${e.measure === 'proposed' || e.measure === 'revised' ? ' not-adopted' : ''}" href="${termHref('term-balance')}" title="What this means">${e.year}: ${esc(RES_STATUS[e.measure])}<span class="sr-only"> (what this means)</span></a>` : '';
+      const stamp = e ? `<a class="status${e.measure === 'proposed' || e.measure === 'revised' ? ' not-adopted' : ''}" href="${termHref('term-balance')}" title="What this means">${yl(e.year)}: ${esc(RES_STATUS[e.measure])}<span class="sr-only"> (what this means)</span></a>` : '';
       return controlsWrap(reserveFiltersHTML(), stamp, explainHTML({ shown: e ? [e.measure] : [], funds: allFunds() }));
     }
     const k = key(S.y, S.m), all = figureKeys();
@@ -564,7 +587,7 @@
   function projectionNote(scope, pts) {
     const P = D.projection, ys = pts.filter((p) => p.m === 'projection' && p.v != null).map((p) => p.y);
     if (!P || !ys.length) return '';
-    const yrs = ys.length > 1 ? `${ys[0]} and ${ys[ys.length - 1]}` : String(ys[0]);
+    const yrs = ys.length > 1 ? `${yl(ys[0])} and ${yl(ys[ys.length - 1])}` : yl(ys[0]);
     const page = (P.assumptions[0] || {}).p;
     const assume = page ? srcDoc('assumptions', P.doc, page) : 'assumptions';
     let extra = '';
@@ -617,15 +640,15 @@
     const budgetPts = pts.filter((p) => p.m !== 'projection');
     const ly = budgetPts.length ? Math.max(...budgetPts.map((p) => p.y)) : null;
     const pv = pts.find((p) => p.y === ly && p.m === 'proposed' && p.v != null), rv = pts.find((p) => p.y === ly && p.m === 'revised' && p.v != null);
-    const revision = pv && rv ? `<p class="trend-revision">${ly}: Proposed ${mny(pv.v)} → Revised ${mny(rv.v)}, ${deltaHTML(rv.v - pv.v, pv.v, mny)}</p>` : '';
+    const revision = pv && rv ? `<p class="trend-revision">${yl(ly)}: Proposed ${mny(pv.v)} → Revised ${mny(rv.v)}, ${deltaHTML(rv.v - pv.v, pv.v, mny)}</p>` : '';
     const notes = new Map(), what = trendWhat(scope);
-    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${p.y}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? fig(p.t, { notes, what }) : '—'}</td></tr>`).join('');
+    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? fig(p.t, { notes, what }) : '—'}</td></tr>`).join('');
     const hasProj = has('projection');
     const head = bare ? '' : `<h2 class="panel-title" id="tr-t">${esc(title)}</h2>`;
     const inner = `${head}
       <p class="panel-note${bare ? ' panel-note-left' : ''}">${kindWordPlain()}${S.f ? ' · ' + esc(fn(S.f)) : ''}. ${SENT('years_note').replace('{projections}', hasProj ? ', then the city\'s projections' : '')}</p>
       <ul class="trend-legend" aria-hidden="true">${legend}</ul>${revision}
-      <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="Totals by year, ${pts[0].y} to ${pts[pts.length - 1].y}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised.${hasProj ? ' Dotted gray line with hollow points, on a shaded band: the city\'s projections.' : ''} The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="Totals by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised.${hasProj ? ' Dotted gray line with hollow points, on a shaded band: the city\'s projections.' : ''} The table below has the values."></canvas></div>
       <p class="trend-axis" id="trend-axis"></p>${spikeNotes(scope, S.k)}${projectionNote(scope, pts)}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${gapNotes(notes)}</details>`;
     return bare ? inner : `<section class="panel" aria-labelledby="tr-t">${inner}</section>`;
@@ -684,7 +707,7 @@
     const tickFmt = (n) => (count ? fmtN(n) : fine && span < 5e6 && Math.abs(n) >= 1e6 ? `${n < 0 ? MINUS : ''}$${parseFloat((Math.abs(n) / 1e6).toFixed(2))}M` : short(n));
     const val = (n) => (count ? fmtN(n) : money(n));
     if (axisEl) axisEl.textContent = yMin > 0 ? `The vertical axis starts at ${count ? `${fmtN(yMin)} positions` : short(yMin)}, not zero.` : '';
-    return new Chart(cv, { type: 'line', data: { labels: yrs, datasets }, plugins: [band],
+    return new Chart(cv, { type: 'line', data: { labels: yrs.map(yl), datasets }, plugins: [band],
       options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
         plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => (c.datasetIndex === 0 ? `${LABEL[main[c.dataIndex].m]}: ${val(c.raw)}` : `${c.dataset.label}: ${val(c.raw)}`) } } },
         scales: { x: { offset: true, ticks: { color: (c) => (projAt.has(yrs[c.index]) ? MUTED : INK) }, grid: { color: th.grid } }, y: { beginAtZero: yMin === 0, min: yMin || undefined, ticks: { color: th.tick, precision: count ? 0 : undefined, callback: (n) => tickFmt(n) }, grid: { color: th.grid } } } } });
@@ -738,7 +761,7 @@
   const spikeContext = (s) => (CH?.line_notes || [])
     .filter((n) => key(n.year, n.figure) === s.k && n.account === s.code)
     .map((n) => ` ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span>`).join('');
-  const spikeNotes = (scope, kind) => spikesIn(kind, scope).map((s) => `<p class="trend-spike"><strong>${esc(String(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
+  const spikeNotes = (scope, kind) => spikesIn(kind, scope).map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
 
   /* What a scope's total is called in a gap note ("General Fund spending", "Public Safety spending"). */
   function trendWhat(scope) {
@@ -829,7 +852,7 @@
       const now = D.context && y === D.context.year ? ctxFact(`millage_${y}`) : null, was = now ? ctxFact(`millage_${y - 1}`) : null;
       if (now && was) {
         const mills = (n) => `${n.toFixed(3)} mills`;
-        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${y - 1} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML(CFG.route, 'real_estate')}`,
+        out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${yl(y - 1)} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML(CFG.route, 'real_estate')}`,
           { from: was.v, to: now.v, unit: 'mills' }]);
       }
       return out;
@@ -841,11 +864,11 @@
       const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML(CFG.route, null, x.account);
       if (x.rate_to != null) {
         const r = (n) => `${n.toFixed(2)}${x.unit}`;
-        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${y - 1} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
+        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${yl(y - 1)} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
           { from: x.rate_from, to: x.rate_to, unit: x.unit }]);
       } else {
         const d = x.change_pct;
-        out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${y - 1} to the ${lbl}.${from}` : `Rate unchanged from ${y - 1}. ${at(esc(x.text))}${from}`]);
+        out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${yl(y - 1)} to the ${lbl}.${from}` : `Rate unchanged from ${yl(y - 1)}. ${at(esc(x.text))}${from}`]);
       }
     }
     return out;
@@ -862,8 +885,8 @@
     const ts = T.tests.filter((t) => t.year === y);
     return ts.find((t) => t.measure === m) || ts.find((t) => t.newest) || null; // an earlier year: its budget as tested
   }
-  const tlLabel = (t) => (t.year === D.newest_year ? `${t.year} ${LABEL[t.measure]}` : `${t.year} budget`);
-  const tlBase = (t) => `${t.base.year} ${LABEL[t.base.measure]}`;
+  const tlLabel = (t) => (t.year === D.newest_year ? `${yl(t.year)} ${LABEL[t.measure]}` : `${yl(t.year)} budget`);
+  const tlBase = (t) => `${yl(t.base.year)} ${LABEL[t.base.measure]}`;
   const tlScope = () => !S.f || S.f === DEFAULT_FUND; // the primary fund or All funds, where the taxes are
   const tlCite = (s) => (calB() ? cites(s) : `(§&nbsp;${esc(s)})`);
   const tlSec = (s) => (calB() ? cite(s, s) : esc(s)); // "Section 13.14", the number linked
@@ -930,7 +953,7 @@
   /* ---------- Reserve Fund (General Fund balance) ---------- */
   const resFind = (y, m) => D.reserve.entries.find((e) => e.year === y && e.measure === m);
   const resEnd = (e) => e.lines.find((l) => l.t === 'ending');
-  const resLabel = (e) => `${e.year} ${e.measure === 'actual' && e.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[e.measure]}`;
+  const resLabel = (e) => `${yl(e.year)} ${e.measure === 'actual' && e.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[e.measure]}`;
   const resBookYear = (e) => (D.books.find((b) => b.doc === D.docs[e.doc]) || {}).year;
   // What a source document is called in link titles: a budget book, or (County) a budget resolution or an audited report.
   const docTitle = (d) => {
@@ -955,10 +978,11 @@
   }
   const chgHTML = (c) => (c ? `<span class="${c.d > 0 ? 'up' : c.d < 0 ? 'down' : 'flat'}">${c.d > 0 ? '+' : ''}${money(c.d)}${c.p == null ? '' : `<span class="pct"> (${fmtPct(c.p, true)})</span>`}</span>` : '—');
   const capWord = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+  const aWord = (w) => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`; // "a department", "an office"
   /* The 2027 book prints two 12/31/2025 balances. This says which one the site uses and why 2025 jumps. */
   function resAltNote(x) {
     const end = resEnd(x), ch = resChange(x), a = x.alt[0];
-    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${capWord(x.sc)} column. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${x.year} shows ${fmtPct(ch.p, true)} from ${x.year - 1}` : ''}. ${knownLink()}`;
+    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${capWord(x.sc)} column. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${yl(x.year)} shows ${fmtPct(ch.p, true)} from ${yl(x.year - 1)}` : ''}. ${knownLink()}`;
   }
   function resLineLabel(l, e) {
     if (l.t === 'beginning') return `Beginning balance (12/31/${l.fy})${e.measure === 'proposed' && e.year === D.newest_year ? ', proposed column' : ''}`;
@@ -980,9 +1004,9 @@
   const resSorted = () => D.reserve.entries.slice().sort((a, b) => a.year - b.year || ORDER.indexOf(a.measure) - ORDER.indexOf(b.measure));
 
   function reserveView() {
-    if (!has('reserve_curve')) return countyBalanceView();
+    if (!has('reserve_curve')) return formRes() ? formBalanceView() : countyBalanceView();
     const e = resFind(S.y, S.m) || resFind(S.y, ORDER.find((m) => resFind(S.y, m)));
-    if (!e) return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(D.reserve.name)}</h1><p class="muted">No reserve figures for ${S.y}.</p></header>${filtersHTML()}`;
+    if (!e) return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(D.reserve.name)}</h1><p class="muted">No reserve figures for ${yl(S.y)}.</p></header>${filtersHTML()}`;
     const end = resEnd(e), ch = resChange(e), name = D.reserve.name;
     document.title = pageTitle(`${name} ${resLabel(e)}`);
     const notices = [];
@@ -1002,7 +1026,7 @@
     const yrRows = entries.map((x) => {
       const xc = resChange(x), xe = resEnd(x);
       const noteRow = x.alt ? `<tr class="res-note-row"><td colspan="4"><div class="res-note-text"><span class="res-flag">Two balances printed.</span> ${resAltNote(x)}</div></td></tr>` : '';
-      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${x.year}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td></tr>${noteRow}`;
+      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td></tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
     const detail = e.lines.length > 1
@@ -1016,18 +1040,18 @@
       <p class="hint" style="margin-top:0">The ${pfName()}'s reserve: the cash balance carried from year to year. ${knownLink()}</p>
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Year-End Balance, ${entries[0].year}–${entries[entries.length - 1].year}</h2>
         <ul class="trend-legend" aria-hidden="true">${colorsLegend}</ul>
-        <div class="chart-box"><canvas id="res-chart" role="img" aria-label="Year-end ${pfName()} balance by year: ${esc(entries.map((x) => `${x.year} ${LABEL[x.measure]} ${money(resEnd(x).v)}`).join(', '))}. The table below has the values."></canvas></div>${annot}</section>
+        <div class="chart-box"><canvas id="res-chart" role="img" aria-label="Year-end ${pfName()} balance by year: ${esc(entries.map((x) => `${yl(x.year)} ${LABEL[x.measure]} ${money(resEnd(x).v)}`).join(', '))}. The table below has the values."></canvas></div>${annot}</section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Year-End Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   function drawReserve() {
-    if (!has('reserve_curve')) { drawCountyBalance(); return; }
+    if (!has('reserve_curve')) { if (formRes()) drawFormBalance(); else drawCountyBalance(); return; }
     const cv = $('res-chart');
     if (!cv || !window.Chart) return;
     const th = chartTheme(), entries = resSorted(), cur = resFind(S.y, S.m);
     const dup = (y) => entries.filter((x) => x.year === y).length > 1;
-    const labels = entries.map((x) => (dup(x.year) ? `${x.year} ${LABEL[x.measure]}` : String(x.year)));
+    const labels = entries.map((x) => (dup(x.year) ? `${yl(x.year)} ${LABEL[x.measure]}` : yl(x.year)));
     // Marks the year whose book prints two balances: the change (e.g. "+111.2%*") sits above the bar; the note is under the chart.
     const flag = { id: 'resFlag', afterDatasetsDraw(chart) {
       const m = chart.getDatasetMeta(0), c = chart.ctx;
@@ -1055,6 +1079,8 @@
      balances at December 31 from the annual financial reports (GAAP). The resolution's balances are budget estimates and
      do not tie to the audited ones; a quiet note under each Budget year gives the audited figure for the same date. */
   const cbFind = (y, m) => D.reserve.entries.find((e) => e.year === y && e.measure === m);
+  // The controls' stamp on a balance page: the County's budget and audited balances, or a form's own estimates.
+  const balStamp = () => (formRes() ? SENT('form_balance_stamp') : 'Budget and Actual balances');
   const cbLine = (e, t) => (e ? e.lines.find((l) => l.t === t) : null);
   const cbYears = () => [...new Set(D.reserve.entries.map((e) => e.year))].sort((a, b) => a - b);
   const cbRes = (e) => (D.reserve.sources.find((x) => x.doc === e.doc) || {}).resolution || 'the budget resolution';
@@ -1063,7 +1089,7 @@
   function cbFiltersHTML() {
     const ys = cbYears().slice().reverse();
     const ym = measuresFor(S.y)[0], funds = fundOptions(new Set(ym ? rows(key(S.y, ym)).map((r) => r.fund) : D.funds.map((f, i) => i)), null);
-    return selField('f-y', 'y', 'Budget year', ys.map((y) => `<option value="${y}"${y === S.y ? ' selected' : ''}>${y}</option>`).join('')) + selField('f-f', 'f', 'Fund', funds);
+    return selField('f-y', 'y', 'Budget year', ys.map((y) => `<option value="${y}"${y === S.y ? ' selected' : ''}>${yl(y)}</option>`).join('')) + selField('f-f', 'f', 'Fund', funds);
   }
   function cbLineLabel(l) {
     const est = isEst(l) ? 'estimated, ' : '';
@@ -1096,35 +1122,35 @@
   function countyBalanceView() {
     const name = D.reserve.name, ys = cbYears(), y = ys.includes(S.y) ? S.y : ys[ys.length - 1];
     const b = cbFind(y, 'budget'), a = cbFind(y, 'actual'), bEnd = cbLine(b, 'ending'), aEnd = cbLine(a, 'ending');
-    document.title = pageTitle(`${name} ${y}`);
+    document.title = pageTitle(`${name} ${yl(y)}`);
     const big = b ? `<p class="big-total"><span class="big-label">Budget: planned balance at ${usDate(bEnd.as_of)}</span> ${srcDoc(money(bEnd.v), b.doc, bEnd.p)}</p>`
       : aEnd ? `<p class="big-total"><span class="big-label">Actual: audited balance at ${usDate(aEnd.as_of)}</span> ${srcDoc(money(aEnd.v), a.doc, aEnd.p)}</p>` : '';
     let deck = '';
     if (b) {
       const sur = cbLine(b, 'surplus'), st = cbLine(b, 'beginning');
       const start = `${cbRes(b)} puts the balance at ${srcDoc(money(st.v), b.doc, st.p)} on ${usDate(st.as_of)}${isEst(st) ? ', an estimate' : ''}`;
-      deck = sur.v < 0 ? `The ${y} Budget spends ${mny(-sur.v)} more than it expects to collect <span class="calc-tag">calculated</span> and covers the gap from the ${pfName()}'s balance. ${start}.`
-        : sur.v > 0 ? `The ${y} Budget expects to collect ${mny(sur.v)} more than it spends <span class="calc-tag">calculated</span>, adding it to the ${pfName()}'s balance. ${start}.`
-          : `The ${y} Budget expects to collect what it spends. ${start}.`;
+      deck = sur.v < 0 ? `The ${yl(y)} Budget spends ${mny(-sur.v)} more than it expects to collect <span class="calc-tag">calculated</span> and covers the gap from the ${pfName()}'s balance. ${start}.`
+        : sur.v > 0 ? `The ${yl(y)} Budget expects to collect ${mny(sur.v)} more than it spends <span class="calc-tag">calculated</span>, adding it to the ${pfName()}'s balance. ${start}.`
+          : `The ${yl(y)} Budget expects to collect what it spends. ${start}.`;
     }
     const detail = b ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${b.lines.map((l) => `<tr><td>${esc(cbLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : srcDoc(money(l.v), b.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>
         ${(b.footnotes || []).map((f) => `<p class="draw-note">The resolution's footnote: “${esc(f.l.replace(/^\*+\s*/, '')).replace(money(f.v), srcDoc(money(f.v), b.doc, f.p))}”</p>`).join('')}${cbTieNote(b)}`
-      : `<p class="panel-note" style="margin:0">This site does not have the budget resolution for ${y}.</p>`;
+      : `<p class="panel-note" style="margin:0">This site does not have the budget resolution for ${yl(y)}.</p>`;
     const audited = a ? `<div class="table-scroll"><table class="table"><tbody>${a.lines.map((l) => `<tr><td>${l.t === 'ending' ? `${pfName()} balance at ${usDate(l.as_of)}` : `Of it, ${esc(l.l.toLowerCase())}`}</td><td class="num">${srcDoc(money(l.v), a.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>
         <p class="draw-note">From the County's ${esc(docTitle(a.doc))}, on its accounting (modified accrual) basis. Unassigned is the part not set aside for a particular purpose.</p>`
-      : `<p class="panel-note" style="margin:0">No audited balance for ${y} yet.</p>`;
+      : `<p class="panel-note" style="margin:0">No audited balance for ${yl(y)} yet.</p>`;
     const cell = (e, t) => { const l = cbLine(e, t); return l ? (l.calc ? money(l.v) : srcDoc(money(l.v), e.doc, l.p)) : '—'; };
     const yrRows = ys.map((x) => { const xb = cbFind(x, 'budget'), xa = cbFind(x, 'actual'); return `<tr${x === y ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x }))}">${x}</a></th><td class="num">${cell(xb, 'beginning')}</td><td class="num">${cell(xb, 'surplus')}</td><td class="num">${cell(xb, 'ending')}</td><td class="num">${cell(xa, 'ending')}</td></tr>`; }).join('');
     const label = (x, m) => { const l = cbLine(cbFind(x, m), 'ending'); return l ? `${x} ${LABEL[m]} ${money(l.v)}` : null; };
-    return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${y}</h1>${big}
+    return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${yl(y)}</h1>${big}
         ${deck ? `<p class="deck">${deck}</p>` : ''}</header>
       ${filtersHTML()}
       <p class="hint" style="margin-top:0">The ${pfName()}'s accumulated balance, carried from year to year. <strong>Budget</strong> figures are the County's plan, from the budget resolution adopted with each year's budget. <strong>Actual</strong> figures are audited year-end balances from the County's annual financial reports. They are counted differently and are shown side by side, never combined. ${knownLink()}</p>
-      <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Balance at Year-End, ${ys[0]}–${ys[ys.length - 1]}</h2>
+      <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Balance at Year-End, ${yl(ys[0])}–${yl(ys[ys.length - 1])}</h2>
         <ul class="trend-legend" aria-hidden="true"><li><i class="sw hatched" style="--c:${PALETTE[0]}"></i>Budget: planned</li><li><i class="sw"></i>Actual: audited</li></ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${pfName()} balance at year-end: ${esc(ys.flatMap((x) => [label(x, 'budget'), label(x, 'actual')]).filter(Boolean).join(', '))}. The table below has the values."></canvas></div></section>
-      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${y} Budget: How the Balance Changes</h2>${detail}</section>
-      <section class="panel" aria-labelledby="ra-t"><h2 class="total-label" id="ra-t">${y} Actual: Audited Balance</h2>${audited}</section>
+      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${yl(y)} Budget: How the Balance Changes</h2>${detail}</section>
+      <section class="panel" aria-labelledby="ra-t"><h2 class="total-label" id="ra-t">${yl(y)} Actual: Audited Balance</h2>${audited}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">Budget: at the start</th><th scope="col" class="num">Budget: planned change <span class="calc-tag">calculated</span></th><th scope="col" class="num">Budget: remaining at year-end</th><th scope="col" class="num">Actual: audited at year-end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
@@ -1136,11 +1162,88 @@
     const ds = (m, label, color, solid) => ({ label, data: ys.map((x) => end(x, m)), backgroundColor: solid ? color : hatch(color),
       borderColor: ys.map((x) => (x === S.y ? INK : color)), borderWidth: ys.map((x) => (x === S.y ? 3 : solid ? 0 : 1.5)), borderRadius: 0 });
     charts.push(new Chart(cv, { type: 'bar',
-      data: { labels: ys.map(String), datasets: [ds('budget', 'Budget: planned', PALETTE[0], false), ds('actual', 'Actual: audited', SEL, true)] },
+      data: { labels: ys.map(yl), datasets: [ds('budget', 'Budget: planned', PALETTE[0], false), ds('actual', 'Actual: audited', SEL, true)] },
       options: { responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
         onClick: (_ev, els) => { if (els.length) navigate(homeHash({ y: ys[els[0].index] }), true); },
-        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { title: (c) => `${ys[c[0].dataIndex]} ${c[0].dataset.label}`, label: (c) => money(c.raw) } } },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { title: (c) => `${yl(ys[c[0].dataIndex])} ${c[0].dataset.label}`, label: (c) => money(c.raw) } } },
         scales: { x: { ticks: { color: INK }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: th.tick, callback: (n) => short(n) }, grid: { color: th.grid } } } } }));
+  }
+
+  /* ---------- A state budget form's Fund Balance Summary (budget.json `reserve` with `same_date`, scripts/build_school.py) ----------
+     Each year's form estimates the fund balance at the start of its year and at its end, with the year's revenues and
+     expenditures between them, and prints what the ending balance is made of (`parts`). A form's ending balance and the next
+     form's beginning balance for the same date are two estimates made a year apart: `same_date` sets them side by side
+     with the difference (calculated). They are never joined by a line or one corrected by the other. A balance below
+     zero is shown as printed, with its minus sign, in the shortfall colour. Named by the government's
+     display.reserve_name; the form's page is its vocabulary.reserve_document. */
+  const formRes = () => !!D.reserve && Array.isArray(D.reserve.same_date);
+  const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+  const balAmt = (v, d, p) => { const a = p != null ? srcDoc(money(v), d, p) : money(v); return v < 0 ? `<span class="neg">${a}</span>` : a; };
+  const formWord = (y) => `${yl(y)} ${bookWord()}`;
+  function formLineLabel(l) {
+    if (l.t === 'beginning') return `Balance at the start (estimated, ${longDate(l.as_of)})`;
+    if (l.t === 'revenues') return SENT('form_revenues_line');
+    if (l.t === 'expenditures') return SENT('form_expenditures_line');
+    if (l.t === 'surplus') return l.v < 0 ? 'Expenditures more than revenues' : 'Revenues more than expenditures';
+    if (l.t === 'ending') return `Balance at the end (estimated, ${longDate(l.as_of)})`;
+    return l.l;
+  }
+  function formBalanceView() {
+    const R = D.reserve, name = R.name, ents = R.entries.slice().sort((a, b) => a.year - b.year);
+    const e = ents.find((x) => x.year === S.y) || ents[ents.length - 1], y = e.year;
+    const ln = (x, t) => x.lines.find((l) => l.t === t);
+    const beg = ln(e, 'beginning'), end = ln(e, 'ending'), sur = ln(e, 'surplus');
+    document.title = pageTitle(`${name} ${yl(y)}`);
+    const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
+    const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `: it plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
+    const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
+    // What the balances are made of, as the form prints them: the start, then the end and its total with the budgetary reserve.
+    const partRows = (t) => e.parts.filter((p) => p.t === t);
+    const partTable = (title, list) => (list.length ? `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table tight"><tbody>${list.map((p) => `<tr><td>${esc(p.l)}</td><td class="num">${balAmt(p.v, e.doc, p.p)}</td></tr>`).join('')}</tbody></table></div>` : '');
+    const begParts = partRows('beginning_component'), endParts = [...partRows('ending_component'), ...partRows('ending_total')];
+    const parts = begParts.length || endParts.length ? `<section class="panel" aria-labelledby="rp-t"><h2 class="total-label" id="rp-t">What the Balance Is Made Of: ${esc(formWord(y))}</h2>
+        <p class="panel-note">The parts of the fund balance as the ${esc(V('reserve_document'))} lists them.</p>
+        ${partTable(begParts[0] ? `At the start (${longDate(begParts[0].as_of)})` : '', begParts)}${partTable(endParts[0] ? `At the end (${longDate(endParts[0].as_of)})` : '', endParts)}</section>` : '';
+    // Two estimates of the same date, side by side.
+    const pairs = R.same_date.map((x) => `<tr><th scope="row">${longDate(x.as_of)}</th><td class="num">${balAmt(x.ending.v, x.ending.doc, x.ending.p)}<span class="tx-sub">${esc(formWord(x.ending.year))}: balance at the end</span></td><td class="num">${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}<span class="tx-sub">${esc(formWord(x.beginning.year))}: balance at the start</span></td><td class="num">${x.difference < 0 ? `<span class="neg nb">${money(x.difference)}</span>` : `<span class="nb">${x.difference > 0 ? '+' : ''}${money(x.difference)}</span>`} <span class="calc-tag">calculated</span></td></tr>`).join('');
+    const pairNotes = R.same_date.map((x) => `<p class="draw-note">The ${esc(formWord(x.ending.year))} estimated the balance at ${longDate(x.as_of)} at ${balAmt(x.ending.v, x.ending.doc, x.ending.p)}. The ${esc(formWord(x.beginning.year))}, made a year later, estimates the same date at ${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}, ${mny(Math.abs(x.difference))} ${x.difference < 0 ? 'lower' : 'higher'}. These are two estimates of one date, made at different times: this site shows both and does not join them or correct one with the other.</p>`).join('');
+    const same = R.same_date.length ? `<section class="panel" aria-labelledby="rs-t"><h2 class="total-label" id="rs-t">Two Estimates for the Same Date</h2>
+        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">${SENT('form_earlier')}</th><th scope="col" class="num">${SENT('form_later')}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
+    const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
+    const dates = formDates();
+    return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
+        ${deck}</header>
+      ${filtersHTML()}
+      <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
+      <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Estimated Balance at Each Date</h2>
+        <ul class="trend-legend" aria-hidden="true">${ents.map((x, i) => `<li><i class="sw hatched" style="--c:${PALETTE[i % PALETTE.length]}"></i>${esc(formWord(x.year))}</li>`).join('')}</ul>
+        <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
+        <p class="panel-note">One bar per form and date; two bars on one date are two estimates of the same balance.</p></section>
+      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">How the Balance Changes: ${esc(formWord(y))}</h2>${detail}</section>
+      ${same}${parts}
+      <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">At the start</th><th scope="col" class="num">At the end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
+  }
+  // Every date a form prints a balance for, in order.
+  const formDates = () => [...new Set(D.reserve.entries.flatMap((x) => x.lines.filter((l) => (l.t === 'beginning' || l.t === 'ending') && l.as_of).map((l) => l.as_of)))].sort();
+  function drawFormBalance() {
+    const cv = $('res-chart');
+    if (!cv || !window.Chart) return;
+    const th = chartTheme(), ents = D.reserve.entries.slice().sort((a, b) => a.year - b.year), dates = formDates();
+    const RED = getComputedStyle(document.documentElement).getPropertyValue('--red').trim() || PALETTE[1];
+    const at = (x, dt) => x.lines.find((l) => (l.t === 'beginning' || l.t === 'ending') && l.as_of === dt);
+    // One bar group per date, one bar per form: bars only, so two estimates of one date stand side by side and nothing joins them.
+    const ds = ents.map((x, i) => {
+      const c = PALETTE[i % PALETTE.length], vals = dates.map((dt) => at(x, dt)?.v ?? null);
+      return { label: formWord(x.year), data: vals, backgroundColor: vals.map((v) => hatch(v != null && v < 0 ? RED : c)), borderColor: vals.map((v) => (v != null && v < 0 ? RED : x.year === S.y ? INK : c)),
+        borderWidth: vals.map(() => (x.year === S.y ? 2.5 : 1.5)), borderRadius: 0, skipNull: true };
+    });
+    charts.push(new Chart(cv, { type: 'bar',
+      data: { labels: dates.map(longDate), datasets: ds },
+      options: { responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 }, skipNull: true,
+        onClick: (_ev, els) => { if (els.length) navigate(homeHash({ y: ents[els[0].datasetIndex].year }), true); },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { title: (c) => c[0].label, label: (c) => `${c.dataset.label}: ${money(c.raw)}` } } },
+        scales: { x: { ticks: { color: INK }, grid: { display: false } }, y: { ticks: { color: th.tick, callback: (n) => short(n) }, grid: { color: (c) => (c.tick && c.tick.value === 0 ? INK : th.grid) } } } } }));
   }
 
   /* Lines grouped by a key, each group with the total shown for it (printed or calculated). */
@@ -1272,7 +1375,7 @@
     for (const f of a.flags || []) {
       if (seen.has(f.known_issue)) continue;
       seen.add(f.known_issue);
-      out.push(`<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> <strong>${esc(what)}, ${a.year} Actual:</strong> ${esc(cleanNote(D.known_issues[f.known_issue].note))} ${knownLink()}</p>`);
+      out.push(`<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> <strong>${esc(what)}, ${yl(a.year)} Actual:</strong> ${esc(cleanNote(D.known_issues[f.known_issue].note))} ${knownLink()}</p>`);
     }
     return out.join('');
   };
@@ -1293,16 +1396,16 @@
     // Rows: the chosen fund over the years, or every fund for one year when the page shows all funds.
     const yrs = [...new Set([...years(), ...A.years])].filter((y) => series(bk(y)) || A.years.includes(y)).sort((a, b) => b - a);
     const allY = A.years.includes(S.y) ? S.y : Math.max(...A.years);
-    const lines = (af ? yrs.map((y) => [String(y), af, y]) : A.funds.map((f) => [fn(f.fund), f, allY]));
+    const lines = (af ? yrs.map((y) => [yl(y), af, y]) : A.funds.map((f) => [fn(f.fund), f, allY]));
     const body = lines.map(([lab, f, y]) => `<tr><th scope="row">${esc(lab)}</th><td class="num">${fundBudget(f, y, 'revenue')}</td><td class="num">${cellA(one(f, y, 'revenue'), `${fn(f.fund)} income`)}</td><td class="num">${fundBudget(f, y, 'expense')}</td><td class="num">${cellA(one(f, y, 'expenditure'), `${fn(f.fund)} spending`)}</td></tr>`).join('');
     const tlines = lines.filter(([, , y]) => A.years.includes(y));
     const hasIn = tlines.some(([, f, y]) => trn(f, y).some((a) => /in$/i.test(a.line))), hasOut = tlines.some(([, f, y]) => trn(f, y).some((a) => /out$/i.test(a.line)));
     const tbody = tlines.map(([lab, f, y]) => { const t = trn(f, y), net = one(f, y, 'net_change'); return `<tr><th scope="row">${esc(lab)}</th>${hasIn ? `<td class="num">${cellA(t.find((a) => /in$/i.test(a.line)), `${fn(f.fund)} transfers in`)}</td>` : ''}${hasOut ? `<td class="num">${cellA(t.find((a) => /out$/i.test(a.line)), `${fn(f.fund)} transfers out`)}</td>` : ''}<td class="num">${cellA(net, `${fn(f.fund)} net change`)}</td></tr>`; }).join('');
     const first = lines[0] && lines[0][1];
-    const head = af ? 'Year' : `Fund, ${allY}`;
+    const head = af ? 'Year' : `Fund, ${yl(allY)}`;
     const combined = af && af.book_funds.length > 1 ? `<p class="panel-note">${esc(fn(af.fund))} are reported together in the County's audited report, so the Budget figures here add the three funds' printed totals <span class="calc-tag">calculated</span>.</p>` : '';
     let html = `<section class="panel" id="sec-actual" tabindex="-1" aria-labelledby="ac-t"><h2 class="panel-title" id="ac-t">Budget and Actual${af ? `: ${esc(fn(af.fund))}` : ' by Fund'}</h2>
-      <p class="panel-note">${esc(A.years[0])} to ${esc(A.years[A.years.length - 1])} Actual is set beside the Budget only where both exist at the same level: the fund's income and spending. ${esc(cleanNote(D.actuals_note[0]))} No difference is calculated, because the two are not on the same footing.</p>
+      <p class="panel-note">${esc(yl(A.years[0]))} to ${esc(yl(A.years[A.years.length - 1]))} Actual is set beside the Budget only where both exist at the same level: the fund's income and spending. ${esc(cleanNote(D.actuals_note[0]))} No difference is calculated, because the two are not on the same footing.</p>
       <details class="values"><summary>About the Actual figures</summary><ul>${D.actuals_note.slice(1).map((t) => cleanNote(t)).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>${combined}
       <div class="table-scroll"><table class="table ledger" aria-label="Budget and Actual by ${af ? 'year' : 'fund'}"><thead><tr><th scope="col">${esc(head)}</th><th scope="col" class="num">Income: Budget</th><th scope="col" class="num">Income: Actual</th><th scope="col" class="num">Spending: Budget</th><th scope="col" class="num">Spending: Actual</th></tr></thead><tbody>${body}</tbody></table></div>
       <p class="panel-note" style="margin-top:12px">Budget income leaves out transfers in from other County funds, as the audited report does. The Budget's spending includes transfers to other funds (the County match), as printed; the audited report counts transfers separately, so they are listed below and not added to the Actual spending.</p>
@@ -1314,7 +1417,7 @@
       // The report capitalises a line differently from year to year ("Public Safety", "Public safety"): one row, named as the newest year prints it.
       const lineSet = (level) => { const m = new Map(); A.figures.filter((a) => isPrim(a.fund) && a.level === level).sort((a, b) => a.year - b.year).forEach((a) => m.set(lc(a.line), a.line)); return [...m.values()]; };
       const tot = (section) => (y) => one(first, y, section);
-      const tbl = (title, cap, level, totalLabel, totalSection) => `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table ledger" aria-label="${esc(cap)}"><thead><tr><th scope="col">${esc(cap)}</th>${y3.map((y) => `<th scope="col" class="num">${y} Actual</th>`).join('')}</tr></thead>
+      const tbl = (title, cap, level, totalLabel, totalSection) => `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table ledger" aria-label="${esc(cap)}"><thead><tr><th scope="col">${esc(cap)}</th>${y3.map((y) => `<th scope="col" class="num">${yl(y)} Actual</th>`).join('')}</tr></thead>
         <tbody>${lineSet(level).map((ln) => `<tr><th scope="row">${esc(ln)}</th>${y3.map((y) => `<td class="num">${cellA(A.figures.find((a) => isPrim(a.fund) && a.year === y && a.level === level && lc(a.line) === lc(ln)), `${ln}, ${title.toLowerCase()}`)}</td>`).join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><th scope="row">${esc(totalLabel)}</th>${y3.map((y) => `<td class="num">${cellA(tot(totalSection)(y), totalLabel)}</td>`).join('')}</tr></tfoot></table></div>`;
       html += tbl(`${fn(primFund())} income by source, Actual`, 'Source', 'revenue_source', 'Total revenues', 'revenue')
@@ -1649,7 +1752,7 @@
       <div class="home-flow">${filtersHTML()}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
       <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
-        <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the budget book.</p>
+        <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
       <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
@@ -1674,37 +1777,37 @@
     const row = (label, cell, note) => `<tr><th scope="row">${label}${note ? `<span class="ctx-note">${esc(note)}</span>` : ''}</th><td class="num">${cell}</td></tr>`;
     const inc = g('tax_increase'), m26 = g('millage_2026'), m25 = g('millage_2025'), av = g('assessed_value'), br = g('bond_rating'), pos = g('positions');
     const cip = [g('cip_total'), g('cip_rollover'), g('cip_2026')];
-    const tax = `<div class="table-scroll"><table class="table ledger ctx-table" aria-label="Tax rate and standing, ${y}"><tbody>
-      ${row(`Tax increase over ${y - 1}`, ctxLink(inc, `${inc.v}%`))}
+    const tax = `<div class="table-scroll"><table class="table ledger ctx-table" aria-label="Tax rate and standing, ${yl(y)}"><tbody>
+      ${row(`Tax increase over ${yl(y - 1)}`, ctxLink(inc, `${inc.v}%`))}
       ${row('Real estate tax rate', `${mills(m26)}<span class="ctx-from"> from ${ctxLink(m25, `${m25.v.toFixed(3)}`)}</span>`)}
       ${row('Taxable assessed value', ctxLink(av, money(av.v)))}
-      ${row('Bond rating (Moody\'s)', ctxLink(br, esc(br.v)), `Maintained during ${br.year}, per the audited report.`)}
-      ${row('County staffing positions funded', ctxLink(pos, pos.v.toLocaleString('en-US')), `From the County's ${y} budget presentation only; the budget books and audited reports print no position count.`)}
+      ${row('Bond rating (Moody\'s)', ctxLink(br, esc(br.v)), `Maintained during ${yl(br.year)}, per the audited report.`)}
+      ${row('County staffing positions funded', ctxLink(pos, pos.v.toLocaleString('en-US')), `From the County's ${yl(y)} budget presentation only; the budget books and audited reports print no position count.`)}
       </tbody></table></div>`;
-    const capital = `<h3 class="wc-h3">Capital Improvement Fund, ${y}</h3>
+    const capital = `<h3 class="wc-h3">Capital Improvement Fund, ${yl(y)}</h3>
       <p class="panel-note">Capital projects are counted apart from the operating budget above.</p>
-      <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Capital Improvement Fund, ${y}"><tbody>
-      ${row(`Projects begun in ${y - 1}, carried over`, ctxFig(cip[1], money(cip[1].v)))}
-      ${row(`${y} projects`, ctxFig(cip[2], money(cip[2].v)))}</tbody>
-      <tfoot><tr><th scope="row">Total ${y} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table></div>`;
+      <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Capital Improvement Fund, ${yl(y)}"><tbody>
+      ${row(`Projects begun in ${yl(y - 1)}, carried over`, ctxFig(cip[1], money(cip[1].v)))}
+      ${row(`${yl(y)} projects`, ctxFig(cip[2], money(cip[2].v)))}</tbody>
+      <tfoot><tr><th scope="row">Total ${yl(y)} expense</th><td class="num">${ctxFig(cip[0], money(cip[0].v))}</td></tr></tfoot></table></div>`;
     const grants = F.filter((f) => f.group === 'agency_grants' && /^grant_\d+$/.test(f.id));
     const gcell = (f) => (f ? ctxLink(f, money(f.v)) : '');
     const gf = (f) => isPrim(f.fund), tg = g('grants_gf'), ta = g('grants_act13'), tr = g('grants_request'), sc = g('scta');
     const ordered = [...grants.filter(gf), ...grants.filter((f) => !gf(f))];
     const gbody = ordered.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td class="num">${gf(f) ? gcell(f) : ''}</td><td class="num">${gf(f) ? '' : gcell(f)}</td></tr>`).join('');
-    const agency = `<h3 class="wc-h3">Agency grants, ${y}</h3>
+    const agency = `<h3 class="wc-h3">Agency grants, ${yl(y)}</h3>
       <p class="panel-note">Grants to outside agencies. Five are paid from the ${pfName()}; the other five come from the County's Act 13 funds, a separate fund that is not part of the ${pfName()}.</p>
-      <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Agency grants, ${y}"><thead><tr><th scope="col">Agency</th><th scope="col" class="num">${pfName()}</th><th scope="col" class="num">Act 13 funds</th></tr></thead><tbody>${gbody}</tbody>
+      <div class="table-scroll"><table class="table ledger ctx-table" aria-label="Agency grants, ${yl(y)}"><thead><tr><th scope="col">Agency</th><th scope="col" class="num">${pfName()}</th><th scope="col" class="num">Act 13 funds</th></tr></thead><tbody>${gbody}</tbody>
       <tfoot><tr><th scope="row">Total</th><td class="num">${ctxLink(tg, money(tg.v))}</td><td class="num">${ctxLink(ta, money(ta.v))}</td></tr>
       <tr><th scope="row">Total request, both</th><td class="num" colspan="2">${ctxLink(tr, money(tr.v))}</td></tr></tfoot></table></div>
       <p class="draw-note">Transit funding for RRTA/SCTA, ${ctxLink(sc, money(sc.v))} from the ${pfName()}, is printed apart from these grants and is not in the totals above.</p>`;
     const hist = F.filter((f) => f.group === 'millage_history').sort((a, b) => a.year - b.year);
-    const history = `<h3 class="wc-h3">Real estate tax rate, ${hist[0].year} to ${hist[hist.length - 1].year}</h3>
-      <div class="chart-box ctx-chart"><canvas id="ctx-millage" role="img" aria-label="Real estate tax rate in mills, ${hist[0].year} to ${hist[hist.length - 1].year}: ${hist.map((f) => `${f.year} ${f.v.toFixed(3)}`).join(', ')}"></canvas></div>
-      ${(() => { const ra = g('reassessment_2018'), rv = g('revenue_2018'); return ra && rv ? `<p class="draw-note">The drop from ${hist[0].v.toFixed(3)} to ${hist[1].v.toFixed(3)} mills in ${ra.year} came with the County's ${ctxLink(ra, 'countywide reassessment')}. A reassessment is meant to raise no extra revenue, so the lower rate was not a tax cut. The County's presentation marks ${ra.year} as ${ctxLink(rv, esc(rv.v))}.</p>` : ''; })()}
-      <details class="values"><summary>Show the rate for each year</summary><div class="table-scroll"><table class="table ledger ctx-table" aria-label="Real estate tax rate by year"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Mills</th></tr></thead><tbody>${[...hist].reverse().map((f) => `<tr><th scope="row">${f.year}</th><td class="num">${ctxLink(f, f.v.toFixed(3))}</td></tr>`).join('')}</tbody></table></div></details>`;
-    return `<section class="panel" id="sec-context" tabindex="-1" aria-labelledby="cx-t"><h2 class="panel-title" id="cx-t">The ${y} Budget in Context</h2>
-      <p class="panel-note">Facts about the ${y} budget from the County's own documents. Each figure opens the page that prints it. The County's ${esc(P.title)} repeats them and is listed on the About page.</p>
+    const history = `<h3 class="wc-h3">Real estate tax rate, ${yl(hist[0].year)} to ${yl(hist[hist.length - 1].year)}</h3>
+      <div class="chart-box ctx-chart"><canvas id="ctx-millage" role="img" aria-label="Real estate tax rate in mills, ${yl(hist[0].year)} to ${yl(hist[hist.length - 1].year)}: ${hist.map((f) => `${yl(f.year)} ${f.v.toFixed(3)}`).join(', ')}"></canvas></div>
+      ${(() => { const ra = g('reassessment_2018'), rv = g('revenue_2018'); return ra && rv ? `<p class="draw-note">The drop from ${hist[0].v.toFixed(3)} to ${hist[1].v.toFixed(3)} mills in ${yl(ra.year)} came with the County's ${ctxLink(ra, 'countywide reassessment')}. A reassessment is meant to raise no extra revenue, so the lower rate was not a tax cut. The County's presentation marks ${yl(ra.year)} as ${ctxLink(rv, esc(rv.v))}.</p>` : ''; })()}
+      <details class="values"><summary>Show the rate for each year</summary><div class="table-scroll"><table class="table ledger ctx-table" aria-label="Real estate tax rate by year"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Mills</th></tr></thead><tbody>${[...hist].reverse().map((f) => `<tr><th scope="row">${yl(f.year)}</th><td class="num">${ctxLink(f, f.v.toFixed(3))}</td></tr>`).join('')}</tbody></table></div></details>`;
+    return `<section class="panel" id="sec-context" tabindex="-1" aria-labelledby="cx-t"><h2 class="panel-title" id="cx-t">The ${yl(y)} Budget in Context</h2>
+      <p class="panel-note">Facts about the ${yl(y)} budget from the County's own documents. Each figure opens the page that prints it. The County's ${esc(P.title)} repeats them and is listed on the About page.</p>
       ${tax}${capital}${agency}${history}</section>`;
   }
   function drawContext() {
@@ -1835,7 +1938,7 @@
     btn.setAttribute('aria-expanded', 'true');
     return tr.nextElementSibling;
   }
-  const staffCols = () => ST.books.map((b) => ({ k: `${b.year}|${b.measure}`, label: b.measure === 'budgeted' ? String(b.year) : `${b.year} ${LABEL[b.measure]}`, b }));
+  const staffCols = () => ST.books.map((b) => ({ k: `${b.year}|${b.measure}`, label: b.measure === 'budgeted' ? yl(b.year) : `${yl(b.year)} ${LABEL[b.measure]}`, b }));
   // One point per schedule for trendChart: 2022–2026 Budgeted (the line), the newest year's Proposed and Revised (the marks).
   const staffPoints = (pcols, cellOf) => pcols.map((c) => { const cell = cellOf(c.k); return { y: c.b.year, m: c.b.measure, v: cell ? cell.n : null, t: cell || null }; });
   // Which staffing schedule a series key stands for: the newest year's Revised and Proposed are their own schedules; any other
@@ -1879,21 +1982,21 @@
   // The unfolded chart and values for one row (or the page's total when `id` is given, for the always-open chart).
   function staffHistoryHTML(name, pts, id = '') {
     const link = (p) => (p.t && p.t.d != null && p.t.d >= 0 ? `<a class="src" href="${pdfHref(p.t.d, p.t.p)}" target="_blank" rel="noopener" title="View in budget book">${fmtN(p.v)}</a>` : fmtN(p.v));
-    const rowsHtml = pts.map((p) => `<tr><th scope="row">${p.y}</th><td>${LABEL[p.m]}</td><td class="num">${p.v != null ? link(p) : '—'}</td></tr>`).join('');
+    const rowsHtml = pts.map((p) => `<tr><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.v != null ? link(p) : '—'}</td></tr>`).join('');
     const pv = pts.find((p) => p.m === 'proposed' && p.v != null), rv = pts.find((p) => p.m === 'revised' && p.v != null);
-    const revision = pv && rv && pv.v !== rv.v ? `<p class="trend-revision">${rv.y}: Proposed ${fmtN(pv.v)} → Revised ${fmtN(rv.v)} positions</p>` : '';
+    const revision = pv && rv && pv.v !== rv.v ? `<p class="trend-revision">${yl(rv.y)}: Proposed ${fmtN(pv.v)} → Revised ${fmtN(rv.v)} positions</p>` : '';
     return `<div class="li-hist-body" role="group" aria-label="Budgeted positions, ${esc(name)}">
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>${revision}
-      <div class="chart-box short"><canvas${id ? ` id="${id}"` : ''} role="img" aria-label="Budgeted positions, ${esc(name)}, ${pts[0].y} to ${pts[pts.length - 1].y}. Solid line: budgeted. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas${id ? ` id="${id}"` : ''} role="img" aria-label="Budgeted positions, ${esc(name)}, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: budgeted. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
       <p class="trend-axis"></p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Positions</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
   }
   // A bureau's Salaries and wages by year, unfolded under the salaries table: the same chart and values as a line item's history.
   function salHistoryHTML(name, pts, what = 'Salaries and wages') {
-    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${p.y}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? src(money(p.v), p.t.k, p.t.d, p.t.p) : '—'}</td></tr>`).join('');
+    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? src(money(p.v), p.t.k, p.t.d, p.t.p) : '—'}</td></tr>`).join('');
     return `<div class="li-hist-body" role="group" aria-label="${esc(what)}, ${esc(name)}">
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
-      <div class="chart-box short"><canvas role="img" aria-label="${esc(what)}, ${esc(name)}, by year, ${pts[0].y} to ${pts[pts.length - 1].y}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas role="img" aria-label="${esc(what)}, ${esc(name)}, by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
       <p class="trend-axis"></p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
   }
@@ -2010,7 +2113,7 @@
       ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
       ${posTable}
       <h3 class="wc-h3">Salaries and wages${where}</h3>
-      <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${D.newest_year - 2}, Projected for ${D.newest_year - 1}, Proposed and Revised for ${D.newest_year}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
+      <p class="panel-note">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${yl(D.newest_year - 2)}, Projected for ${yl(D.newest_year - 1)}, Proposed and Revised for ${yl(D.newest_year)}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p>
       ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its salaries and wages year by year.</p>' : ''}
       ${salTable}</section>`;
   }
@@ -2136,7 +2239,7 @@
     const where = S.f ? ` in the ${esc(fn(S.f))}` : '';
     const allFunds = !S.f;
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row. Draws from savings and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
+      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${SENT('income_sources_note', "Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row.")} Draws from savings and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
       ${multi ? '<p class="hint li-hint">Select a source\'s name to see it year by year.</p>' : ''}
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
@@ -2183,7 +2286,7 @@
     const chg = (a, b) => { const d = a - b, p = pctOf(d, b); return `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${money(d)}${p == null ? '' : `<span class="pct"> (${fmtPct(p)})</span>`}</span>`; };
 
     let html = crumbsHTML(crumbs);
-    if (deptPicker) html += `<div class="field dept-picker"><label class="field-label" for="dept-pick">Department</label>${deptPicker}</div>`;
+    if (deptPicker) html += `<div class="field dept-picker"><label class="field-label" for="dept-pick">${esc(SENT('department_label', 'Department'))}</label>${deptPicker}</div>`;
     html += `<header><h1 class="dept-name" id="page-h" tabindex="-1">${esc(title)}</h1>
       <p class="dept-total">Total ${kindWord}: <strong class="figure">${totalLink}</strong></p>${headNotes}${incomeHighlights(k, scope)}<p class="dept-sub">${subtitle}</p></header>${about}`;
 
@@ -2314,7 +2417,7 @@
   function lineHistoryNotes(e) {
     const spikes = lineSpikes(S.k).filter((s) => s.code === e.code && s.fund === e.fund);
     const seen = new Set(spikes.map((s) => s.k));
-    const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(String(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, S.k)}.${spikeContext(s)}</p>`);
+    const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, S.k)}.${spikeContext(s)}</p>`);
     for (const n of CH?.line_notes || []) {
       if (n.account !== e.code || seen.has(key(n.year, n.figure))) continue;
       out.push(`<p class="trend-spike"><strong>${esc(String(n.year))}:</strong> ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span></p>`);
@@ -2323,10 +2426,10 @@
   }
   // The unfolded history (a line item's or a department's): legend, chart, notes, and a "Show values" table whose amounts link to their pages.
   function histBodyHTML(name, pts, notesHTML, cell) {
-    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${p.y}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? cell(p) : '—'}</td></tr>`).join('');
+    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? cell(p) : '—'}</td></tr>`).join('');
     return `<div class="li-hist-body" role="group" aria-label="History of ${esc(name)}">
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
-      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${pts[0].y} to ${pts[pts.length - 1].y}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
       <p class="trend-axis"></p>${notesHTML}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
   }
@@ -2414,10 +2517,14 @@
     paint(false);
   }
 
-  const notFound = (what) => (document.title = pageTitle(`${what} not found`), { html: `<p class="back-link"><a href="${esc(homeHash())}">‹ All departments</a></p><header class="page-head"><h1 id="page-h" tabindex="-1">${esc(what)} not found</h1><p class="muted">That link doesn't match anything in the current data.</p></header>` });
+  const notFound = (what) => (document.title = pageTitle(`${what} not found`), { html: `<p class="back-link"><a href="${esc(homeHash())}">‹ ${esc(SENT('all_departments', 'All departments'))}</a></p><header class="page-head"><h1 id="page-h" tabindex="-1">${esc(what)} not found</h1><p class="muted">That link doesn't match anything in the current data.</p></header>` });
 
   /* ---------- org chart: departments, bureaus and "what does it do" text ---------- */
   const findDept = (sl) => O.departments.findIndex((d) => d.slug === sl || d.aliases.includes(sl));
+  /* Whether a department belongs in a list of the kind in view. A build that knows marks each department `income: true`
+     (made only of revenue lines) or `income: false` (spending): the first is left out of spending lists and the second out
+     of income lists. A department without the mark is listed on both, as before. */
+  const kindDept = (d, kind = S.k) => (kind === 'revenue' ? d.income !== false : d.income !== true);
   const unitsOf = (di) => O.units.map((u, i) => ({ ...u, i })).filter((u) => u.dept === di);
   // A department-wide group is not a bureau: budget lines the department manages (city-wide costs, fee revenue).
   const unitLabel = (ui, kind = S.k) => (O.units[ui].kind === 'department-wide'
@@ -2453,13 +2560,15 @@
 
   function deptPage() {
     const di = findDept(route.dept);
-    if (di < 0) return notFound('Department');
+    if (di < 0) return notFound(SENT('department_label', 'Department'));
     if (O.departments[di].slug !== route.dept) return { redirect: deptHash(di) };
     route.deptIdx = di;
     const dept = O.departments[di];
+    // A department made only of income lines (org `income: true`) opens on Income, one with only spending lines on Spending.
+    if (!kindDept(dept)) return { redirect: deptHash(di, { k: S.k === 'revenue' ? 'expense' : 'revenue' }) };
     const k = key(S.y, S.m), name = dept.name;
     const selRows = scoped(k, { dept: di }), cmpRows = S.c ? scoped(S.c, { dept: di }) : [];
-    const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select>`;
+    const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => (i === di || kindDept(d) ? `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>` : '')).join('')}</select>`;
     const funds = new Set(selRows.map((r) => r.fund));
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
@@ -2483,7 +2592,7 @@
         bureauPieHTML = sidePieHTML('pie-bureau', `Share of ${name} ${seriesLabel(k)} ${S.k === 'revenue' ? 'income' : 'spending'} by ${V('unit').toLowerCase()}`, bureauPie);
         const note = SENT('units_note')
           + (hasWide ? ` “${unitLabel(ids.find((u) => O.units[u].kind === 'department-wide'))}” collects budget groups that are not a bureau.` : '');
-        bureauList = `<section class="bureau-list" id="sec-bureaus" tabindex="-1" aria-labelledby="bl-t"><h2 class="list-title" id="bl-t">${S.k === 'revenue' ? 'Income by' : 'Spending by'} ${V('unit')}</h2><p class="hint hint-top">${esc(note)} Amounts open the source page in the budget book.</p>
+        bureauList = `<section class="bureau-list" id="sec-bureaus" tabindex="-1" aria-labelledby="bl-t"><h2 class="list-title" id="bl-t">${S.k === 'revenue' ? 'Income by' : 'Spending by'} ${V('unit')}</h2><p class="hint hint-top">${esc(note)} Amounts open the source page in the ${esc(bookWord())}.</p>
           ${bureauPieHTML ? '<div class="with-pie">' : ''}<ul class="cards" aria-labelledby="bl-t">${cardList(items, { total: totalOf(selRows, k).v, k, shareOf: `${name} ${S.k === 'revenue' ? 'revenue' : 'spending'}`, level: 3, notes: cardNotes, keys: !!bureauPieHTML })}</ul>${bureauPieHTML ? `${bureauPieHTML}</div>` : ''}${gapNotes(cardNotes)}</section>`;
       }
     }
@@ -2602,7 +2711,7 @@
     const ts = seriesSchedule(to), fs = seriesSchedule(from);
     const none = [...new Set([to, from].filter((k, i) => !POS.schedules[[ts, fs][i]]).map((k) => parseKey(k).y))];
     if (none.length) return { posNote: `There is no position schedule for ${none.join(' or ')}.` };
-    if (ts === fs) return { posNote: `Both figures use the ${esc(String(parseKey(to).y))} position schedule, so the count of positions is the same.` };
+    if (ts === fs) return { posNote: `Both figures use the ${esc(yl(parseKey(to).y))} position schedule, so the count of positions is the same.` };
     const P = POS.pairs[`${ts}~${fs}`];
     return P ? { positions: P } : {};
   }
@@ -2705,20 +2814,20 @@
   const revisionCmp = () => (CH ? CH.comparisons[`${D.newest_year}|revised~${D.newest_year}|proposed`] || null : null);
   const kindOf = (k) => parseKey(k).m;
   const crossYear = (c) => parseKey(c.from).y !== parseKey(c.to).y;
-  const bud = (k) => (kindOf(k) === 'budget' ? `${parseKey(k).y} budget` : `${seriesLabel(k)} budget`); // "<year> budget" (a plain Budget figure is already called Budget)
+  const bud = (k) => (kindOf(k) === 'budget' ? `${yl(parseKey(k).y)} budget` : `${seriesLabel(k)} budget`); // "<year> budget" (a plain Budget figure is already called Budget)
   const labelIsBudget = (k) => /budget$/i.test(seriesLabel(k)); // the series' own label already ends in "budget"
   function fromPhrase(c, spend = true) {
     const { y, m } = parseKey(c.from);
-    if (m === 'projected') return `the city expects to ${spend ? 'spend' : 'collect'} in ${y}`;
-    if (m === 'actual') return `the city ${spend ? 'spent' : 'collected'} in ${y}`;
+    if (m === 'projected') return `the city expects to ${spend ? 'spend' : 'collect'} in ${yl(y)}`;
+    if (m === 'actual') return `the city ${spend ? 'spent' : 'collected'} in ${yl(y)}`;
     return `the ${bud(c.from)}`;
   }
   /* The start of the headline: what the Budget year's figure spends or takes in. An Actual or Projected figure is what the
      city spent or expects to spend, not a budget. */
   function toSubject(c, t, where, spend = true) {
     const { y, m } = parseKey(c.to), amt = t ? fig(t, { text: mny(t.v) }) : money(0);
-    if (m === 'actual') return `In ${y} the city ${spend ? 'spent' : 'collected'} ${amt} ${where}`;
-    if (m === 'projected') return `In ${y} the city expects to ${spend ? 'spend' : 'collect'} ${amt} ${where}`;
+    if (m === 'actual') return `In ${yl(y)} the city ${spend ? 'spent' : 'collected'} ${amt} ${where}`;
+    if (m === 'projected') return `In ${yl(y)} the city expects to ${spend ? 'spend' : 'collect'} ${amt} ${where}`;
     if (spend) return `The ${esc(bud(c.to))} spends ${amt} ${where}`;
     return `The ${esc(seriesLabel(c.to))}${labelIsBudget(c.to) ? '' : ' budget'} takes in ${amt} ${where}`;
   }
@@ -2815,7 +2924,7 @@
       const moves = (x, ing) => (Math.round(x) === 0 ? (ing ? 'staying the same' : 'stays the same') : `${x > 0 ? (ing ? 'rising' : 'rises') : (ing ? 'falling' : 'falls')} ${mny(Math.abs(x))}`);
       // Brief beside Totals by Year (which carries the full note): only what the line does to this comparison.
       if (brief) return `<p class="wc-spike">Leaving out ${esc(s.name)}, which stands out in ${esc(seriesLabel(s.k))} (${src(mny(s.v), s.k, s.d, s.p)}), ${word} ${moves(rest, false)} rather than ${moves(d, true)}.</p>`;
-      return `<p class="wc-spike"><strong>${esc(String(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}; ${there}. Leaving that line out, ${word} ${moves(rest, false)} rather than ${moves(d, true)}.${spikeContext(s)}</p>`;
+      return `<p class="wc-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}; ${there}. Leaving that line out, ${word} ${moves(rest, false)} rather than ${moves(d, true)}.${spikeContext(s)}</p>`;
     }).join('');
   }
 
@@ -2945,7 +3054,7 @@
     const m = (c.merges || []).find((x) => x.line === i);
     if (!m) return '';
     const codes = (l) => [...new Set(l.map((x) => (D.accounts[x[0]][0].split('-')[1] || '')))].join(', ');
-    return `<span class="sub">Accounts merged: ${parseKey(c.from).y} ${esc(codes(m.f))} → ${parseKey(c.to).y} ${esc(codes(m.t))}; shown as one line in both years. <a class="known-link" href="${esc(eh('about?s=about-merges'))}">Details</a></span>`;
+    return `<span class="sub">Accounts merged: ${yl(parseKey(c.from).y)} ${esc(codes(m.f))} → ${yl(parseKey(c.to).y)} ${esc(codes(m.t))}; shown as one line in both years. <a class="known-link" href="${esc(eh('about?s=about-merges'))}">Details</a></span>`;
   };
   function lineTableHTML(c, idx, { caption, showFund = !S.f, empty = '' } = {}) {
     if (!idx.length) return empty;
@@ -3080,15 +3189,15 @@
       return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">The ${esc(name)} has no ${esc(V('reserve_document'))} figures for ${esc(seriesLabel(to ? c.from : c.to))}, so there is nothing to compare.</p></header>${changesFiltersHTML(c)}` };
     }
     const te = resEnd(to), fe = resEnd(from), d = te.v - fe.v, p = fe.v ? Math.abs(d / fe.v) * 100 : null;
-    const endWord = (e) => (e.measure === 'actual' ? `the city ended ${e.year} with` : e.measure === 'projected' ? `the city expects at the end of ${e.year}` : `the ${esc(resLabel(e))} budget leaves`);
+    const endWord = (e) => (e.measure === 'actual' ? `the city ended ${yl(e.year)} with` : e.measure === 'projected' ? `the city expects at the end of ${yl(e.year)}` : `the ${esc(resLabel(e))} budget leaves`);
     const gf = D.funds.indexOf(DEFAULT_FUND), dr = reserveDraw(c.to, gf), P = dr ? drawParts(c.to, dr.v) : null;
-    let lede = `The ${esc(seriesLabel(c.to))} budget leaves ${srcDoc(mny(te.v), to.doc, te.p)} in the ${esc(name)} at the end of ${to.year}, `
+    let lede = `The ${esc(seriesLabel(c.to))} budget leaves ${srcDoc(mny(te.v), to.doc, te.p)} in the ${esc(name)} at the end of ${yl(to.year)}, `
       + (Math.round(d) === 0 ? `the same as ${endWord(from)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than the ${srcDoc(mny(fe.v), from.doc, fe.p)} ${endWord(from)}.`);
     if (dr) lede += ` The ${esc(DEFAULT_FUND)} budget is balanced by ${P ? drawSplit(P, mny) : `${src(mny(dr.v), c.to, dr.d, dr.p)} drawn from savings`}.`;
     // The newest column's own starting balance can differ from where the comparison ends (the book prints two 12/31/2025 balances).
     const tb = to.lines.find((l) => l.t === 'beginning');
     const start = tb && Math.abs(tb.v - fe.v) > 5 && tb.fy === from.year
-      ? `<p class="hint wc-fundnote">The ${esc(resLabel(to))} column starts ${to.year} from ${srcDoc(money(tb.v), to.doc, tb.p)}, not the ${srcDoc(money(fe.v), from.doc, fe.p)} that ${esc(resLabel(from))} ends with: the city's book prints two different balances for the start of the year. ${knownLink()}</p>` : '';
+      ? `<p class="hint wc-fundnote">The ${esc(resLabel(to))} column starts ${yl(to.year)} from ${srcDoc(money(tb.v), to.doc, tb.p)}, not the ${srcDoc(money(fe.v), from.doc, fe.p)} that ${esc(resLabel(from))} ends with: the city's book prints two different balances for the start of the year. ${knownLink()}</p>` : '';
     // Lines matched by kind (adjustments in the order printed); the label is the newest figure's own.
     const kinds = ['beginning', 'revenues', 'expenditures', 'surplus'];
     const pick = (e, t, i = 0) => e.lines.filter((l) => l.t === t)[i];
@@ -3118,7 +3227,7 @@
     const fromList = cty ? all.filter((k) => cty.includes(`${c.to}~${k}`)) : all.filter((x) => x !== c.to);
     const present = new Set(Object.keys(c.scopes).filter((x) => x !== 'all').map((f) => D.funds.indexOf(f)));
     const funds = fundOptions(present, null);
-    const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${D.newest_year} only.` : '')
+    const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${yl(D.newest_year)} only.` : '')
       + selField('f-c', 'c', 'Compare with', figureOptions(fromList, c.from))
       + selField('f-f', 'f', 'Fund', funds)
       + (isReserve() ? '' : tabField('k', 'Show first', [['expense', 'Spending'], ['revenue', 'Income']], S.k));
@@ -3150,7 +3259,7 @@
       spend += `<section class="panel" aria-labelledby="wc-cat"><h2 class="total-label" id="wc-cat">Spending by category</h2>${spikeWCNote(c, 'expense')}
         ${divBars(ex.by_cat.map(([i]) => ({ label: D.categories[i], ...grp('expense', (r) => r.cat === i) })), c, 'wc-cat-b', { title: 'Category' })}</section>
         <section class="panel" aria-labelledby="wc-dep"><h2 class="total-label" id="wc-dep">Spending by ${V('department').toLowerCase()}</h2>
-        ${divBars(deptRows(ex, k), c, 'wc-dep-b', { title: V('department'), note: `Select ${V('department').toLowerCase() === 'group' ? 'a group' : 'a department'} to see its ${V('unit_plural').toLowerCase()} and lines.` })}</section>`;
+        ${divBars(deptRows(ex, k), c, 'wc-dep-b', { title: V('department'), note: `Select ${aWord(V('department').toLowerCase())} to see its ${O.departments.some((d) => d.bureaus) ? `${V('unit_plural').toLowerCase()} and ` : ''}lines.` })}</section>`;
     }
     const pos = positionsHTML(c);
     const posMsg = pos ? '' : c.positions ? '<p class="wc-note">No position schedule for this comparison.</p>' : c.posNote ? `<p class="wc-note">${c.posNote}</p>` : '';
@@ -3182,7 +3291,7 @@
   }
   /* The page heading follows the pair: "What changed in 2024", or for an older Budget year against a newer comparison,
      both figures by name. */
-  const wcTitle = (c) => (parseKey(c.from).y <= parseKey(c.to).y ? `What changed in ${parseKey(c.to).y}` : `${esc(seriesLabel(c.to))} against ${esc(seriesLabel(c.from))}`);
+  const wcTitle = (c) => (parseKey(c.from).y <= parseKey(c.to).y ? `What changed in ${yl(parseKey(c.to).y)}` : `${esc(seriesLabel(c.to))} against ${esc(seriesLabel(c.from))}`);
 
   /* "What changed" summary at the top of the home page, beside Totals by Year: the headline sentence and the
      key numbers for the newest year, linking to the full page. Newest year only; the Income view leads with income
@@ -3193,7 +3302,7 @@
     const sc = c?.scopes[scopeName()];
     const inc = S.k === 'revenue';
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
-    return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${D.newest_year}</h2>
+    return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
       <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${tilesHTML(c, sc, { foot: false })}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
   }
@@ -3266,7 +3375,7 @@
      A bureau page (ui given) covers all of the bureau's funds, like the rest of that page. */
   function deptChangesHTML(di, ui = null) {
     const link = (txt) => `<a class="btn btn-outline wc-more" href="${esc(changesHash({ y: D.newest_year }))}">${txt}</a>`;
-    if (!CH || S.y !== D.newest_year) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${D.newest_year} →`)}</p>`;
+    if (!CH || S.y !== D.newest_year) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${yl(D.newest_year)} →`)}</p>`;
     const c = changeCmp();
     if (!c) return '';
     const unitPage = ui != null, fund = unitPage ? '' : S.f;
@@ -3285,7 +3394,7 @@
       .sort((x, y) => Math.abs(lineD(c.lines[y])) - Math.abs(lineD(c.lines[x])));
     const pos = S.k === 'expense' ? positionsHTML(c, { dept: di, unit: ui, compact: true, fund }) : '';
     const summary = S.k === 'expense' ? deptSummaryHTML(c, di, ui, fund) : '';
-    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${D.newest_year}</h2>
+    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${yl(D.newest_year)}</h2>
       <p class="wc-lede-sm">${lede}</p>${badgeHTML(c)}${summary}
       ${units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by ${V('unit').toLowerCase()}</summary>${divBars(units, c, 'wc-du', { title: V('unit') })}</details>` : ''}
       ${pos ? `<details class="values wc-lines-d"><summary>Positions</summary>${pos}</details>` : ''}
@@ -3583,7 +3692,7 @@
     const JT_ = JT(); // eslint-disable-line
 
     const out = [];
-    O.departments.forEach((d, i) => out.push({ t: JT_[0], name: d.name, sub: '', href: deptHash(i, { f: DEFAULT_FUND }), hay: d.name.toLowerCase(), rank: 0 }));
+    O.departments.forEach((d, i) => out.push({ t: JT_[0], name: d.name, sub: '', href: deptHash(i, { f: DEFAULT_FUND, ...(d.income === true ? { k: 'revenue' } : d.income === false ? { k: 'expense' } : {}) }), hay: d.name.toLowerCase(), rank: 0 }));
     O.units.forEach((u, i) => { if (u.kind === 'bureau' && O.departments[u.dept].bureaus) out.push({ t: JT_[1], name: u.name, sub: O.departments[u.dept].name, href: unitHash(i), hay: `${u.name} ${O.departments[u.dept].name}`.toLowerCase(), rank: 1 }); });
     const seen = new Set();
     D.accounts.forEach((a) => {
@@ -3672,21 +3781,21 @@
     const yrsOf = (m) => Object.values(D.series).filter((x) => x.measure === m).map((x) => x.year).sort((a, b) => a - b);
     const actualYears = yrsOf('actual'), projYears = yrsOf('projected'), am = yrsOf('amended'), ad = yrsOf('adopted');
     const figs = (b) => Object.values(D.series).filter((s) => s.year + D.rule[s.measure].book_offset === b.year && D.docs[Array.isArray(s.doc) ? s.doc[0] : s.doc] === b.doc)
-      .sort((a, c) => a.year - c.year || PICK_ORDER.indexOf(c.measure) - PICK_ORDER.indexOf(a.measure)).map((s) => `${s.year} ${LABEL[s.measure].toLowerCase()}`);
+      .sort((a, c) => a.year - c.year || PICK_ORDER.indexOf(c.measure) - PICK_ORDER.indexOf(a.measure)).map((s) => `${yl(s.year)} ${LABEL[s.measure].toLowerCase()}`);
     // A book that lists the years it supplies (`figures`) is named and described by those; one that does not is described from the series.
-    const bookName = (b) => (b.figures ? `${b.year} Budget Book` : `${b.year} ${/revised|proposed/i.test(b.doc) ? 'Revised Proposed Budget' : 'Adopted Budget'}`);
-    const nameOf = Object.fromEntries([...D.books.map((b) => [b.doc, bookName(b)]), ...(A?.sources || []).map((x) => [x.file, `${x.year} audited annual report`]), ...RS.map((x) => [x.file, x.resolution])]);
+    const bookName = (b) => (b.figures ? `${yl(b.year)} ${bookWord().replace(/\b\w/g, (c) => c.toUpperCase())}` : `${yl(b.year)} ${/revised|proposed/i.test(b.doc) ? 'Revised Proposed Budget' : 'Adopted Budget'}`);
+    const nameOf = Object.fromEntries([...D.books.map((b) => [b.doc, bookName(b)]), ...(A?.sources || []).map((x) => [x.file, `${yl(x.year)} audited annual report`]), ...RS.map((x) => [x.file, x.resolution])]);
     const books = D.books.filter((b) => b.used).map((b) => {
       const f = b.figures ? [] : figs(b);
-      const supplies = b.figures ? `supplies ${b.figures.map((y) => `${y} Budget`).join(' and ')}` : (f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule');
+      const supplies = b.figures ? `supplies ${b.figures.map((y) => `${yl(y)} Budget`).join(' and ')}` : (f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule');
       return `<li><a href="${pdf(b.doc)}" target="_blank" rel="noopener">${esc(nameOf[b.doc])}</a> (<a href="${pdf(b.doc)}" download>download PDF</a>): ${supplies}.</li>`;
     }).join('');
     const projBookLi = P ? (() => {
       const href = `${CFG.pdf_path}${encodeURIComponent(D.docs[P.doc])}`;
-      return `<li><a href="${href}" target="_blank" rel="noopener">${esc(P.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${P.years.map((y) => `${y} projection`).join(', ')}.</li>`;
+      return `<li><a href="${href}" target="_blank" rel="noopener">${esc(P.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${P.years.map((y) => `${yl(y)} projection`).join(', ')}.</li>`;
     })() : '';
     const cal = calB();
-    const resols = RS.map((x) => `<li><a href="${pdf(`Resolutions/${x.file}`)}" target="_blank" rel="noopener">${esc(x.resolution)}</a> (<a href="${pdf(`Resolutions/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County page</a>): the ${x.budget_year} budget.</li>`).join('');
+    const resols = RS.map((x) => `<li><a href="${pdf(`Resolutions/${x.file}`)}" target="_blank" rel="noopener">${esc(x.resolution)}</a> (<a href="${pdf(`Resolutions/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County page</a>): the ${yl(x.budget_year)} budget.</li>`).join('');
     const acfrs = (A?.sources || []).map((x) => `<li><a href="${pdf(`ACFR/${x.file}`)}" target="_blank" rel="noopener">${esc(nameOf[x.file])}</a> (<a href="${pdf(`ACFR/${x.file}`)}" download>download PDF</a>; <a href="${esc(x.url)}" target="_blank" rel="noopener">County archive page</a>).</li>`).join('');
     // Notes that quote the audited reports (a government with `actuals`) are cleaned of page numbers and file names, and the ones about the audit's own "original" column are counted rather than listed; other notes only lose their page numbers.
     const tidy = A ? cleanNote : scrubPages;
@@ -3696,32 +3805,32 @@
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
-    const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${y}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const PR = D.context?.presentation;
     const merges = (CH?.account_changes || []).map((m) => `<li>${esc(m.from.join(' and '))} → ${esc(m.to)} ${esc(m.to_name)}: ${esc(m.evidence)}</li>`).join('');
     const part = {
-      sources: () => AT('sources', [esc(CFG.possessive), `${actualYears[0]}–${actualYears[actualYears.length - 1]}`,
-        projYears.length ? AT('sources_projected', [projYears.join(', '), selfPos(), projYears.length > 1 ? 'these years is' : 'this year is']) : '',
-        D.newest_year,
-        projectionYears().length ? AT('sources_projection', [projectionYears().join(' and '), selfPos(), P.after_year, srcDoc(esc(projBook()), P.doc, 1), D.newest_year]) : '',
+      sources: () => AT('sources', [esc(CFG.possessive), `${yl(actualYears[0])}–${yl(actualYears[actualYears.length - 1])}`,
+        projYears.length ? AT('sources_projected', [projYears.map(yl).join(', '), selfPos(), projYears.length > 1 ? 'these years is' : 'this year is']) : '',
+        yl(D.newest_year),
+        projectionYears().length ? AT('sources_projection', [projectionYears().map(yl).join(' and '), selfPos(), yl(P.after_year), srcDoc(esc(projBook()), P.doc, 1), yl(D.newest_year)]) : '',
         am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : '',
-        ac ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).join(', '), books]),
-      projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.join(' and '),
-        (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, D.newest_year]) : ''),
+        ac ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books]),
+      projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.map(yl).join(' and '),
+        (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, yl(D.newest_year)]) : ''),
       reserve: () => (D.reserve ? AT('reserve', [resv, prime]) : ''),
       books: () => AT('books', [books, projBookLi, eh('terms'),
         cal ? AT('calendar_note', [eh('budget-calendar'), esc(cal.title), selfPos(), esc((cal.documents || {}).charter?.title || '')]) : '']),
-      actuals: () => (A ? AT('actuals', [eh('terms'), A.years[0], A.years[A.years.length - 1], selfPos(),
+      actuals: () => (A ? AT('actuals', [eh('terms'), yl(A.years[0]), yl(A.years[A.years.length - 1]), selfPos(),
         D.actuals_note.map((t) => cleanNote(t)).filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join(''), acfrs]) : ''),
       context: () => {
         if (!PR) return '';
         const ctxRes = RS.find((x) => x.budget_year === D.context.year);
-        return AT('context', [D.context.year, pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
-          A.years[A.years.length - 1], selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
+        return AT('context', [yl(D.context.year), pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
+          yl(A.years[A.years.length - 1]), selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
       },
-      departments: () => AT('departments', [selfPos(), pdf(O.chart_doc), D.newest_year, O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
+      departments: () => AT('departments', [selfPos(), pdf(O.chart_doc), yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
       elected: () => (O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
-        D.context?.year || D.newest_year, O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
+        yl(D.context?.year || D.newest_year), O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
       funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),
       balance: () => (D.reserve ? AT('balance', [esc(D.reserve.name), primePos, esc(V('governing_body')), selfRef(), selfPos(), selfPos(true), resols, prime])
         : AT('balance_absent', [prime, selfPos(true), selfPos()])),
@@ -3731,7 +3840,7 @@
       totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
       income: () => AT('income', [ownFunds(), termHref('term-income')]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
-      data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', D.newest_year, CFG.repository]),
+      data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
       contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),
     };
     const L = CFG.about?.layout || { columns: [], after: [] }, show = (k) => (part[k] ? part[k]() : '');
@@ -3754,7 +3863,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const x = (CFG?.funds || []).find((y) => y.name === f) || {};
     return [x.paid_short || x.paid_by || 'See the books', x.about || 'The books do not describe this fund.'];
   };
-  const rangeText = (ys) => (ys.length === 1 ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`);
+  // "2022–2027"; years shown by a label that has its own dash read "2025–26 to 2026–27".
+  const rangeText = (ys) => (ys.length === 1 ? yl(ys[0]) : `${yl(ys[0])}${CFG?.fiscal_year ? ' to ' : '–'}${yl(ys[ys.length - 1])}`);
   const fundYears = (i) => rangeText([...new Set(Object.values(D.series).filter((x) => x.funds.includes(i)).map((x) => x.year))].sort((a, b) => a - b));
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
@@ -3775,7 +3885,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yrsOf = (m) => Object.values(D.series).filter((x) => x.measure === m).map((x) => x.year).sort((a, b) => a - b);
     const yr = (m) => (yrsOf(m).length ? rangeText(yrsOf(m)) : '');
     const vars = {
-      newest_year: D.newest_year,
+      newest_year: yl(D.newest_year),
       adopted_text: CFG.adopted ? `, ${esc(CFG.adopted.text)}` : '',
       adopted_years: yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : '',
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
@@ -3792,16 +3902,16 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }).join('');
     const bal = balanceWord();
     const ns = CFG.terms?.not_shown;
-    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: D.newest_year, adopted_text: CFG.adopted ? ` (${esc(CFG.adopted.text)})` : '', adopted_years: '' })}</dd>` : '';
+    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted ? ` (${esc(CFG.adopted.text)})` : '', adopted_years: '' })}</dd>` : '';
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
         <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
         <p class="hint" style="margin-top:0">${FUND_INTRO()}</p>
         <div class="table-scroll"><table class="table terms-table"><thead><tr><th scope="col">Fund</th><th scope="col">Paid for by</th><th scope="col">What it is</th></tr></thead><tbody>${fundRows}</tbody></table></div>
         ${bal ? termDl([bal], ' terms-after') : ''}</section>
-      <section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
+      ${figureWords().length || notShown ? `<section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
-        ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>
+        ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>` : ''}
       <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="${ehFor(o, 'terms')}">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };
   }
@@ -3935,6 +4045,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
   function taxPage() {
     document.title = pageTitle('What would you pay?');
+    // A government whose tax_estimate feature is off has no page of its own: it says so and points to the governments that do.
+    if (!has('tax_estimate')) {
+      const others = govIds().filter((o) => o !== ENT && GOV(o).features?.tax_estimate);
+      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
+        <p class="lede-sm">This site does not estimate ${esc(CFG.possessive)} taxes yet.${others.length ? ` ${others.map((o) => `<a href="${ehFor(o, 'tax')}">Estimate ${esc(GOV(o).short)} taxes</a>`).join(' · ')}.` : ''}</p></header>` };
+    }
     const { now, next } = taxYears(), cols = taxNextCols();
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
       <p class="lede-sm">Your City and County taxes this year, and what they would be next year under the City's ${esc(cols[0].label)} budget. An estimate, not a tax bill. School district taxes are not included.</p></header>`;
@@ -4267,8 +4383,13 @@ ${L.columns.map((keys) => `        <div class="about-col">
         a.closest('li').hidden = !has('budget_calendar');
         a.textContent = CFG.calendar?.nav_label || '';
       }
-      if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length; // What would you pay? needs web/data/tax_rates.json
+      if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
+    // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
+    // `jump_label`, `jump_placeholder`); otherwise index.html's own words stay.
+    const ji = $('jump-input'), jl = document.querySelector('label[for="jump-input"]');
+    if (ji) { ji.dataset.ph = ji.dataset.ph || ji.placeholder; ji.placeholder = SENT('jump_placeholder') || ji.dataset.ph; }
+    if (jl) { jl.dataset.t = jl.dataset.t || jl.textContent; jl.textContent = SENT('jump_label') || jl.dataset.t; }
     jumpIndexReset();
   }
   const jumpIndexReset = () => { jumpIndex = null; const i = $('jump-input'); if (i) i.value = ''; };

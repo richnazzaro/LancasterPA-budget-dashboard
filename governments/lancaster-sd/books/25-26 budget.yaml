@@ -1,0 +1,39 @@
+# 25-26 budget.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_review_notes:
+- the title prints 2025-2026; stored as book_year 2026 (a July-June year is stored as its ending year, PLAN.md D1)
+source_doc: 25-26 budget.pdf
+layout_family: pde2028
+kind: budget
+entity: Lancaster SD
+title: 2025-2026 Final General Fund Budget
+source: text
+book_year: 2026
+years:
+- 2026
+line_items:
+  columns:
+  - fiscal_year: 2026
+    figure: budget
+pages:
+  revenue_summary:
+  - 5
+  revenue:
+  - - 6
+    - 7
+  spending_summary:
+  - 13
+  spending:
+  - - 14
+    - 17
+  balance:
+  - 33
+_form:
+  kind: school_district
+  printings:
+  - pages:
+    - - 4
+      - 33
+    printed: '2025-07-08'
+    placed: true
