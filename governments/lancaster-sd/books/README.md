@@ -1,6 +1,7 @@
 # books/
 
-One YAML file per PDF, named after the PDF (`<pdf stem>.yaml`): which layout family reads it, which columns hold
+One YAML file per PDF, named after the PDF (`<pdf-name>.yaml`, the PDF's file name without the `.pdf`
+extension): which layout family reads it, which columns hold
 which year and figure, and its status. Do not write these by hand. Drop the PDF in `../inbox/` and run:
 
 ```bash

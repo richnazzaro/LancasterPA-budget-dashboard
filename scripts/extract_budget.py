@@ -3,7 +3,7 @@
 Usage:
     python scripts/extract_budget.py "governments/lancaster-city/sources/2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf"
 
-Everything that belongs to one book comes from its config (governments/<id>/books/<pdf stem>.yaml):
+Everything that belongs to one book comes from its config (governments/<id>/books/<pdf-name>.yaml):
 `amount_columns` (the printed amount columns, left to right), `note_fonts` (the fonts of the explanatory notes),
 `staffing.columns` (one count/salary pair per printed column) and the fund / department maps. Nothing in this file
 names a government, a year or a fund.

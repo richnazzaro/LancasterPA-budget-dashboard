@@ -1,10 +1,10 @@
 # The City of Lancaster, PA. Schema: schemas/government.schema.json.
-# Phase 0: nothing reads this file yet except scripts/validate_config.py; the site and pipeline still use
-# web/config.json, config/*.json and data/*.csv. Every value describes the site as it is today.
+# scripts/manifest.py turns this file into the City's entry in web/data/manifest.json, the file the
+# website reads; scripts/validate_config.py checks it against schemas/government.schema.json.
 id: lancaster-city                       # PLAN.md decision D6
-name: City of Lancaster, PA              # web/config.json entities.city.entity.name
-short_name: City of Lancaster            # web/config.json entities.city.entity.short
-kind: city                               # web/config.json entities.city.entity.kind
+name: City of Lancaster, PA
+short_name: City of Lancaster
+kind: city
 route: city                              # PLAN.md decision D6 (/city/...); today the City has no hash prefix (#/...)
 
 fiscal_year:
@@ -12,8 +12,8 @@ fiscal_year:
   label: "{end}"                         # shown as the plain year, as today
 
 sources_dir: governments/lancaster-city/sources   # the processed PDFs; published at pdf_path (PLAN.md decision D4)
-pdf_path: pdfs/                          # web/config.json entities.city.paths.pdfs (web/pdfs -> this folder)
-data_path: data/                         # web/config.json entities.city.paths.data
+pdf_path: pdfs/                          # published as web/pdfs, which links to this folder
+data_path: data/                         # where this government's JSON is written under web/
 processed_dir: data/processed            # generated CSVs the build reads (scripts/ingest.py writes them here)
 
 display:
@@ -74,7 +74,7 @@ display:
       columns: [projection]
       source: projections_book           # config/2028-2029-Budget-Projections.json (kind: projection)
   hidden_columns: [actual_ytd]           # AGENTS.md: YTD columns (and a book's own-year proposed column) are never shown; OCR cross-check only
-  primary_fund: General Fund             # web/config.json entities.city.default_fund
+  primary_fund: General Fund
   reserve_name: Reserve Fund             # web/data/budget.json reserve.name; listed last in every Fund list (AGENTS.md)
 
 features:
@@ -95,7 +95,7 @@ features:
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"
 
-text:                                    # web/config.json entities.city
+text:
   switch_label: City
   possessive: the City of Lancaster's
   description: City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books.
@@ -107,7 +107,7 @@ text:                                    # web/config.json entities.city
   # "Why this matters" under the moved-between-funds lists (web/app.js defineMoved); {primary} = the primary fund's name.
   moved_definition: The {primary} is paid for mostly by taxes. The Water, Sewer, Stormwater and Solid Waste funds are paid for by their own fees. Work moved into the {primary} is paid for from taxes from now on; work moved out of it is paid for by fees.
 
-data_files:                              # web/config.json entities.city.files / lazy_files
+data_files:
   eager: [changes, staffing]
   lazy: [positions]
 
