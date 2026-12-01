@@ -2,7 +2,7 @@
 
 The School District section of the onboarding guide (Phase 6 folds it into `docs/ONBOARDING.md`). It takes a Pennsylvania school district from its state budget form to checked data files. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
-Where the guide stops: **parse**. The site build for this kind of form does not exist yet (see [section 3](#3-taking-it-to-the-site)).
+Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
 
 In the commands, two placeholders stand for your district's names. Type your own value in place of the whole placeholder, angle brackets included:
 
@@ -644,6 +644,8 @@ python scripts/check_dataset.py --gov <id>
 ```
 
 `build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`).
+
+**Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it. Lancaster is built and checked but stays out of that list for now, so `--all` skips it and the site keeps the City's and County's pages. To verify it while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
 
 **What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These files are committed only when the district is published (listed in `site.yaml`; the publishing step below). Until then they are a preview and must not be committed: after you have looked at them, delete the folder, for Lancaster:
 

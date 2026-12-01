@@ -48,13 +48,19 @@ def slug(s: str) -> str:
 
 
 _META = re.compile(r'(<meta name="description" content=")[^"]*(">)')
+_TITLE = re.compile(r"(<title>)[^<]*(</title>)")
 
 
 def stamp(page: str, manifest: dict) -> str:
-    """web/index.html with the site's description (site.yaml, via the manifest) in its meta tag, so link previews and
-    crawlers that do not run app.js read it; app.js still replaces it with the open government's own description."""
+    """web/index.html with the site's title and description (site.yaml, via the manifest) in its tags, so the browser
+    tab, link previews and crawlers that do not run app.js read them; app.js still replaces the description with the
+    open government's own."""
+    title = html.escape(manifest["site"].get("title") or "", quote=False)
+    stamped, n = _TITLE.subn(lambda m: m.group(1) + title + m.group(2), page, count=1)
+    if n != 1:
+        raise govconfig.ConfigError(f"{govconfig.rel(TEMPLATE)} has no <title>…</title> tag to fill")
     text = html.escape(manifest["site"].get("description") or "", quote=True)
-    stamped, n = _META.subn(lambda m: m.group(1) + text + m.group(2), page, count=1)
+    stamped, n = _META.subn(lambda m: m.group(1) + text + m.group(2), stamped, count=1)
     if n != 1:
         raise govconfig.ConfigError(f"{govconfig.rel(TEMPLATE)} has no <meta name=\"description\" content=\"...\"> tag to fill")
     return stamped
@@ -153,7 +159,7 @@ def check(gov_id: str | None = None) -> int:
     page = TEMPLATE.read_text(encoding="utf-8")
     bad = 0
     if stamp(page, manifest) != page:
-        print(f"FAIL {govconfig.rel(TEMPLATE)}: the meta description is not the site description in site.yaml")
+        print(f"FAIL {govconfig.rel(TEMPLATE)}: the title or meta description is not the site's in site.yaml")
         bad += 1
     mine = [p for p, g in want.items() if scope is None or g in scope]
     for path in mine:
