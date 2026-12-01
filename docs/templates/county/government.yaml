@@ -1,0 +1,61 @@
+# TEMPLATE — a County budget site.
+#
+# Copy this folder to governments/<id>/ and replace every <FILL: ...> marker.
+# `python scripts/validate_config.py` refuses a copied government until the markers are gone.
+# The fields match governments/lancaster-county/government.yaml; docs/CONFIG.md explains each one.
+
+id: "<FILL: id>"
+name: "<FILL: full name>"
+short_name: "<FILL: short name>"
+kind: county
+route: county
+
+fiscal_year:
+  start_month: 1
+  label: "{end}"
+
+sources_dir: "governments/<FILL: id>/sources"
+pdf_path: "pdfs/<FILL: id>/"
+data_path: "data/<FILL: id>/"
+processed_dir: "data/processed/<FILL: id>"
+
+display:
+  # A County book prints one year; audited reports supply the actuals.
+  figures:
+    - years: all
+      show: [budget]
+    - years: audited
+      show: [actual]
+  measures:
+    budget:
+      label: Budget
+      columns: [budget]
+      book: newest_that_prints_the_year
+    actual:
+      label: Actual
+      source: audited_reports
+  primary_fund: "<FILL: primary fund name>"
+  reserve_name: "General Fund Balance"
+
+features:
+  reserve: auto
+  staffing: "off"
+  actuals: auto
+  projections: "off"
+  tax_limit: "off"
+  tax_estimate: "off"
+  budget_calendar: "off"
+  context_facts: auto
+  unit_descriptions: "off"
+  income_sources: auto
+
+text:
+  switch_label: "<FILL: what the site calls the newest year, for example 2026>"
+  possessive: "<FILL: the county's possessive, for example the County's>"
+  description: "<FILL: one sentence for search results and social cards>"
+  tagline: "<FILL: one sentence that says the site is independent of the government>"
+  footer: "<FILL: one sentence for the footer>"
+
+org:
+  units: mapping/departments.csv
+  group_by: code_letter

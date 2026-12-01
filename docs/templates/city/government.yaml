@@ -1,0 +1,78 @@
+# TEMPLATE — a City budget site.
+#
+# Copy this folder to governments/<id>/ and replace every <FILL: ...> marker.
+# `python scripts/validate_config.py` refuses a copied government until the markers are gone.
+# The fields match governments/lancaster-city/government.yaml; docs/CONFIG.md explains each one.
+
+id: "<FILL: id>"
+name: "<FILL: full name>"
+short_name: "<FILL: short name>"
+kind: city
+route: city
+
+fiscal_year:
+  start_month: 1
+  label: "{end}"
+
+sources_dir: "governments/<FILL: id>/sources"
+pdf_path: "pdfs/<FILL: id>/"
+data_path: "data/<FILL: id>/"
+processed_dir: "data/processed/<FILL: id>"
+
+display:
+  # A City's four columns. The first book is Proposed; the revised book and the two later books are optional.
+  figures:
+    - years: newest
+      show: [proposed, revised]
+    - years: prior
+      show: [projected]
+    - years: past
+      show: [actual]
+  measures:
+    proposed:
+      label: Proposed
+      columns: [proposed]
+      book_offset: 0
+      status: Proposed, not adopted
+    revised:
+      label: Revised
+      columns: [proposed_revised]
+      book_offset: 0
+      status: Revised
+    projected:
+      label: Projected
+      columns: [projected_revised, projected]
+      book_offset: 1
+      status: Projected
+    actual:
+      label: Actual
+      columns: [actual]
+      book_offset: 2
+      status: Actual
+  primary_fund: "<FILL: primary fund name>"
+  reserve_name: "Reserve Fund"
+
+features:
+  reserve: auto
+  staffing: auto
+  actuals: "off"
+  projections: "off"
+  tax_limit: "off"
+  tax_estimate: "off"
+  budget_calendar: "off"
+  context_facts: "off"
+  unit_descriptions: "off"
+  income_sources: auto
+
+text:
+  switch_label: "<FILL: what the site calls the newest year, for example Proposed 2028>"
+  possessive: "<FILL: the city's possessive, for example the City's>"
+  description: "<FILL: one sentence for search results and social cards>"
+  tagline: "<FILL: one sentence that says the site is independent of the government>"
+  footer: "<FILL: one sentence for the footer>"
+
+org:
+  as_of: 2026                     # the year of the org chart you copy the units and codes from
+  units: mapping/units.csv
+  codes: mapping/org_structure.csv
+  descriptions: content/org_descriptions.csv
