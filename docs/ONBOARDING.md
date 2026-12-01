@@ -295,6 +295,8 @@ python scripts/check_review.py <id> "<pdf-name>"
 OK …/governments/lancaster-sd/review/25-26 budget/index.html: 33 pages, kinds {'narrative': 32, 'summary': 1}, 32 low-confidence, 0 without text file
 ```
 
+The review page, `headings.csv` and `checks.csv` are committed; the per-page text and `words.tsv` are generated and git-ignored. In a fresh clone run `python scripts/regen_review.py` once before `check_review.py --all` (CI does this; the scanned books are OCR'd on the first run and cached).
+
 ### A5. Mark the book reviewed
 
 In `books/<pdf-name>.yaml`:
@@ -697,7 +699,7 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `governments/<id>/notes/*.csv` | no | reviewer | printed errors, corrections, context facts, policy notes |
 | `governments/<id>/content/*.yaml` | no | reviewer | About, terms, calendar text |
 | `governments/<id>/inbox/`, `sources/` | no | reviewer | PDFs before and after a successful parse |
-| `governments/<id>/review/<pdf-name>/` | yes | `read`/`detect`/`review`/`parse` | page text, words, headings, review page, checks |
+| `governments/<id>/review/<pdf-name>/` | yes | `read`/`detect`/`review`/`parse` | review page, headings and checks (committed); page text and words (generated, not committed — run `scripts/regen_review.py`) |
 | `governments/<id>/data/*.csv` | yes | `parse` | per-book rows as printed |
 | `data/processed/<id>/*.csv` | yes | `parse`/family run | canonical CSVs the build reads |
 | `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data |
