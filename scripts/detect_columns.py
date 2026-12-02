@@ -314,6 +314,9 @@ FAMILY_SIGNATURES = {
     "xposition_rows": {
         "page": r"\d{4}\s*BU\s*DGET\W+\d{4}\s*BU\s*DGET\W+VARIANCE",      # tolerant of OCR noise
         "min_pages": 3,
+        # `variance_rows` prints the same header without the label column this family's reader needs; those pages
+        # are that family's, not this one's.
+        "exclude": r"^\d{4}\s+Budget\s+\d{4}\s+Budget\s+Variance\s+% Change\s*$",
         # Where the line items are (`_report_pages`): a report page prints a title line, then a column header line
         # with two year columns and a variance. Words are matched loosely (scanned books misread them).
         "line_items": {
@@ -331,6 +334,12 @@ FAMILY_SIGNATURES = {
     "budget_resolution": {
         "page": r"^\s*TOTAL\s+\d{4}\s+RECEIPTS\b",
         "min_pages": 1, "max_doc_pages": 3},
+    # A fund's Revenue and Expense Summary report (OpenBook print pages): the header line prints the two budget years,
+    # their variance and the % change, with no label column (unlike `xposition_rows`, whose header starts with the
+    # printed label column, "Department" or "Account"). Rows are department accounts or object accounts.
+    "variance_rows": {
+        "page": r"^\d{4}\s+Budget\s+\d{4}\s+Budget\s+Variance\s+% Change\s*$",
+        "min_pages": 2},
     # A state's uniform school budget form (PDE-2028, "Final General Fund Budget"): every page of the form opens with
     # the same title line, "<start>-<end> Final General Fund Budget <section>". Everything under `form` is the form's
     # printed grammar -- its section names, line labels and the fund balance account codes it prints -- read by
@@ -402,7 +411,10 @@ def match_family(page_texts, header_pages):
         if "max_doc_pages" in sig and len(page_texts) > sig["max_doc_pages"]:
             continue
         pat = re.compile(sig["page"], re.M | re.I)
-        n = sum(bool(pat.search(t)) for t in page_texts.values())
+        # `exclude`: a page another family prints with the same header but without what this family's reader needs
+        # (a label column). Such a page does not count for this family.
+        skip = re.compile(sig["exclude"], re.M | re.I) if "exclude" in sig else None
+        n = sum(bool(pat.search(t)) and not (skip and skip.search(t)) for t in page_texts.values())
         if n >= sig["min_pages"]:
             evidence[family] = n
     ranked = sorted(evidence.items(), key=lambda kv: -kv[1])

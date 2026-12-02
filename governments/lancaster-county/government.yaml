@@ -62,7 +62,7 @@ features:
   tax_estimate: auto                     # data/tax_rates.csv has County rows
   budget_calendar: auto                   # governments/lancaster-county/content/calendar.yaml: "How the County budget is made"
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
-  unit_descriptions: "off"                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
+  unit_descriptions: auto                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)
 
 text:
@@ -72,6 +72,8 @@ text:
   description: Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports.
   tagline: This is an independent project, not associated with the County of Lancaster.
   footer: An independent transparency project using the County of Lancaster's published budget books and annual financial reports.
+  proposed_no_detail: The proposed County Budget does not reveal this information.
+  proposed_total_only: The proposed report prints this department's total only.
   source_labels:                         # how the County's notes name its documents (web/app.js cleanNote)
     - {file: "County-ACFR-{year}.pdf", label: "the {year} audited report"}
     - {file: "County-{year}-Budget-Book.pdf", label: "the {year} budget book"}

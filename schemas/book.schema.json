@@ -52,8 +52,8 @@
     },
     "layout_family": {
       "type": "string",
-      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution"],
-      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution. lineitem_columns books choose how pages are read with `reading`.",
+      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution", "variance_rows"],
+      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows). lineitem_columns books choose how pages are read with `reading`.",
       "examples": ["lineitem_columns"]
     },
     "folder": {

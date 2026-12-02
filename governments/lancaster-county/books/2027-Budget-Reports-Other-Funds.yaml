@@ -1,0 +1,24 @@
+# 2027-Budget-Reports-Other-Funds.yaml — one County PDF: how to read it.
+# Schema: schemas/book.schema.json. Written for the 2027 proposed budget reports (OpenBook print pages); a person
+# checks it against the PDF and sets status: reviewed.
+source_doc: 2027-Budget-Reports-Other-Funds.pdf
+layout_family: variance_rows
+status: draft
+folder: Reports
+title: "2027 Budget Reports: Other Funds (Revenue and Expense Summaries)"
+url: https://co.lancasterpa.gov/DocumentCenter/View/23092/2027-Budget-Reports--Other-Funds
+budget_year: 2027
+years: [2026, 2027]
+# The fund title printed in each report heading -> the fund name used everywhere else. The County prints older names
+# for three of its funds; each maps by its 2026 total in the 2026 book (line_items_County-2026-Budget-Book.csv):
+#   Mental Health Fund 25,239,762 = Fund H; Intellectual Disabilities Fund 10,510,722 = Fund R;
+#   Office of Aging Fund 13,166,011 = Fund G; Child Welfare Fund 60,281,116 = Fund Y.
+fund_titles:
+  Liquid Fuels Fund: Fund B
+  Drug & Alcohol Fund: Fund E
+  Early Intervention Fund: Fund EI
+  Domestic Relations Fund: Fund F
+  Office of Aging Fund: Fund G
+  Mental Health Fund: Fund H
+  Intellectual Disabilities Fund: Fund R
+  Child Welfare Fund: Fund Y

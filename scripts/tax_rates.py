@@ -35,6 +35,7 @@ import re
 from pathlib import Path
 
 import govconfig
+import verify_county_context as vcc
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "data" / "tax_rates.json"
@@ -224,8 +225,18 @@ def check() -> int:
         ctx = {f["id"]: f for f in csv.DictReader(cf.open(newline="", encoding="utf-8"))}
         f = ctx.get(f"millage_{r['year']}")
         if not f:
-            fails.append(f"{r['government']} real_estate {r['year']}: no millage_{r['year']} in "
-                         f"{govconfig.rel(cf)}")
+            # The context block describes the newest year whose facts are all published; a rate printed by a newer
+            # resolution is checked on its own evidence instead -- the same test a fact gets: printed on the cited page.
+            href, doc = _source(r["source"])
+            page = int(href.rsplit("#page=", 1)[1]) if href and "#page=" in href else 1
+            evidence = (r.get("evidence") or "").strip().strip('"')
+            try:
+                shown = bool(doc) and vcc.present(vcc.page_text(gov, doc, page), evidence or f"{r['rate']} MILLS")
+            except FileNotFoundError:
+                shown = False
+            if not shown:
+                fails.append(f"{r['government']} real_estate {r['year']}: no millage_{r['year']} fact and "
+                             f"{r['rate']} {r['unit']} is not printed on {r['source']}")
         elif abs(float(f["value"]) - float(r["rate"])) > 1e-9:
             fails.append(f"{r['government']} real_estate {r['year']}: {r['rate']} mills here, {f['value']} in "
                          f"{govconfig.rel(cf)}")

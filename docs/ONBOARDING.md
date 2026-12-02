@@ -75,7 +75,7 @@ data/processed/<id>/      generated canonical CSVs the site build reads
 web/data/<id>/            generated site JSON (budget, changes, conflicts); not committed
 ```
 
-**One layout family per PDF kind.** The engine recognises six families (the first two rows are one family, `lineitem_columns`, with two readings); a new area reuses one:
+**One layout family per PDF kind.** The engine recognises seven families (the first two rows are one family, `lineitem_columns`, with two readings); a new area reuses one:
 
 | Family | Used by | Read by |
 |---|---|---|
@@ -84,6 +84,7 @@ web/data/<id>/            generated site JSON (budget, changes, conflicts); not 
 | `projection_book` | City multi-year projections | `extract_projections.py` |
 | `xposition_rows` | Lancaster County budget books | `extract_county.py` |
 | `budget_resolution` | County budget resolutions (one page) | `extract_county_resolutions.py` |
+| `variance_rows` | Revenue and Expense Summary reports, one set per fund (County 2027) | `extract_variance.py` |
 | `audited_report` | County audited annual reports (ACFR) | `extract_county_acfr.py` |
 | `pde2028` | Any Pennsylvania school district's PDE-2028 form | `extract_pde2028.py` |
 
