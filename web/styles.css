@@ -415,14 +415,23 @@ details.values summary:hover { color: var(--fg); }
 .draw-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .tie-note { margin: 12px auto 0 0; }
 
-/* Controls: always open, and pinned to the top of the main column while the page scrolls (never over the contents rail).
-   The status stamp, then one row (a group named "View"): Budget year, Compare with, Fund, the Spending / Income tabs and,
-   last, the "What do these mean?" toggle. The bar is opaque paper; once pinned (.is-stuck, set in app.js) a 1px ink rule
-   runs under it. --pin-h (app.js) is the pinned height; html's scroll-padding-top keeps jumps and focus below it. */
+/* Controls: a compact bar naming the view in force, folded by default at every width, and pinned to the top of the main
+   column while the page scrolls (never over the contents rail). Tapping it opens the fields: the status stamp, then one
+   group named "View" (Budget year, Compare with, Fund, the Spending / Income tabs) and last "What do these mean?". It
+   folds again on a scroll, on Escape, or as soon as a choice is made in it (app.js `foldControls()`). The bar is opaque
+   paper; once pinned (.is-stuck, set in app.js) a 1px ink rule runs under it. --pin-h (app.js) is the pinned height;
+   html's scroll-padding-top keeps jumps and focus below it. */
 html { scroll-padding-top: var(--pin-h, 0px); }
 .controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
 .controls.is-stuck { border-bottom-color: var(--fg); }
-.controls-compact { display: none; }
+.controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 13px/18px var(--font); text-align: left; cursor: pointer; }
+.controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
+.controls-compact:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.controls-body { display: none; flex: 1 1 100%; min-width: 0; }
+.controls.is-open .controls-body { display: block; padding-top: 10px; }
 .controls-stamp { flex: 1 1 100%; margin: 0 0 12px; }
 .controls-stamp .status { margin: 0; }
 .controls-fields { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; flex: 1 1 100%; margin: 0; padding: 0; border: 0; min-width: 0; }
