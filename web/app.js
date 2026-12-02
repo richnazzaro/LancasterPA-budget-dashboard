@@ -1628,7 +1628,8 @@
   // On a phone the in-bar name cannot fit a 41% segment, so the name rides under the bar as a caption.
   // The bar's own label already lists every segment, so the caption is decorative for assistive tech.
   function mvBarCap(groups, total) {
-    const g = groups[0], s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
+    // The folded remainder can be the largest segment; the caption names the largest department or source, not the bucket.
+    const g = groups.find((x) => !x.other), s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
     return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(1)}%</p>` : '';
   }
 
@@ -1640,7 +1641,7 @@
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
       const axisShare = axMax ? (Math.max(0, g.v) / axMax) * 100 : 0;
-      const inBar = i === 0 && lead >= 22 && axisShare >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
+      const inBar = !g.other && i === groups.findIndex((x) => !x.other) && lead >= 22 && axisShare >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
     }).join('');
