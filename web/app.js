@@ -1687,7 +1687,7 @@
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
     const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
-    const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, 'sources');
+    const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, opts.inNoun || 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
     const bar = 'calc((100% - 208px) * ';
     const ticks = [];
@@ -1708,7 +1708,7 @@
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <div class="mv-ledgers">
-          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${opts.inNoun}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${spendNoun}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
@@ -2522,10 +2522,10 @@
     // The flow needs parts to list; a bureau page shows both totals and the chips, and nothing below them to split.
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
-      ? [hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
+      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
-    const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps; the fund covers the difference.' })}</section>` : '';
+    const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
@@ -2827,6 +2827,19 @@
     return -1;
   }
 
+  /* Income grouped by the unit the books record it under: the only split a department-level year prints (its Revenue and
+     Expense Summary gives each department one revenue row), so the flow's income side can still name who brings it in. */
+  function unitIncomeGroups(rowsIn, cmpIn) {
+    const m = new Map();
+    const put = (r, slot) => {
+      if (r.unit == null || !O.units[r.unit]) return;
+      const o = m.get(r.unit) || { name: unitLabel(r.unit, 'revenue'), v: 0, cmp: 0, d: r.d, p: r.p };
+      o[slot] += r.v; if (slot === 'cmp' && r.p < o.p) o.p = r.p;
+      m.set(r.unit, o);
+    };
+    rowsIn.forEach((r) => put(r, 'v')); cmpIn.forEach((r) => put(r, 'cmp'));
+    return [...m.values()].filter((x) => x.v || x.cmp).sort((a, b) => b.v - a.v || b.cmp - a.cmp);
+  }
   /* The spending side of a department's flow: its units as the bureau cards list them, each with its amount and its
      comparison, so the ledger and the cards name the same things. */
   function flowItems(selRows, cmpRows, k) {
@@ -2881,11 +2894,15 @@
     const side = (kk, kind) => (S.k === kind ? (kk === k ? selRows : cmpRows) : scoped(kk, { dept: di, kind }));
     const outRows = side(k, 'expense'), incRows = side(k, 'revenue');
     const outT = totalOf(outRows, k), incT = totalOf(incRows, k);
-    const both = !thin && outT.v > 0 && incT.v > 0 ? {
-      out: outT, outCmp: S.c ? totalOf(side(S.c, 'expense'), S.c) : null,
-      inc: incT, incCmp: S.c ? totalOf(side(S.c, 'revenue'), S.c) : null,
-      items: flowItems(outRows, S.c ? side(S.c, 'expense') : [], k),
-      inGroups: incomeGroups(k, S.c, { dept: di }),
+    const incCmpRows = S.c ? side(S.c, 'revenue') : [], outCmpRows = S.c ? side(S.c, 'expense') : [];
+    const both = outT.v > 0 && incT.v > 0 ? {
+      out: outT, outCmp: S.c ? totalOf(outCmpRows, S.c) : null,
+      inc: incT, incCmp: S.c ? totalOf(incCmpRows, S.c) : null,
+      items: flowItems(outRows, outCmpRows, k),
+      // A book year groups income by source; a department-level year prints one revenue row per department, so its
+      // income side is grouped by unit instead — every figure still a printed one.
+      inGroups: thin ? unitIncomeGroups(incRows, incCmpRows) : incomeGroups(k, S.c, { dept: di }),
+      byUnit: thin,
       allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
@@ -2929,10 +2946,11 @@
     // A bureau that both takes in and spends (the City's utility bureaus, most County departments) shows both totals,
     // and its line table splits them with the chips; it has no parts of its own for a flow to list.
     const side = (kk, kind) => (S.k === kind ? (kk === k ? selRows : cmpRows) : scoped(kk, { unit: ui, kind }));
+    const incCmpRows = S.c ? side(S.c, 'revenue') : [], outCmpRows = S.c ? side(S.c, 'expense') : [];
     const outT = totalOf(side(k, 'expense'), k), incT = totalOf(side(k, 'revenue'), k);
-    const both = !thin && outT.v > 0 && incT.v > 0 ? {
-      out: outT, outCmp: S.c ? totalOf(side(S.c, 'expense'), S.c) : null,
-      inc: incT, incCmp: S.c ? totalOf(side(S.c, 'revenue'), S.c) : null,
+    const both = outT.v > 0 && incT.v > 0 ? {
+      out: outT, outCmp: S.c ? totalOf(outCmpRows, S.c) : null,
+      inc: incT, incCmp: S.c ? totalOf(incCmpRows, S.c) : null,
       items: [], inGroups: [],
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;

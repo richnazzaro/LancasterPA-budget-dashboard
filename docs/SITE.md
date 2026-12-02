@@ -35,10 +35,12 @@ The County view shows the same pages with County figures, all labelled **Budget*
 - **The 2026 Budget in Context** (overview, below Budget and Actual): the 10% tax increase and the tax rate (3.201 mills, from 2.911), the taxable assessed value, the bond rating (Aa2), the funded staffing positions (1,929), the Capital Improvement Fund ($10,109,623 for 2026: $4,209,623 carried over from 2025 and $5,900,000 of new projects, counted apart from the operating budget), the agency grants (five from the General Fund, $2,560,716; five from the County's Act 13 funds, $700,000; the RRTA/SCTA transit line of $542,008 is separate) and a small chart of the tax rate from 2017 to 2026, with a note that the 2018 drop came with a countywide reassessment. They come from `governments/lancaster-county/notes/context_facts.csv`; each figure links to the page of the resolution, budget book or audited report that prints it. Only the staffing count rests on the County's budget presentation alone, and says so. None of the presentation's balances or revenue and spending figures is used;
 - on About, the General Fund balance section (both measures, the resolutions in use, and the audited balances of every fund group);
 - **2027 Proposed** (`budget.json` `proposed`, `granularity`: the newest year's Revenue and Expense Summary reports, `layout_family: variance_rows` in `scripts/extract_variance.py`): the same year is in the
-  department pages' Budget year list (`2027 Proposed`): each department shows its total and its own Over time trend (its
-  jumps are What changed and Over time; its Spending Breakdown and Line Items sections say "The proposed County Budget does
-  not reveal this information." — a department-level year, `budget.json` `granularity`; the sentence is `government.yaml`
-  `text.proposed_no_detail`). The fund page shows the sections a book
+  department pages' Budget year list (`2027 Proposed`): each department shows both totals and an **Income and spending**
+  panel — income by the departments the report records it under and spending by department, every figure a printed one —
+  then its own Over time trend (its jumps are Income and spending, What changed and Over time; its Spending Breakdown and
+  Line Items sections say "The proposed County Budget does not reveal this information.", and it has no Spending / Income
+  switch, which would only switch between those two notes — a department-level year, `budget.json` `granularity`; the
+  sentence is `government.yaml` `text.proposed_no_detail`). The fund page shows the sections a book
   year gets, at the levels the reports print: **Income and spending** (the two bars, income by the six account groups the
   report prints, spending by the County's departments, and the gap paid from the balance; each department's name opens its
   history under the row), **What changed in 2027** in the
