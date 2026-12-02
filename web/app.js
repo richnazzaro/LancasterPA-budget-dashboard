@@ -3995,6 +3995,14 @@
     if (window.scrollY !== y) window.scrollTo(0, y);
     requestAnimationFrame(restore);
   }
+  /* The compact fields fold away once a choice is made in them. The page above shows the result, and on a phone
+     (or the merged home page) the open panel would otherwise sit over it until the reader taps the bar again.
+     Only ever acts where the compact bar is the default: `controlsOpen` is true only there. */
+  function foldControls(from) {
+    if (!controlsOpen || !from || !from.closest('#controls-body')) return;
+    setControls(false);
+    $('controls-compact')?.focus({ preventScroll: true });
+  }
   function setExplain(open, focusToggle = false) {
     explainOpen = open;
     const t = $('explain-toggle'), p = $('explain'); if (!t || !p) return;
@@ -4042,6 +4050,7 @@
       if (!sel) return;
       if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
       else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
+      foldControls(sel);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -4059,7 +4068,7 @@
       const pt = e.target.closest('[data-pane-tab]');
       if (pt) { setPane(pt.dataset.paneTab); return; }
       const tab = e.target.closest('[data-tab]');
-      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); return; }
+      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); foldControls(tab); return; }
       const card = e.target.closest('[data-go]');
       if (card && !e.target.closest('a, button')) navigate(card.dataset.go);
     });
