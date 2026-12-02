@@ -1362,7 +1362,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-lrow { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
   min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .mv-sw { width: 11px; height: 11px; transform: translateY(1px); }
-.mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+/* The name column is minmax(0,1fr), so the grid may hand it less than its longest word: the name then wraps
+   instead of painting over the amount beside it (two ledgers side by side, 900–1150px, used to overlap). */
+.mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; min-width: 0; overflow-wrap: break-word; }
 /* The whole row is the target — the whole 66px row, not a 21px text run inside it. The amount keeps its own
    source link by sitting above the row's overlay, so nothing is covered. */
 .mv-nm a { color: var(--fg); }
@@ -1447,6 +1449,14 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .rv3 { background: color-mix(in srgb, var(--mv-tone) 72%, var(--mv-rest)); }
 .rv4 { background: color-mix(in srgb, var(--mv-tone) 60%, var(--mv-rest)); }
 .rv5 { background: color-mix(in srgb, var(--mv-tone) 52%, var(--mv-rest)); }
+
+/* Two ledgers side by side need the room: each row is a name, an amount that can carry a "calculated" tag and a
+   change with its percentage. Below 1320px the pair starves the name column (it wrapped one letter a line at
+   1100, and a name onto a third line at 1280), so the ledgers stack there, before the phone layout at 900. */
+@media (max-width: 1320px) {
+  .mv-ledgers { grid-template-columns: 1fr; }
+  .mv-led + .mv-led { margin-top: 30px; }
+}
 
 @media (max-width: 900px) {
   .mv-spread { grid-template-columns: 1fr; gap: 0; }
