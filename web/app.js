@@ -278,7 +278,8 @@
   const bureauKey = (r) => `${r.fund}|${r.bureau}`;
   // Old budget-group names end in " Exp" / " Expense" (the book's section label). Show the plain name.
   const plainName = (n) => String(n).replace(/\s+Exp(?:ense)?$/i, '');
-  const bureauName = (i) => plainName(D.bureaus[i]);
+  // The book's own word for the line's group, shown with the site's department name where the two differ (siteDeptName).
+  const bureauName = (i) => siteDeptName(plainName(D.bureaus[i]));
   const bureauSlug = (fund, bureau) => `${slug(D.funds[fund])}--${slug(D.bureaus[bureau])}`;
 
   function scoped(k, over = {}) {
@@ -3712,7 +3713,8 @@
       const cols = S.k === 'revenue' ? 'income' : 'spending';
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       const letter = O.departments[di].letter, u = ui == null ? null : O.units[ui];
-      const rows2 = (f.depts || []).filter((d) => (ui == null ? (d.code || ' ')[0] === letter : slug(d.name) === u.slug) && (d[cols][0] || d[cols][1]));
+      const rows2 = (f.depts || []).filter((d) => (ui == null ? (d.code || ' ')[0] === letter
+        : (slug(d.name) === u.slug || d.name === (u.printed || u.name))) && (d[cols][0] || d[cols][1]));
       found = rows2.length > 0;
       if (found) {
         const a = rows2.reduce((n, d) => n + d[cols][0], 0), b = rows2.reduce((n, d) => n + d[cols][1], 0);
@@ -3734,7 +3736,7 @@
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       const cols = S.k === 'revenue' ? 'income' : 'spending';
       units = O.units.map((u, i) => i).filter((i) => O.units[i].dept === di).map((i) => {
-        const ur = (t.f.depts || []).filter((d) => slug(d.name) === O.units[i].slug && (d[cols][0] || d[cols][1]));
+        const ur = (t.f.depts || []).filter((d) => (slug(d.name) === O.units[i].slug || d.name === (O.units[i].printed || O.units[i].name)) && (d[cols][0] || d[cols][1]));
         if (!ur.length) return null;
         const a2 = ur.reduce((n, d) => n + d[cols][0], 0), b2 = ur.reduce((n, d) => n + d[cols][1], 0);
         return { label: O.units[i].name, d: b2 - a2, f: { v: a2, d: doc, p: ur[0].page, k: from, x: ur.length === 1 ? 1 : undefined }, t: { v: b2, d: doc, p: ur[0].page, k: to, x: ur.length === 1 ? 1 : undefined }, href: O.departments[di].bureaus ? unitHash(i) : null };
@@ -4139,12 +4141,15 @@
   /* ---------- What changed for a year printed only at department level ----------
      The Revenue and Expense Summary reports print department totals and account groups, not the line items behind
      them, so the change against the year before is shown at those two levels and says so. */
+  /* The report names a department as it prints it ("Department of Public Safety"); the site may shorten that name (`org.departments[].printed` keeps it)
+     (`org.departments[].printed`), so any name that comes from a report's rows goes through this before it shows. */
+  const siteDeptName = (n) => (O.departments.find((d) => (d.printed || d.name) === n) || {}).name || n;
   function thinChangeData() {
     const P = D.proposed;
     if (!P) return null;
     const f = P.funds.find((x) => x.fund === S.f) || P.funds.find((x) => x.fund === primFund()) || P.funds[0];
     const row = (label, v, extra) => ({ label, a: v[0], b: v[1], ...extra });
-    const depts = (f.depts || []).map((d) => ({ ...row(d.name, d.spending), code: d.code, page: d.page })).filter((r) => r.a || r.b)
+    const depts = (f.depts || []).map((d) => ({ ...row(siteDeptName(d.name), d.spending), code: d.code, page: d.page })).filter((r) => r.a || r.b)
       .sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
     const groups = (f.categories.expense || []).map(([n, v, pg]) => row(n, v, { page: pg })).sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
     const income = (f.categories.revenue || []).map(([n, v, pg]) => row(n, v, { page: pg })).sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
@@ -4169,7 +4174,9 @@
   // department code (A1111, C1200) starts with one. The flow names those, as a book year's page does.
   function thinSpendingGroups(gf, doc) {
     const m = new Map();
-    const byName = new Map(O.departments.map((x, i) => [x.name, i]));
+    // The report names a department as it prints it ("Department of Public Safety"); the site may shorten that name,
+    // so both spellings resolve to the same department.
+    const byName = new Map(O.departments.flatMap((x, i) => [[x.name, i], [x.printed || x.name, i]]));
     for (const d of gf.depts) {
       // The report names the department it prints a total for: with no group above the departments (County, `org.flat`)
       // that name is a department on the site; otherwise the code's letter names the group it belongs to.

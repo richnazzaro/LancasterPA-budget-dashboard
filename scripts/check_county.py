@@ -265,7 +265,8 @@ def main(extra_failures: int = 0) -> int:
         g = org["departments"][u["dept"]]
         r = units_csv.get(code)
         if org.get("flat"):   # one level: the department a code belongs to is the department the file names
-            ok = (r is None or (u["name"] == r["department"] and g["name"] == r["department"]
+            ok = (r is None or (u["printed"] == r["department"] and g["printed"] == r["department"]
+                                and g["name"] == govconfig.display_department(r["department"])
                                 and g["letter"] == r["group_letter"] and u.get("page") == int(r["department_page"])))
         else:
             ok = g["letter"] == code[0] and (r is None or (u["name"] == r["department"] and g["name"] == r["group"]

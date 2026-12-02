@@ -57,7 +57,7 @@ text:
 
   departments: |
     <h2 class="about-h">Departments and funds</h2>
-    <p>{0} <a href="{1}" target="_blank" rel="noopener">{2} budget book</a> prints these departments: {5}. Each budget line belongs to one of them by its account number, with the department's name as the book prints it. {6} does not publish staffing schedules, so there is no Staff section.</p>
+    <p>{0} <a href="{1}" target="_blank" rel="noopener">{2} budget book</a> prints these departments: {5}. Each budget line belongs to one of them by its account number, with the department's name as the book prints it (a leading "Department of" is dropped: the book's Department of Public Safety is Public Safety here). {6} does not publish staffing schedules, so there is no Staff section.</p>
 
   elected: |
     <h2 class="about-h" id="about-elected" tabindex="-1">How {0} is run, and the elected offices</h2>

@@ -260,6 +260,9 @@ def attach_elected(units: list, codes: dict) -> None:
                         "also": [[d, int(pg)] for d, pg in also]}
 
 
+display_name = govconfig.display_department   # the book's words without a leading "Department of"
+
+
 def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
     """Departments are the departments the budget book prints, one per line of the mapping, with no group above them
     (`group_by: none`): the report's own Revenue and Expense Summary is the list a reader would write down.
@@ -267,9 +270,10 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
     Each department still has one unit — itself — because every line carries an account code whose department the org
     chart resolves, and the site reads departments through those units. The unit is not a bureau and has no page of its
     own (`bureaus: false`), so nothing about it shows."""
-    depts, units, codes, errors, seen = [], [], {}, [], {}
+    depts, units, codes, errors, seen, moved = [], [], {}, [], {}, []
     for r in rows:
-        c, name, sl = r["department_code"], r["department"], slug(r["department"])
+        printed = r["department"]
+        c, name, sl = r["department_code"], display_name(printed), slug(display_name(printed))
         if c in codes:
             errors.append(f"departments.csv: {c} listed twice")
             continue
@@ -277,31 +281,34 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
             errors.append(f"departments.csv: {name!r} and {seen[sl]!r} share the slug {sl!r}")
             continue
         seen[sl] = name
+        old = slug(printed)
+        if old != sl:
+            moved.append({"from": f"department/{old}", "to": f"department/{sl}"})
         codes[c] = len(depts)
-        depts.append({"name": name, "slug": sl, "letter": r["group_letter"], "group": r["group"], "code": c,
-                      "aliases": [], "chart_page": None, "desc": [], "bureaus": False})
-        units.append({"name": name, "slug": sl, "dept": len(depts) - 1, "kind": "bureau", "division": r["book_section"],
-                      "chart_page": None, "desc": [], "code": c, "page": int(r["department_page"]),
-                      "section_page": int(r["section_page"]), "doc": r["source_doc"]})
+        depts.append({"name": name, "printed": printed, "slug": sl, "letter": r["group_letter"], "group": r["group"],
+                      "code": c, "aliases": [old] if old != sl else [], "chart_page": None, "desc": [], "bureaus": False})
+        units.append({"name": name, "printed": printed, "slug": sl, "dept": len(depts) - 1, "kind": "bureau",
+                      "division": r["book_section"], "chart_page": None, "desc": [], "code": c,
+                      "page": int(r["department_page"]), "section_page": int(r["section_page"]), "doc": r["source_doc"]})
     attach_elected(units, codes)
     for i, u in enumerate(units):
         depts[i]["elected"] = u.get("elected")
     unlisted = sorted(shown_codes - set(codes))
     for c in unlisted:
-        name = printed_names.get(c, c)
-        sl = slug(name)
+        printed = printed_names.get(c, c)
+        name, sl = display_name(printed), slug(display_name(printed))
         print(f"note: department {c} ({name}) is not in governments/lancaster-county/mapping/departments.csv; "
               f"listed under its printed name", file=sys.stderr)
         codes[c] = len(depts)
-        depts.append({"name": name, "slug": sl, "letter": c[0], "group": "", "code": c, "aliases": [],
-                      "chart_page": None, "desc": [], "bureaus": False})
-        units.append({"name": name, "slug": sl, "dept": len(depts) - 1, "kind": "bureau", "division": "",
-                      "chart_page": None, "desc": [], "code": c})
+        depts.append({"name": name, "printed": printed, "slug": sl, "letter": c[0], "group": "", "code": c,
+                      "aliases": [], "chart_page": None, "desc": [], "bureaus": False})
+        units.append({"name": name, "printed": printed, "slug": sl, "dept": len(depts) - 1, "kind": "bureau",
+                      "division": "", "chart_page": None, "desc": [], "code": c})
     if errors:
         sys.exit("County org errors:\n  " + "\n  ".join(errors))
     # The letters stop being pages: their old addresses send a reader to the fund's department list (PLAN.md D3).
     groups = list(dict.fromkeys(r["group"] for r in rows if r.get("group")))
-    redirects = [{"from": f"department/{slug(g)}", "to": f"?f={GOV.primary_fund}#sec-flow"} for g in groups]
+    redirects = [{"from": f"department/{slug(g)}", "to": f"?f={GOV.primary_fund}#sec-flow"} for g in groups] + moved
     return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": None, "departments": depts,
             "units": units, "codes": dict(sorted(codes.items())), "unlisted": unlisted, "flat": True,
             "redirects": redirects}
