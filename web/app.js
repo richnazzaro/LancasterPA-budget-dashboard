@@ -492,7 +492,7 @@
     return ks.flatMap((kk) => rows(kk).filter((r) => (scope.dept == null || r.od === scope.dept) && (scope.unit == null || r.unit === scope.unit)));
   }
 
-  function filtersHTML({ fund = true, scope = null } = {}) {
+  function filtersHTML({ fund = true, scope = null, kind = true } = {}) {
     const allFunds = () => fundChoices(new Set(measuresFor(S.y)[0] ? rows(key(S.y, measuresFor(S.y)[0])).map((r) => r.fund) : D.funds.map((f, i) => i)), null).map(([v]) => v);
     if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${yl(S.y)}: ${balStamp()}<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: formRes() ? ['budget'] : ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
@@ -510,7 +510,7 @@
     const funds = fundOptions(present, scope), fundList = fundChoices(present, scope).map(([v]) => v);
     // Offer Spending / Income only where the page has both kinds of lines.
     const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
-    const kindTabs = mergedHome() ? '' // both sides are on the page: there is nothing to switch
+    const kindTabs = (!kind || mergedHome()) ? '' // both sides are on the page: there is nothing to switch
       : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(all, k))
@@ -1584,12 +1584,12 @@
 
   // Money in, grouped the way the Income Sources table groups it: one row per source, named as the newest
   // book that prints it prints it, so a group the books renamed stays one row across the two figures.
-  function incomeGroups(k, cmpKey) {
+  function incomeGroups(k, cmpKey, scope = null) {
     const name = new Map();
     for (const kk of [cmpKey, k].filter(Boolean)) for (const r of rows(kk)) if (isIncome(r)) name.set(`${r.code}|${r.fund}`, sourceOf(r));
     const g = new Map();
     for (const kk of [cmpKey, k].filter(Boolean)) {
-      for (const r of scoped(kk, { kind: 'revenue' })) {
+      for (const r of scoped(kk, { kind: 'revenue', ...(scope || {}) })) {
         const s = name.get(`${r.code}|${r.fund}`) || sourceOf(r), sk = sourceKey(s);
         const o = g.get(sk) || { name: s, v: 0, cmp: 0, d: r.d, p: r.p, k };
         if (kk === k) { o.v += r.v; if (r.p < o.p) o.p = r.p; } else o.cmp += r.v;
@@ -1631,7 +1631,8 @@
       // The largest segment names itself: at rest the bar used to be anonymous, and matching a segment to a
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
-      const inBar = i === 0 && lead >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
+      const axisShare = axMax ? (Math.max(0, g.v) / axMax) * 100 : 0;
+      const inBar = i === 0 && lead >= 22 && axisShare >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
     }).join('');
@@ -1670,7 +1671,7 @@
       <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${src(money(total.v), k, total.d, total.p)}</span></p>`;
   }
 
-  function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride) {
+  function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride, opts = {}) {
     // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
     // The step grows with the axis, so a County ($220M) axis carries 7 labels instead of 12 crowded ones.
@@ -1679,7 +1680,8 @@
     const axMax = Math.ceil(axTop / axStep) * axStep;
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
-    const outG = mvFold(outAll, V('department_plural', 'departments').toLowerCase()), inG = mvFold(inAll, 'sources');
+    const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
+    const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
     const bar = 'calc((100% - 208px) * ';
     const ticks = [];
@@ -1687,21 +1689,21 @@
     const gap = out.v - inc.v;
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = drawOverride !== undefined ? drawOverride : (gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null);
-    const cap = `${'\u2212'}${money(gap)} ${draw ? 'paid from savings' : 'not covered by income'}`;
+    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || (draw ? 'paid from savings' : 'not covered by income')}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}.</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
           <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}${mvBarCap(inG, inc.v)}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}${mvBarCap(outG, out.v)}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}${mvBarCap(outG, out.v)}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
-          ${gap > 0 ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
+          ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
-        ${gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
+        ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <div class="mv-ledgers">
-          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} sources`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
-          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${V('department_plural', 'departments').toLowerCase()}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${spendNoun}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
   }
@@ -2443,7 +2445,7 @@
   }
 
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
-  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '' }) {
+  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     // A year printed only at department level (the Revenue and Expense Summary reports): the breakdown and the
     // line items are not in the government's document, and the page says so instead of implying there are none.
@@ -2462,8 +2464,29 @@
 
     let html = crumbsHTML(crumbs);
     if (deptPicker) html += `<div class="field dept-picker"><label class="field-label" for="dept-pick">${esc(SENT('department_label', 'Department'))}</label>${deptPicker}</div>`;
-    html += `<header><h1 class="dept-name" id="page-h" tabindex="-1">${esc(title)}</h1>
+    if (both) {
+      // The merged home's header shape, at department scope: both sides, each with its change, and one sentence saying
+      // what the year does. A department that collects as well as spends no longer hides half its story behind a switch.
+      const what = trendWhat(scope), cmpLbl = S.c ? esc(seriesLabel(S.c)) : '';
+      const dSp = both.outCmp ? both.out.v - both.outCmp.v : null, dIn = both.incCmp ? both.inc.v - both.incCmp.v : null;
+      const pSp = both.outCmp && both.outCmp.v ? pctOf(dSp, both.outCmp.v) : null, pIn = both.incCmp && both.incCmp.v ? pctOf(dIn, both.incCmp.v) : null;
+      const dd = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
+      const clause = (d, p2, noun) => `${mny(Math.abs(d))}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`} ${d > 0 ? 'more' : 'less'} on ${noun}`;
+      const deck = both.outCmp && both.incCmp && dSp != null && Math.round(dSp) !== 0
+        ? `In ${esc(seriesLabel(k))}, ${esc(title)} spends ${money(both.out.v)} and takes in ${money(both.inc.v)} — ${clause(dSp, pSp, 'spending')} and ${clause(dIn, pIn, 'income')} than in ${cmpLbl}.`
+        : '';
+      html += `<header class="page-head mv-head"><h1 class="dept-name" id="page-h" tabindex="-1">${esc(title)}</h1>
+        <p class="mv-status dept-sub">${subtitle}</p>
+        <div class="mv-spread">
+          <div class="mv-side"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(both.inc, { notes, what: `${title} income` })}</b>${dd(dIn, pIn)}</div>
+          <div class="mv-axis" aria-hidden="true"></div>
+          <div class="mv-side mv-right"><span class="mv-lbl">Spending</span><b class="mv-fig mv-out">${fig(both.out, { notes, what: `${title} spending` })}</b>${dd(dSp, pSp)}</div>
+        </div>
+        ${deck ? `<p class="mv-deck">${deck}</p>` : ''}${headNotes}</header>${about}`;
+    } else {
+      html += `<header><h1 class="dept-name" id="page-h" tabindex="-1">${esc(title)}</h1>
       <p class="dept-total">Total ${kindWord}: <strong class="figure">${totalLink}</strong></p>${headNotes}${incomeHighlights(k, scope)}<p class="dept-sub">${subtitle}</p></header>${about}`;
+    }
 
     // One Compare panel holds what used to be five: the two totals, the change, the category bars and the totals by year.
     let compare = '';
@@ -2488,9 +2511,13 @@
     const staff = staffHTML(scope);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
-      : [hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      : [both && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${compare}${bureauList}${staff}`;
+    const flow = both ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps; the fund covers the difference.' })}</section>` : '';
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
+    // The kind switch now belongs to the detail, not the page: the flow shows both sides, and the sections below follow
+    // whichever side the reader is studying.
+    if (both) html += `<div class="detail-bar"><h2 class="panel-title" id="det-t">Detail</h2>${tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k)}</div>`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
@@ -2769,6 +2796,14 @@
     return -1;
   }
 
+  /* The spending side of a department's flow: its units as the bureau cards list them, each with its amount and its
+     comparison, so the ledger and the cards name the same things. */
+  function flowItems(selRows, cmpRows, k) {
+    const a = groupTotals(selRows, (r) => r.unit, k), b = cmpRows.length ? groupTotals(cmpRows, (r) => r.unit, S.c) : new Map();
+    return [...new Set([...a.keys(), ...b.keys()])]
+      .map((u) => ({ name: unitLabel(u), href: unitHash(u), sel: a.get(u), cmp: b.get(u) }))
+      .sort((x, y) => (y.sel?.v || 0) - (x.sel?.v || 0) || (y.cmp?.v || 0) - (x.cmp?.v || 0));
+  }
   function deptPage() {
     const di = findDept(route.dept);
     if (di < 0) return notFound(SENT('department_label', 'Department'));
@@ -2810,8 +2845,19 @@
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
     const about = aboutHTML('What does this department do?', dept.desc);
     const thin = !!(D.granularity && D.granularity[key(S.y, S.m)] === 'department');
-    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(selRows, cmpRows, true); } };
+    // A department that both takes in and spends shows both sides at once (E1): both totals in the header, one flow,
+    // and the spending side's ledger in place of the bureau cards, which would list the same units again.
+    const side = (kk, kind) => (S.k === kind ? (kk === k ? selRows : cmpRows) : scoped(kk, { dept: di, kind }));
+    const outRows = side(k, 'expense'), incRows = side(k, 'revenue');
+    const outT = totalOf(outRows, k), incT = totalOf(incRows, k);
+    const both = !thin && outT.v > 0 && incT.v > 0 ? {
+      out: outT, outCmp: S.c ? totalOf(side(S.c, 'expense'), S.c) : null,
+      inc: incT, incCmp: S.c ? totalOf(side(S.c, 'revenue'), S.c) : null,
+      items: flowItems(outRows, S.c ? side(S.c, 'expense') : [], k),
+      inGroups: incomeGroups(k, S.c, { dept: di }),
+    } : null;
+    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(selRows, cmpRows, true); } };
   }
 
   /* County: a department headed by (or serving) elected officials, from data/county/elected_offices.csv. The sentence links
