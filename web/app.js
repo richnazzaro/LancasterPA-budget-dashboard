@@ -1090,7 +1090,8 @@
     if (!rows.length) return null;
     const b = rows.sort((a, z) => (dir === 'up' ? (z.to - z.from) - (a.to - a.from) : (a.to - a.from) - (z.to - z.from)))[0];
     const name = `<a href="${esc(deptHash(b.d, { k: 'expense' }))}">${esc(O.departments[b.d].name)}</a>`;
-    return [dir === 'up' ? 'Largest department increase' : 'Largest department cut', deltaHTML(b.to - b.from, b.from, mny),
+    const word = V('department', 'department').toLowerCase();
+    return [dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`, deltaHTML(b.to - b.from, b.from, mny),
       `${name} · ${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`];
   }
   /* The same for the 2027 proposal, whose reports print department totals only. */
@@ -1103,7 +1104,7 @@
     const depts = t.depts.map((r) => ({ label: r.label, from: r.a, to: r.b, page: r.page, code: r.code }));
     const up = depts.filter((r) => r.to > r.from).sort((a, z) => (z.to - z.from) - (a.to - a.from))[0];
     const down = depts.filter((r) => r.to < r.from).sort((a, z) => (a.to - a.from) - (z.to - z.from))[0];
-    for (const [d, label] of [[up, 'Largest department increase'], [down, 'Largest department cut']]) {
+    for (const [d, label] of [[up, `Largest ${V('department', 'department').toLowerCase()} increase`], [down, `Largest ${V('department', 'department').toLowerCase()} cut`]]) {
       if (!d) continue;
       const href = O.codes[d.code] != null ? unitHash(O.codes[d.code]) : null;
       const name = href ? `<a href="${esc(href)}">${esc(d.label)}</a>` : esc(d.label);
