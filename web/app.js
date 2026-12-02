@@ -76,7 +76,7 @@
   let route = { name: 'home' };
   let drawnAt = ''; // the address (path + query) onRoute() last drew
   let aboutOpen = false; // "What does this … do?" stays open when the page re-renders (theme, filters)
-  const T = { sort: 'sel', dir: -1, q: '', shown: PAGE_SIZE };
+  const T = { sort: 'sel', dir: -1, q: '', shown: PAGE_SIZE, kind: 'all' };
 
   const $ = (id) => document.getElementById(id);
   /* The document title always names the entity first, so a tab or a search result says City or County. */
@@ -284,7 +284,7 @@
     const kind = over.kind || S.k;
     const f = D.funds.indexOf(S.f);
     return rows(k).filter((r) =>
-      ofKind(r, kind, f < 0) &&
+      (over.any || ofKind(r, kind, f < 0)) &&
       (over.unit != null || f < 0 || r.fund === f) && // a bureau page shows all of its funds
       (over.dept == null || r.od === over.dept) &&
       (over.unit == null || r.unit === over.unit));
@@ -2458,7 +2458,7 @@
     const notes = new Map(), what = trendWhat(scope);
     const totalLink = fig(selT, { notes, what }), cmpLink = cmpT ? fig(cmpT, { notes, what }) : '';
     const headNotes = gapNotes(notes) + (selT.x ? '' : missingNote(k, { fund: scope.unit == null ? S.f : '', ...scope }));
-    const cats = categoryGroups(selRows, cmpRows);
+    const cats = categoryGroups(both ? both.allSel.filter((r) => !isRevenue(r)) : selRows, both && S.c ? both.allCmp.filter((r) => !isRevenue(r)) : cmpRows);
     const withColor = (g, i) => ({ ...g, color: g.color || (i < PIE_SLICES ? PALETTE[i] : OTHER_COLOR) });
     const chg = (a, b) => { const d = a - b, p = pctOf(d, b); return `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${money(d)}${p == null ? '' : `<span class="pct"> (${fmtPct(p)})</span>`}</span>`; };
 
@@ -2511,16 +2511,13 @@
     const staff = staffHTML(scope);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
-      : [both && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      : [both && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     const flow = both ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps; the fund covers the difference.' })}</section>` : '';
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
-    // The kind switch now belongs to the detail, not the page: the flow shows both sides, and the sections below follow
-    // whichever side the reader is studying.
-    if (both) html += `<div class="detail-bar"><h2 class="panel-title" id="det-t">Detail</h2>${tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k)}</div>`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
-      : categorySection(`${title} ${seriesLabel(k)} ${kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
+      : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
     html += thin
       ? notRevealed('sec-lines', 'Line Items')
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
@@ -2579,7 +2576,12 @@
   function lineTable(selRows, cmpRows, showBureau) {
     const k = key(S.y, S.m);
     const all = mergeLines(selRows, cmpRows);
-    let list = all;
+    // A department page that shows both sides lists both kinds of line in one table, split by chips (default All) and
+    // named in a Kind column; the two sides no longer need separate tables, searches or exports.
+    const kindOf = (e) => (isRevenue(e.sel || e.cmp) ? 'revenue' : 'expense');
+    const mixed = all.some((e) => kindOf(e) === 'revenue') && all.some((e) => kindOf(e) === 'expense');
+    if (!mixed) T.kind = 'all';
+    let list = mixed && T.kind !== 'all' ? all.filter((e) => kindOf(e) === T.kind) : all;
     const q = T.q.trim().toLowerCase();
     if (q) list = list.filter((e) => `${e.code} ${e.name} ${bureauName(e.bureau)} ${fn(D.funds[e.fund])} ${D.categories[e.cat]}`.toLowerCase().includes(q));
     const val = (e, s) => (e[s] ? e[s].v : 0);
@@ -2591,24 +2593,35 @@
       const d = val(e, 'sel') - val(e, 'cmp');
       const sub = [e.code, showBureau ? bureauName(e.bureau) : ''].filter(Boolean).map(esc).join(' · ');
       const draw = drawCodes().has(e.code) ? `<span class="sub">${esc(drawLineLabel(e.sel ? k : S.c, (e.sel || e.cmp).v))}</span>` : lineTag(e.ai) ? `<span class="sub line-tag">${esc(lineTag(e.ai))}</span>` : '';
-      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td><td class="hide-sm">${esc(D.categories[e.cat])}</td>
+      const kindCell = mixed ? `<td class="hide-sm">${kindOf(e) === 'revenue' ? 'Income' : 'Spending'}</td>` : '';
+      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td>${kindCell}<td class="hide-sm">${esc(D.categories[e.cat])}</td>
         ${S.c ? `<td class="num">${e.cmp ? src(money(e.cmp.v), S.c, e.cmp.d, e.cmp.p) : '—'}</td>` : ''}<td class="num">${e.sel ? src(money(e.sel.v), k, e.sel.d, e.sel.p) : '—'}${S.c && d !== 0 ? `<span class="chg-sm ${d > 0 ? 'up' : 'down'}" aria-label="Change from ${esc(seriesLabel(S.c))}: ${money(d)}">${money(d)}</span>` : ''}</td>
         ${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
     }).join('');
-    // Footer: the page's total (printed where the book prints one) unless a search narrows the lines.
+    // Footer: the page's total (printed where the book prints one) unless a search narrows the lines. A table that
+    // holds both kinds gives each side its own row: income and spending do not add up to anything.
     const ft = (rowsIn, kk) => (q ? { v: rowsIn.reduce((t, r) => t + r.v, 0), x: null, k: kk, d: null } : totalOf(rowsIn, kk));
-    const fSel = ft(list.filter((e) => e.sel).map((e) => e.sel), k), fCmp = S.c ? ft(list.filter((e) => e.cmp).map((e) => e.cmp), S.c) : null;
-    const ts = fSel.v, tc = fCmp ? fCmp.v : 0;
+    const sumOf = (rows, kk) => ({ v: rows.reduce((t, r) => t + r.v, 0), x: null, k: kk, d: null });
+    const rowOf = (label, rows, force) => {
+      const s = (force ? sumOf : ft)(rows.filter((e) => e.sel).map((e) => e.sel), k);
+      const c = S.c ? (force ? sumOf : ft)(rows.filter((e) => e.cmp).map((e) => e.cmp), S.c) : null;
+      return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td>${mixed ? '<td class="hide-sm"></td>' : ''}<td class="hide-sm"></td>${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
+    };
+    const footRows = mixed
+      ? (T.kind === 'all'
+        ? rowOf('All spending', list.filter((e) => kindOf(e) === 'expense'), false) + rowOf('All income', list.filter((e) => kindOf(e) === 'revenue'), false)
+        : rowOf(T.kind === 'revenue' ? 'All income' : 'All spending', list, false))
+      : rowOf('Total', list, !!q);
     const left = list.length - T.shown;
     lastList = list;
-    return `<div class="table-tools"><label class="sr-only" for="li-search">Search line items</label>
+    return `${mixed ? `<div class="kind-chips" role="group" aria-label="Lines shown"><button type="button" aria-pressed="${T.kind === 'all'}" data-kind="all">All</button><button type="button" aria-pressed="${T.kind === 'expense'}" data-kind="expense">Spending</button><button type="button" aria-pressed="${T.kind === 'revenue'}" data-kind="revenue">Income</button></div>` : ''}<div class="table-tools"><label class="sr-only" for="li-search">Search line items</label>
         <input type="search" id="li-search" placeholder="Search line items, account numbers…" value="${esc(T.q)}" autocomplete="off">
         <button type="button" class="btn btn-outline export-btn" data-export>Export this view (CSV)</button>
-        <span class="count" aria-live="polite">${q ? `${list.length.toLocaleString()} matching of ${all.length.toLocaleString()} line items` : lineCountText(selRows, cmpRows, all)}</span></div>
+        <span class="count" aria-live="polite">${q ? `${list.length.toLocaleString()} matching of ${all.length.toLocaleString()} line items` : lineCountText(selRows, cmpRows, mixed && T.kind !== 'all' ? list : all)}</span></div>
       <p class="hint li-hint">Select a line's name to see it year by year.</p>
-      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${th('cat', 'Category', 'hide-sm')}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
-        <tbody>${body || '<tr><td colspan="5" class="empty">No matching line items.</td></tr>'}</tbody>
-        <tfoot><tr><td>Total${q ? ' (matching)' : ''}</td><td class="hide-sm"></td>${S.c ? `<td class="num">${fig(fCmp)}</td>` : ''}<td class="num">${fig(fSel)}</td>${S.c ? `<td class="num hide-sm">${money(ts - tc)}</td>` : ''}</tr></tfoot></table></div>
+      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${mixed ? '<th scope="col" class="hide-sm">Kind</th>' : ''}${th('cat', 'Category', 'hide-sm')}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
+        <tbody>${body || `<tr><td colspan="${mixed ? 6 : 5}" class="empty">No matching line items.</td></tr>`}</tbody>
+        <tfoot>${footRows}</tfoot></table></div>
       ${left > 0 ? `<button type="button" class="btn btn-outline more" data-more>Show ${Math.min(PAGE_SIZE, left)} more</button>` : ''}`;
   }
   /* ---------- A line item's history, unfolded under its name in the line-item table ----------
@@ -2616,7 +2629,8 @@
      then Projected, then Proposed and Revised, then the city's projections), summed where the book prints the line
      more than once. Drawn like Totals by Year (trendChart), with the values and their PDF pages in a table. */
   function lineHistoryPoints(e) {
-    const kindOk = (r) => isRevenue(r) === (S.k === 'revenue');
+    // The line's own kind, not the page's: the table can hold both sides on a department page.
+    const rev = isRevenue(e.sel || e.cmp), kindOk = (r) => isRevenue(r) === rev;
     const at = (y, m) => {
       const kk = key(y, m), l = rows(kk).filter((r) => r.code === e.code && r.fund === e.fund && kindOk(r));
       return { y, m, v: l.length ? sum(l) : null, t: l.length ? { v: sum(l), k: kk, ...firstPage(l) } : null };
@@ -2628,9 +2642,10 @@
   }
   // What the books say about this line: the "stands out" sentence for a year it towers over its neighbours, and any line note.
   function lineHistoryNotes(e) {
-    const spikes = lineSpikes(S.k).filter((s) => s.code === e.code && s.fund === e.fund);
+    const rev = isRevenue(e.sel || e.cmp);
+    const spikes = lineSpikes(rev ? 'revenue' : 'expense').filter((s) => s.code === e.code && s.fund === e.fund);
     const seen = new Set(spikes.map((s) => s.k));
-    const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, S.k)}.${spikeContext(s)}</p>`);
+    const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, rev ? 'revenue' : 'expense')}.${spikeContext(s)}</p>`);
     for (const n of CH?.line_notes || []) {
       if (n.account !== e.code || seen.has(key(n.year, n.figure))) continue;
       out.push(`<p class="trend-spike"><strong>${esc(String(n.year))}:</strong> ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span></p>`);
@@ -2720,10 +2735,10 @@
   function exportCSV() {
     const k = key(S.y, S.m), v = (e, sl) => (e[sl] ? e[sl].v : '');
     const cell = (x) => { let t = x == null ? '' : String(x); if (/^[=+\-@]/.test(t) && Number.isNaN(Number(t))) t = `'${t}`; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
+    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', 'Kind', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
     const lines = lastList.map((e) => {
       const u = O.codes[e.code.split('-')[0]];
-      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
+      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], isRevenue(e.sel || e.cmp) ? 'Income' : 'Spending', S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
         e.sel ? D.docs[e.sel.d] : '', e.sel ? e.sel.p : '', S.c && e.cmp ? D.docs[e.cmp.d] : '', S.c && e.cmp ? e.cmp.p : ''];
     });
     const csv = [head, ...lines].map((r) => r.map(cell).join(',')).join('\r\n');
@@ -2749,6 +2764,10 @@
         paint(false); holder.querySelector(`[data-sort="${id}"]`)?.focus();
       }));
       holder.querySelector('[data-export]')?.addEventListener('click', exportCSV);
+      holder.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+        T.kind = b.dataset.kind; T.shown = PAGE_SIZE; paint(false);
+        holder.querySelector(`[data-kind="${b.dataset.kind}"]`)?.focus();
+      }));
       holder.querySelector('[data-more]')?.addEventListener('click', () => { T.shown += PAGE_SIZE; paint(false); });
       if (focus) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
     };
@@ -2855,9 +2874,10 @@
       inc: incT, incCmp: S.c ? totalOf(side(S.c, 'revenue'), S.c) : null,
       items: flowItems(outRows, S.c ? side(S.c, 'expense') : [], k),
       inGroups: incomeGroups(k, S.c, { dept: di }),
+      allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(selRows, cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* County: a department headed by (or serving) elected officials, from data/county/elected_offices.csv. The sentence links
