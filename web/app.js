@@ -1910,7 +1910,7 @@
       if (D.granularity && D.granularity[k] === 'department') {
         return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}
-        ${thinFlowHTML(k)}
+        ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
         <div class="overview">${trendHTML({}, 'Totals by Year')}${thinChangedHTML()}</div>
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}</div>`;
       }
@@ -1919,6 +1919,7 @@
       return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
+      ${departmentsPanelHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
       ${homeStaffHTML()}${incomeSourcesHTML()}
       <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
@@ -4196,6 +4197,26 @@
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
       k, out, outCmp, inc, incCmp, items, inGroups, gap > 0 && D.reserve ? { v: gap } : null)}</section>`;
+  }
+  /* The fund page's department list, for a government with one level (County): every department in the scope, not the
+     four the flow's ledger names before folding, and the change bars the retired group pages carried (PLAN.md D1).
+     A department's name opens its page; its row opens the source page in the book, as the old home's ledger did. */
+  function departmentsPanelHTML(k) {
+    if (!O.flat) return '';
+    const sel = groupTotals(scoped(k), (r) => r.od, k);
+    const cmp = S.c ? groupTotals(scoped(S.c), (r) => r.od, S.c) : new Map();
+    const ids = [...new Set([...sel.keys(), ...cmp.keys()])]
+      .sort((a, b) => (sel.get(b)?.v || 0) - (sel.get(a)?.v || 0));
+    if (!ids.length) return '';
+    const items = ids.map((d) => ({ id: d, name: O.departments[d].name, href: deptHash(d), sel: sel.get(d), cmp: cmp.get(d) }));
+    const notes = new Map();
+    const total = totalOf(scoped(k), k), cmpTotal = S.c ? totalOf(scoped(S.c), S.c) : null;
+    const ledger = ledgerHTML(items, { total, cmpTotal, k, notes });
+    const bars = S.c ? divBars(items.filter((i) => i.sel && i.cmp).map((i) => ({ label: i.name, href: i.href, f: i.cmp, t: i.sel })),
+      { from: S.c, to: k }, 'wc-div-dept', { title: V('department') }) : '';
+    return `<section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
+      <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
+      ${ledger}${gapNotes(notes)}${bars ? `<details class="values wc-lines-d"><summary>Change by ${esc(V('department').toLowerCase())}</summary>${bars}</details>` : ''}</section>`;
   }
   // What changed, in the site's What changed block: a lede, then the spending change, income change and the draw.
   function thinChangedHTML() {
