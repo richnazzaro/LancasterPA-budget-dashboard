@@ -1651,16 +1651,19 @@
   }
 
   function mvLedger(groups, all, side, total, k, cmpTotal) {
+    // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
+    const tog = (g) => (g.hist != null
+      ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
     const rows = groups.map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
-        <span class="mv-nm"><a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
+        <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
     const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(folded.name.replace(/^Other /, 'other '))}</summary><ul>
-      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm">${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
+      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc || folded.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
     return `<ul class="mv-ledger">${rows}${more}</ul>
@@ -1674,7 +1677,7 @@
     const axTop = Math.max(out.v, inc.v, 2e7);
     const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
     const axMax = Math.ceil(axTop / axStep) * axStep;
-    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc }));
+    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
     const outG = mvFold(outAll, V('department_plural', 'departments').toLowerCase()), inG = mvFold(inAll, 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
@@ -2483,7 +2486,9 @@
     }
     const hasChanges = changes.includes('id="sec-changes"'), hasBureaus = bureauList.includes('id="sec-bureaus"');
     const staff = staffHTML(scope);
-    const nav = [hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+    const nav = thin
+      ? [hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
+      : [hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${compare}${bureauList}${staff}`;
     html += thin
@@ -2638,6 +2643,31 @@
       tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}">${body}${gapNotes(notes)}</td></tr>`);
       btn.setAttribute('aria-expanded', 'true');
       const box = tr.nextElementSibling;
+      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
+    });
+  }
+  /* After the home's flow panel is drawn: a department's name in either ledger opens its history under the row, in the
+     list's shape, one at a time — the same content the table home folds into a row, scoped to the department the line
+     names. */
+  function mountFlowHistory() {
+    const sec = $('sec-flow');
+    if (!sec) return;
+    sec.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.hist-toggle');
+      if (!btn) return;
+      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeHist();
+      sec.querySelectorAll('li.mv-hist').forEach((r) => r.remove());
+      sec.querySelectorAll('.hist-toggle[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (wasOpen) return;
+      const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
+      if (!pts.some((p) => p.v != null)) return;
+      const notes = new Map(), what = trendWhat(scope);
+      const body = histBodyHTML(O.departments[d].name, pts, spikeNotes(scope, S.k), (p) => fig(p.t, { notes, what }));
+      const li = btn.closest('li'), id = `mv-hist-${d}`;
+      li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}">${body}${gapNotes(notes)}</li>`);
+      btn.setAttribute('aria-expanded', 'true');
+      const box = li.nextElementSibling;
       if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
     });
   }
@@ -3709,7 +3739,7 @@
     destroyCharts();
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
@@ -4026,7 +4056,7 @@
     for (const d of gf.depts) {
       const letter = (d.code || ' ')[0];
       const di = O.departments.findIndex((x) => x.letter === letter);
-      const o = m.get(letter) || { name: di >= 0 ? O.departments[di].name : letter, v: 0, cmp: 0,
+      const o = m.get(letter) || { name: di >= 0 ? O.departments[di].name : letter, v: 0, cmp: 0, id: di,
                                    href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
       o.v += d.spending[1]; o.cmp += d.spending[0]; o.p = Math.min(o.p, d.page);
       m.set(letter, o);
@@ -4042,7 +4072,7 @@
     const { P, f: gf } = t, doc = gf.doc;
     const out = { v: gf.spending[1], d: doc, p: gf.spending_page || gf.page, k }, outCmp = { v: gf.spending[0] };
     const inc = { v: gf.income[1], d: doc, p: gf.income_page || gf.page, k }, incCmp = { v: gf.income[0] };
-    const items = thinSpendingGroups(gf, doc).map((g) => ({ name: g.name, href: g.href, calc: g.calc, sel: { v: g.v, d: g.d, p: g.p }, cmp: { v: g.cmp } }));
+    const items = thinSpendingGroups(gf, doc).map((g) => ({ name: g.name, href: g.href, calc: g.calc, hist: g.id, sel: { v: g.v, d: g.d, p: g.p }, cmp: { v: g.cmp } }));
     const inGroups = gf.categories.revenue.map(([n, v, p]) => ({ name: thinSourceName(n), v: v[1], cmp: v[0], d: doc, p }));
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
@@ -4065,20 +4095,59 @@
       ${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(pk) }))}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}">See everything that changed →</a></p></section>`;
   }
+  /* A printed source's year-by-year totals: the account-group totals every book prints on its Revenue Summary, and the
+     2027 report's own two columns for the years since. The books rename a group ("Charges County Agencies", "Charges to
+     County Agencies"), so the names match on their words, not their punctuation. */
+  function thinIncomeHist() {
+    const t = thinChangeData();
+    if (!t) return new Map();
+    const { P, f: gf } = t, doc = gf.doc, pk = key(P.year, 'proposed'), yb = P.year_before;
+    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
+    const at = new Map(); // normalized name -> { name, pts: Map(year -> point) }
+    const slot = (n) => {
+      const k = norm(n);
+      if (!at.has(k)) at.set(k, { name: n, pts: new Map() });
+      return at.get(k);
+    };
+    for (const x of D.printed || []) {
+      if (x.level !== 'account_group' || x.kind !== 'revenue' || x.group !== gf.fund) continue;
+      const g = slot(x.name);
+      for (const [k, v] of Object.entries(x.values)) g.pts.set(parseKey(k).y, { y: parseKey(k).y, m: 'budget', v, t: { k, d: x.doc, p: x.page } });
+    }
+    for (const [n, v, p] of gf.categories.revenue || []) {
+      const g = slot(n);
+      g.pts.set(yb, { y: yb, m: 'budget', v: v[0], t: { k: pk, d: doc, p } });
+      g.pts.set(P.year, { y: P.year, m: 'proposed', v: v[1], t: { k: pk, d: doc, p } });
+    }
+    return at;
+  }
   // Income Sources, in the table a book year gets: the year's amount by source and the change from the year before.
+  // A source the books have printed for longer opens its history, in the same fold the book years' panel uses.
   function thinIncomeSourcesHTML() {
     const t = thinChangeData();
     if (!t) return '';
     const { P, f: gf } = t, y = yl(P.year), yb = yl(P.year_before);
-    const doc = gf.doc, pk = key(P.year, 'proposed');
-    const rows = gf.categories.revenue.map(([n, v, p]) => ({ name: thinSourceName(n), v: v[1], cmp: v[0], p }));
+    const doc = gf.doc, pk = key(P.year, 'proposed'), hist = thinIncomeHist();
+    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
+    srcPts = new Map();
+    const rows = gf.categories.revenue.map(([n, v, p], i) => {
+      const h = hist.get(norm(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
+      const name = thinSourceName(n);
+      const withHist = pts.filter((x) => x.v != null).length > 2;
+      if (withHist) srcPts.set(`t${i}`, { name, money: true, pts });
+      return { name, v: v[1], cmp: v[0], p, id: `t${i}`, withHist };
+    });
     const all = { name: 'All', v: gf.income[1], cmp: gf.income[0], p: gf.income_page };
-    const row = (r) => `<tr><th scope="row">${esc(r.name)}</th><td class="num">${src(money(r.v), pk, doc, r.p || 1)}</td>
+    const row = (r) => `<tr><th scope="row">${r.withHist ? `<button type="button" class="li-toggle is-toggle" data-is="${r.id}" aria-expanded="false">${esc(r.name)}</button>` : esc(r.name)}</th>
+      <td class="num">${src(money(r.v), pk, doc, r.p || 1)}</td>
       <td class="num">${r.v - r.cmp === 0 ? 'No change' : deltaHTML(r.v - r.cmp, r.cmp, mny)}</td></tr>`;
+    const anyHist = rows.some((r) => r.withHist);
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from savings and transfers between funds are not income and are left out. Every figure is on the ${y} report.</p>
+      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from savings and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
       <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">${y} Proposed</th><th scope="col" class="num">Change on ${yb}</th></tr></thead>
-      <tbody>${rows.map(row).join('')}</tbody>
+      <tbody>${rows.map((r) => row(r)).join('')}</tbody>
       <tfoot>${row(all)}</tfoot></table></div></section>`;
   }
   // Income vs. Spending by Fund: the section a book year gets, filled by revExpAfter() from the same series. The

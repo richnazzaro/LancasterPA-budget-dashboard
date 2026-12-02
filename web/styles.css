@@ -1002,6 +1002,18 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .table th .hist-toggle::after { content: ""; position: absolute; inset: -12px; } /* a 44px hit area; nothing visible changes */
 .table th .hist-toggle:hover::before { border-color: var(--sel); }
 .table th .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* The home flow's ledger rows: the same chevron, inline before the department's name, opening the history as a list row. */
+.mv-nm.has-hist { padding-left: 16px; position: relative; }
+.mv-nm .hist-toggle { position: absolute; left: 0; top: 50%; margin-top: -9px; display: block; appearance: none; background: none; border: 0; padding: 0; width: 14px; height: 18px; cursor: pointer; color: inherit; min-height: 0; }
+.mv-nm .hist-toggle::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.mv-nm .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 4px; }
+.mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -12px; }
+.mv-nm .hist-toggle:hover::before { border-color: var(--sel); }
+.mv-nm .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mv-ledger .mv-hist { list-style: none; padding: 2px 0 18px; }
+.mv-ledger .mv-hist .trend-legend { justify-content: flex-start; }
+.mv-ledger .mv-hist .li-hist-body, .mv-ledger .mv-hist .chart-box { width: 0; min-width: 100%; }
+@media (prefers-reduced-motion: reduce) { .mv-nm .hist-toggle::before { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .hist-toggle::before { transition: none; } }
 @media (max-width: 767px) { .table th .hist-toggle { top: 11px; } }
 @media (prefers-reduced-motion: reduce) { .li-toggle::before { transition: none; } }
