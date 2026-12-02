@@ -1,6 +1,6 @@
-# Adding a School District
+# A School District
 
-The School District's own deep dive: finding the PDE-2028 PDFs, the form's pages, the income rules, the district's wording and its tax rates. The shared five steps are in [ONBOARDING.md](ONBOARDING.md) Part A; this page covers what only a district has. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
+This is the School District kind page: the differences from [ONBOARDING.md](../ONBOARDING.md) Parts A and B, for a district that files Pennsylvania's PDE-2028 form. The common pipeline is in ONBOARDING; this page covers what only a district has: finding the state's PDFs, the form's pages, the income rules, the district's wording and its tax rates. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
 Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
 
@@ -23,7 +23,7 @@ File names contain spaces, so keep the quotes. **Each line in a code block is on
 
 - **Python with the project's packages:** see [Python setup](#python-setup).
 - **The PDE-2028 form for each year** ("Final General Fund Budget"). See [Finding the budget PDFs](#finding-the-budget-pdfs) below.
-- **The template folder:** `docs/templates/school_district/` (its [README](templates/school_district/README.md) lists every `FILL` marker).
+- **The template folder:** `docs/templates/school_district/` (its [README](../templates/school_district/README.md) lists every `FILL` marker).
 - **Time:** each command runs in seconds. The time goes to reading the review page, deciding the mapping and writing the district's wording. Plan on a few hours for the first district (an estimate, not measured).
 
 ### Python setup
@@ -53,7 +53,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](REBUILD.md)) isn't needed: the state forms have a text layer.
+Check it worked with `python scripts/validate_config.py`, which should end `OK: ... files valid`. Tesseract (the OCR program in [REBUILD.md](../REBUILD.md)) isn't needed: the state forms have a text layer.
 
 **Without activating,** you can call the venv's Python by its path instead of `python`, for example `.venv/bin/python scripts/validate_config.py`.
 
@@ -110,7 +110,7 @@ rm governments/lancaster-sd/README.md
 mkdir -p governments/lancaster-sd/inbox governments/lancaster-sd/sources
 ```
 
-This makes the folder `governments/<id>/` (`government.yaml`, `mapping/`, `content/about.yaml`, `notes/`, `books/README.md`). Three files hold `<FILL: ...>` markers: `government.yaml`, `mapping/funds.csv` and `content/about.yaml` (the template [README](templates/school_district/README.md) lists every marker). Replace each marker, including its `<FILL: ` and `>`, and keep the quotes around your text. Leave the lines marked "safe default" alone.
+This makes the folder `governments/<id>/` (`government.yaml`, `mapping/`, `content/about.yaml`, `notes/`, `books/README.md`). Three files hold `<FILL: ...>` markers: `government.yaml`, `mapping/funds.csv` and `content/about.yaml` (the template [README](../templates/school_district/README.md) lists every marker). Replace each marker, including its `<FILL: ` and `>`, and keep the quotes around your text. Leave the lines marked "safe default" alone.
 
 **`government.yaml`.** `<FILL: id>` appears five times (the `id` line and four path lines); every one must be the folder name. The lines with markers, filled in for Lancaster:
 
@@ -819,7 +819,7 @@ Write each decision down (here, in the pilot notes, or in the file's `notes`/`ev
 
   - After editing, run `python scripts/validate_config.py` and `python scripts/check_vocabulary.py` (it checks the governments in `site.yaml`, so your district only once it is listed), and, if the kind file changed, `python scripts/manifest.py`.
 
-## Findings from proving this page
+## Pitfalls found while proving this page
 
 - Step 6 needs two edits, not one (`status` and deleting `_generated`); the draft's own header comment mentions only the status.
 - The review page shows the form's pages as `narrative` with low confidence; `check_review.py` still passes.

@@ -18,7 +18,7 @@ What each document answers. Planning and status are kept in the Obsidian vault (
 |---|---|
 | How do I add a budget year? | [ONBOARDING.md](ONBOARDING.md) Part A |
 | How do I stand this up for my own city, county or school district? | [ONBOARDING.md](ONBOARDING.md) Part B |
-| How do I add a School District? | [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md) |
+| What is different about a City, a County or a School District? | [kinds/city.md](kinds/city.md), [kinds/county.md](kinds/county.md), [kinds/school.md](kinds/school.md) (ONBOARDING Part C) |
 | What files does a government need? | [CONFIG.md](CONFIG.md) (every field, generated) and [templates/](templates/) |
 
 ## Generated

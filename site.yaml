@@ -9,7 +9,7 @@ default_government: lancaster-city               # / opens the City unless the v
 governments:                                     # the order of the City / County switch
   - lancaster-city
   - lancaster-county
-  # - lancaster-sd                              # School District: built and checked, not published yet (SCHOOL_DISTRICT.md §3)
+  # - lancaster-sd                              # School District: built and checked, not published yet (docs/kinds/school.md §3)
 tax_estimate:
   rates: data/tax_rates.json
   this_year: 2026
