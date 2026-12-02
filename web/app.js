@@ -475,9 +475,8 @@
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
-    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain());
-    else if (bothPage) parts.push('spending and income');
-    return parts.join(' · ');
+    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain()); // the Spending / Income tab is a choice; the both-sides
+    return parts.join(' · ');                                      // page needs no label: the bar names the selections only
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
     const summary = esc(controlsSummary(fields));

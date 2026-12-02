@@ -424,7 +424,7 @@ details.values summary:hover { color: var(--fg); }
 html { scroll-padding-top: var(--pin-h, 0px); }
 .controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
 .controls.is-stuck { border-bottom-color: var(--fg); }
-.controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 13px/18px var(--font); text-align: left; cursor: pointer; }
+.controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 16px/22px var(--font); text-align: left; cursor: pointer; }
 .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
@@ -505,7 +505,7 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   body.mv-home #view .page-head { order: -5; }
   body.mv-home #view .phone-toc { order: -4; }
   body.mv-home #view .controls { order: -3; }
-  .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 12px/17px var(--font); text-align: left; cursor: pointer; }
+  .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 15px/21px var(--font); text-align: left; cursor: pointer; }
   .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
   .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
@@ -1417,26 +1417,15 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 }
 
 /* ---- The merged page's own chrome --------------------------------------------------------------
-   The controls start collapsed, as they already do on phones: one line naming the view, opened by tap.
-   With no Show switch there are three fields, and pinning 200px of them over the page while reading is
-   too much. The stamp that says which figure this is sits beside the heading instead. */
+   The bar is the same compact one as everywhere else (styles.css, "Controls" at the top); the merged page
+   only tightens its padding and colours the hover, because here the bar is part of the verdict rather than
+   a control above a page head. */
 body.mv-home .controls { padding: 6px 0; }
-body.mv-home .controls-compact { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px;
-  width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
-  font: 600 13.5px/18px var(--font); letter-spacing: .01em; text-align: left; cursor: pointer; }
 /* It is the one control that changes the view, so it says so on hover: ink goes green, the values underline,
    the chevron follows. */
 body.mv-home .controls-compact:hover .controls-compact-vals { color: var(--sel); text-decoration: underline; text-underline-offset: 3px; }
 body.mv-home .controls-compact:hover .controls-compact-cue { color: var(--sel); }
 body.mv-home .controls-compact:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
-body.mv-home .controls-compact-vals { min-width: 0; }
-body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 7px;
-  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none;
-  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
-body.mv-home .controls-body { display: none; }
-body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
 /* The collapsed bar is part of the verdict, not a new section: 18px under the deck, not the page head's 40. */
 body.mv-home .mv-head { margin-bottom: 18px; }
 /* The stamp is the page's status line, the way a document states its own standing under its title. It
