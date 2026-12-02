@@ -970,6 +970,64 @@ def check_spikes(budget: dict) -> int:
     return bad
 
 
+def check_change_notes(budget: dict) -> int:
+    """Hand-kept notes about one pair of figures (budget.json `change_notes`, notes/change_notes.csv): each note's
+    pair of years and figures exists in `series` (a blank figure means any figure for that year), its placement's
+    target resolves (a department slug, a department/bureau slug, or a fund name, and none for home/changes/tax),
+    and its source, where it has one, is a document in `docs` with a page from 1."""
+    notes = budget.get("change_notes", [])
+    series, funds, docs = budget["series"], budget["funds"], budget["docs"]
+    dept_slugs = [d["slug"] for d in budget["org"]["departments"]]
+    unit_dept = {u["slug"]: u["dept"] for u in budget["org"]["units"]}
+    print("\nChange notes (notes/change_notes.csv):")
+    bad, counts = 0, Counter()
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL {msg}")
+
+    for n in notes:
+        placement = n["placement"]
+        counts[placement] += 1
+        where = f"{n['to_year']}|{n['to_figure'] or '*'}:{n['from_year']}|{n['from_figure'] or '*'} {placement}"
+        for year, figure in ((n["to_year"], n["to_figure"]), (n["from_year"], n["from_figure"])):
+            if figure:
+                ok = f"{year}|{figure}" in series
+                want = f"{year}|{figure}"
+            else:
+                ok = any(str(s["year"]) == str(year) for s in series.values())
+                want = f"{year}|any figure"
+            if not ok:
+                fail(f"{where}: no series for {want}")
+        target = n["target"]
+        if placement in ("home", "changes", "tax"):
+            if target:
+                fail(f"{where}: target must be empty, got {target!r}")
+        elif placement == "department":
+            if target not in dept_slugs:
+                fail(f"{where}: no department with slug {target!r}")
+        elif placement == "bureau":
+            dept, _, unit = target.partition("/")
+            if dept not in dept_slugs:
+                fail(f"{where}: no department with slug {dept!r}")
+            elif unit not in unit_dept:
+                fail(f"{where}: no bureau with slug {unit!r}")
+            elif unit_dept[unit] != dept_slugs.index(dept):
+                fail(f"{where}: {unit!r} is not in {dept!r}")
+        elif placement == "fund":
+            if target not in funds:
+                fail(f"{where}: no fund named {target!r}")
+        else:
+            fail(f"{where}: unknown placement {placement!r}")
+        if "d" in n or "p" in n:
+            if not (0 <= n.get("d", -1) < len(docs)) or n.get("p", 0) < 1:
+                fail(f"{where}: source page {n.get('d')}/{n.get('p')} is outside docs")
+    parts = [f"{counts[p]} {p}" for p in ("home", "changes", "tax", "department", "bureau", "fund") if counts[p]]
+    print(f"{len(notes)} change notes" + (": " + ", ".join(parts) if parts else ""))
+    return bad
+
+
 FAMILY_CHECKS = {"xposition_rows": "check_county", "pde2028": "check_school"}   # as build_dataset.py FAMILY_BUILDERS
 
 
@@ -1092,6 +1150,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_changes(budget)
     failures += check_summaries(budget)
     failures += check_spikes(budget)
+    failures += check_change_notes(budget)
     failures += check_projection(budget)
     failures += tax_limit.check(budget, gov=GOV)
     failures += tax_rates.check()

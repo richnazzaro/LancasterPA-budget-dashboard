@@ -79,8 +79,6 @@ def government_pages(entry: dict) -> list[str]:
     # address must exist for that direct open to work.
     pages = ["", "changes", "about", "terms", "tax", "budget-calendar"]
     budget = _read_json(WEB / entry["data_path"] / "budget.json")
-    if budget.get("proposed"):
-        pages.append("proposed")   # the newest year's Revenue and Expense Summary reports (app.js proposedPage)
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:

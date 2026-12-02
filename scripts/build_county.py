@@ -76,7 +76,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
-from changes import compare
+from changes import compare, change_notes
 import govconfig
 import income_rules
 import income_sources
@@ -817,6 +817,8 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "series": dict(sorted(series.items())),
         "printed": printed,
         "known_issues": known,
+        # Hand-kept notes about one pair of figures, by page and target (notes/change_notes.csv).
+        "change_notes": change_notes(docs.items, GOV),
         "missing_bureaus": {},
         "reserve": reserve,
         "proposed": proposed,
