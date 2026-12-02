@@ -512,7 +512,10 @@
     const funds = fundOptions(present, scope), fundList = fundChoices(present, scope).map(([v]) => v);
     // Offer Spending / Income only where the page has both kinds of lines.
     const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
-    const kindTabs = (!kind || mergedHome()) ? '' // both sides are on the page: there is nothing to switch
+    // No switch where both sides are on the page (merged home, a department with both kinds), and none where the
+    // sections it would switch are the "not revealed" placeholders (a year its reports print at department level).
+    const thinYear = !!(D.granularity && D.granularity[k] === 'department');
+    const kindTabs = (!kind || mergedHome() || thinYear) ? ''
       : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(all, k))
