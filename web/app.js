@@ -90,6 +90,23 @@
     return a >= 1e9 ? `${sg}$${(a / 1e9).toFixed(1)}B` : a >= 1e6 ? `${sg}$${(a / 1e6).toFixed(0)}M` : a >= 1e3 ? `${sg}$${(a / 1e3).toFixed(0)}K` : `${sg}$${a}`;
   };
   const pctOf = (a, b) => (b ? (a / Math.abs(b)) * 100 : null);
+  /* Y-axis ticks for a money axis: the unit comes from the tick's size ($3.2M, $850K, $40), the decimals from the
+     gap between ticks, so two ticks never print the same number (a $400 step used to read "$1K, $1K, $1K") and no
+     tick is rounded off its own value. `ticks` is Chart.js's own list, which the tick callback receives third. */
+  function moneyTicks(ticks) {
+    const uOf = (n) => (Math.abs(n) >= 1e9 ? 1e9 : Math.abs(n) >= 1e6 ? 1e6 : Math.abs(n) >= 1e3 ? 1e3 : 1);
+    const sfx = { 1000000000: 'B', 1000000: 'M', 1000: 'K' };
+    const need = (v) => { for (let d = 0; d < 3; d++) if (Math.abs(v - parseFloat(v.toFixed(d))) < 1e-9) return d; return 3; };
+    // The usual gap between ticks: the most common one, since an axis can start on an odd tick (40, then 1K, 2K…).
+    const counts = new Map();
+    for (let i = 1; i < ticks.length; i++) { const g = ticks[i].value - ticks[i - 1].value; if (g > 0) counts.set(g, (counts.get(g) || 0) + 1); }
+    let step = 0, seen = 0;
+    for (const [g, c] of counts) if (c > seen) { seen = c; step = g; }
+    return (n) => {
+      const a = Math.abs(n), u = uOf(n), sg = n < 0 ? MINUS : '';
+      return u === 1 ? `${sg}$${a}` : `${sg}$${(a / u).toFixed(Math.max(need(step / u), need(a / u)))}${sfx[u]}`;
+    };
+  }
   const slug = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const key = (y, m) => `${y}|${m}`;
   const parseKey = (k) => { const [y, m] = k.split('|'); return { y: +y, m }; };
@@ -659,9 +676,9 @@
     charts.push(trendChart(cv, trendData(trendScope), $('trend-axis')));
   }
   /* The trend line chart for a list of points ({ y, m, v }, v null where there is no figure): Totals by Year, and the
-     history of one line item (lineHistory). `axisEl` receives the note that the axis does not start at zero; `fine` gives a
-     narrow range in millions the decimals its ticks need. */
-  function trendChart(cv, pts, axisEl, fine = false, count = false) {
+     history of one line item (lineHistory). `axisEl` receives the note that the axis does not start at zero; `count`
+     charts positions, not money. */
+  function trendChart(cv, pts, axisEl, count = false) {
     const th = chartTheme();
     const yrs = [...new Set(pts.map((p) => p.y))];
     const projAt = new Set(pts.filter((p) => p.m === 'projection').map((p) => p.y));
@@ -702,15 +719,19 @@
     const vals = pts.map((p) => p.v).filter((v) => v != null && v > 0);
     let yMin = 0;
     if (vals.length) { const lo = Math.min(...vals) * 0.7, pow = 10 ** Math.floor(Math.log10(lo)); yMin = count && lo < 10 ? 0 : Math.floor(lo / pow) * pow; }
-    // A narrow range in millions would repeat "$6M, $6M"; give those ticks the decimals they need.
-    const span = vals.length ? Math.max(...vals) - Math.min(...vals) : 0;
-    const tickFmt = (n) => (count ? fmtN(n) : fine && span < 5e6 && Math.abs(n) >= 1e6 ? `${n < 0 ? MINUS : ''}$${parseFloat((Math.abs(n) / 1e6).toFixed(2))}M` : short(n));
+    // A line chart of money gives its ticks the decimals their spacing needs, so none of them repeats (moneyTicks).
+    let tickFmt = null, tickSource = null;
+    const tickText = (n, ticks) => {
+      if (count) return fmtN(n);
+      if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); }
+      return tickFmt(n);
+    };
     const val = (n) => (count ? fmtN(n) : money(n));
     if (axisEl) axisEl.textContent = yMin > 0 ? `The vertical axis starts at ${count ? `${fmtN(yMin)} positions` : short(yMin)}, not zero.` : '';
     return new Chart(cv, { type: 'line', data: { labels: yrs.map(yl), datasets }, plugins: [band],
       options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
         plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => (c.datasetIndex === 0 ? `${LABEL[main[c.dataIndex].m]}: ${val(c.raw)}` : `${c.dataset.label}: ${val(c.raw)}`) } } },
-        scales: { x: { offset: true, ticks: { color: (c) => (projAt.has(yrs[c.index]) ? MUTED : INK) }, grid: { color: th.grid } }, y: { beginAtZero: yMin === 0, min: yMin || undefined, ticks: { color: th.tick, precision: count ? 0 : undefined, callback: (n) => tickFmt(n) }, grid: { color: th.grid } } } } });
+        scales: { x: { offset: true, ticks: { color: (c) => (projAt.has(yrs[c.index]) ? MUTED : INK) }, grid: { color: th.grid } }, y: { beginAtZero: yMin === 0, min: yMin || undefined, ticks: { color: th.tick, precision: count ? 0 : undefined, callback: (n, i, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } } } });
   }
   /* ---------- A line far above the years either side of it (e.g. 2025 Building Permits) ----------
      Along the Actual / Projected line (then the newest year's figure), a line whose amount in one year is at least
@@ -2006,7 +2027,7 @@
     const sec = $('sec-staff');
     if (!sec) return;
     const cv = $('staff-chart'), sc = staffPts.get('scope');
-    if (cv && sc && window.Chart) charts.push(trendChart(cv, sc.pts, cv.closest('.li-hist-body').querySelector('.trend-axis'), false, true));
+    if (cv && sc && window.Chart) charts.push(trendChart(cv, sc.pts, cv.closest('.li-hist-body').querySelector('.trend-axis'), true));
     staffPies.forEach(([id, items, f]) => {
       drawSidePie(id, items, f);
       piePick[id] = (st) => { // a pie slice: toggle that row's history, and bring it into view when it opens
@@ -2025,7 +2046,7 @@
       const h = staffPts.get(b.dataset.st);
       if (!h || !h.pts.some((p) => p.v != null)) return;
       const box = openInlineRow(b, `st-row-${b.dataset.st}`, h.money ? salHistoryHTML(h.name, h.pts) : staffHistoryHTML(h.name, h.pts));
-      if (window.Chart) staffChart = trendChart(box.querySelector('canvas'), h.pts, box.querySelector('.trend-axis'), true, !h.money);
+      if (window.Chart) staffChart = trendChart(box.querySelector('canvas'), h.pts, box.querySelector('.trend-axis'), !h.money);
     }));
   }
   function staffHTML(scope) {
@@ -2269,7 +2290,7 @@
       b.setAttribute('aria-controls', id);
       b.setAttribute('aria-expanded', 'true');
       const box = tr.nextElementSibling;
-      if (window.Chart) srcChart = trendChart(box.querySelector('canvas'), h.pts, box.querySelector('.trend-axis'), true);
+      if (window.Chart) srcChart = trendChart(box.querySelector('canvas'), h.pts, box.querySelector('.trend-axis'));
     }));
   }
 
@@ -2457,7 +2478,7 @@
       tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}">${body}${gapNotes(notes)}</td></tr>`);
       btn.setAttribute('aria-expanded', 'true');
       const box = tr.nextElementSibling;
-      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'), true);
+      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
     });
   }
   function closeLineHistory(holder) {
@@ -2475,7 +2496,7 @@
     tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="li-hist-${btn.dataset.li}"><td colspan="${tr.cells.length}">${lineHistoryHTML(e, pts)}</td></tr>`);
     btn.setAttribute('aria-expanded', 'true');
     const box = tr.nextElementSibling, cv = box.querySelector('canvas');
-    if (window.Chart) histChart = trendChart(cv, pts, box.querySelector('.trend-axis'), true);
+    if (window.Chart) histChart = trendChart(cv, pts, box.querySelector('.trend-axis'));
   }
   /* CSV of the line items matching the search (every row, in the table's order), built in the browser. Plain
      ASCII minus signs, so spreadsheets read the numbers; source pages are the budget-book PDF pages. */
