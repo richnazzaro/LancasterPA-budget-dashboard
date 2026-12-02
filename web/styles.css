@@ -1458,7 +1458,11 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 /* Past the five named groups the bar keeps a segment per department, in the rest tone: the strip still adds up to
    the total and each segment answers for itself (fitBarLabels may still name one of them), but the ramp belongs to
    the five the ledger names. */
-.mv-seg.rvt { background: color-mix(in srgb, var(--mv-rest) 88%, var(--mv-tone)); }
+.mv-seg.rvt { background: color-mix(in srgb, var(--mv-rest) 88%, var(--mv-tone)); padding: 0; }
+/* A bar of 28 segments must still add up to the axis: no segment keeps a padding floor, and the bar clips anything
+   past its end (a phone with the County's 25 small departments used to widen the page to 693px). */
+.mv-seg { min-width: 0; }
+.mv-bar { overflow: hidden; }
 /* Alternating tone, so a strip of many departments reads as many segments rather than one grey block. */
 .mv-seg.rvt:nth-child(odd) { background: color-mix(in srgb, var(--mv-rest) 74%, var(--mv-tone)); }
 
