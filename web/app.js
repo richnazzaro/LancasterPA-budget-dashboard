@@ -1630,6 +1630,7 @@
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
       const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
+      const isTail = i >= MV_TOP;   // past the named top: a department of its own, in the rest tone
       // The largest segment names itself: at rest the bar used to be anonymous, and matching a segment to a
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
@@ -1637,10 +1638,12 @@
       // Every named segment carries its name and share; fitBarLabels() writes them into the segments that have room,
       // left to right, and stops at the first that does not (the folded bucket is never named).
       const named = !g.other && axisShare >= 6 ? ` data-mvname="${esc(g.name)}" data-mvpct="${lead.toFixed(1)}%"` : '';
-      return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
+      return `<button type="button" class="mv-seg ${isTail ? 'rvt' : mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}${named}></button>`;
     }).join('');
-    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
+    const said = groups.slice(0, MV_TOP).map((g) => `${g.name} ${money(g.v)}`).join(', ');
+    const more = groups.length > MV_TOP ? `, and ${groups.length - MV_TOP} more` : '';
+    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(said)}${more}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
   }
 
 
@@ -1702,8 +1705,8 @@
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
-          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>

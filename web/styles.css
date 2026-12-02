@@ -1455,6 +1455,12 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .rv3 { background: color-mix(in srgb, var(--mv-tone) 72%, var(--mv-rest)); }
 .rv4 { background: color-mix(in srgb, var(--mv-tone) 60%, var(--mv-rest)); }
 .rv5 { background: color-mix(in srgb, var(--mv-tone) 52%, var(--mv-rest)); }
+/* Past the five named groups the bar keeps a segment per department, in the rest tone: the strip still adds up to
+   the total and each segment answers for itself (fitBarLabels may still name one of them), but the ramp belongs to
+   the five the ledger names. */
+.mv-seg.rvt { background: color-mix(in srgb, var(--mv-rest) 88%, var(--mv-tone)); }
+/* Alternating tone, so a strip of many departments reads as many segments rather than one grey block. */
+.mv-seg.rvt:nth-child(odd) { background: color-mix(in srgb, var(--mv-rest) 74%, var(--mv-tone)); }
 
 /* Two ledgers side by side need the room: each row is a name, an amount that can carry a "calculated" tag and a
    change with its percentage. Below 1320px the pair starves the name column (it wrapped one letter a line at
