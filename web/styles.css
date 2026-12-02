@@ -1322,15 +1322,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    meant counting swatches from memory. */
 /* The largest segment names itself on the bar: whole words only, wrapped rather than broken mid-word, and the
    share dropped once the segment is too narrow to hold both (container query on .mv-seg below). */
+/* The measuring twin of .mv-lbin: laid out with the same font and width, but never clamped, hidden and out of flow. */
 .mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 11.5px/1.15 var(--font);
   color: var(--bg); max-width: 100%; overflow: hidden;
   white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; text-align: left;
   overflow: hidden; text-overflow: ellipsis; }
 .mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; white-space: nowrap; }
-/* The segment's content box decides what fits: under 84px the share goes, under 38px the name goes too (a single
-   short word needs about that much) — the bar then carries no label there, and the ledger has every figure. */
-@container (max-width: 84px) { .mv-lbin i { display: none; } }
-@container (max-width: 38px) { .mv-lbin { display: none; } }
+/* What fits is measured after layout (fitBarLabels in web/app.js), so no width query decides it. */
 
 .mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }

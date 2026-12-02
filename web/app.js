@@ -1634,12 +1634,11 @@
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
       const axisShare = axMax ? (Math.max(0, g.v) / axMax) * 100 : 0;
-      // The largest named segment says its name on the bar (never the folded bucket): whole words, wrapped by CSS,
-      // and the share dropped there when the segment is too narrow (the styles.css container query).
-      const inBar = !g.other && i === groups.findIndex((x) => !x.other) && axisShare >= 8
-        ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
+      // Every named segment carries its name and share; fitBarLabels() writes them into the segments that have room,
+      // left to right, and stops at the first that does not (the folded bucket is never named).
+      const named = !g.other && axisShare >= 6 ? ` data-mvname="${esc(g.name)}" data-mvpct="${lead.toFixed(1)}%"` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
-        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
+        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}${named}></button>`;
     }).join('');
     return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
   }
@@ -1800,7 +1799,46 @@
   /* Hover and click on the money bars: one tooltip per flow block, drawn in the page's own ink, and a
      click that goes where the segment points — a department page, that source's history in Income
      Sources, or the "Other n" disclosure. Runs after the page is drawn (the toggles must exist first). */
+  /* Write the segment names on a bar, left to right, until one no longer fits: a name fits when it wraps to at most
+     two lines inside the segment's content box, whole words; the share is added when name + share still fit. Done after
+     the browser has laid the bar out, so the words are measured, not guessed, and again on resize. */
+  function fitBarLabels() {
+    document.querySelectorAll('.mv-flow .mv-bar').forEach((bar) => {
+      bar.querySelectorAll('.mv-lbin').forEach((n) => n.remove());
+      const segs = [...bar.querySelectorAll('.mv-seg[data-mvname]')];
+      if (segs.length < 2) return;   // one segment is the whole bar (a department's own page): the title says it
+      // Measure with the label's own font, on a canvas: a word that cannot sit on a line stops the fill (whole
+      // words only), and a name may take at most two lines.
+      const cs = getComputedStyle(segs[0]);
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `600 ${parseFloat(cs.fontSize) || 11.5}px ${cs.fontFamily}`;
+      const fitsText = (text, box) => {
+        if (box <= 24) return false;
+        let lines = 1, line = '';
+        for (const w of text.split(/\s+/)) {
+          const ww = ctx.measureText(w).width;
+          if (ww > box) return false;
+          const t = line ? `${line} ${w}` : w;
+          if (ctx.measureText(t).width <= box) line = t;
+          else { lines += 1; line = w; if (lines > 2) return false; }
+        }
+        return true;
+      };
+      for (const seg of segs) {
+        const box = seg.clientWidth - 20 - 2;          // the segment's padding (0 10px), less a pixel of slack
+        const name = seg.dataset.mvname, pct = seg.dataset.mvpct;
+        if (!fitsText(name, box)) break;               // segments shrink left to right: nothing later fits either
+        const withPct = fitsText(`${name} ${pct}`, box);
+        seg.insertAdjacentHTML('afterbegin', `<span class="mv-lbin">${esc(name)}${withPct ? `<i>${esc(pct)}</i>` : ''}</span>`);
+      }
+    });
+  }
+  let barLabelTimer = null;
+  const queueBarLabels = () => { clearTimeout(barLabelTimer); barLabelTimer = setTimeout(fitBarLabels, 120); };
+  window.addEventListener('resize', queueBarLabels);
+
   function mountMergedFlow() {
+    fitBarLabels();
     const flow = document.querySelector('.mv-flow');
     if (!flow) return;
     const bars = flow.querySelector('.mv-bars');
@@ -2913,7 +2951,7 @@
       allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* County: a department headed by (or serving) elected officials, from data/county/elected_offices.csv. The sentence links
@@ -2962,7 +3000,7 @@
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* ---------- What changed (/<route>/changes) ----------
