@@ -119,9 +119,12 @@ def government_redirects(entry: dict) -> dict[str, str]:
         if not frm or not to:
             raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: a redirect needs "
                                         f"both 'from' and 'to' ({r!r})")
-        if frm not in pages:
+        if frm in pages:
             raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect from "
-                                        f"{frm!r} is not a page path of this government")
+                                        f"{frm!r}, which is still a page of this government")
+        if any(not seg or slug(seg) != seg for seg in frm.split("/")):
+            raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect from "
+                                        f"{frm!r} is not a plain path (segments like \"department/general-government\")")
         if frm in out:
             raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect from "
                                         f"{frm!r} listed twice")
