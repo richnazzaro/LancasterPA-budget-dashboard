@@ -76,6 +76,7 @@
   let route = { name: 'home' };
   let drawnAt = ''; // the address (path + query) onRoute() last drew
   let aboutOpen = false; // "What does this … do?" stays open when the page re-renders (theme, filters)
+  let bothPage = false; // this page shows both income and spending, so its controls carry no kind switch
   const T = { sort: 'sel', dir: -1, q: '', shown: PAGE_SIZE, kind: 'all' };
 
   const $ = (id) => document.getElementById(id);
@@ -474,6 +475,7 @@
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
     if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain());
+    else if (bothPage) parts.push('spending and income');
     return parts.join(' · ');
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
@@ -532,6 +534,7 @@
     const parts = [`Showing ${seriesLabel(key(S.y, S.m))}${S.c ? ` compared with ${seriesLabel(S.c)}` : ', no comparison'}`];
     if ($('f-f')) parts.push(fn(S.f) || 'All funds');
     if ($('view').querySelector('[data-tab="k"]')) parts.push(`${kindWordPlain().toLowerCase()}${route.name === 'changes' ? ' first' : ''}`);
+    else if (bothPage) parts.push('spending and income');
     return `${parts.join(', ')}.`;
   }
   let announceTimer = null;
@@ -2447,6 +2450,10 @@
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
   function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null }) {
     const k = key(S.y, S.m), kindWord = bdWord();
+    bothPage = !!both;
+    // An old link's ?k= chose the side; now it chooses the line table's chip, so the link lands on the same rows.
+    const qk = new URLSearchParams(location.search).get('k');
+    if (both && (qk === 'revenue' || qk === 'expense')) T.kind = qk;
     // A year printed only at department level (the Revenue and Expense Summary reports): the breakdown and the
     // line items are not in the government's document, and the page says so instead of implying there are none.
     const thin = !!(D.granularity && D.granularity[k] === 'department');
@@ -2509,11 +2516,13 @@
     }
     const hasChanges = changes.includes('id="sec-changes"'), hasBureaus = bureauList.includes('id="sec-bureaus"');
     const staff = staffHTML(scope);
+    // The flow needs parts to list; a bureau page shows both totals and the chips, and nothing below them to split.
+    const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
-      : [both && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
-    const flow = both ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps; the fund covers the difference.' })}</section>` : '';
+    const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps; the fund covers the difference.' })}</section>` : '';
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
@@ -2914,8 +2923,18 @@
       about = aboutHTML(q, unit.desc);
     }
     const thin = !!(D.granularity && D.granularity[key(S.y, S.m)] === 'department');
-    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (!thin) mountLines(selRows, cmpRows, true); } };
+    // A bureau that both takes in and spends (the City's utility bureaus, most County departments) shows both totals,
+    // and its line table splits them with the chips; it has no parts of its own for a flow to list.
+    const side = (kk, kind) => (S.k === kind ? (kk === k ? selRows : cmpRows) : scoped(kk, { unit: ui, kind }));
+    const outT = totalOf(side(k, 'expense'), k), incT = totalOf(side(k, 'revenue'), k);
+    const both = !thin && outT.v > 0 && incT.v > 0 ? {
+      out: outT, outCmp: S.c ? totalOf(side(S.c, 'expense'), S.c) : null,
+      inc: incT, incCmp: S.c ? totalOf(side(S.c, 'revenue'), S.c) : null,
+      items: [], inGroups: [],
+      allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
+    } : null;
+    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both });
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* ---------- What changed (/<route>/changes) ----------
@@ -3803,6 +3822,8 @@
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
+    bothPage = false;
+    T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     let page;
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
