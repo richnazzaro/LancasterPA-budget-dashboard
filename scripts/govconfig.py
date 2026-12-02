@@ -616,3 +616,11 @@ def load_books(gov_id: str) -> dict[str, dict]:
                               f"{path.stem + '.yaml'!r} (name the file after the PDF)")
         out[path.stem] = normalise_book(cfg)
     return out
+
+DISPLAY_PREFIX = re.compile(r"^Department of\s+", re.I)   # "Department of Public Safety" is "Public Safety" on the site
+
+
+def display_department(printed: str) -> str:
+    """The site's name for a department the book prints: the book's words, without a leading "Department of" (the
+    County's Revenue and Expense Summary says "Department of Public Safety" where the site says "Public Safety")."""
+    return DISPLAY_PREFIX.sub("", printed).strip() or printed

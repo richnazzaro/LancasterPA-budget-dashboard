@@ -58,4 +58,4 @@ text:
 
 org:
   units: mapping/departments.csv
-  group_by: code_letter
+  group_by: code_letter          # code_letter = a group per letter of the department code; none = one level, a department per line

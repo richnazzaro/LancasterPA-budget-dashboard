@@ -1316,14 +1316,20 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    to var(--sel) to bring a green side back. */
 .mv-flow { --mv-tone: var(--fg); }
 .mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
-.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0;
+.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0; container-type: inline-size;
   border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
 /* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
    meant counting swatches from memory. */
-.mv-lbin { display: block; font: 600 11.5px/1 var(--font); color: var(--bg); white-space: nowrap;
+/* The largest segment names itself on the bar: whole words only, wrapped rather than broken mid-word, and the
+   share dropped once the segment is too narrow to hold both (container query on .mv-seg below). */
+/* The measuring twin of .mv-lbin: laid out with the same font and width, but never clamped, hidden and out of flow. */
+.mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 11.5px/1.15 var(--font);
+  color: var(--bg); max-width: 100%; overflow: hidden;
+  white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; text-align: left;
   overflow: hidden; text-overflow: ellipsis; }
-.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; }
-.mv-barcap { display: none; }
+.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; white-space: nowrap; }
+/* What fits is measured after layout (fitBarLabels in web/app.js), so no width query decides it. */
+
 .mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
 .mv-seg:focus { outline: none; }
@@ -1362,7 +1368,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-lrow { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px;
   min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .mv-sw { width: 11px; height: 11px; transform: translateY(1px); }
-.mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+/* The name column is minmax(0,1fr), so the grid may hand it less than its longest word: the name then wraps
+   instead of painting over the amount beside it (two ledgers side by side, 900–1150px, used to overlap). */
+.mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; min-width: 0; overflow-wrap: break-word; }
 /* The whole row is the target — the whole 66px row, not a 21px text run inside it. The amount keeps its own
    source link by sitting above the row's overlay, so nothing is covered. */
 .mv-nm a { color: var(--fg); }
@@ -1447,6 +1455,24 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .rv3 { background: color-mix(in srgb, var(--mv-tone) 72%, var(--mv-rest)); }
 .rv4 { background: color-mix(in srgb, var(--mv-tone) 60%, var(--mv-rest)); }
 .rv5 { background: color-mix(in srgb, var(--mv-tone) 52%, var(--mv-rest)); }
+/* Past the five named groups the bar keeps a segment per department, in the rest tone: the strip still adds up to
+   the total and each segment answers for itself (fitBarLabels may still name one of them), but the ramp belongs to
+   the five the ledger names. */
+.mv-seg.rvt { background: color-mix(in srgb, var(--mv-rest) 88%, var(--mv-tone)); padding: 0; }
+/* A bar of 28 segments must still add up to the axis: no segment keeps a padding floor, and the bar clips anything
+   past its end (a phone with the County's 25 small departments used to widen the page to 693px). */
+.mv-seg { min-width: 0; }
+.mv-bar { overflow: hidden; }
+/* Alternating tone, so a strip of many departments reads as many segments rather than one grey block. */
+.mv-seg.rvt:nth-child(odd) { background: color-mix(in srgb, var(--mv-rest) 74%, var(--mv-tone)); }
+
+/* Two ledgers side by side need the room: each row is a name, an amount that can carry a "calculated" tag and a
+   change with its percentage. Below 1320px the pair starves the name column (it wrapped one letter a line at
+   1100, and a name onto a third line at 1280), so the ledgers stack there, before the phone layout at 900. */
+@media (max-width: 1320px) {
+  .mv-ledgers { grid-template-columns: 1fr; }
+  .mv-led + .mv-led { margin-top: 30px; }
+}
 
 @media (max-width: 900px) {
   .mv-spread { grid-template-columns: 1fr; gap: 0; }
@@ -1465,9 +1491,9 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-who { font-size: 11px; letter-spacing: .04em; }
   /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
      a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
-  .mv-barwrap { height: auto; }
-  .mv-lbin { display: none; }
-  .mv-barcap { display: block; margin: 5px 0 0; font: 600 10.5px/1.2 var(--font); color: var(--muted); }
+  /* The name stays on the bar on a phone, wrapped over two or three lines; the segment clips it rather than
+     running into its neighbour. */
+  .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
   .mv-rule, .mv-bracket { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);

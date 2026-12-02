@@ -278,7 +278,8 @@
   const bureauKey = (r) => `${r.fund}|${r.bureau}`;
   // Old budget-group names end in " Exp" / " Expense" (the book's section label). Show the plain name.
   const plainName = (n) => String(n).replace(/\s+Exp(?:ense)?$/i, '');
-  const bureauName = (i) => plainName(D.bureaus[i]);
+  // The book's own word for the line's group, shown with the site's department name where the two differ (siteDeptName).
+  const bureauName = (i) => siteDeptName(plainName(D.bureaus[i]));
   const bureauSlug = (fund, bureau) => `${slug(D.funds[fund])}--${slug(D.bureaus[bureau])}`;
 
   function scoped(k, over = {}) {
@@ -1586,7 +1587,7 @@
      does not already compute: the totals, the draw and the tax line come from the same helpers as before. */
   const MERGED = true;
   const mergedHome = () => MERGED && route.name === 'home' && !isReserve() && !/[?&]merged=0(&|$)/.test(location.search);
-  const MV_TOP = 4; // named segments and rows; the rest fold into one "Other n"
+  const MV_TOP = 5; // rows named by the ledger; the rest fold into one "Other" bar segment and the disclosure
 
   // Money in, grouped the way the Income Sources table groups it: one row per source, named as the newest
   // book that prints it prints it, so a group the books renamed stays one row across the two figures.
@@ -1608,7 +1609,9 @@
   const mvPct = (v, base) => (base > 0 ? (v / base) * 100 : 0);
   const mvRamp = (i) => `rv${Math.min(i + 1, 5)}`; // one ink ramp; `side` still names the bar in its label
 
-  // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
+  // The first MV_TOP groups, then one bar segment for the remainder — the bar has to add up to the total, but the
+  // ledger does not: a summed "Other departments" line says less than the five it follows and the fold underneath, so
+  // the ledger shows the five and then its own "Show the N other departments" (owner, 2026-12-02).
   // Re-sorted by size afterwards: the ramp says "largest share strongest", so a folded "Other" that is
   // bigger than a group it was folded after has to take its place in the order, not the palest step.
   function mvFold(all, noun) {
@@ -1623,26 +1626,24 @@
      thing the segment stands for — a department page, that source's history in Income Sources, or the
      "Other n" disclosure. They are out of the tab order and aria-hidden, exactly like a pie slice: the
      ledger below is the keyboard path, and the bar keeps one summary description for screen readers. */
-  // On a phone the in-bar name cannot fit a 41% segment, so the name rides under the bar as a caption.
-  // The bar's own label already lists every segment, so the caption is decorative for assistive tech.
-  function mvBarCap(groups, total) {
-    const g = groups[0], s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
-    return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(1)}%</p>` : '';
-  }
-
   function mvBar(groups, total, axMax, side, what, tail) {
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
       const hook = g.href ? ` data-mvhref="${esc(g.href)}"` : g.other ? ' data-mvmore="1"' : ` data-mvsrc="${esc(g.name)}"`;
+      const isTail = i >= MV_TOP;   // past the named top: a department of its own, in the rest tone
       // The largest segment names itself: at rest the bar used to be anonymous, and matching a segment to a
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
       const axisShare = axMax ? (Math.max(0, g.v) / axMax) * 100 : 0;
-      const inBar = i === 0 && lead >= 22 && axisShare >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
-      return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
-        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
+      // Every named segment carries its name and share; fitBarLabels() writes them into the segments that have room,
+      // left to right, and stops at the first that does not (the folded bucket is never named).
+      const named = !g.other && axisShare >= 6 ? ` data-mvname="${esc(g.name)}" data-mvpct="${lead.toFixed(1)}%"` : '';
+      return `<button type="button" class="mv-seg ${isTail ? 'rvt' : mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
+        tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}${named}></button>`;
     }).join('');
-    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(groups.map((g) => `${g.name} ${money(g.v)}`).join(', '))}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
+    const said = groups.slice(0, MV_TOP).map((g) => `${g.name} ${money(g.v)}`).join(', ');
+    const more = groups.length > MV_TOP ? `, and ${groups.length - MV_TOP} more` : '';
+    return `<div class="mv-bar" role="img" aria-label="${esc(what)}, ${money(total)}: ${esc(said)}${more}${tail ? `. ${esc(tail)}` : ''}">${segs}</div>`;
   }
 
 
@@ -1661,7 +1662,8 @@
     // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
     const tog = (g) => (g.hist != null
       ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
-    const rows = groups.map((g, i) => {
+    // The remainder is a segment of the bar, not a row: the fold below the five carries it (mvFold).
+    const rows = groups.filter((g) => !g.other).map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
@@ -1669,7 +1671,7 @@
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
-    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(folded.name.replace(/^Other /, 'other '))}</summary><ul>
+    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
       ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc || folded.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
@@ -1677,6 +1679,8 @@
       <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${src(money(total.v), k, total.d, total.p)}</span></p>`;
   }
 
+  /* "1 department", "2 departments": the noun a count takes, singular when the count is one. */
+  const one = (noun, n) => (n === 1 && /s$/.test(noun) ? noun.replace(/s$/, '') : noun);
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride, opts = {}) {
     // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
@@ -1701,15 +1705,15 @@
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
-          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}${mvBarCap(inG, inc.v)}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}${mvBarCap(outG, out.v)}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <div class="mv-ledgers">
-          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${opts.inNoun}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
-          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${spendNoun}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${one(opts.inNoun, inAll.length)}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${one(spendNoun, outAll.length)}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
   }
@@ -1798,7 +1802,46 @@
   /* Hover and click on the money bars: one tooltip per flow block, drawn in the page's own ink, and a
      click that goes where the segment points — a department page, that source's history in Income
      Sources, or the "Other n" disclosure. Runs after the page is drawn (the toggles must exist first). */
+  /* Write the segment names on a bar, left to right, until one no longer fits: a name fits when it wraps to at most
+     two lines inside the segment's content box, whole words; the share is added when name + share still fit. Done after
+     the browser has laid the bar out, so the words are measured, not guessed, and again on resize. */
+  function fitBarLabels() {
+    document.querySelectorAll('.mv-flow .mv-bar').forEach((bar) => {
+      bar.querySelectorAll('.mv-lbin').forEach((n) => n.remove());
+      const segs = [...bar.querySelectorAll('.mv-seg[data-mvname]')];
+      if (segs.length < 2) return;   // one segment is the whole bar (a department's own page): the title says it
+      // Measure with the label's own font, on a canvas: a word that cannot sit on a line stops the fill (whole
+      // words only), and a name may take at most two lines.
+      const cs = getComputedStyle(segs[0]);
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `600 ${parseFloat(cs.fontSize) || 11.5}px ${cs.fontFamily}`;
+      const fitsText = (text, box) => {
+        if (box <= 24) return false;
+        let lines = 1, line = '';
+        for (const w of text.split(/\s+/)) {
+          const ww = ctx.measureText(w).width;
+          if (ww > box) return false;
+          const t = line ? `${line} ${w}` : w;
+          if (ctx.measureText(t).width <= box) line = t;
+          else { lines += 1; line = w; if (lines > 2) return false; }
+        }
+        return true;
+      };
+      for (const seg of segs) {
+        const box = seg.clientWidth - 20 - 2;          // the segment's padding (0 10px), less a pixel of slack
+        const name = seg.dataset.mvname, pct = seg.dataset.mvpct;
+        if (!fitsText(name, box)) break;               // segments shrink left to right: nothing later fits either
+        const withPct = fitsText(`${name} ${pct}`, box);
+        seg.insertAdjacentHTML('afterbegin', `<span class="mv-lbin">${esc(name)}${withPct ? `<i>${esc(pct)}</i>` : ''}</span>`);
+      }
+    });
+  }
+  let barLabelTimer = null;
+  const queueBarLabels = () => { clearTimeout(barLabelTimer); barLabelTimer = setTimeout(fitBarLabels, 120); };
+  window.addEventListener('resize', queueBarLabels);
+
   function mountMergedFlow() {
+    fitBarLabels();
     const flow = document.querySelector('.mv-flow');
     if (!flow) return;
     const bars = flow.querySelector('.mv-bars');
@@ -1908,7 +1951,7 @@
       if (D.granularity && D.granularity[k] === 'department') {
         return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}
-        ${thinFlowHTML(k)}
+        ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
         <div class="overview">${trendHTML({}, 'Totals by Year')}${thinChangedHTML()}</div>
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}</div>`;
       }
@@ -1917,6 +1960,7 @@
       return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
+      ${departmentsPanelHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
       ${homeStaffHTML()}${incomeSourcesHTML()}
       <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
@@ -2863,7 +2907,9 @@
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
     const UW = V('unit', 'unit').toLowerCase();
-    const count = !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
+    // A one-level government (County) has no bureau list at all: its departments are the report's own, so the header
+    // says nothing about units rather than "No bureaus".
+    const count = O.flat ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
       : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
@@ -2887,7 +2933,9 @@
       }
     }
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
-    const about = aboutHTML('What does this department do?', dept.desc);
+    // A one-level department is its own unit, so an elected office says so here (its bureau page is this page).
+    const soloUnit = O.flat ? O.units.find((u) => u.dept === di) : null;
+    const about = (soloUnit ? electedLineHTML(soloUnit) : '') + aboutHTML('What does this department do?', dept.desc);
     const thin = !!(D.granularity && D.granularity[key(S.y, S.m)] === 'department');
     // A department that both takes in and spends shows both sides at once (E1): both totals in the header, one flow,
     // and the spending side's ledger in place of the bureau cards, which would list the same units again.
@@ -2906,7 +2954,7 @@
       allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* County: a department headed by (or serving) elected officials, from data/county/elected_offices.csv. The sentence links
@@ -2955,7 +3003,7 @@
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;
     const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
   /* ---------- What changed (/<route>/changes) ----------
@@ -3706,7 +3754,8 @@
       const cols = S.k === 'revenue' ? 'income' : 'spending';
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       const letter = O.departments[di].letter, u = ui == null ? null : O.units[ui];
-      const rows2 = (f.depts || []).filter((d) => (ui == null ? (d.code || ' ')[0] === letter : slug(d.name) === u.slug) && (d[cols][0] || d[cols][1]));
+      const rows2 = (f.depts || []).filter((d) => (ui == null ? (d.code || ' ')[0] === letter
+        : (slug(d.name) === u.slug || d.name === (u.printed || u.name))) && (d[cols][0] || d[cols][1]));
       found = rows2.length > 0;
       if (found) {
         const a = rows2.reduce((n, d) => n + d[cols][0], 0), b = rows2.reduce((n, d) => n + d[cols][1], 0);
@@ -3721,12 +3770,14 @@
     // one row per bureau, so those rows are the finest change the panel can draw. (Until a year's line items exist,
     // "bureau" is the level the figures live at.)
     let units = [];
-    if (t && P && ui == null) {
+    // One level (County): the department is the finest figure the report prints, so there is no list under it — the lede
+    // above already carries its change, and naming the department as its own bureau would say nothing.
+    if (t && P && ui == null && !O.flat) {
       const from = key(P.year_before, 'budget'), to = key(P.year, 'proposed'), doc = t.f.doc;
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       const cols = S.k === 'revenue' ? 'income' : 'spending';
       units = O.units.map((u, i) => i).filter((i) => O.units[i].dept === di).map((i) => {
-        const ur = (t.f.depts || []).filter((d) => slug(d.name) === O.units[i].slug && (d[cols][0] || d[cols][1]));
+        const ur = (t.f.depts || []).filter((d) => (slug(d.name) === O.units[i].slug || d.name === (O.units[i].printed || O.units[i].name)) && (d[cols][0] || d[cols][1]));
         if (!ur.length) return null;
         const a2 = ur.reduce((n, d) => n + d[cols][0], 0), b2 = ur.reduce((n, d) => n + d[cols][1], 0);
         return { label: O.units[i].name, d: b2 - a2, f: { v: a2, d: doc, p: ur[0].page, k: from, x: ur.length === 1 ? 1 : undefined }, t: { v: b2, d: doc, p: ur[0].page, k: to, x: ur.length === 1 ? 1 : undefined }, href: O.departments[di].bureaus ? unitHash(i) : null };
@@ -4131,12 +4182,15 @@
   /* ---------- What changed for a year printed only at department level ----------
      The Revenue and Expense Summary reports print department totals and account groups, not the line items behind
      them, so the change against the year before is shown at those two levels and says so. */
+  /* The report names a department as it prints it ("Department of Public Safety"); the site may shorten that name (`org.departments[].printed` keeps it)
+     (`org.departments[].printed`), so any name that comes from a report's rows goes through this before it shows. */
+  const siteDeptName = (n) => (O.departments.find((d) => (d.printed || d.name) === n) || {}).name || n;
   function thinChangeData() {
     const P = D.proposed;
     if (!P) return null;
     const f = P.funds.find((x) => x.fund === S.f) || P.funds.find((x) => x.fund === primFund()) || P.funds[0];
     const row = (label, v, extra) => ({ label, a: v[0], b: v[1], ...extra });
-    const depts = (f.depts || []).map((d) => ({ ...row(d.name, d.spending), code: d.code, page: d.page })).filter((r) => r.a || r.b)
+    const depts = (f.depts || []).map((d) => ({ ...row(siteDeptName(d.name), d.spending), code: d.code, page: d.page })).filter((r) => r.a || r.b)
       .sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
     const groups = (f.categories.expense || []).map(([n, v, pg]) => row(n, v, { page: pg })).sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
     const income = (f.categories.revenue || []).map(([n, v, pg]) => row(n, v, { page: pg })).sort((x, z) => Math.abs(z.b - z.a) - Math.abs(x.b - x.a));
@@ -4161,13 +4215,18 @@
   // department code (A1111, C1200) starts with one. The flow names those, as a book year's page does.
   function thinSpendingGroups(gf, doc) {
     const m = new Map();
+    // The report names a department as it prints it ("Department of Public Safety"); the site may shorten that name,
+    // so both spellings resolve to the same department.
+    const byName = new Map(O.departments.flatMap((x, i) => [[x.name, i], [x.printed || x.name, i]]));
     for (const d of gf.depts) {
-      const letter = (d.code || ' ')[0];
-      const di = O.departments.findIndex((x) => x.letter === letter);
-      const o = m.get(letter) || { name: di >= 0 ? O.departments[di].name : letter, v: 0, cmp: 0, id: di,
-                                   href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
+      // The report names the department it prints a total for: with no group above the departments (County, `org.flat`)
+      // that name is a department on the site; otherwise the code's letter names the group it belongs to.
+      const di = byName.has(d.name) ? byName.get(d.name) : O.departments.findIndex((x) => x.letter === (d.code || ' ')[0]);
+      const id = di >= 0 ? `d${di}` : `L${(d.code || ' ')[0]}`;
+      const o = m.get(id) || { name: di >= 0 ? O.departments[di].name : (d.code || ' ')[0], v: 0, cmp: 0, id: di,
+                               href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
       o.v += d.spending[1]; o.cmp += d.spending[0]; o.p = Math.min(o.p, d.page);
-      m.set(letter, o);
+      m.set(id, o);
     }
     return [...m.values()].sort((a, b) => b.v - a.v);
   }
@@ -4185,6 +4244,26 @@
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
       k, out, outCmp, inc, incCmp, items, inGroups, gap > 0 && D.reserve ? { v: gap } : null)}</section>`;
+  }
+  /* The fund page's department list, for a government with one level (County): every department in the scope, not the
+     four the flow's ledger names before folding, and the change bars the retired group pages carried (PLAN.md D1).
+     A department's name opens its page; its row opens the source page in the book, as the old home's ledger did. */
+  function departmentsPanelHTML(k) {
+    if (!O.flat) return '';
+    const sel = groupTotals(scoped(k), (r) => r.od, k);
+    const cmp = S.c ? groupTotals(scoped(S.c), (r) => r.od, S.c) : new Map();
+    const ids = [...new Set([...sel.keys(), ...cmp.keys()])]
+      .sort((a, b) => (sel.get(b)?.v || 0) - (sel.get(a)?.v || 0));
+    if (!ids.length) return '';
+    const items = ids.map((d) => ({ id: d, name: O.departments[d].name, href: deptHash(d), sel: sel.get(d), cmp: cmp.get(d) }));
+    const notes = new Map();
+    const total = totalOf(scoped(k), k), cmpTotal = S.c ? totalOf(scoped(S.c), S.c) : null;
+    const ledger = ledgerHTML(items, { total, cmpTotal, k, notes });
+    const bars = S.c ? divBars(items.filter((i) => i.sel && i.cmp).map((i) => ({ label: i.name, href: i.href, f: i.cmp, t: i.sel })),
+      { from: S.c, to: k }, 'wc-div-dept', { title: V('department') }) : '';
+    return `<section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
+      <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
+      ${ledger}${gapNotes(notes)}${bars ? `<details class="values wc-lines-d"><summary>Change by ${esc(V('department').toLowerCase())}</summary>${bars}</details>` : ''}</section>`;
   }
   // What changed, in the site's What changed block: a lede, then the spending change, income change and the draw.
   function thinChangedHTML() {
@@ -4340,7 +4419,8 @@
     const tidy = A ? cleanNote : scrubPages;
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
-    const groups = (O.departments || []).map((g) => `${esc(g.name)} (${g.letter})`).join(', ');
+    // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
+    const groups = (O.departments || []).map((g) => (O.flat ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
