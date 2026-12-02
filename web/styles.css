@@ -1316,14 +1316,22 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    to var(--sel) to bring a green side back. */
 .mv-flow { --mv-tone: var(--fg); }
 .mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
-.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0;
+.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0; container-type: inline-size;
   border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
 /* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
    meant counting swatches from memory. */
-.mv-lbin { display: block; font: 600 11.5px/1 var(--font); color: var(--bg); white-space: nowrap;
+/* The largest segment names itself on the bar: whole words only, wrapped rather than broken mid-word, and the
+   share dropped once the segment is too narrow to hold both (container query on .mv-seg below). */
+.mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 11.5px/1.15 var(--font);
+  color: var(--bg); max-width: 100%; overflow: hidden;
+  white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; text-align: left;
   overflow: hidden; text-overflow: ellipsis; }
-.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; }
-.mv-barcap { display: none; }
+.mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; white-space: nowrap; }
+/* The segment's content box decides what fits: under 84px the share goes, under 38px the name goes too (a single
+   short word needs about that much) — the bar then carries no label there, and the ledger has every figure. */
+@container (max-width: 84px) { .mv-lbin i { display: none; } }
+@container (max-width: 38px) { .mv-lbin { display: none; } }
+
 .mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
 .mv-seg:focus { outline: none; }
@@ -1475,9 +1483,9 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-who { font-size: 11px; letter-spacing: .04em; }
   /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
      a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
-  .mv-barwrap { height: auto; }
-  .mv-lbin { display: none; }
-  .mv-barcap { display: block; margin: 5px 0 0; font: 600 10.5px/1.2 var(--font); color: var(--muted); }
+  /* The name stays on the bar on a phone, wrapped over two or three lines; the segment clips it rather than
+     running into its neighbour. */
+  .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
   .mv-rule, .mv-bracket { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);

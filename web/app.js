@@ -1625,14 +1625,6 @@
      thing the segment stands for — a department page, that source's history in Income Sources, or the
      "Other n" disclosure. They are out of the tab order and aria-hidden, exactly like a pie slice: the
      ledger below is the keyboard path, and the bar keeps one summary description for screen readers. */
-  // On a phone the in-bar name cannot fit a 41% segment, so the name rides under the bar as a caption.
-  // The bar's own label already lists every segment, so the caption is decorative for assistive tech.
-  function mvBarCap(groups, total) {
-    // The folded remainder can be the largest segment; the caption names the largest department or source, not the bucket.
-    const g = groups.find((x) => !x.other), s = g && total ? (Math.max(0, g.v) / total) * 100 : 0;
-    return g && s >= 22 ? `<p class="mv-barcap" aria-hidden="true">${esc(g.name)} · ${s.toFixed(1)}%</p>` : '';
-  }
-
   function mvBar(groups, total, axMax, side, what, tail) {
     const segs = groups.map((g, i) => {
       const tip = `${g.name} · ${money(g.v)} · ${mvPct(g.v, total).toFixed(1)}%`;
@@ -1641,7 +1633,10 @@
       // ledger row meant counting swatches from memory. Narrow segments stay unnamed; the chip has them.
       const lead = total ? (Math.max(0, g.v) / total) * 100 : 0;
       const axisShare = axMax ? (Math.max(0, g.v) / axMax) * 100 : 0;
-      const inBar = !g.other && i === groups.findIndex((x) => !x.other) && lead >= 22 && axisShare >= 22 ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
+      // The largest named segment says its name on the bar (never the folded bucket): whole words, wrapped by CSS,
+      // and the share dropped there when the segment is too narrow (the styles.css container query).
+      const inBar = !g.other && i === groups.findIndex((x) => !x.other) && axisShare >= 8
+        ? `<span class="mv-lbin">${esc(g.name)}<i>${lead.toFixed(1)}%</i></span>` : '';
       return `<button type="button" class="mv-seg ${mvRamp(i)}" style="width:${(Math.max(0, g.v) / axMax * 100).toFixed(3)}%"
         tabindex="-1" aria-hidden="true" data-tip="${esc(tip)}"${hook}>${inBar}</button>`;
     }).join('');
@@ -1707,8 +1702,8 @@
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
-          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}${mvBarCap(inG, inc.v)}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}${mvBarCap(outG, out.v)}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inG, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outG, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
