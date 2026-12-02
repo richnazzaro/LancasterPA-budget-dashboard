@@ -418,6 +418,7 @@ Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/la
 | `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
 | `text` | text | yes | The note as the site shows it. | `Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move.` |
 | `source` | PDF link | optional column | Where the book says it: &lt;PDF file name&gt;#page=N; blank means commentary shown without a link. | `2027-Budget-Reports-General-Fund.pdf#page=2` |
+| `change_pct` | number | optional column | A tax note's change in percent, where the pair has one; 0 prints as "No change" in the tax tile. | `0` |
 
 ### notes/context_facts.csv
 

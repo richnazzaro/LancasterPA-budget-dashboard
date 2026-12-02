@@ -135,6 +135,15 @@
       "examples": [
         "2027-Budget-Reports-General-Fund.pdf#page=2"
       ]
+    },
+    "change_pct": {
+      "type": "string",
+      "x-type": "number",
+      "description": "A tax note's change in percent, where the pair has one; 0 prints as \"No change\" in the tax tile.",
+      "pattern": "^$|^-?\\d+(\\.\\d+)?$",
+      "examples": [
+        "0"
+      ]
     }
   },
   "allOf": [

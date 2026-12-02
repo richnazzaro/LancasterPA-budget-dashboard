@@ -1,9 +1,8 @@
-to_year,from_year,to_figure,from_figure,placement,target,kind,label,text,source
-2027,2026,proposed,budget,tax,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026. The 1.802-mill rate applies to the reassessed values, so it is not comparable with the 3.201-mill rate.",County-Resolution-78-of-2026.pdf#page=1
-2027,2026,proposed,budget,home,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026; the 1.802-mill rate applies to the reassessed values.",County-Resolution-78-of-2026.pdf#page=1
-2027,2026,proposed,budget,changes,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026; the 1.802-mill rate applies to the reassessed values.",County-Resolution-78-of-2026.pdf#page=1
-2027,2026,proposed,budget,home,,spending,Largest move,"Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move; the Charges from County Agents group rises $4.7M.",2027-Budget-Reports-General-Fund.pdf#page=2
-2027,2026,proposed,budget,department,general-government,spending,Largest move,"Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move; the Charges from County Agents group rises $4.7M.",2027-Budget-Reports-General-Fund.pdf#page=2
-2027,2026,proposed,budget,bureau,general-government/fiscal-affairs,spending,Largest move,"Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move; the Charges from County Agents group rises $4.7M.",2027-Budget-Reports-General-Fund.pdf#page=2
-2027,2026,proposed,budget,bureau,general-government/information-technology,spending,Largest fall,"Information Technology falls $1.4M (15.9%) on 2026.",2027-Budget-Reports-General-Fund.pdf#page=3
-2027,2026,proposed,budget,bureau,general-government/property-assessment,spending,Largest percentage fall,"Property Assessment falls $737K (28.5%) on 2026.",2027-Budget-Reports-General-Fund.pdf#page=2
+to_year,from_year,to_figure,from_figure,placement,target,kind,label,text,source,change_pct
+2027,2026,proposed,budget,tax,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026. The 1.802-mill rate applies to the reassessed values, so it is not comparable with the 3.201-mill rate.",County-Resolution-78-of-2026.pdf#page=1,0
+2027,2026,proposed,budget,home,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026; the 1.802-mill rate applies to the reassessed values.",County-Resolution-78-of-2026.pdf#page=1,0
+2027,2026,proposed,budget,changes,,tax,No tax increase,"The 2027 resolution prints a 0% increase over 2026; the 1.802-mill rate applies to the reassessed values.",County-Resolution-78-of-2026.pdf#page=1,0
+2027,2026,proposed,budget,department,general-government,spending,Largest move,"Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move; the Charges from County Agents group rises $4.7M.",2027-Budget-Reports-General-Fund.pdf#page=2,
+2027,2026,proposed,budget,bureau,general-government/fiscal-affairs,spending,Largest move,"Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move; the Charges from County Agents group rises $4.7M.",2027-Budget-Reports-General-Fund.pdf#page=2,
+2027,2026,proposed,budget,bureau,general-government/information-technology,spending,Largest fall,"Information Technology falls $1.4M (15.9%) on 2026.",2027-Budget-Reports-General-Fund.pdf#page=3,
+2027,2026,proposed,budget,bureau,general-government/property-assessment,spending,Largest percentage fall,"Property Assessment falls $737K (28.5%) on 2026.",2027-Budget-Reports-General-Fund.pdf#page=2,

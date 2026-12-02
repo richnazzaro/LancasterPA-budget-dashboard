@@ -999,6 +999,87 @@
     return r ? `budget resolution (${r.resolution})` : a ? `${a[1]} audited annual report` : docLabel(d);
   };
   const srcDoc = (text, d, p) => `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in the ${esc(docTitle(d))}" aria-label="${esc(text)}: open source page in the ${esc(docTitle(d))}">${text}</a>`;
+  /* ---------- Hand-written change notes, and the automatic "what else changed" ----------
+     One row per note per page (governments/<id>/notes/change_notes.csv). A note shows only on the pair it names: the
+     later year and (when set) its figure must match the Budget year in view, and the earlier year and figure must match
+     Compare with. The tax page has no pair control, so its notes are year-scoped to the newest year. Notes and the
+     automatic highlights share one bulleted summary (`.wc-sum`, the same component a department page's What changed
+     uses): a bold run-in label, muted bullets, and a source link where the note has one. */
+  const noteYear = (k) => (k ? +String(k).split('|')[0] : null);
+  function notesFor(placement, target = '') {
+    const all = D.change_notes || [];
+    return all.filter((n) => {
+      if (n.placement !== placement) return false;
+      if (target ? !(n.target === target || (placement === 'fund' && n.target === fn(target))) : n.target) return false;
+      if (placement === 'tax') return n.to_year === D.newest_year;
+      if (n.to_year !== S.y || (n.to_figure && n.to_figure !== S.m)) return false;
+      return n.from_year === noteYear(S.c) && (!n.from_figure || n.from_figure === String(S.c).split('|')[1]);
+    });
+  }
+  function noteItems(placement, target = '', { hideTax = false } = {}) {
+    return notesFor(placement, target).filter((n) => !(hideTax && n.kind === 'tax'))
+      .map((n) => `<li><strong>${esc(n.label || 'Note')}:</strong> ${esc(n.text)}`
+        + (n.d != null ? ` ${srcDoc('Source', n.d, n.p)}` : ' <span class="muted">(commentary)</span>') + '</li>');
+  }
+  const taxNoteFor = () => [...notesFor('home'), ...notesFor('changes')].find((n) => n.kind === 'tax') || null;
+  const taxTileShown = (k) => !!(taxNoteFor()?.change_pct != null || taxTiles(k).length);
+  const changeSummaryHTML = (items) => {
+    const list = items.filter(Boolean);
+    return list.length ? `<ul class="wc-sum">${list.join('')}</ul>` : '';
+  };
+  const tileListHTML = (tiles) => `<ul class="wc-tiles">${tiles.map(([h, big, sub]) => `<li class="wc-tile"><h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p></li>`).join('')}</ul>`;
+  function taxChangeTile(k) {
+    if (S.f && S.f !== DEFAULT_FUND) return null;
+    const n = taxNoteFor();
+    if (n && n.change_pct != null) {
+      return ['Tax change', deltaHTML(n.change_pct, 0, (x) => `${x}%`),
+        `${esc(n.text)}${n.d != null ? ' ' + srcDoc('Source', n.d, n.p) : ''}`];
+    }
+    const tax = taxTiles(k);            // the government's own rate notes (City: policy_notes.csv)
+    if (tax.length) {
+      const pts = tax.filter((t) => t[3] && t[3].unit !== 'mills' && t[3].to !== t[3].from)
+        .sort((a, b) => Math.abs(b[3].to - b[3].from) - Math.abs(a[3].to - a[3].from));
+      const pick = pts[0] || tax[0];
+      return ['Tax change', pick[1], `${pick[0]}: ${pick[2]}`];
+    }
+    return null;
+  }
+  /* The biggest department spending increase and the biggest cut, for the What changed tiles: the income total is
+     already in the deck above them, so the second department tile is the more useful fact. */
+  function largestDeptTile(c, sc, dir = 'up') {
+    const ex = sc?.expense;
+    if (!ex?.by_dept) return null;
+    const rows = ex.by_dept.map(([d]) => {
+      const f = wcTotal(c.from, 'expense', S.f, (r) => r.od === d), t = wcTotal(c.to, 'expense', S.f, (r) => r.od === d);
+      return f && t ? { d, from: f.v, to: t.v, f, t } : null;
+    }).filter((r) => r && (dir === 'up' ? r.to > r.from : r.to < r.from));
+    if (!rows.length) return null;
+    const b = rows.sort((a, z) => (dir === 'up' ? (z.to - z.from) - (a.to - a.from) : (a.to - a.from) - (z.to - z.from)))[0];
+    const name = `<a href="${esc(deptHash(b.d, { k: 'expense' }))}">${esc(O.departments[b.d].name)}</a>`;
+    return [dir === 'up' ? 'Largest department increase' : 'Largest department cut', deltaHTML(b.to - b.from, b.from, mny),
+      `${name} · ${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`];
+  }
+  /* The same for the 2027 proposal, whose reports print department totals only. */
+  function thinTiles() {
+    const t = thinChangeData();
+    if (!t) return [];
+    const k = key(t.P.year, 'proposed'), doc = t.f.doc;
+    const cell = (v, page) => src(money(v), k, doc, page);
+    const out = [];
+    const depts = t.depts.map((r) => ({ label: r.label, from: r.a, to: r.b, page: r.page, code: r.code }));
+    const up = depts.filter((r) => r.to > r.from).sort((a, z) => (z.to - z.from) - (a.to - a.from))[0];
+    const down = depts.filter((r) => r.to < r.from).sort((a, z) => (a.to - a.from) - (z.to - z.from))[0];
+    for (const [d, label] of [[up, 'Largest department increase'], [down, 'Largest department cut']]) {
+      if (!d) continue;
+      const href = O.codes[d.code] != null ? unitHash(O.codes[d.code]) : null;
+      const name = href ? `<a href="${esc(href)}">${esc(d.label)}</a>` : esc(d.label);
+      out.push([label, deltaHTML(d.to - d.from, d.from, mny),
+        `${name} · ${yl(t.P.year_before)} ${cell(d.from, d.page)} → ${yl(t.P.year)} ${cell(d.to, d.page)}`]);
+    }
+    const tax = taxChangeTile(k);
+    if (tax) out.push(tax);
+    return out;
+  }
   const RES_STATUS = { actual: 'Actual year-end balance', projected: 'Projected year-end balance', proposed: 'Proposed, not adopted', revised: 'Revised proposal, not adopted' };
   function resChange(e) {
     let base = null, from = '';
@@ -1788,7 +1869,7 @@
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
       return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-      <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
+      <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
       ${homeStaffHTML()}${incomeSourcesHTML()}
@@ -1799,7 +1880,7 @@
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
         ${deck || `${heroDelta(k, total, cmp)}${S.k === 'revenue' ? '' : drawNote(k)}`}${countyGapNote(k, !!deck)}${hl}${tl}</header>
-      <div class="home-flow">${filtersHTML()}
+      <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
       <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
@@ -3024,25 +3105,14 @@
     const tiles = [];
     const ex = sc.expense, notes = new Map();
     const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
-    if (ex && !(S.k === 'revenue' && sc.revenue)) {
-      const tf = wcTotal(c.from, 'expense'), tt = wcTotal(c.to, 'expense');
-      tiles.push(['Spending change', deltaHTML(vOf(tt) - vOf(tf), vOf(tf), mny), `<span class="nb">${esc(seriesLabel(c.from))}</span> ${fx(tf, 'expense')} → <span class="nb">${esc(seriesLabel(c.to))}</span> ${fx(tt, 'expense')}`]);
+    if (ex && S.k !== 'revenue') {
+      const up = largestDeptTile(c, sc, 'up');
+      if (up) tiles.push(up);
+      const down = largestDeptTile(c, sc, 'down');
+      if (down) tiles.push(down);
     }
-    const dr = sc.revenue?.draw;
-    // The Income tile: on the Income view always (first), otherwise only where there is no draw tile.
-    // The merged page shows both sides, so the income tile belongs here even when a draw tile exists:
-    // with no Show switch, this panel is the only place the income change is totalled.
-    if (sc.revenue && (S.k === 'revenue' || !dr || mergedHome())) {
-      const rf = wcTotal(c.from, 'revenue'), rt = wcTotal(c.to, 'revenue');
-      const t = ['Income change', deltaHTML(vOf(rt) - vOf(rf), vOf(rf), mny), `${esc(seriesLabel(c.from))} ${fx(rf, 'revenue')} → ${esc(seriesLabel(c.to))} ${fx(rt, 'revenue')}`];
-      if (S.k === 'revenue') tiles.unshift(t, ...taxTiles(c.to)); else tiles.push(t);
-    }
-    if (dr && S.k !== 'revenue') { // the draw is not income: shown with spending only
-      const Pt = drawParts(c.to, vOf(dr.t)), Pf = drawParts(c.from, vOf(dr.f));
-      tiles.push([Pt ? 'Drawn from savings' : 'Drawn from the reserve', `<span>${lnk(dr.t, mny(vOf(dr.t)))}</span>`,
-        Pt ? `Of it, ${srcDoc(mny(Pt.dc.v), Pt.dc.d, Pt.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}). ${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}${Pf ? ` ${drawDC(Pf, mny)}` : ''}. The budget's ${drawQuoted()} lines.`
-          : `${esc(seriesLabel(c.from))}: ${lnk(dr.f, dr.f ? mny(vOf(dr.f)) : money(0))}. Money taken from savings; the budget's ${drawQuoted()} line.`]);
-    }
+    const ttl = taxChangeTile(c.to);
+    if (ttl) tiles.push(ttl);
     const P = c.positions;
     if (P && S.k !== 'revenue') {
       const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
@@ -3066,7 +3136,7 @@
     }
     // The 6% tax revenue limit for the figure being read (Proposed or Revised), General Fund or All funds.
     const tl = tlScope() ? taxLimitFlag(tlTest(parseKey(c.to).y, parseKey(c.to).m)) : '';
-    return `<ul class="wc-tiles">${tiles.map(([h, big, sub]) => `<li class="wc-tile"><h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p></li>`).join('')}</ul>${tl}${foot ? gapNotes(notes) : ''}`;
+    return `${tileListHTML(tiles)}${tl}${foot ? gapNotes(notes) : ''}`;
   }
 
   function shiftCard(s, c) {
@@ -3321,7 +3391,7 @@
     const k = 'expense', ex = sc.expense, rv = sc.revenue;
     const grp = (kind, test) => ({ f: wcTotal(c.from, kind, S.f, test), t: wcTotal(c.to, kind, S.f, test) });
     const deptRows = (b, kind) => b.by_dept.map(([d]) => ({ label: O.departments[d].name, ...grp(kind, (r) => r.od === d), href: deptHash(d, { k: kind }) }));
-    let html = head + changesFiltersHTML(c) + tilesHTML(c, sc) + shiftsHTML(c);
+    let html = head + changesFiltersHTML(c) + tilesHTML(c, sc) + changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(c.to) })) + shiftsHTML(c);
     let spend = '', income = '';
     if (ex) {
       spend += `<section class="panel" aria-labelledby="wc-cat"><h2 class="total-label" id="wc-cat">Spending by category</h2>${spikeWCNote(c, 'expense')}
@@ -3371,7 +3441,7 @@
     const inc = S.k === 'revenue';
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${tilesHTML(c, sc, { foot: false })}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
   }
 
@@ -3975,16 +4045,10 @@
     const di = gf.income[1] - gf.income[0], pi = pctOf(di, gf.income[0]);
     const gap = gf.spending[1] - gf.income[1];
     const at = (v, page, text = money(v)) => src(text, pk, doc, page) || text;
-    const delta = (d, p) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '\u2212'}${mny(Math.abs(d))}<span class="pct"> (${p == null ? '' : `${d > 0 ? '+' : '\u2212'}${fmtPct(Math.abs(p))}`})</span></span>`;
-    const fromLabel = esc(seriesLabel(key(P.year_before, 'budget'))), toLabel = esc(seriesLabel(key(P.year, 'proposed')));
-    const pair = (a, b, page) => `<span class="nb">${fromLabel}</span> ${at(a, page)} → <span class="nb">${toLabel}</span> ${at(b, page)}`;
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${y}</h2>
       <p class="wc-lede-sm">The ${y} proposed budget spends ${at(gf.spending[1], spPage)} from the ${esc(fn(D.funds[0]))}, ${mny(Math.abs(ds))} (${fmtPct(Math.abs(ps))}) ${ds > 0 ? 'more' : 'less'} than the ${esc(seriesLabel(key(P.year_before, 'budget')))}. It expects ${at(gf.income[1], inPage)} of income, ${mny(Math.abs(di))} (${fmtPct(Math.abs(pi))}) ${di > 0 ? 'more' : 'less'}, and draws ${at(gap, spPage)} from the ${esc(D.reserve ? D.reserve.name : 'fund balance')}.</p>
-      <ul class="wc-tiles">
-        <li class="wc-tile"><h2 class="wc-tile-h">Spending change</h2><p class="wc-tile-v">${delta(ds, ps)}</p><p class="wc-tile-s">${pair(gf.spending[0], gf.spending[1], spPage)}</p></li>
-        <li class="wc-tile"><h2 class="wc-tile-h">Income change</h2><p class="wc-tile-v">${delta(di, pi)}</p><p class="wc-tile-s">${pair(gf.income[0], gf.income[1], inPage)}</p></li>
-        <li class="wc-tile"><h2 class="wc-tile-h">Drawn from the balance</h2><p class="wc-tile-v"><span class="down">${mny(gap)}</span></p><p class="wc-tile-s">Income ${at(gf.income[1], inPage)} against spending ${at(gf.spending[1], spPage)}</p></li>
-      </ul>
+      ${tileListHTML(thinTiles())}
+      ${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(pk) }))}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}">See everything that changed →</a></p></section>`;
   }
   // Income Sources, in the table a book year gets: the year's amount by source and the change from the year before.
@@ -4022,6 +4086,8 @@
     return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">What changed in ${y}</h1>
       <p class="wc-lede">Spending ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'} ${mny(Math.abs(d))}${p == null ? '' : ` (${fmtPct(Math.abs(p))})`} on the ${esc(seriesLabel(key(P.year_before, 'budget')))}${S.c && S.c !== key(P.year_before, 'budget') ? ` (compared with ${esc(seriesLabel(S.c))})` : ''}, from ${src(money(t.f.spending[0]), pk, t.f.doc, page)} to ${src(money(t.f.spending[1]), pk, t.f.doc, page)}.</p>
       <p class="panel-note">The proposed reports print department totals and account groups; the line items behind them are not in the reports, so the ${y} budget can be compared with ${yb} at these levels only. Every figure is on <a href="${esc(eh('proposed'))}">the ${y} proposal</a>.</p></header>
+      ${tileListHTML(thinTiles())}
+      ${changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(pk) }))}
       ${filtersHTML()}
       <section class="panel"><h2 class="panel-title">Spending by department</h2>${thinTable(t.depts, 'Department')}</section>
       <section class="panel"><h2 class="panel-title">Spending by account group</h2>${thinTable(t.groups, 'Group')}</section>
@@ -4390,6 +4456,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <p class="panel-note tx-privacy">Your assessed values and income stay in this page: they are not sent anywhere or saved in the address.</p>
       </section>
       <section class="panel" id="tx-chg" tabindex="-1" aria-labelledby="tx-chg-t"><h2 class="panel-title" id="tx-chg-t">How your taxes change</h2>
+        ${changeSummaryHTML(noteItems('tax'))}
         <div id="tx-summary"></div>
       </section>
       <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>

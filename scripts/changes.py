@@ -709,6 +709,8 @@ def change_notes(docs: list, gov=None) -> list:
              "kind": (r.get("kind") or "").strip() or "general", "label": (r.get("label") or "").strip(),
              "text": r["text"].strip()}
         source = (r.get("source") or "").strip()
+        if (r.get("change_pct") or "").strip():
+            e["change_pct"] = float(r["change_pct"])
         m = re.match(r"(.+\.pdf)#page=(\d+)$", source, re.I)
         if m:   # blank source: commentary, shown without a link
             if m.group(1) not in docs:
