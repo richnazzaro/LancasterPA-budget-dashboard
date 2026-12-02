@@ -1586,7 +1586,7 @@
      does not already compute: the totals, the draw and the tax line come from the same helpers as before. */
   const MERGED = true;
   const mergedHome = () => MERGED && route.name === 'home' && !isReserve() && !/[?&]merged=0(&|$)/.test(location.search);
-  const MV_TOP = 4; // named segments and rows; the rest fold into one "Other n"
+  const MV_TOP = 5; // rows named by the ledger; the rest fold into one "Other" bar segment and the disclosure
 
   // Money in, grouped the way the Income Sources table groups it: one row per source, named as the newest
   // book that prints it prints it, so a group the books renamed stays one row across the two figures.
@@ -1608,7 +1608,9 @@
   const mvPct = (v, base) => (base > 0 ? (v / base) * 100 : 0);
   const mvRamp = (i) => `rv${Math.min(i + 1, 5)}`; // one ink ramp; `side` still names the bar in its label
 
-  // The first MV_TOP groups, then one row for the remainder so the bar and the list keep the same key.
+  // The first MV_TOP groups, then one bar segment for the remainder — the bar has to add up to the total, but the
+  // ledger does not: a summed "Other departments" line says less than the five it follows and the fold underneath, so
+  // the ledger shows the five and then its own "Show the N other departments" (owner, 2026-12-02).
   // Re-sorted by size afterwards: the ramp says "largest share strongest", so a folded "Other" that is
   // bigger than a group it was folded after has to take its place in the order, not the palest step.
   function mvFold(all, noun) {
@@ -1661,7 +1663,8 @@
     // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
     const tog = (g) => (g.hist != null
       ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
-    const rows = groups.map((g, i) => {
+    // The remainder is a segment of the bar, not a row: the fold below the five carries it (mvFold).
+    const rows = groups.filter((g) => !g.other).map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
@@ -1669,7 +1672,7 @@
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
-    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(folded.name.replace(/^Other /, 'other '))}</summary><ul>
+    const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
       ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
         <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc || folded.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
