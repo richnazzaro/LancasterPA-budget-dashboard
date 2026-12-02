@@ -1,0 +1,15 @@
+# 2027-Budget-Reports-General-Fund.yaml — one County PDF: how to read it.
+# Schema: schemas/book.schema.json. Written for the 2027 proposed budget reports (OpenBook print pages); a person
+# checks it against the PDF and sets status: reviewed.
+source_doc: 2027-Budget-Reports-General-Fund.pdf
+layout_family: variance_rows
+status: draft
+folder: Reports
+title: "2027 Budget Reports: General Fund (Revenue and Expense Summaries)"
+budget_year: 2027
+years: [2026, 2027]
+url: https://co.lancaster.pa.us/DocumentCenter/View/23091/2027-Budget-Reports--General-Fund
+# The fund title printed in each report heading -> the fund name used everywhere else. The sums on p2 (revenue) and
+# p10 (expense) are the General Fund's Grand Totals in Resolution No. 78 of 2026 and in the 2026 book.
+fund_titles:
+  General Fund: General Fund

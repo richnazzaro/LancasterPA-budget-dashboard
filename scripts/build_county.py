@@ -495,6 +495,72 @@ BALANCE_ROLES = [("fb_start", "beginning", 1), ("encumbrances", "encumbrances", 
                  ("exp_total", "expenditures", -1), ("commitments", "commitments", -1), ("fb_end", "ending", 1)]
 
 
+def build_proposed(processed: Path, docs) -> dict | None:
+    """The newest year's Revenue and Expense Summary reports, when the government publishes them.
+
+    Each fund prints four reports: revenue and expense by department account, then by object account. The two lists
+    are separate -- an object account carries no department -- so the page shows department totals and the fund-wide
+    accounts side by side and says so. For each fund-wide account the page also counts the departments the detailed
+    books print it under the year before, which is the evidence that the account cannot be placed in one department.
+    """
+    path = processed / f"summaries_{GOV['route']}.csv"
+    if not path.exists():
+        return None
+    rows = [r for r in read_csv(path)]
+    year = max(int(r["budget_year"]) for r in rows)
+    prev = year - 1
+    used = defaultdict(set)
+    for stem in GOV.books_of("xposition_rows"):
+        book = processed / f"line_items_{stem}.csv"
+        if not book.exists():
+            continue
+        for r in read_csv(book):
+            if f"budget_{prev}" in r and (r["fund"].strip() or PRIMARY) == PRIMARY:
+                used[r["account"]].add(r["department_code"])
+
+    funds = {}
+    for r in rows:
+        if int(r["budget_year"]) != year:
+            continue
+        f = funds.setdefault(r["fund"], {"fund": r["fund"], "income": [0.0, 0.0], "spending": [0.0, 0.0],
+                                         "depts": {}, "categories": {"revenue": [], "expense": []},
+                                         "accounts": {"revenue": [], "expense": []},
+                                         "doc": docs(r["source_doc"]), "page": int(r["source_page"])})
+        pair = [float(r["amount_2026"]), float(r["amount_2027"])]
+        side = "revenue" if r["side"] == "revenue" else "expense"
+        if r["level"] == "total":
+            f["income" if side == "revenue" else "spending"] = pair
+            f["doc"], f["page"] = docs(r["source_doc"]), int(r["source_page"])
+            # The page each side's Grand Total is printed on. The department report prints it before the account
+            # report, so the first one wins: the page a reader lands on shows the total beside its department rows.
+            f.setdefault("income_page" if side == "revenue" else "spending_page", int(r["source_page"]))
+        elif r["level"] == "department":
+            d = f["depts"].setdefault(r["code"], {"code": r["code"], "name": r["name"], "page": int(r["source_page"]),
+                                                  "income": [0.0, 0.0], "spending": [0.0, 0.0]})
+            d["income" if side == "revenue" else "spending"] = pair
+            # The page each side prints on: the department tables show spending, and a department's revenue row
+            # sits on another page than its spending row, so the page follows the spending one when there is one.
+            d.setdefault("income_page" if side == "revenue" else "spending_page", int(r["source_page"]))
+            d["page"] = d.get("spending_page") or d["page"]
+        elif r["level"] == "group":
+            f["categories"][side].append([r["name"], pair, int(r["source_page"])])
+        elif r["level"] == "account":
+            f["accounts"][side].append([r["code"], r["name"], pair, len(used.get(r["code"], ())),
+                                        int(r["source_page"])])
+    out = []
+    for f in funds.values():
+        f["depts"] = sorted(f["depts"].values(), key=lambda d: -d["spending"][1])
+        for k in f["categories"]:
+            f["categories"][k].sort(key=lambda x: -x[1][1])
+        for k in f["accounts"]:
+            f["accounts"][k].sort(key=lambda x: -x[2][1])
+        out.append(f)
+    out.sort(key=lambda f: (f["fund"] != PRIMARY, -f["spending"][1]))
+    return {"year": year, "year_before": prev,
+            "income": sum(f["income"][1] for f in out), "spending": sum(f["spending"][1] for f in out),
+            "funds": out, "sources": sorted({r["source_doc"] for r in rows})}
+
+
 def build_fund_balance(processed: Path, docs, known: list) -> dict | None:
     """The County's General Fund balance view (budget.json `reserve`, as the City's Reserve Fund).
 
@@ -535,7 +601,8 @@ def build_fund_balance(processed: Path, docs, known: list) -> dict | None:
         notes = [{"l": r["line"], "v": int(r["amount"]), "p": int(r["source_page"])}
                  for r in mine if r["role"] == "footnote" and r["amount"]]
         entries.append({"year": fy, "measure": MEASURE, "doc": d, "basis": "budget", "resolution": cfg["resolution"],
-                        "lines": lines, "footnotes": notes})
+                        "lines": lines, "footnotes": notes,
+                        "proposed": "proposed" in (cfg.get("edition") or "").lower()})
         sources.append({"doc": d, "file": doc, "path": source_path(doc), "url": cfg["url"],
                         "title": cfg["title"], "resolution": cfg["resolution"], "budget_year": fy})
     if gpath.exists():
@@ -654,6 +721,53 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     known = read_csv(kpath) if kpath.exists() else []
     flag_printed(printed, fig_book, known, docs)
 
+    # The newest year's Revenue and Expense Summary reports, when the government publishes them: one line per
+    # department per fund and side. The reports print no account under a department, so this year's lines stop at
+    # department level; app.js shows a plain "not revealed" note where a year like this has no breakdown or lines.
+    proposed = build_proposed(processed, docs)
+    if proposed:
+        # The reports print a Grand Total for every fund and side; the site shows that figure, not its own sum of
+        # the department rows (printed_totals reads books, and these reports are not books). Each entry carries the
+        # fund's report and the page its Grand Total is printed on, so the figure links to its source like a book year's.
+        for f in proposed["funds"]:
+            fi = funds.items.index(f["fund"])
+            for kind, field in (("revenue", "income"), ("expense", "spending")):
+                if not f[field][1]:
+                    continue
+                # level "proposed": not a book total, so check_county's book comparison leaves it alone; the
+                # reports' Grand Totals are checked against the summary rows by extract_variance.py.
+                printed.append({"level": "proposed", "label": f"{f['fund']} {kind}", "kind": kind,
+                                "page": f["income_page" if kind == "revenue" else "spending_page"], "doc": f["doc"],
+                                "values": {f"{proposed['year']}|proposed": f[field][1]}, "passed": True,
+                                "m": [[fi, -1, 0, 99999]]})
+        # No All funds entry: the reports print a Grand Total per fund and no county-wide total, so All funds is the
+        # site's own sum of the fund totals. totalOf() labels it calculated, the rule for a grouping of our own.
+    granularity = {}
+    if proposed:
+        names = {r["department_code"]: r["department"] for r in read_csv(DATA_FILES["units"])}
+        prop_key = f"{proposed['year']}|proposed"
+        s = {"a": [], "v": [], "p": [], "doc": []}
+        for f in proposed["funds"]:
+            for side, field in (("revenue", "income"), ("expense", "spending")):
+                for d in f["depts"]:
+                    v = d[field][1]
+                    if not v:
+                        continue
+                    dname = names.get(d["code"], d["name"])
+                    a = accounts((f"{d['code']}-0000", "Department total", funds(f["fund"]), depts(dname),
+                                  bureaus(REVENUE if side == "revenue" else dname),
+                                  cats(REVENUE if side == "revenue" else "Department total")))
+                    s["a"].append(a)
+                    s["v"].append(v)
+                    s["p"].append(d["page"])
+                    s["doc"].append(f["doc"])   # one report per fund: every row links to its own PDF page
+        series[prop_key] = {"year": proposed["year"], "measure": "proposed",
+                            "funds": sorted({f["fund"] for f in proposed["funds"]}),
+                            "a": s["a"], "v": s["v"], "p": s["p"], "doc": s["doc"], "column": "proposed",
+                            "rows_printed": True,   # every row is a total the report prints (a department's total)
+                            "book_year": proposed["year"]}
+        granularity[prop_key] = "department"
+
     # What changed: newest year against the year before, with account merges folded in.
     comparisons, merge_rules = {}, []
     to_key, from_key = f"{newest}|{MEASURE}", f"{newest - 1}|{MEASURE}"
@@ -682,7 +796,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     budget = {
         "entity": GOV["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "newest_year": newest,
+        "newest_year": max(newest, proposed["year"]) if proposed else newest,   # the site opens on the newest year it has
         "measures": [MEASURE] + ([ACTUAL] if actuals else []),
         "rule": {MEASURE: {"book": "newest book that prints the year", "columns": [MEASURE]},
                  **({ACTUAL: {"source": "County ACFR, budget-vs-actual schedules (budgetary basis)", "years": actuals["years"],
@@ -705,6 +819,8 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "known_issues": known,
         "missing_bureaus": {},
         "reserve": reserve,
+        "proposed": proposed,
+        "granularity": granularity,
         "context": context,
         "conflict_count": len(conflicts),
         "org": org,
@@ -737,7 +853,9 @@ def report(budget: dict, out: Path) -> None:
     print("County books: " + ", ".join(f"{b['doc']} (prints {', '.join(map(str, b['years']))}; used for "
                                        f"{', '.join(map(str, b['figures'])) or 'nothing'})" for b in budget["books"]))
     for key, s in budget["series"].items():
-        print(f"  {key:12s} {len(s['a']):4d} lines  total {sum(s['v']):>14,}  from {budget['docs'][s['doc']]}")
+        d = s["doc"]
+        src = ", ".join(sorted({budget["docs"][x] for x in (d if isinstance(d, list) else [d])})) if d else "Revenue and Expense Summary reports"
+        print(f"  {key:12s} {len(s['a']):4d} lines  total {sum(s['v']):>14,}  from {src}")
     if budget["org"]["unlisted"]:
         print(f"  departments not in org_units.csv: {', '.join(budget['org']['unlisted'])}")
     a = budget.get("actuals")

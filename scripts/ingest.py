@@ -16,11 +16,13 @@ Each PDF is read by the reader its book YAML (governments/<id>/books/<pdf-name>.
 budget presentation) are skipped by --all. Two kinds of reader:
   - per book (lineitem_columns, projection_book, pde2028): steps 1-4 below, one PDF at a time (a pde2028 form's
     reader reads its own Fund Balance Summary, so the fund balance step uses its result);
-  - per family (xposition_rows, budget_resolution, audited_report): all of the government's books of the family at
-    once, then the next family (AFTER_BOOKS): budget books read by x-position (extract_county.py) and every pair of
-    them that print the same year compared line by line; budget resolutions (extract_county_resolutions.py, checked
-    against the books' printed Grand Totals); the context facts in notes/context_facts.csv checked against the pages
-    they cite (verify_county_context.py); audited reports (extract_county_acfr.py, tied out to the books). A scanned
+  - per family (xposition_rows, budget_resolution, variance_rows, audited_report): all of the government's books of
+    the family at once, then the next family (AFTER_BOOKS): budget books read by x-position (extract_county.py) and
+    every pair of them that print the same year compared line by line; budget resolutions
+    (extract_county_resolutions.py, checked against the books' printed Grand Totals); the context facts in
+    notes/context_facts.csv checked against the pages they cite (verify_county_context.py); the Revenue and Expense
+    Summary reports (extract_variance.py, checked against the books' older year and the resolutions); audited reports
+    (extract_county_acfr.py, tied out to the books). A scanned
     book is OCR'd (cached) with the "ocr" settings of its book YAML.
 
 For each per-book PDF:
@@ -333,6 +335,13 @@ def _audited_reports(gov, pdfs):
     return extract_county_acfr.main([], gov=gov)
 
 
+def _summaries(gov, pdfs):
+    """Revenue and Expense Summary reports: fund totals by department and by object account, checked against the
+    detailed books' older year and the resolution of the budget year."""
+    import extract_variance
+    return extract_variance.main([], gov=gov)
+
+
 def _pde2028(pdf, cfg, gov):
     """A state's uniform school budget form: one book at a time; the reader writes its own fund balance tables."""
     import extract_pde2028
@@ -346,11 +355,12 @@ READERS = {
     ("pde2028", None): Reader("book", _pde2028),
     ("xposition_rows", None): Reader("family", _xposition_books),
     ("budget_resolution", None): Reader("family", _resolutions),
+    ("variance_rows", None): Reader("family", _summaries),
     ("audited_report", None): Reader("family", _audited_reports),
 }
 # The order the "family" readers run in after the per-book readers: resolutions and audited reports are checked
-# against the budget books' output, so they come after them.
-FAMILY_ORDER = ["xposition_rows", "budget_resolution", "audited_report"]
+# against the budget books' output, and the summary reports against the resolutions', so they come after them.
+FAMILY_ORDER = ["xposition_rows", "budget_resolution", "variance_rows", "audited_report"]
 
 
 def reader_key(cfg):
@@ -447,9 +457,10 @@ def context_facts(gov, pdfs):
     return verify_county_context.main([], gov=gov)
 
 
-# After the per-book readers: the family readers and the context-facts check, in this order. Resolutions and audited
-# reports are checked against the budget books' output; context facts cite the resolutions and books.
-AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "audited_report"]
+# After the per-book readers: the family readers and the context-facts check, in this order. The resolutions are
+# checked against the budget books' output, the summary reports against the resolutions', context facts cite the
+# resolutions and books, and the audited reports are tied out to the books.
+AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance_rows", "audited_report"]
 # A family that runs whenever another one does (the resolutions are re-checked against fresh budget books).
 RUNS_WITH = {"xposition_rows": ["budget_resolution"]}
 

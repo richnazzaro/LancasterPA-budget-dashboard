@@ -180,3 +180,60 @@ budget_year,resolution,section,role,line,as_of,column,column_label,amount,source
 2026,Resolution No. 79 of 2025,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 3.201 MILLS,,,,3.201,County-Resolution-79-of-2025.pdf,1
 2026,Resolution No. 79 of 2025,tax,assessed_value,"TAXABLE ASSESSED VALUE = $45,286,188,100",,,,45286188100,County-Resolution-79-of-2025.pdf,1
 2026,Resolution No. 79 of 2025,tax,tax_increase_pct,TAX INCREASE OVER 2025 = 10%,,,,10,County-Resolution-79-of-2025.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Real Estate (1.802 Mills),,general_fund,GENERAL FUND,142786672,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Real Estate (1.802 Mills),,total,TOTAL,142786672,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Natural Growth,,general_fund,GENERAL FUND,1735523,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Natural Growth,,total,TOTAL,1735523,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,1950000,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_line,Delinquent Taxes,,total,TOTAL,1950000,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_total,Total County Tax Receipts--2027,,general_fund,GENERAL FUND,146472195,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,tax_total,Total County Tax Receipts--2027,,total,TOTAL,146472195,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,State & Federal Grants--2027,,general_fund,GENERAL FUND,8044929,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,State & Federal Grants--2027,,other_funds,OTHER FUNDS,117553235,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,State & Federal Grants--2027,,total,TOTAL,125598164,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Fees & Fines--2027,,general_fund,GENERAL FUND,39053539,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Fees & Fines--2027,,other_funds,OTHER FUNDS,6129973,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Fees & Fines--2027,,total,TOTAL,45183512,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Interest Earnings--2027,,general_fund,GENERAL FUND,4250000,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Interest Earnings--2027,,other_funds,OTHER FUNDS,707050,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,Interest Earnings--2027,,total,TOTAL,4957050,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,County Match-2027,,other_funds,OTHER FUNDS,18298174,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,revenue_line,County Match-2027,,total,TOTAL,18298174,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,receipts_total,TOTAL 2027 RECEIPTS,,general_fund,GENERAL FUND,197820663,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,receipts_total,TOTAL 2027 RECEIPTS,,other_funds,OTHER FUNDS,142688432,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,receipts_total,TOTAL 2027 RECEIPTS,,total,TOTAL,340509094,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,fb_start,Estimated Fund Balance Available 12/31/26,2026-12-31,general_fund,GENERAL FUND,73284676,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,fb_start,Estimated Fund Balance Available 12/31/26,2026-12-31,other_funds,OTHER FUNDS,16730344,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,fb_start,Estimated Fund Balance Available 12/31/26,2026-12-31,total,TOTAL,90015020,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,271105339,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,159418776,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,430524114,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,115244201,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,50206385,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,165450586,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,48560580,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,89793391,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,138353971,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,746898,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,2688656,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Capital,,total,TOTAL,3435554,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,19248186,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Debt Service,,total,TOTAL,19248186,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,18298174,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,County Match,,total,TOTAL,18298174,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,2560716,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,2560716,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,RRTA Funding,,general_fund,GENERAL FUND,602115,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,expense_line,RRTA Funding,,total,TOTAL,602115,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,exp_total,TOTAL 2027 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,205260870,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,exp_total,TOTAL 2027 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,142688432,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,exp_total,TOTAL 2027 OPERATING EXPENDITURES,,total,TOTAL,347949302,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,fb_end,Estimated Fund Balance Remaining 12/31/27,2027-12-31,general_fund,GENERAL FUND,65844469,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,fb_end,Estimated Fund Balance Remaining 12/31/27,2027-12-31,other_funds,OTHER FUNDS,16730344,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,fb_end,Estimated Fund Balance Remaining 12/31/27,2027-12-31,total,TOTAL,82574813,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,uses_total,Total 2027 Operating Expenditures & Estimated Fund Balance Remaining 12/31/27,2027-12-31,general_fund,GENERAL FUND,271105339,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,uses_total,Total 2027 Operating Expenditures & Estimated Fund Balance Remaining 12/31/27,2027-12-31,other_funds,OTHER FUNDS,159418776,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,expenditure,uses_total,Total 2027 Operating Expenditures & Estimated Fund Balance Remaining 12/31/27,2027-12-31,total,TOTAL,430524114,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 1.802 MILLS,,,,1.802,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,tax,assessed_value,"TAXABLE ASSESSED VALUE = $80,464,568,200",,,,80464568200,County-Resolution-78-of-2026.pdf,1
+2027,Resolution No. 78 of 2026,tax,tax_increase_pct,TAX INCREASE OVER 2026 = 0%,,,,0,County-Resolution-78-of-2026.pdf,1

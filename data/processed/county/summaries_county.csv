@@ -1,0 +1,845 @@
+budget_year,fund,side,level,code,name,category,amount_2026,amount_2027,variance,pct_change,source_doc,source_page
+2027,General Fund,revenue,department,A1111,Commissioners' Office,,588568.0,588568.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1112,Purchasing,,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1113,Human Resources,,148000.0,148000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1114,Fiscal Affairs,,7935488.0,10381173.0,2445685.0,30.82,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1212,Property Assessment,,20200.0,92545.0,72345.0,358.14,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1219,Legal Department,,328000.0,516745.0,188745.0,57.54,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1220,Voter Registration,,1820462.67,1828048.03,7585.36,0.42,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1400,Treasurer's Office,,3283030.0,3666330.0,383300.0,11.68,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1511,Controller's Office,,38000.0,38000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1611,Recorder of Deeds,,1648584.0,1849000.0,200416.0,12.16,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A1700,Tax Collectors,,142786671.98,144522194.98,1735523.0,1.22,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A2311,Public Defender,,109429.0,108722.0,-707.0,-0.65,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A2410,Department of Public Safety,,14066263.56,13997537.2,-68726.36,-0.49,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A2600,Planning,,1093000.0,1338595.0,245595.0,22.47,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A2700,Ag Preserve,,330000.0,330000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A2800,Information Technology,,586076.01,599799.55,13723.54,2.34,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,A3100,Facilities Management,,633216.0,674351.0,41135.0,6.5,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1111,Court Administration,,0.0,20000.0,20000.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1112,Law Library,,8250.0,8500.0,250.0,3.03,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1113,Legal Services,,350600.0,372000.0,21400.0,6.1,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1115,Judicial Operations,,699873.0,699873.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1116,Court Reporters,,149900.0,138000.0,-11900.0,-7.94,2027-Budget-Reports-General-Fund.pdf,1
+2027,General Fund,revenue,department,B1117,Jury Services,,15500.0,15500.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1120,Adult Probation- Supervision Services,,2593537.0,3714064.28,1120527.28,43.2,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1121,Juvenile Probation,,818863.0,759411.0,-59452.0,-7.26,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1122,Adult Probation- Special Services,,1751727.0,0.0,-1751727.0,-100.0,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1211,Clerk of Courts,,900000.0,940000.0,40000.0,4.44,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1300,District Attorney's Office,,1335878.0,1703724.0,367846.0,27.54,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1411,Register of Wills,,2058700.0,2340000.0,281300.0,13.66,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1511,Prothonotary,,1100000.0,1210000.0,110000.0,0.0,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1600,Magisterial District Court,,2080570.92,2308167.0,227596.08,10.94,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1711,Sheriff's Office,,1232500.0,1144500.0,-88000.0,-7.14,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,B1811,Coroner,,250000.0,280000.0,30000.0,12.0,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,department,C1200,Prison,,2200169.64,1487314.64,-712855.0,-32.4,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,revenue,total,,Grand Total,,192961057.78,197820662.68,4859604.9,2.52,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1100,Line-Item Grants,,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1111,Commissioners' Office,,1154424.9,1155780.58,1355.68,0.12,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1112,Purchasing,,915530.31,757987.35,-157542.96,-17.21,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1113,Human Resources,,1141514.88,1169469.96,27955.08,2.45,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1114,Fiscal Affairs,,36346607.86,40740375.6,4393767.74,12.09,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1120,Budget Services,,247585.01,297549.67,49964.66,20.18,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1150,Commissioner Grants,,3102724.0,3162831.0,60107.0,1.94,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1212,Property Assessment,,2585740.84,1848497.96,-737242.88,-28.51,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1218,Veterans' Affairs,,503988.01,488022.48,-15965.53,-3.17,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1219,Legal Department,,1780492.0,1831339.51,50847.51,2.86,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1220,Voter Registration,,2667563.26,2503881.3,-163681.96,-6.14,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1400,Treasurer's Office,,1050527.8,1017381.41,-33146.39,-3.16,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1511,Controller's Office,,2156419.73,2229956.76,73537.03,3.41,2027-Budget-Reports-General-Fund.pdf,2
+2027,General Fund,expense,department,A1611,Recorder of Deeds,,708625.14,810624.49,101999.35,14.39,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A1700,Tax Collectors,,165620.0,190332.47,24712.47,14.92,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2311,Public Defender,,4200456.1,4160769.18,-39686.92,-0.94,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2410,Department of Public Safety,,15038678.97,14960485.73,-78193.24,-0.52,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2413,Communications,,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2600,Planning,,2788232.41,2938322.02,150089.61,5.38,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2700,Ag Preserve,,579342.07,581478.06,2135.99,0.37,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A2800,Information Technology,,8878759.74,7466097.72,-1412662.02,-15.91,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,A3100,Facilities Management,,10985269.22,11035320.63,50051.41,0.46,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1111,Court Administration,,1927403.19,1971034.97,43631.78,2.26,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1112,Law Library,,569417.49,601230.7,31813.21,5.59,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1113,Legal Services,,2238960.0,2318960.0,80000.0,3.57,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1115,Judicial Operations,,3584903.67,3501729.82,-83173.85,-2.32,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1116,Court Reporters,,2016630.23,1881270.11,-135360.12,-6.71,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1117,Jury Services,,310984.84,311805.1,820.26,0.26,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1120,Adult Probation- Supervision Services,,13960530.39,13557543.55,-402986.84,-2.89,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1121,Juvenile Probation,,5615578.26,5576246.29,-39331.97,-0.7,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1122,Adult Probation- Special Services,,1532839.47,1390721.61,-142117.86,-9.27,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1211,Clerk of Courts,,916090.01,965308.56,49218.55,5.37,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1300,District Attorney's Office,,9598352.58,10377772.36,779419.78,8.12,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1411,Register of Wills,,725547.42,726350.28,802.86,0.11,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1511,Prothonotary,,1632735.91,1493018.46,-139717.45,-8.56,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1600,Magisterial District Court,,7224974.45,7541616.32,316641.87,4.38,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1711,Sheriff's Office,,8561720.32,8520023.58,-41696.74,-0.49,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,B1811,Coroner,,2418834.98,2329971.02,-88863.96,-3.67,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,department,C1200,Prison,,42112295.05,42849763.48,737468.43,1.75,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,expense,total,,Grand Total,,201945900.51,205260870.1,3314969.58,1.64,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,revenue,group,6100,Taxes,Taxes,144609671.98,146472194.98,1862523.0,1.29,2027-Budget-Reports-General-Fund.pdf,3
+2027,General Fund,revenue,account,6111,Real Estate At Discount,Taxes,142786671.98,144522194.98,1735523.0,1.22,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6112,Real Estate At Net,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6113,Real Estate At Penalty,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6114,Interim At Discount,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6115,Interim At Net,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6116,Interim At Penalty,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6124,Co Real-Prior Year,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6127,Interims - Prior Year,Taxes,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6163,Delinquent Tax,Taxes,1728000.0,1850000.0,122000.0,7.06,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6164,Delinquent Tax/Interest,Taxes,95000.0,100000.0,5000.0,5.26,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,group,6200,Licenses,Licenses,2675514.0,2866830.0,191316.0,7.15,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6211,Dog Licenses,Licenses,65000.0,65000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6212,Fish Licenses,Licenses,65.0,65.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6213,Hunting Licenses,Licenses,800.0,600.0,-200.0,-25.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6215,Office Comm/Notary,Licenses,984.0,6000.0,5016.0,509.76,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6216,PA Stamps,Licenses,318000.0,324000.0,6000.0,1.89,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6217,Writs,Licenses,1200000.0,1400000.0,200000.0,16.67,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6218,Marriage Licenses,Licenses,183700.0,165000.0,-18700.0,-10.18,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6231,Local Realty Tax,Licenses,626800.0,644000.0,17200.0,2.74,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6251,Firearms Licenses,Licenses,240165.0,222165.0,-18000.0,-7.49,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6252,Bingo Licenses,Licenses,40000.0,40000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,group,6300,Intergovernmental,Intergovernmental,7114189.67,8044929.03,930739.36,13.08,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6311,Federal Grants,Intergovernmental,1644036.0,1654002.0,9966.0,0.61,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6321,State Grants,Intergovernmental,3875780.67,4620071.03,744290.36,19.2,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6323,State Direct,Intergovernmental,1337373.0,1402373.0,65000.0,4.86,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6351,Other Governmental,Intergovernmental,257000.0,368483.0,111483.0,43.38,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,group,6400,Charges for Services,Charges for Services,30988176.13,30449207.67,-538968.46,-1.74,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6411,County Costs,Charges for Services,2935570.92,3193167.0,257596.08,8.77,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6412,Record Legal Instruments,Charges for Services,865400.0,994000.0,128600.0,14.86,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6413,County Fines,Charges for Services,6387.0,27973.6,21586.6,337.98,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6415,Delinquent Tax Fees,Charges for Services,204000.0,150000.0,-54000.0,-26.47,2027-Budget-Reports-General-Fund.pdf,4
+2027,General Fund,revenue,account,6417,Zoning & Subdivision Fees,Charges for Services,150000.0,150000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6418,Filing Fees,Charges for Services,1000.0,2500.0,1500.0,150.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6421,Administrative Fee,Charges for Services,68000.0,73000.0,5000.0,7.35,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6436,Prothonotary Fee,Charges for Services,1100000.0,1210000.0,110000.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6437,Act 79 Disability Fund,Charges for Services,8000.0,8000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6438,Writ Fees,Charges for Services,200000.0,200000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6439,Mapping & Publication,Charges for Services,18625.0,16625.0,-2000.0,-10.74,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6441,Secured Transaction,Charges for Services,11400.0,80000.0,68600.0,601.75,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6442,Real Estate Fee,Charges for Services,990000.0,955000.0,-35000.0,-3.54,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6443,Personal Property Fees,Charges for Services,75000.0,60000.0,-15000.0,-20.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6444,Other Fees,Charges for Services,23039595.21,22204161.07,-835434.14,-3.63,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6446,Weekender Fee-Prison,Charges for Services,25000.0,8000.0,-17000.0,-68.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6454,Other Support,Charges for Services,90248.0,210248.0,120000.0,132.97,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6456,Act 66 PFA Fees,Charges for Services,2100.0,3500.0,1400.0,66.67,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6461,Season Pass Collections,Charges for Services,45900.0,45900.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6462,Admission Fees,Charges for Services,155040.0,155040.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6463,Concessions,Charges for Services,9072.0,9322.0,250.0,2.76,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6464,Recreation & Education Fees,Charges for Services,122738.0,123226.0,488.0,0.4,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6465,Pavilion Fees,Charges for Services,262000.0,235000.0,-27000.0,-10.31,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6467,Excise Tax Reimbursement,Charges for Services,115000.0,115000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6469,Training Fees,Charges for Services,459000.0,130000.0,-329000.0,-71.68,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6475,Booking Center Fees,Charges for Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6476,Stipend,Charges for Services,11900.0,0.0,-11900.0,-100.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6477,Assessment Appeals,Charges for Services,4000.0,76445.0,72445.0,1811.13,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6480,Assessment Data,Charges for Services,12000.0,12500.0,500.0,4.17,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6481,Assessment Sales Data,Charges for Services,1200.0,600.0,-600.0,-50.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,group,6700,Other Revenue,Other Revenue,3190918.0,5829469.0,2638551.0,82.69,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6711,Interest,Other Revenue,1500000.0,4250000.0,2750000.0,183.33,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6713,Loan Repayment Principal,Other Revenue,145000.0,0.0,-145000.0,-100.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6721,Rent & Royalty,Other Revenue,1545268.0,1578819.0,33551.0,2.17,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,5
+2027,General Fund,revenue,account,6741,Sale Of Assets,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,account,6753,Reimbursement For Damage,Other Revenue,650.0,650.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,account,6755,Private Grants,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,account,6800,Over/Short,Revenue 68,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,account,6800,Hold,Revenue 68,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,4382588.0,4158032.0,-224556.0,-5.12,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,account,6964,Indirect Revenue,Charges to County Agencies,4382588.0,4158032.0,-224556.0,-5.12,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,revenue,total,,Grand Total,,192961057.78,197820662.68,4859604.9,2.52,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,group,7100,Personnel Services,Personnel Services,117676965.86,115244201.02,-2432764.84,-2.07,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7111,Elected Officials,Personnel Services,1255132.15,1274486.45,19354.3,1.54,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7113,Professional,Personnel Services,80486798.62,79693223.77,-793574.85,-0.99,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7115,Wages,Personnel Services,2436782.55,2363213.22,-73569.33,-3.02,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7119,Tax Collectors,Personnel Services,20520.0,20520.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7121,Fica,Personnel Services,6432819.31,5838259.03,-594560.28,-9.24,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7122,Retirement,Personnel Services,5715792.78,5104875.6,-610917.18,-10.69,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7123,Life Insurance,Personnel Services,381988.33,340384.62,-41603.71,-10.89,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7127,Unemployment Comp,Personnel Services,76468.06,70763.06,-5705.0,-7.46,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7128,Worker's Comp,Personnel Services,506448.3,447267.92,-59180.38,-11.69,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7129,Dental/Vision,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7131,Capital BlueCross,Personnel Services,19672464.96,19554648.8,-117816.16,-0.6,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7132,Dental,Personnel Services,499916.16,377818.14,-122098.02,-24.42,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7133,Vision,Personnel Services,191834.64,158740.4,-33094.24,-17.25,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7199,Payroll Contra,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,group,7200,Supplies,Supplies,3634827.08,3577771.91,-57055.17,-1.57,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7212,Forms & Documents,Supplies,15525.0,6525.0,-9000.0,-57.97,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7213,"Books, Films, & Materials",Supplies,666779.29,707684.3,40905.01,6.13,2027-Budget-Reports-General-Fund.pdf,6
+2027,General Fund,expense,account,7215,Office Supplies,Supplies,417056.92,415587.4,-1469.52,-0.35,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7216,Printing Supplies,Supplies,1600.0,1400.0,-200.0,-12.5,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7220,Ammunition,Supplies,137750.0,111382.0,-26368.0,-19.14,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7221,Food & Catering,Supplies,60424.02,55991.56,-4432.46,-7.34,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7222,Cleaning Supplies,Supplies,203688.0,187160.5,-16527.5,-8.11,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7225,Clothing,Supplies,122684.0,126340.0,3656.0,2.98,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7226,Agricultrl Supplies,Supplies,29892.0,30624.0,732.0,2.45,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7227,Other Oper Supplies,Supplies,407672.32,383974.36,-23697.96,-5.81,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7228,Other Equipment & Furniture,Supplies,345470.9,362441.0,16970.1,4.91,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7229,Uniforms,Supplies,233362.96,239871.0,6508.04,2.79,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7230,Advertising,Supplies,9250.0,4161.0,-5089.0,-55.02,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7232,Medical & Dental Supplies,Supplies,169322.0,175238.0,5916.0,3.49,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7233,Linens,Supplies,8400.0,8000.0,-400.0,-4.76,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7235,Kitchenware,Supplies,25000.0,22000.0,-3000.0,-12.0,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7241,Building & Bridge Supplies,Supplies,316380.52,359008.0,42627.48,13.47,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7244,Equip & Motor Vehicle Supplies,Supplies,242156.0,274237.0,32081.0,13.25,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7251,Other Software,Supplies,132946.4,45189.29,-87757.11,-66.01,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7252,Other Hardware,Supplies,89466.75,60957.5,-28509.25,-31.87,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,group,7300,Purchased Services,Purchased Services,46950651.71,47912416.57,961764.86,2.05,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7311,Accounting & Auditing,Purchased Services,106400.0,103600.0,-2800.0,-2.63,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7312,Management Consulting,Purchased Services,44750.0,22250.0,-22500.0,-50.28,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7314,Legal,Purchased Services,1410539.52,1369960.0,-40579.52,-2.88,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7315,Medical & Dental,Purchased Services,475707.0,396200.0,-79507.0,-16.71,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7317,Solicitor,Purchased Services,17991.0,14700.0,-3291.0,-18.29,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7318,Other Professional Services,Purchased Services,3446573.32,4699434.94,1252861.62,36.35,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7319,Advisory Council,Purchased Services,200.0,200.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7321,Telephone & Telegraph,Purchased Services,2546828.18,2348094.72,-198733.46,-7.8,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7322,Postage,Purchased Services,1224747.56,1140989.0,-83758.56,-6.84,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7323,Travel,Purchased Services,349936.89,325598.0,-24338.89,-6.96,2027-Budget-Reports-General-Fund.pdf,7
+2027,General Fund,expense,account,7324,Freight & Messenger,Purchased Services,21200.0,25712.0,4512.0,21.28,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7325,State Aided Staff Development,Purchased Services,21500.0,20500.0,-1000.0,-4.65,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7326,Advertising & Public Relations,Purchased Services,152217.94,107554.0,-44663.94,-29.34,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7328,Staff Development,Purchased Services,568351.45,516583.5,-51767.95,-9.11,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7329,Transportation,Purchased Services,387700.0,463980.0,76280.0,19.68,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7330,Clearances,Purchased Services,0.0,60000.0,60000.0,0.0,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7331,Insurance,Purchased Services,1342603.0,1450241.0,107638.0,8.02,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7332,Printing,Purchased Services,139744.9,120475.0,-19269.9,-13.79,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7333,Bonding Premium,Purchased Services,25975.0,19936.0,-6039.0,-23.25,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7334,Rent,Purchased Services,3312588.45,3403838.86,91250.41,2.75,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7335,Electric,Purchased Services,1816691.52,1673125.0,-143566.52,-7.9,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,2915002.57,2319963.65,-595038.92,-20.41,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7337,Auto/Vehicle Maint & Repair,Purchased Services,136300.84,132400.84,-3900.0,-2.86,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7338,Heat,Purchased Services,540121.53,425711.0,-114410.53,-21.18,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7339,Water & Sewage,Purchased Services,568404.0,468432.0,-99972.0,0.0,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7342,Laundry & Sanitation,Purchased Services,223620.72,242603.2,18982.48,8.49,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7343,Conference Travel,Purchased Services,33555.34,0.0,-33555.34,-100.0,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7345,Other Contractual Services,Purchased Services,13570835.12,14242162.77,671327.65,4.95,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7346,Misc Services,Purchased Services,130903.45,106100.0,-24803.45,-18.95,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7347,Refunds,Purchased Services,23500.0,23000.0,-500.0,-2.13,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7349,Subscription Software,Purchased Services,3308604.27,3383485.45,74881.18,2.26,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7351,Building Maintenance & Repair,Purchased Services,300334.52,237100.0,-63234.52,-21.05,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7352,Printing Election Materials,Purchased Services,335700.0,302200.0,-33500.0,-9.98,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7353,Payment To State,Purchased Services,5745.84,5287.0,-458.84,-7.99,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7354,Payment For Local Services,Purchased Services,116299.23,164492.0,48192.77,41.44,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7356,Commission To Tax Collectors,Purchased Services,7082.0,13831.99,6749.99,95.31,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7360,Vehicle Leases,Purchased Services,1023256.02,935501.65,-87754.37,-8.58,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7361,Program Support Payment,Purchased Services,3285224.0,3312831.0,27607.0,0.84,2027-Budget-Reports-General-Fund.pdf,8
+2027,General Fund,expense,account,7363,Debit Card Fees,Purchased Services,17136.0,14900.0,-2236.0,-13.05,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7367,Association Dues,Purchased Services,135661.53,140296.0,4634.47,3.42,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7371,Jury Pay & Expense,Purchased Services,102000.0,105000.0,3000.0,2.94,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7372,Witness Expense,Purchased Services,33000.0,33000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7373,Viewers,Purchased Services,4000.0,4000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7374,Arbitrators,Purchased Services,30000.0,30000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7375,Rep Typ Interpreter,Purchased Services,413600.0,415650.0,2050.0,0.5,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7376,Constable Costs,Purchased Services,311600.0,310000.0,-1600.0,-0.51,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7377,Sheriff Constables,Purchased Services,600000.0,600000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7381,Headstones,Purchased Services,9700.0,3200.0,-6500.0,-67.01,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7382,Burials,Purchased Services,45823.0,35900.0,-9923.0,-21.66,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7383,Flags & Markers,Purchased Services,64000.0,64000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7384,Maintenance Of Graves,Purchased Services,10000.0,10000.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7387,Wellness,Purchased Services,45000.0,42500.0,-2500.0,-5.56,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7395,Tuition Program,Purchased Services,24000.0,32500.0,8500.0,35.42,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7399,Other Services,Purchased Services,1168396.0,1473396.0,305000.0,26.1,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,group,7400,Special Services,Special Services,16980.0,16980.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7421,Rehabilitation,Special Services,16980.0,16980.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,group,7500,Capital Expenditures,Capital Expenditures,599050.0,746898.0,147848.0,24.68,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7515,Land Improvements,Capital Expenditures,0.0,73500.0,73500.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7521,Buildings,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7522,Building Improvements,Capital Expenditures,503500.0,452898.0,-50602.0,-10.05,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7527,Law Enforcement Equipment,Capital Expenditures,25000.0,21000.0,-4000.0,-16.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7531,Furniture & Fixtures,Capital Expenditures,0.0,4500.0,4500.0,0.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7532,Machnry & Equipment,Capital Expenditures,1200.0,140000.0,138800.0,11566.67,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7534,Computer Software,Capital Expenditures,44350.0,55000.0,10650.0,24.01,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7536,Computer Hardware,Capital Expenditures,25000.0,0.0,-25000.0,-100.0,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,group,7900,Charges from County Agents,Charges from County Agents,33067425.86,37762602.6,4695176.74,14.2,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7951,Interest Expense,Charges from County Agents,4740277.86,7258185.56,2517907.7,53.12,2027-Budget-Reports-General-Fund.pdf,9
+2027,General Fund,expense,account,7952,Bank Charges,Charges from County Agents,233950.0,216243.0,-17707.0,-7.57,2027-Budget-Reports-General-Fund.pdf,10
+2027,General Fund,expense,account,7953,Bond Redemption,Charges from County Agents,10800000.0,11990000.0,1190000.0,11.02,2027-Budget-Reports-General-Fund.pdf,10
+2027,General Fund,expense,account,7965,Transfers To Other Funds,Charges from County Agents,17293198.0,18298174.04,1004976.04,5.81,2027-Budget-Reports-General-Fund.pdf,10
+2027,General Fund,expense,total,,Grand Total,,201945900.51,205260870.1,3314969.58,1.64,2027-Budget-Reports-General-Fund.pdf,10
+2027,Fund B,revenue,department,A1300,Engineer's Office,,1701000.0,2502350.0,801350.0,47.11,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,total,,Grand Total,,1701000.0,2502350.0,801350.0,47.11,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,expense,department,A1300,Engineer's Office,,1786850.0,2502350.0,715500.0,40.04,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,expense,total,,Grand Total,,1786850.0,2502350.0,715500.0,40.04,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,group,6300,Intergovernmental,Intergovernmental,1700000.0,1850000.0,150000.0,8.82,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,account,6311,Federal Grants,Intergovernmental,0.0,220000.0,220000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,account,6321,State Grants,Intergovernmental,1700000.0,1630000.0,-70000.0,-4.12,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,group,6700,Other Revenue,Other Revenue,1000.0,1000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,account,6711,Interest,Other Revenue,1000.0,1000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,account,6753,Reimbursement For Damage,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,0.0,651350.0,651350.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,0.0,651350.0,651350.0,0.0,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,revenue,total,,Grand Total,,1701000.0,2502350.0,801350.0,47.11,2027-Budget-Reports-Other-Funds.pdf,1
+2027,Fund B,expense,group,7200,Supplies,Supplies,37850.0,47250.0,9400.0,24.83,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7215,Office Supplies,Supplies,50.0,50.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7222,Cleaning Supplies,Supplies,0.0,3500.0,3500.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7226,Agricultrl Supplies,Supplies,600.0,600.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7228,Other Equipment & Furniture,Supplies,3200.0,2100.0,-1100.0,-34.38,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7241,Building & Bridge Supplies,Supplies,24000.0,29000.0,5000.0,20.83,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7244,Equip & Motor Vehicle Supplies,Supplies,10000.0,12000.0,2000.0,20.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,group,7300,Purchased Services,Purchased Services,576000.0,740100.0,164100.0,28.49,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7313,Engineer & Architect,Purchased Services,80000.0,80000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7314,Legal,Purchased Services,2000.0,2000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7318,Other Professional Services,Purchased Services,25000.0,25000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7323,Travel,Purchased Services,200.0,200.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7326,Advertising & Public Relations,Purchased Services,3000.0,3000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7334,Rent,Purchased Services,4000.0,4000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7335,Electric,Purchased Services,1600.0,1000.0,-600.0,-37.5,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,1200.0,6200.0,5000.0,416.67,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7337,Auto/Vehicle Maint & Repair,Purchased Services,4000.0,7700.0,3700.0,92.5,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7345,Other Contractual Services,Purchased Services,275000.0,275000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7351,Building Maintenance & Repair,Purchased Services,180000.0,180000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7399,Other Services,Purchased Services,0.0,156000.0,156000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,group,7500,Capital Expenditures,Capital Expenditures,1173000.0,1715000.0,542000.0,46.21,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7523,Bridge & Road Improvements,Capital Expenditures,1120000.0,1715000.0,595000.0,53.13,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7532,Machnry & Equipment,Capital Expenditures,53000.0,0.0,-53000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,account,7533,Vehicles,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund B,expense,total,,Grand Total,,1786850.0,2502350.0,715500.0,40.04,2027-Budget-Reports-Other-Funds.pdf,2
+2027,Fund E,revenue,department,D1700,Drug & Alcohol,,7791419.0,8115718.0,324299.0,4.16,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,total,,Grand Total,,7791419.0,8115718.0,324299.0,4.16,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,expense,department,D1700,Drug & Alcohol,,7791418.98,8115718.0,324299.02,4.16,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,expense,total,,Grand Total,,7791418.98,8115718.0,324299.02,4.16,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,group,6300,Intergovernmental,Intergovernmental,7000786.0,7316528.0,315742.0,4.51,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6311,Federal Grants,Intergovernmental,4048451.0,4326043.0,277592.0,6.86,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6321,State Grants,Intergovernmental,2952335.0,2990485.0,38150.0,1.29,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,group,6400,Charges for Services,Charges for Services,561835.0,684838.0,123003.0,21.89,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6471,Act 198 Revenue,Charges for Services,192178.0,212408.0,20230.0,10.53,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6472,Title 42 Revenue,Charges for Services,300.0,0.0,-300.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6473,Health Choice Revenues,Charges for Services,369357.0,472430.0,103073.0,27.91,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,group,6700,Other Revenue,Other Revenue,39798.0,6050.0,-33748.0,-84.8,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6711,Interest,Other Revenue,18796.0,6050.0,-12746.0,-67.81,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6751,Contributions,Other Revenue,21002.0,0.0,-21002.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,189000.0,108302.0,-80698.0,-42.7,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,160000.0,108302.0,-51698.0,-32.31,2027-Budget-Reports-Other-Funds.pdf,3
+2027,Fund E,revenue,account,6967,HSDF,Charges to County Agencies,29000.0,0.0,-29000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,revenue,total,,Grand Total,,7791419.0,8115718.0,324299.0,4.16,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,group,7100,Personnel Services,Personnel Services,925872.68,685537.88,-240334.8,-25.96,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7113,Professional,Personnel Services,581587.49,423234.47,-158353.02,-27.23,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7115,Wages,Personnel Services,57657.61,59643.45,1985.84,3.44,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7121,Fica,Personnel Services,48902.25,36940.16,-11962.09,-24.46,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7122,Retirement,Personnel Services,47806.49,30896.12,-16910.37,-35.37,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7123,Life Insurance,Personnel Services,2691.58,1946.88,-744.7,-27.67,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7127,Unemployment Comp,Personnel Services,720.0,481.47,-238.53,-33.13,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7128,Worker's Comp,Personnel Services,7402.46,5591.73,-1810.73,-24.46,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7131,Capital BlueCross,Personnel Services,173020.8,122544.8,-50476.0,-29.17,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7132,Dental,Personnel Services,4396.8,3077.76,-1319.04,-30.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7133,Vision,Personnel Services,1687.2,1181.04,-506.16,-30.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,group,7200,Supplies,Supplies,11760.0,11160.0,-600.0,-5.1,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7215,Office Supplies,Supplies,6000.0,6000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7221,Food & Catering,Supplies,600.0,0.0,-600.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7222,Cleaning Supplies,Supplies,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7251,Other Software,Supplies,5160.0,5160.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,group,7300,Purchased Services,Purchased Services,3408192.0,1995482.12,-1412709.88,-41.45,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7312,Management Consulting,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7318,Other Professional Services,Purchased Services,3334782.0,1929222.12,-1405559.88,-42.15,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7321,Telephone & Telegraph,Purchased Services,3785.0,3785.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7322,Postage,Purchased Services,200.0,180.0,-20.0,-10.0,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7323,Travel,Purchased Services,7320.0,3200.0,-4120.0,-56.28,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7328,Staff,Purchased Services,2090.0,1690.0,-400.0,-19.14,2027-Budget-Reports-Other-Funds.pdf,4
+2027,Fund E,expense,account,7331,Insurance,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7332,Printing,Purchased Services,4000.0,4000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7334,Rent,Purchased Services,7200.0,3720.0,-3480.0,-48.33,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,40000.0,40800.0,800.0,2.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7345,Other Contractual Services,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7346,Misc Services,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7349,Subscription Software,Purchased Services,110.0,115.0,5.0,4.55,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7367,Association Dues,Purchased Services,8525.0,8650.0,125.0,1.47,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7388,Employee,Purchased Services,180.0,120.0,-60.0,-33.33,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,group,7400,Special Services,Special Services,3266802.3,5244746.0,1977943.7,60.55,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7421,Rehabilitation,Special Services,3266802.3,5244746.0,1977943.7,60.55,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,group,7900,Charges from County Agents,Charges from County Agents,178792.0,178792.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,account,7964,Indirect Expense,Charges from County Agents,178792.0,178792.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund E,expense,total,,Grand Total,,7791418.98,8115718.0,324299.02,4.16,2027-Budget-Reports-Other-Funds.pdf,5
+2027,Fund EI,revenue,department,D2100,Early Intervention,,8412963.0,9441202.0,1028239.0,12.22,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,total,,Grand Total,,8412963.0,9441202.0,1028239.0,12.22,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,expense,department,D2100,Early Intervention,,8943516.39,9441202.0,497685.61,5.56,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,expense,total,,Grand Total,,8943516.39,9441202.0,497685.61,5.56,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,group,6300,Intergovernmental,Intergovernmental,7919363.0,8953202.0,1033839.0,13.05,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,account,6311,Federal Grants,Intergovernmental,779329.0,898972.0,119643.0,15.35,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,account,6321,State Grants,Intergovernmental,5240034.0,6354230.0,1114196.0,21.26,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,account,6327,Medical Assistance,Intergovernmental,1900000.0,1700000.0,-200000.0,-10.53,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,group,6400,Charges for Services,Charges for Services,13600.0,13000.0,-600.0,-4.41,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,account,6444,Other Fees,Charges for Services,13600.0,13000.0,-600.0,-4.41,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,480000.0,475000.0,-5000.0,-1.04,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,480000.0,475000.0,-5000.0,-1.04,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,revenue,total,,Grand Total,,8412963.0,9441202.0,1028239.0,12.22,2027-Budget-Reports-Other-Funds.pdf,6
+2027,Fund EI,expense,group,7100,Personnel Services,Personnel Services,3192073.89,3172771.52,-19302.37,-0.6,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7113,Professional,Personnel Services,2166243.31,2176114.82,9871.51,0.46,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7115,Wages,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7121,Fica,Personnel Services,165717.62,166472.78,755.16,0.46,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7122,Retirement,Personnel Services,178065.2,158856.38,-19208.82,-10.79,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7123,Life Insurance,Personnel Services,10025.38,10010.13,-15.25,-0.15,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7127,Unemployment Comp,Personnel Services,2160.0,2100.0,-60.0,-2.78,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7128,Worker's Comp,Personnel Services,25085.1,25199.41,114.31,0.46,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7131,Capital BlueCross,Personnel Services,622874.88,612724.0,-10150.88,-1.63,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7132,Dental,Personnel Services,15828.48,15388.8,-439.68,-2.78,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7133,Vision,Personnel Services,6073.92,5905.2,-168.72,-2.78,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,group,7200,Supplies,Supplies,13970.0,36000.0,22030.0,157.7,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7213,"Books, Films, & Materials",Supplies,1200.0,0.0,-1200.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7215,Office Supplies,Supplies,4500.0,8000.0,3500.0,77.78,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7221,Food & Catering,Supplies,1550.0,800.0,-750.0,-48.39,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7222,Cleaning Supplies,Supplies,220.0,400.0,180.0,81.82,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7227,Other Oper Supplies,Supplies,0.0,11000.0,11000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7228,Other Equipment & Furniture,Supplies,2000.0,0.0,-2000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7251,Other Software,Supplies,4000.0,10800.0,6800.0,170.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7252,Other Hardware,Supplies,500.0,5000.0,4500.0,900.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,group,7300,Purchased Services,Purchased Services,549495.0,521665.0,-27830.0,-5.06,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7318,Other Professional Services,Purchased Services,60000.0,66000.0,6000.0,10.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7321,Telephone & Telegraph,Purchased Services,0.0,30000.0,30000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7322,Postage,Purchased Services,21200.0,18000.0,-3200.0,-15.09,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7323,Travel,Purchased Services,21950.0,14600.0,-7350.0,-33.49,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7326,Advertising & Public Relations,Purchased Services,200.0,200.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,7
+2027,Fund EI,expense,account,7328,Staff Development,Purchased Services,950.0,8000.0,7050.0,742.11,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7331,Insurance,Purchased Services,0.0,31000.0,31000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7332,Printing,Purchased Services,1600.0,1400.0,-200.0,-12.5,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7334,Rent,Purchased Services,354985.0,288965.0,-66020.0,-18.6,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,100.0,400.0,300.0,300.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7345,Other Contractual Services,Purchased Services,23710.0,20500.0,-3210.0,-13.54,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7346,Misc Services,Purchased Services,2000.0,2000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7349,Subscription Software,Purchased Services,0.0,24000.0,24000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7386,Boarding Fees,Purchased Services,4400.0,1600.0,-2800.0,-63.64,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7399,Other Services,Purchased Services,12000.0,15000.0,3000.0,25.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7638,"Equipment - Telecommunications, Cellular, Accessories",Expense 76,42000.0,0.0,-42000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7693,Rent - Copiers,Expense 76,4400.0,0.0,-4400.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,group,7400,Special Services,Special Services,4969877.5,5486509.48,516631.98,10.4,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7401,MASTRR Claims,Special Services,4969877.5,5486509.48,516631.98,10.4,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,group,7500,Capital Expenditures,Capital Expenditures,37500.0,44256.0,6756.0,18.02,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7534,Computer Software,Capital Expenditures,37500.0,44256.0,6756.0,18.02,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,group,7900,Charges from County Agents,Charges from County Agents,180600.0,180000.0,-600.0,-0.33,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,account,7964,Indirect Expense,Charges from County Agents,180600.0,180000.0,-600.0,-0.33,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund EI,expense,total,,Grand Total,,8943516.39,9441202.0,497685.61,5.56,2027-Budget-Reports-Other-Funds.pdf,8
+2027,Fund F,revenue,department,B1118,Domestic Relations,,10306006.9,10258234.18,-47772.72,-0.46,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,total,,Grand Total,,10306006.9,10258234.18,-47772.72,-0.46,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,expense,department,B1118,Domestic Relations,,10306006.92,10077011.79,-228995.13,-2.22,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,expense,department,B1711,Sheriff's Office,,0.0,181222.38,181222.38,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,expense,total,,Grand Total,,10306006.92,10258234.18,-47772.74,-0.46,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,group,6300,Intergovernmental,Intergovernmental,7204011.64,8016234.18,812222.54,11.27,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6312,Incentive Payment,Intergovernmental,1555886.83,3791755.2,2235868.37,143.7,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6313,Federal Direct,Intergovernmental,5648124.81,4224478.98,-1423645.83,-25.21,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6315,Title XIX Incentive,Intergovernmental,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,group,6400,Charges for Services,Charges for Services,12000.0,12000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6444,Other Fees,Charges for Services,7500.0,7500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6445,Blood Test Fees,Charges for Services,4500.0,4500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6448,EFT Support/Fees,Charges for Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6453,Dependent Support,Charges for Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,group,6700,Other Revenue,Other Revenue,700000.0,700000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,9
+2027,Fund F,revenue,account,6711,Interest,Other Revenue,700000.0,700000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,2389995.26,1530000.0,-859995.26,-35.98,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,2389995.26,1530000.0,-859995.26,-35.98,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,revenue,total,,Grand Total,,10306006.9,10258234.18,-47772.72,-0.46,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,group,7100,Personnel Services,Personnel Services,8331535.92,8255348.93,-76186.99,-0.91,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7113,Professional,Personnel Services,5905201.44,5882954.9,-22246.54,-0.38,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7115,Wages,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7121,Fica,Personnel Services,451747.91,441592.51,-10155.4,-2.25,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7122,Retirement,Personnel Services,485407.56,420702.46,-64705.1,-13.33,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7123,Life Insurance,Personnel Services,27329.28,26553.28,-776.0,-2.84,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7127,Unemployment Comp,Personnel Services,4800.0,4680.0,-120.0,-2.5,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7128,Worker's Comp,Personnel Services,24211.33,65911.38,41700.05,172.23,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7131,Capital BlueCross,Personnel Services,1384166.4,1365499.2,-18667.2,-1.35,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7132,Dental,Personnel Services,35174.4,34295.04,-879.36,-2.5,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7133,Vision,Personnel Services,13497.6,13160.16,-337.44,-2.5,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,group,7200,Supplies,Supplies,183246.0,240700.0,57454.0,31.35,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7213,"Books, Films, & Materials",Supplies,5246.0,5700.0,454.0,8.65,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7215,Office Supplies,Supplies,60000.0,60000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7228,Other Equipment & Furniture,Supplies,100000.0,100000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7230,Advertising,Supplies,0.0,30000.0,30000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7251,Other Software,Supplies,1000.0,5000.0,4000.0,400.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7252,Other Hardware,Supplies,17000.0,40000.0,23000.0,135.29,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,group,7300,Purchased Services,Purchased Services,540225.0,501457.25,-38767.75,-7.18,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7314,Legal,Purchased Services,1500.0,0.0,-1500.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,10
+2027,Fund F,expense,account,7316,Hospital Services,Purchased Services,14400.0,14400.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7318,Other Professional Services,Purchased Services,222560.0,73860.0,-148700.0,-66.81,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7321,Telephone & Telegraph,Purchased Services,36800.0,36800.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7322,Postage,Purchased Services,75000.0,81000.0,6000.0,8.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7323,Travel,Purchased Services,50550.0,50550.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7324,Freight & Messenger,Purchased Services,300.0,300.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7326,Advertising & Public Relations,Purchased Services,3000.0,3000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7328,Staff Development,Purchased Services,20705.0,76705.0,56000.0,270.47,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7331,Insurance,Purchased Services,66800.0,88200.0,21400.0,32.04,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7332,Printing,Purchased Services,3000.0,3000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7334,Rent,Purchased Services,18880.0,18880.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,2500.0,2500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7343,Conference Travel,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7349,Subscription Software,Purchased Services,5000.0,13400.0,8400.0,168.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7360,Vehicle Leases,Purchased Services,15200.0,34832.25,19632.25,129.16,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7367,Association Dues,Purchased Services,1030.0,1030.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7395,Tuition Program,Purchased Services,3000.0,3000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,group,7500,Capital Expenditures,Capital Expenditures,461500.0,456500.0,-5000.0,-1.08,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7522,Building Improvements,Capital Expenditures,400000.0,400000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7531,Furniture & Fixtures,Capital Expenditures,50000.0,50000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7532,Machnry & Equipment,Capital Expenditures,5000.0,0.0,-5000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7534,Computer Software,Capital Expenditures,6500.0,6500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7536,Computer Hardware,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,group,7900,Charges from County Agents,Charges from County Agents,789500.0,804228.0,14728.0,1.87,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7952,Bank Charges,Charges from County Agents,2200.0,2200.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,account,7964,Indirect Expense,Charges from County Agents,787300.0,802028.0,14728.0,1.87,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund F,expense,total,,Grand Total,,10306006.92,10258234.18,-47772.74,-0.46,2027-Budget-Reports-Other-Funds.pdf,11
+2027,Fund G,revenue,department,D1600,Office of Aging,,13166011.0,12043601.0,-1122410.0,-8.53,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,total,,Grand Total,,13166011.0,12043601.0,-1122410.0,-8.53,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,expense,department,D1600,Office of Aging,,13166010.63,12043601.0,-1122409.63,-8.53,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,expense,total,,Grand Total,,13166010.63,12043601.0,-1122409.63,-8.53,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,group,6300,Intergovernmental,Intergovernmental,11920541.0,10845320.0,-1075221.0,-9.02,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6311,Federal Grants,Intergovernmental,410809.0,1588107.0,1177298.0,286.58,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6321,State Grants,Intergovernmental,9479733.0,7788661.0,-1691072.0,-17.84,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6323,State Direct,Intergovernmental,2029999.0,1468552.0,-561447.0,-27.66,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,group,6400,Charges for Services,Charges for Services,65544.0,70350.0,4806.0,7.33,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6444,Other Fees,Charges for Services,65544.0,70350.0,4806.0,7.33,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,group,6700,Other Revenue,Other Revenue,137798.0,142253.0,4455.0,3.23,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6751,Contributions,Other Revenue,137798.0,142253.0,4455.0,3.23,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,1042128.0,985678.0,-56450.0,-5.42,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6964,Indirect Revenue,Charges to County Agencies,877128.0,820678.0,-56450.0,-6.44,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,165000.0,165000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,revenue,total,,Grand Total,,13166011.0,12043601.0,-1122410.0,-8.53,2027-Budget-Reports-Other-Funds.pdf,12
+2027,Fund G,expense,group,7100,Personnel Services,Personnel Services,6482281.99,5972743.72,-509538.27,-7.86,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7113,Professional,Personnel Services,4121271.22,3916640.97,-204630.25,-4.97,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7115,Wages,Personnel Services,324437.8,215296.52,-109141.28,-33.64,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7121,Fica,Personnel Services,340096.75,308201.86,-31894.89,-9.38,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7122,Retirement,Personnel Services,365437.29,286543.22,-78894.07,-21.59,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7123,Life Insurance,Personnel Services,20574.74,17542.04,-3032.7,-14.74,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7127,Unemployment Comp,Personnel Services,5249.29,4403.81,-845.48,-16.11,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7128,Worker's Comp,Personnel Services,51481.3,46653.3,-4828.0,-9.38,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7131,Capital BlueCross,Personnel Services,1211145.6,1137916.0,-73229.6,-6.05,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7132,Dental,Personnel Services,30777.6,28579.2,-2198.4,-7.14,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7133,Vision,Personnel Services,11810.4,10966.8,-843.6,-7.14,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,group,7200,Supplies,Supplies,196400.0,224472.0,28072.0,14.29,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7213,"Books, Films, & Materials",Supplies,300.0,95.0,-205.0,-68.33,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7215,Office Supplies,Supplies,20300.0,13200.0,-7100.0,-34.98,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7221,Food & Catering,Supplies,21600.0,20023.0,-1577.0,-7.3,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7227,Other Oper Supplies,Supplies,20300.0,3750.0,-16550.0,-81.53,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7228,Other Equipment & Furniture,Supplies,500.0,200.0,-300.0,-60.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7230,Advertising,Supplies,0.0,2500.0,2500.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7231,Drugs & Medicine,Supplies,2500.0,0.0,-2500.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7232,Medical & Dental Supplies,Supplies,130000.0,136000.0,6000.0,4.62,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7235,Kitchenware,Supplies,200.0,0.0,-200.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7244,Equip & Motor Vehicle Supplies,Supplies,700.0,704.0,4.0,0.57,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7251,Other Software,Supplies,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7252,Other Hardware,Supplies,0.0,48000.0,48000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,group,7300,Purchased Services,Purchased Services,3232527.0,2825359.0,-407168.0,-12.6,2027-Budget-Reports-Other-Funds.pdf,13
+2027,Fund G,expense,account,7314,Legal,Purchased Services,162000.0,68265.0,-93735.0,-57.86,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7318,Other Professional Services,Purchased Services,16000.0,25000.0,9000.0,56.25,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7319,Advisory Council,Purchased Services,1800.0,500.0,-1300.0,-72.22,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7321,Telephone & Telegraph,Purchased Services,77156.0,60592.0,-16564.0,-21.47,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7322,Postage,Purchased Services,12000.0,9502.5,-2497.5,-20.81,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7323,Travel,Purchased Services,110040.0,65490.0,-44550.0,-40.49,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7326,Advertising & Public Relations,Purchased Services,37950.0,19850.0,-18100.0,-47.69,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7328,Staff Development,Purchased Services,17550.0,10200.0,-7350.0,-41.88,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7329,Transportation,Purchased Services,175000.0,168000.0,-7000.0,-4.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7330,Clearances,Purchased Services,0.0,260.0,260.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7331,Insurance,Purchased Services,60350.0,66823.0,6473.0,10.73,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7332,Printing,Purchased Services,2100.0,2100.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7334,Rent,Purchased Services,8400.0,7560.0,-840.0,-10.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7337,Auto/Vehicle Maint & Repair,Purchased Services,0.0,384.0,384.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7345,Other Contractual Services,Purchased Services,2456881.0,2194094.0,-262787.0,-10.7,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7346,Misc Services,Purchased Services,24560.0,17780.0,-6780.0,-27.61,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7349,Subscription Software,Purchased Services,41831.0,79407.5,37576.5,89.83,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7353,Payment To State,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7358,Provider Travel,Purchased Services,2940.0,3890.0,950.0,32.31,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7360,Vehicle Leases,Purchased Services,7208.0,7200.0,-8.0,-0.11,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7367,Association Dues,Purchased Services,18760.0,18460.0,-300.0,-1.6,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7375,Rep Typ Interpreter,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7388,Employee,Purchased Services,1.0,1.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,group,7400,Special Services,Special Services,2337673.64,2200348.28,-137325.36,-5.87,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7434,Recreation & Education,Special Services,47118.0,53868.0,6750.0,14.33,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7438,Home Delivered Meals,Special Services,962000.0,1155000.0,193000.0,20.06,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7443,Homemaker,Special Services,1249555.64,986480.28,-263075.36,-21.05,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7447,Outreach,Special Services,79000.0,5000.0,-74000.0,-93.67,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,group,7500,Capital Expenditures,Capital Expenditures,40000.0,0.0,-40000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7531,Furniture & Fixtures,Capital Expenditures,40000.0,0.0,-40000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7534,Computer Software,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,14
+2027,Fund G,expense,account,7536,Computer Hardware,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,15
+2027,Fund G,expense,group,7900,Charges from County Agents,Charges from County Agents,877128.0,820678.0,-56450.0,-6.44,2027-Budget-Reports-Other-Funds.pdf,15
+2027,Fund G,expense,account,7964,Indirect Expense,Charges from County Agents,877128.0,820678.0,-56450.0,-6.44,2027-Budget-Reports-Other-Funds.pdf,15
+2027,Fund G,expense,total,,Grand Total,,13166010.63,12043601.0,-1122409.63,-8.53,2027-Budget-Reports-Other-Funds.pdf,15
+2027,Fund H,revenue,department,D1800,Behavioral Health,,24841510.0,25171154.0,329644.0,1.33,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,department,D2400,HUD (Housing & Urban Development),,398252.0,780000.0,381748.0,95.86,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,total,,Grand Total,,25239762.0,25951154.0,711392.0,2.82,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,expense,department,A3100,Facilities Management,,138040.0,134530.24,-3509.76,-2.54,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,expense,department,D1800,Behavioral Health,,24703469.54,25036623.76,333154.22,1.35,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,expense,department,D2400,HUD (Housing & Urban Development),,398252.0,780000.0,381748.0,95.86,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,expense,total,,Grand Total,,25239761.54,25951154.0,711392.46,2.82,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,group,6300,Intergovernmental,Intergovernmental,19365165.0,21294954.0,1929789.0,9.97,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6311,Federal Grants,Intergovernmental,1570800.0,2131098.0,560298.0,35.67,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6314,Title Xx,Intergovernmental,179086.0,179086.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6321,State Grants,Intergovernmental,17426779.0,18721770.0,1294991.0,7.43,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6327,Medical Assistance,Intergovernmental,188500.0,263000.0,74500.0,39.52,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,group,6400,Charges for Services,Charges for Services,5284597.0,4016200.0,-1268397.0,-24.0,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6444,Other Fees,Charges for Services,288700.0,1509000.0,1220300.0,422.69,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6454,Other Support,Charges for Services,3000.0,3000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6463,Concessions,Charges for Services,200.0,200.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,16
+2027,Fund H,revenue,account,6473,Health Choice Revenues,Charges for Services,4916425.0,2314000.0,-2602425.0,-52.93,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,account,6479,Grant Match,Charges for Services,76272.0,190000.0,113728.0,149.11,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,group,6700,Other Revenue,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,account,6751,Contributions,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,590000.0,640000.0,50000.0,8.47,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,590000.0,640000.0,50000.0,8.47,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,revenue,total,,Grand Total,,25239762.0,25951154.0,711392.0,2.82,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,group,7100,Personnel Services,Personnel Services,8367178.77,8346230.71,-20948.06,-0.25,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7113,Professional,Personnel Services,5578860.57,5661010.69,82150.12,1.47,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7115,Wages,Personnel Services,93466.77,59641.42,-33825.35,-36.19,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7121,Fica,Personnel Services,433933.04,425585.73,-8347.31,-1.92,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7122,Retirement,Personnel Services,461797.26,401760.66,-60036.6,-13.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7123,Life Insurance,Personnel Services,25999.97,25316.43,-683.54,-2.63,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7127,Unemployment Comp,Personnel Services,5940.0,5702.58,-237.42,-4.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7128,Worker's Comp,Personnel Services,65685.56,64422.0,-1263.56,-1.92,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7131,Capital BlueCross,Personnel Services,1643697.6,1645601.6,1904.0,0.12,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7132,Dental,Personnel Services,41769.6,41329.92,-439.68,-1.05,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7133,Vision,Personnel Services,16028.4,15859.68,-168.72,-1.05,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,group,7200,Supplies,Supplies,128860.0,107910.0,-20950.0,-16.26,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7213,"Books, Films, & Materials",Supplies,550.0,0.0,-550.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7215,Office Supplies,Supplies,28050.0,29700.0,1650.0,5.88,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7221,Food & Catering,Supplies,1500.0,1200.0,-300.0,-20.0,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7222,Cleaning Supplies,Supplies,5100.0,4600.0,-500.0,-9.8,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7227,Other Oper Supplies,Supplies,700.0,11600.0,10900.0,1557.14,2027-Budget-Reports-Other-Funds.pdf,17
+2027,Fund H,expense,account,7228,Other Equipment & Furniture,Supplies,2600.0,22000.0,19400.0,746.15,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7229,Uniforms,Supplies,4000.0,4000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7230,Advertising,Supplies,0.0,7700.0,7700.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7232,Medical & Dental Supplies,Supplies,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7241,Building & Bridge Supplies,Supplies,9160.0,7910.0,-1250.0,-13.65,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7244,Equip & Motor Vehicle Supplies,Supplies,1800.0,2000.0,200.0,11.11,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7251,Other Software,Supplies,50400.0,9300.0,-41100.0,-81.55,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7252,Other Hardware,Supplies,25000.0,7900.0,-17100.0,-68.4,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,group,7300,Purchased Services,Purchased Services,1739894.0,2702434.4,962540.4,55.32,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7314,Legal,Purchased Services,80000.0,0.0,-80000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7321,Telephone & Telegraph,Purchased Services,78800.0,94800.0,16000.0,20.3,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7322,Postage,Purchased Services,20450.0,17200.0,-3250.0,-15.89,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7323,Travel,Purchased Services,106000.0,123500.0,17500.0,16.51,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7326,Advertising & Public Relations,Purchased Services,1100.0,700.0,-400.0,-36.36,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7327,Independent Monitoring,Purchased Services,2000.0,0.0,-2000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7328,Staff Development,Purchased Services,18300.0,50800.0,32500.0,177.6,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7331,Insurance,Purchased Services,0.0,202000.0,202000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7332,Printing,Purchased Services,1000.0,500.0,-500.0,-50.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7334,Rent,Purchased Services,901604.0,1509640.0,608036.0,67.44,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7335,Electric,Purchased Services,30000.0,31000.0,1000.0,3.33,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,7800.0,12996.0,5196.0,66.62,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7338,Heat,Purchased Services,8600.0,9000.0,400.0,4.65,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7339,Water & Sewage,Purchased Services,3000.0,3400.0,400.0,13.33,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7341,Administrative Cost,Purchased Services,8248.0,40000.0,31752.0,384.97,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7342,Laundry & Sanitation,Purchased Services,11000.0,4044.6,-6955.4,-63.23,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7345,Other Contractual Services,Purchased Services,164476.0,177334.64,12858.64,7.82,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7346,Misc Services,Purchased Services,49836.0,92900.0,43064.0,86.41,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7347,Refunds,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7349,Subscription Software,Purchased Services,0.0,109000.0,109000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7351,Building Maintenance &,Purchased Services,29800.0,30005.0,205.0,0.69,2027-Budget-Reports-Other-Funds.pdf,18
+2027,Fund H,expense,account,7353,Payment To State,Purchased Services,120.0,120.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7354,Payment For Local Services,Purchased Services,120.0,120.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7357,Security Deposits,Purchased Services,8000.0,18000.0,10000.0,125.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7360,Vehicle Leases,Purchased Services,0.0,10274.16,10274.16,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7367,Association Dues,Purchased Services,26700.0,15100.0,-11600.0,-43.45,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7386,Boarding Fees,Purchased Services,112000.0,100000.0,-12000.0,-10.71,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7388,Employee,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7399,Other Services,Purchased Services,50000.0,50000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7638,"Equipment - Telecommunications, Cellular, Accessories",Expense 76,3500.0,0.0,-3500.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7674,"Supplies - Signs, Sign Materials, Sign Making Accessories",Expense 76,3100.0,0.0,-3100.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7689,Printing - Envelopes,Expense 76,4500.0,0.0,-4500.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7693,Rent - Copiers,Expense 76,5300.0,0.0,-5300.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7694,Services - Shredding,Expense 76,4540.0,0.0,-4540.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,group,7400,Special Services,Special Services,14496828.77,14217578.89,-279249.88,-1.93,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7401,MASTRR Claims,Special Services,10847828.77,11333578.89,485750.12,4.48,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7446,Legal Hearing,Special Services,200000.0,300000.0,100000.0,50.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7451,Transportation (N),Special Services,2000.0,0.0,-2000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7470,MH/MR Base Funded Svcs-Non- SSR,Special Services,3447000.0,2584000.0,-863000.0,-25.04,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,group,7500,Capital Expenditures,Capital Expenditures,112000.0,131000.0,19000.0,16.96,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7522,Building Improvements,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7531,Furniture & Fixtures,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7534,Computer Software,Capital Expenditures,112000.0,131000.0,19000.0,16.96,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7536,Computer Hardware,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,group,7900,Charges from County Agents,Charges from County Agents,395000.0,446000.0,51000.0,12.91,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,account,7964,Indirect Expense,Charges from County Agents,395000.0,446000.0,51000.0,12.91,2027-Budget-Reports-Other-Funds.pdf,19
+2027,Fund H,expense,total,,Grand Total,,25239761.54,25951154.0,711392.46,2.82,2027-Budget-Reports-Other-Funds.pdf,20
+2027,Fund R,revenue,department,D1900,Developmental Services,,10510722.0,10378000.0,-132722.0,-1.26,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,total,,Grand Total,,10510722.0,10378000.0,-132722.0,-1.26,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,expense,department,D1900,Developmental Services,,10510721.7,10378000.0,-132721.7,-1.26,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,expense,total,,Grand Total,,10510721.7,10378000.0,-132721.7,-1.26,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,group,6300,Intergovernmental,Intergovernmental,10438522.0,10237000.0,-201522.0,-1.93,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,account,6311,Federal Grants,Intergovernmental,1000000.0,1580566.0,580566.0,58.06,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,account,6314,Title Xx,Intergovernmental,153522.0,116434.0,-37088.0,-24.16,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,account,6321,State Grants,Intergovernmental,5285000.0,5540000.0,255000.0,4.82,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,account,6327,Medical Assistance,Intergovernmental,4000000.0,3000000.0,-1000000.0,-25.0,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,group,6400,Charges for Services,Charges for Services,72200.0,141000.0,68800.0,95.29,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,account,6444,Other Fees,Charges for Services,72200.0,141000.0,68800.0,95.29,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,revenue,total,,Grand Total,,10510722.0,10378000.0,-132722.0,-1.26,2027-Budget-Reports-Other-Funds.pdf,21
+2027,Fund R,expense,group,7100,Personnel Services,Personnel Services,3977895.44,4129178.64,151283.2,3.8,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7113,Professional,Personnel Services,2613886.66,2741002.03,127115.37,4.86,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7115,Wages,Personnel Services,69287.3,53063.39,-16223.91,-23.42,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7121,Fica,Personnel Services,205262.81,213746.0,8483.19,4.13,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7122,Retirement,Personnel Services,219279.62,203966.78,-15312.84,-6.98,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7123,Life Insurance,Personnel Services,12345.81,12608.61,262.8,2.13,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7127,Unemployment Comp,Personnel Services,2880.0,2926.15,46.15,1.6,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7128,Worker's Comp,Personnel Services,31071.16,32355.28,1284.12,4.13,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7131,Capital BlueCross,Personnel Services,795895.68,840307.2,44411.52,5.58,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7132,Dental,Personnel Services,20225.28,21104.64,879.36,4.35,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7133,Vision,Personnel Services,7761.12,8098.56,337.44,4.35,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,group,7200,Supplies,Supplies,81962.0,46900.0,-35062.0,-42.78,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7213,"Books, Films, & Materials",Supplies,1950.0,400.0,-1550.0,-79.49,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7215,Office Supplies,Supplies,9600.0,10000.0,400.0,4.17,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7221,Food & Catering,Supplies,1920.0,400.0,-1520.0,-79.17,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7222,Cleaning Supplies,Supplies,1000.0,1200.0,200.0,20.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7227,Other Oper Supplies,Supplies,0.0,12200.0,12200.0,0.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7228,Other Equipment & Furniture,Supplies,8400.0,3700.0,-4700.0,-55.95,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7251,Other Software,Supplies,49000.0,7600.0,-41400.0,-84.49,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7252,Other Hardware,Supplies,10092.0,11400.0,1308.0,12.96,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,group,7300,Purchased Services,Purchased Services,1523995.0,1405900.0,-118095.0,-7.75,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7318,Other Professional Services,Purchased Services,5000.0,0.0,-5000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7321,Telephone & Telegraph,Purchased Services,86000.0,47000.0,-39000.0,-45.35,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7322,Postage,Purchased Services,40000.0,23800.0,-16200.0,-40.5,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7323,Travel,Purchased Services,92000.0,108000.0,16000.0,17.39,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7326,Advertising & Public Relations,Purchased Services,1000.0,800.0,-200.0,-20.0,2027-Budget-Reports-Other-Funds.pdf,22
+2027,Fund R,expense,account,7328,Staff Development,Purchased Services,9040.0,6000.0,-3040.0,-33.63,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7331,Insurance,Purchased Services,0.0,54000.0,54000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7332,Printing,Purchased Services,4000.0,3000.0,-1000.0,-25.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7334,Rent,Purchased Services,1231855.0,1036400.0,-195455.0,-15.87,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7336,Equipment Maintenance & Repair,Purchased Services,2000.0,2000.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7345,Other Contractual Services,Purchased Services,42000.0,36200.0,-5800.0,-13.81,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7346,Misc Services,Purchased Services,4400.0,5100.0,700.0,15.91,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7349,Subscription Software,Purchased Services,0.0,32000.0,32000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7357,Security Deposits,Purchased Services,0.0,12000.0,12000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7367,Association Dues,Purchased Services,6700.0,6600.0,-100.0,-1.49,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7385,Moving Expense,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7386,Boarding Fees,Purchased Services,0.0,5000.0,5000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7399,Other Services,Purchased Services,0.0,28000.0,28000.0,0.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,group,7400,Special Services,Special Services,4431333.86,4505621.36,74287.5,1.68,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7401,MASTRR Claims,Special Services,1709623.2,2359621.36,649998.16,38.02,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7470,MH/MR Base Funded Svcs-Non- SSR,Special Services,2390889.66,2146000.0,-244889.66,-10.24,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7476,MR Person Dir Waiv Svcs- NonSRR,Special Services,330821.0,0.0,-330821.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,group,7500,Capital Expenditures,Capital Expenditures,73824.0,68400.0,-5424.0,-7.35,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7534,Computer Software,Capital Expenditures,69824.0,68400.0,-1424.0,-2.04,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7536,Computer Hardware,Capital Expenditures,4000.0,0.0,-4000.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,group,7900,Charges from County Agents,Charges from County Agents,421711.4,222000.0,-199711.4,-47.36,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,account,7964,Indirect Expense,Charges from County Agents,421711.4,222000.0,-199711.4,-47.36,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund R,expense,total,,Grand Total,,10510721.7,10378000.0,-132721.7,-1.26,2027-Budget-Reports-Other-Funds.pdf,23
+2027,Fund Y,revenue,department,C1300,State Institutions,,5672534.0,5672534.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,department,C1411,Youth Intervention Center,,11203947.32,10556233.02,-647714.3,-5.78,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,department,D1400,Children & Youth,,43404635.12,47769405.32,4364770.2,10.06,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,total,,Grand Total,,60281116.44,63998172.34,3717055.9,6.17,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,expense,department,A3100,Facilities Management,,990602.38,909436.74,-81165.64,-8.19,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,expense,department,C1300,State Institutions,,5672534.0,5672534.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,expense,department,C1411,Youth Intervention Center,,10272936.1,9700478.15,-572457.95,-5.57,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,expense,department,D1400,Children & Youth,,43345043.55,47715723.44,4370679.89,10.08,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,expense,total,,Grand Total,,60281116.03,63998172.34,3717056.31,6.17,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,group,6300,Intergovernmental,Intergovernmental,46272217.4,49039996.3,2767778.9,5.98,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,account,6311,Federal Grants,Intergovernmental,1810186.0,1906402.0,96216.0,5.32,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,account,6313,Federal Direct,Intergovernmental,6699201.0,7152377.0,453176.0,6.76,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,account,6314,Title Xx,Intergovernmental,291072.0,291070.0,-2.0,-0.0,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,account,6321,State Grants,Intergovernmental,3255395.0,2869692.0,-385703.0,-11.85,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,account,6323,State Direct,Intergovernmental,34216363.4,36820455.3,2604091.9,7.61,2027-Budget-Reports-Other-Funds.pdf,24
+2027,Fund Y,revenue,group,6400,Charges for Services,Charges for Services,451315.0,398982.0,-52333.0,-11.6,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6444,Other Fees,Charges for Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6452,Social Security,Charges for Services,270663.0,167491.0,-103172.0,-38.12,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6453,Dependent Support,Charges for Services,180652.0,231491.0,50839.0,28.14,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,group,6700,Other Revenue,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6734,Refunds,Other Revenue,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,group,6900,Charges to County Agencies,Charges to County Agencies,13557584.04,14559194.04,1001610.0,7.39,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6965,Transfer From Other Funds,Charges to County Agencies,13557584.04,14559194.04,1001610.0,7.39,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,account,6999,YDC Costs - County Share,Charges to County Agencies,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,revenue,total,,Grand Total,,60281116.44,63998172.34,3717055.9,6.17,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,group,7100,Personnel Services,Personnel Services,19764804.03,19644573.18,-120230.85,-0.61,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7111,Elected Officials,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7112,Executive,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7113,Professional,Personnel Services,12929609.54,13241000.79,311391.25,2.41,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7114,Staff,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7115,Wages,Personnel Services,793598.38,655293.34,-138305.04,-17.43,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7119,Tax Collectors,Personnel Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7121,Fica,Personnel Services,1049600.58,979924.54,-69676.04,-6.64,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7122,Retirement,Personnel Services,1121289.34,929597.76,-191691.58,-17.1,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7123,Life Insurance,Personnel Services,63130.52,55909.22,-7221.3,-11.44,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7127,Unemployment Comp,Personnel Services,13695.22,12691.65,-1003.57,-7.33,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7128,Worker's Comp,Personnel Services,158053.01,147195.87,-10857.14,-6.87,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7131,Capital BlueCross,Personnel Services,3512322.24,3501280.0,-11042.24,-0.31,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7132,Dental,Personnel Services,89255.04,87936.0,-1319.04,-1.48,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7133,Vision,Personnel Services,34250.16,33744.0,-506.16,-1.48,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,group,7200,Supplies,Supplies,605781.0,653364.0,47583.0,7.85,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7213,"Books, Films, & Materials",Supplies,2000.0,3000.0,1000.0,50.0,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7215,Office Supplies,Supplies,43500.0,40700.0,-2800.0,-6.44,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7221,Food & Catering,Supplies,8000.0,10500.0,2500.0,31.25,2027-Budget-Reports-Other-Funds.pdf,25
+2027,Fund Y,expense,account,7222,Cleaning Supplies,Supplies,19551.0,19601.0,50.0,0.26,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7225,Clothing,Supplies,73800.0,50600.0,-23200.0,-31.44,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7226,Agricultrl Supplies,Supplies,648.0,500.0,-148.0,-22.84,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7227,Other Oper Supplies,Supplies,68500.0,70280.0,1780.0,2.6,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7228,Other Equipment & Furniture,Supplies,21000.0,20600.0,-400.0,-1.9,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7229,Uniforms,Supplies,5000.0,1500.0,-3500.0,-70.0,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7231,Drugs & Medicine,Supplies,2500.0,2400.0,-100.0,-4.0,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7232,Medical & Dental Supplies,Supplies,0.0,1500.0,1500.0,0.0,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7233,Linens,Supplies,4000.0,3000.0,-1000.0,-25.0,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7241,Building & Bridge Supplies,Supplies,70876.0,116933.0,46057.0,64.98,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7244,Equip & Motor Vehicle Supplies,Supplies,14204.0,15500.0,1296.0,9.12,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7251,Other Software,Supplies,233200.0,195000.0,-38200.0,-16.38,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7252,Other Hardware,Supplies,39002.0,101750.0,62748.0,160.88,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,group,7300,Purchased Services,Purchased Services,23578612.0,23483276.16,-95335.84,-0.4,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7314,Legal,Purchased Services,775000.0,795000.0,20000.0,2.58,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7315,Medical & Dental,Purchased Services,59000.0,846500.0,787500.0,1334.75,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7318,Other Professional Services,Purchased Services,848867.0,794779.0,-54088.0,-6.37,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7319,Advisory Council,Purchased Services,1000.0,700.0,-300.0,-30.0,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7321,Telephone & Telegraph,Purchased Services,158552.0,162525.0,3973.0,2.51,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7322,Postage,Purchased Services,45084.0,48280.0,3196.0,7.09,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7323,Travel,Purchased Services,297424.0,293815.04,-3608.96,-1.21,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7326,Advertising & Public Relations,Purchased Services,11500.0,54200.0,42700.0,371.3,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7328,Staff Development,Purchased Services,82800.0,124500.0,41700.0,50.36,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7329,Transportation,Purchased Services,146756.0,123375.0,-23381.0,-15.93,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7330,Clearances,Purchased Services,28300.0,11200.0,-17100.0,-60.42,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7331,Insurance,Purchased Services,187706.0,177406.0,-10300.0,-5.49,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7332,Printing,Purchased Services,8300.0,11000.0,2700.0,32.53,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7334,Rent,Purchased Services,822031.8,651733.0,-170298.8,-20.72,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7335,Electric,Purchased Services,239608.0,204612.0,-34996.0,-14.61,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7336,Equipment Maintenance &,Purchased Services,13376.0,23732.0,10356.0,77.42,2027-Budget-Reports-Other-Funds.pdf,26
+2027,Fund Y,expense,account,7337,Auto/Vehicle Maint & Repair,Purchased Services,4468.0,8668.0,4200.0,94.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7338,Heat,Purchased Services,53548.0,53624.0,76.0,0.14,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7339,Water & Sewage,Purchased Services,67004.0,47916.0,-19088.0,-28.49,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7342,Laundry & Sanitation,Purchased Services,56704.0,24264.4,-32439.6,-57.21,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7344,Travel-Other,Purchased Services,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7345,Other Contractual Services,Purchased Services,11260147.2,10533569.12,-726578.08,-6.45,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7346,Misc Services,Purchased Services,5072.0,5000.0,-72.0,-1.42,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7347,Refunds,Purchased Services,6500.0,6500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7351,Building Maintenance & Repair,Purchased Services,178916.0,164816.0,-14100.0,-7.88,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7353,Payment To State,Purchased Services,1304.0,1304.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7357,Security Deposits,Purchased Services,25000.0,15200.0,-9800.0,-39.2,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7360,Vehicle Leases,Purchased Services,22400.0,61857.6,39457.6,176.15,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7364,Subsidies,Purchased Services,6542880.0,6402300.0,-140580.0,-2.15,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7367,Association Dues,Purchased Services,11600.0,7700.0,-3900.0,-33.62,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7385,Moving Expense,Purchased Services,100000.0,50000.0,-50000.0,-50.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7399,Other Services,Purchased Services,1517764.0,1777200.0,259436.0,17.09,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,group,7400,Special Services,Special Services,14359975.0,18329199.0,3969224.0,27.64,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7421,Rehabilitation,Special Services,310744.0,304700.0,-6044.0,-1.95,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7431,Day Care,Special Services,28000.0,27000.0,-1000.0,-3.57,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7434,Recreation & Education,Special Services,63000.0,60500.0,-2500.0,-3.97,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7437,Group Homes,Special Services,1578240.0,0.0,-1578240.0,-100.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7442,Board,Special Services,12379991.0,17936999.0,5557008.0,44.89,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,group,7500,Capital Expenditures,Capital Expenditures,362928.0,273500.0,-89428.0,-24.64,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7522,Building Improvements,Capital Expenditures,153500.0,153500.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7532,Machnry & Equipment,Capital Expenditures,0.0,0.0,0.0,0.0,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7536,Computer Hardware,Capital Expenditures,209428.0,120000.0,-89428.0,-42.7,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,group,7900,Charges from County Agents,Charges from County Agents,1609016.0,1614260.0,5244.0,0.33,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7952,Bank Charges,Charges from County Agents,256.0,100.0,-156.0,-60.94,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,account,7964,Indirect Expense,Charges from County Agents,1608760.0,1614160.0,5400.0,0.34,2027-Budget-Reports-Other-Funds.pdf,27
+2027,Fund Y,expense,total,,Grand Total,,60281116.03,63998172.34,3717056.31,6.17,2027-Budget-Reports-Other-Funds.pdf,28

@@ -38,7 +38,7 @@ validation_*.csv and governments/lancaster-county/{mapping,notes,content}/*.csv 
    presentation as its source unless its kind is "presentation" (a slide is not a primary source); the agency grants add to
    their printed totals (General Fund, Act 13 funds, total request) and the General Fund total and the transit line equal
    Res 79's "Affiliated Agency/Capital Project Grants" and "RRTA Funding"; the Capital Improvement Fund total is the sum of
-   its two printed parts; the tax rate, assessed value and increase equal the resolutions' (Res 91, 83 and 79); the rate
+   its two printed parts; the tax rate, assessed value and increase equal the context year's resolution (the facts' newest year); the rate
    history has one rate for every year 2017 to 2026; and every page check in validation_context_county.csv (written by
    verify_county_context.py: the figure is on its page, and on the presentation slide that repeats it) passed.
 Every failure counts toward the final "N series mismatches". Standard library only.
@@ -113,12 +113,20 @@ def main(extra_failures: int = 0) -> int:
     for k in sorted(want_keys | got_keys):
         s = budget["series"].get(k)
         fy = int(k.split("|")[0])
+        if k not in want_keys and s and s["measure"] == "proposed":
+            # A newer year the government printed only as Revenue and Expense Summary reports (department totals,
+            # no line items): it is a series of its own, marked at department granularity, and is not a budget book.
+            ok = (budget.get("granularity") or {}).get(k) == "department" and s["column"] == "proposed" and isinstance(s["doc"], list) and s.get("rows_printed") is True
+            failures += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {k:12s} from {'summary reports':32s} expected department granularity")
+            continue
         ok = s is not None and k in want_keys and docs[s["doc"]] == want_book[fy] and s["measure"] == "budget" and s["column"] == "budget"
         failures += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {k:12s} from {docs[s['doc']] if s else '-':32s} expected {want_book.get(fy, 'no series')}")
-    ok = budget["newest_year"] == newest
+    shown_newest = max([newest] + [s["year"] for s in budget["series"].values() if s.get("measure") == "proposed"])
+    ok = budget["newest_year"] == shown_newest
     failures += not ok
-    print(f"{'ok  ' if ok else 'FAIL'} newest year {budget['newest_year']} (expected {newest})")
+    print(f"{'ok  ' if ok else 'FAIL'} newest year {budget['newest_year']} (expected {shown_newest}: the newest book year or a proposed year)")
 
     def csv_rows(fy: int, doc: str | None = None) -> list[dict]:
         return [r for r in rows_by_doc[doc or want_book[fy]] if int(r["fiscal_year"]) == fy]
@@ -130,6 +138,8 @@ def main(extra_failures: int = 0) -> int:
     print("\nShown lines vs CSV rows (fund, account, name, department, category, amount, page):")
     shown_tot = defaultdict(float)
     for key, s in sorted(budget["series"].items()):
+        if s.get("measure") != "budget":
+            continue        # the proposed year: checked against the summary reports, below
         fy = s["year"]
         got = Counter()
         for a, v, p in zip(s["a"], s["v"], s["p"]):
@@ -161,12 +171,36 @@ def main(extra_failures: int = 0) -> int:
             failures += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {key:12s} {f:14s} {kd:8s} shown {sv:>14,.0f}  csv {csv_tot[(f, kd)]:>14,.0f}")
 
+    # ---- the proposed year (Revenue and Expense Summary reports) -----------------------------------
+    prop = [s for s in budget["series"].values() if s.get("measure") == "proposed"]
+    if prop:
+        print("\nProposed year, shown sums vs the summary reports (fund, side):")
+        spath = PROCESSED / f"summaries_{GOV['route']}.csv"
+        srows = [r for r in read(spath)] if spath.exists() else []
+        for s in prop:
+            got = defaultdict(float)
+            for a, v in zip(s["a"], s["v"]):
+                code, name, f, d, b, c = acc[a]
+                got[(funds[f], "revenue" if cats[c] == "Revenue" else "expense")] += v
+            want = {}
+            for r in srows:      # the report prints each fund's total twice (department table and account table)
+                if r["level"] == "total" and int(r["budget_year"]) == s["year"]:
+                    want.setdefault((r["fund"], r["side"]), float(r["amount_2027"]))
+            for f in sorted({k[0] for k in got} | {k[0] for k in want}):
+                for kd in ("revenue", "expense"):
+                    a, b = got.get((f, kd), 0.0), want.get((f, kd), 0.0)
+                    ok = abs(a - b) < 0.5
+                    failures += not ok
+                    print(f"{'ok  ' if ok else 'FAIL'} {s['year']}|proposed {f:16s} {kd:8s} shown {a:>14,.0f}  reports {b:>14,.0f}")
+
     # ---- printed totals ---------------------------------------------------------------------------
     print("\nPrinted totals vs shown sums:")
     known = read(DATA_FILES["known_issues"]) if DATA_FILES["known_issues"].exists() else []
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
     dept_sum = defaultdict(float)
     for key, s in budget["series"].items():
+        if s.get("measure") != "budget":
+            continue
         for a, v in zip(s["a"], s["v"]):
             code, name, f, d, b, c = acc[a]
             grp = PRIMARY if funds[f] == PRIMARY else "Other Funds"
@@ -196,6 +230,25 @@ def main(extra_failures: int = 0) -> int:
                 undocumented += not hit
             print(f"{'ok  ' if abs(diff) <= TOLERANCE else 'DIFF'} {key:12s} {p['label']:58s} p.{p['page']:<4d} printed {printed:>14,.0f}  shown {sv:>14,.0f}  diff {diff:+,.0f}{tail}")
     print(f"{shown_printed} printed totals compared; {undocumented} differences over ${TOLERANCE} are not in governments/lancaster-county/notes/known_issues.csv")
+    # The proposed year's fund totals are the summary reports' Grand Totals (extract_variance.py checks each against
+    # the department rows). The site shows the printed figure, so check that the rows it covers add up to it.
+    prop = budget.get("proposed")
+    if prop:
+        pk = f"{prop['year']}|proposed"
+        s, accts, cats = budget["series"].get(pk) or {}, budget["accounts"], budget["categories"]
+        bad_prop = 0
+        for p in budget["printed"]:
+            if p.get("level") != "proposed" or pk not in p["values"]:
+                continue
+            fi = {r[0] for r in p["m"]}   # the funds the printed figure covers (one, or every fund for All funds)
+            tot = sum(v for a, v in zip(s.get("a", []), s.get("v", []))
+                      if accts[a][2] in fi and (cats[accts[a][5]] == "Revenue") == (p["kind"] == "revenue"))
+            if abs(tot - p["values"][pk]) > TOLERANCE:
+                bad_prop += 1
+                print(f"FAIL proposed total {p['label']}: printed {p['values'][pk]:,.0f}, rows add to {tot:,.0f}")
+        n = sum(1 for p in budget["printed"] if p.get("level") == "proposed")
+        print(f"{'ok  ' if not bad_prop else 'FAIL'} {n} proposed fund totals equal the department rows shown")
+        failures += bad_prop
     failures += check_printed_display(budget, csv_rows, want_book, known, docs)
 
     # ---- org ------------------------------------------------------------------------------------------
@@ -237,7 +290,11 @@ def main(extra_failures: int = 0) -> int:
                 print(f"FAIL {key} {org['departments'][gi]['name']} {kd}: departments {us:,.0f} != group {gv:,.0f}")
         for kd in ("revenue", "expense"):
             gs = sum(v for (gi, k), v in by_group.items() if k == kd)
-            ts = sum(v for (k, f, kk), v in shown_tot.items() if k == key and kk == kd)
+            if s.get("measure") == "proposed":   # no lines loop ran for this series; its own rows are the total
+                ts = sum(v for a, v in zip(s["a"], s["v"])
+                         if ("revenue" if cats[acc[a][5]] == "Revenue" else "expense") == kd)
+            else:
+                ts = sum(v for (k, f, kk), v in shown_tot.items() if k == key and kk == kd)
             if abs(gs - ts) >= 0.5:
                 bad += 1
                 print(f"FAIL {key} {kd}: groups {gs:,.0f} != series {ts:,.0f}")
@@ -385,8 +442,11 @@ def check_context(budget) -> int:
             print(f"FAIL {r['id']}: kind {r['source_kind']} cites {r['source_doc']}")
     grants = [r for r in rows if r["group"] == "agency_grants" and r["id"].startswith("grant_") and r["id"][6:].isdigit()]
     gf, a13 = sum(int(r["value"]) for r in grants if r["fund"] == PRIMARY), sum(int(r["value"]) for r in grants if r["fund"] == "Act 13")
+    # The context block describes the newest year its facts cover ("The <year> Budget in Context"), so its figures
+    # tie to that year's resolution -- not to a newer resolution whose presentation and book are not in hand yet
+    # (the 2027 proposed resolution has its own ties in check_fund_balance).
+    newest = max(int(r["year"]) for r in rows)
     rbooks = GOV.books_by("budget_resolution", "budget_year")   # {budget year: resolution book}
-    newest = max(rbooks)
     ties = [(f"{PRIMARY} grants", gf, by["grants_gf"]), ("Act 13 grants", a13, by["grants_act13"]),
             ("total request", by["grants_gf"] + by["grants_act13"], by["grants_request"]),
             ("Capital Improvement Fund", by[f"cip_{newest}"] + by["cip_rollover"], by["cip_total"])]
@@ -641,6 +701,8 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
                 want[(doc, int(r["source_page"]), r["label"], key)] = amt(r["printed"])
     got = {}
     for p in budget["printed"]:
+        if p.get("level") == "proposed":
+            continue  # the proposed year's fund totals: printed by the summary reports, checked with the series below
         for key, v in p["values"].items():
             got[(docs[p["doc"]], p["page"], p["label"], key)] = v
     bad = 0
@@ -666,6 +728,8 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
 
     fbad = nflags = nnotes = 0
     for p in budget["printed"]:
+        if p.get("level") == "proposed":
+            continue  # the proposed year's fund totals: no book rows to compare (checked with the series above)
         doc = docs[p["doc"]]
         if p["level"] in ("account", "account_group") and not p.get("name"):
             fbad += 1

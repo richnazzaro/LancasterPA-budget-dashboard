@@ -1,0 +1,15 @@
+# County-Resolution-78-of-2026.yaml — one County budget resolution: the page that prints the year's summary.
+# Schema: schemas/book.schema.json. Read by scripts/extract_county_resolutions.py (layout_family budget_resolution).
+# This is the PROPOSED 2027 budget, on record for public inspection until adoption on 2026-12-23; the adopted
+# resolution replaces this file when it is published (one resolution book per budget year).
+source_doc: County-Resolution-78-of-2026.pdf
+layout_family: budget_resolution
+status: draft
+folder: Resolutions
+edition: "Proposed: on record for public inspection until adoption on 2026-12-23."
+resolution: Resolution No. 78 of 2026
+budget_year: 2027
+title: "Resolution No. 78 of 2026: the County of Lancaster's proposed 2027 budget"
+url: https://co.lancasterpa.gov/DocumentCenter/View/23090/Resolution-No-78-of-2026--2027-Proposed-Budget
+page: 1
+copies: []
