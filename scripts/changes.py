@@ -692,6 +692,32 @@ def policy_notes(docs: list, gov=None) -> list:
     return out
 
 
+def change_notes(docs: list, gov=None) -> list:
+    """Hand-kept notes about one pair of figures (notes/change_notes.csv): the pair (to/from year and figure),
+    the page (placement) and target (department slug, department/bureau slug, or fund name), a kind and label for
+    its style, the text, and the source page. The site shows each note on its one page for the pair in view."""
+    import govconfig
+    gov = govconfig.resolve_government(gov)
+    f = gov.notes / "change_notes.csv"
+    if not f.exists():
+        return []
+    out = []
+    for r in read_csv(f):
+        e = {"to_year": int(r["to_year"]), "from_year": int(r["from_year"]),
+             "to_figure": (r.get("to_figure") or "").strip(), "from_figure": (r.get("from_figure") or "").strip(),
+             "placement": r["placement"].strip(), "target": (r.get("target") or "").strip(),
+             "kind": (r.get("kind") or "").strip() or "general", "label": (r.get("label") or "").strip(),
+             "text": r["text"].strip()}
+        source = (r.get("source") or "").strip()
+        m = re.match(r"(.+\.pdf)#page=(\d+)$", source, re.I)
+        if m:   # blank source: commentary, shown without a link
+            if m.group(1) not in docs:
+                raise SystemExit(f"{govconfig.rel(f)}: unknown source document {m.group(1)}")
+            e["d"], e["p"] = docs.index(m.group(1)), int(m.group(2))
+        out.append(e)
+    return out
+
+
 def line_notes(docs: list, gov=None) -> list:
     """Hand-kept, sourced context for one line in one year (notes/line_notes.csv): year, figure, account, text, source.
     The site shows it beside the generated note for a line far above the years either side of it."""

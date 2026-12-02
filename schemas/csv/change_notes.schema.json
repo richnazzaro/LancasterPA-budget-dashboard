@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/change_notes.schema.json",
+  "title": "change_notes.csv",
+  "description": "A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "to_year",
+    "from_year",
+    "placement",
+    "target",
+    "text"
+  ],
+  "properties": {
+    "to_year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The later year of the pair the note is about.",
+      "pattern": "^(19|20|21)\\d\\d$",
+      "minLength": 1,
+      "examples": [
+        "2027"
+      ]
+    },
+    "from_year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The earlier year of the pair the note is about.",
+      "pattern": "^(19|20|21)\\d\\d$",
+      "minLength": 1,
+      "examples": [
+        "2026"
+      ]
+    },
+    "to_figure": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "The later year's figure the note is about; blank means any figure for that year.",
+      "enum": [
+        "actual",
+        "projected",
+        "proposed",
+        "revised",
+        "amended",
+        "adopted",
+        "budget",
+        "projection",
+        ""
+      ],
+      "examples": [
+        "proposed"
+      ]
+    },
+    "from_figure": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "The earlier year's figure the note is about; blank means any figure for that year.",
+      "enum": [
+        "actual",
+        "projected",
+        "proposed",
+        "revised",
+        "amended",
+        "adopted",
+        "budget",
+        "projection",
+        ""
+      ],
+      "examples": [
+        "budget"
+      ]
+    },
+    "placement": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "The page the note appears on.",
+      "enum": [
+        "home",
+        "changes",
+        "tax",
+        "department",
+        "bureau",
+        "fund"
+      ],
+      "examples": [
+        "changes"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What the note is about: a department slug, <department-slug>/<bureau-slug>, a fund name, or blank for home, changes and tax.",
+      "examples": [
+        "general-government/fiscal-affairs"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "What the note is about, for its label and style; blank means general.",
+      "enum": [
+        "",
+        "tax",
+        "spending",
+        "income",
+        "general"
+      ],
+      "examples": [
+        "spending"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A short heading for the note; blank means none.",
+      "examples": [
+        "Largest move"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The note as the site shows it.",
+      "minLength": 1,
+      "examples": [
+        "Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move."
+      ]
+    },
+    "source": {
+      "type": "string",
+      "x-type": "PDF link",
+      "description": "Where the book says it: <PDF file name>#page=N; blank means commentary shown without a link.",
+      "pattern": "^$|^.+\\.pdf#page=[1-9]\\d*$",
+      "examples": [
+        "2027-Budget-Reports-General-Fund.pdf#page=2"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "placement": {
+            "const": "department"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "placement": {
+            "const": "bureau"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "placement": {
+            "const": "fund"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "placement": {
+            "enum": [
+              "home",
+              "changes",
+              "tax"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "maxLength": 0
+          }
+        }
+      }
+    }
+  ]
+}

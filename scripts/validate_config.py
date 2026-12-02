@@ -43,6 +43,7 @@ GOVERNMENT_CSV = {
     "mapping/units.csv": "org_units",
     "mapping/departments.csv": "departments",
     "mapping/account_changes.csv": "account_changes",
+    "notes/change_notes.csv": "change_notes",
     "notes/known_issues.csv": "known_issues",
     "notes/line_notes.csv": "line_notes",
     "notes/policy_notes.csv": "policy_notes",
@@ -129,6 +130,9 @@ def check_csv(path: Path, schema_name: str) -> list[str]:
         return out
     from jsonschema import Draft202012Validator
     validators = {c: Draft202012Validator(props[c]) for c in header}
+    # Cross-column rules live in the schema's top-level allOf (if/then on another column, e.g. a target that depends on
+    # placement); the per-column validators above cannot see them.
+    cross = [Draft202012Validator(sub) for sub in schema.get("allOf", [])]
     for n, row in enumerate(rows[1:], start=2):           # n = line number in the file (header is line 1)
         if not any(cell.strip() for cell in row):
             continue                                       # blank line
@@ -139,6 +143,11 @@ def check_csv(path: Path, schema_name: str) -> list[str]:
         for c, value in zip(header, row):
             for err in validators[c].iter_errors(value):
                 out.append(f"{label}, line {n}, column {c!r}: {govconfig.explain(err)}")
+        if cross:
+            record = dict(zip(header, row))
+            for sub in cross:
+                for err in sub.iter_errors(record):
+                    out.append(f"{label}, line {n}: {govconfig.explain(err)}")
     return out
 
 

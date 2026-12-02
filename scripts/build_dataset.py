@@ -36,6 +36,8 @@ Outputs (web/data/):
   budget.json     dimension tables + one column-oriented series per (year, measure)
                   + an `org` block: 2027 org-chart departments/bureaus, org code -> unit,
                   and description text with source pages (scripts/org_structure.py)
+                  + `change_notes`: hand-written notes about one pair of figures, each with the
+                  page it belongs on and its target (notes/change_notes.csv; scripts/changes.py)
   staffing.json   positions per book, counted by bureau (Staff section; newest book: proposed and revised)
   conflicts.json  disagreements between overlapping books
   changes.json    "What changed" in the newest year (scripts/changes.py): line-level comparisons,
@@ -66,7 +68,7 @@ import income_rules
 import tax_limit
 import income_sources
 
-from changes import build_changes, build_positions
+from changes import build_changes, build_positions, change_notes
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -333,6 +335,8 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "series": out_series,
         "printed": printed,
         "known_issues": known_issues,
+        # Hand-kept notes about one pair of figures, by page and target (notes/change_notes.csv).
+        "change_notes": change_notes(docs.items, gov),
         # Bureaus a book omits entirely (reviewed known-issue notes), keyed by source book.
         "missing_bureaus": missing_bureaus(known_issues, books),
         "reserve": reserve_fund(processed, designated, newest, docs, gov),

@@ -17,6 +17,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
+  - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [mapping/departments.csv](#mappingdepartmentscsv)
   - [content/elected_offices.csv](#contentelected_officescsv)
@@ -398,6 +399,25 @@ Schema: `schemas/csv/account_changes.schema.json`. Today's file(s): `governments
 | `to_account` | code | yes | The account they were merged into. | `7113` |
 | `to_name` | text | yes | The new account's printed name. | `Professional (Full-Time Employees)` |
 | `evidence` | text | yes | The figures that prove the merge. | `The 2026 book budgets no 2026 money in 7112 Executive or 7114 Staff...` |
+
+### change_notes.csv
+
+A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
+
+Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-county/notes/change_notes.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `to_year` | year | yes | The later year of the pair the note is about. | `2027` |
+| `from_year` | year | yes | The earlier year of the pair the note is about. | `2026` |
+| `to_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The later year's figure the note is about; blank means any figure for that year. | `proposed` |
+| `from_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The earlier year's figure the note is about; blank means any figure for that year. | `budget` |
+| `placement` | choice: `home`, `changes`, `tax`, `department`, `bureau`, `fund` | yes | The page the note appears on. | `changes` |
+| `target` | text | column yes, value may be empty | What the note is about: a department slug, &lt;department-slug&gt;/&lt;bureau-slug&gt;, a fund name, or blank for home, changes and tax. | `general-government/fiscal-affairs` |
+| `kind` | choice: (empty), `tax`, `spending`, `income`, `general` | optional column | What the note is about, for its label and style; blank means general. | `spending` |
+| `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
+| `text` | text | yes | The note as the site shows it. | `Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move.` |
+| `source` | PDF link | optional column | Where the book says it: &lt;PDF file name&gt;#page=N; blank means commentary shown without a link. | `2027-Budget-Reports-General-Fund.pdf#page=2` |
 
 ### notes/context_facts.csv
 
