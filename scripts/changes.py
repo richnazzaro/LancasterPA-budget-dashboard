@@ -602,11 +602,14 @@ def summaries(budget: dict, comp: dict, shifts: list, codes: dict, units: list) 
             idx = [i for i, (f, u, cat) in enumerate(infos) if cat != rev_cat and in_fund(f) and in_group(u)]
             delta = lambda i: (comp["lines"][i][4] or 0) - (comp["lines"][i][1] or 0)
             net = clean(sum(delta(i) for i in idx))
-            s = {"net": net}
+            s: dict = {"net": net}
             if net:
                 sign = 1 if net > 0 else -1
                 ranked = sorted((i for i in idx if delta(i) * sign > 0), key=lambda i: -delta(i) * sign)
                 s["drivers"] = [i for n, i in enumerate(ranked[:3]) if n == 0 or abs(delta(i)) >= DRIVER_SHARE * abs(net)]
+                # The other direction, for the summary's second bullet: a rise almost always hides a cut (and the
+                # other way round). No share threshold — these are context, not the explanation of the net.
+                s["opp"] = sorted((i for i in idx if delta(i) * sign < 0), key=lambda i: delta(i) * sign)[:2]
                 # When no few lines explain at least half the change, the categories say it better:
                 # [category, change, d, p of the category's largest changed line in the newer book].
                 if sum(delta(i) for i in s["drivers"]) * sign < DRIVER_COVER * abs(net):
@@ -621,6 +624,13 @@ def summaries(budget: dict, comp: dict, shifts: list, codes: dict, units: list) 
                         ln = comp["lines"][top]
                         d, p = (ln[5], ln[6]) if ln[5] is not None else (ln[2], ln[3])
                         s["cat_drivers"].append([c, clean(dv), d, p])
+                    oppc = sorted(((c, sum(delta(i) for i in l), l) for c, l in by_cat.items()), key=lambda x: x[1] * sign)
+                    s["cat_opp"] = []
+                    for c, dv, l in [x for x in oppc if x[1] * sign < 0][:2]:
+                        top = max(l, key=lambda i: abs(delta(i)))
+                        ln = comp["lines"][top]
+                        d, p = (ln[5], ln[6]) if ln[5] is not None else (ln[2], ln[3])
+                        s["cat_opp"].append([c, clean(dv), d, p])
                     del s["drivers"]
             # positions
             if P:
