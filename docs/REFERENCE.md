@@ -435,7 +435,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | Deck sentence's gap and the note under it | `countyGap` ([L1494](../web/app.js#L1494)), `countyGapNote()` ([L1496](../web/app.js#L1496)) |
 | Budget and Actual | `actualsHTML()` ([L1528](../web/app.js#L1528)); its note paragraphs are `actuals_note` in `web/data/county/budget.json`, copied by `scripts/build_county.py` from `text.actuals_note` in `governments/lancaster-county/government.yaml` |
 | The 2026 Budget in Context | `contextHTML()` ([L1941](../web/app.js#L1941)); the facts come from `governments/lancaster-county/notes/context_facts.csv` |
-| "Group" / "Department" in place of "Department" / "Bureau" | search `isCounty()` in `homeView()`, `deptPage()`, `ledgerHTML()` and `JT` |
+| One level: "Department" where the City has "Department" and "Bureau" | `kinds/county.yaml` vocabulary (`department`, `unit`, `levels`, `department_plural`, `jump_label`); `org.group_by: none` and `org.flat` in `budget.json`; `departmentsPanelHTML()`, `deptPage()` (nothing about bureaux on a flat page), `thinDeptChangesHTML()` (no bureau bullets) |
 
 **About the data and Funds and terms**
 
