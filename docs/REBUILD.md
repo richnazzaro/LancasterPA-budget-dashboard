@@ -137,7 +137,7 @@ These are reviewed by a person and committed; the scripts read them but never wr
 | `governments/lancaster-county/notes/context_facts.csv` | the County's context facts (tax rate and history, assessed value, bond rating, staffing, Capital Improvement Fund, agency grants), each with the primary document and page that print it and the presentation slide that repeats it; checked by `scripts/verify_county_context.py` and `check_county.py` |
 | `governments/lancaster-county/notes/ocr_corrections.csv` | proven value fixes for the scanned 2024 book |
 | `governments/lancaster-county/mapping/account_changes.csv` | accounts the County folded together between books (7112 and 7114 into 7113; 7216 into 7215), so What changed compares them as one line |
-| `governments/lancaster-county/mapping/departments.csv` | each County department code with its name, group (General Government, Courts and Row Offices, Corrections, Human Services), book section and pages |
+| `governments/lancaster-county/mapping/departments.csv` | each County department code with its name, its group letter and group name (kept as the code prefix and for the book's own sections, not shown as a heading), book section and pages |
 | `governments/lancaster-county/content/elected_offices.csv` | departments headed by an elected official (and the two that serve elected judges), each with the page that says so |
 
 Their columns, row counts and what each changes on the site are in [REFERENCE.md](REFERENCE.md#6-hand-kept-data-files-data).

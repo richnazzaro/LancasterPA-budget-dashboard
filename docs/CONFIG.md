@@ -95,7 +95,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `org.chart_pdf` | text | no | The org chart PDF's file name in the sources folder (linked from the site). | `2027 Org Chart.pdf` |
 | `org.chart_page` | whole number | no | The page of chart_pdf that prints the org chart, when the chart is a page of a larger PDF (e.g. a budget book). | `30` |
 | `org.descriptions_pdf` | text | no | The descriptions PDF's file name in the sources folder (linked from the site). | `Org Descriptions 2027.pdf` |
-| `org.group_by` | one of: `code_letter` | no | How departments are grouped: code_letter = by the first letter of the department code (groups listed in the order their letter first appears in `units`). |  |
+| `org.group_by` | one of: `code_letter`, `none` | no | How departments are grouped: code_letter = by the first letter of the department code (groups listed in the order their letter first appears in `units`); none = no group above the printed departments, one department per line of `units` (the budget book's own Revenue and Expense Summary list). |  |
 | `org.elected_chart` | group of fields | no | The page that marks which departments are headed by elected officials (cited on the About section). |  |
 | `org.elected_chart.doc` | text | yes | The PDF's file name in the sources folder. |  |
 | `org.elected_chart.page` | whole number | yes | The page (1-based) of that PDF. |  |

@@ -312,6 +312,9 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     for b in book_list:
         docs(b["doc"])
 
+    org = build_org({a[0].split("-")[0] for a in accounts.items}, gov)
+    # An address that moves leaves its old one behind in a stub page (scripts/build_pages.py); the org knows which.
+    redirects = org.pop("redirects", None)
     budget = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "newest_year": newest,
@@ -345,8 +348,10 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "conflict_count": len(conflicts),
         # Departments and bureaus as on the 2027 org chart, with "what does it do" text
         # (scripts/org_structure.py; data/org_*_2027.csv). Every org code above maps to a unit.
-        "org": build_org({a[0].split("-")[0] for a in accounts.items}, gov),
+        "org": org,
     }
+    if redirects:
+        budget["redirects"] = redirects
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)

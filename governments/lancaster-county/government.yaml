@@ -93,7 +93,7 @@ data_files:
 
 org:                                     # departments and groups (was scripts/build_county.py CHART_DOC, CHART_PAGE, GROUPS_ORDER)
   units: mapping/departments.csv         # department codes, names, groups (was governments/lancaster-county/mapping/departments.csv)
-  group_by: code_letter                  # groups by the code's first letter, in the order the letters appear in units
+  group_by: none                          # no group above the printed departments: each line of units is a department (the Revenue and Expense Summary list)
   chart_pdf: County-2026-Budget-Book.pdf # the Class 2A county org chart
   chart_page: 30
   elected_chart: {doc: County-2026-Budget-Presentation.pdf, page: 3}   # slide 3: "*denotes elected official(s)"

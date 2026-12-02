@@ -85,6 +85,8 @@ def government_pages(entry: dict) -> list[str]:
     for d in depts:
         pages.append(f"department/{_path_slug(d['slug'], entry)}")
     for u in org.get("units") or []:
+        if not depts[u["dept"]].get("bureaus", True):
+            continue   # a department without bureaux has no bureau addresses: its own page is every unit's page
         pages.append(f"department/{_path_slug(depts[u['dept']]['slug'], entry)}/bureau/{_path_slug(u['slug'], entry)}")
     return pages
 

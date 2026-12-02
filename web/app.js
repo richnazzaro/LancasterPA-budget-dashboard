@@ -1677,6 +1677,8 @@
       <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${src(money(total.v), k, total.d, total.p)}</span></p>`;
   }
 
+  /* "1 department", "2 departments": the noun a count takes, singular when the count is one. */
+  const one = (noun, n) => (n === 1 && /s$/.test(noun) ? noun.replace(/s$/, '') : noun);
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride, opts = {}) {
     // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
@@ -1708,8 +1710,8 @@
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         <div class="mv-ledgers">
-          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${opts.inNoun}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
-          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${spendNoun}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
+          <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${one(opts.inNoun, inAll.length)}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
+          <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${one(spendNoun, outAll.length)}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
   }
@@ -2863,7 +2865,9 @@
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
     const UW = V('unit', 'unit').toLowerCase();
-    const count = !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
+    // A one-level government (County) has no bureau list at all: its departments are the report's own, so the header
+    // says nothing about units rather than "No bureaus".
+    const count = O.flat ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
       : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
@@ -2887,7 +2891,9 @@
       }
     }
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
-    const about = aboutHTML('What does this department do?', dept.desc);
+    // A one-level department is its own unit, so an elected office says so here (its bureau page is this page).
+    const soloUnit = O.flat ? O.units.find((u) => u.dept === di) : null;
+    const about = (soloUnit ? electedLineHTML(soloUnit) : '') + aboutHTML('What does this department do?', dept.desc);
     const thin = !!(D.granularity && D.granularity[key(S.y, S.m)] === 'department');
     // A department that both takes in and spends shows both sides at once (E1): both totals in the header, one flow,
     // and the spending side's ledger in place of the bureau cards, which would list the same units again.
@@ -3721,7 +3727,9 @@
     // one row per bureau, so those rows are the finest change the panel can draw. (Until a year's line items exist,
     // "bureau" is the level the figures live at.)
     let units = [];
-    if (t && P && ui == null) {
+    // One level (County): the department is the finest figure the report prints, so there is no list under it — the lede
+    // above already carries its change, and naming the department as its own bureau would say nothing.
+    if (t && P && ui == null && !O.flat) {
       const from = key(P.year_before, 'budget'), to = key(P.year, 'proposed'), doc = t.f.doc;
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       const cols = S.k === 'revenue' ? 'income' : 'spending';
@@ -4161,13 +4169,16 @@
   // department code (A1111, C1200) starts with one. The flow names those, as a book year's page does.
   function thinSpendingGroups(gf, doc) {
     const m = new Map();
+    const byName = new Map(O.departments.map((x, i) => [x.name, i]));
     for (const d of gf.depts) {
-      const letter = (d.code || ' ')[0];
-      const di = O.departments.findIndex((x) => x.letter === letter);
-      const o = m.get(letter) || { name: di >= 0 ? O.departments[di].name : letter, v: 0, cmp: 0, id: di,
-                                   href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
+      // The report names the department it prints a total for: with no group above the departments (County, `org.flat`)
+      // that name is a department on the site; otherwise the code's letter names the group it belongs to.
+      const di = byName.has(d.name) ? byName.get(d.name) : O.departments.findIndex((x) => x.letter === (d.code || ' ')[0]);
+      const id = di >= 0 ? `d${di}` : `L${(d.code || ' ')[0]}`;
+      const o = m.get(id) || { name: di >= 0 ? O.departments[di].name : (d.code || ' ')[0], v: 0, cmp: 0, id: di,
+                               href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
       o.v += d.spending[1]; o.cmp += d.spending[0]; o.p = Math.min(o.p, d.page);
-      m.set(letter, o);
+      m.set(id, o);
     }
     return [...m.values()].sort((a, b) => b.v - a.v);
   }
@@ -4340,7 +4351,8 @@
     const tidy = A ? cleanNote : scrubPages;
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
-    const groups = (O.departments || []).map((g) => `${esc(g.name)} (${g.letter})`).join(', ');
+    // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
+    const groups = (O.departments || []).map((g) => (O.flat ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];

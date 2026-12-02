@@ -57,11 +57,11 @@ text:
 
   departments: |
     <h2 class="about-h">Departments and funds</h2>
-    <p>Departments are grouped as {0} <a href="{1}" target="_blank" rel="noopener">{2} budget book</a> groups them: {5}. Each budget line belongs to a department by its account number, with the department's name as the book prints it. {6} does not publish staffing schedules, so there is no Staff section.</p>
+    <p>{0} <a href="{1}" target="_blank" rel="noopener">{2} budget book</a> prints these departments: {5}. Each budget line belongs to one of them by its account number, with the department's name as the book prints it. {6} does not publish staffing schedules, so there is no Staff section.</p>
 
   elected: |
     <h2 class="about-h" id="about-elected" tabindex="-1">How {0} is run, and the elected offices</h2>
-    <p>Three {1}, elected by the voters, manage {0}. Alongside them, officials elected on their own (the "row offices": Controller, Coroner, Recorder of Deeds, Treasurer, Clerk of Courts, Prothonotary, Register of Wills, Sheriff and District Attorney) head their own offices, and the judges of the Court of Common Pleas and the Magisterial District Judges are elected too. {2} <a href="{3}" target="_blank" rel="noopener">{4} budget presentation (slide {5})</a> marks each of them with an asterisk on its organizational chart, and the audited report's <a href="{6}" target="_blank" rel="noopener">list of elected officials</a> names them. Departments headed by an elected official, or serving elected judges, say so on their page and in the department lists. The budget book's own groups, and their printed totals, are unchanged.</p>
+    <p>Three {1}, elected by the voters, manage {0}. Alongside them, officials elected on their own (the "row offices": Controller, Coroner, Recorder of Deeds, Treasurer, Clerk of Courts, Prothonotary, Register of Wills, Sheriff and District Attorney) head their own offices, and the judges of the Court of Common Pleas and the Magisterial District Judges are elected too. {2} <a href="{3}" target="_blank" rel="noopener">{4} budget presentation (slide {5})</a> marks each of them with an asterisk on its organizational chart, and the audited report's <a href="{6}" target="_blank" rel="noopener">list of elected officials</a> names them. Departments headed by an elected official, or serving elected judges, say so on their page and in the department lists.</p>
 
   funds: |
     <p>{0} books print fund letters without names. The names shown here come from {1} audited annual reports:</p>

@@ -264,8 +264,12 @@ def main(extra_failures: int = 0) -> int:
         u = org["units"][ui]
         g = org["departments"][u["dept"]]
         r = units_csv.get(code)
-        ok = g["letter"] == code[0] and (r is None or (u["name"] == r["department"] and g["name"] == r["group"]
-                                                       and r["group_letter"] == code[0] and u.get("page") == int(r["department_page"])))
+        if org.get("flat"):   # one level: the department a code belongs to is the department the file names
+            ok = (r is None or (u["name"] == r["department"] and g["name"] == r["department"]
+                                and g["letter"] == r["group_letter"] and u.get("page") == int(r["department_page"])))
+        else:
+            ok = g["letter"] == code[0] and (r is None or (u["name"] == r["department"] and g["name"] == r["group"]
+                                                           and r["group_letter"] == code[0] and u.get("page") == int(r["department_page"])))
         if not ok:
             bad += 1
             print(f"FAIL {code}: shown as {g['name']} / {u['name']}")
@@ -298,8 +302,9 @@ def main(extra_failures: int = 0) -> int:
             if abs(gs - ts) >= 0.5:
                 bad += 1
                 print(f"FAIL {key} {kd}: groups {gs:,.0f} != series {ts:,.0f}")
-    print(f"{'ok  ' if not bad else 'FAIL'} {len(org['codes'])} department codes in {len(org['departments'])} groups; "
-          f"department and group totals add up in every series")
+    what = "departments" if org.get("flat") else "groups"
+    print(f"{'ok  ' if not bad else 'FAIL'} {len(org['codes'])} department codes in {len(org['departments'])} {what}; "
+          f"department and {what} totals add up in every series")
     failures += bad
 
     failures += check_changes(budget, changes, csv_rows, want_book, book_year, newest)
