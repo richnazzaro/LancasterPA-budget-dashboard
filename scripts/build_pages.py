@@ -31,6 +31,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import govconfig
 
@@ -88,6 +89,76 @@ def government_pages(entry: dict) -> list[str]:
     return pages
 
 
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{href}">
+<meta http-equiv="refresh" content="0; url={href}">
+<title>Moved</title>
+</head>
+<body><p>This page moved to <a href="{href}">{href}</a>.</p></body>
+</html>
+"""
+
+
+def government_redirects(entry: dict) -> dict[str, str]:
+    """{old address (page path under /<route>/): the address it now lives at} from budget.json `redirects`.
+
+    A government writes the list when an address changes (an old page address, a group that became a page); the site
+    keeps the old link working with a small stub, because GitHub Pages has no rewrites. Each `to` is written the way
+    the site addresses its own pages: a page path, optionally a query and a fragment, under the same government
+    ("?f=General Fund#sec-flow")."""
+    budget = _read_json(WEB / entry["data_path"] / "budget.json")
+    pages = government_pages(entry)
+    out: dict[str, str] = {}
+    for r in budget.get("redirects") or []:
+        frm = str(r.get("from") or "").strip("/")
+        to = str(r.get("to") or "").strip()
+        if not frm or not to:
+            raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: a redirect needs "
+                                        f"both 'from' and 'to' ({r!r})")
+        if frm not in pages:
+            raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect from "
+                                        f"{frm!r} is not a page path of this government")
+        if frm in out:
+            raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect from "
+                                        f"{frm!r} listed twice")
+        path, _, frag = to.partition("#")
+        page, _, query = path.partition("?")
+        page = page.strip("/")
+        if page not in pages:
+            raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: redirect to "
+                                        f"{to!r} does not name an address of this government ({page!r})")
+        href = f"/{entry['route']}/" + (f"{page}/" if page else "")
+        if query:
+            href += "?" + quote(query, safe="=&")
+        if frag:
+            href += "#" + frag
+        out[frm] = href
+    return out
+
+
+def _redirect_path(route: str, page: str) -> Path:
+    return WEB / route / page / "index.html" if page else WEB / route / "index.html"
+
+
+def _redirect_stub(href: str) -> str:
+    return REDIRECT_TEMPLATE.format(href=html.escape(href, quote=True))
+
+
+def expected_redirects(manifest: dict | None = None) -> dict[Path, str]:
+    """{file to write: the href it sends to} — a stub, never the site's page."""
+    manifest = manifest or _read_json(MANIFEST)
+    out: dict[Path, str] = {}
+    for gid in manifest["site"]["governments"]:
+        entry = manifest["governments"][gid]
+        for page, href in government_redirects(entry).items():
+            out[_redirect_path(entry["route"], page)] = href
+    return out
+
+
 def _path_slug(s: str, entry: dict) -> str:
     if not s or slug(s) != s:
         raise govconfig.ConfigError(f"{govconfig.rel(WEB / entry['data_path'] / 'budget.json')}: org slug {s!r} is not "
@@ -131,6 +202,11 @@ def write() -> int:
     """Write every page; remove pages for addresses that no longer exist. Returns the number of pages."""
     manifest = _read_json(MANIFEST)
     want = expected(manifest)
+    redirects = expected_redirects(manifest)
+    clash = set(redirects) & set(want)
+    if clash:
+        raise govconfig.ConfigError("redirect from an address that is also a page: "
+                                    + ", ".join(govconfig.rel(p) for p in sorted(clash)))
     page = stamp(TEMPLATE.read_text(encoding="utf-8"), manifest)
     if TEMPLATE.read_text(encoding="utf-8") != page:
         TEMPLATE.write_text(page, encoding="utf-8")
@@ -138,14 +214,19 @@ def write() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_text(encoding="utf-8") != page:
             path.write_text(page, encoding="utf-8")
+    for path, href in redirects.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        stub = _redirect_stub(href)
+        if not path.exists() or path.read_text(encoding="utf-8") != stub:
+            path.write_text(stub, encoding="utf-8")
     for path in _generated(manifest):
-        if path not in want:
+        if path not in want and path not in redirects:
             path.unlink()
             d = path.parent
             while d != WEB and d.is_dir() and not any(d.iterdir()):
                 d.rmdir()
                 d = d.parent
-    return len(want)
+    return len(want) + len(redirects)
 
 
 def check(gov_id: str | None = None) -> int:
@@ -153,6 +234,7 @@ def check(gov_id: str | None = None) -> int:
     government's pages, plus the site-wide 404 page for the default government."""
     manifest = _read_json(MANIFEST)
     want = expected(manifest)
+    redirects = expected_redirects(manifest)
     default = manifest["site"]["default_government"]
     scope = None if gov_id is None else {gov_id} | ({None} if gov_id == default else set())
     page = TEMPLATE.read_text(encoding="utf-8")
@@ -168,14 +250,22 @@ def check(gov_id: str | None = None) -> int:
         elif path.read_text(encoding="utf-8") != page:
             print(f"FAIL page stale (differs from web/index.html): {govconfig.rel(path)}")
             bad += 1
+    for path, href in redirects.items():
+        if not path.exists():
+            print(f"FAIL redirect missing: {govconfig.rel(path)}")
+            bad += 1
+        elif path.read_text(encoding="utf-8") != _redirect_stub(href):
+            print(f"FAIL redirect stale: {govconfig.rel(path)}")
+            bad += 1
     routes = {manifest["governments"][g]["route"] for g in (scope or manifest["governments"])
               if g and g in manifest["governments"]}   # a government site.yaml does not list has no pages
     for path in _generated(manifest):
-        if path not in want and path.relative_to(WEB).parts[0] in routes:
+        if path not in want and path not in redirects and path.relative_to(WEB).parts[0] in routes:
             print(f"FAIL page for an address the site no longer has: {govconfig.rel(path)}")
             bad += 1
     if not bad:
-        print(f"ok   pages: {len(mine)} address pages{'' if gov_id is None else f' for {gov_id}'} match web/index.html")
+        extra = f" and {len(redirects)} redirect{'s' if len(redirects) != 1 else ''}" if redirects else ""
+        print(f"ok   pages: {len(mine)} address pages{'' if gov_id is None else f' for {gov_id}'} match web/index.html{extra}")
     return bad
 
 
