@@ -3744,7 +3744,7 @@
     const sum = (gen.length || nt.length) ? `<ul class="wc-sum">${gen.map((x) => `<li>${x}</li>`).join('')}${nt.join('')}</ul>` : '';
     if (!lede && !sum) return '';
     const bars = units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by bureau</summary>${divBars(units, { from: key(P.year_before, 'budget'), to: key(P.year, 'proposed') }, 'wc-du', { title: 'Bureau' })}</details>` : '';
-    const only = found ? '' : `<p class="wc-totals-only muted">${esc(V('proposed_total_only') || 'The proposed report prints this department\'s total only.')}</p>`;
+    const only = found ? '' : `<p class="wc-totals-only muted">${esc(SENT('proposed_total_only', "The proposed report prints this department's total only."))}</p>`;
     return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${yl(D.newest_year)}</h2>
       ${lede ? `<p class="wc-lede-sm">${lede}</p>` : ''}${sum}${only}${bars}
       <p><a class="btn btn-outline wc-more" href="${esc(changesHash({ y: P ? P.year : D.newest_year, m: 'proposed' }))}">See everything that changed →</a></p></section>`;
