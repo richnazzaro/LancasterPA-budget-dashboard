@@ -5,3 +5,5 @@ real_estate,2024,2023-24,24.0186,mills,2024,,2023-24 gfb lancaster sd.pdf#page=1
 real_estate,2025,2024-25,24.4389,mills,2025,,2024-25 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 24.0186 then 24.4389 mills, +1.75% against the Act 1 index of 7.4%"
 real_estate,2026,2025-26,25.4775,mills,2026,,25-26 budget.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 24.4389 then 25.4775 mills, +4.25% against the Act 1 index of 5.6%"
 real_estate,2027,2026-27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 25.4775 then 26.6749 mills, +4.7% against the Act 1 index of 4.9%"
+earned_income,2026,2025-26,0.5,%,2026,,25-26 budget.pdf#page=12,"Act 1 comparison: 6151 Current Act 511 Earned Income Taxes 0.500% in 2025-26, unchanged (0.00%)"
+earned_income,2027,2026-27,0.5,%,2027,,2026-27 gfb lancaster sd.pdf#page=12,"Act 1 comparison: 6151 Current Act 511 Earned Income Taxes 0.500% in 2026-27, unchanged (0.00%)"
