@@ -51,7 +51,7 @@ features:
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
   tax_estimate: auto                     # mapping/tax_rates.csv has the millage each form prints (2021-22 to 2026-27)
-  budget_calendar: "off"                 # needs content/calendar.yaml written from the district's own documents
+  budget_calendar: auto                  # content/calendar.yaml: the Act 1 of 2006 and Public School Code calendar
   context_facts: "off"                   # needs notes/context_facts.csv
   unit_descriptions: "off"               # needs description text from the district's own documents
   income_sources: auto                   # shown when mapping/income_sources.csv has rows

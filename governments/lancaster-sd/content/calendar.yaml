@@ -1,0 +1,291 @@
+# The School District's budget calendar page (/school/budget-calendar): how the budget is made under the
+# Public School Code and Act 1 of 2006.
+# scripts/manifest.py copies this into web/data/manifest.json (`calendar`); web/app.js renders it.
+#
+# REFRESH EACH YEAR (December), when the Department of Education publishes the next Act 1 timeline: the
+# election-derived `date`s below (Jan 28, Feb 17, Feb 22, Mar 19, May 31, Jun 10, Jun 20 for 2027) and the
+# `when` text beside them. The law fixes the intervals (110/90/85/60/30/20/10 days before adoption or the
+# primary), not the calendar days, so those steps carry YYYY-MM-DD and are marked "Next" only in their own
+# cycle. The days the law does fix — June 30, July 1, September 15, September 30 — carry MM-DD and repeat.
+# The source for each cycle's days is PDE's Act 1 timeline for that year.
+#
+# documents   the PDFs the page cites, each with the page that prints each section (section_pages).
+#             Section keys must not collide across documents: calDoc() takes the first document that has one.
+# steps       the timeline, in time order: month, deadline, when, date, title, who, body, missed, cite.
+# sections    the page's panels, in order: id, title, html. In the html:
+#               [[311(a)]]          a citation, linked to that section's page
+#               [[311(a)|text]]     ... with the link text replaced
+#               {code_title}        the document's title, inside prose
+#               {{timeline}}        the timeline drawn from `steps`
+#               {{cite:333(b)(1)}}  a lone citation, for a quote's footer
+# footer      the closing paragraph.
+
+title: How the School District's budget is made
+nav_label: The Budget Calendar
+intro: >-
+  The School District of Lancaster sets its budget on the state's calendar: a preliminary budget in
+  winter when a tax rate would rise by more than the state's index, a proposed final budget in May,
+  then public inspection and public notice, and adoption by June 30. Every rule here links to the
+  section and page that sets it.
+documents:
+  code:
+    title: Public School Code of 1949, Article VI
+    link_text: the Public School Code
+    url: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1949/0/0014..PDF
+    section_pages:
+      '671': 182
+      671(a): 182
+      671(b)(1): 182
+      671(b)(2): 182
+      671(b)(3): 183
+      '672': 183
+      672(a): 183
+      '687': 192
+      687(a)(1): 192
+      687(a)(2)(i): 192
+      687(a)(2)(ii): 192
+      687(b): 192
+      687(c): 193
+      687(d): 193
+      687(h): 194
+      '688': 195
+  act1:
+    title: Taxpayer Relief Act (Act 1 of 2006)
+    link_text: Act 1 of 2006
+    url: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/2006/1/0001..PDF
+    section_pages:
+      '313': 7
+      313(1): 7
+      '311': 6
+      311(a): 6
+      311(b): 6
+      311(c): 6
+      311(d)(1): 6
+      311(d)(2): 6
+      311(d)(3): 7
+      '312': 7
+      312(a): 7
+      312(b): 7
+      312(c): 7
+      '333': 16
+      333(b)(1): 17
+      333(c)(3): 18
+      333(d)(1): 18
+      333(e): 18
+      333(j): 20
+      333(j)(2): 20
+      333(l): 21
+steps:
+- month: Sep
+  deadline: true
+  when: Sept 1 and Sept 30
+  date: '09-30'
+  cite:
+    doc: act1
+    section: '313'
+  title: The state sets the index for the next budget
+  who:
+  - PDE
+  body: 'By September 1 the Department of Education publishes the base index in the Pennsylvania Bulletin, and by September 30 it tells each district its adjusted index and the days on which each step of the cycle must happen [[313(1)]]. The index is the most a district may raise a tax rate without a vote of its residents or an exception the state approves [[333(b)(1)]].'
+- month: Jan
+  deadline: true
+  when: By Jan 28, 2027
+  date: '2027-01-28'
+  cite:
+    doc: act1
+    section: 311(d)(1)
+  title: The district publishes a preliminary budget, or promises to stay within the index
+  who:
+  - School Board
+  body: 'One hundred and ten days before the primary election the board must either make its proposed preliminary budget available for public inspection or adopt a resolution saying that it will not raise any tax rate for the coming school year by more than its index [[311(c), 311(d)(1)]]. A board that adopts the resolution does not prepare a preliminary budget — and may not ask the state for an exception that year [[311(d)(3)]]; it reports the resolution and its proposed rates to the department within five days [[311(d)(2)]].'
+- month: Feb
+  deadline: true
+  when: By Feb 17, 2027
+  date: '2027-02-17'
+  cite:
+    doc: act1
+    section: 311(a)
+  title: The board adopts the preliminary budget
+  who:
+  - School Board
+  body: 'Ninety days before the primary the board adopts the preliminary budget for the coming school year: estimated revenues and spending, and any proposed tax rates, on the state''s form [[311(a), 311(b)]]. It was open to public inspection for at least 20 days, and its adoption was noticed at least 10 days ahead; the board may hold a public hearing first but is not required to [[311(c)]].'
+- month: Feb
+  deadline: true
+  when: By Feb 22, 2027
+  date: '2027-02-22'
+  cite:
+    doc: act1
+    section: 333(e)
+  title: A proposed tax increase goes to the state
+  who:
+  - Superintendent
+  body: 'If the preliminary budget raises any tax rate, the district reports the increase to the Department of Education no later than 85 days before the primary [[333(e)]]. The department compares it with the district''s index and answers within 10 days, and no later than 75 days before the election.'
+- month: Mar
+  deadline: true
+  when: By March 4, or by March 19, 2027
+  date: '2027-03-19'
+  cite:
+    doc: act1
+    section: 333(c)(3)
+  title: 'Asking for more than the index: an exception, or a vote'
+  who:
+  - School Board
+  - Public
+  body: 'A district that needs more than its index asks the department for a referendum exception; the request is due 75 days before the primary, after a week''s published notice of the intent to make it [[333(j)(2)]], and the department rules by March 24 [[333(j)]]. For a rate above the index even after the exceptions, the board sends the question to the election board of each county in the district at least 60 days before the primary — March 19 — for a vote at the May primary [[333(c)(3)]].'
+  missed_label: If the vote fails
+  missed: 'If the voters do not approve the question, the board may raise the rate only up to its index [[333(d)(1)]].'
+- month: May
+  deadline: true
+  when: By May 31, 2027
+  date: '2027-05-31'
+  cite:
+    doc: code
+    section: 687(a)(1)
+  title: The proposed final budget is adopted
+  who:
+  - School Board
+  body: 'At least thirty days before it adopts the budget, the board prepares the proposed budget on the uniform form the Department of Education supplies, which names each function, subfunction and major type of spending, and its president certifies to the department that the budget has been prepared and will be open to inspection [[687(a)(1)]].'
+- month: Jun
+  deadline: true
+  when: By June 10, 2027
+  date: '2027-06-10'
+  cite:
+    doc: code
+    section: 687(a)(2)(i)
+  title: The proposed final budget is open to inspection
+  who:
+  - Public
+  body: 'The proposed budget is printed or otherwise made available to anyone who asks, at least twenty days before the vote to adopt it, and copies are available at a charge no higher than the going rate for copying [[687(a)(2)(i), 687(a)(2)(ii)]].'
+- month: Jun
+  deadline: true
+  when: By June 20, 2027
+  date: '2027-06-20'
+  cite:
+    doc: act1
+    section: 312(c)
+  title: Public notice of the vote
+  who:
+  - School Board
+  body: 'The board gives public notice that it intends to adopt the annual budget at least ten days before the vote, and it may hold a public hearing first [[312(c)]]. The School Code has the same ten-day rule and forbids final action before it [[687(a)(1)]].'
+- month: Jun
+  deadline: true
+  when: By June 30
+  date: '06-30'
+  cite:
+    doc: act1
+    section: 312(a)
+  title: The board adopts the budget and levies the tax
+  who:
+  - School Board
+  body: 'The board adopts the annual budget by the last day of the fiscal year before the one it covers [[312(a)]], with the appropriation measures that put it into effect [[687(b)]]. Spending may not exceed the money the district will have, including the proposed tax levy and the state appropriation [[687(b)]], and its school taxes are levied between February and June of that year [[672(a)]].'
+  missed: 'If the state has not enacted the appropriation for basic education funding by June 15, the district may adopt its budget after the last day of June, but no more than fifteen days after the appropriation passes — and the ten days'' public notice still applies [[671(b)(1), 671(b)(2), 671(b)(3)]].'
+- month: Jul
+  deadline: false
+  new_year: true
+  when: July 1
+  date: '07-01'
+  cite:
+    doc: code
+    section: 671(a)
+  title: The school year begins
+  who:
+  - School Board
+  - Public
+  body: 'The fiscal year runs from July 1 to June 30 [[671(a)]], so the budget adopted in June is the one in force for the school year the site labels 2027–28.'
+- month: Jul
+  deadline: true
+  when: Within fifteen days of adoption
+  cite:
+    doc: code
+    section: 687(b)
+  title: The adopted budget goes to the state
+  who:
+  - Superintendent
+  body: 'Within fifteen days of adopting the budget the district sends the Department of Education an electronic copy, and the department publishes it on its website within thirty days of receiving it [[687(b)]]. In the state''s own calendar that date is July 15.'
+- month: Sep
+  deadline: true
+  when: By Sept 15
+  date: '09-15'
+  cite:
+    doc: code
+    section: 687(h)
+  title: The district reports what it is holding back
+  who:
+  - Superintendent
+  body: 'By September 15 the district gives the department its adopted budget and states how much revenue it is holding above what it budgeted to spend, and why [[687(h)]]. A district that raises real estate taxes has to keep its estimated ending unreserved fund balance under a limit that falls as the budget grows, from 12% of spending for the smallest budgets to 8% for the largest [[688]].'
+- month: null
+  deadline: false
+  when: During the school year
+  cite:
+    doc: code
+    section: 687(d)
+  title: Changing the budget after it is adopted
+  who:
+  - School Board
+  body: 'The board may move an unencumbered balance from one kind of spending to another, but only during the last nine months of the fiscal year [[687(d)]]. It may add to the budget for an emergency — an epidemic, a flood, a fire — out of unspent balances, unappropriated revenue or a temporary loan, and a loan needs two thirds of the board [[687(c)]].'
+sections:
+- id: cal-year
+  title: The budget calendar
+  html: |-
+    <section class="panel" id="cal-year" tabindex="-1" aria-labelledby="cal-year-t"><h2 class="panel-title" id="cal-year-t">The budget calendar</h2>
+            <p class="cal-lead"><strong>The school year runs July 1 to June 30,</strong> so each year's budget is made in the twelve months before it starts, with an earlier round in the winter when the district wants to raise a tax rate by more than the state's index. The School Board prepares and adopts it; the public reads it, comments on it and, above the index, votes on it.</p>
+            <div class="cal-wrap">{{timeline}}</div>
+            <p class="cal-note">The days in the winter and spring are the ones the Department of Education published for the 2027–28 cycle in its <a class="src" href="https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/ssact1%20timeline%202027-28%20fiscal.pdf" target="_blank" rel="noopener">Act 1 timeline</a>. The law fixes the intervals — 110, 90, 85, 60, 30, 20 and 10 days before an adoption or an election — so they move with the spring primary each year.</p>
+            <ul class="cal-key">
+              <li><span class="cal-deadline-tag">Deadline</span> A date the state's law sets. Where the law says what happens if the date is missed, the step says so.</li>
+              <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. Days the law fixes on the calendar — June 30, July 1, September 15, September 30 — repeat every year; a day that depends on the election is marked only in the cycle it was published for.</li>
+              <li><span class="cal-who-tag">School Board</span> <span class="cal-who-tag">Superintendent</span> <span class="cal-who-tag">PDE</span> <span class="cal-who-tag">Public</span> Who acts at that step. PDE is the Pennsylvania Department of Education.</li>
+              <li>Steps with no month are tied to another step rather than to a date.</li>
+            </ul>
+          </section>
+- id: cal-two
+  title: Two budgets, and the index
+  html: |-
+    <section class="panel" id="cal-two" tabindex="-1" aria-labelledby="cal-two-t"><h2 class="panel-title" id="cal-two-t">Two budgets, and the index</h2>
+            <p>{code_title} gives the district one budget a year, due by June 30 [[312(a)]]. {act1_title} added a step before it: a <strong>preliminary budget</strong>, adopted in the winter, in which the district says how far it intends to raise tax rates for the school year ahead [[311(a)]].</p>
+            <p>Each year the board chooses between that and a promise. It either prepares the preliminary budget, or adopts a resolution saying that no tax rate will rise by more than the district's index [[311(d)(1)]]. The resolution skips the preliminary budget, and it also gives up the year's chance to ask the state for an exception [[311(d)(3)]].</p>
+            <h3 class="cal-h3">The index</h3>
+            <p>The index is the percentage the Department of Education works out for each district, publishes in the Pennsylvania Bulletin each September 1 and sends to the district by September 30 [[313(1), 333(l)]]. A district may raise a tax rate by up to its index without asking anyone.</p>
+            <blockquote class="cal-quote"><p>“Except as set forth in subsection (j), unless there is compliance with subsection (c), a board of school directors may not … increase the rate of a tax levied for the support of the public schools by more than the index.”</p><footer>{{cite:333(b)(1)}}</footer></blockquote>
+            <p class="cal-note">Above the index, the district needs one of two things: an exception the department approves for a kind of cost the index does not cover, or a majority vote of the district's residents at the primary election [[333(j), 333(c)(3)]]. A question the voters reject leaves the board able to raise the rate only up to the index [[333(d)(1)]].</p>
+          </section>
+- id: cal-form
+  title: What the budget must show
+  html: |-
+    <section class="panel" id="cal-form" tabindex="-1" aria-labelledby="cal-form-t"><h2 class="panel-title" id="cal-form-t">What the budget must show</h2>
+            <p>Both budgets are prepared on a uniform form the Department of Education supplies, which identifies each <strong>function</strong>, <strong>subfunction</strong> and major type of spending, and states the estimated revenues and spending with any proposed tax rates [[311(b), 687(a)(1)]]. That form is what this site reads: spending function by function — 1100 Regular Programs, 1200 Special Programs and so on — with each function's spending divided by type, and the functions grouped into the areas the site lists.</p>
+            <h3 class="cal-h3">Limits the budget has to meet</h3>
+            <ul class="cal-list">
+              <li>Spending may not exceed the money available for the school year, including the proposed tax levy and the state appropriation [[687(b)]].</li>
+              <li>A district that raises real estate taxes may not adopt a budget with an estimated ending unreserved fund balance above a set share of its spending: the share is 12% for the smallest budgets and falls to 8% at $19 million and above [[688]].</li>
+              <li>Any tax rate above the district's index needs the exception or the vote described above [[333(b)(1)]].</li>
+            </ul>
+            <h3 class="cal-h3">When the taxes are set</h3>
+            <p>The board levies the district's school taxes between February and June of the year the school year starts, or within twenty days of the state's basic education appropriation if that comes late [[672(a)]].</p>
+          </section>
+- id: cal-public
+  title: When you can take part
+  html: |-
+    <section class="panel" id="cal-public" tabindex="-1" aria-labelledby="cal-public-t"><h2 class="panel-title" id="cal-public-t">When you can take part</h2>
+            <ul class="cal-list">
+              <li><strong>Read the preliminary budget,</strong> if the district prepares one: it is available for public inspection at least 20 days before the board adopts it [[311(c)]].</li>
+              <li><strong>Hear when it is adopted.</strong> The board publishes notice of its intent to adopt at least 10 days ahead, and may hold a public hearing first [[311(c)]].</li>
+              <li><strong>Read the proposed final budget,</strong> at least 20 days before the vote, with copies at a reasonable charge [[687(a)(2)(i), 687(a)(2)(ii)]].</li>
+              <li><strong>Know the date of the vote,</strong> from a public notice at least 10 days before it [[312(c)]].</li>
+              <li><strong>Vote,</strong> when the district asks for a rate above its index: the question goes to the county election boards at least 60 days before the primary, and is decided at that primary [[333(c)(3)]].</li>
+              <li><strong>Read what the district holds back.</strong> Every September the district tells the state how much revenue it is carrying above its spending, and why [[687(h)]].</li>
+            </ul>
+            <p class="cal-note">This page gives the calendar the law sets, not the board's own meeting dates. The district publishes its meeting agendas and its budget documents on its own site: <a class="src" href="https://sdlancaster.org/grow/district-budget/" target="_blank" rel="noopener">the district's budget page</a>.</p>
+          </section>
+- id: cal-during
+  title: During the school year
+  html: |-
+    <section class="panel" id="cal-during" tabindex="-1" aria-labelledby="cal-during-t"><h2 class="panel-title" id="cal-during-t">During the school year</h2>
+            <ul class="cal-list">
+              <li><strong>Moving money between kinds of spending.</strong> The board may transfer an unencumbered balance, but only during the last nine months of the fiscal year [[687(d)]].</li>
+              <li><strong>Emergencies.</strong> It may add to the budget for an epidemic, a flood, a fire or another catastrophe, from unspent balances, unappropriated revenue or a temporary loan. A temporary loan needs two thirds of the board [[687(c)]].</li>
+              <li><strong>The state's copy.</strong> The adopted budget is filed with the Department of Education within fifteen days of adoption and published on its website [[687(b)]].</li>
+              <li><strong>The fund balance report.</strong> By September 15 the district reports the revenue it holds above its spending and explains why [[687(h)]], and a district that raised real estate taxes must keep its ending unassigned fund balance under the state's limit [[688]].</li>
+            </ul>
+          </section>
+footer: '<p class="hint">The intervals in this calendar come from the Public School Code and Act 1 of 2006; the days of the 2027–28 cycle come from the Department of Education''s Act 1 timeline, which is republished each year. Words used on this site: <a href="/school/terms">Funds and terms</a>. Where the figures come from: <a href="/school/about">About the data</a>.</p>'
