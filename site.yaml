@@ -17,7 +17,7 @@ tax_estimate:
   reassessment_year: 2027
   combinations:                                  # what the tax page can add up: each with its label and governments
     - id: both
-      label: Both (property in the City)
+      label: City and County (property in the City)
       governments: [lancaster-city, lancaster-county]
     - id: city
       label: City only
