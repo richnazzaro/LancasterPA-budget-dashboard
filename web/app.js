@@ -1114,7 +1114,24 @@
     }
     const tax = taxChangeTile(k);
     if (tax) out.push(tax);
+    const bal = balanceStepTile();
+    if (bal) out.push(bal);
     return out;
+  }
+  /* One date printed twice: the older budget's ending estimate for 12/31/<year before> and the newer budget's opening
+     estimate for the same day. The step is big enough that a reader meets it on the balance page and cannot account for
+     it from the budget year, so it is a tile like the department moves and the tax change, not a note under them. */
+  function balanceStepTile() {
+    const t = thinChangeData();
+    if (!t || !D.reserve) return null;
+    const nowE = resFind(t.P.year, 'budget'), prevE = resFind(t.P.year_before, 'budget');
+    const open = nowE && nowE.lines.find((l) => l.t === 'beginning'), end = prevE && resEnd(prevE);
+    if (!open || !end || !end.v) return null;
+    const d = open.v - end.v;
+    if (!d) return null;
+    const yb = yl(t.P.year_before);
+    return [`Fund balance, 12/31/${yb}`, deltaHTML(d, end.v, mny),
+      `${esc(prevE.resolution || `the ${yb} budget`)} ${srcDoc(money(end.v), prevE.doc, end.p)} → ${esc(nowE.resolution || `the ${yl(t.P.year)} budget`)} ${srcDoc(money(open.v), nowE.doc, open.p)} · a re-estimate of the ${yb} close, not ${yl(t.P.year)} money`];
   }
   const RES_STATUS = { actual: 'Actual year-end balance', projected: 'Projected year-end balance', proposed: 'Proposed, not adopted', revised: 'Revised proposal, not adopted' };
   function resChange(e) {
