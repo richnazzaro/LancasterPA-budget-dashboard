@@ -8,7 +8,7 @@ layout:
 text:
   sources: |
     <h2 class="about-h">Sources</h2>
-    <p>Every figure comes from {0} annual General Fund budget forms, as filed with the Pennsylvania Department of Education. Each form prints the district's budget for one school year, July 1 to June 30, so this site shows one figure per year: the <strong>Budget</strong> the form reports. Every number links to the page of the form it came from.</p>
+    <p>Every figure comes from {0} annual General Fund budget forms for the School District of Lancaster, Pennsylvania, as filed with the Pennsylvania Department of Education. Each form prints the district's budget for one school year, July 1 to June 30, so this site shows one figure per year: the <strong>Budget</strong> the form reports. Every number links to the page of the form it came from.</p>
     <p>Years appear as soon as the form that reports them has been processed.</p>
   reserve: |
     <h2 class="about-h">{0}</h2>

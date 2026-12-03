@@ -30,7 +30,7 @@ layout:
 text:
   sources: |
     <h2 class="about-h">Sources</h2>
-    <p>Every figure comes from {0} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
+    <p>This is the City of Lancaster in Lancaster County, Pennsylvania. Every figure comes from {0} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
     <ul>
       <li><strong>{1}: Actual</strong>, the audited spending reported in the budget book published two years later.</li>
       {2}

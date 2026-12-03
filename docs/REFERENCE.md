@@ -40,7 +40,7 @@ The website reads one generated file, `web/data/manifest.json`. It is built by `
 
 | Key | Current value | What it controls |
 |---|---|---|
-| `title` | `Lancaster Budget Dashboard` | The site name: wordmark in the header, every browser tab title, About. |
+| `title` | `Lancaster, PA Budget Dashboard` | The site name: wordmark in the header, every browser tab title, About. |
 | `contact_email` | `budget@nazwel.net` | "Questions or corrections" in the footer and the Contact section of About. Remove the key to hide both. |
 | `repository` | https://github.com/richnazzaro/LancasterPA-budget-dashboard | Every "the project repository" link. |
 | `default_government` | `lancaster-city` | Which government `/` opens on a first visit. A visitor's last choice wins after that (`localStorage` key `entity`). |
@@ -56,7 +56,7 @@ One file per government. The City's is [`governments/lancaster-city/government.y
 | `id`, `kind`, `route` | `lancaster-city`, `city`, `city` | `lancaster-county`, `county`, `county` | The folder name, the kind it follows (`kinds/<kind>.yaml`), and its address: every page of the government is under `/<route>/` (`/city/`, `/county/`; `/` alone opens `site.yaml` `default_government`). Old `#/…` (City) and `#/county/…` links open the same page. |
 | `name` | `City of Lancaster, PA` | `County of Lancaster, PA` | The full name on About. |
 | `short_name` | `City of Lancaster` | `County of Lancaster` | The running head above every page heading, the first part of every tab title, the Funds and terms cross-link, and the fallback name in "Totals by Year" notes. |
-| `title_suffix` | (none) | `: County` | Added to the site name (the County's wordmark and tab titles read "Lancaster Budget Dashboard: County"). |
+| `title_suffix` | (none) | `: County` | Added to the site name (the County's wordmark and tab titles read "Lancaster, PA Budget Dashboard: County"). |
 | `possessive` | `the City of Lancaster's` | `the County of Lancaster's` | Funds and terms intro, About. |
 | `description` | "City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books." | "Lancaster County, PA budget by department and line item, with audited actuals by fund, from the County's published budget books and annual financial reports." | The `<meta name="description">` once the page has loaded (search engines read the one in `index.html`). |
 | `tagline`, `footer` | the independence disclaimer | its County wording | The line under the site name, and the footer. |
@@ -90,14 +90,14 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 
 | What | Search for | Current value | Notes |
 |---|---|---|---|
-| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster Budget Dashboard` | Stamped from `site.yaml` `title` by `scripts/build_pages.py`, in this file and every page copy. After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
+| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster, PA Budget Dashboard` | Stamped from `site.yaml` `title` by `scripts/build_pages.py`, in this file and every page copy. After load, `pageTitle()` in `app.js` sets "<entity short> · <page> · <site_title>". |
 | Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "County and City of Lancaster budget information, straight from their published materials." | Stamped from `site.yaml` `description` by `scripts/build_pages.py`. After load, replaced by the entity's `description`. |
 | Light/dark support | `meta name="color-scheme"` ([L10](../web/index.html#L10)) | `light dark` | Kept in step with the theme toggle by the inline script below it and `applyTheme()`. |
 | Saved-theme script | `localStorage.getItem('theme')` ([L15](../web/index.html#L15)) | key `theme`, values `light` / `dark` | Applies the visitor's choice before the first paint. |
 | Favicon | `rel="icon"` ([L23](../web/index.html#L23)) | inline SVG: `%231d5a3a` (#1d5a3a green), `%23fcfcfa`, `%237fc99b` | Colors are URL-encoded (`%23` = `#`). |
 | Web fonts | `fonts.googleapis.com/css2` ([L26](../web/index.html#L26)) | Source Sans 3 (400–800) and Source Serif 4 (400, 600, 700) | Two copies of the link (one in `<noscript>`): change both. The names must match `--font` and `--serif` in `styles.css`. |
 | Skip link | `id="skip-link"` ([L31](../web/index.html#L31)) | "Skip to content" | |
-| Wordmark | `id="wordmark"` ([L35](../web/index.html#L35)) | "Lancaster Budget Dashboard" | Replaced by `site_title` (+ `title_suffix`). |
+| Wordmark | `id="wordmark"` ([L35](../web/index.html#L35)) | "Lancaster, PA Budget Dashboard" | Replaced by `site_title` (+ `title_suffix`). |
 | City / County tabs | `id="entity-switch"` ([L36](../web/index.html#L36)) | "City" (`/city/`), "County" (`/county/`); group label "Budget" | Their links are reset per page by `renderSwitch()` in `app.js`. |
 | Disclaimer | `id="tagline"` ([L37](../web/index.html#L37)) | "This is an independent project, not associated with the City of Lancaster." | Replaced by the entity's `tagline`. |
 | Header navigation | `id="site-nav"` ([L41](../web/index.html#L41)) | Overview · What changed · Your taxes · Home Rule and the Budget · Funds and terms · About the data (each `data-nav`: `home`, `changes`, `tax`, `calendar`, `terms`, `about`; the School's Fund balance page has no rail entry — it marks Overview, as the reserve view does) | `applyChrome()` sets the links per entity, hides "Your taxes" (the What would you pay? page) when `tax_rates.json` did not load or the government's `features.tax_estimate` is off (a School District today; its `/school/tax` page says "This site does not estimate the School District's taxes yet." with links to the governments that have the page), and hides "Budget calendar" (the How the budget is made page) for a government whose `features.budget_calendar` is off — no `content/calendar.yaml` and nothing in `government.yaml` (the School District today). The nav label is each government's `calendar.yaml` `nav_label`: "Home Rule and the Budget" for the City, "The Budget Calendar" for the County. `onRoute()` keeps "What changed" pointing at the current fund and figure. A government with `fund_balance_page` keeps the `/<route>/fund-balance` page (built from `budget.json` `reserve` and `debt`) but no longer lists it in the rail: the Fund list's Fund balance entry opens it. The Reserve Fund (the County's General Fund Balance) has no header link: it is last in every Fund list, and while it is shown Overview is marked current. |
@@ -171,7 +171,7 @@ All colors live in three blocks at the top of the file; the charts read them fro
 | `--cal-next-tint` | `#f0f2ee` | `#18201b` | The wash behind the next step's box, so the box reads as a block of its own (body text on it: 15.1:1 / 14.6:1) | |
 | `--font` | `"Source Sans 3", ui-sans-serif, system-ui, …, sans-serif` | (same) | Body, labels, tables, controls | `Chart.defaults.font.family` in `boot()` |
 | `--serif` | `"Source Serif 4", Georgia, "Times New Roman", serif` | (same) | Headlines, big figures, deck sentence, running head, department names | |
-| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 26px wordmark (“Lancaster Budget Dashboard”, three lines at 260px) and the longest rail entries on one line; measure them before narrowing it further. | |
+| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 21px wordmark (“Lancaster, PA Budget Dashboard”, two lines in the 194px of interior left after the scrollbar gutter) and the longest rail entries on one line; measure them before narrowing it further. | |
 | `--mv-tone` | `var(--fg)` | (follows `--fg`) | The money in/out bars' colour (`.mv-flow`). Both sides use the ink; the five-step ramp `.rv1`–`.rv5` is `--mv-tone` mixed toward `--mv-rest`. Red stays reserved for the shortfall | |
 | `--mv-rest` | `#eff0ec` | `#414a44` | What the ramp mixes toward. Deliberately not `--bg`: the palest step has to stay a mark, not a hole. `.rv5` measures 3.8:1 on light paper and 7.0:1 on dark | |
 
@@ -319,7 +319,7 @@ CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles
 
 ### The Overview: income and spending (`/city/` or `/`, `/county/`)
 
-The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](history/SINGLE_VIEW.md).
+The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The design of that one page is in [DESIGN.md](../DESIGN.md) and its sections in [SITE.md](SITE.md).
 
 | Function | Where | What it writes |
 |---|---|---|
@@ -351,8 +351,8 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 | What you see | Where |
 |---|---|
-| Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3789](../web/app.js#L3789)); the name is `short_name` in `governments/<id>/government.yaml` |
-| Browser tab titles ("City of Lancaster · Overview · Lancaster Budget Dashboard") | `pageTitle` ([L83](../web/app.js#L83)) |
+| Running head above the heading ("City of Lancaster, Pennsylvania") | `addEyebrow()` ([L3789](../web/app.js#L3789)); the name is `name` in `governments/<id>/government.yaml` (`short_name` stays the bare "City of Lancaster" for tab titles and footnotes) |
+| Browser tab titles ("City of Lancaster · Overview · Lancaster, PA Budget Dashboard") | `pageTitle` ([L83](../web/app.js#L83)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L4835](../web/app.js#L4835)) |
 | City / County tab links (each opens the same kind of page in the other entity) | `renderSwitch()` ([L4867](../web/app.js#L4867)) |
 | Addresses: reading the path (`/<route>/<page>`, the query `?y=&m=&c=&f=&k=`), building every internal link, moving to a page in place (`history.pushState`; Back and Forward via `popstate`), following the site's own links without reloading, and moving an old `#/…` address to its path at start-up | `parseHash()` ([L325](../web/app.js#L325)), `ehFor` ([L60](../web/app.js#L60)) and `eh` ([L61](../web/app.js#L61)) (the one link builder: `/<route>/<path>`), `navigate()` ([L373](../web/app.js#L373)), `isAppPath` ([L381](../web/app.js#L381)), `oldHashPath()` ([L384](../web/app.js#L384)), the click and `popstate` listeners in `wire()` ([L3855](../web/app.js#L3855)), `boot()` ([L4876](../web/app.js#L4876)); data and PDF paths from the site's root: `rootPath` ([L63](../web/app.js#L63)); the page files at each address: `scripts/build_pages.py` |
@@ -439,6 +439,8 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | Budget and Actual | `actualsHTML()` ([L1528](../web/app.js#L1528)); its note paragraphs are `actuals_note` in `web/data/county/budget.json`, copied by `scripts/build_county.py` from `text.actuals_note` in `governments/lancaster-county/government.yaml` |
 | The 2026 Budget in Context | `contextHTML()` ([L1941](../web/app.js#L1941)); the facts come from `governments/lancaster-county/notes/context_facts.csv` |
 | One level: "Department" where the City has "Department" and "Bureau" | `kinds/county.yaml` vocabulary (`department`, `unit`, `levels`, `department_plural`, `jump_label`); `org.group_by: none` and `org.flat` in `budget.json`; `departmentsPanelHTML()`, `deptPage()` (nothing about bureaux on a flat page), `thinDeptChangesHTML()` (no bureau bullets) |
+
+**A department-level year is coarser, not finer.** `budget.json` `granularity[key]` is `"department"` for a year whose book prints only department totals: there are no account or object rows to resolve, so the page shows the department total and says so instead of falling back to a finer key. On such a year Compare with offers only the year the reports print, and an address asking for another year snaps back to it. `series(key).rows_printed` marks a series whose rows are themselves printed totals (a report's department totals); only such a series takes the printed-total treatment in `formMember`.
 
 **About the data and Funds and terms**
 

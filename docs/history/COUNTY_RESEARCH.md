@@ -1,6 +1,6 @@
 # County research (2026-11-20)
 
-Answers to the open questions in `docs/COUNTY_PLAN.md`. Sources are the County's own sites, plus the three books in `governments/lancaster-county/sources/`. Nothing here is guessed; gaps are marked "not found".
+Answers to the questions the County build raised while it was planned. Sources are the County's own sites, plus the three books in `governments/lancaster-county/sources/`. Nothing here is guessed; gaps are marked "not found".
 
 URL notes:
 - `lancastercountypa.gov` and `co.lancaster.pa.us` are the same site (CivicPlus). Both work.
@@ -174,7 +174,7 @@ Names are from the County's monthly-report links on the Budget & Financial page 
 
 ---
 
-## What would change in `docs/COUNTY_PLAN.md`
+## What this research changed in the County plan
 
 1. **Open question 1 (adopted or proposed): settled.** The 2026 book needs no swap. Note in the plan that it was adopted Dec 24, 2025 by Res 79 of 2025 (2–1), with unchanged totals. The site can label 2026 "Adopted", and 2025 and 2024 are adopted too (Res 83 of 2024, Res 91 of 2023). The County's books are all adopted budgets, so the city's "Proposed/Revised" labels do not apply. Cite the resolution for each year.
 2. **Open question 2 (actuals): yes, from the ACFRs.** Add an optional "Actual" phase. It would be General Fund only, in the ACFR's categories (revenue by source, expenditure by function), budgetary basis, 2020–2025, with each ACFR's own budget-versus-actual schedule as the source. It cannot be tied to department or account lines. Because actuals run above budgets (grants added mid-year), do not draw a variance chart from it without the Final column.
@@ -366,7 +366,7 @@ What can be proven for 2025 (General Fund, original budget, ACFR function agains
 - "2026 has no actuals yet: the 2026 ACFR will be published around mid-2027."
 - Treat the County's own budget figures (adopted books and resolutions) as the budget and the ACFR as the actual; never derive a budget from the ACFR's Original column for 2023 or 2024.
 
-**Changes to `docs/COUNTY_PLAN.md` from this spec:**
+**Changes this spec made to the County plan:**
 1. Add an "Actuals" phase using the schedules above; first deliverable is fund-level totals for 2023–2025.
 2. Remove any plan to chart actual against budget by department.
 3. Add the flags in section 4 to `governments/lancaster-county/notes/known_issues.csv` and to the About panel.

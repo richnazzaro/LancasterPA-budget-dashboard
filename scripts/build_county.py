@@ -61,7 +61,7 @@ so they sit in their own block, budget.json `actuals`, not in `series`:
   book       the books' budget totals for the same year and fund (revenue, expense), from the book the series uses,
              for showing beside the actual totals. A special fund's book revenue includes transfers in.
   sources    each ACFR: doc index, file, path, URL, title.
-`actuals_note` holds the site wording (docs/COUNTY_RESEARCH.md, "What the site should say").
+`actuals_note` holds the site wording (docs/history/COUNTY_RESEARCH.md, "What the site should say").
 fund_balance_gaap.json: the ACFRs' Table 3 fund balances (modified accrual, GAAP), kept apart from the budgetary rows.
 
 Standard library only.
