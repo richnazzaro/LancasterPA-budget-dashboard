@@ -29,10 +29,9 @@ What each document answers. Planning and status are kept in the Obsidian vault (
 
 ## History
 
-Completed work, kept for reference only:
+**Handoffs, plans and status reports do not live in this repository** — they go in the Obsidian vault (`log.md`, `Wiki/Features/`), which is where the record of what was done and what is open belongs. What stays here is material a maintainer reads to do the work: sources, specs and measured baselines.
 
-- [history/COUNTY_PLAN.md](history/COUNTY_PLAN.md) and [history/COUNTY_RESEARCH.md](history/COUNTY_RESEARCH.md) — the County build.
-- [history/SINGLE_VIEW.md](history/SINGLE_VIEW.md) — the single-view home page.
+- [history/COUNTY_RESEARCH.md](history/COUNTY_RESEARCH.md) — where the County's figures come from, and the import specs the extractors follow.
 - [history/baseline-inventory.csv](history/baseline-inventory.csv) — the old count of hardcoded values.
 
 ## Outside `docs/`
