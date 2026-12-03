@@ -500,8 +500,9 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 10px 12px 10px; }
   #view .page-head { order: -3; }
   #view .phone-toc { order: -2; }
-  #view .wc-home, #view .sec-changes, #view .sec-changes-link { order: -1; }
-  /* The merged overview: the tax section and the money in/out block belong to the verdict, above What changed. */
+  #view .sec-changes, #view .sec-changes-link, #view .overview { order: -1; }
+  /* The verdict blocks lead: What it costs you, then What changed beside Totals by Year, then the money in/out
+     block -- the order the markup is written in, lifted above the page's other sections. */
   #view .mv-panel { order: -1; }
   /* The merged Overview opens with its own title: the view bar is a control, and on a phone it sat above the
      verdict. Head, then contents, then the bar. */
@@ -720,9 +721,8 @@ html { scroll-padding-top: var(--pin-h, 0px); }
 }
 
 @media (max-width: 767px) {
-  /* Phones, home: the compact filters, the headline, then What changed and the rest of the flow. */
-  .home-flow .overview { display: contents; }
-  .home-flow .overview > .panel { margin: 0 0 24px; }
+  /* Phones, home: the compact filters, the headline, then What it costs you, What changed with Totals by Year beside
+     it (stacked, still one block), and only then the money in/out block and the rest of the flow. */
   .crumbs a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
   .back-link a, .wc-switch { min-height: 44px; display: inline-flex; align-items: center; }
 }
@@ -841,9 +841,9 @@ a.src { white-space: nowrap; }
 /* Proposed marker is a diamond, Revised a ring: the two stay apart even where their values nearly coincide. */
 .trend-legend .dot.diamond { border-radius: 0; width: 9px; height: 9px; transform: rotate(45deg); }
 
-/* Home: What changed leads, with Totals by Year beside it. The controls are the same always-open row on every page
-   (.controls above). */
-.overview > .wc-home { order: -1; }
+/* Home: the verdict first -- What it costs you (where the government has a rate to cost), then What changed with
+   Totals by Year beside it, then Income and spending. The grid's two panels are written in that order in
+   app.js `homeView()`, so no `order` is needed here; they stay paired at every width. */
 
 /* Contents rail: the page's own outline under the page you are on */
 .rail-sub { margin: 0; padding: 0 0 6px 15px; list-style: none; border-left: 1px solid var(--border); margin-left: 4px; }
