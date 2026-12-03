@@ -1400,6 +1400,14 @@
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
     const dates = formDates();
     const debt = debtBlock(y);
+    // Where a form's other financing shows: the intrafund transfer has one printed line (9800) and no transfer-out line,
+    // so the page says so where the reader meets the parts of the balance.
+    const txNote = (() => {
+      const R = rows(key(y, 'budget')), r98 = R.find((r) => /^98/.test(r.code) && r.v > 0.5), r93 = R.find((r) => /^9350$/.test(r.code) && r.v > 0.5);
+      if (!r98) return '';
+      const side = r93 ? ` ${src(money(r93.v), key(y, 'budget'), r93.d, r93.p)} more comes from ${esc(V('self_possessive'))} enterprise funds (9350).` : '';
+      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In — its code for money moved between programs inside one fund — but the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only), so on the form the transfer adds to resources rather than netting out.${side} This site leaves both out of income.</p>`;
+    })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
       ${filtersHTML()}
@@ -1410,7 +1418,7 @@
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
         <p class="panel-note">One bar per form and date; two bars on one date are two estimates of the same balance.</p></section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">How the Balance Changes: ${esc(formWord(y))}</h2>${detail}</section>
-      ${same}${debt}${parts}
+      ${same}${debt}${parts}${txNote}
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">At the start</th><th scope="col" class="num">At the end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
@@ -1574,7 +1582,7 @@
      Sum those lines for one figure. Null for a budget-book government, and for a year whose income covers spending. */
   function formFinancing(k) {
     if (!singleBudget() || !D.not_income) return null;
-    const gf = D.funds.indexOf(primFund()), cls = { borrowing: 0, transfer: 0 };
+    const gf = D.funds.indexOf(primFund()), cls = { borrowing: 0, transfer: 0, intrafund: 0, enterprise: 0 };
     let inc = 0, out = 0;
     for (const r of rows(k)) {
       if (gf >= 0 && r.fund !== gf) continue;
@@ -1582,11 +1590,15 @@
       else {
         const c = nonIncome(r.ai);
         if (!c) inc += r.v;
-        else if (c in cls) cls[c] += r.v;
+        else if (c in cls) {
+          cls[c] += r.v;
+          // 9800 is a transfer between programs of one fund; 9350 comes from an enterprise fund (the Food Service Fund).
+          if (c === 'transfer') { if (/^98/.test(r.code)) cls.intrafund += r.v; else cls.enterprise += r.v; }
+        }
       }
     }
     const gap = out - inc, other = cls.borrowing + cls.transfer;
-    return gap > 0.5 && other > 0.5 ? { gap, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, other } : null;
+    return gap > 0.5 && other > 0.5 ? { gap, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, intrafund: cls.intrafund, enterprise: cls.enterprise, other } : null;
   }
   /* The sentence that names what fills the gap, and what the budget does to the balance: "It takes in $282.2M, $18.7M
      less than it spends; the budget form fills that with $3.0M borrowed and $16.3M transferred in from the District's own
@@ -1597,12 +1609,16 @@
     if (!p) return '';
     const bits = [];
     if (p.borrowing > 0.5) bits.push(`${mny(p.borrowing)} borrowed`);
-    if (p.transfer > 0.5) bits.push(`${mny(p.transfer)} transferred in from ${esc(V('self_possessive'))} own funds`);
-    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends; the ${esc(bookWord())} fills that with ${andList(bits)}, which this site does not count as income.`;
+    if (p.intrafund > 0.5) bits.push(`${mny(p.intrafund)} of intrafund transfers`);
+    if (p.enterprise > 0.5) bits.push(`${mny(p.enterprise)} from ${esc(V('self_possessive'))} enterprise funds`);
+    const rest = p.other - p.gap;
+    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends. That is covered by ${mny(p.other)} of other financing sources — ${andList(bits)} — which this site does not count as income.`;
     const rb = D.reserve && cbFind(parseKey(k).y, 'budget'), beg = rb && cbLine(rb, 'beginning'), end = rb && cbLine(rb, 'ending');
     if (beg && end) {
       const ch = end.v - beg.v;
-      s += ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`;
+      s += rest > 0.5
+        ? ` The ${mny(rest)} over the gap goes to the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`
+        : ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`;
     }
     return s;
   }
@@ -1812,7 +1828,9 @@
     // A form whose gap is filled by other financing sources (borrowing, transfers in) says so, rather than leaving the
     // reader with "not covered by income" when the form does cover it - just not with income.
     const fin = gap > 0 && !draw ? formFinancing(k) : null;
-    const finHow = fin ? [fin.borrowing > 0.5 ? `${money(fin.borrowing)} borrowed` : '', fin.transfer > 0.5 ? `${money(fin.transfer)} transferred in` : ''].filter(Boolean).join(' and ') : '';
+    const finHow = fin ? andList([fin.borrowing > 0.5 ? `${mny(fin.borrowing)} borrowed` : '',
+      fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
+      fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
     const gapWhy = draw ? 'paid from savings' : finHow ? `not covered by income — ${finHow}` : 'not covered by income';
     const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
