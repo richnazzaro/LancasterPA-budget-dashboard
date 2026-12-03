@@ -623,7 +623,11 @@ Rows keep their document, so two forms' estimates of one date stay two estimates
 
 For Lancaster the schedule shows `0510` bonds of $150.0M at 6/30/2025 and $266.0M at 6/30/2026 (the 2025–26 form projected $150.0M for that date), $255.0M projected for 6/30/2027, $5.4M of compensated absences throughout, and $30.0M of short-term payables at every date. `0520` and `0530` print no balance even though the revenue side shows `9200` proceeds of $4.0M (2025–26) and $3.0M (2026–27): the year's new financing is not yet an outstanding balance on the schedule, which is worth asking the district about.
 
-### Step 10. Tax rates: add them by hand
+### The Fund balance page
+
+`build_pages.py` gives a government whose `budget.json` has both `reserve` and `debt` one more address, `/<route>/fund-balance`: the Fund Balance view (the estimate at each date, how the balance changes, the two estimates, What the District Owes, what the balance is made of, and the balance by year), linked in the header between **What changed** and **Your taxes**. `manifest.py` sets the same rule as `fund_balance_page`, which is what shows or hides that link; City and County keep their reserve as a Fund-list view only. The Overview keeps a compact **Fund Balance and Debt by Year** panel (one row per 30 June: the printed balance beside the printed total indebtedness, the newest form's figure for each date, the other form's balance footnoted), and the Fund list's Fund balance entry opens the page rather than drawing the balance twice.
+
+
 
 **This step is manual.** Nothing in the pipeline reads a tax rate yet — not for a school district, not for a City or County budget book. The district's form does print its rates (Real Estate Tax Rate Report, pages 8–12), but `build_school.py` does not read those pages; the rates reach the site only from the hand-kept file below. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
 

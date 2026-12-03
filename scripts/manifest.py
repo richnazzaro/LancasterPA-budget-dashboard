@@ -222,6 +222,10 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         entry["org_as_of"] = gov["org"]["as_of"]
     if gov["display"].get("reserve_name"):
         entry["reserve_name"] = gov["display"]["reserve_name"]
+    # A form that prints a Fund Balance and a Schedule of Indebtedness gets a page of its own for them: one column per
+    # 30 June, the balance beside what the district owes (web/app.js renders it at /<route>/fund-balance/).
+    if budget.get("reserve") and budget.get("debt"):
+        entry["fund_balance_page"] = True
     if text.get("title_suffix"):
         entry["title_suffix"] = text["title_suffix"]
     if text.get("adopted"):

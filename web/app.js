@@ -9,6 +9,7 @@
  *   /<route>/changes                          what changed in the newest year (changes.json, scripts/changes.py)
  *   /<route>/terms                            funds and terms: which funds are tax-funded, what each figure word means
  *   /<route>/budget-calendar                  how the budget is made (features.budget_calendar)
+ *   /<route>/fund-balance                     a form's Fund Balance and what it owes (manifest fund_balance_page)
  * Departments and bureaus follow the city's 2027 org chart (budget.json `org` block, built by
  * scripts/org_structure.py): every line's org code maps to one unit, and each unit to one department.
  * Older bureau links (/<route>/department/<dept>/bureau/<fund--printed group>) redirect to the unit.
@@ -338,6 +339,7 @@
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
+    else if (parts[0] === 'fund-balance') r = { name: 'balance' };
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
       r = parts[2] === 'bureau' && parts[3] ? { name: 'bureau', dept: parts[1], bureau: parts[3] } : { name: 'dept', dept: parts[1] };
@@ -391,7 +393,8 @@
     if (other) parts.shift();
     return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
-  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
+  const balanceHash = (o) => eh(`fund-balance?${query(o)}`);
+  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
   function statusHTML() {
@@ -2023,6 +2026,46 @@
   }
 
   let homePies = []; // [canvas id, items] for the side pies homeView laid out; drawn after render
+  /* The Fund Balance and what the government owes at each 30 June, for the Overview: the printed balance and the printed
+     total indebtedness, each from the newest form that prints the date, with a link to the page that shows the forms. */
+  function yearEndHTML() {
+    if (!D.reserve || !D.debt || !(D.debt.rows || []).length) return '';
+    const bal = new Map(); // date -> the balance one of the forms prints at it (an ending beats a beginning)
+    for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+      if (!l.as_of || (l.t !== 'beginning' && l.t !== 'ending')) continue;
+      const prev = bal.get(l.as_of);
+      // The newest form wins; within one form, the closing balance beats the opening one for the same date.
+      if (!prev || e.doc > prev.doc || (e.doc === prev.doc && l.t === 'ending' && prev.t === 'beginning')) {
+        bal.set(l.as_of, { v: l.v, doc: e.doc, p: l.p, y: e.year, m: e.measure, t: l.t });
+      }
+    }
+    const debtRows = D.debt.rows;
+    const dates = [...new Set([...bal.keys(), ...debtRows.map((r) => r.as_of)])].sort();
+    const debtAt = (d) => debtRows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness').sort((a, b) => b.doc - a.doc)[0] || null;
+    const rows = dates.map((d) => {
+      const b = bal.get(d), w = debtAt(d);
+      const bc = b ? src(money(b.v), key(b.y, b.m), b.doc, b.p) + (b.t === 'beginning' ? ' <span class="ctx-from">start of the year</span>' : '') : '—';
+      const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
+      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
+    }).join('');
+    // A date two forms disagree about (the 2025–26 form closes 6/30/2026, the 2026–27 one opens it): say so, as the page does.
+    const notes = dates.map((d) => {
+      const seen = new Map();
+      for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+        if (l.as_of === d && (l.t === 'beginning' || l.t === 'ending') && !seen.has(l.v)) seen.set(l.v, { v: l.v, doc: e.doc, y: e.year });
+      }
+      const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
+      if (all.length < 2) return '';
+      const [older, newer] = all;
+      return `<p class="draw-note">Two estimates for ${esc(longDate(d))}: the ${esc(yl(older.y))} form puts the balance at ${money(older.v)}; the ${esc(yl(newer.y))} form at ${money(newer.v)}. The column shows the newer one.</p>`;
+    }).join('');
+    return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
+      <h2 class="panel-title" id="yend-t">Fund Balance and Debt by Year</h2>
+      <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown. <a href="${esc(eh('fund-balance'))}">Fund balance and debt in detail</a> shows the forms behind each figure.</p>
+      <div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div>${notes}</section>`;
+  }
+
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -2077,6 +2120,7 @@
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
       ${departmentsPanelHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${trendHTML({}, 'Totals by Year')}${wc}</div>
+      ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
       <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
         <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
@@ -4025,7 +4069,7 @@
     route = r;
     if (scroll) { aboutOpen = false; explainOpen = false; controlsOpen = false; const ls = $('view-status'); if (ls) ls.textContent = ''; } // a new page: the last control announcement no longer applies
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
-    if (route.name !== 'home' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
+    if (route.name !== 'home' && route.name !== 'balance' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
     // A year its reports print only at department level: the report prints the year before beside it and nothing else at
     // that level, so Compare with is that year or none -- never a year the reports do not print.
@@ -4033,6 +4077,9 @@
       const printedCmp = key(D.proposed.year_before, 'budget');
       if (S.c && S.c !== printedCmp) S.c = printedCmp;
     }
+    // A government with a Fund balance page (manifest `fund_balance_page`): its Fund list entry opens that page, so the
+    // balance is not drawn twice (the Overview keeps the Fund Balance and debt by year panel).
+    if (route.name === 'home' && CFG.fund_balance_page && D.reserve && S.f === D.reserve.name) { navigate(eh(`fund-balance?${query()}`), true); return; }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
@@ -4047,6 +4094,7 @@
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar') page = calendarPage();
     else if (route.name === 'tax') page = taxPage();
+    else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
     if (page.redirect) { navigate(page.redirect, true); return; }
@@ -4061,7 +4109,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'tax' ? 'tax' : 'home'; // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'balance' ? 'balance' : route.name === 'tax' ? 'tax' : 'home'; // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -5180,13 +5228,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
-    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar') };
+    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), balance: eh('fund-balance') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
         a.closest('li').hidden = !has('budget_calendar');
         a.textContent = CFG.calendar?.nav_label || '';
       }
+      if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
     // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
@@ -5205,7 +5254,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       a.setAttribute('href', ehFor(id, tail));
