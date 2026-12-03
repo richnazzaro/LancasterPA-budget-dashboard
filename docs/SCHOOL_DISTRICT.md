@@ -672,19 +672,28 @@ p12 states the change in words as well: `25.4775 → 26.6749, 4.70%, Yes, index 
 ```
 tax,year,label,rate,unit,assessed_year,account,source,evidence
 real_estate,2026,2025–26,25.4775,mills,2026,,2026-27 gfb lancaster sd.pdf#page=8,"b. Real Estate Mills 25.4775 (the 2025-26 rate this form compares against)"
-real_estate,2027,2026–27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=8,"l. 2026-27 Real Estate Tax Rate 26.6749"
+real_estate,2027,2026–27,26.6749,mills,2026,,2026-27 gfb lancaster sd.pdf#page=8,"l. 2026-27 Real Estate Tax Rate 26.6749, computed on the 2026-27 assessed value of $3,686,198,000 (d), with the base mills subject to the index still 25.4775, ""if no reassessment"""
 ```
 
-- `tax`: `real_estate` (mills on assessed value) or `earned_income` (percent). A PDE-2028 form prints only real estate.
+- `tax`: `real_estate` (mills on assessed value) or `earned_income` (percent). A PDE-2028 form prints the earned income rate only on its Act 1 page (`6151`, "%"), where a district has one.
 - `year`: the tax year the site's tax page compares (`site.yaml` `tax_estimate.this_year` and `next_year`). **The form labels rates by school year, not tax year.** Work out which calendar year the county bills each rate in from the county's millage table (Lancaster's table prints `25.4776` for `2025-2026 School`), write the choice down, and if the district's 2026-27 rate is billed in 2026, both years move down by one from the example above.
-- `assessed_year`: the year whose assessed values the rate applies to (p8 `a` and `d`). It differs from `year` only across a reassessment.
-- `account`: **leave it empty.** The schema takes a City/County `org-object` code (`1000001-400000`); a school form's codes are plain (`6111`), so `validate_config.py` rejects them. An empty `account` also means a `policy_notes.csv` row cannot attach a step to this rate (see below).
+- `assessed_year`: the county roll the rate is levied on, **not** the form's school-year label. Lancaster's 2026-27 rate applies to the 2026 assessment (p8 `d`, $3,686,198,000 — the 2025-26 roll plus new construction), so it names 2026, the same roll as the row above it: the tax page then asks for one value, and the reassessment note stays off the district's page. A rate across a reassessment names the new roll (the City's 2027 row names 2027), and the page asks for two values.
+- `account`: **leave it empty.** The schema takes a City/County `org-object` code (`1001-400000`) or a plain code, but a school rate is not booked to one budget line. A blank `account` also means a `policy_notes.csv` row cannot attach a step to this rate: the rate row's own figure is the one shown.
 - `source`: `<pdf>#page=N` under `web/pdfs/<route>/`, an `https://` address, or `user-provided; …` when no document prints it (the page then says so).
 - `evidence`: the form's own words or table row, so the next reader can check it.
 
 **Then the site's own settings:** `government.yaml` gets `features.tax_estimate: auto`, and `site.yaml` needs the tax page's years and groupings — `this_year`, `next_year`, a `combinations` entry naming the governments whose rates add up for one property, `default.<id>` for the district's opening view, and a `lookup` address where a reader finds their assessed value. Without a combination that includes the district, its tax page has no grouping to show.
 
 **Check it:** `python scripts/validate_config.py` (the CSV against its schema) and `python scripts/check_dataset.py --all` (or `--gov <id>`), whose "Tax rates for the tax estimate page" section validates every row, cross-checks a rate the government also prints as a context fact, and fails when `web/data/tax_rates.json` is out of date. Our code does **not** yet check the index arithmetic: compare your rows with p9 by hand (`26.6749 ≤ 26.7258`, excess `0.0000`, "within index Yes") until it does.
+
+**Give the district a "What it costs you" block.** `notes/policy_notes.csv` (schema `schemas/csv/policy_notes.schema.json`) carries the rate change the home page reports, one row for the newest budget:
+
+```
+year,figure,item,text,source,account,rate_from,rate_to,unit,change_pct
+2027,budget,Property tax,"The 2026-27 budget raises the real estate tax from 25.4775 to 26.6749 mills, 4.70% against the Act 1 index of 4.9%.",2026-27 gfb lancaster sd.pdf#page=12,,25.4775,26.6749,mills,4.70
+```
+
+`figure` is `budget` — a district shows one figure a year. `rate_from` must equal the year-before row in `tax_rates.csv` (`check_dataset.py` fails otherwise), and `unit` is `mills` or `%`. **Quote `text`**: an unquoted comma breaks the CSV and the schema rejects the row. Leave `account` empty (a district's rate is not booked to one line; see step 10). `build_school.py` writes the rows into `changes.json` `policy`; the home's **What it costs you** block and the What changed tax tile read them. A rate levied on the assessment as it stands — not a reassessed one — is named as such under the block, from the rate rows' `assessed_year`.
 
 ## 3. Taking it to the site
 

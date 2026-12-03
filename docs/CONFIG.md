@@ -655,7 +655,7 @@ Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lanca
 
 Tax-rate and policy facts the budget tables do not print (for example a tax rate change), each with its source.
 
-Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/policy_notes.csv`.
+Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/policy_notes.csv`, `governments/lancaster-sd/notes/policy_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -664,7 +664,7 @@ Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/la
 | `item` | text | yes | What the note is about, as shown. | `Property tax` |
 | `text` | text | yes | The note as the site shows it. | `The proposal raised the property tax rate by 5%.` |
 | `source` | text | yes | A PDF link (&lt;file&gt;#page=N) or a plain description of the source. | `user-provided; city proposal` |
-| `account` | account code | yes | The budget line the note belongs to (org-object). | `1000001-400000` |
+| `account` | account code | column yes, value may be empty | The budget line the note belongs to (org-object), or blank where the government's codes are the state form's own numbers (a school district's 6111). | `1000001-400000` |
 | `rate_from` | number | column yes, value may be empty | The old rate, if the note is a rate change. | `1.10` |
 | `rate_to` | number | column yes, value may be empty | The new rate. | `1.20` |
 | `unit` | choice: `%`, `mills`, (empty) | column yes, value may be empty | The rate's unit (% or mills). | `%` |

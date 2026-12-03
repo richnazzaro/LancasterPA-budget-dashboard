@@ -942,8 +942,9 @@
       const at = (t) => (x.d != null ? srcDoc(t, x.d, x.p) : t);
       const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML(CFG.route, null, x.account);
       if (x.rate_to != null) {
-        const r = (n) => `${n.toFixed(2)}${x.unit}`;
-        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${yl(y - 1)} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
+        // Mills to four decimals where the form prints them (25.4775 → 26.6749): two would round the School's rate.
+        const r = (n) => (x.unit === '%' ? `${n.toFixed(2)}%` : `${rateNum(n)} mills`);
+        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => (x.unit === '%' ? `${n.toFixed(2)} points` : `${n.toFixed(2)} mills`)), `${yl(y - 1)} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
           { from: x.rate_from, to: x.rate_to, unit: x.unit }]);
       } else {
         const d = x.change_pct;
@@ -1965,9 +1966,18 @@
     const rows = taxes.map(([label, big, sub, meta]) => `<div><dt>${label}</dt><dd><b>${figure(big, meta)}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
+    // A rate that is not a reassessed one says so here: the School's 2026-27 millage is levied on the 2026 assessment, so
+    // its rise is a rate change, and a reader must not take it for the 2027 reassessment's rate.
+    const R = BASE.site.tax_estimate?.reassessment_year, { now, next } = taxYears();
+    const onCurrentRoll = [CFG.route]
+      .map((g) => [g, taxRow(g, 'real_estate', now), taxRow(g, 'real_estate', next)])
+      .filter(([, a, b]) => a && b && R && b.assessed_year < R)
+      .map(([g, , b]) => `<p class="panel-note">The ${esc(govShort(g))}'s ${esc(b.label)} rate is levied on the ${b.assessed_year} assessment, so this is a rate change and not a reassessed millage.</p>`)
+      .join('');
     return `<section class="panel mv-panel" id="sec-costs" tabindex="-1" aria-labelledby="costs-t">
       <h2 class="panel-title" id="costs-t">What it costs you</h2>
       <dl class="mv-taxes">${rows}</dl>
+      ${onCurrentRoll}
       <a class="mv-go" href="${eh('tax')}">Estimate what you would pay →</a></section>`;
   }
 

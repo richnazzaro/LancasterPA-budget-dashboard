@@ -59,7 +59,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
-from changes import compare
+from changes import compare, policy_notes
 import govconfig
 import income_rules
 import income_sources
@@ -546,7 +546,10 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "account_changes": [],
         "comparisons": comparisons,
         "shifts": [],
-        "policy": [],
+        # The tax-policy facts the form does not print (notes/policy_notes.csv): the real estate rate change, which the
+        # home's "What it costs you" block and the tax tiles read. `docs.items` is budget.json's own list, so a note's
+        # source page indexes it the same way.
+        "policy": policy_notes(docs.items, gov),
     }
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "budget.json", budget)
