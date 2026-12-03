@@ -349,7 +349,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 
 | What you see | Where |
 |---|---|
-| Running head above the heading ("City of Lancaster") | `addEyebrow()` ([L3789](../web/app.js#L3789)); the name is `short_name` in `governments/<id>/government.yaml` |
+| Running head above the heading ("City of Lancaster, Pennsylvania") | `addEyebrow()` ([L3789](../web/app.js#L3789)); the name is `name` in `governments/<id>/government.yaml` (`short_name` stays the bare "City of Lancaster" for tab titles and footnotes) |
 | Browser tab titles ("City of Lancaster · Overview · Lancaster, PA Budget Dashboard") | `pageTitle` ([L83](../web/app.js#L83)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L4835](../web/app.js#L4835)) |
 | City / County tab links (each opens the same kind of page in the other entity) | `renderSwitch()` ([L4867](../web/app.js#L4867)) |

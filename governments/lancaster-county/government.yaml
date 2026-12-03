@@ -2,7 +2,7 @@
 # scripts/govconfig.py reads this folder (books/, mapping/, notes/, content/, sources/); scripts/manifest.py
 # turns it into the County's entry in web/data/manifest.json, the file the website reads.
 id: lancaster-county                     # PLAN.md decision D6
-name: County of Lancaster, PA
+name: County of Lancaster, Pennsylvania
 short_name: County of Lancaster
 kind: county
 route: county                            # PLAN.md decision D6 (/county/...); today #/county/...
