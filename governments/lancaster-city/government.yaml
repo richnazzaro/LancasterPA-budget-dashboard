@@ -98,8 +98,8 @@ vocabulary:
 text:
   switch_label: City
   possessive: the City of Lancaster's
-  description: City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books.
-  tagline: This is an independent project, not associated with the City of Lancaster.
+  description: City of Lancaster, Pennsylvania budget by department, bureau and line item, from the city's published budget books.
+  tagline: This is an independent project, not associated with the City of Lancaster, Pennsylvania.
   footer: An independent transparency project using the City of Lancaster's published budget books.
   # The Fund Balance Projection page prints a dedicated-revenue adjustment inside the draw on the primary fund (web/app.js drawParts).
   data_center_line: Committed data center revenue

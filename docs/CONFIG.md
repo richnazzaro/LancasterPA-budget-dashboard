@@ -44,8 +44,8 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
-| `title` | text | yes | The site's name, shown in the header and the browser tab. | `Lancaster Budget Dashboard` |
-| `description` | text | no | One sentence about the whole site, used as the page description (search engines, link previews) until a government's own description replaces it. Leave out for none. | `County and City of Lancaster budget information, straight from thei...` |
+| `title` | text | yes | The site's name, shown in the header and the browser tab. | `Lancaster, PA Budget Dashboard` |
+| `description` | text | no | One sentence about the whole site, used as the page description (search engines, link previews) until a government's own description replaces it. Leave out for none. | `County and City of Lancaster, Pennsylvania budget information, stra...` |
 | `contact_email` | text | yes | The public email address readers can write to. Never a personal address. | `budget@nazwel.net` |
 | `repository` | text | yes | Web address of the project's public code repository, linked from the About page. | `https://github.com/richnazzaro/LancasterPA-budget-dashboard` |
 | `default_government` | text | yes | The government the site opens on when a reader visits the home address. Must be one of the ids listed under governments. | `lancaster-city` |

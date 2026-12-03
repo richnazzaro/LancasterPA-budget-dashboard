@@ -1,4 +1,4 @@
-# Lancaster Budget Dashboard
+# Lancaster, PA Budget Dashboard
 
 **https://budget.nazwel.net**
 
