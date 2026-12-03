@@ -4955,12 +4955,18 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
   // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
-  // that are not in it (the School's, on the City's page), then what no budget document supplies at all.
+  // that are not in it (the School's, on the City's page), then what no budget document supplies at all. The City's
+  // own municipal levies are named only when the City is in the combination: on a County-only page the City's taxes
+  // are already named among the governments left out, and "outside the City" would read as though the reader's
+  // municipality had been counted (it has not; the County covers every township and borough in it).
   function taxNotIncludedHTML(govs) {
     const left = govIds().map((id) => GOV(id))
       .filter((g) => (TAXR?.rates || []).some((r) => r.gov === g.route) && !govs.includes(g.route))
       .map((g) => `the ${esc(g.label)}'s taxes`);
-    return `${left.length ? `${left.join(', ')}, ` : ''}your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties`;
+    const cityIn = govs.some((g) => govByRoute(g)?.kind === 'city');
+    const municipal = cityIn ? "your township's or borough's taxes outside the City" : "your township's or borough's taxes";
+    const lst = cityIn ? ', the Local Services Tax for people who work in the City' : '';
+    return `${left.length ? `${left.join(', ')}, ` : ''}${municipal}${lst}, homestead and farmstead exclusions, and discounts and penalties`;
   }
   // The governments among `govs` whose next-year rate sits on the reassessed roll: the next row names an assessment year
   // at or past the reassessment, the current row one before it. A rate still levied on the current assessment — the
@@ -5214,8 +5220,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
       notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${esc(rateText(nx))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
     }
-    const calc = M.lines.map((L) => L.rx).find((x) => x?.calculated);
-    if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the City's budget described. The budget book does not print it.`);
+    const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
+    if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);
     const unprinted = [];
     for (const L of M.lines) for (const r of [L.rn, L.rx]) {
       if (!r || !r.user_provided || r.calculated) continue;
