@@ -1,15 +1,16 @@
 # Onboarding: a new budget year, or a new area
 
-This is the owner's guide to the portable engine. It has two parts:
+This is the owner's guide to the portable engine. It has two parts, plus a page per kind:
 
 - **Part A** — add a new budget year for a government already on the site (City, County or School District).
 - **Part B** — stand up the engine for a different area: your own city, county or school district, with your own files and site.
+- **Part C** — [the three kinds](kinds/city.md): what a City, a County and a School District each publish, and where their pipelines differ.
 
 Both parts use the same engine: a government folder, a YAML description of each PDF, mapping CSVs, and one deterministic pipeline. No assistant is needed at any step; every command below is a script, and the only judgement is the review of the proposed page numbers and the mapping rows.
 
 Every command is shown twice: with the placeholders, then filled in for Lancaster with the output the run printed. The outputs were copied from real runs (the City and County read/detect/review runs on scratch copies of the repository on 2026-11-30; the school runs on the committed district; the committed City parse numbers from the Phase 4 run). Another area's pages, totals and counts will differ.
 
-For the School District's own deep dive (finding the state's PDFs, the form's pages, the wording), see [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md).
+The pipeline is the same for every kind; what changes — where the PDFs come from, which layout family reads them, and what the mapping has to decide — is on the kind pages: [A City](kinds/city.md), [A County](kinds/county.md), [A School District](kinds/school.md).
 
 ## The placeholders in this guide
 
@@ -48,6 +49,8 @@ Every command below uses those two in place of your own values; the filled-in co
   - [B9. Build, check, preview](#b9-build-check-preview)
   - [B10. Publish](#b10-publish)
   - [B11. Remove the Lancaster examples](#b11-remove-the-lancaster-examples)
+  - [B12. New-area checklist](#b12-new-area-checklist)
+- [Part C — The three kinds](#part-c--the-three-kinds)
 - [Appendix 1 — Real worked runs](#appendix-1--real-worked-runs)
 - [Appendix 2 — What each file is](#appendix-2--what-each-file-is)
 - [Appendix 3 — Common failures](#appendix-3--common-failures)
@@ -421,7 +424,7 @@ Then the settings: `government.yaml` `features.tax_estimate: auto`, and in `site
 
 `check_dataset.py` validates the rows, cross-checks rates printed elsewhere, and fails if `web/data/tax_rates.json` is stale. It does **not** check coverage: a new year with no rate row passes silently, so add the row when the rate is set.
 
-School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then write the rows ([SCHOOL_DISTRICT.md step 10](SCHOOL_DISTRICT.md#step-10-tax-rates-add-them-by-hand)).
+School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then write the rows ([the School District page, step 10](kinds/school.md#step-10-tax-rates-add-them-by-hand)).
 
 ### A9. Build, check, preview
 
@@ -674,6 +677,16 @@ If you keep the Lancaster examples as reference, remove them from `site.yaml` `g
 - [ ] Pages workflow green; live URL opens; a number links to its PDF page
 
 ---
+
+## Part C — The three kinds
+
+Parts A and B are the same for every kind. These pages cover only the differences, with one worked example each:
+
+- **[A City](kinds/city.md)** — one line-item book per year, a projections book, the org chart, staffing, and the 6% Home Rule charter test.
+- **[A County](kinds/county.md)** — a family of documents (books, resolutions, ACFRs and the 2027 summary reports), letter groups, millage and the fund balance, and neither staffing nor projections.
+- **[A School District](kinds/school.md)** — Pennsylvania's PDE-2028 form, function and object codes, a July–June year, millage and the homestead exclusion, and the hidden site.
+
+Adding a year to a government already on the site? Read Part A, then its kind page. Standing up a new area? Read Part B first. If your kind is not on this list, start from Part B's shape and reuse the closest layout family.
 
 ## Appendix 1 — Real worked runs
 

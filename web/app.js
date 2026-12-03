@@ -646,7 +646,7 @@
       const gf = D.funds.indexOf(DEFAULT_FUND), nk = key(D.newest_year, defaultMeasure(D.newest_year));
       const dr = fi === gf && D.reserve && S.k !== 'revenue' ? reserveDraw(nk, gf) : null; // the draw is not income
       if (dr && !ys.some((y) => reserveDraw(key(y, 'projection'), gf))) {
-        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from savings, which is not income; the projections plan no draw.`;
+        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from the ${esc(reserveFund())}, which is not income; the projections plan no draw.`;
       }
     }
     const groups = [];
@@ -812,7 +812,7 @@
   const spikeContext = (s) => (CH?.line_notes || [])
     .filter((n) => key(n.year, n.figure) === s.k && n.account === s.code)
     .map((n) => ` ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span>`).join('');
-  const spikeNotes = (scope, kind) => spikesIn(kind, scope).map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
+  const spikeNotes = (scope, kind, inYears = null) => spikesIn(kind, scope).filter((s) => !inYears || inYears.has(parseKey(s.k).y)).map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
 
   /* What a scope's total is called in a gap note ("General Fund spending", "Public Safety spending"). */
   function trendWhat(scope) {
@@ -859,16 +859,19 @@
     if (!sur || !dc || sur.v >= 0 || dc.v >= 0 || Math.abs(-(sur.v + dc.v) - drawV) > 5) return null;
     return { res: { v: -sur.v, d: e.doc, p: sur.p }, dc: { v: -dc.v, d: e.doc, p: dc.p } };
   }
-  // "($1.9M of it from <the dedicated revenue>)" and "$4.7M drawn from savings ($1.9M of it from <the dedicated revenue>)":
+  /* The government's reserve, under the name its own Fund list gives it (City: "Reserve Fund"; County: "General Fund
+     Balance"): every sentence about money drawn to cover a gap says this, never "savings". */
+  const reserveFund = () => (D.reserve && D.reserve.name) || 'reserve fund';
+  // "($1.9M of it from <the dedicated revenue>)" and "$4.7M drawn from the reserve fund ($1.9M of it from <the dedicated revenue>)":
   // the total first, the dedicated part in parentheses, both linked to the reserve page.
   const drawDC = (P, f = millions) => `(${srcDoc(f(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()})`;
-  const drawSplit = (P, f = millions) => `${srcDoc(f(P.res.v + P.dc.v), P.res.d, P.res.p)} drawn from savings ${drawDC(P, f)}`;
+  const drawSplit = (P, f = millions) => `${srcDoc(f(P.res.v + P.dc.v), P.res.d, P.res.p)} drawn from the ${esc(reserveFund())} ${drawDC(P, f)}`;
   // Label under a draw line: which part it is, where its amount matches one.
   function drawLineLabel(k, v) {
     const P = drawParts(k, reserveDraw(k, D.funds.indexOf(DEFAULT_FUND))?.v);
-    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from savings: ${dcSource()} (${V('reserve_document')})`;
-    if (P && Math.abs(v - P.res.v) < 0.5) return `Drawn from savings (${V('reserve_document')})`;
-    return 'Money drawn from the reserve';
+    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from the ${esc(reserveFund())}: ${dcSource()} (${V('reserve_document')})`;
+    if (P && Math.abs(v - P.res.v) < 0.5) return `Drawn from the ${esc(reserveFund())} (${V('reserve_document')})`;
+    return `Money drawn from the ${esc(reserveFund())}`;
   }
   function drawNote(k) {
     if (!D.reserve) return '';
@@ -877,7 +880,7 @@
     const dr = reserveDraw(k, gf);
     if (!dr) return '';
     const P = drawParts(k, dr.v);
-    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the ${esc(V('reserve_document'))} shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
+    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the ${esc(V('reserve_document'))} shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the ${esc(reserveFund())} (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
   }
   const ownFunds = () => V('self_possessive', 'its');
   const andList = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -1186,7 +1189,8 @@
   /* The 2027 book prints two 12/31/2025 balances. This says which one the site uses and why 2025 jumps. */
   function resAltNote(x) {
     const end = resEnd(x), ch = resChange(x), a = x.alt[0];
-    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${capWord(x.sc)} column. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${yl(x.year)} shows ${fmtPct(ch.p, true)} from ${yl(x.year - 1)}` : ''}. ${knownLink()}`;
+    const scCol = x.sc === 'revised' ? `${capWord(x.sc)} column (the corrected one)` : `${capWord(x.sc)} column`;
+    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${scCol}. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${yl(x.year)} shows ${fmtPct(ch.p, true)} from ${yl(x.year - 1)}` : ''}. ${knownLink()}`;
   }
   function resLineLabel(l, e) {
     if (l.t === 'beginning') return `Beginning balance (12/31/${l.fy})${e.measure === 'proposed' && e.year === D.newest_year ? ', proposed column' : ''}`;
@@ -1216,7 +1220,8 @@
     const notices = [];
     if (e.alt) {
       const alts = e.alt.map((a) => `${money(a.v)} (${a.sc} column)`).join(' and ');
-      notices.push(`The city's ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure, the city's latest, is shown.`);
+      const which = e.sc === 'revised' ? ", the city's corrected unaudited balance, " : ' ';
+      notices.push(`The city's ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure${which}is shown.`);
     }
     // A printed column whose own lines do not add up: the printed lines stay; the note gives the gap (no box).
     const resGap = e.note ? `<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> ${esc(e.note)} The lines are shown as printed. ${knownLink()}</p>` : '';
@@ -1892,11 +1897,11 @@
     const finHow = fin ? andList([fin.borrowing > 0.5 ? `${mny(fin.borrowing)} borrowed` : '',
       fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
       fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
-    const finDraw = fin && fin.other < gap - 0.5 ? `${mny(gap - fin.other)} from the ${esc(D.reserve ? D.reserve.name : 'fund')}` : '';
-    const gapWhy = draw ? 'paid from savings' : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
+    const finDraw = fin && fin.other < gap - 0.5 ? `${mny(gap - fin.other)} from the ${esc(reserveFund())}` : '';
+    const gapWhy = draw ? `paid from the ${esc(reserveFund())}` : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
     const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? `paid from the ${esc(reserveFund())}, not income` : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
@@ -2201,7 +2206,7 @@
       // On Income the draw is not part of the total; the income note under the deck says it is left out.
       const gf = D.funds.indexOf(DEFAULT_FUND), dr = D.reserve && gf >= 0 && S.f === D.funds[gf] && S.k !== 'revenue' ? reserveDraw(k, gf) : null;
       if (singleBudget()) return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${fn(S.f) ? `${fn(S.f)} ` : ''}${S.k === 'revenue' ? (fn(S.f) ? 'income' : 'Income') : (fn(S.f) ? 'spending' : 'Spending')} ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from the ${esc(seriesLabel(S.c))}${countyGap(k)}.${countyGap(k) ? countyGapLink(k) : ''}</p>`;
-      return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? 'Up' : 'Down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from ${esc(seriesLabel(S.c))}${dr ? `, with ${drawParts(k, dr.v) ? drawSplit(drawParts(k, dr.v)) : `${src(millions(dr.v), k, dr.d, dr.p)} drawn from savings`}. <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a>` : '.'}</p>`;
+      return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? 'Up' : 'Down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from ${esc(seriesLabel(S.c))}${dr ? `, with ${drawParts(k, dr.v) ? drawSplit(drawParts(k, dr.v)) : `${src(millions(dr.v), k, dr.d, dr.p)} drawn from the ${esc(reserveFund())}`}. <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a>` : '.'}</p>`;
     })();
     // Where the "What changed" panel is shown, its tiles carry the tax changes; otherwise the income highlights
     // (tax changes, largest income changes) sit under the total.
@@ -2729,7 +2734,7 @@
     // other financing sources) says so, and every one of them leaves it out of income.
     const borrowed = Object.values(D.not_income || {}).some((c) => c === 'borrowing');
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from savings${borrowed ? ', borrowing' : ''} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
+      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from the ${esc(reserveFund())}${borrowed ? ', borrowing' : ''} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
       ${multi ? '<p class="hint li-hint">Select a source\'s name to see it year by year.</p>' : ''}
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
@@ -2965,29 +2970,74 @@
     for (const y of projectionYears()) pts.push(at(y, 'projection'));
     return pts;
   }
-  // What the books say about this line: the "stands out" sentence for a year it towers over its neighbours, and any line note.
-  function lineHistoryNotes(e) {
-    const rev = isRevenue(e.sel || e.cmp);
-    const spikes = lineSpikes(rev ? 'revenue' : 'expense').filter((s) => s.code === e.code && s.fund === e.fund);
+  // The years a history can show: every year it has a point for, oldest first (the City's run on into the projections book).
+  const histYears = (pts) => [...new Set(pts.map((p) => p.y))].sort((a, b) => a - b);
+  // The points inside a span, by year: 2027 is one year, so it keeps both its Proposed and its Revised point.
+  const histWindow = (pts, from, to) => pts.filter((p) => p.y >= from && p.y <= to);
+  // What the books say about this line: the "stands out" sentence for a year it towers over its neighbours, and any line
+  // note. `vis` is the span on screen: a note for a year outside it is left out with the year, so nothing names a point
+  // the reader has trimmed away.
+  function lineHistoryNotes(e, vis) {
+    const rev = isRevenue(e.sel || e.cmp), shown = vis ? new Set(vis.map((p) => p.y)) : null;
+    const spikes = lineSpikes(rev ? 'revenue' : 'expense').filter((s) => s.code === e.code && s.fund === e.fund && (!shown || shown.has(parseKey(s.k).y)));
     const seen = new Set(spikes.map((s) => s.k));
     const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, rev ? 'revenue' : 'expense')}.${spikeContext(s)}</p>`);
     for (const n of CH?.line_notes || []) {
-      if (n.account !== e.code || seen.has(key(n.year, n.figure))) continue;
+      if (n.account !== e.code || seen.has(key(n.year, n.figure)) || (shown && !shown.has(n.year))) continue;
       out.push(`<p class="trend-spike"><strong>${esc(String(n.year))}:</strong> ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span></p>`);
     }
     return out.join('');
   }
-  // The unfolded history (a line item's or a department's): legend, chart, notes, and a "Show values" table whose amounts link to their pages.
-  function histBodyHTML(name, pts, notesHTML, cell) {
+  // The two year selects above a history's chart: every year the history has, the same list the chart draws from.
+  function histRangeHTML(years, from, to) {
+    if (years.length < 3) return ''; // fewer than three years: nothing to choose between
+    const opts = (sel) => years.map((y) => `<option value="${y}"${y === sel ? ' selected' : ''}>${yl(y)}</option>`).join('');
+    return `<div class="hist-range" role="group" aria-label="Years the history shows"><label>From <select data-hfrom>${opts(from)}</select></label><label>To <select data-hto>${opts(to)}</select></label></div>`;
+  }
+  // The unfolded history (a line item's, a department's or a flow row's): the year span, legend, chart, notes, and a
+  // "Show values" table whose amounts link to their pages. `range` is { years, from, to } — the span shown, if trimmable.
+  function histBodyHTML(name, pts, notesHTML, cell, range) {
     const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? cell(p) : '—'}</td></tr>`).join('');
+    // The spoken description names only the marks this span draws: trimming the years can take the proposed, revised or projection point away.
+    const ms = new Set(pts.map((p) => p.m));
+    const marks = [ms.has('actual') && 'Solid line: actual.', ms.has('budget') && 'Solid line: budget.', ms.has('projected') && 'Dashed line: projected.',
+      ms.has('proposed') && 'Hollow diamond: proposed.', ms.has('revised') && 'Solid dot: revised.',
+      ms.has('projection') && 'Dotted gray line with hollow points, on a shaded band: the projection.'].filter(Boolean).join(' ');
     return `<div class="li-hist-body" role="group" aria-label="History of ${esc(name)}">
+      ${range ? histRangeHTML(range.years, range.from, range.to) : ''}
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
-      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${marks} The table below has the values."></canvas></div>
       <p class="trend-axis"></p>${notesHTML}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
   }
-  function lineHistoryHTML(e, pts) {
-    return histBodyHTML(e.name, pts, lineHistoryNotes(e), (p) => src(money(p.v), p.t.k, p.t.d, p.t.p));
+  /* One open history, painted from a span of years: the body goes into `box`, the chart is drawn from the same points,
+     and the From/To selects repaint it in place. The three histories — a line item's, a department's in the home ledger,
+     a department's in the flow list — share this loop; only their points, notes and cell differ.
+     o.notesHTML(visible) builds the notes for the span, o.cell(p) one amount, o.reset() clears what the cell collects
+     (the department histories' gap-note map), and o.tail() is the HTML that follows the body. */
+  function openHist(box, o) {
+    const years = histYears(o.pts), state = { from: years[0], to: years[years.length - 1] };
+    const paint = (focusSel) => {
+      closeHist();
+      const vis = histWindow(o.pts, state.from, state.to);
+      o.reset?.();
+      const top = box.getBoundingClientRect().top;
+      box.innerHTML = histBodyHTML(o.name, vis, o.notesHTML(vis), o.cell, { years, ...state }) + (o.tail ? o.tail() : '');
+      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), vis, box.querySelector('.trend-axis'));
+      // The body's own height changes above the charts and tables below it; keep the history where it was on screen.
+      const moved = box.getBoundingClientRect().top - top;
+      if (moved) window.scrollBy(0, moved);
+      const from = box.querySelector('[data-hfrom]'), to = box.querySelector('[data-hto]');
+      const onChange = (ev) => {
+        const isFrom = ev.target.matches('[data-hfrom]');
+        if (isFrom) state.from = +ev.target.value; else state.to = +ev.target.value;
+        if (state.from > state.to) { if (isFrom) state.to = state.from; else state.from = state.to; }
+        paint(isFrom ? 'hfrom' : 'hto');
+      };
+      [from, to].forEach((s) => s && s.addEventListener('change', onChange));
+      if (focusSel) box.querySelector(`[data-${focusSel}]`)?.focus();
+    };
+    paint();
   }
   /* A department's (County: a group's) history, unfolded under its row in the home ledger: the same totals its own page
      charts under "Over time" (trendData with the department in scope), printed totals linked to their page, calculated ones tagged. */
@@ -3005,12 +3055,16 @@
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
-      const body = histBodyHTML(O.departments[d].name, pts, spikeNotes(scope, S.k), (p) => fig(p.t, { notes, what }));
       const tr = btn.closest('tr');
-      tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}">${body}${gapNotes(notes)}</td></tr>`);
+      tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}"></td></tr>`);
       btn.setAttribute('aria-expanded', 'true');
-      const box = tr.nextElementSibling;
-      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
+      openHist(tr.nextElementSibling.firstElementChild, {
+        name: O.departments[d].name, pts,
+        notesHTML: (vis) => spikeNotes(scope, S.k, new Set(vis.map((p) => p.y))),
+        cell: (p) => fig(p.t, { notes, what }),
+        reset: () => notes.clear(),
+        tail: () => gapNotes(notes),
+      });
     });
   }
   /* After the home's flow panel is drawn: a department's name in either ledger opens its history under the row, in the
@@ -3030,12 +3084,16 @@
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
-      const body = histBodyHTML(O.departments[d].name, pts, spikeNotes(scope, S.k), (p) => fig(p.t, { notes, what }));
       const li = btn.closest('li'), id = `mv-hist-${d}`;
-      li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}">${body}${gapNotes(notes)}</li>`);
+      li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}"></li>`);
       btn.setAttribute('aria-expanded', 'true');
-      const box = li.nextElementSibling;
-      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
+      openHist(li.nextElementSibling, {
+        name: O.departments[d].name, pts,
+        notesHTML: (vis) => spikeNotes(scope, S.k, new Set(vis.map((p) => p.y))),
+        cell: (p) => fig(p.t, { notes, what }),
+        reset: () => notes.clear(),
+        tail: () => gapNotes(notes),
+      });
     });
   }
   function closeLineHistory(holder) {
@@ -3050,10 +3108,13 @@
     if (wasOpen) return;
     const tr = btn.closest('tr'), pts = lineHistoryPoints(e);
     if (!pts.some((p) => p.v != null)) return;
-    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="li-hist-${btn.dataset.li}"><td colspan="${tr.cells.length}">${lineHistoryHTML(e, pts)}</td></tr>`);
+    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="li-hist-${btn.dataset.li}"><td colspan="${tr.cells.length}"></td></tr>`);
     btn.setAttribute('aria-expanded', 'true');
-    const box = tr.nextElementSibling, cv = box.querySelector('canvas');
-    if (window.Chart) histChart = trendChart(cv, pts, box.querySelector('.trend-axis'));
+    openHist(tr.nextElementSibling.firstElementChild, {
+      name: e.name, pts,
+      notesHTML: (vis) => lineHistoryNotes(e, vis),
+      cell: (p) => src(money(p.v), p.t.k, p.t.d, p.t.p),
+    });
   }
   /* CSV of the line items matching the search (every row, in the table's order), built in the browser. Plain
      ASCII minus signs, so spreadsheets read the numbers; source pages are the budget-book PDF pages. */
@@ -3539,7 +3600,7 @@
       const P = drawParts(c.to, vOf(dr.t));
       const dc = P ? ` ${drawDC(P, mny)}` : '';
       const amt = P ? srcDoc(mny(P.res.v + P.dc.v), P.res.d, P.res.p) : lnk(dr.t, mny(vOf(dr.t)));
-      s += ` ${S.f ? `It\'s paid for by drawing ${amt} from savings` : `The ${pfName()}\'s gap is paid for by drawing ${amt} from savings`}${dc}.`;
+      s += ` ${S.f ? `It\'s paid for by drawing ${amt} from the ${esc(reserveFund())}` : `The ${pfName()}\'s gap is paid for by drawing ${amt} from the ${esc(reserveFund())}`}${dc}.`;
     } else {
       // No reserve-draw figure to read: where the year's resolution states the balance it spends down (the
       // County), say the same thing from the resolution, so a rise never ends without naming what pays for it.
@@ -3584,7 +3645,7 @@
   }
 
   /* The draw's label and its parts in a comparison (see drawParts). */
-  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? `Drawn from savings (the ${drawQuoted()} lines)` : `Drawn from the reserve (the ${drawQuoted()} line)`);
+  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? `Drawn from the ${esc(reserveFund())} (the ${drawQuoted()} lines)` : `Drawn from the ${esc(reserveFund())} (the ${drawQuoted()} line)`);
   function drawSplitNote(c, dr) {
     const parts = [[c.from, dr.f], [c.to, dr.t]].map(([k, x]) => [k, drawParts(k, vOf(x))]).filter(([, P]) => P);
     return parts.length ? ` (${parts.map(([k, P]) => `${esc(seriesLabel(k))}: ${srcDoc(money(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()}`).join('; ')})` : '';
@@ -3837,7 +3898,7 @@
     const gf = D.funds.indexOf(DEFAULT_FUND), dr = reserveDraw(c.to, gf), P = dr ? drawParts(c.to, dr.v) : null;
     let lede = `The ${esc(seriesLabel(c.to))} budget leaves ${srcDoc(mny(te.v), to.doc, te.p)} in the ${esc(name)} at the end of ${yl(to.year)}, `
       + (Math.round(d) === 0 ? `the same as ${endWord(from)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than the ${srcDoc(mny(fe.v), from.doc, fe.p)} ${endWord(from)}.`);
-    if (dr) lede += ` The ${esc(DEFAULT_FUND)} budget is balanced by ${P ? drawSplit(P, mny) : `${src(mny(dr.v), c.to, dr.d, dr.p)} drawn from savings`}.`;
+    if (dr) lede += ` The ${esc(DEFAULT_FUND)} budget is balanced by ${P ? drawSplit(P, mny) : `${src(mny(dr.v), c.to, dr.d, dr.p)} drawn from the ${esc(reserveFund())}`}.`;
     // The newest column's own starting balance can differ from where the comparison ends (the book prints two 12/31/2025 balances).
     const tb = to.lines.find((l) => l.t === 'beginning');
     const start = tb && Math.abs(tb.v - fe.v) > 5 && tb.fy === from.year
@@ -3858,8 +3919,8 @@
     const only = both ? '' : `<p class="wc-note">For ${esc(resLabel(from))} the ${esc(V('reserve_document'))} prints only the closing balance (${srcDoc(money(fe.v), from.doc, fe.p)}), so there are no lines to compare. The table shows the ${esc(resLabel(to))} lines.</p>`;
     const table = `<section class="panel" aria-labelledby="wc-res"><h2 class="total-label" id="wc-res">What moves the balance</h2>${only}
       <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">${esc(V('reserve_document'))} line</th>${both ? `<th scope="col" class="num">${esc(resLabel(from))}</th>` : ''}<th scope="col" class="num">${esc(resLabel(to))}</th>${both ? '<th scope="col" class="num">Effect on the balance</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from savings as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
-    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
+      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from the ${esc(reserveFund())} as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
+    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from the ${esc(reserveFund())}</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
     return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">${lede}</p>${badgeHTML(c)}${start}</header>${changesFiltersHTML(c)}${tiles}${table}` };
   }
 
@@ -4640,7 +4701,7 @@
       <td class="num">${r.v - r.cmp === 0 ? 'No change' : deltaHTML(r.v - r.cmp, r.cmp, mny)}</td></tr>`;
     const anyHist = rows.some((r) => r.withHist);
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from savings and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
+      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
       <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">${y} Proposed</th><th scope="col" class="num">Change on ${yb}</th></tr></thead>
       <tbody>${rows.map((r) => row(r)).join('')}</tbody>
       <tfoot>${row(all)}</tfoot></table></div></section>`;
@@ -4979,6 +5040,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const govByRoute = (r) => GOV(govIds().find((id) => GOV(id).route === r) || '');
   const govName = (g) => govByRoute(g)?.short || g;
   const govShort = (g) => govByRoute(g)?.label || g; // the government's switch label ("City", "County"), from text.switch_label
+  // Whether a school district is one of the governments this site publishes (its own tax rows then name it).
+  const schoolRatesListed = () => govIds().some((id) => GOV(id).kind === 'school_district');
   const rateNum = (n) => String(+n.toFixed(4));
   const rateText = (r) => (r.unit === '%' ? `${rateNum(r.rate)}%` : `${rateNum(r.rate)} mills`);
   // A rate, linked to its source. A calculated rate says so, and a rate the budget book does not print says where it is
@@ -4994,14 +5057,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
   // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
-  // that are not in it (the School's, on the City's page), then what no budget document supplies at all. The City's
-  // own municipal levies are named only when the City is in the combination: on a County-only page the City's taxes
-  // are already named among the governments left out, and "outside the City" would read as though the reader's
-  // municipality had been counted (it has not; the County covers every township and borough in it).
+  // that are not in it (the School's, on a City-only page), then what no budget document supplies at all.
+  // The City's own municipal levies (township and borough taxes, and the Local Services Tax) are named only when
+  // the City is in the combination: on a County-only page the City's taxes are already named among the
+  // governments left out, and "outside the City" would read as if the reader's municipality had been counted
+  // (it has not: the County covers every township and borough in it).
   function taxNotIncludedHTML(govs) {
     const left = govIds().map((id) => GOV(id))
       .filter((g) => (TAXR?.rates || []).some((r) => r.gov === g.route) && !govs.includes(g.route))
       .map((g) => `the ${esc(g.label)}'s taxes`);
+    // A site with no school district listed still owes the reader the disclaimer: name school district taxes, but no rate.
+    if (!schoolRatesListed()) left.unshift('school district taxes');
     const cityIn = govs.some((g) => govByRoute(g)?.kind === 'city');
     const municipal = cityIn ? "your township's or borough's taxes outside the City" : "your township's or borough's taxes";
     const lst = cityIn ? ', the Local Services Tax for people who work in the City' : '';
@@ -5151,6 +5217,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
       const M = taxModel(govs);
+      const notIncluded = $('tx-notincluded');
+      if (notIncluded) notIncluded.innerHTML = taxNotIncludedHTML(govs);
+      const eitNote = $('tx-note-eit');
+      if (eitNote) eitNote.hidden = !govs.some((g) => taxRow(g, 'earned_income', taxYears().now));
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
     };

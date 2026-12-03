@@ -17,7 +17,7 @@ Each of them publishes its budget as a long PDF book — the School District fil
 - Is the government spending more or less than last year, and by how much?
 - Where does the money go, department by department, down to single line items?
 - What changed in the newest budget, and why?
-- How much is being drawn from savings to balance the budget?
+- How much is being drawn from the reserve fund to balance the budget?
 - Which funds are paid for by taxes, and which by fees or grants?
 
 Use the **City**, **County** and **School** tabs at the top of the page to switch between the three. Every page names the budget it shows above its heading ("City of Lancaster", "County of Lancaster" or "School District of Lancaster").
@@ -56,7 +56,7 @@ When the City publishes a new budget book, every year moves forward: the new yea
 
 ## How to use the site
 
-**Overview.** The home page opens on the **General Fund**, the fund paid for mostly by taxes. At the top are the year's income and spending with one sentence that says how each changed and by how much, and how much is drawn from savings to balance the budget. Below it: a short "What changed" summary with a tile for each tax change (the change in the rate, with its arrow, and the rate before and after), a chart of totals by year, every department with its share, income broken down by source, and income against spending for each fund.
+**Overview.** The home page opens on the **General Fund**, the fund paid for mostly by taxes. At the top are the year's income and spending with one sentence that says how each changed and by how much, and how much is drawn from the reserve fund to balance the budget. Below it: a short "What changed" summary with a tile for each tax change (the change in the rate, with its arrow, and the rate before and after), a chart of totals by year, every department with its share, income broken down by source, and income against spending for each fund.
 
 **Changing what you see.** Every page has the same controls above the figures: on a phone they start as a one-line bar showing just the selected view (tap to open the fields, scroll to close them); on wider screens they are always open, under a stamp that names the figure in view (such as "2027: Revised proposal, not adopted"):
 
@@ -80,11 +80,11 @@ They work with a keyboard (Tab moves between them) and with screen readers, whic
 
 **What counts as income.** Income means money coming in: taxes, fees, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income:
 
-- **money drawn from savings** to balance the budget (the City's "Fund Balance Reserve" lines);
+- **money drawn from the reserve fund** to balance the budget (the City's "Fund Balance Reserve" lines);
 - **transfers** from another of the government's own funds, and (in the School District's 2026–27 form) between its own programs and activities;
 - **borrowed money** (the School District's extended-term financing and leases).
 
-When one fund charges another for services (for example the Water Fund paying the General Fund for billing, IT and administration), the charge stays in the income of the fund that is paid and is marked on its line. The **All funds** total leaves it out, because the paying fund's income already counts that money. Spending is shown as printed, transfers to other funds included. The site points out what changed in income in the "What changed" summary on the home page and under the total on department pages: tax increases or cuts proposed for the year (for example the earned income tax going from 1.1% to 1.3% in the 2027 Revised proposal, or the County's 10% real estate tax increase in 2026) and the income lines that changed most against the year you compare with. How much is drawn from savings to balance the budget is shown with spending, not income. The Funds and terms page explains the rule, and [`governments/lancaster-city/mapping/income_rules.csv`](governments/lancaster-city/mapping/income_rules.csv) lists every line kept out, with the budget book's own explanation.
+When one fund charges another for services (for example the Water Fund paying the General Fund for billing, IT and administration), the charge stays in the income of the fund that is paid and is marked on its line. The **All funds** total leaves it out, because the paying fund's income already counts that money. Spending is shown as printed, transfers to other funds included. The site points out what changed in income in the "What changed" summary on the home page and under the total on department pages: tax increases or cuts proposed for the year (for example the earned income tax going from 1.1% to 1.3% in the 2027 Revised proposal, or the County's 10% real estate tax increase in 2026) and the income lines that changed most against the year you compare with. How much is drawn from the reserve fund to balance the budget is shown with spending, not income. The Funds and terms page explains the rule, and [`governments/lancaster-city/mapping/income_rules.csv`](governments/lancaster-city/mapping/income_rules.csv) lists every line kept out, with the budget book's own explanation.
 
 **Reserve Fund (City)** shows the General Fund's savings at the end of each year and what moves it. **General Fund Balance (County)** shows the County's balance two ways, side by side and never added together: the budget resolution's estimate, and the audited balance at December 31.
 
@@ -116,7 +116,7 @@ When one fund charges another for services (for example the Water Fund paying th
 - **2027 is not adopted.** The 2027 figures are the mayor's Proposed and Revised budgets. When the City's next book arrives, 2027 becomes that book's Projected year-end estimate, and its Amended (or Adopted) budget can be picked too.
 - **Actual figures lag.** A year's actual spending is first printed in the budget book two years later, so 2026 is still an estimate.
 - **Positions are budgeted positions,** not a headcount of people employed. Fractions are positions shared between offices. Salary growth is not shown; benefits changes are shown in dollars.
-- **The books contain errors.** About the data lists 40 reviewed problems in the City's books. The biggest: the 2027 book prints two different General Fund balances for the end of 2025 ($13,479,257 and $25,604,677); the site uses the Revised one and flags the 2025 change. The 2027 Proposed balance page is also $475,000 off from its own figures.
+- **The books contain errors.** About the data lists 41 reviewed problems in the City's books. The biggest: the 2027 book prints two different General Fund balances for the end of 2025 ($13,479,257 and $25,604,677); the site uses the corrected Revised one and flags the 2025 change. The 2027 Proposed balance page is also $475,000 off from its own figures.
 - **The 2026 book is a scanned image.** It was read by text recognition, and every misread figure was corrected against the book's own totals, with the evidence recorded.
 - **Some funds appear only in some years** (Liquid Fuels, Long's Park), because only some books print them.
 - **Projections** for 2028 and 2029 are the City's estimates, with no year-end balance, so the Reserve Fund ends at 2027.

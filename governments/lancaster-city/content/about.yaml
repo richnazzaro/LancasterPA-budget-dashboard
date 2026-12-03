@@ -52,7 +52,7 @@ text:
   projections: |
     <h2 class="about-h">Projections</h2>
     <p>The {0} prints every account line of the {1} and the four utility funds for {2}, with each fund's total income, total spending and surplus or deficit. The site checks every section and fund total against its lines, as it does for the budget books. Its {3}: no water, sewer, stormwater or trash rate increases; 3% salary increases; {4} costs following each department's history; and, in the utility funds, 5% medical and 2% operating cost increases. {5} notes that actual results will differ where costs depart from past trends.</p>
-    <p>The projections list no money drawn from savings (their "Fund Balance Reserve" lines are blank), so where spending is higher than income they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
+    <p>The projections list no money drawn from the Reserve Fund (their "Fund Balance Reserve" lines are blank), so where spending is higher than income they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
 
   reserve: |
     <h2 class="about-h">{0}</h2>
@@ -83,7 +83,7 @@ text:
 
   income: |
     <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
-    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from savings and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
+    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from the Reserve Fund and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
 
   known: |
     <h2 class="about-h">Known problems in the source books</h2>
