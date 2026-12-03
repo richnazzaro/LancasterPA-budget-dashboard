@@ -52,7 +52,7 @@
   --cal-next-tint: #f0f2ee; /* the box behind that step */
   --font: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --rail-w: 260px;        /* left rail on wide screens (1100+): fits the 23px wordmark -- "Lancaster, PA Budget Dashboard" -- on two lines and the longest rail entries on one */
+  --rail-w: 260px;        /* left rail on wide screens (1100+): 194px of interior once the scrollbar gutter is reserved, which fits the 21px wordmark -- "Lancaster, PA Budget Dashboard" -- on two lines and the longest rail entries on one */
 }
 /* Dark tokens, written twice: once for an explicit choice, once for "follow the device" (no explicit light). */
 :root[data-theme="dark"] {
@@ -421,7 +421,10 @@ details.values summary:hover { color: var(--fg); }
    folds again on a scroll, on Escape, or as soon as a choice is made in it (app.js `foldControls()`). The bar is opaque
    paper; once pinned (.is-stuck, set in app.js) a 1px ink rule runs under it. --pin-h (app.js) is the pinned height;
    html's scroll-padding-top keeps jumps and focus below it. */
-html { scroll-padding-top: var(--pin-h, 0px); }
+/* The scrollbar's gutter is always reserved: the rail is the same width on a long page as on a short one, so the
+   wordmark cannot re-wrap when a page's length changes, and a browser with classic scrollbars is measured the same
+   way a headless one is. */
+html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 14px 10px; background: var(--bg); border: 1px solid var(--border); }
 /* Pinned: the hairline frame firms up to the strong border, so the bar still says it is riding over the page. */
 .controls.is-stuck { border-color: var(--border-strong); }
@@ -793,7 +796,7 @@ a.src { white-space: nowrap; }
   .site-header .container { max-width: none; padding: 32px 24px 24px; height: 100%; }
   .header-row { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 28px; padding: 0; }
   .brand { gap: 8px; }
-  .wordmark { font-size: 23px; line-height: 1.08; }
+  .wordmark { font-size: 21px; line-height: 1.08; }
   .site-nav { flex-direction: column; gap: 0; overflow: visible; padding: 2px 0 0; border-top: 1px solid var(--fg); }
   .site-nav li { border-bottom: 1px solid var(--border); padding: 2px 0; }
   .site-nav a { display: flex; min-height: 44px; border-bottom: 0; border-left: 3px solid transparent; padding-left: 12px; margin-left: -3px; }
