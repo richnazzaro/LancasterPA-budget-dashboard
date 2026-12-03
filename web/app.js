@@ -5001,7 +5001,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
 
   function taxPage() {
-    if (singleBudget() && has('tax_estimate')) { const p = formTaxPage(); if (p) return p; }
     document.title = pageTitle('What would you pay?');
     // A government whose tax_estimate feature is off has no page of its own: it says so and points to the governments that do.
     if (!has('tax_estimate')) {
@@ -5011,7 +5010,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
     const { now, next } = taxYears();
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
-      <p class="lede-sm">Your City and County taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill. School district taxes are not included.</p></header>`;
+      <p class="lede-sm">Your property taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill: choose which governments to add up under Your details.</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
     if (!TX.who) TX.who = TAX_DEFAULT(CFG.route);
     const R = BASE.site.tax_estimate?.reassessment_year;

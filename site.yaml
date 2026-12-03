@@ -9,7 +9,7 @@ default_government: lancaster-city               # / opens the City unless the v
 governments:                                     # the order of the City / County switch
   - lancaster-city
   - lancaster-county
-  # - lancaster-sd                              # School District: built and checked, not published yet (SCHOOL_DISTRICT.md §3)
+  - lancaster-sd                              # TEMP local preview (not for commit)
 tax_estimate:
   rates: data/tax_rates.json
   this_year: 2026
@@ -25,9 +25,16 @@ tax_estimate:
     - id: county
       label: County only (outside the City)
       governments: [lancaster-county]
+    - id: school
+      label: School only
+      governments: [lancaster-sd]
+    - id: all
+      label: City, County and School
+      governments: [lancaster-city, lancaster-county, lancaster-sd]
   default:                                       # the combination a government's tax page opens on
     lancaster-city: both
     lancaster-county: county
+    lancaster-sd: school
   lookup:
     - assessed_year: 2026
       name: Property Tax Inquiry
