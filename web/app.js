@@ -648,7 +648,7 @@
       const gf = D.funds.indexOf(DEFAULT_FUND), nk = key(D.newest_year, defaultMeasure(D.newest_year));
       const dr = fi === gf && D.reserve && S.k !== 'revenue' ? reserveDraw(nk, gf) : null; // the draw is not income
       if (dr && !ys.some((y) => reserveDraw(key(y, 'projection'), gf))) {
-        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from savings, which is not income; the projections plan no draw.`;
+        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from the ${esc(reserveFund())}, which is not income; the projections plan no draw.`;
       }
     }
     const groups = [];
@@ -861,16 +861,19 @@
     if (!sur || !dc || sur.v >= 0 || dc.v >= 0 || Math.abs(-(sur.v + dc.v) - drawV) > 5) return null;
     return { res: { v: -sur.v, d: e.doc, p: sur.p }, dc: { v: -dc.v, d: e.doc, p: dc.p } };
   }
-  // "($1.9M of it from <the dedicated revenue>)" and "$4.7M drawn from savings ($1.9M of it from <the dedicated revenue>)":
+  /* The government's reserve, under the name its own Fund list gives it (City: "Reserve Fund"; County: "General Fund
+     Balance"): every sentence about money drawn to cover a gap says this, never "savings". */
+  const reserveFund = () => (D.reserve && D.reserve.name) || 'reserve fund';
+  // "($1.9M of it from <the dedicated revenue>)" and "$4.7M drawn from the reserve fund ($1.9M of it from <the dedicated revenue>)":
   // the total first, the dedicated part in parentheses, both linked to the reserve page.
   const drawDC = (P, f = millions) => `(${srcDoc(f(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()})`;
-  const drawSplit = (P, f = millions) => `${srcDoc(f(P.res.v + P.dc.v), P.res.d, P.res.p)} drawn from savings ${drawDC(P, f)}`;
+  const drawSplit = (P, f = millions) => `${srcDoc(f(P.res.v + P.dc.v), P.res.d, P.res.p)} drawn from the ${esc(reserveFund())} ${drawDC(P, f)}`;
   // Label under a draw line: which part it is, where its amount matches one.
   function drawLineLabel(k, v) {
     const P = drawParts(k, reserveDraw(k, D.funds.indexOf(DEFAULT_FUND))?.v);
-    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from savings: ${dcSource()} (${V('reserve_document')})`;
-    if (P && Math.abs(v - P.res.v) < 0.5) return `Drawn from savings (${V('reserve_document')})`;
-    return 'Money drawn from the reserve';
+    if (P && Math.abs(v - P.dc.v) < 0.5) return `Drawn from the ${esc(reserveFund())}: ${dcSource()} (${V('reserve_document')})`;
+    if (P && Math.abs(v - P.res.v) < 0.5) return `Drawn from the ${esc(reserveFund())} (${V('reserve_document')})`;
+    return `Money drawn from the ${esc(reserveFund())}`;
   }
   function drawNote(k) {
     if (!D.reserve) return '';
@@ -879,7 +882,7 @@
     const dr = reserveDraw(k, gf);
     if (!dr) return '';
     const P = drawParts(k, dr.v);
-    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the ${esc(V('reserve_document'))} shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the reserve (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
+    return `<p class="draw-note">${P ? `Balanced by ${drawSplit(P)}, as the ${esc(V('reserve_document'))} shows (the budget's ${drawQuoted()} lines).` : `Balanced by drawing ${src(millions(dr.v), k, dr.d, dr.p)} from the ${esc(reserveFund())} (the budget's ${drawQuoted()} line).`} <a href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a></p>`;
   }
   const ownFunds = () => V('self_possessive', 'its');
   const andList = (a) => (a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -1722,14 +1725,14 @@
     const gap = out.v - inc.v;
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = drawOverride !== undefined ? drawOverride : (gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null);
-    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || (draw ? 'paid from savings' : 'not covered by income')}`;
+    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || (draw ? `paid from the ${esc(reserveFund())}` : 'not covered by income')}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}.`}</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? `paid from the ${esc(reserveFund())}, not income` : 'not covered by income'}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
           <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? `paid from the ${esc(reserveFund())}` : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
@@ -1960,7 +1963,7 @@
       // On Income the draw is not part of the total; the income note under the deck says it is left out.
       const gf = D.funds.indexOf(DEFAULT_FUND), dr = D.reserve && gf >= 0 && S.f === D.funds[gf] && S.k !== 'revenue' ? reserveDraw(k, gf) : null;
       if (singleBudget()) return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${fn(S.f) ? `${fn(S.f)} ` : ''}${S.k === 'revenue' ? (fn(S.f) ? 'income' : 'Income') : (fn(S.f) ? 'spending' : 'Spending')} ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from the ${esc(seriesLabel(S.c))}${countyGap(k)}.${countyGap(k) ? countyGapLink(k) : ''}</p>`;
-      return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? 'Up' : 'Down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from ${esc(seriesLabel(S.c))}${dr ? `, with ${drawParts(k, dr.v) ? drawSplit(drawParts(k, dr.v)) : `${src(millions(dr.v), k, dr.d, dr.p)} drawn from savings`}. <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a>` : '.'}</p>`;
+      return `<p class="deck"><span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? 'Up' : 'Down'} ${mny(Math.abs(d))} (${fmtPct(Math.abs(p))})<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span> from ${esc(seriesLabel(S.c))}${dr ? `, with ${drawParts(k, dr.v) ? drawSplit(drawParts(k, dr.v)) : `${src(millions(dr.v), k, dr.d, dr.p)} drawn from the ${esc(reserveFund())}`}. <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name }))}">See the ${esc(D.reserve.name)}</a>` : '.'}</p>`;
     })();
     // Where the "What changed" panel is shown, its tiles carry the tax changes; otherwise the income highlights
     // (tax changes, largest income changes) sit under the total.
@@ -2483,7 +2486,7 @@
     const where = S.f ? ` in the ${esc(fn(S.f))}` : '';
     const allFunds = !S.f;
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${SENT('income_sources_note', "Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row.")} Draws from savings and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
+      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${SENT('income_sources_note', "Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row.")} Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
       ${multi ? '<p class="hint li-hint">Select a source\'s name to see it year by year.</p>' : ''}
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
@@ -3338,7 +3341,7 @@
       const P = drawParts(c.to, vOf(dr.t));
       const dc = P ? ` ${drawDC(P, mny)}` : '';
       const amt = P ? srcDoc(mny(P.res.v + P.dc.v), P.res.d, P.res.p) : lnk(dr.t, mny(vOf(dr.t)));
-      s += ` ${S.f ? `It\'s paid for by drawing ${amt} from savings` : `The ${pfName()}\'s gap is paid for by drawing ${amt} from savings`}${dc}.`;
+      s += ` ${S.f ? `It\'s paid for by drawing ${amt} from the ${esc(reserveFund())}` : `The ${pfName()}\'s gap is paid for by drawing ${amt} from the ${esc(reserveFund())}`}${dc}.`;
     } else {
       // No reserve-draw figure to read: where the year's resolution states the balance it spends down (the
       // County), say the same thing from the resolution, so a rise never ends without naming what pays for it.
@@ -3378,7 +3381,7 @@
   }
 
   /* The draw's label and its parts in a comparison (see drawParts). */
-  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? `Drawn from savings (the ${drawQuoted()} lines)` : `Drawn from the reserve (the ${drawQuoted()} line)`);
+  const drawLabel = (c, dr) => (drawParts(c.to, vOf(dr.t)) || drawParts(c.from, vOf(dr.f)) ? `Drawn from the ${esc(reserveFund())} (the ${drawQuoted()} lines)` : `Drawn from the ${esc(reserveFund())} (the ${drawQuoted()} line)`);
   function drawSplitNote(c, dr) {
     const parts = [[c.from, dr.f], [c.to, dr.t]].map(([k, x]) => [k, drawParts(k, vOf(x))]).filter(([, P]) => P);
     return parts.length ? ` (${parts.map(([k, P]) => `${esc(seriesLabel(k))}: ${srcDoc(money(P.dc.v), P.dc.d, P.dc.p)} of it from ${dcSource()}`).join('; ')})` : '';
@@ -3631,7 +3634,7 @@
     const gf = D.funds.indexOf(DEFAULT_FUND), dr = reserveDraw(c.to, gf), P = dr ? drawParts(c.to, dr.v) : null;
     let lede = `The ${esc(seriesLabel(c.to))} budget leaves ${srcDoc(mny(te.v), to.doc, te.p)} in the ${esc(name)} at the end of ${yl(to.year)}, `
       + (Math.round(d) === 0 ? `the same as ${endWord(from)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than the ${srcDoc(mny(fe.v), from.doc, fe.p)} ${endWord(from)}.`);
-    if (dr) lede += ` The ${esc(DEFAULT_FUND)} budget is balanced by ${P ? drawSplit(P, mny) : `${src(mny(dr.v), c.to, dr.d, dr.p)} drawn from savings`}.`;
+    if (dr) lede += ` The ${esc(DEFAULT_FUND)} budget is balanced by ${P ? drawSplit(P, mny) : `${src(mny(dr.v), c.to, dr.d, dr.p)} drawn from the ${esc(reserveFund())}`}.`;
     // The newest column's own starting balance can differ from where the comparison ends (the book prints two 12/31/2025 balances).
     const tb = to.lines.find((l) => l.t === 'beginning');
     const start = tb && Math.abs(tb.v - fe.v) > 5 && tb.fy === from.year
@@ -3652,8 +3655,8 @@
     const only = both ? '' : `<p class="wc-note">For ${esc(resLabel(from))} the ${esc(V('reserve_document'))} prints only the closing balance (${srcDoc(money(fe.v), from.doc, fe.p)}), so there are no lines to compare. The table shows the ${esc(resLabel(to))} lines.</p>`;
     const table = `<section class="panel" aria-labelledby="wc-res"><h2 class="total-label" id="wc-res">What moves the balance</h2>${only}
       <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">${esc(V('reserve_document'))} line</th>${both ? `<th scope="col" class="num">${esc(resLabel(from))}</th>` : ''}<th scope="col" class="num">${esc(resLabel(to))}</th>${both ? '<th scope="col" class="num">Effect on the balance</th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from savings as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
-    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from savings</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
+      <p class="wc-note wc-after">The ${esc(DEFAULT_FUND)}'s budget book lists the money drawn from the ${esc(reserveFund())} as revenue (its ${drawQuoted()} lines). Like the rest of this site, this page does not count it as income: it shows it as the deficit${dcLine() ? ` and the ${dcLine()}` : ''}. <a href="${esc(homeHash({ f: name, y: to.year, m: to.measure }))}">See the ${esc(name)}</a></p></section>`;
+    const tiles = `<ul class="wc-tiles"><li class="wc-tile"><h2 class="wc-tile-h">Balance change</h2><p class="wc-tile-v">${deltaHTML(d, fe.v, mny)}</p><p class="wc-tile-s">${esc(resLabel(from))} ${srcDoc(money(fe.v), from.doc, fe.p)} → ${esc(resLabel(to))} ${srcDoc(money(te.v), to.doc, te.p)}</p></li>${dr ? `<li class="wc-tile"><h2 class="wc-tile-h">Drawn from the ${esc(reserveFund())}</h2><p class="wc-tile-v"><span>${src(mny(dr.v), c.to, dr.d, dr.p)}</span></p><p class="wc-tile-s">${P ? `Of it, ${srcDoc(mny(P.dc.v), P.dc.d, P.dc.p)} from ${dcSource()} (${esc(V('reserve_document'))}).` : `The budget's ${drawQuoted()} lines.`}</p></li>` : ''}</ul>`;
     return { html: `<header class="page-head wc-head">${h1}<p class="wc-lede">${lede}</p>${badgeHTML(c)}${start}</header>${changesFiltersHTML(c)}${tiles}${table}` };
   }
 
@@ -4426,7 +4429,7 @@
       <td class="num">${r.v - r.cmp === 0 ? 'No change' : deltaHTML(r.v - r.cmp, r.cmp, mny)}</td></tr>`;
     const anyHist = rows.some((r) => r.withHist);
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from savings and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
+      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
       <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">${y} Proposed</th><th scope="col" class="num">Change on ${yb}</th></tr></thead>
       <tbody>${rows.map((r) => row(r)).join('')}</tbody>
       <tfoot>${row(all)}</tfoot></table></div></section>`;
