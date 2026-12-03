@@ -317,7 +317,7 @@ CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles
 
 ### The Overview: income and spending (`/city/` or `/`, `/county/`)
 
-The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The build and the reasoning are in [`docs/SINGLE_VIEW.md`](history/SINGLE_VIEW.md).
+The Overview is one page: the fund's verdict, what it costs you, then both sides of the account. The design of that one page is in [DESIGN.md](../DESIGN.md) and its sections in [SITE.md](SITE.md).
 
 | Function | Where | What it writes |
 |---|---|---|
@@ -437,6 +437,8 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | Budget and Actual | `actualsHTML()` ([L1528](../web/app.js#L1528)); its note paragraphs are `actuals_note` in `web/data/county/budget.json`, copied by `scripts/build_county.py` from `text.actuals_note` in `governments/lancaster-county/government.yaml` |
 | The 2026 Budget in Context | `contextHTML()` ([L1941](../web/app.js#L1941)); the facts come from `governments/lancaster-county/notes/context_facts.csv` |
 | One level: "Department" where the City has "Department" and "Bureau" | `kinds/county.yaml` vocabulary (`department`, `unit`, `levels`, `department_plural`, `jump_label`); `org.group_by: none` and `org.flat` in `budget.json`; `departmentsPanelHTML()`, `deptPage()` (nothing about bureaux on a flat page), `thinDeptChangesHTML()` (no bureau bullets) |
+
+**A department-level year is coarser, not finer.** `budget.json` `granularity[key]` is `"department"` for a year whose book prints only department totals: there are no account or object rows to resolve, so the page shows the department total and says so instead of falling back to a finer key. On such a year Compare with offers only the year the reports print, and an address asking for another year snaps back to it. `series(key).rows_printed` marks a series whose rows are themselves printed totals (a report's department totals); only such a series takes the printed-total treatment in `formMember`.
 
 **About the data and Funds and terms**
 

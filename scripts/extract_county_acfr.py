@@ -9,7 +9,7 @@ Each ACFR prints one "Schedule of Revenues, Expenditures, and Changes in Fund
 Balances - Budget and Actual, Budgetary Basis" per budgeted fund, with four
 columns: Original budget, Final budget, Actual, and Variance with final budget.
 governments/<id>/books/<pdf-name>.yaml (layout_family audited_report) names the
-PDF pages (docs/COUNTY_RESEARCH.md, "ACFR actuals: import spec").
+PDF pages (docs/history/COUNTY_RESEARCH.md, "ACFR actuals: import spec").
 
 The 2023 and 2024 text layers split many amounts ("3 ,398,006", "( 18,962,872)",
 "$ 3 1,019,399"). As in county_rows.py, amounts are rebuilt by position, not by
