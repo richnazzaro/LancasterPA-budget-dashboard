@@ -1,10 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lancaster Budget Dashboard</title>
-  <meta name="description" content="County and City of Lancaster budget information, straight from their published materials.">
+  <title>Lancaster, PA Budget Dashboard</title>
+  <meta name="description" content="County and City of Lancaster, Pennsylvania budget information, straight from their published materials.">
+  <!-- The state is in the static head as well as the data: a crawler that never runs app.js, and a link preview,
+       have to know which Lancaster this is before the first script does. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lancaster, PA Budget Dashboard">
+  <meta property="og:title" content="Lancaster, PA Budget Dashboard">
+  <meta property="og:description" content="County and City of Lancaster, Pennsylvania budget information, straight from their published materials: spending, taxes, departments and line items.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lancaster, PA Budget Dashboard">
+  <meta name="twitter:description" content="County and City of Lancaster, Pennsylvania budget information, straight from their published materials.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Lancaster, PA Budget Dashboard",
+    "alternateName": "Lancaster, Pennsylvania Budget Dashboard",
+    "url": "https://budget.nazwel.net/",
+    "description": "County and City of Lancaster, Pennsylvania budget information, straight from their published materials.",
+    "inLanguage": "en-US",
+    "areaServed": { "@type": "AdministrativeArea", "name": "Lancaster County, Pennsylvania" },
+    "about": [
+      {
+        "@type": "GovernmentOrganization",
+        "name": "City of Lancaster, Pennsylvania",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lancaster", "addressRegion": "PA", "addressCountry": "US" }
+      },
+      {
+        "@type": "GovernmentOrganization",
+        "name": "County of Lancaster, Pennsylvania",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lancaster", "addressRegion": "PA", "addressCountry": "US" }
+      }
+    ]
+  }
+  </script>
   <!-- The site's name, the page description, each government's description, tagline and the government switch come from data/manifest.json
        (scripts/manifest.py, from site.yaml and governments/<id>/government.yaml); app.js fills them in. -->
   <meta name="color-scheme" content="light dark">
