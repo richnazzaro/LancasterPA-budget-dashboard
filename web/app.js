@@ -4952,6 +4952,27 @@ ${L.columns.map((keys) => `        <div class="about-col">
       .map((g) => `the ${esc(g.label)}'s taxes`);
     return `${left.length ? `${left.join(', ')}, ` : ''}your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties`;
   }
+  // The governments among `govs` whose next-year rate sits on the reassessed roll: the next row names an assessment year
+  // at or past the reassessment, the current row one before it. A rate still levied on the current assessment — the
+  // School's 2026-27 millage, 26.6749 over the 2026 roll — is not one of them.
+  function taxRevalGovs(govs) {
+    const R = BASE.site.tax_estimate?.reassessment_year;
+    if (!R) return [];
+    const { now, next } = taxYears();
+    return govs.filter((g) => {
+      const a = taxRow(g, 'real_estate', now), b = taxRow(g, 'real_estate', next);
+      return a && b && b.assessed_year >= R && a.assessed_year < R;
+    });
+  }
+  // The property tax note, worded for the combination: a reassessment gives two values and two fields; without one the
+  // same value carries both years, and the change is the rate alone.
+  function taxPropNoteHTML(govs) {
+    const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
+    const reval = taxRevalGovs(govs), head = '<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.';
+    if (!reval.length) return `${head} The same assessed value is used for both years: the rate applies to your current assessment, so the change shows only the rate.`;
+    const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
+    return `${head} This year (${now}) uses your ${now} value; next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
+  }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
   function taxValueYears() {
@@ -4964,49 +4985,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
-  /* A form government's tax page: the millage its forms print, year by year, and what it puts on an assessed value.
-     No earned income and no reassessment machinery: the rate applies to the county's assessment as it stands. */
-  function formTaxPage() {
-    const rates = (TAXR?.rates || []).filter((r) => r.gov === CFG.route && r.tax === 'real_estate' && !r.carried)
-      .sort((a, b) => a.year - b.year);
-    if (!rates.length) return null;
-    const last = rates[rates.length - 1], prev = rates[rates.length - 2];
-    const pct = prev && prev.rate ? ((last.rate - prev.rate) / prev.rate) * 100 : null;
-    document.title = pageTitle('Your taxes');
-    const rows = rates.slice().reverse().map((r, i, arr) => {
-      const before = arr[i + 1];
-      const ch = before && before.rate ? ((r.rate - before.rate) / before.rate) * 100 : null;
-      return `<tr${r === last ? ' class="is-current"' : ''}><th scope="row">${esc(yl(r.year))}</th><td class="num">${r.rate.toFixed(4)} mills</td>
-        <td class="num">${ch == null ? '—' : `${ch > 0 ? '+' : ''}${ch.toFixed(2)}%`}</td>
-        <td class="num"><a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" title="The page that prints it">source</a></td></tr>`;
-    }).join('');
-    const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Your taxes</h1>
-      <p class="lede-sm">The ${esc(GOV(ENT).name || CFG.label)} real estate tax: ${last.rate.toFixed(4)} mills in ${esc(yl(last.year))}${pct == null ? '' : `, ${pct > 0 ? 'up' : 'down'} ${Math.abs(pct).toFixed(2)}% on ${esc(yl(prev.year))}`}. A mill is $1 of tax for every $1,000 of assessed value, and the county sets the assessment, not the district.</p></header>
-      <section class="panel" id="tx-rate" tabindex="-1" aria-labelledby="tx-rate-t"><h2 class="panel-title" id="tx-rate-t">The rate each year</h2>
-        <p class="panel-note">Each year's form prints the rate beside the Act 1 index it is tested against (2026–27: 4.70% against an index of 4.9%); the form's page is behind each row.</p>
-        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Real estate tax</th><th scope="col" class="num">Change</th><th scope="col"><span class="sr-only">Source</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
-      <section class="panel" id="tx-est" tabindex="-1" aria-labelledby="tx-est-t"><h2 class="panel-title" id="tx-est-t">What it puts on your assessment</h2>
-        <form class="tx-form" id="tx-form" novalidate><div class="field tx-field"><label class="field-label" for="tx-av">Assessed value of your property</label>
-          <div class="tx-input"><span aria-hidden="true">$</span><input id="tx-av" type="text" inputmode="decimal" autocomplete="off" placeholder="150,000" aria-describedby="tx-av-note"></div>
-          <p class="field-note" id="tx-av-note">The figure on your county assessment, not what a house would sell for. Lancaster County reassesses for 2027, so the value on the new notice is the one to use.</p></div></form>
-        <div id="tx-out" aria-live="polite"><p class="muted">Type an assessed value to see the district tax.</p></div>
-        <p class="panel-note tx-privacy">The value stays in this page: it is not sent anywhere or saved in the address. This is the district's real estate tax only; City and County taxes are on their own pages.</p></section>`;
-    const after = () => {
-      const el = $('tx-av'), out = $('tx-out');
-      if (!el || !out) return;
-      const show = () => {
-        const av = parseFloat((el.value || '').replace(/[^0-9.]/g, ''));
-        if (!isFinite(av) || av <= 0) { out.innerHTML = '<p class="muted">Type an assessed value to see the district tax.</p>'; return; }
-        const now = av / 1000 * last.rate, then = prev ? av / 1000 * prev.rate : null;
-        const d = then == null ? null : now - then;
-        out.innerHTML = `<p class="big-total"><span class="big-label">${esc(yl(last.year))}</span> ${money(Math.round(now))}</p>
-          <p class="panel-note">${money(Math.round(now))} at ${last.rate.toFixed(4)} mills${then == null ? '' : `, ${money(Math.round(Math.abs(d)))} ${d > 0 ? 'more' : 'less'} than ${esc(yl(prev.year))} at ${prev.rate.toFixed(4)} mills`}.</p>`;
-      };
-      el.addEventListener('input', show);
-      if (el.value) show();
-    };
-    return { html, after };
-  }
 
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -5052,8 +5030,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       </section>
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
-          <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
-          <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
+          <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
+          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
@@ -5112,6 +5090,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       TX.inc = $('tx-inc')?.value || '';
       const govs = taxGovs();
       const ni = $('tx-notincluded'); if (ni) ni.innerHTML = taxNotIncludedHTML(govs);
+      const np = $('tx-note-prop'); if (np) np.innerHTML = taxPropNoteHTML(govs);
+      const n2 = $('tx-note-two'); if (n2) n2.hidden = !taxRevalGovs(govs).length;
       form.querySelectorAll('[data-govs]').forEach((f) => { f.hidden = !f.dataset.govs.split(' ').some((g) => govs.includes(g)); });
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
@@ -5216,13 +5196,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <td class="num" data-label="Change">${set && nowOk && nextOk ? `<span class="tx-chgv">${taxChgHTML(nextV - nowV, nowV)}</span>` : '—'}</td></tr>`;
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
     foot.push(totRow(gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
-    // Notes: why the shown government's property tax rate is lower next year, and rates with no page to link to.
+    // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
-    const reval = R ? gs.map((g) => [g, taxRow(g, 'real_estate', now), taxRow(g, 'real_estate', next)]).find(([, a, b]) => a && b && b.assessed_year >= R && a.assessed_year < R) : null;
-    const [rgov, cNow, cNext] = reval || [null, null, null];
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
-    if (cNow && cNext) notes.push(`<strong>Why the ${govShort(rgov)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(rgov)}'s rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+    for (const g of taxRevalGovs(gs)) {
+      const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${esc(rateText(nx))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+    }
     const calc = M.lines.map((L) => L.rx).find((x) => x?.calculated);
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the City's budget described. The budget book does not print it.`);
     const unprinted = [];
