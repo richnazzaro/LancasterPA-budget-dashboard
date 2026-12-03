@@ -1155,7 +1155,8 @@
   /* The 2027 book prints two 12/31/2025 balances. This says which one the site uses and why 2025 jumps. */
   function resAltNote(x) {
     const end = resEnd(x), ch = resChange(x), a = x.alt[0];
-    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${capWord(x.sc)} column. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${yl(x.year)} shows ${fmtPct(ch.p, true)} from ${yl(x.year - 1)}` : ''}. ${knownLink()}`;
+    const scCol = x.sc === 'revised' ? `${capWord(x.sc)} column (the corrected one)` : `${capWord(x.sc)} column`;
+    return `The ${resBookYear(x)} book prints two different 12/31/${x.year} balances: ${srcDoc(money(a.v), x.doc, end.p)} in its ${capWord(a.sc)} column and ${srcDoc(money(end.v), x.doc, end.p)} in its ${scCol}. This site uses ${capWord(x.sc)}${ch && ch.p != null ? `, which is why ${yl(x.year)} shows ${fmtPct(ch.p, true)} from ${yl(x.year - 1)}` : ''}. ${knownLink()}`;
   }
   function resLineLabel(l, e) {
     if (l.t === 'beginning') return `Beginning balance (12/31/${l.fy})${e.measure === 'proposed' && e.year === D.newest_year ? ', proposed column' : ''}`;
@@ -1185,7 +1186,8 @@
     const notices = [];
     if (e.alt) {
       const alts = e.alt.map((a) => `${money(a.v)} (${a.sc} column)`).join(' and ');
-      notices.push(`The city's ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure, the city's latest, is shown.`);
+      const which = e.sc === 'revised' ? ", the city's corrected unaudited balance, " : ' ';
+      notices.push(`The city's ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure${which}is shown.`);
     }
     // A printed column whose own lines do not add up: the printed lines stay; the note gives the gap (no box).
     const resGap = e.note ? `<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> ${esc(e.note)} The lines are shown as printed. ${knownLink()}</p>` : '';
@@ -4706,6 +4708,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const govByRoute = (r) => GOV(govIds().find((id) => GOV(id).route === r) || '');
   const govName = (g) => govByRoute(g)?.short || g;
   const govShort = (g) => govByRoute(g)?.label || g; // the government's switch label ("City", "County"), from text.switch_label
+  // Whether a school district is one of the governments this site publishes (its own tax rows then name it).
+  const schoolRatesListed = () => govIds().some((id) => GOV(id).kind === 'school_district');
   const rateNum = (n) => String(+n.toFixed(4));
   const rateText = (r) => (r.unit === '%' ? `${rateNum(r.rate)}%` : `${rateNum(r.rate)} mills`);
   // A rate, linked to its source. A calculated rate says so, and a rate the budget book does not print says where it is
@@ -4718,6 +4722,22 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
+  // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
+  // that are not in it, then what no budget document supplies at all. The City's own municipal levies (township and
+  // borough taxes, and the Local Services Tax) are named only when the City is in the combination: on a County-only
+  // page the City's taxes are already named among the governments left out, and "outside the City" would read as if
+  // the reader's municipality had been counted (it has not: the County covers every township and borough in it).
+  function taxNotIncludedHTML(govs) {
+    const left = govIds().map((id) => GOV(id))
+      .filter((g) => (TAXR?.rates || []).some((r) => r.gov === g.route) && !govs.includes(g.route))
+      .map((g) => `the ${esc(g.label)}'s taxes`);
+    // A site with no school district listed still owes the reader the disclaimer: name school district taxes, but no rate.
+    if (!schoolRatesListed()) left.unshift('school district taxes');
+    const cityIn = govs.some((g) => govByRoute(g)?.kind === 'city');
+    const municipal = cityIn ? "your township's or borough's taxes outside the City" : "your township's or borough's taxes";
+    const lst = cityIn ? ', the Local Services Tax for people who work in the City' : '';
+    return `${left.length ? `${left.join(', ')}, ` : ''}${municipal}${lst}, homestead and farmstead exclusions, and discounts and penalties`;
+  }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
   function taxValueYears() {
@@ -4740,7 +4760,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
     const { now, next } = taxYears();
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
-      <p class="lede-sm">Your City and County taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill. School district taxes are not included.</p></header>`;
+      <p class="lede-sm">Your property taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill: choose which governments to add up under Your details.${schoolRatesListed() ? '' : ' School district taxes are not included.'}</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
     if (!TX.who) TX.who = TAX_DEFAULT(CFG.route);
     const R = BASE.site.tax_estimate?.reassessment_year;
@@ -4749,9 +4769,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
       R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
-    // The earned income tax belongs to the government whose rates include one for this year (the field's note below words it for the City: slice B).
-    const eitGov = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now)[0], eitNow = eitGov ? taxRow(eitGov, 'earned_income', now) : null;
-    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, [eitGov]) : '';
+    // The earned income field is rendered whenever any government on the site sets a rate this year, and hidden by the
+    // selector when none of the chosen governments levies one (data-govs below). The notes name "each government you
+    // include that sets one" rather than the City alone: a County-only combination must not describe the City's tax.
+    const eitAll = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now);
+    const eitRow = eitAll.length ? taxRow(eitAll[0], 'earned_income', now) : null;
+    const inc = eitRow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. The same income is used for both years, and each government you include applies its own rate.', TX.inc, eitAll) : '';
     const html = `${head}
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
@@ -4773,9 +4796,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <ul class="tx-notes">
           <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
           <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
-          ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the City's rate. It applies to people who live in the City. The same income is used for both years, so the change shows only the rate.</li>` : ''}
+          ${eitRow ? `<li id="tx-note-eit"${taxGovs().some((g) => taxRow(g, 'earned_income', now)) ? '' : ' hidden'}><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
-          <li><strong>Not included:</strong> school district taxes (both the school property tax and the school earned income tax), your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties.</li>
+          <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
         </ul>
       </section>`;
     return { html, after: mountTax };
@@ -4834,6 +4857,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
       const M = taxModel(govs);
+      const notIncluded = $('tx-notincluded');
+      if (notIncluded) notIncluded.innerHTML = taxNotIncludedHTML(govs);
+      const eitNote = $('tx-note-eit');
+      if (eitNote) eitNote.hidden = !govs.some((g) => taxRow(g, 'earned_income', taxYears().now));
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
     };
@@ -4941,8 +4968,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     if (cNow && cNext) notes.push(`<strong>Why the ${govShort(rgov)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(rgov)}'s rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
-    const calc = M.lines.map((L) => L.rx).find((x) => x?.calculated);
-    if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the City's budget described. The budget book does not print it.`);
+    const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
+    if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);
     const unprinted = [];
     for (const L of M.lines) for (const r of [L.rn, L.rx]) {
       if (!r || !r.user_provided || r.calculated) continue;

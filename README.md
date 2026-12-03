@@ -106,7 +106,7 @@ When one fund charges another for services (for example the Water Fund paying th
 - **2027 is not adopted.** The 2027 figures are the mayor's Proposed and Revised budgets. When the City's next book arrives, 2027 becomes that book's Projected year-end estimate, and its Amended (or Adopted) budget can be picked too.
 - **Actual figures lag.** A year's actual spending is first printed in the budget book two years later, so 2026 is still an estimate.
 - **Positions are budgeted positions,** not a headcount of people employed. Fractions are positions shared between offices. Salary growth is not shown; benefits changes are shown in dollars.
-- **The books contain errors.** About the data lists 40 reviewed problems in the City's books. The biggest: the 2027 book prints two different General Fund balances for the end of 2025 ($13,479,257 and $25,604,677); the site uses the Revised one and flags the 2025 change. The 2027 Proposed balance page is also $475,000 off from its own figures.
+- **The books contain errors.** About the data lists 41 reviewed problems in the City's books. The biggest: the 2027 book prints two different General Fund balances for the end of 2025 ($13,479,257 and $25,604,677); the site uses the corrected Revised one and flags the 2025 change. The 2027 Proposed balance page is also $475,000 off from its own figures.
 - **The 2026 book is a scanned image.** It was read by text recognition, and every misread figure was corrected against the book's own totals, with the evidence recorded.
 - **Some funds appear only in some years** (Liquid Fuels, Long's Park), because only some books print them.
 - **Projections** for 2028 and 2029 are the City's estimates, with no year-end balance, so the Reserve Fund ends at 2027.
