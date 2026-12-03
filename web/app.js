@@ -480,8 +480,11 @@
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
     const summary = esc(controlsSummary(fields));
+    // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
+    // compares nothing, so it carries no label.
+    const label = isReserve() ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
-      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view. ${summary}"><span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
+      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
         <fieldset class="controls-fields"><legend class="sr-only">View</legend>${fields}</fieldset>
         ${explain}</div></div>`;

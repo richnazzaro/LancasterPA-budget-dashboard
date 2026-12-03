@@ -424,9 +424,11 @@ details.values summary:hover { color: var(--fg); }
 html { scroll-padding-top: var(--pin-h, 0px); }
 .controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
 .controls.is-stuck { border-bottom-color: var(--fg); }
-.controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 16px/22px var(--font); text-align: left; cursor: pointer; }
+/* "Comparing:" sits at the left of the bar, naming what the two figures are; the values follow in ink. */
+.controls-compact-k { flex: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.controls-compact { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 16px/22px var(--font); text-align: left; cursor: pointer; }
 .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.controls-compact-cue { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
 .controls-compact:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -505,9 +507,9 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   body.mv-home #view .page-head { order: -5; }
   body.mv-home #view .phone-toc { order: -4; }
   body.mv-home #view .controls { order: -3; }
-  .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 15px/21px var(--font); text-align: left; cursor: pointer; }
+  .controls-compact { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 46px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 15px/21px var(--font); text-align: left; cursor: pointer; }
   .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .controls-compact-cue { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
   .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
   .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
   .controls-body { display: none; }
