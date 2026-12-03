@@ -9,6 +9,10 @@
 # cycle. The days the law does fix — June 30, July 1, September 15, September 30 — carry MM-DD and repeat.
 # The source for each cycle's days is PDE's Act 1 timeline for that year.
 #
+# REFRESH THE BOARD PANEL (cal-board) far more often: its "Posted now" dates are the district's own and pass
+# in weeks, and its "budget's own dates" paragraph must be rewritten the moment the district posts the
+# meetings it will use for the budget (then add them to `steps` as YYYY-MM-DD like the County's December dates).
+#
 # documents   the PDFs the page cites, each with the page that prints each section (section_pages).
 #             Section keys must not collide across documents: calDoc() takes the first document that has one.
 # steps       the timeline, in time order: month, deadline, when, date, title, who, body, missed, cite.
@@ -275,7 +279,21 @@ sections:
               <li><strong>Vote,</strong> when the district asks for a rate above its index: the question goes to the county election boards at least 60 days before the primary, and is decided at that primary [[333(c)(3)]].</li>
               <li><strong>Read what the district holds back.</strong> Every September the district tells the state how much revenue it is carrying above its spending, and why [[687(h)]].</li>
             </ul>
-            <p class="cal-note">This page gives the calendar the law sets, not the board's own meeting dates. The district publishes its meeting agendas and its budget documents on its own site: <a class="src" href="https://sdlancaster.org/grow/district-budget/" target="_blank" rel="noopener">the district's budget page</a>.</p>
+            <p class="cal-note">The law's calendar is above. The Board's own posted dates — the meetings it actually holds, and last year's budget vote — are in <a href="/school/budget-calendar" data-scroll="cal-board">The Board's own meetings</a>.</p>
+          </section>
+- id: cal-board
+  title: The Board's own meetings
+  html: |-
+    <section class="panel" id="cal-board" tabindex="-1" aria-labelledby="cal-board-t"><h2 class="panel-title" id="cal-board-t">The Board's own meetings</h2>
+            <p>These are the district's dates, not the law's. The Board of School Directors meets on the <strong>first, second and third Tuesday</strong> of each month, with occasional exceptions, in the LGI Room at Lincoln Middle School, and its meetings are open to the public. Agendas are posted the week before each meeting on <a class="src" href="https://meetings.boardbook.org/Public/Organization/4030" target="_blank" rel="noopener">Keystone Agenda</a>, and the dates are on the district's <a class="src" href="https://sdlancaster.org/calendar/" target="_blank" rel="noopener">calendar</a>.</p>
+            <h3 class="cal-h3">Posted now</h3>
+            <ul class="cal-list">
+              <li><strong>Tuesday, December 8, 2026, 6:30 p.m.</strong> — Committee of the Whole at Lincoln Middle School (<a class="src" href="https://sdlancaster.org/event/school-board-committee-of-the-whole-meeting-26/" target="_blank" rel="noopener">the district's entry</a>).</li>
+              <li><strong>Tuesday, December 15, 2026, 7:00 p.m.</strong> — Board meeting in the same room (<a class="src" href="https://sdlancaster.org/event/school-board-meeting-57/" target="_blank" rel="noopener">the district's entry</a>).</li>
+              <li><strong>First Thursday of the month, 1:00 p.m.</strong> — the Board Policy Committee, through Thursday, June 3, 2027. Policy, not the budget.</li>
+            </ul>
+            <h3 class="cal-h3">The budget's own dates</h3>
+            <p>As of December 3, 2026 the district has not posted which meetings it will use for the 2027–28 budget — the preliminary budget, the proposed final budget or the vote. When it does, they go on the timeline above as the district's dates, the way the County's posted December dates sit beside the Code's. Last year it approved the proposed final budget on <strong>Monday, May 18, 2026</strong>, and named <strong>Tuesday, June 23, 2026</strong> — the Tuesday before the June 30 deadline — as the meeting for the final vote (<a class="src" href="https://sdlancaster.org/news/school-board-moves-first-300m-budget-forward/" target="_blank" rel="noopener">the district's notice</a>).</p>
           </section>
 - id: cal-during
   title: During the school year

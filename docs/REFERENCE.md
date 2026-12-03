@@ -453,7 +453,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | County About (Context facts, Sources, Actual figures, Departments and funds, How the County is run, General Fund balance, Validation, Merged accounts, …) | `renderAbout()` (the County's list is its `layout:` in about.yaml); the words are `governments/<id>/content/about.yaml` |
 | Funds and terms | `termsPage()` ([L4327](../web/app.js#L4327)), `FUND_INFO` |
 | How the City budget is made | `calendarPage()`, `calTimeline()` (see the section above); the words are `governments/lancaster-city/content/calendar.yaml` |
-| How the School District's budget is made | the same `calendarPage()`, `calTimeline()`, `calNextIndex()`; the words, the thirteen steps and the two documents are `governments/lancaster-sd/content/calendar.yaml` (Public School Code Article VI and Act 1 of 2006; no `limit_test` or `projections_note` slot — the district has neither) |
+| How the School District's budget is made | the same `calendarPage()`, `calTimeline()`, `calNextIndex()`; the words, the thirteen steps, the two documents and the Board panel's posted dates are `governments/lancaster-sd/content/calendar.yaml` (Public School Code Article VI and Act 1 of 2006; no `limit_test` or `projections_note` slot — the district has neither). The Board panel (`cal-board`) is the only place on the three calendars that lists another body's posted dates outside `steps`, because the district posts no budget meetings for the cycle yet: refresh its "Posted now" list each meeting cycle and move the budget meetings into `steps` (`YYYY-MM-DD`) once they are posted |
 
 ---
 
