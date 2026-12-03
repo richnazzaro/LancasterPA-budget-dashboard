@@ -65,7 +65,7 @@ The County view shows the same pages with County figures, all labelled **Budget*
 - departments headed by an elected official (the Commissioners and nine row offices) are labelled "Elected office" on their page and in the department lists, and the two that serve elected judges (Judicial Operations, Magisterial District Court) "Elected judges". `governments/lancaster-county/content/elected_offices.csv` holds the list with the page that says so, and About explains how the County is run. The book's groups and printed totals are unchanged.
 
 ### School districts
-A School District (`kind: school_district`, books of `layout_family: pde2028`, the state's General Fund Budget form, built by `scripts/build_school.py`) uses the same pages under `/school/…` (`route: school`). None is published yet: `site.yaml` lists only the City and the County, and a district is previewed locally (see [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md) §3). With a district listed, the switch shows its `text.switch_label` as a third tab, and its pages differ in these ways, all from its data and its words, not from code that names it:
+A School District (`kind: school_district`, books of `layout_family: pde2028`, the state's General Fund Budget form, built by `scripts/build_school.py`) uses the same pages under `/school/…` (`route: school`). None is published yet: `site.yaml` lists only the City and the County, and a district is previewed locally (see [kinds/school.md](kinds/school.md) §3). With a district listed, the switch shows its `text.switch_label` as a third tab, and its pages differ in these ways, all from its data and its words, not from code that names it:
 - **School years.** A district's year runs July to June and is stored as the year it ends; `government.yaml` `fiscal_year` (`start_month: 7`, `label: "{start}–{end_short}"`) shows 2027 as **2026–27** everywhere a year appears: headings, the deck, the status stamp, the Budget year and Compare with lists, chart axes and tooltips, tables, What changed, the Fund Balance page, About and the tab title (`yl()` in `app.js`; the manifest carries `fiscal_year` only for a year that does not start in January, so the City and County show their years as before). A range reads "2025–26 to 2026–27".
 - **One Budget figure per year**, from the form for that year. Each function's Total and total expenditures are shown as printed; income, which leaves out the transfers the district's `mapping/income_rules.csv` classes as not income, is calculated and says so.
 - **Functions, not departments.** The overview's spending list is the form's functions ("Spending by Function"), and the income list its revenue groups (local, state, federal, other financing sources). A department made only of revenue groups (`income: true` in `budget.json`) is left out of the spending lists and opens on Income; a spending function is left out of income lists. The words come from `kinds/school_district.yaml` (Function, Program, School Board, "the District's", budget form) and the government's own `text`.
@@ -222,11 +222,11 @@ data/processed/            extracted CSVs (committed; the site is built from the
 scripts/                   extraction, validation and site-data build (see ONBOARDING.md)
 web/                       the static site (index.html, app.js, styles.css, data/ with manifest.json, and data/county/; pdfs/ links to the books, pdfs/county/ to the County's)
 docs/SITE.md               this file: what each page shows and which file it reads
-docs/ONBOARDING.md         adding a budget year, or a new area
+docs/ONBOARDING.md         adding a budget year, or a new area (Parts A and B), and the three kinds (Part C)
+docs/kinds/                city.md, county.md, school.md: what each kind publishes and how its pipeline differs
 docs/REBUILD.md            rebuilding everything by hand from a fresh clone, and publishing
 docs/REFERENCE.md          every setting, label, color and data file the site uses, with where to change it
 docs/CONFIG.md             every field of every YAML/CSV (generated from schemas/)
-docs/SCHOOL_DISTRICT.md    the School District guide
 docs/templates/            the School District starter folder
 docs/history/              completed plans and research (County, single view, old inventory)
 .github/workflows/         pages.yml: builds, checks and publishes the site on every push to main
