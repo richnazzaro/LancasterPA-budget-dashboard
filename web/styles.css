@@ -1041,6 +1041,11 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .li-hist .table td, .li-hist .table th { padding: 8px 16px; vertical-align: baseline; } /* year, figure and amount on one line */
 /* width 0 + min-width 100%: the history never widens the line table, so its chart follows the column when the window resizes */
 .li-hist .li-hist-body, .li-hist .chart-box { width: 0; min-width: 100%; }
+/* A history's year span: the site's own select control, sized to the year it names, beside its label. */
+.hist-range { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.hist-range label { display: inline-flex; gap: 8px; align-items: center; }
+.hist-range select { width: auto; min-width: 88px; height: 34px; font: 13px/18px var(--font); padding: 6px 32px 6px 10px; background-position: right 10px center; }
+@media (max-width: 767px) { .hist-range select { height: 44px; } }
 @media (max-width: 767px) {
   .li-toggle, .table th .li-toggle { position: relative; } /* .table th button (all: unset) would otherwise leave the ::after unpositioned: it then spans the page and widens it */
   .li-toggle::after { content: ""; position: absolute; inset: -13px -6px; } /* an invisible 44px hit area; nothing visible changes */

@@ -814,7 +814,7 @@
   const spikeContext = (s) => (CH?.line_notes || [])
     .filter((n) => key(n.year, n.figure) === s.k && n.account === s.code)
     .map((n) => ` ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span>`).join('');
-  const spikeNotes = (scope, kind) => spikesIn(kind, scope).map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
+  const spikeNotes = (scope, kind, inYears = null) => spikesIn(kind, scope).filter((s) => !inYears || inYears.has(parseKey(s.k).y)).map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, kind)}.${spikeContext(s)}</p>`).join('');
 
   /* What a scope's total is called in a gap note ("General Fund spending", "Public Safety spending"). */
   function trendWhat(scope) {
@@ -2719,29 +2719,74 @@
     for (const y of projectionYears()) pts.push(at(y, 'projection'));
     return pts;
   }
-  // What the books say about this line: the "stands out" sentence for a year it towers over its neighbours, and any line note.
-  function lineHistoryNotes(e) {
-    const rev = isRevenue(e.sel || e.cmp);
-    const spikes = lineSpikes(rev ? 'revenue' : 'expense').filter((s) => s.code === e.code && s.fund === e.fund);
+  // The years a history can show: every year it has a point for, oldest first (the City's run on into the projections book).
+  const histYears = (pts) => [...new Set(pts.map((p) => p.y))].sort((a, b) => a - b);
+  // The points inside a span, by year: 2027 is one year, so it keeps both its Proposed and its Revised point.
+  const histWindow = (pts, from, to) => pts.filter((p) => p.y >= from && p.y <= to);
+  // What the books say about this line: the "stands out" sentence for a year it towers over its neighbours, and any line
+  // note. `vis` is the span on screen: a note for a year outside it is left out with the year, so nothing names a point
+  // the reader has trimmed away.
+  function lineHistoryNotes(e, vis) {
+    const rev = isRevenue(e.sel || e.cmp), shown = vis ? new Set(vis.map((p) => p.y)) : null;
+    const spikes = lineSpikes(rev ? 'revenue' : 'expense').filter((s) => s.code === e.code && s.fund === e.fund && (!shown || shown.has(parseKey(s.k).y)));
     const seen = new Set(spikes.map((s) => s.k));
     const out = spikes.map((s) => `<p class="trend-spike"><strong>${esc(yl(parseKey(s.k).y))} stands out:</strong> ${spikeSentence(s, rev ? 'revenue' : 'expense')}.${spikeContext(s)}</p>`);
     for (const n of CH?.line_notes || []) {
-      if (n.account !== e.code || seen.has(key(n.year, n.figure))) continue;
+      if (n.account !== e.code || seen.has(key(n.year, n.figure)) || (shown && !shown.has(n.year))) continue;
       out.push(`<p class="trend-spike"><strong>${esc(String(n.year))}:</strong> ${esc(n.text)} <span class="wc-srcnote">${srcDoc('Budget book', n.d, n.p)}</span></p>`);
     }
     return out.join('');
   }
-  // The unfolded history (a line item's or a department's): legend, chart, notes, and a "Show values" table whose amounts link to their pages.
-  function histBodyHTML(name, pts, notesHTML, cell) {
+  // The two year selects above a history's chart: every year the history has, the same list the chart draws from.
+  function histRangeHTML(years, from, to) {
+    if (years.length < 3) return ''; // fewer than three years: nothing to choose between
+    const opts = (sel) => years.map((y) => `<option value="${y}"${y === sel ? ' selected' : ''}>${yl(y)}</option>`).join('');
+    return `<div class="hist-range" role="group" aria-label="Years the history shows"><label>From <select data-hfrom>${opts(from)}</select></label><label>To <select data-hto>${opts(to)}</select></label></div>`;
+  }
+  // The unfolded history (a line item's, a department's or a flow row's): the year span, legend, chart, notes, and a
+  // "Show values" table whose amounts link to their pages. `range` is { years, from, to } — the span shown, if trimmable.
+  function histBodyHTML(name, pts, notesHTML, cell, range) {
     const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? cell(p) : '—'}</td></tr>`).join('');
+    // The spoken description names only the marks this span draws: trimming the years can take the proposed, revised or projection point away.
+    const ms = new Set(pts.map((p) => p.m));
+    const marks = [ms.has('actual') && 'Solid line: actual.', ms.has('budget') && 'Solid line: budget.', ms.has('projected') && 'Dashed line: projected.',
+      ms.has('proposed') && 'Hollow diamond: proposed.', ms.has('revised') && 'Solid dot: revised.',
+      ms.has('projection') && 'Dotted gray line with hollow points, on a shaded band: the projection.'].filter(Boolean).join(' ');
     return `<div class="li-hist-body" role="group" aria-label="History of ${esc(name)}">
+      ${range ? histRangeHTML(range.years, range.from, range.to) : ''}
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
-      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
+      <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${marks} The table below has the values."></canvas></div>
       <p class="trend-axis"></p>${notesHTML}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
   }
-  function lineHistoryHTML(e, pts) {
-    return histBodyHTML(e.name, pts, lineHistoryNotes(e), (p) => src(money(p.v), p.t.k, p.t.d, p.t.p));
+  /* One open history, painted from a span of years: the body goes into `box`, the chart is drawn from the same points,
+     and the From/To selects repaint it in place. The three histories — a line item's, a department's in the home ledger,
+     a department's in the flow list — share this loop; only their points, notes and cell differ.
+     o.notesHTML(visible) builds the notes for the span, o.cell(p) one amount, o.reset() clears what the cell collects
+     (the department histories' gap-note map), and o.tail() is the HTML that follows the body. */
+  function openHist(box, o) {
+    const years = histYears(o.pts), state = { from: years[0], to: years[years.length - 1] };
+    const paint = (focusSel) => {
+      closeHist();
+      const vis = histWindow(o.pts, state.from, state.to);
+      o.reset?.();
+      const top = box.getBoundingClientRect().top;
+      box.innerHTML = histBodyHTML(o.name, vis, o.notesHTML(vis), o.cell, { years, ...state }) + (o.tail ? o.tail() : '');
+      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), vis, box.querySelector('.trend-axis'));
+      // The body's own height changes above the charts and tables below it; keep the history where it was on screen.
+      const moved = box.getBoundingClientRect().top - top;
+      if (moved) window.scrollBy(0, moved);
+      const from = box.querySelector('[data-hfrom]'), to = box.querySelector('[data-hto]');
+      const onChange = (ev) => {
+        const isFrom = ev.target.matches('[data-hfrom]');
+        if (isFrom) state.from = +ev.target.value; else state.to = +ev.target.value;
+        if (state.from > state.to) { if (isFrom) state.to = state.from; else state.from = state.to; }
+        paint(isFrom ? 'hfrom' : 'hto');
+      };
+      [from, to].forEach((s) => s && s.addEventListener('change', onChange));
+      if (focusSel) box.querySelector(`[data-${focusSel}]`)?.focus();
+    };
+    paint();
   }
   /* A department's (County: a group's) history, unfolded under its row in the home ledger: the same totals its own page
      charts under "Over time" (trendData with the department in scope), printed totals linked to their page, calculated ones tagged. */
@@ -2759,12 +2804,16 @@
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
-      const body = histBodyHTML(O.departments[d].name, pts, spikeNotes(scope, S.k), (p) => fig(p.t, { notes, what }));
       const tr = btn.closest('tr');
-      tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}">${body}${gapNotes(notes)}</td></tr>`);
+      tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="dep-hist-${d}"><td colspan="${tr.cells.length}"></td></tr>`);
       btn.setAttribute('aria-expanded', 'true');
-      const box = tr.nextElementSibling;
-      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
+      openHist(tr.nextElementSibling.firstElementChild, {
+        name: O.departments[d].name, pts,
+        notesHTML: (vis) => spikeNotes(scope, S.k, new Set(vis.map((p) => p.y))),
+        cell: (p) => fig(p.t, { notes, what }),
+        reset: () => notes.clear(),
+        tail: () => gapNotes(notes),
+      });
     });
   }
   /* After the home's flow panel is drawn: a department's name in either ledger opens its history under the row, in the
@@ -2784,12 +2833,16 @@
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
-      const body = histBodyHTML(O.departments[d].name, pts, spikeNotes(scope, S.k), (p) => fig(p.t, { notes, what }));
       const li = btn.closest('li'), id = `mv-hist-${d}`;
-      li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}">${body}${gapNotes(notes)}</li>`);
+      li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}"></li>`);
       btn.setAttribute('aria-expanded', 'true');
-      const box = li.nextElementSibling;
-      if (window.Chart) histChart = trendChart(box.querySelector('canvas'), pts, box.querySelector('.trend-axis'));
+      openHist(li.nextElementSibling, {
+        name: O.departments[d].name, pts,
+        notesHTML: (vis) => spikeNotes(scope, S.k, new Set(vis.map((p) => p.y))),
+        cell: (p) => fig(p.t, { notes, what }),
+        reset: () => notes.clear(),
+        tail: () => gapNotes(notes),
+      });
     });
   }
   function closeLineHistory(holder) {
@@ -2804,10 +2857,13 @@
     if (wasOpen) return;
     const tr = btn.closest('tr'), pts = lineHistoryPoints(e);
     if (!pts.some((p) => p.v != null)) return;
-    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="li-hist-${btn.dataset.li}"><td colspan="${tr.cells.length}">${lineHistoryHTML(e, pts)}</td></tr>`);
+    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="li-hist-${btn.dataset.li}"><td colspan="${tr.cells.length}"></td></tr>`);
     btn.setAttribute('aria-expanded', 'true');
-    const box = tr.nextElementSibling, cv = box.querySelector('canvas');
-    if (window.Chart) histChart = trendChart(cv, pts, box.querySelector('.trend-axis'));
+    openHist(tr.nextElementSibling.firstElementChild, {
+      name: e.name, pts,
+      notesHTML: (vis) => lineHistoryNotes(e, vis),
+      cell: (p) => src(money(p.v), p.t.k, p.t.d, p.t.p),
+    });
   }
   /* CSV of the line items matching the search (every row, in the table's order), built in the browser. Plain
      ASCII minus signs, so spreadsheets read the numbers; source pages are the budget-book PDF pages. */
