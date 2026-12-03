@@ -538,7 +538,7 @@ Every value is data; the schema is in `schemas/government.schema.json` and the f
 |---|---|---|
 | `id` | `lancaster-sd` | the folder name under `governments/`; lower case letters, digits, dashes |
 | `name` | `School District of Lancaster` | the full name, as the publisher prints it |
-| `short_name` | `SDoL` | running head and the first part of each tab title |
+| `short_name` | `School District of Lancaster` | the first part of each tab title, the government's row in the tax tables and the Funds and terms cross-links; short of the full name, and never an abbreviation a reader has to decode |
 | `kind` | `school_district` | picks the kind's vocabulary; `city`, `county` or `school_district` |
 | `route` | `school` | `/school/…`; one government of each kind per site |
 | `fiscal_year.start_month` | `7` | 7 for a July–June school year; 1 for a calendar year |

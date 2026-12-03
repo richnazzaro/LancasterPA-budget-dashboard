@@ -403,7 +403,9 @@
     return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
-  const knownLink = () => `<a class="known-link" href="${eh('about?s=about-issues')}">Known issues for this view</a>`;
+  // A link to the reviewed notes on the source books. Only where the government has notes: a link to a section the
+  // About page leaves out is a dead end (the School District's forms have none logged).
+  const knownLink = () => ((D.known_issues || []).length ? `<a class="known-link" href="${eh('about?s=about-issues')}">Known issues for this view</a>` : '');
 
   /* The one Fund list, used by every view: "All funds" (on a department page only while it is the choice), the funds that
    * have lines in what is shown (plus the current choice), and the Reserve Fund view where the page allows it. */
@@ -2139,6 +2141,14 @@
   }
 
 
+  /* Income vs. Spending by Fund: one row per fund. A government with a single fund in the year gets nothing here —
+     its two rows (the fund and All funds) would be the same figures twice. */
+  const fundFlowPanelHTML = (k) => (new Set(rows(k).map((r) => r.fund)).size > 1
+    ? `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
+        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
+        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`
+    : '');
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -2195,9 +2205,7 @@
       ${departmentsPanelHTML(k)}
       ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
-        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -2208,9 +2216,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
-        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
   }
 
 
@@ -2275,6 +2281,7 @@
   }
 
   function revExpAfter() {
+    if (!$('re-chart') || !$('re-table')) return; // a single-fund government has no by-fund panel
     const k = key(S.y, S.m);
     const all = rows(k);
     const data = [...new Set(all.map((r) => r.fund))].map((fi) => {
@@ -4628,9 +4635,9 @@
     return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">What changed in ${y}</h1>
       <p class="wc-lede">Spending ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'} ${mny(Math.abs(d))}${p == null ? '' : ` (${fmtPct(Math.abs(p))})`} on the ${esc(seriesLabel(key(P.year_before, 'budget')))}${S.c && S.c !== key(P.year_before, 'budget') ? ` (compared with ${esc(seriesLabel(S.c))})` : ''}, from ${src(money(t.f.spending[0]), pk, t.f.doc, page)} to ${src(money(t.f.spending[1]), pk, t.f.doc, page)}.</p>
       <p class="panel-note">The proposed reports print department totals and account groups; the line items behind them are not in the reports, so the ${y} budget can be compared with ${yb} at these levels only. Every figure links to its report page.</p></header>
+      ${filtersHTML()}
       ${tileListHTML(thinTiles())}
       ${changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(pk) }))}
-      ${filtersHTML()}
       <section class="panel"><h2 class="panel-title">Spending by department</h2>${thinTable(t.depts, 'Department')}</section>
       <section class="panel"><h2 class="panel-title">Spending by account group</h2>${thinTable(t.groups, 'Group')}</section>
       <section class="panel"><h2 class="panel-title">Income by account group</h2>${thinTable(t.income, 'Group')}</section>` };
@@ -4692,7 +4699,8 @@
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
     // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
-    const groups = (O.departments || []).map((g) => (O.flat ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
+    // A government whose departments carry no letter (the School District's areas) shows the plain name.
+    const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
@@ -4719,7 +4727,7 @@
         return AT('context', [yl(D.context.year), pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
           yl(A.years[A.years.length - 1]), selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
       },
-      departments: () => AT('departments', [selfPos(), pdf(O.chart_doc), yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
+      departments: () => AT('departments', [selfPos(), O.chart_doc ? pdf(O.chart_doc) : '', yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
       elected: () => (O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
         yl(D.context?.year || D.newest_year), O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
       funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),

@@ -1,0 +1,30 @@
+# What the Funds and terms page says about this government's figures and its main fund's balance.
+# Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
+# website at display time: {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}}, {{fund}},
+# {{open}} (a link to the fund's page).
+
+balance: >-
+  The General Fund's balance carried from one June 30 to the next: what the district has set aside, less what it has
+  committed or owes. It is the General Fund's own savings, so it is tax-funded in the same way, and a balance below
+  zero is a deficit carried into the year. Each form estimates the balance at the start and at the end of its school
+  year. {{open}}
+
+figures:
+  - id: budget
+    text: >-
+      The district's budget for the school year, from the General Fund budget form it files with the Pennsylvania
+      Department of Education (PDE-2028). Each form prints one year, July 1 to June 30, and the site shows the figure
+      that form reports. It is the district's plan for the year, not what it went on to spend.
+  - id: income
+    text: >-
+      Money coming in from outside the district: its local, state and federal revenue — taxes, state and federal
+      payments, tuition and interest. The form also lists, beside its revenues, **money the district borrows**
+      (extended-term financing and leases) and **money moved between its own funds**; the site leaves both out of
+      income. Each kept-out line is listed, with the form's own explanation, in
+      `governments/lancaster-sd/mapping/income_rules.csv`.
+  - id: calculated
+    text: >-
+      This site's own sum of the figures it covers, shown where the district prints no total for exactly what you are
+      looking at (for example an income total that leaves out borrowing and transfers, or an area regrouped from the
+      form's functions). A total it does print is shown as printed, with a link to its page. Details are under
+      {{totals_link}} in About the data.

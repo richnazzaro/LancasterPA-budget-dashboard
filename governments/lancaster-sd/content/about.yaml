@@ -3,7 +3,7 @@
 layout:
   columns:
     - [sources, reserve, books]
-    - [validation, totals, income, data, contact]
+    - [departments, validation, totals, income, data, contact]
   after: []
 text:
   sources: |
@@ -17,6 +17,9 @@ text:
     <p>Forms in use:</p><ul>{0}{1}</ul>
     <p>Not sure what a word or fund means? See <a href="{2}">Funds and terms</a>.</p>
     {3}
+  departments: |
+    <h2 class="about-h">Areas and functions</h2>
+    <p>The form prints its spending function by function — 1100 Regular Programs, 1200 Special Programs and so on — and this site groups the functions into the areas the form's codes mark: {5}. Each line item belongs to one function, and each function to its area, so a year can be read at either level: a line adds up to its function (1100-100 personnel salaries under 1100 Regular Programs), and a function to its area. The revenue codes group the money the same way — 6000 local, 7000 state and 8000 federal sources, then 9000 other financing, which the site does not count as income.</p>
   validation: |
     <h2 class="about-h">Validation</h2>
     <p>Every line was read from the form's text by script, never retyped. Figures are shown as printed, never adjusted. Every total the form prints is kept with its page, and the site adds up the lines under it only to check it; a printed total the lines do not reach is kept and explained. Where two forms disagree about the same figure, the site uses the newer form and logs the disagreement ({0} so far). Lines of $0 are left out.</p>
