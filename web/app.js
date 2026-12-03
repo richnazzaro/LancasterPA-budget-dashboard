@@ -9,6 +9,7 @@
  *   /<route>/changes                          what changed in the newest year (changes.json, scripts/changes.py)
  *   /<route>/terms                            funds and terms: which funds are tax-funded, what each figure word means
  *   /<route>/budget-calendar                  how the budget is made (features.budget_calendar)
+ *   /<route>/home-rule                        what the rules require of it (calendar.yaml `home_rule`)
  *   /<route>/fund-balance                     a form's Fund Balance and what it owes (manifest fund_balance_page)
  * Departments and bureaus follow the city's 2027 org chart (budget.json `org` block, built by
  * scripts/org_structure.py): every line's org code maps to one unit, and each unit to one department.
@@ -339,6 +340,7 @@
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
+    else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
@@ -988,7 +990,7 @@
   function taxLimitFlag(t) {
     if (!t) return '';
     const T = TLIM(), pct = fmtPct(t.change_pct, true);
-    const more = calB() ? ` <a class="tl-more" href="${esc(eh('budget-calendar?s=cal-limit-test'))}">How this is worked out</a>` : '';
+    const more = calB() ? ` <a class="tl-more" href="${esc(eh(`${calB().home_rule ? 'home-rule' : 'budget-calendar'}?s=cal-limit-test`))}">How this is worked out</a>` : '';
     if (!t.over) return `<p class="tl-flag tl-within">${esc(tlLabel(t))}: within the ${T.limit_pct}% tax revenue limit, ${pct} from ${esc(tlBase(t))}.${more}</p>`;
     const tr = T.transition && T.transition_note && T.transition.budget_years.includes(t.year)
       ? `<p class="tl-note">${tlFill(T.transition_note, { section: tlSec(T.transition.section) })}</p>` : '';
@@ -4319,10 +4321,10 @@
     document.body.classList.toggle('mv-home', route.name === 'home' && mergedHome());
     document.body.classList.toggle('about-page', route.name === 'about');
     document.body.classList.toggle('terms-page', route.name === 'terms');
-    document.body.classList.toggle('calendar-page', route.name === 'calendar');
+    document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -4335,7 +4337,7 @@
       const nm = defaultMeasure(D.newest_year);
       wcLink.setAttribute('href', changesHash(S.y === D.newest_year ? {} : { y: D.newest_year, m: nm, c: defaultCompare(D.newest_year, nm) }));
     }
-    const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
+    const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar' || route.name === 'home-rule') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
     if (scroll && jumpTo) {
       jumpTo.scrollIntoView();
       jumpTo.focus({ preventScroll: true });
@@ -5388,9 +5390,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
   }
 
-  function calendarPage() {
+  /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
+     rules require — a charter's budget contents, a tax limit, a capital program). Both share this page shell, the
+     citation filling and the documents; the second page exists only where calendar.yaml has a `home_rule` block. */
+  function calendarPage(route = { name: 'calendar' }) {
     const B = calB();
-    document.title = pageTitle(B ? B.title : 'Budget calendar');
+    const H = B && route.name === 'home-rule' ? B.home_rule : null;
+    const which = H ? 'home-rule' : 'calendar';
+    const meta = H || B;
+    document.title = pageTitle(B ? meta.title : 'Budget calendar');
     if (!B) {
       const other = govIds().filter((o) => o !== ENT && GOV(o) && GOV(o).calendar)[0];
       return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Budget calendar</h1></header>
@@ -5419,10 +5427,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
         const [secs, text] = inner.split('|');
         return text ? cite(secs.trim(), esc(text)) : cites(...secs.split(',').map((x) => x.trim()).filter(Boolean));
       });
-    const body = (B.sections || []).map((x) => fill(x.html)).join('\n      ');
-    return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(B.title)}</h1>
-        <p class="lede-sm">${fill(B.intro || '')}</p></header>
-      ${body}${B.footer ? '\n' + fill(B.footer) : ''}` };
+    const panels = (B.sections || []).filter((x) => (x.page || 'calendar') === which);
+    const body = panels.map((x) => fill(x.html)).join('\n      ');
+    return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(meta.title)}</h1>
+        <p class="lede-sm">${fill(meta.intro || '')}</p></header>
+      ${body}${meta.footer ? '\n' + fill(meta.footer) : ''}` };
   }
 
 
@@ -5496,12 +5505,16 @@ ${L.columns.map((keys) => `        <div class="about-col">
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
-    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), balance: eh('fund-balance') };
+    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
         a.closest('li').hidden = !has('budget_calendar');
         a.textContent = CFG.calendar?.nav_label || '';
+      }
+      if (a.dataset.nav === 'home-rule') { // only a calendar file that has the second page; under the name it gives itself
+        a.closest('li').hidden = !CFG.calendar?.home_rule;
+        a.textContent = CFG.calendar?.home_rule?.nav_label || '';
       }
       if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
@@ -5522,7 +5535,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       a.setAttribute('href', ehFor(id, tail));
