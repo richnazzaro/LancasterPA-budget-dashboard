@@ -6,6 +6,7 @@ Instruction,1300 Vocational Education,bureau,,,,,Form function 1300 (p14).
 Instruction,1400 Other Instructional Programs - Elementary / Secondary,bureau,,,,,Form function 1400 (p14).
 Instruction,1700 Higher Education Programs for Secondary Students,bureau,,,,,Form function 1700 (p14).
 Instruction,1800 Pre-Kindergarten,bureau,,,,,Form function 1800 (p14-15).
+Instruction,1500 Nonpublic School Programs,bureau,,,,,Form function 1500 (printed by the 2023-24 form and earlier; not printed in 2025-26 or 2026-27).
 Support Services,,department,,,,,"Form functions 2000-2999 (p15-16): student and instructional staff services, administration, health, business, plant, transportation, central services."
 Support Services,2100 Support Services - Students,bureau,,,,,Form function 2100 (p15).
 Support Services,2200 Support Services - Instructional Staff,bureau,,,,,Form function 2200 (p15).
@@ -29,3 +30,5 @@ Federal revenue,,department,,,,,"Form's 8000 Revenue from Federal Sources (p6-7)
 Federal revenue,8000 Revenue from Federal Sources,whole-department,,,,,Form's revenue group 8000 (p6-7).
 Other financing,,department,,,,,"Form's 9000 Other Financing Sources (p7): borrowing and transfers in. Transfers are not income (income_rules.csv); borrowing shows as ""Borrowed money"" in the Income Sources panel."
 Other financing,9000 Other Financing Sources,whole-department,,,,,Form's revenue group 9000 (p7).
+Facilities Acquisition,,department,,,,,"Form functions 4000-4999: capital outlay. Printed by the 2021-22 and 2022-23 forms only (not in 2025-26 or 2026-27)."
+Facilities Acquisition,"4000 Facilities Acquisition, Construction and Improvement Services",bureau,,,,,Form function 4000 (2021-22 and 2022-23 forms).

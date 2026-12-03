@@ -92,6 +92,13 @@ done
 
 Use the state's copy rather than the district's own website: a district's site may block downloads by script (the pilot district's returned 403 when checked on 2026-11-28, and its "Budget 2026-2027" link pointed at a different document).
 
+The pilot carries **six years** of the form, 2021-22 to 2026-27, all from the state's GFB address above: `2021-22 gfb lancaster sd.pdf`, `2022-23 …`, `2023-24 …`, `2024-25 …`, `2026-27 …`, plus the district copy of 2025-26 (`25-26 budget.pdf`, the same form printed 7/8/2025). Two things to know when you copy this:
+
+- The **2022-23 filing** carries the whole form twice (pages 7–35 and 37–65, identical). Its book reads the first copy; `pages:` in the book YAML must point at that copy's pages.
+- The district's own Past Budgets page labels its files a year off from the forms inside them (its "Budget 2024-2025" link opens the form whose year ends 6/30/2024). The form's own dates win: the year it closes on is the `book_year`.
+
+With six forms the site shows the whole run: the Fund Balance from $30.6M at 6/30/2021 to −$8.4M at 6/30/2026, and total indebtedness from $186.0M to $301.4M, with five dates carrying two estimates (2022, 2023, 2024, 2025 and 2026) because each form prints the date it opens with as well as the one it closes.
+
 ## 2. Steps
 
 ### Step 1. Copy the template and fill the markers

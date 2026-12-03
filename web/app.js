@@ -1611,14 +1611,21 @@
     if (p.borrowing > 0.5) bits.push(`${mny(p.borrowing)} borrowed`);
     if (p.intrafund > 0.5) bits.push(`${mny(p.intrafund)} of intrafund transfers`);
     if (p.enterprise > 0.5) bits.push(`${mny(p.enterprise)} from ${esc(V('self_possessive'))} enterprise funds`);
-    const rest = p.other - p.gap;
-    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends. That is covered by ${mny(p.other)} of other financing sources — ${andList(bits)} — which this site does not count as income.`;
+    const rest = p.other - p.gap; // over the gap: added to the balance; below it: drawn from it
+    const name = D.reserve ? esc(D.reserve.name) : 'fund';
     const rb = D.reserve && cbFind(parseKey(k).y, 'budget'), beg = rb && cbLine(rb, 'beginning'), end = rb && cbLine(rb, 'ending');
+    const endTxt = end ? `, which ends the year at ${balAmt(end.v, rb.doc, end.p)}` : '';
+    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends`;
+    if (p.other > 0.5) {
+      s += rest > 0.5
+        ? `. That is covered by ${mny(p.other)} of other financing sources — ${andList(bits)} — which this site does not count as income; the ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
+        : `; ${mny(p.other)} of it is other financing sources — ${andList(bits)} — which this site does not count as income, and ${mny(-rest)} comes out of the ${name}${endTxt}.`;
+      return s;
+    }
+    s += '.';
     if (beg && end) {
       const ch = end.v - beg.v;
-      s += rest > 0.5
-        ? ` The ${mny(rest)} over the gap goes to the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`
-        : ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`;
+      s += ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${name}${endTxt}.`;
     }
     return s;
   }
@@ -1831,7 +1838,8 @@
     const finHow = fin ? andList([fin.borrowing > 0.5 ? `${mny(fin.borrowing)} borrowed` : '',
       fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
       fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
-    const gapWhy = draw ? 'paid from savings' : finHow ? `not covered by income — ${finHow}` : 'not covered by income';
+    const finDraw = fin && fin.other < gap - 0.5 ? `${mny(gap - fin.other)} from the ${esc(D.reserve ? D.reserve.name : 'fund')}` : '';
+    const gapWhy = draw ? 'paid from savings' : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
     const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
       <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
@@ -1882,6 +1890,7 @@
       return s;
     })();
     const deck = (thinYear ? thinDeck : (chgInView ? headlineSentence(cChg, scChg) : ''))
+      || (financingSentence(k) || '').trim()
       || `Income minus spending: ${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}. ${gap > 0 ? 'It spends more than it takes in.' : 'It takes in more than it spends.'}`;
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
@@ -2066,17 +2075,25 @@
       const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
       return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
     }).join('');
-    // A date two forms disagree about (the 2025–26 form closes 6/30/2026, the 2026–27 one opens it): say so, as the page does.
-    const notes = dates.map((d) => {
-      const seen = new Map();
+    // Where two forms give a balance for one date (each form estimates the date it opens with as well as the one it
+    // closes), one line names the dates; the page itself prints both figures side by side.
+    const dupes = dates.filter((d) => {
+      const vs = new Set();
       for (const e of (resSorted() || [])) for (const l of e.lines || []) {
-        if (l.as_of === d && (l.t === 'beginning' || l.t === 'ending') && !seen.has(l.v)) seen.set(l.v, { v: l.v, doc: e.doc, y: e.year });
+        if (l.as_of === d && (l.t === 'beginning' || l.t === 'ending')) vs.add(l.v);
       }
-      const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
-      if (all.length < 2) return '';
-      const [older, newer] = all;
-      return `<p class="draw-note">Two estimates for ${esc(longDate(d))}: the ${esc(yl(older.y))} form puts the balance at ${money(older.v)}; the ${esc(yl(newer.y))} form at ${money(newer.v)}. The column shows the newer one.</p>`;
-    }).join('');
+      return vs.size > 1;
+    });
+    const notes = !dupes.length ? '' : dupes.length === 1
+      ? (() => {
+        const seen = new Map();
+        for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+          if (l.as_of === dupes[0] && (l.t === 'beginning' || l.t === 'ending') && !seen.has(l.v)) seen.set(l.v, { v: l.v, doc: e.doc, y: e.year });
+        }
+        const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
+        return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The column shows the newer one.</p>`;
+      })()
+      : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The column shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
     return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
       <h2 class="panel-title" id="yend-t">Fund Balance and Debt by Year</h2>
       <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown. <a href="${esc(eh('fund-balance'))}">Fund balance and debt in detail</a> shows the forms behind each figure.</p>

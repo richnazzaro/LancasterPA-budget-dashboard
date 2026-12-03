@@ -1,0 +1,15 @@
+source_doc,source_page,scenario,fiscal_year,as_of_date,line_type,label,amount,basis,note,role
+2023-24 gfb lancaster sd.pdf,5,budget,2024,2023-06-30,beginning_component,0810 Nonspendable Fund Balance,291339,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,2023-06-30,beginning_component,0830 Committed Fund Balance,2500000,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,2023-06-30,beginning_component,0840 Assigned Fund Balance,2970215,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,2023-06-30,beginning_component,0850 Unassigned Fund Balance,14523023,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,2023-06-30,beginning_balance,Total Estimated Beginning Unreserved Fund Balance Available for Appropriation and Reserves Scheduled For Liquidation,19993238,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,,revenues,Total Estimated Revenues And Other Financing Sources,279139562,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,5,budget,2024,,available,"Total Estimated Fund Balance, Revenues, and Other Financing Sources Available for Appropriation",299132800,budget,,revenue_summary
+2023-24 gfb lancaster sd.pdf,13,budget,2024,,expenditures,Total Estimated Expenditures and Other Financing Uses,279116348,budget,,spending_summary
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_component,0810 Nonspendable Fund Balance,291339,budget,,balance
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_component,0830 Committed Fund Balance,2500000,budget,,balance
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_component,0840 Assigned Fund Balance,2948215,budget,,balance
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_component,0850 Unassigned Fund Balance,14568237,budget,,balance
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_balance,"Total Ending Fund Balance - Committed, Assigned, and Unassigned",20016452,budget,,balance
+2023-24 gfb lancaster sd.pdf,33,budget,2024,2024-06-30,ending_total,"Total Estimated Ending Committed, Assigned, and Unassigned Fund Balance and Budgetary Reserve",20307791,budget,,balance

@@ -1,0 +1,6 @@
+level,label,source_page,members,printed,computed,max_abs_diff,passed,acknowledged
+fund_balance_chain,beginning balance = 0830 + 0840 + 0850,5,3,19993238,19993238,0,True,
+fund_balance_chain,available = beginning balance + revenues,5,2,299132800,299132800,0,True,
+fund_balance_chain,ending balance = 0830 + 0840 + 0850,33,3,20016452,20016452,0,True,
+fund_balance_chain,ending total = 0810 + 0820 + 0830 + 0840 + 0850 + 5900,33,6,20307791,20307791,0,True,
+fund_balance_chain,ending balance = beginning balance + revenues - expenditures,33,3,20016452,20016452,0,True,

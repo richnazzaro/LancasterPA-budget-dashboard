@@ -1,0 +1,41 @@
+# 2021-22 gfb lancaster sd.yaml: one City/County/School PDF, how to read it. Reviewed by hand: the state's copy of the filed form.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_review_notes:
+- the form covers the year ending 06/30/2022 (its Fund Balance Summary and Schedule of Indebtedness print 06/30/2021 and 06/30/2022), so it is stored as book_year 2022
+- downloaded from PDE's GFB data page (docs/SCHOOL_DISTRICT.md "Finding the budget PDFs"); printed 2021-08-02
+- the 2022-23 filing carries the form twice (pages 7-35 and 37-65); this book reads the first copy
+source_doc: 2021-22 gfb lancaster sd.pdf
+layout_family: pde2028
+kind: budget
+entity: Lancaster SD
+title: 2021-2022 Final General Fund Budget
+source: text
+book_year: 2022
+years:
+- 2022
+line_items:
+  columns:
+  - fiscal_year: 2022
+    figure: budget
+pages:
+  revenue_summary:
+  - 5
+  revenue:
+  - - 6
+    - 7
+  spending_summary:
+  - 13
+  spending:
+  - - 14
+    - 17
+  balance:
+  - 33
+_form:
+  kind: school_district
+  printings:
+  - pages:
+    - - 4
+      - 33
+    printed: '2021-08-02'
+    placed: true
