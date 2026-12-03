@@ -171,7 +171,7 @@ All colors live in three blocks at the top of the file; the charts read them fro
 | `--cal-next-tint` | `#f0f2ee` | `#18201b` | The wash behind the next step's box, so the box reads as a block of its own (body text on it: 15.1:1 / 14.6:1) | |
 | `--font` | `"Source Sans 3", ui-sans-serif, system-ui, …, sans-serif` | (same) | Body, labels, tables, controls | `Chart.defaults.font.family` in `boot()` |
 | `--serif` | `"Source Serif 4", Georgia, "Times New Roman", serif` | (same) | Headlines, big figures, deck sentence, running head, department names | |
-| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 23px wordmark (“Lancaster, PA Budget Dashboard”, two lines at 260px) and the longest rail entries on one line; measure them before narrowing it further. | |
+| `--rail-w` | `260px` | (same) | Width of the left contents rail on wide screens (1100px and up). It fits the 21px wordmark (“Lancaster, PA Budget Dashboard”, two lines in the 194px of interior left after the scrollbar gutter) and the longest rail entries on one line; measure them before narrowing it further. | |
 | `--mv-tone` | `var(--fg)` | (follows `--fg`) | The money in/out bars' colour (`.mv-flow`). Both sides use the ink; the five-step ramp `.rv1`–`.rv5` is `--mv-tone` mixed toward `--mv-rest`. Red stays reserved for the shortfall | |
 | `--mv-rest` | `#eff0ec` | `#414a44` | What the ramp mixes toward. Deliberately not `--bg`: the palest step has to stay a mark, not a hole. `.rv5` measures 3.8:1 on light paper and 7.0:1 on dark | |
 
