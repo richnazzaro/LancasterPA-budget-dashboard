@@ -33,7 +33,7 @@ text:                            # sentences that differ by kind (inline Markdow
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
   jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers
   jump_placeholder: Jump to an area or line  # generic default; the Jump to… box's placeholder
-  income_sources_note: Sources are the revenue groups the budget form prints.   # generic default; the Income Sources note when mapping/income_sources.csv is empty
+  income_sources_note: Sources are the revenue groups the budget form prints.   # generic default; read only when mapping/income_sources.csv has no rows (an unmapped government groups by the printed revenue groups)
   form_balance_stamp: Budget estimates of the balance   # generic default; the controls' stamp on the Fund Balance page (web/app.js balStamp)
   form_balance_hint: The {fund}'s balance as each year's {document} estimates it, at the start and at the end of that school year. Each year's form makes its own estimates; where two forms give a balance for the same date, both are shown side by side.   # generic default; the Fund Balance page's note; {fund} is the primary fund's name, {document} vocabulary.reserve_document
   form_revenues_line: Revenues and other financing sources   # generic default; the form's revenue line on the Fund Balance page

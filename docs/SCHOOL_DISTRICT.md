@@ -568,7 +568,13 @@ The site's Income Sources panel shows income by source (each tax, the big state 
 | `source` | The name the site shows | `Real estate tax` |
 | `evidence` | The line's printed name and page, and why it belongs to this source | `Line "Current Real Estate Taxes" in 6000 Revenue from Local Sources (form p6).` |
 
-Lancaster's largest lines in 2026-27 were `6111 Current Real Estate Taxes` ($85,734,805), `7111 Basic Education Funding-Formula` ($80,777,920), `7820 State Share of Retirement Contributions` ($26,900,000) and `6150 Current Act 511 Taxes - Proportional Assessments` ($12,100,000). To list your district's revenue lines, largest first:
+Lancaster's file has all 38 revenue lines in 20 sources. The names group only what the form itself puts together, and each row's evidence quotes the printed line: real estate tax takes `6111`, `6112` (new construction billed during the year) and `6400` (the same tax collected late); `6140` and `6150` are the Act 511 taxes; `7311`/`7312` are pupil transportation; `7810`/`7820` are the state's share of Social Security and pensions; Title II–IV, the vocational grant, other restricted grants and the bond interest subsidy are "Other federal grants"; the small state lines (orphans, vocational, migratory, building reimbursement, health services, Safe Schools) are "Other state aid". `9200` is named "Borrowed money": it is loans and leases, counted as income only because the engine has no borrowing class yet (see [section 4](#4-decisions-you-make-in-the-pilot)).
+
+The panel's note follows the file: a district that names no sources shows the kind file's sentence about the printed revenue groups; one that names them (as Lancaster now does) shows the City's sentence about following the account numbers.
+
+`mapping/units.csv` can also name the four revenue groups, so a group's own page and the breadcrumb read plainly instead of "6000 Revenue from Local Sources". Lancaster's rows map them to Local revenue, State revenue, Federal revenue and Other financing; What changed still lists income by the form's printed groups (`6000`–`9000`), because that summary is built from the groups, not from this file.
+
+To list your district's revenue lines, largest first:
 
 ```bash
 cut -d, -f1,6,7,9 governments/lancaster-sd/data/income.csv | sort -t, -k4 -rn | head -20
@@ -684,7 +690,7 @@ Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster s
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 60,838 bytes
+  budget.json: 61,301 bytes
   conflicts.json: 3 bytes
   changes.json: 10,442 bytes
 Manifest: web/data/manifest.json (76,338 bytes)
@@ -699,7 +705,7 @@ The check, shortened (it prints about 50 lines):
 ok   2026|budget  from 25-26 budget.pdf (expected 25-26 budget.pdf, book_year 2026)
 ok   2027|budget  from 2026-27 gfb lancaster sd.pdf (expected 2026-27 gfb lancaster sd.pdf, book_year 2027)
 ok   2027|budget: 145 lines shown, 145 non-zero CSV rows
-ok   58 account codes in 22 units and 8 departments (4 not in units.csv); unit and department totals add up in every series; income flags match the lines
+ok   58 account codes in 22 units and 8 departments (0 not in units.csv); unit and department totals add up in every series; income flags match the lines
 ok   112 printed totals of 112 re-read with page and document, sums re-added; 0 over rounding
 ok   2026-27 gfb lancaster sd.pdf: beginning -8,407,459 + revenues 301,400,000 - expenditures 300,800,000 = -7,807,459; printed ending -7,807,459
 ok   2026-06-30: 2026 form ending 6,738,584 and 2027 form beginning -8,407,459 shown side by side (difference -15,146,043, two estimates, not chained)
@@ -747,7 +753,7 @@ Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster s
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 60,838 bytes
+  budget.json: 61,301 bytes
   conflicts.json: 3 bytes
   changes.json: 10,442 bytes
 Manifest: web/data/manifest.json (80,299 bytes)
@@ -797,6 +803,7 @@ Not before: once it is listed, every `--all` build and check, and the publish wo
 Write each decision down (here, in the pilot notes, or in the file's `notes`/`evidence` column) with its source.
 
 - **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
+- **The income sources** (step 9c): the names the Income Sources panel shows, and how borrowed money is treated. Example (2026-12-02): all 38 revenue lines named in 20 sources, grouped only where the form itself groups them; `9200` shown as "Borrowed money" and counted as income until the engine has a borrowing class; the four revenue groups named Local revenue, State revenue, Federal revenue and Other financing in `units.csv`.
 - **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page. The rates themselves are typed in by hand until the form's pages 8–12 are read: [Step 10](#step-10-tax-rates-add-them-by-hand).
 - **The switch label** (`text.switch_label` in `government.yaml`): the short word on the City / County / School switch. The others are `City` and `County`, so `School` reads naturally; an abbreviation such as `SDoL` is shorter but readers may not know it.
 - **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `department` Area and `department_plural` Areas (the state form's 1000s group), `unit` Function and `unit_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary". A district that lists no `units.csv` rows shows the functions themselves at the department level, so it would want `department: Function` and `unit: Program` back.

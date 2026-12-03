@@ -21,3 +21,11 @@ Noninstructional Services,3200 Student Activities,bureau,,,,,Form function 3200 
 Noninstructional Services,3300 Community Services,bureau,,,,,Form function 3300 (p17).
 Debt & Other Financing,,whole-department,,,,,"Form function 5100 (p17): debt service and other financing uses. One function, so no units under it; the row names the function in unit."
 Debt & Other Financing,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,Form function 5100 (p17).
+Local revenue,,department,,,,,"Form's 6000 Revenue from Local Sources (p6): taxes, investment earnings and other local money."
+Local revenue,6000 Revenue from Local Sources,whole-department,,,,,Form's revenue group 6000 (p6).
+State revenue,,department,,,,,"Form's 7000 Revenue from State Sources (p6): basic and special education funding, pensions, transportation and the rest."
+State revenue,7000 Revenue from State Sources,whole-department,,,,,Form's revenue group 7000 (p6).
+Federal revenue,,department,,,,,"Form's 8000 Revenue from Federal Sources (p6-7): Title grants, Medicaid and the bond interest subsidy."
+Federal revenue,8000 Revenue from Federal Sources,whole-department,,,,,Form's revenue group 8000 (p6-7).
+Other financing,,department,,,,,"Form's 9000 Other Financing Sources (p7): borrowing and transfers in. Transfers are not income (income_rules.csv); borrowing shows as ""Borrowed money"" in the Income Sources panel."
+Other financing,9000 Other Financing Sources,whole-department,,,,,Form's revenue group 9000 (p7).
