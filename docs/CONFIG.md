@@ -27,7 +27,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
-  - [org_descriptions_2027.csv](#org_descriptions_2027csv)
+  - [org_descriptions.csv](#org_descriptionscsv)
   - [org_structure_2027.csv](#org_structure_2027csv)
   - [org_units_2027.csv](#org_units_2027csv)
   - [policy_notes.csv](#policy_notescsv)
@@ -457,6 +457,7 @@ Schema: `schemas/csv/departments.schema.json`. Today's file(s): `governments/lan
 | `book_section` | text | yes | The book section that lists it. | `Operating Department Summaries` |
 | `section_page` | page number | yes | The section's first page. | `29` |
 | `department_page` | page number | yes | The department's page. | `42` |
+| `descriptions` | text | optional column | Description ids (from content/org_descriptions.csv) for this unit; ';'-separated, optional [n] or [n-m] paragraph ranges. |  |
 | `source_doc` | file name | yes | The book. | `County-2026-Budget-Book.pdf` |
 
 ### content/elected_offices.csv
@@ -564,11 +565,11 @@ Schema: `schemas/csv/ocr_corrections.schema.json`. Today's file(s): `governments
 | `corrected_value` | text | column yes, value may be empty | The value on the page image. | `77,417` |
 | `evidence` | text | yes | How the correction is proven (totals, other books, the image). | `Read from the page image (Anti-Auto Theft grant, RECEIVED YTD). Wit...` |
 
-### org_descriptions_2027.csv
+### org_descriptions.csv
 
-Descriptions of departments and bureaus from the City's org descriptions PDF, one row per heading, with its page.
+Descriptions of departments and bureaus, one row per heading, with the page of the document it is printed on: the City's org descriptions PDF, or the County's budget book (each government's government.yaml `org.descriptions` and `org.descriptions_pdf`).
 
-Schema: `schemas/csv/org_descriptions.schema.json`. Today's file(s): `governments/lancaster-city/content/org_descriptions.csv`.
+Schema: `schemas/csv/org_descriptions.schema.json`. Today's file(s): `governments/lancaster-city/content/org_descriptions.csv`, `governments/lancaster-county/content/org_descriptions.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

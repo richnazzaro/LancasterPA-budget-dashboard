@@ -475,14 +475,16 @@
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
-    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain());
-    else if (bothPage) parts.push('spending and income');
-    return parts.join(' · ');
+    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain()); // the Spending / Income tab is a choice; the both-sides
+    return parts.join(' · ');                                      // page needs no label: the bar names the selections only
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
     const summary = esc(controlsSummary(fields));
+    // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
+    // compares nothing, so it carries no label.
+    const label = isReserve() ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
-      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view. ${summary}"><span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
+      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
         <fieldset class="controls-fields"><legend class="sr-only">View</legend>${fields}</fieldset>
         ${explain}</div></div>`;
@@ -2566,7 +2568,7 @@
     // The flow needs parts to list; a bureau page shows both totals and the chips, and nothing below them to split.
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
-      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
+      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']].filter(Boolean)
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
@@ -3995,6 +3997,14 @@
     if (window.scrollY !== y) window.scrollTo(0, y);
     requestAnimationFrame(restore);
   }
+  /* The compact fields fold away once a choice is made in them. The page above shows the result, and on a phone
+     (or the merged home page) the open panel would otherwise sit over it until the reader taps the bar again.
+     Only ever acts where the compact bar is the default: `controlsOpen` is true only there. */
+  function foldControls(from) {
+    if (!controlsOpen || !from || !from.closest('#controls-body')) return;
+    setControls(false);
+    $('controls-compact')?.focus({ preventScroll: true });
+  }
   function setExplain(open, focusToggle = false) {
     explainOpen = open;
     const t = $('explain-toggle'), p = $('explain'); if (!t || !p) return;
@@ -4042,6 +4052,7 @@
       if (!sel) return;
       if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
       else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
+      foldControls(sel);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -4059,7 +4070,7 @@
       const pt = e.target.closest('[data-pane-tab]');
       if (pt) { setPane(pt.dataset.paneTab); return; }
       const tab = e.target.closest('[data-tab]');
-      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); return; }
+      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); foldControls(tab); return; }
       const card = e.target.closest('[data-go]');
       if (card && !e.target.closest('a, button')) navigate(card.dataset.go);
     });
