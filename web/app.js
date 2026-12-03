@@ -3974,7 +3974,7 @@
      config.json (`entities.<id>.entity.short`). The h1 is described by it, so a screen reader announces both. */
   function addEyebrow() {
     const h = $('page-h'); if (!h || h.previousElementSibling?.id === 'page-eyebrow') return;
-    const p = document.createElement('p'); p.className = 'eyebrow'; p.id = 'page-eyebrow'; p.textContent = CFG.short;
+    const p = document.createElement('p'); p.className = 'eyebrow'; p.id = 'page-eyebrow'; p.textContent = CFG.name || CFG.short; // the full name, state and all: "County of Lancaster, Pennsylvania"
     h.before(p); h.setAttribute('aria-describedby', 'page-eyebrow');
   }
 
