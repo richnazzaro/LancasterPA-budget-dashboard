@@ -2,7 +2,7 @@
 
 The School District's own deep dive: finding the PDE-2028 PDFs, the form's pages, the income rules, the district's wording and its tax rates. The shared five steps are in [ONBOARDING.md](ONBOARDING.md) Part A; this page covers what only a district has. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
-Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
+Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is listed in `site.yaml` and published with the City and the County.
 
 In the commands, two placeholders stand for your district's names. Type your own value in place of the whole placeholder, angle brackets included:
 
@@ -706,12 +706,12 @@ python scripts/check_dataset.py --gov <id>
 
 `build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`).
 
-**Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it. Lancaster is built and checked but stays out of that list for now, so `--all` skips it and the site keeps the City's and County's pages. To verify it while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
+**Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it; Lancaster is listed and published with the City and the County. A district you have not listed is skipped by `--all`, and the site keeps the City's and County's pages; to verify one while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
 
-**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These are generated at build time and are not committed, published or not. Until the district is listed they are a preview: after you have looked at them, delete the folder, for Lancaster:
+**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These are generated at build time and are not committed, published or not. Until the district is listed they are a preview: after you have looked at them, delete the folder (`rm -rf web/data/<id>`), and `git status --short` stays clean because `web/data/` is not tracked. Lancaster's are kept, the district being published:
 
 ```bash
-rm -rf web/data/lancaster-sd          # for another district: rm -rf web/data/<id>
+rm -rf web/data/<id>                  # only for a district you have not listed
 git status --short                    # clean: web/data/ is not tracked
 ```
 

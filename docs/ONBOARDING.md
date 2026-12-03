@@ -635,7 +635,7 @@ The build writes `web/data/<id>/` and, because the government is now listed, the
 
 1. Push the repository to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. Every push to `main` runs `.github/workflows/pages.yml`: it validates the config, runs the portability check, builds and checks every government, builds the unpublished School District into a scratch folder, copies `web/` with the PDFs in place of the `pdfs` link, and publishes.
+3. Every push to `main` runs `.github/workflows/pages.yml`: it validates the config, runs the portability check, builds and checks every government (the City, the County and the School District), copies `web/` with the PDFs in place of the `pdfs` link, and publishes.
 4. Custom domain (optional): add the DNS record, enter it under **Settings → Pages → Custom domain**, wait for the certificate, then tick **Enforce HTTPS**. The domain is stored in Pages settings; no `CNAME` file.
 
 The PDFs are published at `<site>/pdfs/<id>/…` if you set `pdf_path` that way and point `web/pdfs` at your government's `sources/` folder. In this repository `web/pdfs` is a symlink; `cp -RL` in the workflow follows it.

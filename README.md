@@ -2,9 +2,9 @@
 
 **https://budget.nazwel.net**
 
-A free, independent way to read two local budgets: the **City of Lancaster, PA** and the **County of Lancaster, PA**. Every figure comes from the governments' own published documents, and every amount links to the page it came from, so you can check it yourself.
+A free, independent way to read three local budgets: the **City of Lancaster, PA**, the **County of Lancaster, PA** and the **School District of Lancaster**. Every figure comes from the governments' own published documents, and every amount links to the page it came from, so you can check it yourself.
 
-This is an independent project. It is not associated with the City or the County, and neither government has reviewed it.
+This is an independent project. It is not associated with the City, the County or the School District, and none of them has reviewed it.
 
 **Questions or corrections:** budget@nazwel.net
 
@@ -12,7 +12,7 @@ This is an independent project. It is not associated with the City or the County
 
 ## What the site is
 
-The City and the County each publish their budget as long PDF books full of tables. This site reads those books, checks the arithmetic, and lays the numbers out so you can answer plain questions:
+Each of them publishes its budget as a long PDF book — the School District files a standard form with the state Department of Education. This site reads those documents, checks the arithmetic, and lays the numbers out so you can answer plain questions:
 
 - Is the government spending more or less than last year, and by how much?
 - Where does the money go, department by department, down to single line items?
@@ -20,7 +20,7 @@ The City and the County each publish their budget as long PDF books full of tabl
 - How much is being drawn from savings to balance the budget?
 - Which funds are paid for by taxes, and which by fees or grants?
 
-Use the **City** and **County** tabs at the top of the page to switch between the two. Every page names the budget it shows above its heading ("City of Lancaster" or "County of Lancaster").
+Use the **City**, **County** and **School** tabs at the top of the page to switch between the three. Every page names the budget it shows above its heading ("City of Lancaster", "County of Lancaster" or "School District of Lancaster").
 
 ## Where the numbers come from
 
@@ -45,6 +45,14 @@ When the City publishes a new budget book, every year moves forward: the new yea
 - **Actual, 2023–2025,** from the County's audited annual financial reports. These show what each fund really took in and spent, but only as fund totals, General Fund income by source and spending by function, not line by line.
 - **General Fund Balance,** from the budget resolution adopted with each year's budget (2024, 2025 and 2026), next to the audited balance at the end of each year.
 - **The 2026 Budget in Context** (tax rate, assessed value, bond rating, staffing count, capital projects and agency grants) comes from the resolutions, budget books and audited reports. Only the staffing count rests on the County's 2026 budget presentation alone, and the page says so.
+
+### School District of Lancaster
+
+- **Budget, 2021–22 to 2026–27,** from the district's General Fund Budget forms as filed with the Pennsylvania Department of Education — one form per year, each printing one year from July 1 to June 30. Spending is shown by the state's four areas (Instruction, Support Services, Noninstructional Services, Debt & Other Financing) and then by the functions the form prints; income is broken down by source.
+- **Income leaves out borrowing and transfers.** The form lists, beside its revenues, money the district borrows and money moved between its own funds. The site counts neither as income, and says on the home page how much of the gap they fill.
+- **Fund balance and debt, 2021 to 2027,** from the Fund Balance Summary and Schedule of Indebtedness each form prints: the balance falls from $30.6M at June 30, 2021 to a projected −$7.8M at June 30, 2027, and total indebtedness runs from $186.0M to $290.4M. Where two forms estimate the same June 30 differently, both are shown, never chained together.
+- **What the audits show,** 2022–23 and 2023–24: the audited Budgetary Comparison Statement for the General Fund, final budget beside actual. The 2024–25 audit is not machine-readable yet, so that year appears only as the forms report it.
+- **The real estate tax** is 26.6749 mills for 2026–27, up 4.70% from 25.4775 and within the Act 1 index of 4.9%; the district also levies 0.5% earned income tax. Both rates apply to the assessment as it stands — the district has not published a reassessed rate.
 
 ## How to use the site
 
@@ -72,7 +80,8 @@ They work with a keyboard (Tab moves between them; arrow keys change the Spendin
 **What counts as income.** Income means money coming in: taxes, fees, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income:
 
 - **money drawn from savings** to balance the budget (the City's "Fund Balance Reserve" lines);
-- **transfers** from another of the government's own funds.
+- **transfers** from another of the government's own funds, and (in the School District's 2026–27 form) between its own programs and activities;
+- **borrowed money** (the School District's extended-term financing and leases).
 
 When one fund charges another for services (for example the Water Fund paying the General Fund for billing, IT and administration), the charge stays in the income of the fund that is paid and is marked on its line. The **All funds** total leaves it out, because the paying fund's income already counts that money. Spending is shown as printed, transfers to other funds included. On the Income view the site points out what changed, in the "What changed" summary on the home page and under the total on department pages: tax increases or cuts proposed for the year (for example the earned income tax going from 1.1% to 1.3% in the 2027 Revised proposal, or the County's 10% real estate tax increase in 2026) and the income lines that changed most against the year you compare with. How much is drawn from savings to balance the budget is shown with spending, not income. The Funds and terms page explains the rule, and [`governments/lancaster-city/mapping/income_rules.csv`](governments/lancaster-city/mapping/income_rules.csv) lists every line kept out, with the budget book's own explanation.
 
@@ -80,13 +89,13 @@ When one fund charges another for services (for example the Water Fund paying th
 
 **2028–2029 projections (City).** The charts and tables over time continue past 2027 with a dotted gray line on a shaded band, with the City's assumptions underneath (for example no water, sewer, stormwater or trash rate increases and 3% salary increases). They are estimates, not budgets, and are never the headline figure.
 
-**What would you pay?** ("Your taxes" in the header, and "Estimate what you would pay →" under the property tax and earned income tax changes on the Income view and the What changed page) is a calculator. Choose City, County or both, type in your assessed values (this year's, and the new value on your reassessment notice; "Find your assessed values" looks them up on the County's property site by address or parcel number, in a new tab) and, for the City's earned income tax, your wages and business profits. It shows how each tax changes from this year to next year under each government's newest budget, ends with your total increase or decrease, and then a table of both years with each rate linked to where it comes from. Because every property was reassessed for 2027, the City's property tax rate and the County's are both lower next year, the City's from 12.64 mills to 5.71 and the County's from 3.201 to 1.802, but they apply to your new value, so your bill can go up or down. It is an estimate, not a tax bill, and leaves out School District taxes and homestead exclusions. What you type stays in your browser.
+**What would you pay?** ("Your taxes" in the header, and "Estimate what you would pay →" under the property and earned income tax changes, the home page's **What it costs you** block and the What changed page) is a calculator. Choose which governments to add up — City and County, the City alone, the County alone, the School District alone, or all three — then type in your assessed values (this year's, and the new value on your reassessment notice; "Find your assessed values" looks them up on the County's property site by address or parcel number, in a new tab) and your wages and business profits, which each government you include that levies an earned income tax applies at its own rate. It shows how each tax changes from this year to next year under each government's newest budget, ends with your total increase or decrease, and then a table of both years with each rate linked to where it comes from. Because every property was reassessed for 2027, the City's property tax rate and the County's are both lower next year, the City's from 12.64 mills to 5.71 and the County's from 3.201 to 1.802, but they apply to your new value, so your bill can go up or down. The School District's rate is not a reassessed one: its 26.6749 mills for 2026–27 apply to the assessment as it stands, so its tax is worked out on your current value. It is an estimate, not a tax bill, and leaves out township and borough taxes (outside the City), the Local Services Tax for people who work in the City, and homestead exclusions. What you type stays in your browser.
 
 **Funds and terms** (in the header) lists every fund, what pays for it (taxes, fees, grants or state money), and what each figure word means.
 
 **Jump to…** in the header finds any department, bureau or line item by name or account number.
 
-**Sharing.** The address in your browser keeps the year, figure, comparison and fund you chose, so a link opens exactly the view you see. Addresses are plain paths that say which budget they are about: `/city/` for the City, `/county/` for the County, then the page, such as `/city/changes` or `/county/department/general-government`. Links shared before the site used these addresses (the ones with `#/` in them) still open the same page.
+**Sharing.** The address in your browser keeps the year, figure, comparison and fund you chose, so a link opens exactly the view you see. Addresses are plain paths that say which budget they are about: `/city/` for the City, `/county/` for the County, `/school/` for the School District, then the page, such as `/city/changes` or `/county/department/general-government`. Links shared before the site used these addresses (the ones with `#/` in them) still open the same page.
 
 **Budget calendar** (in the header; the City's page is How the City budget is made, the County's is The Budget Calendar) shows the City's budget calendar under its Home Rule Charter as a month-by-month timeline: when the Mayor must present the budget and what it must contain, the 6% limit on tax revenue and how it can be waived, Council's deadlines and what happens if one is missed, and when the public can take part. Every rule links to the page of the charter that sets it. It also tests each City budget made under the charter against the 6% limit: the four City taxes in the General Fund (real estate, real estate transfer, earned income and local services) against the same budget book's figure for the year before. The 2025 budget (+12.1%), the 2027 Proposed (+11.7%) and the 2027 Revised (+8.6%) are over it, which needs a Council waiver vote; the 2026 budget (+5.1%) is within it. These sums are the site's own, labelled calculated. The flag also shows on the Income view and on What changed. **For the County**, the same address (`/county/budget-calendar`) puts on one timeline the dates the Board of Commissioners has posted for the year's budget, marked as that year's dates and not the law's (for the 2027 budget: public inspection opening on December 2, 2026, a public meeting on December 8, 2026 at 6 p.m., and adoption on December 23, 2026), with what the County Code requires behind them: a published notice at least 20 days before the adoption date, re-publication if the Board raises the published total by more than 10%, adoption on or before December 31, and a revised budget in the January after a municipal election. The County Code sets no fallback if the date is missed. The page also explains the County's capital plan: a rolling five-year plan and a multi-year capital budget approved each year under a Commissioners' policy (Resolution No. 11 of 2022, amended by Resolution No. 74 of 2026), paid from a separate Capital Improvement Reserve Fund, with no dates set in law.
 
@@ -98,7 +107,7 @@ When one fund charges another for services (for example the Water Fund paying th
 2. **Compare it with the page.** Totals are shown **exactly as the government printed them**. Where no printed total covers exactly what you are looking at (all funds together, a search result, a regrouped department), the site adds up the lines itself and labels the figure **calculated**.
 3. **Look for ≠.** If the lines under a printed total do not add up to it beyond rounding, the site keeps the printed figure, marks it **≠**, and gives the lines' sum, the difference and an explanation.
 4. **Read the known problems.** About the data lists every error found in the source books, each reviewed by a person.
-5. **Download the data** from About the data, or directly: `budget.json`, `changes.json`, `positions.json` (position changes for any two budgets), `staffing.json` and `conflicts.json` at https://budget.nazwel.net/data/, and the County's under https://budget.nazwel.net/data/county/. The source PDFs are at https://budget.nazwel.net/pdfs/ and https://budget.nazwel.net/pdfs/county/.
+5. **Download the data** from About the data, or directly: `budget.json`, `changes.json`, `positions.json` (position changes for any two budgets), `staffing.json` and `conflicts.json` at https://budget.nazwel.net/data/, the County's under https://budget.nazwel.net/data/county/ and the School District's under https://budget.nazwel.net/data/lancaster-sd/. The source PDFs are at https://budget.nazwel.net/pdfs/, https://budget.nazwel.net/pdfs/county/ and https://budget.nazwel.net/pdfs/lancaster-sd/.
 
 ## Known limits
 
@@ -117,6 +126,12 @@ When one fund charges another for services (for example the Water Fund paying th
 - **Two kinds of fund balance.** The budget resolutions' balances are estimates and do not match the audited ones; the site shows both and never combines them. About the data lists 27 reviewed problems and differences in the County's documents.
 - **Fund names.** The County's books print funds as letters (Fund B, Fund Y and so on); the names shown come from the County's audited reports.
 - **The 2024 book is a scanned photocopy.** It was read by text recognition, and every misread figure was corrected and recorded with its evidence.
+
+**School District**
+- **Budgets only, one year per form.** Each form prints its own year's budget, so the site shows one figure per year and there is no budget-versus-actual comparison except the audited statements for 2022–23 and 2023–24. The 2024–25 audit could not be read, so that year's drop in fund balance is shown only as the forms estimate it.
+- **No staffing, no descriptions, no calendar, no projections.** The state form prints no position counts, the district has not published a budget calendar this site has read, and no later-year projections exist.
+- **The 2026–27 form prints a $16.0M transfer between the district's own programs with no matching transfer-out line.** The site does not count it as income and says on the balance page how large it is; the audit records transfers out of $16.1M (2022–23) and $16.6M (2023–24) against $3.5M budgeted.
+- **June 30, 2026 has two printed balances,** $6,738,584 in the 2025–26 form and −$8,407,459 in the 2026–27 one. Both are shown; they are not added, chained or reconciled.
 
 ## Contact
 
