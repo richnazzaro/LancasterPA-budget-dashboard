@@ -504,8 +504,11 @@
       return controlsWrap(reserveFiltersHTML(), stamp, explainHTML({ shown: e ? [e.measure] : [], funds: allFunds() }));
     }
     const k = key(S.y, S.m), all = figureKeys();
-    // Compare with lists the same figures; the one shown as Budget year stays listed but cannot be picked.
-    const cmp = figureOptions(all, S.c, { none: true, off: k, offWhy: 'the budget year shown' });
+    const thinYear = !!(D.granularity && D.granularity[k] === 'department');
+    // Compare with lists the same figures; the one shown as Budget year stays listed but cannot be picked. On a year its
+    // reports print only at department level, the report prints one prior year and no other, so only that one is offered.
+    const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : all;
+    const cmp = figureOptions(cmpKeys, S.c, { none: true, off: k, offWhy: 'the budget year shown' });
     // Home offers every fund plus "All funds" and the Reserve Fund. A department page offers only the funds it has lines in
     // (and the current choice, so the control never disagrees with the page).
     const sr = scope ? scopeRows(scope) : null;
@@ -515,7 +518,6 @@
     const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
     // No switch where both sides are on the page (merged home, a department with both kinds), and none where the
     // sections it would switch are the "not revealed" placeholders (a year its reports print at department level).
-    const thinYear = !!(D.granularity && D.granularity[k] === 'department');
     const kindTabs = (!kind || mergedHome() || thinYear) ? ''
       : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
@@ -3891,6 +3893,12 @@
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
     if (route.name !== 'home' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
+    // A year its reports print only at department level: the report prints the year before beside it and nothing else at
+    // that level, so Compare with is that year or none -- never a year the reports do not print.
+    if (D.granularity && D.granularity[key(S.y, S.m)] === 'department') {
+      const printedCmp = key(D.proposed.year_before, 'budget');
+      if (S.c && S.c !== printedCmp) S.c = printedCmp;
+    }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
@@ -4712,7 +4720,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <div class="tx-input"><span aria-hidden="true">$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}" aria-describedby="${id}-note"></div>
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
-      R && y >= R ? 'The new value on your reassessment notice.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
+      R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
     // The earned income tax belongs to the government whose rates include one for this year (the field's note below words it for the City: slice B).
     const eitGov = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now)[0], eitNow = eitGov ? taxRow(eitGov, 'earned_income', now) : null;
     const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, [eitGov]) : '';
@@ -4736,6 +4744,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
+          <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the City's rate. It applies to people who live in the City. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> school district taxes (both the school property tax and the school earned income tax), your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties.</li>
