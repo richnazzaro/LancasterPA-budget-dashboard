@@ -325,6 +325,22 @@ def kind_text(gov, key: str) -> str:
     return text[key]
 
 
+def build_debt(gov, docs) -> dict | None:
+    """mapping/debt.csv: the form's Schedule of Indebtedness, kept by hand until the reader parses those pages.
+
+    Rows keep the document they come from, so two forms' estimates of one date stay two estimates (the site shows the
+    newest and names the other). Nothing is summed here; check_school.py re-adds the printed lines and totals."""
+    path = gov.mapping / "debt.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    return {"rows": [{"as_of": r["as_of"], "fund": r["fund"], "kind": r["kind"], "code": r["code"], "name": r["name"],
+                      "v": int(parse_amount(r["amount"])), "doc": docs(r["source_doc"]), "p": int(r["source_page"])}
+                     for r in rows]}
+
+
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
     """The Fund Balance Summary of every live book (see the module docstring)."""
     start = gov["fiscal_year"]["start_month"]
@@ -467,6 +483,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         docs(b["doc"])
     used = {b["doc"] for b in fig_book.values()}
     reserve = build_reserve(gov, processed, live, docs, known)
+    debt = build_debt(gov, docs)
     budget = {
         "entity": gov["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -491,6 +508,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "known_issues": known,
         "missing_bureaus": {},
         "reserve": reserve,
+        "debt": debt,
         "context": None,
         "conflict_count": len(conflicts),
         "org": org,

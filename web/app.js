@@ -1396,6 +1396,7 @@
         <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">${SENT('form_earlier')}</th><th scope="col" class="num">${SENT('form_later')}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
     const dates = formDates();
+    const debt = debtBlock(y);
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
       ${filtersHTML()}
@@ -1406,12 +1407,48 @@
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
         <p class="panel-note">One bar per form and date; two bars on one date are two estimates of the same balance.</p></section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">How the Balance Changes: ${esc(formWord(y))}</h2>${detail}</section>
-      ${same}${parts}
+      ${same}${debt}${parts}
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">At the start</th><th scope="col" class="num">At the end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   // Every date a form prints a balance for, in order.
   const formDates = () => [...new Set(D.reserve.entries.flatMap((x) => x.lines.filter((l) => (l.t === 'beginning' || l.t === 'ending') && l.as_of).map((l) => l.as_of)))].sort();
+  /* What the district owes, from the form's Schedule of Indebtedness (budget.json `debt`, mapping/debt.csv): one column
+     per 30 June, the newest form that prints the date. A second form's figure for the same date is named under the table,
+     the same rule as the Fund Balance page's two estimates. */
+  function debtBlock(y) {
+    const DBT = D.debt, rows = (DBT && DBT.rows) || [];
+    if (!rows.length) return '';
+    const dates = [...new Set(rows.map((r) => r.as_of))].sort();
+    const newest = (d) => rows.filter((r) => r.as_of === d).reduce((a, b) => (b.doc > a.doc ? b : a)).doc;
+    const at = (d, doc = newest(d)) => rows.filter((r) => r.as_of === d && r.doc === doc);
+    const find = (d, kind) => at(d).find((r) => r.kind === kind) || null;
+    const codes = [...new Set(rows.filter((r) => r.kind === 'line').map((r) => r.code))].sort();
+    const label = (c) => (rows.find((r) => r.code === c) || {}).name || c;
+    const cell = (r) => (r ? src(money(r.v), key(y, 'budget'), r.doc, r.p) : '—');
+    const lineRow = (name, f) => `<tr><th scope="row">${esc(name)}</th>${dates.map((d) => `<td class="num">${cell(f(d))}</td>`).join('')}</tr>`;
+    // A date two forms disagree about: the older form's total, and which liabilities moved between them.
+    const notes = dates.map((d) => {
+      const all = rows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness');
+      if (new Set(all.map((r) => r.v)).size < 2) return '';
+      const [a, b] = all.slice().sort((x, z) => x.doc - z.doc);
+      const byCode = (doc) => Object.fromEntries(rows.filter((r) => r.as_of === d && r.doc === doc && r.kind === 'line').map((r) => [r.code, r.v]));
+      const A = byCode(a.doc), B = byCode(b.doc);
+      const why = [...new Set([...Object.keys(A), ...Object.keys(B)])].filter((c) => (A[c] || 0) !== (B[c] || 0))
+        .map((c) => `${esc(label(c))} ${(B[c] || 0) - (A[c] || 0) > 0 ? 'up' : 'down'} ${money(Math.abs((B[c] || 0) - (A[c] || 0)))}`).join(', ');
+      const doc = (i) => esc(docLabel(i));
+      return `<p class="draw-note">Two forms estimate ${esc(longDate(d))}: ${doc(a.doc)} puts total indebtedness at ${money(a.v)}; ${doc(b.doc)}, made later, at ${money(b.v)}, ${money(Math.abs(b.v - a.v))} ${b.v > a.v ? 'higher' : 'lower'}${why ? ` (${why})` : ''}. The column shows the newer figure; the older one is named here.</p>`;
+    }).join('');
+    return `<section class="panel" aria-labelledby="debt-t"><h2 class="total-label" id="debt-t">What the District Owes</h2>
+      <p class="panel-note">The form's own Schedule of Indebtedness: what the district owed on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints — bonds, extended-term financing, leases and other right-to-use arrangements, compensated absences; short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>
+      <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${dates.map((d) => `<th scope="col" class="num">${esc(longDate(d))}</th>`).join('')}</tr></thead><tbody>
+      ${codes.map((c) => lineRow(label(c), (d) => at(d).find((r) => r.code === c))).join('')}
+      ${lineRow('Total long-term', (d) => find(d, 'long_term_total'))}
+      ${lineRow('Short-term payables', (d) => find(d, 'short_term'))}
+      ${lineRow('Total indebtedness', (d) => find(d, 'total_indebtedness'))}
+      </tbody></table></div>${notes}</section>`;
+  }
+
   function drawFormBalance() {
     const cv = $('res-chart');
     if (!cv || !window.Chart) return;

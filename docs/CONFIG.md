@@ -19,6 +19,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
+  - [debt.csv](#debtcsv)
   - [mapping/departments.csv](#mappingdepartmentscsv)
   - [content/elected_offices.csv](#contentelected_officescsv)
   - [funds.csv](#fundscsv)
@@ -442,6 +443,24 @@ Schema: `schemas/csv/context_facts.schema.json`. Today's file(s): `governments/l
 | `find` | text | column yes, value may be empty | The text the check looks for on the page (year\|value for a table row). | `10%` |
 | `also_in` | text | column yes, value may be empty | Other places that print it: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-2026-Budget-Presentation.pdf#4` |
 | `note` | text | column yes, value may be empty | A note shown with the fact. | `The audited report says the County maintained this rating during 2025.` |
+
+### debt.csv
+
+A form's Schedule of Indebtedness, kept by hand until the reader parses those pages: what the government owes at each printed date, line by line, with the printed totals. Rows are per document, so two forms' estimates of one date stay two estimates.
+
+Schema: `schemas/csv/debt.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/debt.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `as_of` | text | column yes, value may be empty | The date the form prints the balance at, YYYY-MM-DD. | `2026-06-30` |
+| `fund` | text | yes | The fund the form's block names. | `General Fund` |
+| `kind` | choice: `line`, `long_term_total`, `short_term`, `total_indebtedness` | yes | line = one 05xx liability line; long_term_total = the fund's printed total of those lines; short_term = the fund's printed short-term payables; total_indebtedness = the form's printed TOTAL INDEBTEDNESS. | `line` |
+| `code` | code | column yes, value may be empty | The form's 4-digit liability code (0510, 0520, 0530, 0540, 0550, 0560, 0599), or 'total' / 'short' for the printed totals. | `0510` |
+| `name` | text | yes | The line's name as printed. | `Bonds Payable` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars. | `266000000` |
+| `source_doc` | text | yes | The form's file name, as in books/. | `2026-27 gfb lancaster sd.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the form that prints the line. | `20` |
+| `evidence` | text | yes | The printed heading or total the row comes from. | `Schedule Of Indebtedness, Long-Term Indebtedness, 06/30/2026 Estimate` |
 
 ### mapping/departments.csv
 

@@ -602,6 +602,27 @@ code,fund,source,evidence
 
 To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`).
 
+#### 9d. `mapping/debt.csv`: what the district owes
+
+The form prints a **Schedule of Indebtedness** (Lancaster: pages 20–25, headed "Schedule Of Indebtedness (DEBT)"): each fund's `0510` Bonds Payable, `0520` Extended-Term Financing Agreements, `0530` Lease and Other Right-To-Use Obligations, `0540` Accumulated Compensated Absences, `0550` Authority Lease Obligations, `0560` OPEB and `0599` Other Noncurrent Liabilities, at two dates (its prior 30 June, estimated, and the budget year's 30 June, projected), then the fund's printed Total, the Short-Term Payables block and **TOTAL INDEBTEDNESS**.
+
+The reader does not parse those pages yet, so the file is hand-kept, one row per printed line and total:
+
+| Column | What to write |
+|---|---|
+| `as_of` | The date the figure is at, `YYYY-MM-DD` |
+| `fund` | The fund the form's block names |
+| `kind` | `line` (one 05xx row), `long_term_total` (the fund's printed Total), `short_term` (the Short-Term Payables row), `total_indebtedness` (the printed TOTAL INDEBTEDNESS) |
+| `code` | The 05xx code, or `total` / `short` for the printed totals |
+| `name` | The line's name as printed |
+| `amount` | The printed amount |
+| `source_doc`, `source_page` | The form and the page it is on |
+| `evidence` | The printed heading or total the row comes from |
+
+Rows keep their document, so two forms' estimates of one date stay two estimates, as the Fund Balance Summary does. `build_school.py` (`build_debt()`) writes them into `budget.json` `debt`, the Fund Balance page prints them under **What the District Owes** (newest form per date, the older estimate named under the table), and `check_school.py` re-adds each fund's lines to its printed total and the long-term plus short-term payables to the printed TOTAL INDEBTEDNESS.
+
+For Lancaster the schedule shows `0510` bonds of $150.0M at 6/30/2025 and $266.0M at 6/30/2026 (the 2025–26 form projected $150.0M for that date), $255.0M projected for 6/30/2027, $5.4M of compensated absences throughout, and $30.0M of short-term payables at every date. `0520` and `0530` print no balance even though the revenue side shows `9200` proceeds of $4.0M (2025–26) and $3.0M (2026–27): the year's new financing is not yet an outstanding balance on the schedule, which is worth asking the district about.
+
 ### Step 10. Tax rates: add them by hand
 
 **This step is manual.** Nothing in the pipeline reads a tax rate yet — not for a school district, not for a City or County budget book. The district's form does print its rates (Real Estate Tax Rate Report, pages 8–12), but `build_school.py` does not read those pages; the rates reach the site only from the hand-kept file below. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
@@ -692,7 +713,7 @@ Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster s
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 61,293 bytes
+  budget.json: 64,167 bytes
   conflicts.json: 3 bytes
   changes.json: 12,768 bytes
 Manifest: web/data/manifest.json (76,400 bytes)
@@ -755,7 +776,7 @@ Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster s
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 61,293 bytes
+  budget.json: 64,167 bytes
   conflicts.json: 3 bytes
   changes.json: 12,768 bytes
 Manifest: web/data/manifest.json (84,476 bytes)

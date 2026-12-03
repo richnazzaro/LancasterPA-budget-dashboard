@@ -228,6 +228,7 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
 
     # ---- 5. fund balance -----------------------------------------------------------------------------------
     failures += check_reserve(gov, budget, live, want_book)
+    failures += check_debt(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------
     failures += check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of)
@@ -440,6 +441,40 @@ def check_reserve(gov, budget, live, want_book) -> int:
               f"(difference {p[4] - p[2]:+,}, two estimates, not chained)")
     if not pairs:
         print(f"{mark(ok)} no two forms print a balance for the same date")
+    return bad
+
+
+def check_debt(budget, docs) -> int:
+    """mapping/debt.csv (budget.json `debt`): each fund's printed lines add to its printed total, and long-term plus
+    short-term payables add to the printed total indebtedness, for every document and date."""
+    D = budget.get("debt") or {}
+    print("\nSchedule of Indebtedness (mapping/debt.csv):")
+    if not D.get("rows"):
+        print("   no rows: the government keeps no debt.csv")
+        return 0
+    bad = 0
+    groups = defaultdict(list)
+    for r in D["rows"]:
+        groups[(r["doc"], r["as_of"])].append(r)
+    for (doc, as_of), rows in sorted(groups.items()):
+        lines = [r for r in rows if r["kind"] == "line"]
+        find = lambda k: next((r for r in rows if r["kind"] == k), None)
+        lt, st, tot = find("long_term_total"), find("short_term"), find("total_indebtedness")
+        want = sum(r["v"] for r in lines)
+        ok = lt is not None and abs(lt["v"] - want) <= 0.5
+        bad += not ok
+        if lt:
+            print(f"{mark(ok)} {as_of} {docs[doc]}: lines add to {want:,}, printed long-term {lt['v']:,}")
+        else:
+            print(f"FAIL {as_of} {docs[doc]}: no printed long-term total")
+        if lt and st and tot:
+            ok2 = abs(tot["v"] - (lt["v"] + st["v"])) <= 0.5
+            bad += not ok2
+            print(f"{mark(ok2)} {as_of}: long-term {lt['v']:,} + short-term {st['v']:,} = "
+                  f"{lt['v'] + st['v']:,}, printed TOTAL INDEBTEDNESS {tot['v']:,}")
+        else:
+            bad += 1
+            print(f"FAIL {as_of}: a printed short-term or TOTAL INDEBTEDNESS row is missing")
     return bad
 
 
