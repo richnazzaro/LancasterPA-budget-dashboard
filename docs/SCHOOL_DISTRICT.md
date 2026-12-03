@@ -783,11 +783,13 @@ What you should see at `http://localhost:8765/school/`:
 - the switch at the top of the left rail has a third tab with your `text.switch_label`, and every page of the district is under `/school/…`;
 - every year as a school year: **2026–27 Budget**, "What changed in 2026–27", "2025–26 Budget" in Compare with, 2025–26 and 2026–27 on the Totals by Year chart;
 - Spending $300,800,000 as printed, and Income $282,150,000 marked *calculated* (it leaves out the borrowed $3.0M and the two transfers); the spending list is the state's four areas — Instruction, Support Services, Noninstructional Services and Debt & Other Financing — with the 18 functions under them ("Spending by Function" on each area's page); the income list names 19 sources, and the four revenue groups' own pages (Local revenue, State revenue, Federal revenue, Other financing) open on Income;
-- **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
+- **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, with the page's own note that a balance below zero is a deficit carried into the year and this budget's $600K only reduces it, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
 - no Staff section, no "Your taxes" link, no budget calendar link, and no Figure words on Funds and terms until the district has `content/terms.yaml`;
 - About shows the sections your `content/about.yaml` lists.
 
 The words on these pages come from `kinds/school_district.yaml` (Area, Function, budget form, Fund Balance Summary, School Board) unless your `government.yaml` sets its own; the names, tagline and footer are your `government.yaml` `text`, and `short_name` is the running head above every heading.
+
+The form's PDFs publish under `pdfs/<route>/`. `web/pdfs` is a symlink to the City's sources folder, which already holds `county` -> `../../lancaster-county/sources`; give the district a `<id>` -> `../../<id>/sources` link beside it (Lancaster's is `lancaster-sd`), or every source link on its pages, and on its About page, opens a 404. The publish workflow copies `web/` with `cp -RL`, which follows the link.
 
 When the build and `check_dataset.py` both work for the district and you want it published, add its id to the `governments:` list in `site.yaml`:
 

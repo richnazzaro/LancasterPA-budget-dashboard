@@ -1373,6 +1373,15 @@
     const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
     const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `: it plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
+    // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
+    // and what actually pays for the year's spending (a form's revenues plus its other financing sources).
+    const negNote = beg && beg.v < 0 ? (() => {
+      const f = formFinancing(key(y, 'budget'));
+      const bits = f ? [f.borrowing > 0.5 ? `${mny(f.borrowing)} borrowed` : '', f.transfer > 0.5 ? `${mny(f.transfer)} moved in from ${esc(V('self_possessive'))} own funds` : ''].filter(Boolean) : [];
+      const pays = bits.length ? ` The year's spending is paid for by its own income and by ${andList(bits)}, which this site does not count as income.` : '';
+      const moves = sur && sur.v > 0 ? `This budget's ${mny(sur.v)} surplus reduces the deficit but does not clear it.` : sur && sur.v < 0 ? `This budget adds ${mny(-sur.v)} to the deficit.` : 'This budget neither reduces the deficit nor adds to it.';
+      return `<p class="draw-note">A balance below zero is a deficit carried into the year, not money in the bank: the district's unreserved fund balance is under zero, so earlier years spent more than they took in. ${moves}${pays}</p>`;
+    })() : '';
     // What the balances are made of, as the form prints them: the start, then the end and its total with the budgetary reserve.
     const partRows = (t) => e.parts.filter((p) => p.t === t);
     const partTable = (title, list) => (list.length ? `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table tight"><tbody>${list.map((p) => `<tr><td>${esc(p.l)}</td><td class="num">${balAmt(p.v, e.doc, p.p)}</td></tr>`).join('')}</tbody></table></div>` : '');
@@ -1391,6 +1400,7 @@
         ${deck}</header>
       ${filtersHTML()}
       <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
+      ${negNote}
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Estimated Balance at Each Date</h2>
         <ul class="trend-legend" aria-hidden="true">${ents.map((x, i) => `<li><i class="sw hatched" style="--c:${PALETTE[i % PALETTE.length]}"></i>${esc(formWord(x.year))}</li>`).join('')}</ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
@@ -1797,6 +1807,9 @@
     // identity, so nothing here assumes one.
     const cChg = changeCmp();
     const scChg = cChg ? cChg.scopes[scopeName()] : null;
+    // changes.json may hold only the newest comparison (a two-year form government); a sentence about that pair must not
+    // sit under another year's totals, so the deck says what that pair says only when the pair is the one in view.
+    const chgInView = !!(cChg && parseKey(cChg.to).y === S.y && parseKey(cChg.to).m === S.m && scChg);
     const thinYear = !!(D.granularity && D.granularity[k] === 'department');
     const dSp = outCmp ? out.v - outCmp.v : null, pSp = outCmp && outCmp.v ? pctOf(dSp, outCmp.v) : null;
     // The same sentence the book years open with (headlineSentence), for a report that prints totals only: what the
@@ -1810,7 +1823,7 @@
       if (g) s += ` It's paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
       return s;
     })();
-    const deck = (thinYear ? thinDeck : (cChg && scChg && headlineSentence(cChg, scChg)))
+    const deck = (thinYear ? thinDeck : (chgInView ? headlineSentence(cChg, scChg) : ''))
       || `Income minus spending: ${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}. ${gap > 0 ? 'It spends more than it takes in.' : 'It takes in more than it spends.'}`;
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
@@ -3738,13 +3751,18 @@
      key numbers for the newest year, linking to the full page. Newest year only; the Income view leads with income
      and links to "How it's paid for". */
   function homeChangesHTML() {
-    if (!CH || S.y !== D.newest_year) return '';
+    if (!CH) return '';
+    // The panel describes the newest year, so another year's view does not carry it. A form government has one comparison
+    // and two years, so it keeps the panel (with a line naming the year it is about) rather than losing the way in.
+    const other = S.y !== D.newest_year;
+    if (other && !singleBudget()) return '';
     const c = changeCmp();
     const sc = c?.scopes[scopeName()];
     const inc = S.k === 'revenue';
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
+    const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
   }
 
