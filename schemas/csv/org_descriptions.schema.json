@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "csv/org_descriptions.schema.json",
-  "title": "org_descriptions_2027.csv",
-  "description": "Descriptions of departments and bureaus from the City's org descriptions PDF, one row per heading, with its page.",
+  "title": "org_descriptions.csv",
+  "description": "Descriptions of departments and bureaus, one row per heading, with the page of the document it is printed on: the City's org descriptions PDF, or the County's budget book (each government's government.yaml `org.descriptions` and `org.descriptions_pdf`).",
   "type": "object",
   "additionalProperties": false,
   "required": [

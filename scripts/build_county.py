@@ -80,7 +80,7 @@ from changes import compare, change_notes
 import govconfig
 import income_rules
 import income_sources
-from org_structure import slug
+from org_structure import slug, title_case
 
 ROOT = Path(__file__).resolve().parent.parent
 # The government's folders and files come from governments/<id>/: the one government whose budget books this
@@ -263,7 +263,42 @@ def attach_elected(units: list, codes: dict) -> None:
 display_name = govconfig.display_department   # the book's words without a leading "Department of"
 
 
-def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
+def description_index() -> dict:
+    """The government's org_descriptions.csv, by id (ORG `descriptions`); empty when it has none."""
+    if not ORG.get("descriptions"):
+        return {}
+    return {_d["id"]: _d for _d in read_csv(GOV.path(ORG["descriptions"]))}
+
+
+def description_entries(row: dict, descs: dict, errors: list) -> list:
+    """The description blocks a departments.csv row names in its `descriptions` column, as the site reads them:
+    [{h: heading, p: printed page, t: text}], one per id, each with its own paragraphs. A row names one or more ids,
+    ';'-separated, and may narrow one to a paragraph or range with `[n]` / `[n-m]`; the first block carries the
+    printed heading. An id the file does not have, or a range past its paragraphs, is an error, not a silent skip."""
+    out = []
+    for ref in [x.strip() for x in (row.get("descriptions") or "").split(";") if x.strip()]:
+        m = re.fullmatch(r"([a-z0-9-]+)(?:\s*\[(\d+)(?:-(\d+))?\])?", ref)
+        if not m or m.group(1) not in descs:
+            errors.append(f"{DATA_FILES['units'].name}: unknown description '{ref}' for {row['department']} ({row['department_code']})")
+            continue
+        _d = descs[m.group(1)]
+        paras = _d["text"].split("\n\n")
+        heading = title_case(_d["heading"])
+        if m.group(2):
+            a = int(m.group(2))
+            b = int(m.group(3) or a)
+            if not 1 <= a <= b <= len(paras):
+                errors.append(f"{DATA_FILES['units'].name}: paragraph range {a}-{b} outside {len(paras)} paragraphs in '{ref}' for {row['department']} ({row['department_code']})")
+                continue
+            paras = paras[a - 1:b]
+            heading = ""
+        text = "\n\n".join(paras).strip()
+        if text:
+            out.append({"h": heading if not out else "", "p": int(_d["source_page"]), "t": text})
+    return out
+
+
+def build_org_flat(rows: list, shown_codes: set, printed_names: dict, descs: dict) -> dict:
     """Departments are the departments the budget book prints, one per line of the mapping, with no group above them
     (`group_by: none`): the report's own Revenue and Expense Summary is the list a reader would write down.
 
@@ -285,10 +320,11 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
         if old != sl:
             moved.append({"from": f"department/{old}", "to": f"department/{sl}"})
         codes[c] = len(depts)
+        _desc = description_entries(r, descs, errors)   # the book's printed paragraph, from org_descriptions.csv
         depts.append({"name": name, "printed": printed, "slug": sl, "letter": r["group_letter"], "group": r["group"],
-                      "code": c, "aliases": [old] if old != sl else [], "chart_page": None, "desc": [], "bureaus": False})
+                      "code": c, "aliases": [old] if old != sl else [], "chart_page": None, "desc": _desc, "bureaus": False})
         units.append({"name": name, "printed": printed, "slug": sl, "dept": len(depts) - 1, "kind": "bureau",
-                      "division": r["book_section"], "chart_page": None, "desc": [], "code": c,
+                      "division": r["book_section"], "chart_page": None, "desc": _desc, "code": c,
                       "page": int(r["department_page"]), "section_page": int(r["section_page"]), "doc": r["source_doc"]})
     attach_elected(units, codes)
     for i, u in enumerate(units):
@@ -309,9 +345,9 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict) -> dict:
     # The letters stop being pages: their old addresses send a reader to the fund's department list (PLAN.md D3).
     groups = list(dict.fromkeys(r["group"] for r in rows if r.get("group")))
     redirects = [{"from": f"department/{slug(g)}", "to": f"?f={GOV.primary_fund}#sec-flow"} for g in groups] + moved
-    return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": None, "departments": depts,
-            "units": units, "codes": dict(sorted(codes.items())), "unlisted": unlisted, "flat": True,
-            "redirects": redirects}
+    return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": ORG.get("descriptions_pdf"),
+            "departments": depts, "units": units, "codes": dict(sorted(codes.items())), "unlisted": unlisted,
+            "flat": True, "redirects": redirects}
 
 
 def build_org(shown_codes: set, printed_names: dict) -> dict:
@@ -319,8 +355,9 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
     the file does not list (e.g. from a newly added book) is placed in its letter's group under its printed
     name and listed in `unlisted`, so a new book never stops the build."""
     rows = read_csv(DATA_FILES["units"])
+    descs = description_index()
     if (ORG.get("group_by") or "code_letter") == "none":
-        return build_org_flat(rows, shown_codes, printed_names)
+        return build_org_flat(rows, shown_codes, printed_names, descs)
     group_order = list(dict.fromkeys(r["group_letter"] for r in rows))  # the order the letters first appear in units
     letters = sorted({r["group_letter"] for r in rows} | {c[0] for c in shown_codes},
                      key=lambda x: (group_order.index(x) if x in group_order else -1, x))
@@ -337,8 +374,9 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
         if c[0] != r["group_letter"]:
             errors.append(f"org_units.csv: {c} is in group {r['group_letter']}, not its letter {c[0]}")
         codes[c] = len(units)
+        unit_desc = description_entries(r, descs, errors)
         units.append({"name": r["department"], "slug": slug(r["department"]), "dept": letters.index(r["group_letter"]),
-                      "kind": "bureau", "division": r["book_section"], "chart_page": None, "desc": [], "code": c,
+                      "kind": "bureau", "division": r["book_section"], "chart_page": None, "desc": unit_desc, "code": c,
                       "page": int(r["department_page"]), "section_page": int(r["section_page"]), "doc": r["source_doc"]})
     attach_elected(units, codes)
     unlisted = sorted(shown_codes - set(codes))
@@ -354,7 +392,7 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
             errors.append(f"org_units.csv: duplicate department slugs in group {depts[i]['name']}")
     if errors:
         sys.exit("County org errors:\n  " + "\n  ".join(errors))
-    return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": None, "departments": depts,
+    return {"chart_doc": ORG["chart_pdf"], "chart_page": ORG["chart_page"], "desc_doc": ORG.get("descriptions_pdf"), "departments": depts,
             "units": units, "codes": dict(sorted(codes.items())), "unlisted": unlisted}
 
 

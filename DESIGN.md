@@ -119,7 +119,7 @@ Density is that of a reference book: hairline-ruled rows, tabular figures, text 
 The previous look (blue and amber boxed cards matched to another site) is retired; none of its rules carry over.
 
 **Key Characteristics:**
-- Sections are open and separated by a 3px double ink rule, never boxed.
+- Sections are open and separated by a 3px double ink rule, never boxed. The one box on the page is the filter bar, which is a control rather than a section: a 1px hairline frame with square corners, firming to the strong border while it is pinned.
 - Controls are square-ish (2px), 1px ink outline; selected tabs invert to ink on paper.
 - Lists and tables are hairline-ruled rows with a 1px or 2px ink head rule.
 - Serif for headlines and figures, sans for labels, tables and prose; all numerals tabular.

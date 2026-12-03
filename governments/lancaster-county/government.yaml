@@ -98,6 +98,8 @@ org:                                     # departments and groups (was scripts/b
   chart_page: 30
   elected_chart: {doc: County-2026-Budget-Presentation.pdf, page: 3}   # slide 3: "*denotes elected official(s)"
   elected_list: {doc: County-ACFR-2025.pdf, page: 17}                  # the report's list of elected officials
+  descriptions: content/org_descriptions.csv
+  descriptions_pdf: County-2026-Budget-Book.pdf
 
 context:                                 # the context facts module (notes/context_facts.csv; scripts/verify_county_context.py)
   presentation:                          # budget.json context.presentation (was scripts/build_county.py CONTEXT_PRESENTATION)
