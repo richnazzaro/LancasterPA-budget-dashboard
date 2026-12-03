@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "csv/income_rules.schema.json",
   "title": "income_rules.csv",
-  "description": "Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.",
+  "description": "Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. Income and the totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.",
   "type": "object",
   "additionalProperties": false,
   "required": [

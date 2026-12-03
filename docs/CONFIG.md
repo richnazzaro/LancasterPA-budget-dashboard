@@ -534,7 +534,7 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 
 ### income_rules.csv
 
-Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
+Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. Income and the totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
 
 Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/lancaster-sd/mapping/income_rules.csv`.
 

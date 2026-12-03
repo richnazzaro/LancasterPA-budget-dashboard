@@ -156,11 +156,6 @@ main:focus { outline: none; }
 .field { display: flex; flex-direction: column; flex: 1 1 200px; max-width: 448px; min-width: 0; }
 .field-label { display: block; font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
 select { appearance: none; width: 100%; height: 40px; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a524d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--fg); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 36px 8px 12px; font: 14px/20px var(--font); cursor: pointer; }
-.tabs { display: inline-flex; height: 40px; align-items: center; background: transparent; border: 1px solid var(--fg); border-radius: 2px; padding: 0; gap: 0; overflow: hidden; }
-.tabs button { flex: 1 1 auto; height: 100%; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: var(--fg); font: 600 14px/20px var(--font); white-space: nowrap; cursor: pointer; }
-.tabs button + button { border-left: 1px solid var(--fg); }
-.tabs button[aria-checked="true"] { background: var(--fg); color: var(--bg); }
-.tabs button:hover:not([aria-checked="true"]) { background: var(--hover); }
 /* City / County switch under the site name: the same square 1px-ink tabs, inverted when selected. No color of its own. */
 .entity-switch { display: inline-flex; flex: none; align-self: flex-start; height: 40px; margin: 6px 0 4px; border: 1px solid var(--fg); border-radius: 2px; overflow: hidden; }
 .entity-switch a { display: flex; align-items: center; padding: 0 18px; color: var(--fg); font: 600 14px/20px var(--font); text-decoration: none; white-space: nowrap; }
@@ -329,10 +324,8 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
   .table.tight th, .table.tight td { padding: 8px 4px; }
   .table .num { white-space: normal; }
   .table td.num span.src, .table td.num a.src { white-space: nowrap; }
-  .tabs { width: 100%; }
   .filters { gap: 12px; }
   .field { flex: 1 1 calc(50% - 6px); min-width: 140px; max-width: none; }
-  .field .tabs { width: 100%; }
   .field-wide { flex-basis: 100%; }
   .wordmark { font-size: 17px; }
   .tagline { font-size: 13px; }
@@ -442,7 +435,6 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .controls-stamp .status { margin: 0; }
 .controls-fields { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; flex: 1 1 100%; margin: 0; padding: 0; border: 0; min-width: 0; }
 .controls-fields .field { flex: 1 1 170px; max-width: 260px; }
-.controls-fields .field-tabs { flex: 0 0 auto; max-width: none; }
 .controls-fields .field-note { margin-top: 4px; }
 .controls-define { flex: 1 1 100%; }
 @media (min-width: 1024px) {
@@ -521,13 +513,11 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
   .controls.is-open .controls-body { display: block; padding-top: 8px; }
   .controls-stamp { margin-bottom: 8px; }
   .controls-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; flex: 1 1 100%; }
-  .controls-fields .field, .controls-fields .field-tabs { max-width: none; min-width: 0; }
+  .controls-fields .field { max-width: none; min-width: 0; }
   .controls-fields .field-label { margin-bottom: 2px; font-size: 12px; line-height: 16px; }
   /* A field's note (e.g. "Only the funds this department uses are listed.") is still read with its control, but not shown:
      it would push the pinned bar past a third of the screen. */
   .controls-fields .field-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .controls-fields .tabs { width: 100%; }
-  .controls-fields .tabs button { padding: 0 6px; font-size: 13px; }
   .controls-define { flex: 1 1 100%; padding-top: 0; }
   .explain-grid { gap: 0; }
 }

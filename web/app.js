@@ -416,9 +416,6 @@
   }
   const fundOptions = (present, scope) => fundChoices(present, scope).map(([v, label]) => `<option value="${esc(v)}"${v === S.f ? ' selected' : ''}>${esc(label)}</option>`).join('');
 
-  /* One tab-group field for the controls (Spending / Income, Show first): square segmented buttons named by their visible
-     label, as a radio group: only the chosen button is in the Tab order; arrow keys (and Home / End) move the choice. */
-  const tabField = (name, label, items, cur, extra = '') => `<div class="field field-tabs"><span class="field-label" id="lbl-${name}">${label}</span><div class="tabs" role="radiogroup" aria-labelledby="lbl-${name}">${items.map(([v, l]) => `<button type="button" role="radio" aria-checked="${v === cur}" tabindex="${v === cur ? 0 : -1}" data-tab="${name}" data-v="${v}">${esc(l)}</button>`).join('')}</div>${extra}</div>`;
   /* A labelled select (Budget year, Compare with, Fund). `note` is a short line under it, read with it (aria-describedby). */
   const selField = (id, sel, label, opts, note = '') => `<div class="field"><label class="field-label" for="${id}">${label}</label><select id="${id}" data-sel="${sel}"${note ? ` aria-describedby="${id}-note"` : ''}>${opts}</select>${note ? `<p class="field-note" id="${id}-note">${note}</p>` : ''}</div>`;
   /* Year-and-figure options grouped by year (<optgroup label="2027">), each option named in full ("2027 Revised") so it
@@ -503,7 +500,7 @@
     return ks.flatMap((kk) => rows(kk).filter((r) => (scope.dept == null || r.od === scope.dept) && (scope.unit == null || r.unit === scope.unit)));
   }
 
-  function filtersHTML({ fund = true, scope = null, kind = true } = {}) {
+  function filtersHTML({ fund = true, scope = null } = {}) {
     const allFunds = () => fundChoices(new Set(measuresFor(S.y)[0] ? rows(key(S.y, measuresFor(S.y)[0])).map((r) => r.fund) : D.funds.map((f, i) => i)), null).map(([v]) => v);
     if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${yl(S.y)}: ${balStamp()}<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: formRes() ? ['budget'] : ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
@@ -522,17 +519,14 @@
     const sr = scope ? scopeRows(scope) : null;
     const present = new Set((sr || rows(k)).map((r) => r.fund));
     const funds = fundOptions(present, scope), fundList = fundChoices(present, scope).map(([v]) => v);
-    // Offer Spending / Income only where the page has both kinds of lines.
-    const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
-    // No switch where both sides are on the page (merged home, a department with both kinds), and none where the
-    // sections it would switch are the "not revealed" placeholders (a year its reports print at department level).
-    const kindTabs = (!kind || mergedHome() || thinYear) ? ''
-      : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
+    // One view per page: a fund's income and spending are shown together where the page has both (the merged home, a
+    // department or bureau with both kinds), and the side it has where it has one. There is no Spending/Income switch:
+    // the page picks the side from its own rows (deptPage's `income` flag, bureauPage's redirect), so a control could
+    // only offer an empty view.
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(all, k))
       + selField('f-c', 'c', 'Compare with', cmp)
-      + (showFund ? selField('f-f', 'f', 'Fund', funds, scope ? `Only the funds this ${scope.unit != null ? 'bureau' : 'department'} uses are listed.` : '') : '')
-      + kindTabs;
+      + (showFund ? selField('f-f', 'f', 'Fund', funds, scope ? `Only the funds this ${scope.unit != null ? 'bureau' : 'department'} uses are listed.` : '') : '');
     // On the merged page the controls start collapsed, so the stamp that says which figure this is moves up
     // beside the heading rather than hiding behind a tap.
     return controlsWrap(fields, mergedHome() ? '' : statusHTML(), explainHTML({ shown: [S.m], comparing: [mOf(S.c)], funds: showFund ? fundList : [...present].map((i) => D.funds[i]) }));
@@ -548,7 +542,7 @@
     const parts = [`Showing ${seriesLabel(key(S.y, S.m))}${S.c ? ` compared with ${seriesLabel(S.c)}` : ', no comparison'}`];
     if ($('f-f')) parts.push(fn(S.f) || 'All funds');
     if ($('view').querySelector('[data-tab="k"]')) parts.push(`${kindWordPlain().toLowerCase()}${route.name === 'changes' ? ' first' : ''}`);
-    else if (bothPage) parts.push('spending and income');
+    else if (bothPage || (route.name === 'changes' && !isReserve())) parts.push('spending and income');
     return `${parts.join(', ')}.`;
   }
   let announceTimer = null;
@@ -924,8 +918,9 @@
     return ` The budget also ${verb} the ${word} from ${from.toFixed(2)}% to ${to.toFixed(2)}%.`;
   }
   /* The Income view's tax-change tiles in "What changed", shaped like the Income change tile: the change with its arrow,
-     then the rate before → after. City: changes.json `policy` rows with a rate (rate_from, rate_to, unit) or only a
-   * change in percent (change_pct); County: the context facts' rates. General Fund or All funds only, where the tax is. */
+     then the rate before → after. City and School: changes.json `policy` rows with a rate (rate_from, rate_to, unit) or
+   * only a change in percent (change_pct); County: the context facts' rates, and for a year they do not cover (2027) the
+   * rate rows mapping/tax_rates.csv keeps for the tax page. General Fund or All funds only, where the tax is. */
   function taxTiles(k) {
     if (S.f && S.f !== DEFAULT_FUND) return [];
     const { y, m } = parseKey(k), lbl = esc(seriesLabel(k)), out = [];
@@ -935,8 +930,11 @@
         const mills = (n) => `${n.toFixed(3)} mills`;
         out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${yl(y - 1)} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML(CFG.route, 'real_estate')}`,
           { from: was.v, to: now.v, unit: 'mills' }]);
+        return out;
       }
-      return out;
+      // The context facts describe one year (the County's, 2026). A newer budget's rate is still printed, in the
+      // resolution that set it, and mapping/tax_rates.csv carries it for the tax page: the block reads it below
+      // rather than going blank for the newest year.
     }
     const ps = (CH?.policy || []).filter((x) => x.year === y && x.figure === m && (x.rate_to != null || x.change_pct != null));
     for (const it of [...new Set(ps.map((x) => x.item))]) {
@@ -951,6 +949,19 @@
       } else {
         const d = x.change_pct;
         out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${yl(y - 1)} to the ${lbl}.${from}` : `Rate unchanged from ${yl(y - 1)}. ${at(esc(x.text))}${from}`]);
+      }
+    }
+    // A year the context facts and the policy notes do not cover, but the rate rows do (the County's 2027 resolution sets
+    // 1.802 mills where its context stops at 2026): the same rows the tax page reads, so the two cannot disagree. A note
+    // with change_pct 0 (the County's "no tax increase") gives "No change" and the two rates, not a dollars-per-$1,000
+    // figure a reassessment would make meaningless.
+    if (!out.length) {
+      const now = taxRow(CFG.route, 'real_estate', y), was = taxRow(CFG.route, 'real_estate', y - 1);
+      if (now && was) {
+        const note = taxNoteFor(), pct = note && note.change_pct != null ? note.change_pct : null;
+        const revalued = now.assessed_year != null && was.assessed_year != null && now.assessed_year !== was.assessed_year;
+        out.push(['Real estate tax', pct != null ? deltaHTML(pct, 0, (x) => `${x}%`) : deltaHTML(now.rate - was.rate, was.rate, (n) => `${n.toFixed(2)} mills`),
+          `${yl(y - 1)} ${rateHTML(was)} → ${lbl} ${rateHTML(now)}${revalued ? ', the revenue-neutral rate on the reassessed values' : ''}${taxLinkHTML(CFG.route, 'real_estate')}`]);
       }
     }
     return out;
@@ -2191,7 +2202,7 @@
       const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
       if (D.granularity && D.granularity[k] === 'department') {
         return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-        <div class="home-flow">${filtersHTML()}
+        <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}</div>`;
@@ -2816,7 +2827,7 @@
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
@@ -3222,6 +3233,11 @@
     if (!O.departments[di].bureaus) return { redirect: deptHash(di) }; // no bureau pages for departments without bureaus
     if (O.departments[di].slug !== route.dept) return { redirect: unitHash(ui) };
     route.deptIdx = di; route.unitIdx = ui;
+    // A unit whose shown figure holds only one side opens on that side, as a department does (deptPage's `income` flag):
+    // the City's department-wide groups hold fee revenue and no costs in 2027, and the page opened on an empty Spending
+    // view. Both sides present keeps the merged page.
+    const sideRows = (kind) => scoped(key(S.y, S.m), { unit: ui, kind }).length;
+    if (!sideRows(S.k) && sideRows(S.k === 'revenue' ? 'expense' : 'revenue')) return { redirect: unitHash(ui, { k: S.k === 'revenue' ? 'expense' : 'revenue' }) };
     const k = key(S.y, S.m), name = unitLabel(ui);
     const selRows = scoped(k, { unit: ui }), cmpRows = S.c ? scoped(S.c, { unit: ui }) : [];
     const scope = { unit: ui };
@@ -3534,7 +3550,9 @@
     return `${toSubject(c, t, S.f ? `in the ${esc(S.f)}` : 'across all funds', false)}, `
       + (d === 0 ? `the same as ${fromPhrase(c, false)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than ${fromPhrase(c, false)}.`);
   }
-  const ledeFor = (c, sc) => (S.k === 'revenue' && sc.revenue ? incomeSentence(c) : headlineSentence(c, sc));
+  // The lede follows what the scope holds, not a switch: a fund with only income lines (the City's General Revenue) is
+  // described in income, every other scope in spending, with income in its own section below.
+  const ledeFor = (c, sc) => (!sc.expense && sc.revenue ? incomeSentence(c) : headlineSentence(c, sc));
 
   /* A line far above the years either side of it (lineSpikes) in either budget being compared: the generated note, and
      how much of the change it accounts for ("Leaving that line out, income rises rather than falling"). */
@@ -3843,8 +3861,7 @@
     const funds = fundOptions(present, null);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${yl(D.newest_year)} only.` : '')
       + selField('f-c', 'c', 'Compare with', figureOptions(fromList, c.from))
-      + selField('f-f', 'f', 'Fund', funds)
-      + (isReserve() ? '' : tabField('k', 'Show first', [['expense', 'Spending'], ['revenue', 'Income']], S.k));
+      + selField('f-f', 'f', 'Fund', funds);
     return controlsWrap(fields, statusHTML(), explainHTML({ shown: [mOf(c.to)], comparing: [mOf(c.from)], funds: fundChoices(present, null).map(([v]) => v) }));
   }
 
@@ -3900,7 +3917,7 @@
         ${rv.new.n || rv.removed.n ? `<p class="wc-facts-line">${rv.new.n} new income line${rv.new.n === 1 ? '' : 's'} (${mny(rv.new.v)}) · ${rv.removed.n} removed (${mny(rv.removed.v)})</p>
         ${rv.new.n ? `<details class="values"><summary>New income lines</summary>${lineTableHTML(c, rv.new.i)}</details>` : ''}${rv.removed.n ? `<details class="values"><summary>Removed income lines</summary>${lineTableHTML(c, rv.removed.i)}</details>` : ''}` : ''}</section>`;
     }
-    html += S.k === 'revenue' ? income + spend : spend + income; // "Show first": the chosen side leads
+    html += spend + income; // one view: spending first, then what paid for it — no Spending/Income switch
     if (crossYear(c) && parseKey(c.to).y === D.newest_year) html += revisionHTML(c); // with the tax notes: the newest year only
     return { html };
   }
@@ -4957,7 +4974,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
   function rateHTML(r, unit = r.unit) {
     const t = rateText({ rate: r.rate, unit });
     if (r.calculated) return `${esc(t)} (calculated)`;
-    if (r.href) return `<a class="src" href="${esc(r.href)}" target="_blank" rel="noopener" aria-label="${esc(t)}: open the source">${esc(t)}</a>`;
+    // `href` is a path from the site's root (pdfs/county/…): the tax page is two folders deep, so a bare relative link
+    // would resolve under /<route>/<page>/ and 404.
+    if (r.href) return `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${esc(t)}: open the source">${esc(t)}</a>`;
     return `${esc(t)} (not in the budget book)`;
   }
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
