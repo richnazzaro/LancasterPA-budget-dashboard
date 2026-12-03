@@ -4944,6 +4944,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
+  // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
+  // that are not in it (the School's, on the City's page), then what no budget document supplies at all.
+  function taxNotIncludedHTML(govs) {
+    const left = govIds().map((id) => GOV(id))
+      .filter((g) => (TAXR?.rates || []).some((r) => r.gov === g.route) && !govs.includes(g.route))
+      .map((g) => `the ${esc(g.label)}'s taxes`);
+    return `${left.length ? `${left.join(', ')}, ` : ''}your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties`;
+  }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
   function taxValueYears() {
@@ -5019,9 +5027,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
       R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
-    // The earned income tax belongs to the government whose rates include one for this year (the field's note below words it for the City: slice B).
-    const eitGov = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now)[0], eitNow = eitGov ? taxRow(eitGov, 'earned_income', now) : null;
-    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, [eitGov]) : '';
+    // Every government that sets an earned income rate this year shares one income field: the reader types it once and
+    // each government shown applies its own rate. The field names all of them, so the selector hides it only when none
+    // of them is included (Slice B: the School's 0.5% was missing under "School only" while the City's owned the field).
+    const eitGovs = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now);
+    const eitNow = eitGovs.length ? taxRow(eitGovs[0], 'earned_income', now) : null;
+    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. The same income is used for both years, and each government you include applies its own rate.', TX.inc, eitGovs) : '';
     const html = `${head}
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
@@ -5043,9 +5054,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <ul class="tx-notes">
           <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
           <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
-          ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the City's rate. It applies to people who live in the City. The same income is used for both years, so the change shows only the rate.</li>` : ''}
+          ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
-          <li><strong>Not included:</strong> school district taxes (both the school property tax and the school earned income tax), your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties.</li>
+          <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
         </ul>
       </section>`;
     return { html, after: mountTax };
@@ -5100,6 +5111,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       for (const [y] of taxValueYears()) TX.av[y] = $(`tx-av-${y}`)?.value || '';
       TX.inc = $('tx-inc')?.value || '';
       const govs = taxGovs();
+      const ni = $('tx-notincluded'); if (ni) ni.innerHTML = taxNotIncludedHTML(govs);
       form.querySelectorAll('[data-govs]').forEach((f) => { f.hidden = !f.dataset.govs.split(' ').some((g) => govs.includes(g)); });
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
