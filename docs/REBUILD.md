@@ -1,10 +1,10 @@
 # Rebuilding everything by hand
 
-One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster** and the **County of Lancaster** (and the School District kept in a scratch folder): every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
+One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster**, the **County of Lancaster** and the **School District of Lancaster**: every CSV in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/`, every JSON file in `web/data/`, `web/data/county/` and `web/data/lancaster-sd/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
 
 Commands run from the repository root on macOS (Linux works the same way with its own package manager). After step 2, every `python` below is the project's Python 3.12, from the activated `.venv`.
 
-**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-01 (build/check for every government, `0 series mismatches`; school to a scratch folder, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
+**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-03 (build/check for every government in `site.yaml`, the three of them in one `--all` run, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
 
 ## 1. What you need
 
@@ -181,7 +181,11 @@ git status --short
 git diff --stat
 ```
 
-On a clean rebuild of an unchanged repository, every file in `data/processed/` and `data/processed/county/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
+On a clean rebuild of an unchanged repository, every file in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
+
+### The School District's data
+
+The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
 
 ## 6. Preview locally
 
@@ -189,7 +193,7 @@ On a clean rebuild of an unchanged repository, every file in `data/processed/` a
 python -m http.server 8765 --directory web
 ```
 
-On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
+On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/`, `web/school/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
 
 Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/`, so the PDF links work for both entities. The City is at `#/` and the County at `#/county/`; the City / County tabs at the top of the left rail switch between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
 

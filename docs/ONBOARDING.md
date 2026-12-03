@@ -432,7 +432,7 @@ python scripts/check_dataset.py --gov <id>
 
 The build turns the canonical CSVs into `web/data/<id>/{budget,changes,conflicts}.json` and refreshes `web/data/manifest.json`; the check recomputes every figure without importing the build and must end `0 series mismatches`.
 
-A government not listed in `site.yaml` (a new area, or the district while it is unpublished) gets no address pages and stays out of `--all`. Send its build to a scratch folder instead:
+A government not listed in `site.yaml` (a new area, or a district you have not published yet) gets no address pages and stays out of `--all`. Send its build to a scratch folder instead:
 
 ```bash
 python scripts/build_dataset.py --gov <id> --out "$TMPDIR/<id>"

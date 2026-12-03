@@ -771,7 +771,7 @@ ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look
 0 series mismatches
 ```
 
-The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax pages are not read (the tax estimate stays off for the district), and the review page still classes the form's pages `narrative`. During the pilot, Hermes fixes what you hit as a generic engine change (no district name in code). You report what you hit.
+The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax rates are not read from the form (the tax estimate stays off until you write `mapping/tax_rates.csv` and set `features.tax_estimate: auto` — step 10), and the review page classes the form's pages `narrative`. What the engine gets wrong, it fixes as a generic change (no district name in code). You report what you hit.
 
 ### Previewing the district on your computer
 
@@ -795,7 +795,7 @@ python scripts/build_dataset.py --all
 git status --short                # clean: web/data/ is not tracked
 ```
 
-For Lancaster, with `  - lancaster-sd` added after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged) and writes 31 more address pages, 138 in all:
+For Lancaster, with `  - lancaster-sd` listed after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged). The sample below is from the guide's two-form scratch set-up, 138 address pages in all; with the district's six forms as it stands today the same run reports the same shape of lines for each of the six years, 352 printed totals, and `Pages: 143 address pages + web/404.html` (then `build_pages.py --check`: 139 address pages and 5 redirects):
 
 ```
 == lancaster-sd
