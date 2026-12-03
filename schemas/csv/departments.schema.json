@@ -83,6 +83,12 @@
         "42"
       ]
     },
+    "descriptions": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Description ids (from content/org_descriptions.csv) for this unit; ';'-separated, optional [n] or [n-m] paragraph ranges.",
+      "pattern": "^$|^[a-z0-9-]+(?:(?:;[a-z0-9-]+(?:\\[\\d+(?:-\\d+)?\\]?)*)*)$"
+    },
     "source_doc": {
       "type": "string",
       "x-type": "file name",

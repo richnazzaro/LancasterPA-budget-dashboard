@@ -475,14 +475,16 @@
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
-    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain());
-    else if (bothPage) parts.push('spending and income');
-    return parts.join(' · ');
+    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain()); // the Spending / Income tab is a choice; the both-sides
+    return parts.join(' · ');                                      // page needs no label: the bar names the selections only
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
     const summary = esc(controlsSummary(fields));
+    // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
+    // compares nothing, so it carries no label.
+    const label = isReserve() ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
-      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view. ${summary}"><span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
+      <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
         <fieldset class="controls-fields"><legend class="sr-only">View</legend>${fields}</fieldset>
         ${explain}</div></div>`;
@@ -504,8 +506,11 @@
       return controlsWrap(reserveFiltersHTML(), stamp, explainHTML({ shown: e ? [e.measure] : [], funds: allFunds() }));
     }
     const k = key(S.y, S.m), all = figureKeys();
-    // Compare with lists the same figures; the one shown as Budget year stays listed but cannot be picked.
-    const cmp = figureOptions(all, S.c, { none: true, off: k, offWhy: 'the budget year shown' });
+    const thinYear = !!(D.granularity && D.granularity[k] === 'department');
+    // Compare with lists the same figures; the one shown as Budget year stays listed but cannot be picked. On a year its
+    // reports print only at department level, the report prints one prior year and no other, so only that one is offered.
+    const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : all;
+    const cmp = figureOptions(cmpKeys, S.c, { none: true, off: k, offWhy: 'the budget year shown' });
     // Home offers every fund plus "All funds" and the Reserve Fund. A department page offers only the funds it has lines in
     // (and the current choice, so the control never disagrees with the page).
     const sr = scope ? scopeRows(scope) : null;
@@ -515,7 +520,6 @@
     const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
     // No switch where both sides are on the page (merged home, a department with both kinds), and none where the
     // sections it would switch are the "not revealed" placeholders (a year its reports print at department level).
-    const thinYear = !!(D.granularity && D.granularity[k] === 'department');
     const kindTabs = (!kind || mergedHome() || thinYear) ? ''
       : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
@@ -1112,7 +1116,24 @@
     }
     const tax = taxChangeTile(k);
     if (tax) out.push(tax);
+    const bal = balanceStepTile();
+    if (bal) out.push(bal);
     return out;
+  }
+  /* One date printed twice: the older budget's ending estimate for 12/31/<year before> and the newer budget's opening
+     estimate for the same day. The step is big enough that a reader meets it on the balance page and cannot account for
+     it from the budget year, so it is a tile like the department moves and the tax change, not a note under them. */
+  function balanceStepTile() {
+    const t = thinChangeData();
+    if (!t || !D.reserve) return null;
+    const nowE = resFind(t.P.year, 'budget'), prevE = resFind(t.P.year_before, 'budget');
+    const open = nowE && nowE.lines.find((l) => l.t === 'beginning'), end = prevE && resEnd(prevE);
+    if (!open || !end || !end.v) return null;
+    const d = open.v - end.v;
+    if (!d) return null;
+    const yb = yl(t.P.year_before);
+    return [`Fund balance, 12/31/${yb}`, deltaHTML(d, end.v, mny),
+      `${esc(prevE.resolution || `the ${yb} budget`)} ${srcDoc(money(end.v), prevE.doc, end.p)} → ${esc(nowE.resolution || `the ${yl(t.P.year)} budget`)} ${srcDoc(money(open.v), nowE.doc, open.p)} · a re-estimate of the ${yb} close, not ${yl(t.P.year)} money`];
   }
   const RES_STATUS = { actual: 'Actual year-end balance', projected: 'Projected year-end balance', proposed: 'Proposed, not adopted', revised: 'Revised proposal, not adopted' };
   function resChange(e) {
@@ -2566,7 +2587,7 @@
     // The flow needs parts to list; a bureau page shows both totals and the chips, and nothing below them to split.
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
-      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']]
+      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']].filter(Boolean)
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
@@ -3891,6 +3912,12 @@
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
     if (route.name !== 'home' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
+    // A year its reports print only at department level: the report prints the year before beside it and nothing else at
+    // that level, so Compare with is that year or none -- never a year the reports do not print.
+    if (D.granularity && D.granularity[key(S.y, S.m)] === 'department') {
+      const printedCmp = key(D.proposed.year_before, 'budget');
+      if (S.c && S.c !== printedCmp) S.c = printedCmp;
+    }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
@@ -3995,6 +4022,14 @@
     if (window.scrollY !== y) window.scrollTo(0, y);
     requestAnimationFrame(restore);
   }
+  /* The compact fields fold away once a choice is made in them. The page above shows the result, and on a phone
+     (or the merged home page) the open panel would otherwise sit over it until the reader taps the bar again.
+     Only ever acts where the compact bar is the default: `controlsOpen` is true only there. */
+  function foldControls(from) {
+    if (!controlsOpen || !from || !from.closest('#controls-body')) return;
+    setControls(false);
+    $('controls-compact')?.focus({ preventScroll: true });
+  }
   function setExplain(open, focusToggle = false) {
     explainOpen = open;
     const t = $('explain-toggle'), p = $('explain'); if (!t || !p) return;
@@ -4042,6 +4077,7 @@
       if (!sel) return;
       if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
       else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
+      foldControls(sel);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -4059,7 +4095,7 @@
       const pt = e.target.closest('[data-pane-tab]');
       if (pt) { setPane(pt.dataset.paneTab); return; }
       const tab = e.target.closest('[data-tab]');
-      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); return; }
+      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); foldControls(tab); return; }
       const card = e.target.closest('[data-go]');
       if (card && !e.target.closest('a, button')) navigate(card.dataset.go);
     });
@@ -4712,7 +4748,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <div class="tx-input"><span aria-hidden="true">$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}" aria-describedby="${id}-note"></div>
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
-      R && y >= R ? 'The new value on your reassessment notice.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
+      R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
     // The earned income tax belongs to the government whose rates include one for this year (the field's note below words it for the City: slice B).
     const eitGov = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now)[0], eitNow = eitGov ? taxRow(eitGov, 'earned_income', now) : null;
     const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. City residents only. Used for both years. This is the City\'s earned income tax only; your school district\'s is not included.', TX.inc, [eitGov]) : '';
@@ -4736,6 +4772,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
+          <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the City's rate. It applies to people who live in the City. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> school district taxes (both the school property tax and the school earned income tax), your township's or borough's taxes outside the City, the Local Services Tax for people who work in the City, homestead and farmstead exclusions, and discounts and penalties.</li>

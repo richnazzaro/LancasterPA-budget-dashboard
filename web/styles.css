@@ -415,14 +415,26 @@ details.values summary:hover { color: var(--fg); }
 .draw-note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .tie-note { margin: 12px auto 0 0; }
 
-/* Controls: always open, and pinned to the top of the main column while the page scrolls (never over the contents rail).
-   The status stamp, then one row (a group named "View"): Budget year, Compare with, Fund, the Spending / Income tabs and,
-   last, the "What do these mean?" toggle. The bar is opaque paper; once pinned (.is-stuck, set in app.js) a 1px ink rule
-   runs under it. --pin-h (app.js) is the pinned height; html's scroll-padding-top keeps jumps and focus below it. */
+/* Controls: a compact bar naming the view in force, folded by default at every width, and pinned to the top of the main
+   column while the page scrolls (never over the contents rail). Tapping it opens the fields: the status stamp, then one
+   group named "View" (Budget year, Compare with, Fund, the Spending / Income tabs) and last "What do these mean?". It
+   folds again on a scroll, on Escape, or as soon as a choice is made in it (app.js `foldControls()`). The bar is opaque
+   paper; once pinned (.is-stuck, set in app.js) a 1px ink rule runs under it. --pin-h (app.js) is the pinned height;
+   html's scroll-padding-top keeps jumps and focus below it. */
 html { scroll-padding-top: var(--pin-h, 0px); }
-.controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
-.controls.is-stuck { border-bottom-color: var(--fg); }
-.controls-compact { display: none; }
+.controls { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 16px; margin: 0 0 24px; padding: 8px 14px 10px; background: var(--bg); border: 1px solid var(--border); }
+/* Pinned: the hairline frame firms up to the strong border, so the bar still says it is riding over the page. */
+.controls.is-stuck { border-color: var(--border-strong); }
+/* "Comparing:" sits at the left of the bar, naming what the two figures are; the values follow in ink. */
+.controls-compact-k { flex: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.controls-compact { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 16px/22px var(--font); text-align: left; cursor: pointer; }
+.controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.controls-compact-cue { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
+.controls-compact:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.controls-body { display: none; flex: 1 1 100%; min-width: 0; }
+.controls.is-open .controls-body { display: block; padding-top: 10px; }
 .controls-stamp { flex: 1 1 100%; margin: 0 0 12px; }
 .controls-stamp .status { margin: 0; }
 .controls-fields { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; flex: 1 1 100%; margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -462,7 +474,7 @@ html { scroll-padding-top: var(--pin-h, 0px); }
 }
 @media (prefers-reduced-motion: reduce) { .explain-toggle::before { transition: none; } }
 @media print {
-  .controls { position: static; border-bottom: 0; }
+  .controls { position: static; border: 0; }
   .explain { position: static; max-height: none; overflow: visible; }
 }
 
@@ -481,11 +493,11 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   .table td.num { padding-top: 0; padding-bottom: 0; vertical-align: middle; }
   .table td.num .chg-sm { display: block; font-size: 13px; line-height: 18px; margin-top: -8px; padding-bottom: 8px; }
   .table td:not(.num) { padding-top: 12px; padding-bottom: 12px; }
-  /* Phones: the filters come first, as a one-line bar naming only the current view. Tap it to open the fields; scroll
-     and they close again. The bar is paper with an ink rule, never a box. */
+  /* Phones: the filters come first, as a compact bar naming only the current view. Tap it to open the fields; scroll
+     or choose and they close again. The bar keeps the hairline frame it has at every width. */
   #view { display: flex; flex-direction: column; }
   .home-flow, .entity-flow { display: contents; }
-  #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 0 0 8px; border-bottom-color: var(--fg); }
+  #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 10px 12px 10px; }
   #view .page-head { order: -3; }
   #view .phone-toc { order: -2; }
   #view .wc-home, #view .sec-changes, #view .sec-changes-link { order: -1; }
@@ -496,9 +508,9 @@ html { scroll-padding-top: var(--pin-h, 0px); }
   body.mv-home #view .page-head { order: -5; }
   body.mv-home #view .phone-toc { order: -4; }
   body.mv-home #view .controls { order: -3; }
-  .controls-compact { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 12px/17px var(--font); text-align: left; cursor: pointer; }
+  .controls-compact { display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; width: 100%; min-height: 46px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 600 15px/21px var(--font); text-align: left; cursor: pointer; }
   .controls-compact-vals { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .controls-compact-cue { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
   .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
   .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
   .controls-body { display: none; }
@@ -1408,26 +1420,15 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 }
 
 /* ---- The merged page's own chrome --------------------------------------------------------------
-   The controls start collapsed, as they already do on phones: one line naming the view, opened by tap.
-   With no Show switch there are three fields, and pinning 200px of them over the page while reading is
-   too much. The stamp that says which figure this is sits beside the heading instead. */
-body.mv-home .controls { padding: 6px 0; }
-body.mv-home .controls-compact { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px;
-  width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg);
-  font: 600 13.5px/18px var(--font); letter-spacing: .01em; text-align: left; cursor: pointer; }
+   The bar is the same compact one as everywhere else (styles.css, "Controls" at the top); the merged page
+   only tightens its padding and colours the hover, because here the bar is part of the verdict rather than
+   a control above a page head. */
+body.mv-home .controls { padding: 6px 14px; }
 /* It is the one control that changes the view, so it says so on hover: ink goes green, the values underline,
    the chevron follows. */
 body.mv-home .controls-compact:hover .controls-compact-vals { color: var(--sel); text-decoration: underline; text-underline-offset: 3px; }
 body.mv-home .controls-compact:hover .controls-compact-cue { color: var(--sel); }
 body.mv-home .controls-compact:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
-body.mv-home .controls-compact-vals { min-width: 0; }
-body.mv-home .controls-compact-cue { flex: none; display: inline-flex; align-items: center; gap: 7px;
-  color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-body.mv-home .controls-compact-cue::before { content: ""; width: 6px; height: 6px; flex: none;
-  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-body.mv-home .controls.is-open .controls-compact-cue::before { transform: rotate(225deg); }
-body.mv-home .controls-body { display: none; }
-body.mv-home .controls.is-open .controls-body { display: block; padding-top: 10px; }
 /* The collapsed bar is part of the verdict, not a new section: 18px under the deck, not the page head's 40. */
 body.mv-home .mv-head { margin-bottom: 18px; }
 /* The stamp is the page's status line, the way a document states its own standing under its title. It
