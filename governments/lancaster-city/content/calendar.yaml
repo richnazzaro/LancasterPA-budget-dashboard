@@ -2,7 +2,11 @@
 # scripts/manifest.py copies this into web/data/manifest.json (`calendar`); web/app.js renders it.
 #
 # documents   the PDFs the page cites, each with the page that prints each section (section_pages).
-# steps       the timeline, in time order: month, deadline, when, title, who, body, missed, cite.
+# steps       the timeline, in time order: month, deadline, when, title, who, body, missed, cite, date.
+#             `date` is MM-DD for a day the rules fix; YYYY-MM-DD on a step carrying a date the City posted for
+#             its 2027 budget (the hearings, readings and scheduled vote). Those five steps are this cycle's:
+#             refresh them each December from the new legal notices (LNP Public Notices, or the City's blog),
+#             and keep each step's `<a class="src">` link on the notice that gave the date.
 # sections    the page's panels, in order: id, title, html. In the html:
 #               [[8.05(e)]]          a citation, linked to that section's page
 #               [[8.05(e)|text]]     ... with the link text replaced
@@ -22,6 +26,8 @@ documents:
     url: https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopted-Home-Rule-Charter.pdf
     section_pages:
       cover: 1
+      '7.04': 31
+      7.04(c): 32
       '8.01': 35
       '8.02': 35
       '8.03': 35
@@ -79,6 +85,18 @@ steps:
   - Mayor
   body: 'The Mayor sends Council a five-year capital program: the major projects for City buildings, infrastructure and equipment. For each one it gives a cost estimate, how it would be financed and a recommended schedule, and it says why the work is needed, what the finished facility will cost to run each year and what any borrowing will cost to repay [[8.09(a), 8.09(b)]].'
 - month: Sep
+  deadline: false
+  when: Monday, September 14, 2026, 6:00 p.m.
+  date: '2026-09-14'
+  cite:
+    doc: charter
+    section: 8.10(a)
+  title: The hearing on the 2027–2031 capital program
+  who:
+  - Council
+  - Public
+  body: 'The public hearing was held at a special meeting of Council in the Nelson M. Polite Sr. Council Chambers, 120 North Duke Street. <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">The notice</a> of September 9, 2026 said the program and its ordinance could be read at the City Clerk''s office and online, and asked for comment and testimony at the hearing [[8.10(a)]]. It said questions could be sent through the City''s website and the answers published on or before September 22, at least 7 days before adoption [[8.10(b)]].'
+- month: Sep
   deadline: true
   when: By Sept 30
   date: '09-30'
@@ -89,7 +107,7 @@ steps:
   who:
   - Council
   - Public
-  body: After a public hearing 15 to 30 days after its notice, with a public question period [[8.10(a)]], Council adopts the program, with or without changes [[8.10(c)]].
+  body: After a public hearing 15 to 30 days after its notice, with a public question period [[8.10(a)]], Council adopts the program, with or without changes [[8.10(c)]]. The <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">same notice</a> set adoption of the 2027–2031 program for a special meeting of Council on Wednesday, September 30, 2026, at 6:00 p.m., in the same chambers.
   missed: The Mayor's original capital program becomes the official one [[8.10(d)]].
 - month: Oct
   deadline: true
@@ -101,6 +119,26 @@ steps:
   who:
   - Mayor
   body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="/city/budget-calendar" data-scroll="cal-mayor">What must be in it</a>
+- month: null
+  deadline: false
+  when: 7 to 30 days after the notice
+  title: Public hearings and questions
+  who:
+  - Council
+  - Public
+  body: Council publishes a summary of the budget and a notice saying where to read it, when the hearings are and how to ask questions. Hearings are never on a regular Council meeting date [[8.05(a)]].
+- month: Oct
+  deadline: false
+  when: Tuesday, October 20, 2026, 6:00 p.m.
+  date: '2026-10-20'
+  cite:
+    doc: charter
+    section: 8.05(a)
+  title: The first hearing on the 2027 budget
+  who:
+  - Council
+  - Public
+  body: 'The Finance Committee of City Council held a special meeting in the Nelson M. Polite Sr. Council Chambers for the first of two public hearings on the proposed 2027 budget. <a class="src" href="https://lancasteronline.com/publicnotices/notice-of-action-by-the-city-of-lancaster-the-2027-lancaster-city-proposed-budget-and/article_2b1404b4-c8c2-55fe-9f55-f14df2d635a6.html" target="_blank" rel="noopener">The notice</a> of October 13 said the budget and the Mayor''s message could be read at the City Clerk''s office and on the City''s budget page from the next day, and that questions and comments would run through Engage Lancaster until December 1 [[8.05(a), 8.05(b)]].'
 - month: Nov
   deadline: true
   when: By the first Council meeting in November
@@ -113,14 +151,29 @@ steps:
   body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="/city/budget-calendar" data-scroll="cal-limit">The 6% limit</a>
   missed: General Fund tax revenue may not rise more than 6% over the year before [[8.08]].
   missed_label: If it does not pass
-- month: null
+- month: Nov
   deadline: false
-  when: 7 to 30 days after the notice
-  title: Public hearings and questions
+  when: Tuesday, November 17, 2026, 6:00 p.m.
+  date: '2026-11-17'
+  cite:
+    doc: charter
+    section: 8.05(a)
+  title: The second hearing on the 2027 budget
   who:
   - Council
   - Public
-  body: Council publishes a summary of the budget and a notice saying where to read it, when the hearings are and how to ask questions. Hearings are never on a regular Council meeting date [[8.05(a)]].
+  body: 'The second public hearing was held in the same chambers, the day after the Mayor''s revised proposal went on view. <a class="src" href="https://lancasteronline.com/publicnotices/in-accordance-with-council-resolution-no-96-2026-adopted-on-november-10-2026-notice-is/article_64d97699-adf0-5a93-83e0-a1d61ec7f508.html" target="_blank" rel="noopener">The notice</a> of November 14 said the revised budget, with reductions of more than 10% in all or 25% on one line, could be read from Monday, November 16, under Council Resolution No. 96-2026 of November 10, and that questions would run through Engage Lancaster until November 20 [[8.05(a), 8.05(d)]].'
+- month: Nov
+  deadline: false
+  when: Tuesday, November 24, 2026
+  date: '2026-11-24'
+  cite:
+    doc: charter
+    section: '7.04'
+  title: The budget and tax ordinances get their first reading
+  who:
+  - Council
+  body: 'At the regular Council meeting the 2027 budget ordinance and its two tax ordinances were introduced and read by title: 5.71 mills on real estate, a revenue-neutral rate on the county''s new assessments, and the earned income tax raised from 1.1% to 1.3%. The second reading and vote may not come until at least 7 days after the first [[7.04(c)]].'
 - month: null
   deadline: false
   when: At least 7 days before adoption
@@ -128,7 +181,19 @@ steps:
   who:
   - Mayor
   - Council
-  body: The Mayor publishes the public's questions with answers [[8.05(c)]]. From 7 days after the hearings Council may adopt the budget, with or without changes; changes may not raise spending above estimated revenue [[8.05(d)]].
+  body: The Mayor publishes the public's questions with answers [[8.05(c)]]. From 7 days after the hearings Council may adopt the budget, with or without changes; changes may not raise spending above estimated revenue [[8.05(d)]]. For the 2027 budget the answers were posted on November 30, 2026, eight days ahead of the scheduled vote.
+- month: Dec
+  deadline: false
+  when: Tuesday, December 8, 2026, 6:30 p.m.
+  date: '2026-12-08'
+  cite:
+    doc: charter
+    section: 7.04(a)
+  title: The 2027 budget comes to a vote
+  who:
+  - Council
+  - Public
+  body: '<a class="src" href="https://lancasteronline.com/publicnotices/notice-of-availability-of-budget-and-action-on-ordinances-by-the-city-of-lancaster-notice/article_1f8005cf-320c-5f56-b780-21793db26645.html" target="_blank" rel="noopener">The notice</a> of November 30, 2026 set the budget and tax ordinances for their second reading and vote at the regular Council meeting in the Nelson M. Polite Sr. Council Chambers. Full copies could be read at the City Clerk''s office and at the Lancaster County Law Library, and the notice said how to ask for an accommodation to attend or take part [[7.04(a)]].'
 - month: Dec
   deadline: true
   when: By Dec 15
@@ -199,13 +264,14 @@ sections:
   title: The budget calendar
   html: |-
     <section class="panel" id="cal-year" tabindex="-1" aria-labelledby="cal-year-t"><h2 class="panel-title" id="cal-year-t">The budget calendar</h2>
-            <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[8.01]], so each year's budget is made during the year before it. The Mayor proposes; City Council changes and adopts; the public can read, ask and be heard along the way.</p>
+            <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[8.01]], so each year's budget is made during the year before it. The Mayor proposes; City Council changes and adopts; the public can read, ask and be heard along the way. A date that names a year is one the City has posted for its 2027 budget; the others are the charter's, and come round every year.</p>
             <div class="cal-wrap">{{timeline}}</div>
             <ul class="cal-key">
               <li><span class="cal-deadline-tag">Deadline</span> A date the charter sets. Where it says what happens if the date is missed, the step says so.</li>
-              <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. Only a step the charter gives a fixed date can be marked.</li>
+              <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. Only a step the charter gives a fixed date, or one the City has posted for the 2027 cycle, can be marked.</li>
               <li><span class="cal-who-tag">Mayor</span> <span class="cal-who-tag">Council</span> <span class="cal-who-tag">Public</span> Who acts at that step.</li>
               <li>Steps with no month have no fixed date: the charter ties them to another step instead.</li>
+              <li>The 2027 dates and places are the City's own, from its legal notices: the two budget hearings at the Finance Committee's special meetings, the readings of the ordinances and the scheduled vote. Later cycles' dates go up in the notices Council publishes.</li>
             </ul>
           </section>
 - id: cal-mayor
@@ -308,7 +374,7 @@ sections:
     <section class="panel" id="cal-public" tabindex="-1" aria-labelledby="cal-public-t"><h2 class="panel-title" id="cal-public-t">When you can take part</h2>
             <ul class="cal-list">
               <li><strong>Read the proposed budget.</strong> It is available from the first business day after Council introduces it, online and elsewhere as Council decides [[8.05(a)]], and at City Hall during business hours [[8.05(b)]].</li>
-              <li><strong>Speak at a budget hearing.</strong> Hearings come 7 to 30 days after Council's notice, never on a regular Council meeting date [[8.05(a)]].</li>
+              <li><strong>Speak at a budget hearing.</strong> Hearings come 7 to 30 days after Council's notice, never on a regular Council meeting date [[8.05(a)]]. For the 2027 budget they were at 6:00 p.m. on Tuesday, October 20 and Tuesday, November 17, 2026, in the Nelson M. Polite Sr. Council Chambers, 120 North Duke Street.</li>
               <li><strong>Ask a question,</strong> at the hearing's question period or in writing; the notice says how [[8.05(a)]].</li>
               <li><strong>Read the answers.</strong> The Mayor publishes them at least 7 days before Council adopts the budget [[8.05(c)]].</li>
               <li><strong>See big changes before they pass.</strong> Changes of more than 10% in total or 25% on one item are published for at least 10 days first [[8.05(d)]].</li>
@@ -318,7 +384,7 @@ sections:
               <li><strong>Read what a finished project actually cost.</strong> The charter requires a published report on each completed project that confirms the estimates and explains any material difference from what was spent [[8.11(c)(ii)]].</li>
               <li><strong>Follow the money during the year</strong> at the monthly reports and quarterly reviews, both at advertised public meetings [[8.11(a), 8.11(b)]].</li>
             </ul>
-            <p class="cal-note">Dates and places are in the notices Council publishes, in the ways set by the City's Administrative Code [[8.05(a)]]. This site does not list them.</p>
+            <p class="cal-note">The 2027 cycle's dates and places are in the calendar above, from the City's own notices. Later cycles' are in the notices Council publishes, in the ways set by the City's Administrative Code [[8.05(a)]].</p>
           </section>
 - id: cal-during
   title: During the budget year
