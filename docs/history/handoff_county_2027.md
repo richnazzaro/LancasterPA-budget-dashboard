@@ -3,12 +3,14 @@
 **Date:** 2026-12-02
 **Scope:** County of Lancaster budget transparency site: 2027 proposed budget, department descriptions data file, mission-statement placement.
 
+**Status: superseded 2026-12-03.** The work this handoff lists as open has shipped, except the agency grants: PR #52 (the 47 printed department descriptions wired to their pages, one filter bar at every width, a crash on department-level years), PR #53 (the home page's verdict-first order), PR #54 and #56 (the site says which Lancaster: title, head, prose and running head) and #55 (the rail wordmark). The vault's `log.md` for 2026-12-02 and 2026-12-03 carries the detail. This file is kept as the record of the state at handoff, and section 4 is annotated with what happened to each item.
+
 ---
 
 ## 1. What's done
 
 - **County 2027 proposed budget site is built** — four Budget Reports (General Fund + Other Funds) plus Resolution 78 of 2026. The site opens on **2027 Proposed vs 2026**.
-- **`org_descriptions.csv` rewritten** — `governments/lancaster-county/content/org_descriptions.csv` now has 47 rows (13 General Fund departments + 34 County departments), all with a `text` field. The earlier CSV had a missing `a1300-engineers-office` row and broken quoting (the a1300 text was being split on commas by the CSV parser).
+- **`org_descriptions.csv` rewritten** — `governments/lancaster-county/content/org_descriptions.csv` now has 47 rows (13 General Fund departments + 34 County departments), all with a `text` field. The earlier CSV had a missing `a1300-engineers-office` row and broken quoting (the a1300 text was being split on commas by the CSV parser). **Shipped in PR #52:** the site shows each department's printed paragraph under "What does … do?", linked to its own page, and the file's literal `\n` escapes (45 rows) were repaired into real paragraphs — one transcription slip, "man-\nman-made", was corrected against the printed page.
 - **`government.yaml`** is the source of truth for features; `org_descriptions.csv` is referenced as `org.descriptions` (`content/org_descriptions.csv`).
 - **`data/processed/county/`** holds the generated CSV intermediates (`budget_long_County-2026-Budget-Book.csv`, `validation_County-2026-Budget-Book.csv`, `summaries_county.csv`, `crosscheck_2026_*.csv`, etc.).
 
@@ -56,14 +58,14 @@ Then in a browser:
 - `/county/tax/` — 1.802 mills
 - `/city/` — untouched, opens on 2027 Revised
 
-## 4. Open items (from COUNTY_2027_HANDOFF.md, in priority order)
+## 4. Open items (from COUNTY_2027_HANDOFF.md) — annotated 2026-12-03
 
-1. **`docs/REFERENCE.md` catch-up** — new `budget.json` keys (`proposed`, `granularity`, `printed` level `"proposed"`), the `edition` book key, the new `app.js` functions (`thinFlowHTML`, `thinChangedHTML`, `thinIncomeSourcesHTML`, `thinFundsHTML`, `docLabel` fallback, `mergedSectionHTML` draw override), and the `tax_rates.py` page-evidence rule. AGENTS.md requires this in the same commit as `web/` changes.
-2. **`/county/changes` year pair** — `changes.json` holds one pair (`2026|budget~2025|budget`); the 2027 comparison could become a real pair (departments + account groups) which would need `changes.json` to carry a thin comparison.
-3. **The $9.0M step on the balance chart** — Res 78's 12/31/2026 estimate (73,284,676) sits ~$9.0M above Res 79's projection (64,247,361). Not logged in `notes/known_issues.csv`. Decide whether it is a restatement to note or a real re-estimate.
-4. **Agency grants 2027** — the resolution prints 2,560,716 (same as 2026), but each 2027 grant amount is not printed anywhere. Don't relabel the 2026 list as 2027.
-5. **Book status** — `books/County-Resolution-78-of-2026.yaml` is `status: draft`. Flip to `reviewed` after the owner checks the page; the adopted 2027 resolution replaces the file/PDF when published (~2026-12-23).
-6. **Tax page basis** — the 2027 rate is live; estimate rows use entered assessed values, so a reader who types the 2026 value with the 2027 rate sees a cut. The reassessment note explains it.
+1. **`docs/REFERENCE.md` catch-up** — **done.** The `proposed`, `granularity` and `printed`-level keys, the `edition` book key, the `thin*` functions, `mergedSectionHTML` and the `tax_rates.py` page rule are documented in REFERENCE.md (PR #48 and #51), and #52 added the org-description keys and both description CSVs.
+2. **`/county/changes` year pair** — **done, by the honest route.** The reports print one prior year, so the department-level year's Compare with offers that year and "No comparison" only, and an address asking for another year is snapped back to it (PR #52). *Still open if you want it:* comparing 2027 with 2025 means summing that book's accounts by department and labelling the result calculated, since those department totals are not printed.
+3. **The $9.0M step on the balance chart** — **done.** A tile on What changed and the overview: "Fund balance, 12/31/2026 +$9.0M (+14.1%)", Resolution No. 79 of 2025's $64,247,361 against Resolution No. 78 of 2026's $73,284,676 for the same day, each linked to its resolution (PR #52, #53).
+4. **Agency grants 2027** — **still open, and it needs a source, not code.** The resolution prints $2,560,716, which is 2026's figure; no 2027 amounts are printed in the documents the site reads, so the list must not be relabelled.
+5. **Book status** — **done.** `books/County-Resolution-78-of-2026.yaml` is `status: reviewed`. The adopted 2027 resolution replaces the file and PDF when it is published (~2026-12-23); then re-check the balance tile's re-estimate and the "No tax increase" note against the adopted numbers.
+6. **Tax page basis** — **done.** The 2027 field's note reads "The value on your reassessment notice, not your current bill", and "How this is worked out" adds "Two values, two years": the same value in both drops the reassessment from the comparison, leaving the rate change alone (PR #52).
 
 ## 5. Engine gotchas (for future County work)
 
