@@ -325,6 +325,27 @@ def kind_text(gov, key: str) -> str:
     return text[key]
 
 
+def build_actuals(gov, docs) -> dict | None:
+    """mapping/actuals.csv: the audited report's own budget-vs-actual statement, kept by hand (no ACFR reader yet).
+
+    One row per printed line for each column, so the page can show the final budget beside the actual. Nothing is summed
+    here; check_school.py re-adds the revenue, spending and financing lines to each net change and the net change to the
+    ending balance."""
+    path = gov.mapping / "actuals.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    out = [{"year": int(r["fiscal_year"]), "fund": r["fund"], "column": r["column"], "line": r["line"],
+            "v": int(parse_amount(r["amount"])), "doc": docs(r["source_doc"]), "p": int(r["source_page"])} for r in rows]
+    years = sorted({r["year"] for r in out})
+    return {"years": years, "rows": out,
+            "basis": "budgetary (the ACFR's Budgetary Comparison Statement); the actual column is the report's "
+                     "Actual (GAAP Basis). The statement groups transfers in and out under other financing, not with "
+                     "expenditures as the budget form does."}
+
+
 def build_debt(gov, docs) -> dict | None:
     """mapping/debt.csv: the form's Schedule of Indebtedness, kept by hand until the reader parses those pages.
 
@@ -484,6 +505,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
     used = {b["doc"] for b in fig_book.values()}
     reserve = build_reserve(gov, processed, live, docs, known)
     debt = build_debt(gov, docs)
+    actuals = build_actuals(gov, docs)
     budget = {
         "entity": gov["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -509,10 +531,10 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "missing_bureaus": {},
         "reserve": reserve,
         "debt": debt,
+        "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),
         "org": org,
-        "actuals": None,
         "actuals_note": [],
     }
     changes = {

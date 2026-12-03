@@ -50,7 +50,7 @@ features:
   actuals: "off"                         # audited reports are not part of the first pass
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
-  tax_estimate: "off"                    # keep off until D2 is verified: the district's rates, its July-June tax year and the homestead exclusion; then add mapping/tax_rates.csv and switch to auto
+  tax_estimate: auto                     # mapping/tax_rates.csv has the millage each form prints (2021-22 to 2026-27)
   budget_calendar: "off"                 # needs content/calendar.yaml written from the district's own documents
   context_facts: "off"                   # needs notes/context_facts.csv
   unit_descriptions: "off"               # needs description text from the district's own documents

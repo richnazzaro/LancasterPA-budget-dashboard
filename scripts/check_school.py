@@ -229,6 +229,7 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     # ---- 5. fund balance -----------------------------------------------------------------------------------
     failures += check_reserve(gov, budget, live, want_book)
     failures += check_debt(budget, docs)
+    failures += check_actuals(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------
     failures += check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of)
@@ -441,6 +442,46 @@ def check_reserve(gov, budget, live, want_book) -> int:
               f"(difference {p[4] - p[2]:+,}, two estimates, not chained)")
     if not pairs:
         print(f"{mark(ok)} no two forms print a balance for the same date")
+    return bad
+
+
+def check_actuals(budget, docs) -> int:
+    """mapping/actuals.csv (budget.json `actuals`): each column's revenues, spending and financing add to its net change,
+    and the net change to the ending fund balance, for the final budget and the actual."""
+    A = budget.get("actuals") or {}
+    print("\nBudget vs actual (mapping/actuals.csv):")
+    if not A.get("rows"):
+        print("   no rows: the government keeps no actuals.csv")
+        return 0
+    bad = 0
+    groups = defaultdict(lambda: defaultdict(dict))
+    for r in A["rows"]:
+        groups[(r["year"], r["fund"])][r["column"]][r["line"]] = r
+    for (year, fund), cols in sorted(groups.items()):
+        for col, L in sorted(cols.items()):
+            v = L.get
+            # The statement prints one Beginning of year for both columns; a column without its own row uses it.
+            beg = L.get("beginning_balance") or cols.get("budget", {}).get("beginning_balance")
+            net = (v("revenues")["v"] - v("expenditures")["v"] + v("transfers_in")["v"] + v("transfers_out")["v"]
+                   + v("debt_issued")["v"])
+            ok = abs(net - v("net_change")["v"]) <= 0.5
+            bad += not ok
+            print(f"{mark(ok)} {year} {fund} {col}: revenues - spending + financing = {net:,}, printed net change "
+                  f"{v('net_change')['v']:,}")
+            end = (beg["v"] + v("net_change")["v"]) if beg else None
+            if end is None:
+                bad += 1
+                print(f"FAIL {year} {fund} {col}: no printed Beginning of year")
+                continue
+            ok2 = abs(end - v("ending_balance")["v"]) <= 0.5
+            bad += not ok2
+            print(f"{mark(ok2)} {year} {fund} {col}: beginning + net change = {end:,}, printed ending "
+                  f"{v('ending_balance')['v']:,}")
+        b, a = cols.get("budget", {}), cols.get("actual", {})
+        if b.get("ending_balance") and a.get("ending_balance"):
+            d = a["ending_balance"]["v"] - b["ending_balance"]["v"]
+            print(f"     {year}: budgeted ending {b['ending_balance']['v']:,} against actual "
+                  f"{a['ending_balance']['v']:,} ({d:+,})")
     return bad
 
 

@@ -630,6 +630,18 @@ Rows keep their document, so two forms' estimates of one date stay two estimates
 
 For Lancaster the schedule shows `0510` bonds of $150.0M at 6/30/2025 and $266.0M at 6/30/2026 (the 2025–26 form projected $150.0M for that date), $255.0M projected for 6/30/2027, $5.4M of compensated absences throughout, and $30.0M of short-term payables at every date. `0520` and `0530` print no balance even though the revenue side shows `9200` proceeds of $4.0M (2025–26) and $3.0M (2026–27): the year's new financing is not yet an outstanding balance on the schedule, which is worth asking the district about.
 
+### The audits: `mapping/actuals.csv`
+
+The ACFR's **Budgetary Comparison Statement – General Fund** prints the final budget and the actual side by side (revenues by source, spending by function, other financing, net change, beginning and ending fund balance). The site does not read the ACFR, so the General Fund's totals are kept by hand in `mapping/actuals.csv`, one row per line for both columns (`budget`, `actual`), with the page. Two years are there now (2022–23, `ACFR-2023.pdf` p. 44; 2023–24, `ACFR-2024.pdf` p. 43); the FY2024-25 report is not readable here (the district's site answers 403 and no archive holds it), so add it when a copy is available.
+
+`build_school.py` `build_actuals()` writes it to `budget.json` `actuals`; `check_school.py` re-adds each column's revenues, spending and financing to its net change and the net change to the ending balance. The page prints it as **What the Audits Show**.
+
+Two things the statements show that the forms do not: the audit groups **transfers out** and borrowed money under other financing, so its "expenditures" run below the form's; and the transfers out were far larger than budgeted — $3.5M budgeted against **$16.1M** actual in 2022–23 and **$16.6M** in 2023–24. That is the only record of money being moved between funds at this size, and it is why the site does not treat the 2026–27 `9800` transfer as income.
+
+### The tax rate: `mapping/tax_rates.csv`
+
+Each form's "Comparison of Tax Rate Changes to Index" page prints the millage for the year and the year before, with the Act 1 index. `mapping/tax_rates.csv` holds one row per year (2021–22 22.6731 → 2026–27 26.6749), which `features.tax_estimate: auto` turns into the **Your taxes** page: the rate table and a box that puts the rate on an assessed value. The Act 1 index stays in each row's evidence; the page says a rate is tested against it but does not test it.
+
 ### The Fund balance page
 
 `build_pages.py` gives a government whose `budget.json` has both `reserve` and `debt` one more address, `/<route>/fund-balance`: the Fund Balance view (the estimate at each date, how the balance changes, the two estimates, What the District Owes, what the balance is made of, and the balance by year), linked in the header between **What changed** and **Your taxes**. `manifest.py` sets the same rule as `fund_balance_page`, which is what shows or hides that link; City and County keep their reserve as a Fund-list view only. The Overview keeps a compact **Fund Balance and Debt by Year** panel (one row per 30 June: the printed balance beside the printed total indebtedness, the newest form's figure for each date, the other form's balance footnoted), and the Fund list's Fund balance entry opens the page rather than drawing the balance twice.

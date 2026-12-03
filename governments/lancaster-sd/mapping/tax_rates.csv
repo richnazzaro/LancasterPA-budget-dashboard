@@ -1,0 +1,7 @@
+tax,year,label,rate,unit,assessed_year,account,source,evidence
+real_estate,2022,2021-22,22.6731,mills,2022,,2021-22 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 22.2832 then 22.6731 mills, +1.75% against the Act 1 index of 4.3%"
+real_estate,2023,2022-23,23.3531,mills,2023,,2022-23 gfb lancaster sd.pdf#page=14,"""Comparison of Tax Rate Changes to Index"": Lancaster 22.6731 then 23.3531 mills, +3.0% against the Act 1 index of 4.8%"
+real_estate,2024,2023-24,24.0186,mills,2024,,2023-24 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 23.3531 then 24.0186 mills, +2.85% against the Act 1 index of 5.9%"
+real_estate,2025,2024-25,24.4389,mills,2025,,2024-25 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 24.0186 then 24.4389 mills, +1.75% against the Act 1 index of 7.4%"
+real_estate,2026,2025-26,25.4775,mills,2026,,25-26 budget.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 24.4389 then 25.4775 mills, +4.25% against the Act 1 index of 5.6%"
+real_estate,2027,2026-27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=12,"""Comparison of Tax Rate Changes to Index"": Lancaster 25.4775 then 26.6749 mills, +4.7% against the Act 1 index of 4.9%"

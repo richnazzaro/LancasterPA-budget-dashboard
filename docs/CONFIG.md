@@ -17,6 +17,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
+  - [actuals.csv](#actualscsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
@@ -402,6 +403,23 @@ Schema: `schemas/csv/account_changes.schema.json`. Today's file(s): `governments
 | `to_name` | text | yes | The new account's printed name. | `Professional (Full-Time Employees)` |
 | `evidence` | text | yes | The figures that prove the merge. | `The 2026 book budgets no 2026 money in 7112 Executive or 7114 Staff...` |
 
+### actuals.csv
+
+What the year actually did, from the audited report's Budgetary Comparison Statement for the main fund: the final budget and the actual beside it, line by line, with the page. Hand-kept (the ACFR is not read by a script); check_school.py re-adds each column to its ending fund balance.
+
+Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/actuals.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `fiscal_year` | number | column yes, value may be empty | The year the report's fiscal year ends in (a July-June year is stored as its ending year). | `2024` |
+| `fund` | text | yes | The fund the statement covers. | `General Fund` |
+| `column` | choice: `budget`, `actual` | yes | budget = the statement's Final budget column; actual = its Actual (GAAP Basis) column. | `actual` |
+| `line` | choice: `revenues`, `expenditures`, `transfers_in`, `transfers_out`, `debt_issued`, `net_change`, `beginning_balance`, `ending_balance` | yes | Which line of the statement. Transfers out are negative, as printed. | `revenues` |
+| `amount` | number | column yes, value may be empty | The printed amount in dollars. | `285286901` |
+| `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
+| `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
 ### change_notes.csv
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
@@ -712,7 +730,7 @@ Schema: `schemas/csv/tax_limit_lines.schema.json`. Today's file(s): `governments
 
 Tax rates for the tax estimate page, one row per government, tax and year, each with its source.
 
-Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lancaster-city/mapping/tax_rates.csv`, `governments/lancaster-county/mapping/tax_rates.csv`.
+Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lancaster-city/mapping/tax_rates.csv`, `governments/lancaster-county/mapping/tax_rates.csv`, `governments/lancaster-sd/mapping/tax_rates.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

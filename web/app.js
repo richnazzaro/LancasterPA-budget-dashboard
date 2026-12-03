@@ -1400,13 +1400,14 @@
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
     const dates = formDates();
     const debt = debtBlock(y);
+    const actuals = actualsBlock();
     // Where a form's other financing shows: the intrafund transfer has one printed line (9800) and no transfer-out line,
     // so the page says so where the reader meets the parts of the balance.
     const txNote = (() => {
       const R = rows(key(y, 'budget')), r98 = R.find((r) => /^98/.test(r.code) && r.v > 0.5), r93 = R.find((r) => /^9350$/.test(r.code) && r.v > 0.5);
       if (!r98) return '';
       const side = r93 ? ` ${src(money(r93.v), key(y, 'budget'), r93.d, r93.p)} more comes from ${esc(V('self_possessive'))} enterprise funds (9350).` : '';
-      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In — its code for money moved between programs inside one fund — but the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only), so on the form the transfer adds to resources rather than netting out.${side} This site leaves both out of income.</p>`;
+      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In — its code for money moved between programs inside one fund — but the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only), so on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years — $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year — but nothing in the 2026–27 form says where this $16.0M comes from or what it is for. Until the district says, treat it as a movement inside the General Fund rather than money the district raised: this site does not count it as income.</p>`;
     })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
@@ -1418,7 +1419,7 @@
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
         <p class="panel-note">One bar per form and date; two bars on one date are two estimates of the same balance.</p></section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">How the Balance Changes: ${esc(formWord(y))}</h2>${detail}</section>
-      ${same}${debt}${parts}${txNote}
+      ${same}${debt}${actuals}${parts}${txNote}
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">At the start</th><th scope="col" class="num">At the end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
@@ -1427,6 +1428,33 @@
   /* What the district owes, from the form's Schedule of Indebtedness (budget.json `debt`, mapping/debt.csv): one column
      per 30 June, the newest form that prints the date. A second form's figure for the same date is named under the table,
      the same rule as the Fund Balance page's two estimates. */
+  /* What the audits say, from the ACFR's Budgetary Comparison Statement (budget.json `actuals`, mapping/actuals.csv):
+     the final budget beside the actual, per year. Only where the government keeps the file. */
+  function actualsBlock() {
+    const A = D.actuals, rows = (A && A.rows) || [];
+    if (!rows.length) return '';
+    const LAB = { revenues: 'Revenues', expenditures: 'Expenditures', transfers_out: 'Transfers out',
+      debt_issued: 'Debt issued', net_change: 'Net change in fund balance', ending_balance: 'Fund balance at year end' };
+    const order = ['revenues', 'expenditures', 'transfers_out', 'debt_issued', 'net_change', 'ending_balance'];
+    const cell = (r) => (r ? src(money(r.v), key(r.year, 'budget'), r.doc, r.p) : '—');
+    const body = (A.years || []).map((yr) => order.map((line, i) => {
+      const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === line);
+      const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === line);
+      if (!b && !a) return '';
+      const head = i === 0 ? `<th scope="rowgroup" rowspan="${order.length}">${esc(yl(yr))}</th>` : '';
+      return `<tr>${head}<th scope="row">${LAB[line]}</th><td class="num">${cell(b)}</td><td class="num">${cell(a)}</td></tr>`;
+    }).join('')).join('');
+    // What the statement shows that the budget forms do not: transfers out, which the form groups with other financing uses.
+    const tout = (A.years || []).map((yr) => {
+      const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === 'transfers_out');
+      const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === 'transfers_out');
+      return a && b ? `${yl(yr)}: ${mny(-b.v)} budgeted, ${mny(-a.v)} actual` : '';
+    }).filter(Boolean);
+    return `<section class="panel" aria-labelledby="audit-t"><h2 class="panel-title" id="audit-t">What the Audits Show</h2>
+      <p class="panel-note">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The report counts transfers to other funds and borrowed money as other financing, not as expenditures, so its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''} Its actuals are on the GAAP basis; the budget forms' figures are estimates.</p>
+      <div class="table-scroll"><table class="table tight" aria-label="Final budget and actual, by year"><thead><tr><th scope="col">Year</th><th scope="col">Line</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+  }
+
   function debtBlock(y) {
     const DBT = D.debt, rows = (DBT && DBT.rows) || [];
     if (!rows.length) return '';
@@ -4144,7 +4172,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'balance' ? 'balance' : route.name === 'tax' ? 'tax' : 'home'; // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -4928,7 +4956,52 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
+  /* A form government's tax page: the millage its forms print, year by year, and what it puts on an assessed value.
+     No earned income and no reassessment machinery: the rate applies to the county's assessment as it stands. */
+  function formTaxPage() {
+    const rates = (TAXR?.rates || []).filter((r) => r.gov === CFG.route && r.tax === 'real_estate' && !r.carried)
+      .sort((a, b) => a.year - b.year);
+    if (!rates.length) return null;
+    const last = rates[rates.length - 1], prev = rates[rates.length - 2];
+    const pct = prev && prev.rate ? ((last.rate - prev.rate) / prev.rate) * 100 : null;
+    document.title = pageTitle('Your taxes');
+    const rows = rates.slice().reverse().map((r, i, arr) => {
+      const before = arr[i + 1];
+      const ch = before && before.rate ? ((r.rate - before.rate) / before.rate) * 100 : null;
+      return `<tr${r === last ? ' class="is-current"' : ''}><th scope="row">${esc(yl(r.year))}</th><td class="num">${r.rate.toFixed(4)} mills</td>
+        <td class="num">${ch == null ? '—' : `${ch > 0 ? '+' : ''}${ch.toFixed(2)}%`}</td>
+        <td class="num"><a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" title="The page that prints it">source</a></td></tr>`;
+    }).join('');
+    const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Your taxes</h1>
+      <p class="lede-sm">The ${esc(GOV(ENT).name || CFG.label)} real estate tax: ${last.rate.toFixed(4)} mills in ${esc(yl(last.year))}${pct == null ? '' : `, ${pct > 0 ? 'up' : 'down'} ${Math.abs(pct).toFixed(2)}% on ${esc(yl(prev.year))}`}. A mill is $1 of tax for every $1,000 of assessed value, and the county sets the assessment, not the district.</p></header>
+      <section class="panel" id="tx-rate" tabindex="-1" aria-labelledby="tx-rate-t"><h2 class="panel-title" id="tx-rate-t">The rate each year</h2>
+        <p class="panel-note">Each year's form prints the rate beside the Act 1 index it is tested against (2026–27: 4.70% against an index of 4.9%); the form's page is behind each row.</p>
+        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Real estate tax</th><th scope="col" class="num">Change</th><th scope="col"><span class="sr-only">Source</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
+      <section class="panel" id="tx-est" tabindex="-1" aria-labelledby="tx-est-t"><h2 class="panel-title" id="tx-est-t">What it puts on your assessment</h2>
+        <form class="tx-form" id="tx-form" novalidate><div class="field tx-field"><label class="field-label" for="tx-av">Assessed value of your property</label>
+          <div class="tx-input"><span aria-hidden="true">$</span><input id="tx-av" type="text" inputmode="decimal" autocomplete="off" placeholder="150,000" aria-describedby="tx-av-note"></div>
+          <p class="field-note" id="tx-av-note">The figure on your county assessment, not what a house would sell for. Lancaster County reassesses for 2027, so the value on the new notice is the one to use.</p></div></form>
+        <div id="tx-out" aria-live="polite"><p class="muted">Type an assessed value to see the district tax.</p></div>
+        <p class="panel-note tx-privacy">The value stays in this page: it is not sent anywhere or saved in the address. This is the district's real estate tax only; City and County taxes are on their own pages.</p></section>`;
+    const after = () => {
+      const el = $('tx-av'), out = $('tx-out');
+      if (!el || !out) return;
+      const show = () => {
+        const av = parseFloat((el.value || '').replace(/[^0-9.]/g, ''));
+        if (!isFinite(av) || av <= 0) { out.innerHTML = '<p class="muted">Type an assessed value to see the district tax.</p>'; return; }
+        const now = av / 1000 * last.rate, then = prev ? av / 1000 * prev.rate : null;
+        const d = then == null ? null : now - then;
+        out.innerHTML = `<p class="big-total"><span class="big-label">${esc(yl(last.year))}</span> ${money(Math.round(now))}</p>
+          <p class="panel-note">${money(Math.round(now))} at ${last.rate.toFixed(4)} mills${then == null ? '' : `, ${money(Math.round(Math.abs(d)))} ${d > 0 ? 'more' : 'less'} than ${esc(yl(prev.year))} at ${prev.rate.toFixed(4)} mills`}.</p>`;
+      };
+      el.addEventListener('input', show);
+      if (el.value) show();
+    };
+    return { html, after };
+  }
+
   function taxPage() {
+    if (singleBudget() && has('tax_estimate')) { const p = formTaxPage(); if (p) return p; }
     document.title = pageTitle('What would you pay?');
     // A government whose tax_estimate feature is off has no page of its own: it says so and points to the governments that do.
     if (!has('tax_estimate')) {
