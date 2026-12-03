@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "csv/income_rules.schema.json",
   "title": "income_rules.csv",
-  "description": "Revenue lines that are not income: draws from savings, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.",
+  "description": "Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -31,11 +31,12 @@
     "class": {
       "type": "string",
       "x-type": "choice",
-      "description": "draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); income = a look-alike that is real income.",
+      "description": "draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); borrowing = money received by borrowing (bond and note proceeds, extended-term financing, leases, right-to-use agreements), which the form classes as an other financing source rather than revenue; income = a look-alike that is real income.",
       "enum": [
         "draw",
         "transfer",
         "charge",
+        "borrowing",
         "income"
       ],
       "examples": [

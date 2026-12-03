@@ -328,7 +328,7 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "categories": cats.items,
         # [account_code, account_name, fund, department, bureau, category]
         "accounts": [list(a) for a in accounts.items],
-        # Revenue accounts that are not income: {account index: draw | transfer | charge} (mapping/income_rules.csv).
+        # Revenue accounts that are not income: {account index: draw | transfer | charge | borrowing} (mapping/income_rules.csv).
         "not_income": income_rules.not_income(accounts.items, funds.items, cats.items, gov=gov),
         # Home Rule Charter § 8.08: each budget made under the charter tested against the 6% tax revenue limit
         # (scripts/tax_limit.py; content/rules/tax_limit.yaml, content/rules/tax_limit_lines.csv). Sums are calculated.

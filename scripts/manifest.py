@@ -202,6 +202,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         "funds": _funds(gov),
         # government.yaml display.fund_names, in its order: the funds whose shown name differs from the book's
         "fund_names": [[k, v] for k, v in gov["display"].get("fund_names", {}).items()],
+        # government.yaml display.income_group_by: "group" (the book's printed revenue groups) or "source"
+        # (mapping/income_sources.csv names). app.js re-groups income for other year pairs by the same rule.
+        "income_group_by": gov["display"].get("income_group_by", "group"),
         "data_path": gov["data_path"],
         "pdf_path": gov["pdf_path"],
         "files": list(files.get("eager", [])),

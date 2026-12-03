@@ -868,7 +868,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "categories": cats.items,
         # [account_code, account_name, fund, department, bureau, category]
         "accounts": [list(a) for a in accounts.items],
-        # Revenue accounts that are not income: {account index: draw | transfer | charge} (mapping/income_rules.csv).
+        # Revenue accounts that are not income: {account index: draw | transfer | charge | borrowing} (mapping/income_rules.csv).
         "not_income": income_rules.not_income(accounts.items, funds.items, cats.items, REVENUE, GOV),
         # Income sources (mapping/income_sources.csv); the County has no rows, so the panel uses the printed groups.
         "income_sources": income_sources.income_sources(accounts.items, funds.items, cats.items, GOV, REVENUE),

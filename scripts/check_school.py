@@ -497,7 +497,7 @@ def check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of) ->
                     if kind == "expense":
                         return True
                     c = classify(r["account_code"], r["fund"])
-                    return c not in ("draw", "transfer") and not (scope == "all" and c == "charge")
+                    return c not in ("draw", "transfer", "borrowing") and not (scope == "all" and c == "charge")
                 total = sum(e[0] for e in v.values() if counts(e[3]))
                 blk = comp["scopes"].get(scope, {}).get(kind, {}).get("total", {}).get(side)
                 ok = blk is not None and abs(blk["v"] - total) < 0.5

@@ -6,10 +6,13 @@ The budget books list some revenue lines that are not money coming in from the p
     transfer  money moved in from another of the government's own funds
     charge    a charge to another of the government's own funds for services (indirect costs,
               Treasury and IT allocations, vehicle upkeep)
+    borrowing money the government receives by borrowing: bond and note proceeds, extended-term financing,
+              leases and right-to-use agreements. Not revenue, and not something it can keep (the PDE chart of
+              accounts classes these as other financing sources, "separately from revenues")
     income    reviewed and counted as income: a line whose name looks like one of the above but is money from
               outside (a federal indirect-cost grant, the state's liquid fuels allocation)
 
-Income on the site leaves out draws and transfers everywhere. Charges stay in the income of the fund that
+Income on the site leaves out draws, borrowing and transfers everywhere. Charges stay in the income of the fund that
 receives them, labelled, and are left out of the All-funds total, where the paying fund's own income already
 counts the money. Spending is shown as printed. A rule matches the object code (City, 6 digits) or account
 (County, 4 digits) after the "-" in an account code, and optionally a fund name.
@@ -31,9 +34,9 @@ def path(gov=None) -> Path:
     """The government's mapping/income_rules.csv (governments/<id>/mapping/)."""
     import govconfig
     return govconfig.resolve_government(gov).mapping / "income_rules.csv"
-CLASSES = ("draw", "transfer", "charge", "income")
-# Names that suggest a draw, transfer or charge. "Real Estate Transfer" is a tax.
-WATCH = re.compile(r"(?<!estate )transfer|tsfr|fund balance|allocation|indirect|county cash|county share|reimb\.? .*fund", re.I)
+CLASSES = ("draw", "transfer", "charge", "borrowing", "income")
+# Names that suggest a draw, transfer, charge or borrowing. "Real Estate Transfer" is a tax.
+WATCH = re.compile(r"(?<!estate )transfer|tsfr|fund balance|allocation|indirect|county cash|county share|reimb\.? .*fund|extended term|sbita|right-to-use", re.I)
 # County revenue categories that are payments from other County funds.
 WATCH_COUNTY_CATEGORY = re.compile(r"^Charges (to )?County Agencies$", re.I)
 

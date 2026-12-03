@@ -1,4 +1,5 @@
 code,fund,class,lines,evidence
 9800,,transfer,Intrafund Transfers In,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: proceeds from another program within the same fund, reported as a transfer in, NOT as revenues."
 9350,,transfer,Enterprise Fund Transfers,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: fund transfers from an Enterprise Fund (9351 Food Service Fund)."
+9200,,borrowing,"Proceeds from Extended Term Financing, Leases, and Other Right-to-Use Arrangements","Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: 9200 is ""proceeds from extended term financing agreements, leases, and SBITAs"", and the 9000 group is ""classified separately from revenues"". Money the district borrows and must repay (the repayments are in function 5100), not revenue."
 7340,,income,State Property Tax Reduction Allocation,"Form p6, 7000 Revenue from State Sources. Chart of Accounts 2026-27: revenue from the Commonwealth designated for property tax reduction (Act 1 of 2006). Outside money; ""Allocation"" is only in the name."

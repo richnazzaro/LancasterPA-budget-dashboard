@@ -115,7 +115,7 @@ def compare(budget: dict, frm: Series, to: Series, ctx: dict, gov=None) -> dict:
         a = (t or f)[0]
         code, name, fund, _dept, bureau, cat = acc[a]
         unit = codes[code.split("-")[0]]
-        info = {"fund": fund, "cat": cat, "unit": unit, "dept": units[unit]["dept"], "rev": cat == rev_cat,
+        info = {"a": a, "fund": fund, "cat": cat, "unit": unit, "dept": units[unit]["dept"], "rev": cat == rev_cat,
                 "bureau": bureau, "draw": cat == rev_cat and classify(code, fund_names[fund]) == "draw",
                 "cls": classify(code, fund_names[fund]) if cat == rev_cat else "",
                 "f": f, "t": t, "delta": (t[1] if t else 0) - (f[1] if f else 0)}
@@ -137,7 +137,7 @@ def compare(budget: dict, frm: Series, to: Series, ctx: dict, gov=None) -> dict:
             ks = [e for e in inscope if e["rev"] == (kind == "revenue") and counts_as_income(e, scope)]
             if not ks:
                 continue
-            block = {"total": {"f": total_link(budget, ctx, scope, kind, frm.key, ks, "f"),
+            block: dict = {"total": {"f": total_link(budget, ctx, scope, kind, frm.key, ks, "f"),
                                "t": total_link(budget, ctx, scope, kind, to.key, ks, "t")}}
 
             def group(keyfn):
@@ -156,7 +156,22 @@ def compare(budget: dict, frm: Series, to: Series, ctx: dict, gov=None) -> dict:
             if kind == "expense":
                 block["by_cat"] = group(lambda e: e["cat"])
             else:
-                block["by_group"] = group(lambda e: e["bureau"])  # printed revenue group (budget.json `bureaus`)
+                # The printed revenue group (budget.json `bureaus`), or - where government.yaml display.income_group_by
+                # says so - the source name mapping/income_sources.csv gives the line. Source names are strings, so a
+                # line with no source falls back to its group's name; `by_group_of` tells the page which it is.
+                src = budget.get("income_sources") or {}
+                if (gov or {}).get("display", {}).get("income_group_by") == "source" and src.get("names"):
+                    names = src["names"]
+                    amap = {int(k): v for k, v in (src.get("a") or {}).items()}
+
+                    def source_of(e):
+                        n = amap.get(e["a"])
+                        return names[n] if n is not None else budget["bureaus"][e["bureau"]]
+
+                    block["by_group"] = group(source_of)
+                    block["by_group_of"] = "source"
+                else:
+                    block["by_group"] = group(lambda e: e["bureau"])
                 dl = [e for e in inscope if e["rev"] and e["draw"]]
                 if dl:
                     block["draw"] = {"f": link([e["f"] for e in dl]), "t": link([e["t"] for e in dl])}
@@ -178,7 +193,7 @@ def counts_as_income(e: dict, scope: str) -> bool:
     """An expense line, or a revenue line the site counts as income in this scope (see income_rules.py)."""
     if not e["rev"]:
         return True
-    return e["cls"] not in ("draw", "transfer") and not (scope == "all" and e["cls"] == "charge")
+    return e["cls"] not in ("draw", "transfer", "borrowing") and not (scope == "all" and e["cls"] == "charge")
 
 
 def total_link(budget, ctx, scope, kind, key, entries, side):

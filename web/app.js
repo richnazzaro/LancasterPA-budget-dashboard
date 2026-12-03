@@ -266,12 +266,13 @@
   }
   const isRevenue = (r) => D.categories[r.cat] === 'Revenue';
   /* Income is money coming in: taxes, fees, grants, interest. The books also list as revenue money drawn from savings
-     ("draw") and money moved in from the government's own funds ("transfer"); neither is income anywhere on the site.
-     Charges to its own funds for services ("charge": indirect costs, Treasury and IT allocations) are income of the fund
-     that receives them, labelled, but not of All funds, where the paying fund's income already counts that money.
+     ("draw"), money moved in from the government's own funds ("transfer") and money borrowed ("borrowing": bond and note
+     proceeds, leases, extended-term financing); none is income anywhere on the site. Charges to its own funds for services
+     ("charge": indirect costs, Treasury and IT allocations) are income of the fund that receives them, labelled, but not
+     of All funds, where the paying fund's income already counts that money.
      budget.json `not_income`, from data/income_rules.csv. Spending is every expense line, as printed. */
   const nonIncome = (ai) => (D.not_income && D.not_income[ai]) || '';
-  const incomeAcct = (ai, allFunds = false) => { const c = nonIncome(ai); return c !== 'draw' && c !== 'transfer' && !(allFunds && c === 'charge'); };
+  const incomeAcct = (ai, allFunds = false) => { const c = nonIncome(ai); return c !== 'draw' && c !== 'transfer' && c !== 'borrowing' && !(allFunds && c === 'charge'); };
   const isIncome = (r, allFunds = false) => isRevenue(r) && incomeAcct(r.ai, allFunds);
   const ofKind = (r, kind, allFunds = false) => (kind === 'revenue' ? isIncome(r, allFunds) : !isRevenue(r));
   const acctKindOk = (ai, kind, allFunds = false) => (D.categories[D.accounts[ai][5]] === 'Revenue' ? kind === 'revenue' && incomeAcct(ai, allFunds) : kind === 'expense');
@@ -1497,6 +1498,43 @@
   // What covers the gap: the year's budget resolution, shown on the General Fund Balance page (null when none is printed).
   const countyGapCover = (k) => { const rb = D.reserve && cbFind(parseKey(k).y, 'budget'); return rb && cbLine(rb, 'ending') ? rb : null; };
   const countyGapLink = (k) => { const rb = countyGapCover(k); return rb ? ` <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name, y: rb.year }))}">See the ${esc(D.reserve.name)}</a>.` : ''; };
+  /* A form that prints "other financing sources" beside its revenues (the PDE-2028 form): the site's income leaves out
+     borrowing and transfers, so the gap between income and spending is filled by lines the form keeps out of revenue.
+     Sum those lines for one figure. Null for a budget-book government, and for a year whose income covers spending. */
+  function formFinancing(k) {
+    if (!singleBudget() || !D.not_income) return null;
+    const gf = D.funds.indexOf(primFund()), cls = { borrowing: 0, transfer: 0 };
+    let inc = 0, out = 0;
+    for (const r of rows(k)) {
+      if (gf >= 0 && r.fund !== gf) continue;
+      if (!isRevenue(r)) out += r.v;
+      else {
+        const c = nonIncome(r.ai);
+        if (!c) inc += r.v;
+        else if (c in cls) cls[c] += r.v;
+      }
+    }
+    const gap = out - inc, other = cls.borrowing + cls.transfer;
+    return gap > 0.5 && other > 0.5 ? { gap, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, other } : null;
+  }
+  /* The sentence that names what fills the gap, and what the budget does to the balance: "It takes in $282.2M, $18.7M
+     less than it spends; the budget form fills that with $3.0M borrowed and $16.3M transferred in from the District's own
+     funds, which this site does not count as income. The budget adds $0.6M to the Fund Balance, which ends the year at
+     −$7.8M." Nothing for a government without such lines. */
+  function financingSentence(k) {
+    const p = formFinancing(k);
+    if (!p) return '';
+    const bits = [];
+    if (p.borrowing > 0.5) bits.push(`${mny(p.borrowing)} borrowed`);
+    if (p.transfer > 0.5) bits.push(`${mny(p.transfer)} transferred in from ${esc(V('self_possessive'))} own funds`);
+    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends; the ${esc(bookWord())} fills that with ${andList(bits)}, which this site does not count as income.`;
+    const rb = D.reserve && cbFind(parseKey(k).y, 'budget'), beg = rb && cbLine(rb, 'beginning'), end = rb && cbLine(rb, 'ending');
+    if (beg && end) {
+      const ch = end.v - beg.v;
+      s += ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${esc(D.reserve.name)}, which ends the year at ${balAmt(end.v, rb.doc, end.p)}.`;
+    }
+    return s;
+  }
   // ", spending $9.0M more than it expects to collect, covered from the General Fund's balance". The arithmetic, the
   // resolution and the audited balance are on the General Fund Balance page, which the deck links to.
   const countyGap = (k) => { const g = countyGapParts(k); return g ? `, spending ${mny(g.gap)} more than it expects to collect${countyGapCover(k) ? `, covered from the ${pfName()}'s balance` : ''}` : ''; };
@@ -1700,14 +1738,19 @@
     const gap = out.v - inc.v;
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = drawOverride !== undefined ? drawOverride : (gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null);
-    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || (draw ? 'paid from savings' : 'not covered by income')}`;
+    // A form whose gap is filled by other financing sources (borrowing, transfers in) says so, rather than leaving the
+    // reader with "not covered by income" when the form does cover it - just not with income.
+    const fin = gap > 0 && !draw ? formFinancing(k) : null;
+    const finHow = fin ? [fin.borrowing > 0.5 ? `${money(fin.borrowing)} borrowed` : '', fin.transfer > 0.5 ? `${money(fin.transfer)} transferred in` : ''].filter(Boolean).join(' and ') : '';
+    const gapWhy = draw ? 'paid from savings' : finHow ? `not covered by income — ${finHow}` : 'not covered by income';
+    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : 'not covered by income'}.`}</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? 'paid from savings, not income' : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
           <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? 'paid from savings' : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${gapWhy}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
@@ -2462,10 +2505,13 @@
     const allFunds = !S.f;
     // The kind's sentence describes grouping by the printed revenue groups, which is what an unmapped government shows
     // (`income_sources` empty); a government that names its sources gets the account-number sentence, as the City does.
-    const srcDefault = "Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row.";
+    const srcDefault = `Sources follow the ${bookWord()}s' account numbers: taxes are shown one by one, and other lines are grouped as the newest ${bookWord()} that prints them does, so a group renamed over the years stays one row.`;
     const srcNote = D.income_sources && D.income_sources.names && D.income_sources.names.length ? srcDefault : SENT('income_sources_note', srcDefault);
+    // Borrowing is only named where the government has it: a book that lists money it borrowed (the school form's
+    // other financing sources) says so, and every one of them leaves it out of income.
+    const borrowed = Object.values(D.not_income || {}).some((c) => c === 'borrowing');
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from savings and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
+      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from savings${borrowed ? ', borrowing' : ''} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
       ${multi ? '<p class="hint li-hint">Select a source\'s name to see it year by year.</p>' : ''}
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
@@ -2913,8 +2959,8 @@
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
     const UW = V('unit', 'unit').toLowerCase();
     // A one-level government (County) has no bureau list at all: its departments are the report's own, so the header
-    // says nothing about units rather than "No bureaus".
-    const count = O.flat ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
+    // says nothing about units rather than "No bureaus". A department of income lines has no children either.
+    const count = O.flat || dept.income ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
       : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
@@ -3163,7 +3209,13 @@
         block.by_unit = group((e) => e.unit);
         if (kind === 'expense') block.by_cat = group((e) => e.cat);
         else {
-          block.by_group = group((e) => e.bureau); // the printed revenue group (budget.json `bureaus`)
+          // The book's printed revenue group (budget.json `bureaus`), or the income source when the government's
+          // government.yaml sets display.income_group_by: source (CFG.income_group_by). Source names are strings;
+          // `by_group_of` says which the rows are.
+          if (CFG.income_group_by === 'source' && D.income_sources && (D.income_sources.names || []).length) {
+            block.by_group = group((e) => sourceOf({ ai: e.a, bureau: e.bureau }));
+            block.by_group_of = 'source';
+          } else block.by_group = group((e) => e.bureau);
           const dl = inscope.filter((e) => e.rev && e.draw);
           if (dl.length) block.draw = { f: cmpLink(dl.map((e) => e.f)), t: cmpLink(dl.map((e) => e.t)) };
         }
@@ -3268,8 +3320,11 @@
     } else {
       // No reserve-draw figure to read: where the year's resolution states the balance it spends down (the
       // County), say the same thing from the resolution, so a rise never ends without naming what pays for it.
+      // A form that prints other financing sources beside its revenues (the School District) says what fills the
+      // gap there: borrowing and transfers in, which the site does not count as income.
       const g = countyGapParts(c.to);
       if (g && countyGapCover(c.to)) s += ` It\'s paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
+      else s += financingSentence(c.to);
     }
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
     // the middle of the accounting. One sentence, from the same rows the tax tiles read.
@@ -3645,7 +3700,7 @@
         <ul class="wc-facts">${(() => { const { f, t } = grp('revenue', null), notes = new Map(); return `<li>Income: ${f ? fig(f, { notes, what: wcWhat('revenue') }) : money(0)} → ${t ? fig(t, { notes, what: wcWhat('revenue') }) : money(0)}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}${gapNotes(notes)}</li>`; })()}
 </ul>
         ${spikeWCNote(c, 'revenue')}
-        ${divBars(rv.by_group.map(([g]) => ({ label: plainName(D.bureaus[g]), ...grp('revenue', (r) => r.bureau === g) })), c, 'wc-inc-b', { title: 'Income source' })}
+        ${divBars(rv.by_group.map(([g]) => ({ label: rv.by_group_of === 'source' ? g : plainName(D.bureaus[g]), ...grp('revenue', rv.by_group_of === 'source' ? (r) => sourceOf(r) === g : (r) => r.bureau === g) })), c, 'wc-inc-b', { title: 'Income source' })}
         ${lineTableHTML(c, rv.up, { caption: 'Largest increases' })}${lineTableHTML(c, rv.down, { caption: 'Largest decreases' })}
         ${rv.new.n || rv.removed.n ? `<p class="wc-facts-line">${rv.new.n} new income line${rv.new.n === 1 ? '' : 's'} (${mny(rv.new.v)}) · ${rv.removed.n} removed (${mny(rv.removed.v)})</p>
         ${rv.new.n ? `<details class="values"><summary>New income lines</summary>${lineTableHTML(c, rv.new.i)}</details>` : ''}${rv.removed.n ? `<details class="values"><summary>Removed income lines</summary>${lineTableHTML(c, rv.removed.i)}</details>` : ''}` : ''}</section>`;

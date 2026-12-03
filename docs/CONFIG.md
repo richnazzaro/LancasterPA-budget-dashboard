@@ -126,6 +126,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.primary_fund` | text | yes | The fund the site opens on (the government's main tax-funded fund). | `General Fund` |
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
+| `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -495,7 +496,7 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 
 ### income_rules.csv
 
-Revenue lines that are not income: draws from savings, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
+Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
 
 Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/lancaster-sd/mapping/income_rules.csv`.
 
@@ -503,7 +504,7 @@ Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/la
 |---|---|---|---|---|
 | `code` | code | yes | The revenue line's object (account) code. | `499000` |
 | `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund that prints the code. |  |
-| `class` | choice: `draw`, `transfer`, `charge`, `income` | yes | draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); income = a look-alike that is real income. | `draw` |
+| `class` | choice: `draw`, `transfer`, `charge`, `borrowing`, `income` | yes | draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); borrowing = money received by borrowing (bond and note proceeds, extended-term financing, leases, right-to-use agreements), which the form classes as an other financing source rather than revenue; income = a look-alike that is real income. | `draw` |
 | `lines` | text | yes | The line's printed name(s), for people reading the file. | `Fund Balance Reserve` |
 | `evidence` | text | yes | Why: the book's own words or page that shows what the line is. | `Money taken from the fund's own savings to balance the budget, not ...` |
 

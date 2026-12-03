@@ -500,6 +500,7 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 | `class` | Means | Effect on the site |
 |---|---|---|
 | `transfer` | Money moved in from another of the district's own funds, or between programs inside the same fund | Left out of income everywhere |
+| `borrowing` | Money the district receives by borrowing: bond and note proceeds, extended-term financing, leases, right-to-use agreements | Left out of income. The form itself classes these as other financing sources, "separately from revenues"; the site says how much borrowed money fills the gap between income and spending |
 | `charge` | A charge one of the district's funds pays another for services | Kept in the receiving fund's income, labelled, left out of the All funds total |
 | `draw` | Money taken from savings (fund balance) to balance the budget | Left out of income. The state form has no such revenue line (its savings are on the Fund Balance Summary page), so you shouldn't need it |
 | `income` | The name looks like one of the above, but it really is outside money | Counted as income. The row records that you checked it, so the check stops flagging it |
@@ -510,7 +511,7 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 |---|---|---|
 | `code` | The four-digit code, exactly as in `income.csv` | `9800` |
 | `fund` | Leave empty. The form has only the General Fund | |
-| `class` | One of the four above | `transfer` |
+| `class` | One of the five above | `transfer` |
 | `lines` | The line's name as printed | `Intrafund Transfers In` |
 | `evidence` | Why, with the form page and the Chart of Accounts' own words. Put it in double quotes if it contains a comma | see below |
 
@@ -519,14 +520,15 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 1. **9800 Intrafund Transfers In ($16,000,000, p7) → `transfer`.** The Chart of Accounts says: "Proceeds received from one program or activity from another program or activity within the same fund ... reported here as a transfer in, NOT as revenues". It is the district's own money moving inside the General Fund.
 2. **9350 Enterprise Fund Transfers ($250,000, p7) → `transfer`.** "Fund transfers from an Enterprise Fund" (sub-code 9351 is the Food Service Fund). It is money from another of the district's own funds.
 3. **7340 State Property Tax Reduction Allocation ($8,723,338, p6) → `income`.** The word "Allocation" makes the check flag it, but it is real state money: "Revenue received from the Commonwealth of PA designated for school district property tax reduction" (Act 1 of 2006). The row marks it as checked.
-4. **9200 Proceeds from Extended Term Financing ($3,000,000, p7) → your decision.** This is borrowed money (loans and leases). It isn't a transfer, and it isn't taxes, grants or fees either. None of the four classes says "borrowed". Either write no row, so it is counted as income for now, or ask for a `borrowing` class to be added to the engine first. Record the choice in [section 4](#4-decisions-you-make-in-the-pilot) either way.
+4. **9200 Proceeds from Extended Term Financing ($3,000,000, p7) → `borrowing`.** This is borrowed money (loans and leases). The Chart of Accounts defines 9200 as "proceeds from extended term financing agreements, leases, and SBITAs" and says the whole 9000 group is "classified separately from revenues", so it is not income. The site leaves it out and names it when it explains what fills the gap between income and spending.
 
-The finished file for those decisions (9200 left out until you decide):
+The finished file:
 
 ```
 code,fund,class,lines,evidence
 9800,,transfer,Intrafund Transfers In,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: proceeds from another program within the same fund, reported as a transfer in, NOT as revenues."
 9350,,transfer,Enterprise Fund Transfers,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: fund transfers from an Enterprise Fund (9351 Food Service Fund)."
+9200,,borrowing,"Proceeds from Extended Term Financing, Leases, and Other Right-to-Use Arrangements","Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: 9200 is ""proceeds from extended term financing agreements, leases, and SBITAs"", and the 9000 group is ""classified separately from revenues"". Money the district borrows and must repay (the repayments are in function 5100), not revenue."
 7340,,income,State Property Tax Reduction Allocation,"Form p6, 7000 Revenue from State Sources. Chart of Accounts 2026-27: revenue from the Commonwealth designated for property tax reduction (Act 1 of 2006). Outside money; ""Allocation"" is only in the name."
 ```
 
@@ -534,7 +536,7 @@ Other lines you may meet in another district's or year's form:
 
 | Code and name | Usual decision | Why |
 |---|---|---|
-| 9100 Sale of Bonds / Notes | your decision, as for 9200 | borrowed money |
+| 9100 Sale of Bonds / Notes | `borrowing` | borrowed money |
 | 9300 Interfund Transfers In (and other 93xx) | `transfer` | from another of the district's funds |
 | 9400 Sale of or Compensation for Loss of Fixed Assets | no row (income) | money from outside, for property sold or insured losses |
 | 9900 Other Financing Sources Not Listed Elsewhere | look it up in the district's own budget book; usually no row | the form gives no detail |
@@ -568,7 +570,7 @@ The site's Income Sources panel shows income by source (each tax, the big state 
 | `source` | The name the site shows | `Real estate tax` |
 | `evidence` | The line's printed name and page, and why it belongs to this source | `Line "Current Real Estate Taxes" in 6000 Revenue from Local Sources (form p6).` |
 
-Lancaster's file has all 38 revenue lines in 20 sources. The names group only what the form itself puts together, and each row's evidence quotes the printed line: real estate tax takes `6111`, `6112` (new construction billed during the year) and `6400` (the same tax collected late); `6140` and `6150` are the Act 511 taxes; `7311`/`7312` are pupil transportation; `7810`/`7820` are the state's share of Social Security and pensions; Title II–IV, the vocational grant, other restricted grants and the bond interest subsidy are "Other federal grants"; the small state lines (orphans, vocational, migratory, building reimbursement, health services, Safe Schools) are "Other state aid". `9200` is named "Borrowed money": it is loans and leases, counted as income only because the engine has no borrowing class yet (see [section 4](#4-decisions-you-make-in-the-pilot)).
+Lancaster's file names its 37 income lines in 19 sources; the 38th, `9200`, is borrowed money and has a rule in `income_rules.csv` instead. The names group only what the form itself puts together, and each row's evidence quotes the printed line: real estate tax takes `6111`, `6112` (new construction billed during the year) and `6400` (the same tax collected late); `6140` and `6150` are the Act 511 taxes; `7311`/`7312` are pupil transportation; `7810`/`7820` are the state's share of Social Security and pensions; Title II–IV, the vocational grant, other restricted grants and the bond interest subsidy are "Other federal grants"; the small state lines (orphans, vocational, migratory, building reimbursement, health services, Safe Schools) are "Other state aid". `9200` has no row: `income_rules.csv` classes it `borrowing`, so it never reaches the panel, and the pages name it where they explain the gap between income and spending.
 
 The panel's note follows the file: a district that names no sources shows the kind file's sentence about the printed revenue groups; one that names them (as Lancaster now does) shows the City's sentence about following the account numbers.
 
@@ -682,22 +684,22 @@ python scripts/check_dataset.py --gov lancaster-sd
 
 ```
 Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
-  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
-  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  2026|budget   147 lines  revenue    282,998,632  income    278,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    282,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
   printed totals: 112, flagged 0
   not in mapping/units.csv (each its own department): 4
   2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 61,301 bytes
+  budget.json: 61,293 bytes
   conflicts.json: 3 bytes
-  changes.json: 10,442 bytes
-Manifest: web/data/manifest.json (76,338 bytes)
+  changes.json: 12,768 bytes
+Manifest: web/data/manifest.json (76,400 bytes)
 Pages: 107 address pages + web/404.html under web/ (scripts/build_pages.py)
 ```
 
-Read it as: in 2026-27 the form prints $301,400,000 of revenue (p5), of which $285,150,000 is income: the $16,000,000 of 9800 Intrafund Transfers In and the $250,000 of 9350 Enterprise Fund Transfers are left out by `income_rules.csv`. Spending is $300,800,000 (p13). All 112 printed totals match their lines. Spending is grouped by the state's own thousands groups (Instruction, Support Services, Noninstructional Services, Debt & Other Financing), and each group's total is the Total the form prints for it (p15–17), not this site's sum; the 18 functions sit under those four areas. The 2025-26 form expects to end the year (June 30, 2026) with $6,738,584; the 2026-27 form starts from −$8,407,459 for the same day. Both are shown, with the difference.
+Read it as: in 2026-27 the form prints $301,400,000 of revenue and other financing sources (p5-7), of which $282,150,000 is income: borrowing is not counted (`9200`, $3,000,000) and neither are the $16,000,000 of 9800 Intrafund Transfers In and the $250,000 of 9350 Enterprise Fund Transfers, by `income_rules.csv`. Spending is $300,800,000 (p13). All 112 printed totals match their lines. Spending is grouped by the state's own thousands groups (Instruction, Support Services, Noninstructional Services, Debt & Other Financing), and each group's total is the Total the form prints for it (p15–17), not this site's sum; the 18 functions sit under those four areas. The 2025-26 form expects to end the year (June 30, 2026) with $6,738,584; the 2026-27 form starts from −$8,407,459 for the same day. Both are shown, with the difference.
 
 The check, shortened (it prints about 50 lines):
 
@@ -710,7 +712,7 @@ ok   112 printed totals of 112 re-read with page and document, sums re-added; 0 
 ok   2026-27 gfb lancaster sd.pdf: beginning -8,407,459 + revenues 301,400,000 - expenditures 300,800,000 = -7,807,459; printed ending -7,807,459
 ok   2026-06-30: 2026 form ending 6,738,584 and 2027 form beginning -8,407,459 shown side by side (difference -15,146,043, two estimates, not chained)
 ok   128 changed lines (expected 128), values, documents and pages
-ok   all            revenue  2027|budget  changes.json    285,150,000  CSV    285,150,000
+ok   all            revenue  2027|budget  changes.json    282,150,000  CSV    282,150,000
 ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look-alikes
 
 0 series mismatches
@@ -745,18 +747,18 @@ For Lancaster, with `  - lancaster-sd` added after `lancaster-county`, `build_da
 ```
 == lancaster-sd
 Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
-  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
-  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  2026|budget   147 lines  revenue    282,998,632  income    278,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    282,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
   printed totals: 112, flagged 0
   not in mapping/units.csv (each its own department): 4
   2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 61,301 bytes
+  budget.json: 61,293 bytes
   conflicts.json: 3 bytes
-  changes.json: 10,442 bytes
-Manifest: web/data/manifest.json (80,299 bytes)
+  changes.json: 12,768 bytes
+Manifest: web/data/manifest.json (84,476 bytes)
 Pages: 138 address pages + web/404.html under web/ (scripts/build_pages.py)
 ```
 
@@ -780,7 +782,7 @@ What you should see at `http://localhost:8765/school/`:
 
 - the switch at the top of the left rail has a third tab with your `text.switch_label`, and every page of the district is under `/school/…`;
 - every year as a school year: **2026–27 Budget**, "What changed in 2026–27", "2025–26 Budget" in Compare with, 2025–26 and 2026–27 on the Totals by Year chart;
-- Spending $300,800,000 as printed, and Income $285,150,000 marked *calculated* (it leaves out the two transfers); the spending list is the state's four areas — Instruction, Support Services, Noninstructional Services and Debt & Other Financing — with the 18 functions under them ("Spending by Function" on each area's page), the income list the four revenue groups, and a revenue group's own page (`/school/department/6000-revenue-from-local-sources/`) opens on Income;
+- Spending $300,800,000 as printed, and Income $282,150,000 marked *calculated* (it leaves out the borrowed $3.0M and the two transfers); the spending list is the state's four areas — Instruction, Support Services, Noninstructional Services and Debt & Other Financing — with the 18 functions under them ("Spending by Function" on each area's page); the income list names 19 sources, and the four revenue groups' own pages (Local revenue, State revenue, Federal revenue, Other financing) open on Income;
 - **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
 - no Staff section, no "Your taxes" link, no budget calendar link, and no Figure words on Funds and terms until the district has `content/terms.yaml`;
 - About shows the sections your `content/about.yaml` lists.
@@ -802,8 +804,8 @@ Not before: once it is listed, every `--all` build and check, and the publish wo
 
 Write each decision down (here, in the pilot notes, or in the file's `notes`/`evidence` column) with its source.
 
-- **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
-- **The income sources** (step 9c): the names the Income Sources panel shows, and how borrowed money is treated. Example (2026-12-02): all 38 revenue lines named in 20 sources, grouped only where the form itself groups them; `9200` shown as "Borrowed money" and counted as income until the engine has a borrowing class; the four revenue groups named Local revenue, State revenue, Federal revenue and Other financing in `units.csv`.
+- **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income, and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 is `borrowing` since 2026-12-02, so income is the form's revenue groups without it."
+- **The income sources** (step 9c): the names the income panel shows, how the What changed page groups income, and what borrowed money is called. Example (2026-12-02): 37 income lines in 19 sources, grouped only where the form itself groups them; `9200` a `borrowing` rule (not income), named in the deck's gap sentence; `display.income_group_by: source`, so What changed lists those sources instead of the form's bare 6000s groups; the four revenue groups named Local revenue, State revenue, Federal revenue and Other financing in `units.csv`.
 - **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page. The rates themselves are typed in by hand until the form's pages 8–12 are read: [Step 10](#step-10-tax-rates-add-them-by-hand).
 - **The switch label** (`text.switch_label` in `government.yaml`): the short word on the City / County / School switch. The others are `City` and `County`, so `School` reads naturally; an abbreviation such as `SDoL` is shorter but readers may not know it.
 - **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `department` Area and `department_plural` Areas (the state form's 1000s group), `unit` Function and `unit_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary". A district that lists no `units.csv` rows shows the functions themselves at the department level, so it would want `department: Function` and `unit: Program` back.

@@ -36,4 +36,3 @@ code,fund,source,evidence
 8732,,Other federal grants,"Form p7: ""ARRA - Qualified School Construction Bonds (QSCB)"" — the federal government's share of the interest on the district's construction bonds."
 8810,,Medicaid reimbursements,"Form p6: ""School-Based Access Medicaid Reimbursement Program (SBAP) Reimbursements (Access)"" — federal Medicaid money for services billed through the state."
 8820,,Medicaid reimbursements,"Form p6: ""Medical Assistance Reimbursement for Administrative Claiming (Quarterly) Program"" — federal Medicaid money for the cost of claiming it."
-9200,,Borrowed money,"Form p7, 9000 Other Financing Sources: ""Proceeds from Extended Term Financing, Leases, and Other Right-to-Use Arrangements"" — money the district borrows (loans, leases, right-to-use), not revenue. Counted as income today because the engine has no borrowing class (SCHOOL_DISTRICT.md §4)."

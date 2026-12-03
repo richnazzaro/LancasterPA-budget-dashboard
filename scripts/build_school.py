@@ -456,7 +456,8 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         cid = f"{to_key}~{from_key}"
         ctx = {"id": cid, "from_label": label(newest - 1), "to_label": label(newest)}
         view_budget = {"accounts": accounts.items, "categories": cats.items, "funds": funds.items, "org": org,
-                       "printed": printed}
+                       "printed": printed, "bureaus": bureaus.items,
+                       "income_sources": income_sources.income_sources(accounts.items, funds.items, cats.items, gov, REVENUE)}
         comp = {"to": to_key, "from": from_key, "same_kind": True}
         comp |= compare(view_budget, Lines(from_key, views[from_key]), Lines(to_key, views[to_key]), ctx, gov)
         comp["merges"] = []
@@ -482,7 +483,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "categories": cats.items,
         # [account_code, account_name, fund, department, bureau, category]
         "accounts": [list(a) for a in accounts.items],
-        # Revenue accounts that are not income: {account index: draw | transfer | charge} (mapping/income_rules.csv).
+        # Revenue accounts that are not income: {account index: draw | transfer | charge | borrowing} (mapping/income_rules.csv).
         "not_income": income_rules.not_income(accounts.items, funds.items, cats.items, REVENUE, gov),
         "income_sources": income_sources.income_sources(accounts.items, funds.items, cats.items, gov, REVENUE),
         "series": dict(sorted(series.items())),
