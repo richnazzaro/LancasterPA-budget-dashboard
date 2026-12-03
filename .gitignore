@@ -16,4 +16,5 @@ governments/*/review/*/words.tsv
 web/data/
 web/city/
 web/county/
+web/school/
 web/404.html
