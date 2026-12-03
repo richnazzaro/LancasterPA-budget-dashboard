@@ -797,19 +797,41 @@ a.src { white-space: nowrap; }
   .site-footer { grid-column: 2; grid-row: 2; margin-top: 0; }
 }
 
-/* What changed: one ruled ledger, led by the spending change. The first figure spans the row at display size;
-   the rest sit under it as a row of ruled columns, so no four figures compete for equal weight. */
-.wc-tile:first-child { grid-column: 1 / -1; padding-right: 0; }
-.wc-tile:first-child .wc-tile-v { font-size: 52px; line-height: 54px; }
-.wc-tile:first-child .wc-tile-v .pct { font-size: 20px; }
+/* What changed: one ruled ledger, led by the spending change. The largest increase and the largest cut are one pair
+   (`.wc-pair`), side by side at every width so the reader compares them directly (owner, 2026-12-03); the rest follow
+   as a row of ruled columns. Tiles that are not a pair (the Reserve Fund's balance change) still lead with the first
+   figure at display size, so no four figures compete for equal weight. */
+.wc-tiles > .wc-tile:first-child { grid-column: 1 / -1; padding-right: 0; }
+.wc-tiles > .wc-tile:first-child .wc-tile-v { font-size: 52px; line-height: 54px; }
+.wc-tiles > .wc-tile:first-child .wc-tile-v .pct { font-size: 20px; }
 .wc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.wc-tile:nth-child(2) { padding-left: 0; border-left: 0; }
+.wc-tiles > .wc-tile:nth-child(2) { padding-left: 0; border-left: 0; }
+/* The pair: one full-width row of two equal columns. Each member keeps the tile's own type; the row carries the rule
+   under it, and the hairline between the two is the only divider. They never take the first tile's display size.
+   A shared three-row grid (heading, figure, note) keeps the two figures on the same line even when one heading wraps
+   to two lines — the narrow home panel is where that happens. */
+.wc-pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; border-bottom: 1px solid var(--border); }
+@supports (grid-template-rows: subgrid) {
+  .wc-pair > .wc-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+}
+.wc-pair > .wc-tile { border-bottom: 0; }
+.wc-pair > .wc-tile + .wc-tile { border-left: 1px solid var(--border); padding-left: 20px; }
+/* Two tiles after the pair fill their row (the County: tax change and fund balance); three keep the three-column
+   ledger (the City); one fills the width on its own (the School District: the tax change), so no empty column is left
+   under the pair. The home panel keeps its single column: there the pair is the only row. */
+:not(.wc-home) > .wc-tiles:has(> .wc-pair:first-child):has(> .wc-tile:nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:not(.wc-home) > .wc-tiles:has(> .wc-pair:first-child):has(> .wc-tile:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
 .wc-home .wc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-.wc-home .wc-tile:first-child .wc-tile-v { font-size: 40px; line-height: 44px; }
+.wc-home .wc-tiles > .wc-tile:first-child .wc-tile-v { font-size: 40px; line-height: 44px; }
 @media (max-width: 767px) {
   .wc-tiles, .wc-home .wc-tiles { grid-template-columns: minmax(0, 1fr); }
-  .wc-tile + .wc-tile { padding-left: 0; border-left: 0; }
-  .wc-tile:first-child .wc-tile-v, .wc-home .wc-tile:first-child .wc-tile-v { font-size: 36px; line-height: 40px; }
+  .wc-tiles > .wc-tile + .wc-tile { padding-left: 0; border-left: 0; }
+  .wc-tiles > .wc-tile:first-child .wc-tile-v, .wc-home .wc-tiles > .wc-tile:first-child .wc-tile-v { font-size: 36px; line-height: 40px; }
+  /* The pair keeps both columns on a phone; the amounts step down so the two fit side by side. */
+  .wc-pair > .wc-tile { padding: 14px 12px; }
+  .wc-pair > .wc-tile:first-child { padding-left: 0; }
+  .wc-pair > .wc-tile + .wc-tile { padding-left: 12px; }
+  .wc-pair .wc-tile-v { font-size: 22px; line-height: 26px; }
 }
 
 /* ---------------------------------------------------------------------------------------------------------
@@ -857,8 +879,8 @@ a.src { white-space: nowrap; }
 }
 
 .wc-home .wc-tiles { grid-template-columns: minmax(0, 1fr); }
-.wc-home .wc-tile + .wc-tile, .wc-home .wc-tile:nth-child(2) { padding-left: 0; border-left: 0; }
-.wc-home .wc-tile:first-child { grid-column: auto; }
+.wc-home .wc-tiles > .wc-tile + .wc-tile, .wc-home .wc-tiles > .wc-tile:nth-child(2) { padding-left: 0; border-left: 0; }
+.wc-home .wc-tiles > .wc-tile:first-child { grid-column: auto; }
 
 @media (max-width: 767px) {
   /* Names inside tables link with a 44px target (the padding is cancelled by the negative margin, so rows keep their height). */

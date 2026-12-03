@@ -1081,7 +1081,21 @@
     const list = items.filter(Boolean);
     return list.length ? `<ul class="wc-sum">${list.join('')}</ul>` : '';
   };
-  const tileListHTML = (tiles) => `<ul class="wc-tiles">${tiles.map(([h, big, sub]) => `<li class="wc-tile"><h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p></li>`).join('')}</ul>`;
+  /* The tiles, as one ruled ledger. A tile flagged `pair` (the largest increase and the largest cut) is drawn in a
+     `.wc-pair` row: the two sit side by side at every width, in every layout, so the reader compares them directly.
+     One flagged on its own is an ordinary tile. */
+  const tileInner = ([h, big, sub]) => `<h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p>`;
+  const tileHTML = (t) => `<li class="wc-tile">${tileInner(t)}</li>`;
+  const tileListHTML = (tiles) => {
+    const out = [];
+    for (let i = 0; i < tiles.length; i++) {
+      if (tiles[i][3] === 'pair' && tiles[i + 1]?.[3] === 'pair') {
+        out.push(`<li class="wc-pair"><div class="wc-tile">${tileInner(tiles[i])}</div><div class="wc-tile">${tileInner(tiles[i + 1])}</div></li>`);
+        i++;
+      } else out.push(tileHTML(tiles[i]));
+    }
+    return `<ul class="wc-tiles">${out.join('')}</ul>`;
+  };
   function taxChangeTile(k) {
     if (S.f && S.f !== DEFAULT_FUND) return null;
     const n = taxNoteFor();
@@ -1129,7 +1143,7 @@
       const href = O.codes[d.code] != null ? unitHash(O.codes[d.code]) : null;
       const name = href ? `<a href="${esc(href)}">${esc(d.label)}</a>` : esc(d.label);
       out.push([label, deltaHTML(d.to - d.from, d.from, mny),
-        `${name} · ${yl(t.P.year_before)} ${cell(d.from, d.page)} → ${yl(t.P.year)} ${cell(d.to, d.page)}`]);
+        `${name} · ${yl(t.P.year_before)} ${cell(d.from, d.page)} → ${yl(t.P.year)} ${cell(d.to, d.page)}`, 'pair']);
     }
     const tax = taxChangeTile(k);
     if (tax) out.push(tax);
@@ -3600,9 +3614,9 @@
     const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
     if (ex && S.k !== 'revenue') {
       const up = largestDeptTile(c, sc, 'up');
-      if (up) tiles.push(up);
+      if (up) tiles.push([...up, 'pair']);
       const down = largestDeptTile(c, sc, 'down');
-      if (down) tiles.push(down);
+      if (down) tiles.push([...down, 'pair']);
     }
     const ttl = taxChangeTile(c.to);
     if (ttl) tiles.push(ttl);
