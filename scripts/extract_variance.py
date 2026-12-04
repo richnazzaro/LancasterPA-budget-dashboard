@@ -401,7 +401,9 @@ def run_against_resolution(rows, checks, gov, year1):
         return False
     primary = gov.primary_fund
     printed = {(r["column"], r["role"]): r for r in resolution if r["column"]}
-    mine = [r for r in rows if r["level"] == "total" and r["budget_year"] == year1]
+    # a fund's Grand Total prints once per report block (department and object), so count it once per fund and side
+    mine = list({(r["fund"], r["side"]): r for r in rows
+                 if r["level"] == "total" and r["budget_year"] == year1}.values())
 
     def total_of(funds, side):
         return sum(r["amount_2027"] or 0 for r in mine if r["fund"] in funds and r["side"] == side)
@@ -437,7 +439,6 @@ def main(argv=None, gov=None):
     for cfg in cfgs:
         year = cfg["budget_year"]
         rows, checks, restatements = run(cfg, known, gov)
-        run_against_resolution(rows, checks, gov, year)
         all_rows += rows
         all_checks += checks
         all_restatements += restatements
@@ -453,6 +454,16 @@ def main(argv=None, gov=None):
             print(f"  {'KNOWN' if c['known_issue'] else 'FAIL '} {c['check']}: {c['label']} [{c['column']}] "
                   f"printed {c['printed']:,} computed {c['computed']:,} diff {c['diff']:+,} "
                   f"({c['source_doc']} p{c['source_page']})")
+    # The budget-year totals against the resolution: once per year, over every report book of the family
+    for year in sorted({cfg["budget_year"] for cfg in cfgs}):
+        res_checks = []
+        run_against_resolution(all_rows, res_checks, gov, year)
+        all_checks += res_checks
+        for c in res_checks:
+            if not c["passed"]:
+                unlogged_n += 1
+                print(f"  FAIL  {c['check']}: {c['label']} [{c['column']}] printed {c['printed']:,} computed "
+                      f"{c['computed']:,} diff {c['diff']:+,} ({c['source_doc']} p{c['source_page']})")
     # The older year against the books printing it: written and reported as the books' own cross-check is, not failed
     # (a newer report may restate the year; the site shows the newest book that prints it).
     by_pair = {}
