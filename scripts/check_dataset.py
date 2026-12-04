@@ -1067,6 +1067,96 @@ def main() -> int:
     return check_one(govconfig.resolve_government(gov_id), args.data)
 
 
+def check_capital(gov) -> int:
+    """The capital page's JSON against the reader's CSV: every project's years vs its printed total, every fund and
+    department block vs its printed total, the plan total vs its funds, and every cited page inside the PDF.
+
+    A government with no capital plan prints a zero count and passes: the module is optional."""
+    path = gov.web_data / "capital.json"
+    if not path.exists():
+        print("capital: no plan for this government")
+        return 0
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    failures = 0
+    proj = plan["projects"]
+    # The reader's CSV is the record: the JSON is a view of it, so every figure is checked against the file, not
+    # against itself.
+    import build_capital
+    plans = build_capital.books(gov)
+    if not plans:
+        print("FAIL capital: capital.json exists but no book YAML names layout_family capital_matrix")
+        return 1
+    stem = Path(plans[0]["source_doc"]).stem
+    from_csv = {}
+    for r in csv.DictReader((processed() / f"capital_projects_{stem}.csv").open(newline="", encoding="utf-8")):
+        from_csv.setdefault((r["fund"], r["department"], int(r["line"])), {})[int(r["fiscal_year"])] = float(r["amount"])
+    for p in proj:
+        row = from_csv.get((p["fund"], p["department"] or "", p["print"]["line"]))
+        if row is None:
+            print(f"FAIL capital project {p['title'][:50]}: no row in the CSV")
+            failures += 1
+            continue
+        for a in p["amounts"]:
+            if abs((a["v"] or 0) - row.get(a["y"], 0)) > 0.005:
+                print(f"FAIL capital project {p['title'][:50]} {a['y']}: json {a['v']:,.0f} vs csv "
+                      f"{row.get(a['y'], 0):,.0f}")
+                failures += 1
+    bad = [p for p in proj if abs(sum(a["v"] or 0 for a in p["amounts"]) - p["total"]) > 5]
+    for p in bad[:10]:
+        print(f"FAIL capital project {p['title'][:50]}: years {sum(a['v'] or 0 for a in p['amounts']):,.0f} "
+              f"vs printed {p['total']:,.0f}")
+    failures += len(bad)
+    for level, rows, pick in (
+            ("fund", plan["funds"], lambda r, p: p["fund"] == r["name"]),
+            ("department", plan["departments"],
+             lambda r, p: p["fund"] == r["fund"] and p["department"] == r["name"])):
+        for r in rows:
+            members = [p for p in proj if pick(r, p)]
+            for i, y in enumerate(r["years"]):
+                shown = sum((p["amounts"][i]["v"] or 0) for p in members)
+                tol = 0.5 * max(1, len(members))
+                if abs(shown - (y["v"] or 0)) > tol:
+                    print(f"FAIL capital {level} {r['name']} {y['y']}: projects {shown:,.0f} vs printed "
+                          f"{y['v']:,.0f} (tol {tol:,.0f})")
+                    failures += 1
+    fund_total = sum(f["total"] for f in plan["funds"])
+    if plan["plan"].get("total") is not None and abs(fund_total - plan["plan"]["total"]) > 2:
+        print(f"FAIL capital plan total: funds {fund_total:,.0f} vs printed {plan['plan']['total']:,.0f}")
+        failures += 1
+    # The printed section totals against the reader's totals file, year by year.
+    totals_csv = {}
+    for r in csv.DictReader((processed() / f"capital_totals_{stem}.csv").open(newline="", encoding="utf-8")):
+        key = (r["level"], r["label"], r["fund"], r["department"])
+        totals_csv.setdefault(key, {})[int(r["fiscal_year"])] = float(r["amount"])
+    for level, rows in (("fund", plan["funds"]), ("department", plan["departments"])):
+        for b in rows:
+            row = next((v for k, v in totals_csv.items()
+                        if k[0] == level and k[2] == b["fund"]
+                        and (level == "fund" or k[1] == b["name"])), None)
+            if row is None:
+                print(f"FAIL capital {level} {b['name']}: no printed total in the CSV")
+                failures += 1
+                continue
+            for a in b["years"]:
+                if abs((a["v"] or 0) - row.get(a["y"], 0)) > 0.005:
+                    print(f"FAIL capital {level} {b['name']} {a['y']}: json {a['v']:,.0f} vs csv "
+                          f"{row.get(a['y'], 0):,.0f}")
+                    failures += 1
+    doc = plan["docs"][0] if plan.get("docs") else None
+    if doc:
+        import pdfplumber
+        pdf = gov.source_path(doc)
+        with pdfplumber.open(pdf) as fh:
+            pages = len(fh.pages)
+        outside = [p for p in proj if not 1 <= p["print"]["p"] <= pages]
+        for p in outside[:5]:
+            print(f"FAIL capital project {p['title'][:50]}: page {p['print']['p']} outside {doc} ({pages} pages)")
+        failures += len(outside)
+    print(f"ok   capital: {len(proj)} projects, {len(plan['funds'])} funds, "
+          f"{sum(1 for p in proj if not any(a['v'] for a in p['amounts']))} with no amount")
+    return failures
+
+
 def check_one(gov, data: Path | None = None) -> int:
     global GOV
     import inspect
@@ -1079,7 +1169,8 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        return module.main(extra_failures=build_pages.check(GOV.id), **own)
+        cap_failures = check_capital(GOV)
+        return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
     shown = defaultdict(float)
@@ -1150,6 +1241,7 @@ def check_one(gov, data: Path | None = None) -> int:
         print(f"{'ok  ' if ok else 'FAIL'} {y}: shows {', '.join(sorted(got))}" + ("" if ok else f" (expected {', '.join(sorted(want))})"))
     failures += bad_years
 
+    failures += check_capital(GOV)
     failures += check_printed(budget)
 
     failures += check_reserve(budget)

@@ -91,6 +91,7 @@ features:
   context_facts: "off"                     # County only today (data/county/context_facts.csv)
   unit_descriptions: auto                # data/org_descriptions_2027.csv
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not data/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
+  capital: auto                          # web/data/capital.json from books/2027-31-Adopted-Capital-Budget.yaml (scripts/build_capital.py): the /city/capital page
 
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"

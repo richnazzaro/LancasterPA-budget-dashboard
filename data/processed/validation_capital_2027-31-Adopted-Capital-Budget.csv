@@ -1,0 +1,241 @@
+check,level,label,fiscal_year,expected,actual,diff,tolerance,passed,note,source_page
+line_total,line,Buchanan Dog Park Renovations,,400000.0,400000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Buchanan Park Upper Restroom Restoration,,150000.0,150000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Central Market Lighting/Bollard Replacements,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,"Chemical Feed Replacements, Wading Pools",,90000.0,90000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Conestoga Pines Connection,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Conestoga Pines Park Renovation,,4500000.0,4500000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Culliton Park - Phase 2,,3000000.0,3000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Duke Street Mall/Linear Park,,3300000.0,3300000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Implementation of Parks Master Plan,,650000.0,650000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Joe Jackson Tot Lot /Ewell Gantz Renovations,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Long's Park House Envelope Restoration,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Municipal Pool,,4550000.0,4550000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Reservoir Park Renovations & Master Plan,,5250000.0,5250000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Resurfacing of Wading Pools,,180000.0,180000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Rodney Park Sr. Center Roof Replacement,,25000.0,25000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,South End Park Improvements,,3300000.0,3300000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Splash Pad Conversions of Existing Wading Pools,,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Sunnyside Nature Preserve Boat Launch & Access,,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Sunnyside Nature Preserve Trail Implementation,,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Capital Projects for outyears based on FCA for 2027-2031,,8595000.0,8595000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Lancaster Police Station HVAC Replacement,,2500000.0,2500000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,LPD Station Roof Replacement,,300000.0,300000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Operations Center Ventilation Project for Motor Vehicles Garage,,400000.0,400000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,"Ops Center Expansion (archives, warehousing, eq. storage, etc)",,3000000.0,3000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Salt Shed,,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Welcome Center Renovation,,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Ann/Juniata Streetscape,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Chesapeake and Broad Bike Facilities,,2675000.0,2675000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Christian Street - Phase 3,,3200000.0,3200000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Church Street Improvements,,2500000.0,2500000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Conestoga Street Shared Use Path,,2250000.0,2250000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,EB Connector - Phase 2,,2120000.0,2120000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Equipment Replacements (Milling Machine and Paver) for Paving Cre,,1300000.0,1300000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,EV: Implementation,,4000000.0,4000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Franklin Street Safety Improvements,,2250000.0,2250000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Future Traffic Signal Upgrade Projects,,4000000.0,4000000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Implement Vision Zero Plan,,2560000.0,2560000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Implementation of Active Transportation Plan,,3750000.0,3750000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Longfellow/Tennyson Drive Traffic Calming,,50000.0,50000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,NE Greenway Walkway,,5650000.0,5650000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Pearl Street,,1700000.0,1700000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Pedestrian Signal Upgrades,,0.0,0.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Plaza Blvd Signal Improvements,,920000.0,920000.0,0.0,5,True,the row's years against its printed total,2
+line_total,line,Plum Street Signal Removals,,115000.0,115000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Queen/Farnum RRFB,,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"Race/Marietta replacement, Race/Buchanan removal",,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,RPP: Implementation,,25000.0,25000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,South Duke Street,,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,SS4A Projects,,14300000.0,14300000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Street Paving (2025-2027)/ADA ramps,,2700000.0,2700000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Traffic Signal Network Single Mode Fiber,,1380000.0,1380000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Water Street Bike Boulevard - North and South,,6550000.0,6550000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replace",,1840000.0,1840000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Annual Escrow - Special & Emergency Improvements,,1250000.0,1250000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,AWWP Aeration System Gear Boxes,,456000.0,456000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,AWWTP Oxygen Plant Heat Exchanger and Colling Tower (may get pu,,2060000.0,2060000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,AWWTP Site Paving,,1173000.0,1173000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Broad Street Sewer Separation,,2363073.0,2363073.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,CCTV Camera Truck with Cutter Head for Wastewater Collections,,750000.0,750000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Chemical Feed System Study/Design,,192000.0,192000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Chlorination System Crane,,29000.0,29000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Chlorination System Study,,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Chlorine Booster Pumps (2),,48000.0,48000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Collections System Improvement - placeholder in 30 year capital pla,,5000000.0,5000000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Conestoga Gardens Interceptor Condition Assessment and Intercept,,6900000.0,6900000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Conestoga Gardens PS - Instrumentation and Controls,,106000.0,106000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Conestoga Gardens PS Wet Well Coating Inspection,,15000.0,15000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Conestoga Gardens Pumping Station Wet Well Coatings,,52000.0,52000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Demolition or Redevelopment of the old Streets Building at Englesid,,2000000.0,2000000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Dewatering Crane,,16000.0,16000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,General Structural Rehab and Piping System Upgrades (A/O deck han,,2381000.0,2381000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Lime Stabilization - Biofilter Odor Control System,,976000.0,976000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Lime Stabilization - Odor Control Fans,,353000.0,353000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Lime Stabilization - Odor control System Pumps,,100000.0,100000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,LTCP Engineering,,250000.0,250000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Maintenance Bldg - Hoist/Electric Trolley,,74000.0,74000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Maple Grove PS Bldg Equipment Crane/Hoist System,,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,Maple Grove PS Grinder,,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",,2376000.0,2376000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North A/O Aerators - Replace 4 aerators,,182000.0,182000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North Headworks PLC and Instrumentation and Controls,,133000.0,133000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North Primary Clarifiers Rehabilitation,,4577000.0,4577000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North PS - Instrumentation and Controls,,87000.0,87000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North PS - Wet Well Coating Inspection,,15000.0,15000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North PS Preminary Treatment Building- Instrumentation and Contr,,60000.0,60000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North Pumping Station Wet Well Re-Coating,,28000.0,28000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"North Pumping Station, Clay Street CSO Outfall 005 Structural Reha",,2000000.0,2000000.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,North Scum Pumps,,78000.0,78000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,North Secondary Clarifier #6,,12529998.0,12529998.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Nutrient Expansion,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Outfall 100 - Actuator,,24000.0,24000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Outfall Expansion,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Oxygen Plant - vaporization system,,744000.0,744000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Oxygen Plant -MAC Compressor 1,,807000.0,807000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,,761000.0,761000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Oxygen Plant Roof Replacement,,54000.0,54000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Pole Barn/Storage Facility at plant,,100000.0,100000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Primary Treatment North - Grinder (1) on Sludge Line,,16000.0,16000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Replacement of Oxygen Plant Turbo- Expander,,364000.0,364000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SCADA Enhancements - operator inspection sheets,,100000.0,100000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SCADA Servers,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Secondary Clarifiers - South RAS Pumps (4 pumps),,333000.0,333000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,"Security Improvements (doors, cyber, fencing)",,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",,98973000.0,98973000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Solids Handling - chemical systems (alum and polymer),,91000.0,91000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Solids Handling - Dewatering Biofilter Media Replacement,,339000.0,339000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Solids Handling - Hauled Waste Receiving Facility (Placeholder),,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Solids Handling --Hauled Waste Receiving Station Study/Design,,232000.0,232000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,South Primary Clarifiers Rehabilitation,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,South Screening Headworks Improvements,,2754750.0,2754750.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,South Train Diversion(Outfall 100) Chlorination Facilities,,5733000.0,5733000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Stevens Ave Pumping Station Roof Replacement,,123000.0,123000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Stevens Avenue PS - Instrumentation and Controls,,147000.0,147000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Stevens Avenue PS Wet Well Coating Inspection,,15000.0,15000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Stevens Pumping Station Wet Well Coatings,,25000.0,25000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Susquehanna Wastewater Pumping Station,,4119000.0,4119000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Water Street Sewer Separation Projects,,6632000.0,6632000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,ARI Projects,,2640000.0,2640000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Bay Street Community Garden Green Infrastructure,,50000.0,50000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Duke Street GI & Separation,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,GI Corrective Action,,602500.0,602500.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,MS4 Collection System Upgrades,,1182000.0,1182000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Non-CDL Vactor for Collections and Stormwater Maintenance,,450000.0,450000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Operations Center Facility Stormwater Contribution,,250000.0,250000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Paving Plan GI Projects,,3053000.0,3053000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Prince & Walnut GI Retrofit,,316200.0,316200.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,PRP Project,,374000.0,374000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Queen & Farnum GI,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Reservoir Park GI,,561023.0,561023.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SS4A GI Projects,,2429000.0,2429000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SW Costs for Capital Improvements,,600000.0,600000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Trees for People Implementation,,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,W. Fulton Ave at 103 Alley,,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,"8-&10-inch Replacement, N.George from E.Frederick to Landis Ave",,1600000.0,1600000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Blossom Hill Tank Repainting,,520000.0,520000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Cast iron pipe and materials for City crews,,1400000.0,1400000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga Low/High Service PS - Screening Upgrade,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga Low/High Service PS - Transformer Replacement and UngWr,,1650000.0,1650000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Chemical Storage Tanks Replacement,,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Clearwell coating replacement,,1592000.0,1592000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Entrance Improvements design,,200000.0,200000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Install Sodium Permanganate System,,2400000.0,2400000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Membrane Replacement,,2090100.0,2090100.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Original 1900s Filter Building - replace roof or dem,,1600000.0,1600000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Pole Barn,,250000.0,250000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Conestoga WTP - Rapid Mix, Equalization Tank Rehabilitation",,2200000.0,2200000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Repairs to the dam and new gates,,250000.0,250000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Solids Handling - Design,,250000.0,250000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP - Strainers Replacement,,1230000.0,1230000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr",,1184000.0,1184000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP Low/High PS- replace Electrical Equipment,,1684500.0,1684500.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,,60000.0,60000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,East Lampeter Line Stabilization,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Hess Pump Station Upgrade (pumps, electrical)",,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Lafayette Tank Water Quality Improvements,,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Lampeter Tank Demolition,,60000.0,60000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Lead Service Line Customer Reimbursements since July 22, 2022 and",,400000.0,400000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Lead Service Line Replacement under the Improved Lead and CoppeWr,,6680000.0,6680000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Metering for leak detection,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Millersville Borough Water Line Replacement,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Neffsville Tank Repaint and Install Mixing System,,1961000.0,1961000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Northwest Pump Station Upgrade,,205000.0,205000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,On-Site Solar Generation,,7000000.0,7000000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Oyster Point Reservoir Clean out and perform structural inspection,,500000.0,500000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Oyster Point Reservoir Structural Repairs - Placeholder - will be infor,,1575000.0,1575000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,,122000000.0,122000000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe",,31500000.0,31500000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Pipe Cleaning and Lining Allowance,,3965000.0,3965000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Pump Stations HVAC and Chlorine system upgrades,,418000.0,418000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Replace Excavation Equipment for Construction and Pipe Crew,,350000.0,350000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Replace Water Meters (escalates 3% per year),,900000.0,900000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Replacement of Large Cast Iron Mains (inside City),,2400000.0,2400000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi,,2305000.0,2305000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Route 30 Water Main Relocation - PENNDOT Cost Sharing,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Security Cameras,,0.0,0.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,South Pump Station,,6000000.0,6000000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Susquehanna WTP - Process Building Roof Replacement,,896000.0,896000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Susquehanna WTP - 1950s Abandoned Filter/Admin Building - Demo,,1605000.0,1605000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Susquehanna WTP - Backwash Holding Tank Wall Repairs,,100000.0,100000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Susquehanna WTP - Centrifuge Building - demolish old MCC and relo,,85000.0,85000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Centrifuge Building- replace 4 heaters,,40000.0,40000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Chemical Building Roof Replacement,,299000.0,299000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Chemical Tank Replacement,,1600000.0,1600000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Clearwell Relining,,1045000.0,1045000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Demolition of unused equipment and structureWs,,50000.0,50000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Garage Roof Replacement,,23900.0,23900.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - High Service Pumps VFD Replacement,,50000.0,50000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Install Sodium Permanganate System,,795000.0,795000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc",,12400000.0,12400000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and Ele,,100000.0,100000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Membrane Filter Replacement,,5656000.0,5656000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Sludge Drying Beds Rehabilitation,,149000.0,149000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Solids Handling Improvements - Automatic dum,,205000.0,205000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP High Service Pump Replacement,,1922000.0,1922000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,"Transite Pipe Replacement, multi- year plan (ref LTIIP)",,12000000.0,12000000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Vactors for Transmission and Distribution,,800000.0,800000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Valve Replacement (escalator of 3%),,1165000.0,1165000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Water Street Pipe Replacement,,0.0,0.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Willow Street Pump Station Upgrade,,110000.0,110000.0,0.0,5,True,the row's years against its printed total,6
+section_total,department,Parks,2027,975000.0,975000.0,0.0,9.5,True,19 project rows,2
+section_total,department,Parks,2028,7040000.0,7040000.0,0.0,9.5,True,19 project rows,2
+section_total,department,Parks,2029,5580000.0,5580000.0,0.0,9.5,True,19 project rows,2
+section_total,department,Parks,2030,4050000.0,4050000.0,0.0,9.5,True,19 project rows,2
+section_total,department,Parks,2031,11250000.0,11250000.0,0.0,9.5,True,19 project rows,2
+section_total,department,Public Works Admin,2027,7026900.0,7026900.0,0.0,3.5,True,7 project rows,2
+section_total,department,Public Works Admin,2028,3818100.0,3818100.0,0.0,3.5,True,7 project rows,2
+section_total,department,Public Works Admin,2029,2450000.0,2450000.0,0.0,3.5,True,7 project rows,2
+section_total,department,Public Works Admin,2030,2400000.0,2400000.0,0.0,3.5,True,7 project rows,2
+section_total,department,Public Works Admin,2031,1200000.0,1200000.0,0.0,3.5,True,7 project rows,2
+section_total,department,Streets,2027,15315000.0,15315000.0,0.0,13.0,True,26 project rows,3
+section_total,department,Streets,2028,16100000.0,16100000.0,0.0,13.0,True,26 project rows,3
+section_total,department,Streets,2029,14500000.0,14500000.0,0.0,13.0,True,26 project rows,3
+section_total,department,Streets,2030,9360000.0,9360000.0,0.0,13.0,True,26 project rows,3
+section_total,department,Streets,2031,8720000.0,8720000.0,0.0,13.0,True,26 project rows,3
+section_total,fund,General Fund,2027,23316900.0,23316900.0,0.0,26.0,True,52 project rows,3
+section_total,fund,General Fund,2028,26958100.0,26958100.0,0.0,26.0,True,52 project rows,3
+section_total,fund,General Fund,2029,22530000.0,22530000.0,0.0,26.0,True,52 project rows,3
+section_total,fund,General Fund,2030,15810000.0,15810000.0,0.0,26.0,True,52 project rows,3
+section_total,fund,General Fund,2031,21170000.0,21170000.0,0.0,26.0,True,52 project rows,3
+section_total,fund,Sewer,2027,26893989.0,26893989.0,0.0,33.0,True,66 project rows,4
+section_total,fund,Sewer,2028,25700166.0,25700166.0,0.0,33.0,True,66 project rows,4
+section_total,fund,Sewer,2029,39469666.0,39469666.0,0.0,33.0,True,66 project rows,4
+section_total,fund,Sewer,2030,37085000.0,37085000.0,0.0,33.0,True,66 project rows,4
+section_total,fund,Sewer,2031,45288000.0,45288000.0,0.0,33.0,True,66 project rows,4
+section_total,fund,Stormwater,2027,2321200.0,2321200.0,0.0,8.0,True,16 project rows,5
+section_total,fund,Stormwater,2028,4927792.0,4927792.0,0.0,8.0,True,16 project rows,5
+section_total,fund,Stormwater,2029,1966731.0,1966731.0,0.0,8.0,True,16 project rows,5
+section_total,fund,Stormwater,2030,2272500.0,2272500.0,0.0,8.0,True,16 project rows,5
+section_total,fund,Stormwater,2031,2119500.0,2119500.0,0.0,8.0,True,16 project rows,5
+section_total,fund,Water,2027,38318500.0,38318500.0,0.0,33.0,True,66 project rows,6
+section_total,fund,Water,2028,20345100.0,20345100.0,0.0,33.0,True,66 project rows,6
+section_total,fund,Water,2029,56883000.0,56883000.0,0.0,33.0,True,66 project rows,6
+section_total,fund,Water,2030,64128000.0,64128000.0,0.0,33.0,True,66 project rows,6
+section_total,fund,Water,2031,72400900.0,72400900.0,0.0,33.0,True,66 project rows,6
+section_total,plan,2027-2031 Capital Budget,2027,90850589.0,90850589.0,0.0,100.0,True,200 project rows,6
+section_total,plan,2027-2031 Capital Budget,2028,77931158.0,77931158.0,0.0,100.0,True,200 project rows,6
+section_total,plan,2027-2031 Capital Budget,2029,120849397.0,120849397.0,0.0,100.0,True,200 project rows,6
+section_total,plan,2027-2031 Capital Budget,2030,119295500.0,119295500.0,0.0,100.0,True,200 project rows,6
+section_total,plan,2027-2031 Capital Budget,2031,140978400.0,140978400.0,0.0,100.0,True,200 project rows,6

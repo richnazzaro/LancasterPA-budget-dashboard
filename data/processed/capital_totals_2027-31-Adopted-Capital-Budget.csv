@@ -1,0 +1,41 @@
+level,label,fund,department,fiscal_year,amount,printed_total,project_count,source_doc,source_page
+department,Parks,General Fund,Parks,2027,975000.0,28895000.0,19,2027-31-Adopted-Capital-Budget.pdf,2
+department,Parks,General Fund,Parks,2028,7040000.0,28895000.0,19,2027-31-Adopted-Capital-Budget.pdf,2
+department,Parks,General Fund,Parks,2029,5580000.0,28895000.0,19,2027-31-Adopted-Capital-Budget.pdf,2
+department,Parks,General Fund,Parks,2030,4050000.0,28895000.0,19,2027-31-Adopted-Capital-Budget.pdf,2
+department,Parks,General Fund,Parks,2031,11250000.0,28895000.0,19,2027-31-Adopted-Capital-Budget.pdf,2
+department,Public Works Admin,General Fund,Public Works Admin,2027,7026900.0,16895000.0,7,2027-31-Adopted-Capital-Budget.pdf,2
+department,Public Works Admin,General Fund,Public Works Admin,2028,3818100.0,16895000.0,7,2027-31-Adopted-Capital-Budget.pdf,2
+department,Public Works Admin,General Fund,Public Works Admin,2029,2450000.0,16895000.0,7,2027-31-Adopted-Capital-Budget.pdf,2
+department,Public Works Admin,General Fund,Public Works Admin,2030,2400000.0,16895000.0,7,2027-31-Adopted-Capital-Budget.pdf,2
+department,Public Works Admin,General Fund,Public Works Admin,2031,1200000.0,16895000.0,7,2027-31-Adopted-Capital-Budget.pdf,2
+department,Streets,General Fund,Streets,2027,15315000.0,63995000.0,26,2027-31-Adopted-Capital-Budget.pdf,3
+department,Streets,General Fund,Streets,2028,16100000.0,63995000.0,26,2027-31-Adopted-Capital-Budget.pdf,3
+department,Streets,General Fund,Streets,2029,14500000.0,63995000.0,26,2027-31-Adopted-Capital-Budget.pdf,3
+department,Streets,General Fund,Streets,2030,9360000.0,63995000.0,26,2027-31-Adopted-Capital-Budget.pdf,3
+department,Streets,General Fund,Streets,2031,8720000.0,63995000.0,26,2027-31-Adopted-Capital-Budget.pdf,3
+fund,General Fund,General Fund,,2027,23316900.0,109785000.0,52,2027-31-Adopted-Capital-Budget.pdf,3
+fund,General Fund,General Fund,,2028,26958100.0,109785000.0,52,2027-31-Adopted-Capital-Budget.pdf,3
+fund,General Fund,General Fund,,2029,22530000.0,109785000.0,52,2027-31-Adopted-Capital-Budget.pdf,3
+fund,General Fund,General Fund,,2030,15810000.0,109785000.0,52,2027-31-Adopted-Capital-Budget.pdf,3
+fund,General Fund,General Fund,,2031,21170000.0,109785000.0,52,2027-31-Adopted-Capital-Budget.pdf,3
+fund,Sewer,Sewer Fund,,2027,26893989.0,174436821.0,66,2027-31-Adopted-Capital-Budget.pdf,4
+fund,Sewer,Sewer Fund,,2028,25700166.0,174436821.0,66,2027-31-Adopted-Capital-Budget.pdf,4
+fund,Sewer,Sewer Fund,,2029,39469666.0,174436821.0,66,2027-31-Adopted-Capital-Budget.pdf,4
+fund,Sewer,Sewer Fund,,2030,37085000.0,174436821.0,66,2027-31-Adopted-Capital-Budget.pdf,4
+fund,Sewer,Sewer Fund,,2031,45288000.0,174436821.0,66,2027-31-Adopted-Capital-Budget.pdf,4
+fund,Stormwater,Stormwater Management Fund,,2027,2321200.0,13607723.0,16,2027-31-Adopted-Capital-Budget.pdf,5
+fund,Stormwater,Stormwater Management Fund,,2028,4927792.0,13607723.0,16,2027-31-Adopted-Capital-Budget.pdf,5
+fund,Stormwater,Stormwater Management Fund,,2029,1966731.0,13607723.0,16,2027-31-Adopted-Capital-Budget.pdf,5
+fund,Stormwater,Stormwater Management Fund,,2030,2272500.0,13607723.0,16,2027-31-Adopted-Capital-Budget.pdf,5
+fund,Stormwater,Stormwater Management Fund,,2031,2119500.0,13607723.0,16,2027-31-Adopted-Capital-Budget.pdf,5
+fund,Water,Water Fund,,2027,38318500.0,252075500.0,66,2027-31-Adopted-Capital-Budget.pdf,6
+fund,Water,Water Fund,,2028,20345100.0,252075500.0,66,2027-31-Adopted-Capital-Budget.pdf,6
+fund,Water,Water Fund,,2029,56883000.0,252075500.0,66,2027-31-Adopted-Capital-Budget.pdf,6
+fund,Water,Water Fund,,2030,64128000.0,252075500.0,66,2027-31-Adopted-Capital-Budget.pdf,6
+fund,Water,Water Fund,,2031,72400900.0,252075500.0,66,2027-31-Adopted-Capital-Budget.pdf,6
+plan,2027-2031 Capital Budget,,,2027,90850589.0,549905044.0,200,2027-31-Adopted-Capital-Budget.pdf,6
+plan,2027-2031 Capital Budget,,,2028,77931158.0,549905044.0,200,2027-31-Adopted-Capital-Budget.pdf,6
+plan,2027-2031 Capital Budget,,,2029,120849397.0,549905044.0,200,2027-31-Adopted-Capital-Budget.pdf,6
+plan,2027-2031 Capital Budget,,,2030,119295500.0,549905044.0,200,2027-31-Adopted-Capital-Budget.pdf,6
+plan,2027-2031 Capital Budget,,,2031,140978400.0,549905044.0,200,2027-31-Adopted-Capital-Budget.pdf,6

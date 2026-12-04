@@ -64,6 +64,7 @@ features:
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
   unit_descriptions: auto                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)
+  capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
 
 text:
   switch_label: County

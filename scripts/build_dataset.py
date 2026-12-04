@@ -69,6 +69,7 @@ import tax_limit
 import income_sources
 
 from changes import build_changes, build_positions, change_notes
+import build_capital
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -373,6 +374,9 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "staffing.json", staffing(processed, designated, newest))
+    # The capital plan (scripts/build_capital.py): its own file, read only by the capital page. A government with no
+    # capital book writes nothing here and its pages stay as they were.
+    build_capital.write(processed, gov, out)
     # "What changed" for the newest year (scripts/changes.py): comparisons, fund shifts, positions, policy notes.
     changes = build_changes(budget, processed, designated, newest, aliases, gov)
     write_json(out / "changes.json", changes)

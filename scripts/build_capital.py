@@ -1,0 +1,152 @@
+"""Build a government's capital plan as site JSON (web/<data_path>/capital.json).
+
+Reads what the capital reader wrote (`data/processed/capital_projects_<doc>.csv` and `capital_totals_<doc>.csv`) for
+every book whose YAML names `layout_family: capital_matrix`, takes the newest plan, and writes one JSON the site's
+capital page reads. A government with no capital book writes nothing, and its pages render exactly as before.
+
+The printed totals are carried, not recomputed: fund and department figures are the rows the book printed, and a project
+line's total is its printed five-year total. `scripts/check_dataset.py` recomputes both against the CSV.
+
+One shape serves a one-year plan and a five-year plan: `years` is the length of a project's `amounts`.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+import govconfig
+
+CAPITAL_FAMILY = "capital_matrix"
+
+
+def _rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _slug(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s or "project"
+
+
+def _paid_by(gov) -> dict[str, str]:
+    """Fund name -> the short words its money comes from (mapping/funds.csv `paid_short`, else `paid_by`)."""
+    out = {}
+    for r in _rows(gov.mapping / "funds.csv"):
+        val = (r.get("paid_short") or r.get("paid_by") or "").strip()
+        if r.get("name") and val:
+            out[r["name"]] = val
+    return out
+
+
+def books(gov) -> list[dict]:
+    """Every capital-plan book of this government, newest plan first."""
+    found = [cfg for cfg in govconfig.load_books(gov.id).values() if cfg.get("layout_family") == CAPITAL_FAMILY]
+    return sorted(found, key=lambda c: int(c.get("book_year") or 0), reverse=True)
+
+
+def build(processed: Path, gov) -> dict | None:
+    """The newest capital plan as the site's JSON, or None when the government has no capital book."""
+    plans = books(gov)
+    if not plans:
+        return None
+    cfg = plans[0]
+    doc = cfg["source_doc"]
+    stem = Path(doc).stem
+    projects_csv = processed / f"capital_projects_{stem}.csv"
+    totals_csv = processed / f"capital_totals_{stem}.csv"
+    project_rows = _rows(projects_csv)
+    total_rows = _rows(totals_csv)
+    if not project_rows:
+        return None
+    years = [int(y) for y in cfg.get("years") or []]
+    plan_year = int(cfg["book_year"])
+    docs = [doc]
+    paid = _paid_by(gov)
+
+    def link(page) -> dict:
+        return {"d": 0, "p": int(page)}
+
+    # Projects, in printed order: one record per (fund, department, line) with an amount per plan year.
+    by_line: dict[tuple, dict] = {}
+    for r in project_rows:
+        key = (r["fund"], r["department"], int(r["line"]))
+        p = by_line.setdefault(key, {"title": r["title"], "title_printed": r["title_printed"],
+                                     "truncated": r["truncated"] == "true", "fund": r["fund"],
+                                     "department": r["department"], "line": int(r["line"]),
+                                     "printed_total": float(r["printed_total"] or 0),
+                                     "amounts": {}, "page": int(r["source_page"])})
+        p["amounts"][int(r["fiscal_year"])] = float(r["amount"] or 0)
+    seen: dict[str, int] = {}
+    projects = []
+    for key in sorted(by_line, key=lambda k: (k[2], k[0], k[1])):
+        p = by_line[key]
+        base = "/".join([_slug(p["fund"]), _slug(p["department"]) if p["department"] else "", _slug(p["title"])])
+        seen[base] = seen.get(base, 0) + 1
+        pid = base if seen[base] == 1 else f"{base}-{seen[base]}"
+        projects.append({
+            "id": pid, "title": p["title"], "title_printed": p["title_printed"], "truncated": p["truncated"],
+            "fund": p["fund"], "department": p["department"] or None,
+            "amounts": [{"y": y, "v": p["amounts"].get(y), **link(p["page"])} for y in years],
+            "total": p["printed_total"],
+            "print": {"line": p["line"], **link(p["page"])},
+        })
+
+    def block(level: str) -> list[dict]:
+        out, index = [], {}
+        for r in total_rows:
+            if r["level"] != level:
+                continue
+            key = (r["label"], r["fund"], r["department"])
+            b = index.get(key)
+            if b is None:
+                b = index[key] = {"name": (r["fund"] if level == "fund" else r["label"]) or r["label"],
+                                  "fund": r["fund"] or None,
+                                  "department": r["department"] or None,
+                                  "projects": int(r["project_count"] or 0), "amounts": {}, "page": int(r["source_page"]),
+                                  "total": float(r["printed_total"] or 0)}
+                out.append(b)
+            b["amounts"][int(r["fiscal_year"])] = float(r["amount"] or 0)
+        for b in out:
+            b["years"] = [{"y": y, "v": b["amounts"].get(y), **link(b["page"])} for y in years]
+            del b["amounts"]
+            if level == "fund":
+                b["paid_by"] = paid.get(b["name"], "")
+        return out
+
+    funds = block("fund")
+    departments = block("department")
+    plan_total = next((r for r in total_rows if r["level"] == "plan"), None)
+    out = {
+        "plan": {
+            "title": (cfg.get("capital") or {}).get("plan_title") or cfg.get("title") or doc,
+            "doc_type": "adopted" if (cfg.get("capital") or {}).get("adopted_on") else "plan",
+            "adopted_on": (cfg.get("capital") or {}).get("adopted_on"),
+            "years": years,
+            "source": link(plan_total["source_page"] if plan_total else 1),
+            "total": float(plan_total["printed_total"]) if plan_total else None,
+        },
+        "docs": docs,
+        "funds": funds,
+        "departments": departments,
+        "projects": projects,
+        "balances": None,
+        "financing": None,
+        "notes": [],
+    }
+    return out
+
+
+def write(processed: Path, gov, out_dir: Path) -> dict | None:
+    data = build(processed, gov)
+    if data is None:
+        return None
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "capital.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    return data

@@ -340,6 +340,12 @@ FAMILY_SIGNATURES = {
     "variance_rows": {
         "page": r"^\d{4}\s+Budget\s+\d{4}\s+Budget\s+Variance\s+% Change\s*$",
         "min_pages": 2},
+    # A capital improvement plan: one table of projects, one cost column per plan year and a total (the header is
+    # repeated on some pages only; the reader reuses the geometry it reads once). Its rows are projects, not accounts,
+    # and its printed totals are sections, so scripts/extract_capital.py reads it as a family.
+    "capital_matrix": {
+        "page": r"(?i)^Request\s+Title\s+Department\s+(?:FY\s?\d{4}\s+Cost\s+){1,10}Total\s+Cost\s*$",
+        "min_pages": 1},
     # A state's uniform school budget form (PDE-2028, "Final General Fund Budget"): every page of the form opens with
     # the same title line, "<start>-<end> Final General Fund Budget <section>". Everything under `form` is the form's
     # printed grammar -- its section names, line labels and the fund balance account codes it prints -- read by
@@ -766,6 +772,9 @@ def detect_columns(pdf_path, source="text", gov=None):
         line_pages, years = [], form_result["years"]
         notes.extend(form_result["notes"])
         out_layouts = [form_result["layout"]] if form_result["layout"] else []
+    elif family == "capital_matrix":
+        notes.append("capital_matrix: one project table; its reader (scripts/extract_capital.py) reads the printed "
+                     "amount columns and the section totals from each page, so no column placement is reported here")
     elif family and family != LINEITEM_FAMILY:
         notes.append(f"{family}: this module places the printed columns of lineitem_columns books only; "
                      f"the columns of a {family} book are not read here")
