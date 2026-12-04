@@ -185,7 +185,7 @@ On a clean rebuild of an unchanged repository, every file in `data/processed/`, 
 
 ### The School District's data
 
-The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
+The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [kinds/school.md](kinds/school.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
 
 ## 6. Preview locally
 
@@ -195,7 +195,7 @@ python -m http.server 8765 --directory web
 
 On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/`, `web/school/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
 
-Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/`, so the PDF links work for both entities. The City is at `#/` and the County at `#/county/`; the City / County tabs at the top of the left rail switch between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
+Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/` and a `lancaster-sd` link to `governments/lancaster-sd/sources/`, so the PDF links work for all three governments. Each government has its own address: http://localhost:8765/city/, /county/ and /school/ (old `#/` links redirect); the City / County / School switch in the header moves between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
 
 ## 7. Publish
 

@@ -445,7 +445,7 @@
      "comparing" and the chosen fund "selected" (in words, in bold and with a rule, not by colour alone). It closes with
      the toggle, with Escape (focus returns to the toggle) and when focus leaves the controls. */
   let explainOpen = false;
-  let controlsOpen = false; // phones only: the compact bar is the default; tapping it opens the fields
+  let controlsOpen = false; // every width: the compact bar is the default; tapping it opens the fields
   let controlsOpenedAt = 0, controlsIgnoreUntil = 0;
   function explainHTML({ shown = [], comparing = [], funds = [] } = {}) {
     const item = (title, text, tags) => `<div class="explain-item${tags.length ? ' is-on' : ''}"><dt>${title}${tags.map((t) => ` <span class="explain-tag">${t}</span>`).join('')}</dt><dd>${text}</dd></div>`;
@@ -468,7 +468,7 @@
   const mOf = (k) => (k ? parseKey(k).m : null);
 
   /* One controls component for every page (home with any fund, the Reserve Fund, department and bureau pages, What changed),
-     always open on wide screens. On phones it starts as a compact bar naming only the current selections; tapping it opens
+     a compact bar at every width, naming only the current selections; tapping it opens
      the fields, and scrolling closes them again. The bar stays pinned at the top of the main column while the page scrolls
      (.controls in styles.css; pinControls measures it). */
   function controlsSummary(fields) {
@@ -5504,7 +5504,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     // only hides the page's links.
     const TE = BASE.site.tax_estimate;
     if (TE?.rates) TAXR = await fetch(rootPath(TE.rates), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    // The controls used to fold behind "Change view" and remembered that as `controlsOpen`; they are always open now.
+    // An older build remembered the fold as `controlsOpen` in storage; the bar now always starts folded, so drop the key.
     try { localStorage.removeItem('controlsOpen'); } catch (e) { /* no storage */ }
     // The bare address (/) opens the government the visitor last chose (saved by its route); any /<route>/... address
     // says which one it means.
