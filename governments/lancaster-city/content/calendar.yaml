@@ -18,8 +18,21 @@
 # footer      the closing paragraph.
 
 title: How the City budget is made
-nav_label: Home Rule and the Budget
-intro: Who prepares the City's budget and capital program, who approves them, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
+nav_label: The Budget Calendar
+intro: Who prepares the City's budget, who approves it, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
+# A second page from this file, at /city/home-rule (owner, 2026-12-03): the panels marked `page: home-rule` state what the
+# charter requires, which is a different question from when it happens, so they are not on the calendar page. A
+# government without this block has no Home Rule page and no rail item for it.
+home_rule:
+  title: Home Rule
+  nav_label: Home Rule
+  intro: >-
+    What the City's {charter_title} requires of its budget: what the Mayor must send Council, the 6% limit on tax
+    revenue, the capital program, and the rules the City ran under before 2025.
+  footer: >-
+    <p class="hint">Every rule here is cited to the charter, and each citation opens the page that prints it. Words
+    used on this site: <a href="/city/terms">Funds and terms</a>. Where the figures come from:
+    <a href="/city/about">About the data</a>.</p>
 documents:
   charter:
     title: Home Rule Charter
@@ -118,7 +131,7 @@ steps:
   title: The Mayor presents the budget
   who:
   - Mayor
-  body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="/city/budget-calendar" data-scroll="cal-mayor">What must be in it</a>
+  body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="/city/home-rule?s=cal-mayor">What must be in it</a>
 - month: null
   deadline: false
   when: 7 to 30 days after the notice
@@ -148,7 +161,7 @@ steps:
   title: Vote on a 6% waiver, if one is proposed
   who:
   - Council
-  body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="/city/budget-calendar" data-scroll="cal-limit">The 6% limit</a>
+  body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="/city/home-rule?s=cal-limit">The 6% limit</a>
   missed: General Fund tax revenue may not rise more than 6% over the year before [[8.08]].
   missed_label: If it does not pass
 - month: Nov
@@ -275,6 +288,7 @@ sections:
             </ul>
           </section>
 - id: cal-mayor
+  page: home-rule
   title: The Mayor's budget
   html: |-
     <section class="panel" id="cal-mayor" tabindex="-1" aria-labelledby="cal-mayor-t"><h2 class="panel-title" id="cal-mayor-t">The Mayor's budget</h2>
@@ -299,6 +313,7 @@ sections:
             <p class="cal-note">That last rule is why the City publishes estimates for the two years after the budget year.{{projections_note}}</p>
           </section>
 - id: cal-capital
+  page: home-rule
   title: The capital program
   html: |-
     <section class="panel" id="cal-capital" tabindex="-1" aria-labelledby="cal-capital-t"><h2 class="panel-title" id="cal-capital-t">The capital program</h2>
@@ -328,6 +343,7 @@ sections:
             </ul>
           </section>
 - id: cal-limit
+  page: home-rule
   title: The 6% limit on tax revenue
   html: |-
     <section class="panel" id="cal-limit" tabindex="-1" aria-labelledby="cal-limit-t"><h2 class="panel-title" id="cal-limit-t">The 6% limit on tax revenue</h2>
@@ -399,6 +415,7 @@ sections:
             </ul>
           </section>
 - id: cal-before
+  page: home-rule
   title: Before 2025
   html: |-
     <section class="panel" id="cal-before" tabindex="-1" aria-labelledby="cal-before-t"><h2 class="panel-title" id="cal-before-t">Before 2025</h2>

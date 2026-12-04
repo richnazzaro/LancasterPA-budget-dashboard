@@ -312,15 +312,20 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 
 ## `governments/<id>/content/calendar.yaml`
 
-The budget calendar page: the steps by which the government makes its budget, in time order, each citing the section and page of the document that requires it. A government without this file has no calendar page. Write it from the government's own documents; nothing is assumed from its kind.
+The budget calendar page: the steps by which the government makes its budget, in time order, each citing the section and page of the document that requires it. An optional home_rule block draws a second page from the same file for the panels that state what the rules require (a charter's budget contents, a tax limit, a capital program) rather than when. A government without this file has no calendar page. Write it from the government's own documents; nothing is assumed from its kind.
 
 Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government's budget calendar from its own documents.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
 | `title` | text | yes | The page heading. | `How the City budget is made` |
-| `nav_label` | text | no | The page's name in the header navigation (may be shorter than the heading). | `Home Rule and the Budget` |
+| `nav_label` | text | no | The page's name in the header navigation (may be shorter than the heading). | `The Budget Calendar` |
 | `intro` | text | no | Opening paragraph (Markdown). | `Who prepares and approves the budget, and by when.` |
+| `home_rule` | group of fields | no | A second page from the same file, at /&lt;route&gt;/home-rule: the panels marked page: home-rule, under this heading and intro. A government without this block has no Home Rule page and no rail item for it. |  |
+| `home_rule.title` | text | yes | The page heading. | `Home Rule` |
+| `home_rule.nav_label` | text | no | Its name in the header navigation (the heading when absent). | `Home Rule` |
+| `home_rule.intro` | text | yes | Opening paragraph (Markdown). |  |
+| `home_rule.footer` | text | no | Closing paragraph (Markdown), as the calendar page's footer. |  |
 | `documents` | map of name → group of fields | yes | The documents the steps cite, keyed by a short id used in each citation. |  |
 | `documents.<name>.title` | text | yes | The document's title. | `Home Rule Charter` |
 | `documents.<name>.url` | text | yes | Its public address (a PDF). | `https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopte...` |
@@ -344,6 +349,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `sections` | list | no | The page's panels, in the order shown. Each is its own &lt;section&gt; markup, so a government's calendar can have the panels it needs. |  |
 | `sections[].id` | text | yes | The panel's anchor id (the contents rail links to it). | `cal-limit` |
 | `sections[].title` | text | yes | The panel's heading, as shown. | `The 6% limit on tax revenue` |
+| `sections[].page` | one of: `calendar`, `home-rule` | no | Which page the panel is on: the calendar page (the default) or the Home Rule page, when the file has a home_rule block. | `home-rule` |
 | `sections[].html` | text | yes | The panel's markup. Citations are written [[8.05(e)]] (or [[8.05(e)\|link text]]) and linked to that section's page; {charter_title} and {old_rules_title} are replaced by the document's title; {{timeline}}, {{limit_test}}, {{projections_note}} and {{old_link:government}} / {{old_link:budget}} are filled from the data. |  |
 | `footer` | text | no | The closing paragraph, in the same markup as a panel's html. |  |
 
