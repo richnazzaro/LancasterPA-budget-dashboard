@@ -643,6 +643,15 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .wc-home-more { margin: auto 0 0; }
 @media (max-width: 1023px) { .overview { grid-template-columns: minmax(0, 1fr); } }
 
+/* Fund Balance and Debt by Year (the Overview, where a government has a reserve and a debt schedule): one line each, on
+   its own dollar scale, side by side — the balance is about a tenth of the debt, so one shared axis flattens it. They
+   stack under 620px, where two 300px charts would not fit. */
+.ye-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 24px; margin: 0 0 4px; }
+.ye-charts figure { margin: 0; min-width: 0; }
+.ye-charts figcaption { font-size: 14px; font-weight: 600; color: var(--fg); margin: 0 0 8px; }
+.ye-charts .chart-box.short { height: 200px; }
+.ye-charts .trend-axis { margin-top: 4px; }
+
 /* ---------------------------------------------------------------------------------------------------------
    Department and bureau pages: breadcrumbs, in-page links, one Compare panel.
    --------------------------------------------------------------------------------------------------------- */
