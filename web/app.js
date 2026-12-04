@@ -4305,7 +4305,7 @@
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
     else if (route.name === 'terms') page = termsPage(q);
-    else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
+    else if (route.name === 'calendar') page = calendarPage();
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
