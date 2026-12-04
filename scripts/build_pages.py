@@ -13,6 +13,8 @@ Addresses per government, all from web/data/manifest.json and the government's w
   /<route>/                                   the overview
   /<route>/changes, about, terms, tax         the government's pages
   /<route>/budget-calendar                    every government: one without the feature shows its "no calendar yet" view
+  /<route>/home-rule                         the panels of that calendar file marked page: home-rule (the City's
+                                              Home Rule page); an address only where the file has a `home_rule` block
   /<route>/department/<slug>                  every department in budget.json org.departments
   /<route>/department/<slug>/bureau/<slug>    every unit in budget.json org.units
 
@@ -79,6 +81,10 @@ def government_pages(entry: dict) -> list[str]:
     # government's calendar, and one without the feature draws its "no calendar yet" view (renderCalendar), so the
     # address must exist for that direct open to work.
     pages = ["", "changes", "about", "terms", "tax", "budget-calendar"]
+    # The Home Rule page is a second page from the same calendar file (its `home_rule` block): only a government whose
+    # file has one gets the address.
+    if (entry.get("calendar") or {}).get("home_rule"):
+        pages.append("home-rule")
     budget = _read_json(WEB / entry["data_path"] / "budget.json")
     # The Fund Balance and debt page exists where the forms print both a Fund Balance Summary and a debt schedule
     # (manifest.py sets `fund_balance_page` on the same rule).
