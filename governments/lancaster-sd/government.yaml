@@ -9,10 +9,10 @@ id: "lancaster-sd"                         # lower case letters, digits, dashes 
 name: "School District of Lancaster, Pennsylvania"                # the district's full name as its PDE-2028 cover prints it
 short_name: "School District of Lancaster"         # the first part of every tab title and the fund tables' government name; short of the full name above
 kind: school_district                    # safe default: picks the words in kinds/school_district.yaml (School Board, Superintendent, Function, Object...)
-route: school                            # safe default (PLAN.md D6): addresses /school/... Only one School District can use this route per site
+route: school                            # addresses /school/... Only one School District can use this route per site
 
 # --- Fiscal year ------------------------------------------------------------------------------------------------
-# July 1 to June 30 (PLAN.md D1). A year is stored as the calendar year it ends in (a July-June year shows as "start–end", stored as its end year).
+# July 1 to June 30. A year is stored as the calendar year it ends in (a July-June year shows as "start–end", stored as its end year).
 fiscal_year:
   start_month: 7                         # safe default for a Pennsylvania school district (the PDE-2028 cover prints the budget year)
   label: "{start}–{end_short}"           # safe default: shown as start year, dash, last two digits of the end year
@@ -46,7 +46,7 @@ display:
 # auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
 features:
   reserve: auto                          # the form's Fund Balance Summary page feeds balance.csv; shown once the parse step writes it
-  staffing: "off"                        # the form prints no staffing schedule (PLAN.md Phase 5)
+  staffing: "off"                        # the form prints no staffing schedule
   actuals: "off"                         # audited reports are not part of the first pass
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
