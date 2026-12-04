@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/debt.schema.json",
+  "title": "debt.csv",
+  "description": "A form's Schedule of Indebtedness, kept by hand until the reader parses those pages: what the government owes at each printed date, line by line, with the printed totals. Rows are per document, so two forms' estimates of one date stay two estimates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "fund", "kind", "code", "name", "amount", "source_doc", "source_page", "evidence"],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the form prints the balance at, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2026-06-30"]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The fund the form's block names.",
+      "minLength": 1,
+      "examples": ["General Fund"]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "line = one 05xx liability line; long_term_total = the fund's printed total of those lines; short_term = the fund's printed short-term payables; total_indebtedness = the form's printed TOTAL INDEBTEDNESS.",
+      "enum": ["line", "long_term_total", "short_term", "total_indebtedness"],
+      "examples": ["line"]
+    },
+    "code": {
+      "type": "string",
+      "x-type": "code",
+      "description": "The form's 4-digit liability code (0510, 0520, 0530, 0540, 0550, 0560, 0599), or 'total' / 'short' for the printed totals.",
+      "pattern": "^[\\w.]+$",
+      "examples": ["0510"]
+    },
+    "name": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The line's name as printed.",
+      "minLength": 1,
+      "examples": ["Bonds Payable"]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed amount, in dollars.",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "examples": ["266000000"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The form's file name, as in books/.",
+      "minLength": 1,
+      "examples": ["2026-27 gfb lancaster sd.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of the form that prints the line.",
+      "pattern": "^\\d+$",
+      "examples": ["20"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The printed heading or total the row comes from.",
+      "minLength": 1,
+      "examples": ["Schedule Of Indebtedness, Long-Term Indebtedness, 06/30/2026 Estimate"]
+    }
+  }
+}

@@ -435,7 +435,7 @@ python scripts/check_dataset.py --gov <id>
 
 The build turns the canonical CSVs into `web/data/<id>/{budget,changes,conflicts}.json` and refreshes `web/data/manifest.json`; the check recomputes every figure without importing the build and must end `0 series mismatches`.
 
-A government not listed in `site.yaml` (a new area, or the district while it is unpublished) gets no address pages and stays out of `--all`. Send its build to a scratch folder instead:
+A government not listed in `site.yaml` (a new area, or a district you have not published yet) gets no address pages and stays out of `--all`. Send its build to a scratch folder instead:
 
 ```bash
 python scripts/build_dataset.py --gov <id> --out "$TMPDIR/<id>"
@@ -541,7 +541,7 @@ Every value is data; the schema is in `schemas/government.schema.json` and the f
 |---|---|---|
 | `id` | `lancaster-sd` | the folder name under `governments/`; lower case letters, digits, dashes |
 | `name` | `School District of Lancaster` | the full name, as the publisher prints it |
-| `short_name` | `SDoL` | running head and the first part of each tab title |
+| `short_name` | `School District of Lancaster` | the first part of each tab title, the government's row in the tax tables and the Funds and terms cross-links; short of the full name, and never an abbreviation a reader has to decode |
 | `kind` | `school_district` | picks the kind's vocabulary; `city`, `county` or `school_district` |
 | `route` | `school` | `/school/…`; one government of each kind per site |
 | `fiscal_year.start_month` | `7` | 7 for a July–June school year; 1 for a calendar year |
@@ -638,7 +638,7 @@ The build writes `web/data/<id>/` and, because the government is now listed, the
 
 1. Push the repository to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. Every push to `main` runs `.github/workflows/pages.yml`: it validates the config, runs the portability check, builds and checks every government, builds the unpublished School District into a scratch folder, copies `web/` with the PDFs in place of the `pdfs` link, and publishes.
+3. Every push to `main` runs `.github/workflows/pages.yml`: it validates the config, runs the portability check, builds and checks every government (the City, the County and the School District), copies `web/` with the PDFs in place of the `pdfs` link, and publishes.
 4. Custom domain (optional): add the DNS record, enter it under **Settings → Pages → Custom domain**, wait for the certificate, then tick **Enforce HTTPS**. The domain is stored in Pages settings; no `CNAME` file.
 
 The PDFs are published at `<site>/pdfs/<id>/…` if you set `pdf_path` that way and point `web/pdfs` at your government's `sources/` folder. In this repository `web/pdfs` is a symlink; `cp -RL` in the workflow follows it.

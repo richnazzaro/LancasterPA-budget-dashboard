@@ -2,7 +2,7 @@
 
 This is the School District kind page: the differences from [ONBOARDING.md](../ONBOARDING.md) Parts A and B, for a district that files Pennsylvania's PDE-2028 form. The common pipeline is in ONBOARDING; this page covers what only a district has: finding the state's PDFs, the form's pages, the income rules, the district's wording and its tax rates. Every command below was run from the repository root on a scratch copy of the repository, with the School District of Lancaster's 2025-26 and 2026-27 forms set up as `lancaster-sd`. The output excerpts are real; the scratch copy has been deleted. Each step shows the command with placeholders, then the same command filled in for Lancaster, then what it printed. Another district's page numbers, totals and counts will differ.
 
-Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is built and checked but not listed in `site.yaml`, so the site still shows the City and County only.
+Where the guide stops: **publish**. Steps 3–7 take one form through `read` → `detect` → `review` → `parse`, step 9 maps the district, step 10 adds its tax rates, and [section 3](#3-taking-it-to-the-site) builds and checks the site data and says how a district is published. The School District of Lancaster is listed in `site.yaml` and published with the City and the County.
 
 In the commands, two placeholders stand for your district's names. Type your own value in place of the whole placeholder, angle brackets included:
 
@@ -91,6 +91,13 @@ done
 **If you get "page not found":** check the name is all lower case and matches `InstName` letter for letter, and that the year is written `2026-27` (not `2026-2027`). The newest year appears after the state posts it (its page says new files go up at the end of August). Checked on 2026-11-30: 2021-22 through 2026-27 were there for `lancaster sd`; 2017-18 was not.
 
 Use the state's copy rather than the district's own website: a district's site may block downloads by script (the pilot district's returned 403 when checked on 2026-11-28, and its "Budget 2026-2027" link pointed at a different document).
+
+The pilot carries **six years** of the form, 2021-22 to 2026-27, all from the state's GFB address above: `2021-22 gfb lancaster sd.pdf`, `2022-23 …`, `2023-24 …`, `2024-25 …`, `2026-27 …`, plus the district copy of 2025-26 (`25-26 budget.pdf`, the same form printed 7/8/2025). Two things to know when you copy this:
+
+- The **2022-23 filing** carries the whole form twice (pages 7–35 and 37–65, identical). Its book reads the first copy; `pages:` in the book YAML must point at that copy's pages.
+- The district's own Past Budgets page labels its files a year off from the forms inside them (its "Budget 2024-2025" link opens the form whose year ends 6/30/2024). The form's own dates win: the year it closes on is the `book_year`.
+
+With six forms the site shows the whole run: the Fund Balance from $30.6M at 6/30/2021 to −$8.4M at 6/30/2026, and total indebtedness from $186.0M to $301.4M, with five dates carrying two estimates (2022, 2023, 2024, 2025 and 2026) because each form prints the date it opens with as well as the one it closes.
 
 ## 2. Steps
 
@@ -467,9 +474,9 @@ Support Services,2700 Student Transportation Services,bureau,,,,,Form function 2
 Other Financing Uses,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,"Form function 5100 (p17): debt payments and transfers out. One function, so no units under it; the row names the function in unit."
 ```
 
-A function the file does not list is shown as its own department, so you can start with a few rows; Lancaster's `mapping/units.csv` is header-only (every function its own department), and the rows above show how a district that groups them writes the file.
+A function the file does not list is shown as its own department, so you can start with a few rows; Lancaster's `mapping/units.csv` writes the grouping above (the file's four department rows are Instruction, Support Services, Noninstructional Services and Debt & Other Financing, with all 18 functions under them), so 18 spending functions and 4 revenue groups become 8 departments.
 
-The site's words for these levels come from `kinds/school_district.yaml`: today "Function" for a department and "Program" for a unit. If you group as above, those words should change too (see [section 4](#4-decisions-you-make-in-the-pilot)). Write the decision down there either way.
+The site's words for these levels come from `kinds/school_district.yaml`: today "Area" for a department (the state form's 1000s group) and "Function" for a unit. If you group differently, those words should change too (see [section 4](#4-decisions-you-make-in-the-pilot)). Write the decision down there either way.
 
 #### 9b. `mapping/income_rules.csv`: what is not income
 
@@ -500,6 +507,7 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 | `class` | Means | Effect on the site |
 |---|---|---|
 | `transfer` | Money moved in from another of the district's own funds, or between programs inside the same fund | Left out of income everywhere |
+| `borrowing` | Money the district receives by borrowing: bond and note proceeds, extended-term financing, leases, right-to-use agreements | Left out of income. The form itself classes these as other financing sources, "separately from revenues"; the site says how much borrowed money fills the gap between income and spending |
 | `charge` | A charge one of the district's funds pays another for services | Kept in the receiving fund's income, labelled, left out of the All funds total |
 | `draw` | Money taken from savings (fund balance) to balance the budget | Left out of income. The state form has no such revenue line (its savings are on the Fund Balance Summary page), so you shouldn't need it |
 | `income` | The name looks like one of the above, but it really is outside money | Counted as income. The row records that you checked it, so the check stops flagging it |
@@ -510,7 +518,7 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 |---|---|---|
 | `code` | The four-digit code, exactly as in `income.csv` | `9800` |
 | `fund` | Leave empty. The form has only the General Fund | |
-| `class` | One of the four above | `transfer` |
+| `class` | One of the five above | `transfer` |
 | `lines` | The line's name as printed | `Intrafund Transfers In` |
 | `evidence` | Why, with the form page and the Chart of Accounts' own words. Put it in double quotes if it contains a comma | see below |
 
@@ -519,14 +527,15 @@ That is four different codes. One row in `income_rules.csv` covers a code in eve
 1. **9800 Intrafund Transfers In ($16,000,000, p7) → `transfer`.** The Chart of Accounts says: "Proceeds received from one program or activity from another program or activity within the same fund ... reported here as a transfer in, NOT as revenues". It is the district's own money moving inside the General Fund.
 2. **9350 Enterprise Fund Transfers ($250,000, p7) → `transfer`.** "Fund transfers from an Enterprise Fund" (sub-code 9351 is the Food Service Fund). It is money from another of the district's own funds.
 3. **7340 State Property Tax Reduction Allocation ($8,723,338, p6) → `income`.** The word "Allocation" makes the check flag it, but it is real state money: "Revenue received from the Commonwealth of PA designated for school district property tax reduction" (Act 1 of 2006). The row marks it as checked.
-4. **9200 Proceeds from Extended Term Financing ($3,000,000, p7) → your decision.** This is borrowed money (loans and leases). It isn't a transfer, and it isn't taxes, grants or fees either. None of the four classes says "borrowed". Either write no row, so it is counted as income for now, or ask for a `borrowing` class to be added to the engine first. Record the choice in [section 4](#4-decisions-you-make-in-the-pilot) either way.
+4. **9200 Proceeds from Extended Term Financing ($3,000,000, p7) → `borrowing`.** This is borrowed money (loans and leases). The Chart of Accounts defines 9200 as "proceeds from extended term financing agreements, leases, and SBITAs" and says the whole 9000 group is "classified separately from revenues", so it is not income. The site leaves it out and names it when it explains what fills the gap between income and spending.
 
-The finished file for those decisions (9200 left out until you decide):
+The finished file:
 
 ```
 code,fund,class,lines,evidence
 9800,,transfer,Intrafund Transfers In,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: proceeds from another program within the same fund, reported as a transfer in, NOT as revenues."
 9350,,transfer,Enterprise Fund Transfers,"Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: fund transfers from an Enterprise Fund (9351 Food Service Fund)."
+9200,,borrowing,"Proceeds from Extended Term Financing, Leases, and Other Right-to-Use Arrangements","Form p7, 9000 Other Financing Sources. Chart of Accounts 2026-27: 9200 is ""proceeds from extended term financing agreements, leases, and SBITAs"", and the 9000 group is ""classified separately from revenues"". Money the district borrows and must repay (the repayments are in function 5100), not revenue."
 7340,,income,State Property Tax Reduction Allocation,"Form p6, 7000 Revenue from State Sources. Chart of Accounts 2026-27: revenue from the Commonwealth designated for property tax reduction (Act 1 of 2006). Outside money; ""Allocation"" is only in the name."
 ```
 
@@ -534,7 +543,7 @@ Other lines you may meet in another district's or year's form:
 
 | Code and name | Usual decision | Why |
 |---|---|---|
-| 9100 Sale of Bonds / Notes | your decision, as for 9200 | borrowed money |
+| 9100 Sale of Bonds / Notes | `borrowing` | borrowed money |
 | 9300 Interfund Transfers In (and other 93xx) | `transfer` | from another of the district's funds |
 | 9400 Sale of or Compensation for Loss of Fixed Assets | no row (income) | money from outside, for property sold or insured losses |
 | 9900 Other Financing Sources Not Listed Elsewhere | look it up in the district's own budget book; usually no row | the form gives no detail |
@@ -568,7 +577,13 @@ The site's Income Sources panel shows income by source (each tax, the big state 
 | `source` | The name the site shows | `Real estate tax` |
 | `evidence` | The line's printed name and page, and why it belongs to this source | `Line "Current Real Estate Taxes" in 6000 Revenue from Local Sources (form p6).` |
 
-Lancaster's largest lines in 2026-27 were `6111 Current Real Estate Taxes` ($85,734,805), `7111 Basic Education Funding-Formula` ($80,777,920), `7820 State Share of Retirement Contributions` ($26,900,000) and `6150 Current Act 511 Taxes - Proportional Assessments` ($12,100,000). To list your district's revenue lines, largest first:
+Lancaster's file names its 37 income lines in 19 sources; the 38th, `9200`, is borrowed money and has a rule in `income_rules.csv` instead. The names group only what the form itself puts together, and each row's evidence quotes the printed line: real estate tax takes `6111`, `6112` (new construction billed during the year) and `6400` (the same tax collected late); `6140` and `6150` are the Act 511 taxes; `7311`/`7312` are pupil transportation; `7810`/`7820` are the state's share of Social Security and pensions; Title II–IV, the vocational grant, other restricted grants and the bond interest subsidy are "Other federal grants"; the small state lines (orphans, vocational, migratory, building reimbursement, health services, Safe Schools) are "Other state aid". `9200` has no row: `income_rules.csv` classes it `borrowing`, so it never reaches the panel, and the pages name it where they explain the gap between income and spending.
+
+The panel's note follows the file: a district that names no sources shows the kind file's sentence about the printed revenue groups; one that names them (as Lancaster now does) shows the City's sentence about following the account numbers.
+
+`mapping/units.csv` can also name the four revenue groups, so a group's own page and the breadcrumb read plainly instead of "6000 Revenue from Local Sources". Lancaster's rows map them to Local revenue, State revenue, Federal revenue and Other financing; What changed still lists income by the form's printed groups (`6000`–`9000`), because that summary is built from the groups, not from this file.
+
+To list your district's revenue lines, largest first:
 
 ```bash
 cut -d, -f1,6,7,9 governments/lancaster-sd/data/income.csv | sort -t, -k4 -rn | head -20
@@ -594,7 +609,44 @@ code,fund,source,evidence
 
 To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`).
 
-### Step 10. Tax rates: add them by hand
+#### 9d. `mapping/debt.csv`: what the district owes
+
+The form prints a **Schedule of Indebtedness** (Lancaster: pages 20–25, headed "Schedule Of Indebtedness (DEBT)"): each fund's `0510` Bonds Payable, `0520` Extended-Term Financing Agreements, `0530` Lease and Other Right-To-Use Obligations, `0540` Accumulated Compensated Absences, `0550` Authority Lease Obligations, `0560` OPEB and `0599` Other Noncurrent Liabilities, at two dates (its prior 30 June, estimated, and the budget year's 30 June, projected), then the fund's printed Total, the Short-Term Payables block and **TOTAL INDEBTEDNESS**.
+
+The reader does not parse those pages yet, so the file is hand-kept, one row per printed line and total:
+
+| Column | What to write |
+|---|---|
+| `as_of` | The date the figure is at, `YYYY-MM-DD` |
+| `fund` | The fund the form's block names |
+| `kind` | `line` (one 05xx row), `long_term_total` (the fund's printed Total), `short_term` (the Short-Term Payables row), `total_indebtedness` (the printed TOTAL INDEBTEDNESS) |
+| `code` | The 05xx code, or `total` / `short` for the printed totals |
+| `name` | The line's name as printed |
+| `amount` | The printed amount |
+| `source_doc`, `source_page` | The form and the page it is on |
+| `evidence` | The printed heading or total the row comes from |
+
+Rows keep their document, so two forms' estimates of one date stay two estimates, as the Fund Balance Summary does. `build_school.py` (`build_debt()`) writes them into `budget.json` `debt`, the Fund Balance page prints them under **What the District Owes** (newest form per date, the older estimate named under the table), and `check_school.py` re-adds each fund's lines to its printed total and the long-term plus short-term payables to the printed TOTAL INDEBTEDNESS.
+
+For Lancaster the schedule shows `0510` bonds of $150.0M at 6/30/2025 and $266.0M at 6/30/2026 (the 2025–26 form projected $150.0M for that date), $255.0M projected for 6/30/2027, $5.4M of compensated absences throughout, and $30.0M of short-term payables at every date. `0520` and `0530` print no balance even though the revenue side shows `9200` proceeds of $4.0M (2025–26) and $3.0M (2026–27): the year's new financing is not yet an outstanding balance on the schedule, which is worth asking the district about.
+
+### The audits: `mapping/actuals.csv`
+
+The ACFR's **Budgetary Comparison Statement – General Fund** prints the final budget and the actual side by side (revenues by source, spending by function, other financing, net change, beginning and ending fund balance). The site does not read the ACFR, so the General Fund's totals are kept by hand in `mapping/actuals.csv`, one row per line for both columns (`budget`, `actual`), with the page. Two years are there now (2022–23, `ACFR-2023.pdf` p. 44; 2023–24, `ACFR-2024.pdf` p. 43); the FY2024-25 report is not readable here (the district's site answers 403 and no archive holds it), so add it when a copy is available.
+
+`build_school.py` `build_actuals()` writes it to `budget.json` `actuals`; `check_school.py` re-adds each column's revenues, spending and financing to its net change and the net change to the ending balance. The page prints it as **What the Audits Show**.
+
+Two things the statements show that the forms do not: the audit groups **transfers out** and borrowed money under other financing, so its "expenditures" run below the form's; and the transfers out were far larger than budgeted — $3.5M budgeted against **$16.1M** actual in 2022–23 and **$16.6M** in 2023–24. That is the only record of money being moved between funds at this size, and it is why the site does not treat the 2026–27 `9800` transfer as income.
+
+### The tax rate: `mapping/tax_rates.csv`
+
+Each form's "Comparison of Tax Rate Changes to Index" page prints the millage for the year and the year before, with the Act 1 index. `mapping/tax_rates.csv` holds one row per year (2021–22 22.6731 → 2026–27 26.6749), which `features.tax_estimate: auto` turns into the **Your taxes** page: the rate table and a box that puts the rate on an assessed value. The Act 1 index stays in each row's evidence; the page says a rate is tested against it but does not test it.
+
+### The Fund balance page
+
+`build_pages.py` gives a government whose `budget.json` has both `reserve` and `debt` one more address, `/<route>/fund-balance`: the Fund Balance view (the estimate at each date, how the balance changes, the two estimates, What the District Owes, what the balance is made of, and the balance by year), linked in the header between **What changed** and **Your taxes**. `manifest.py` sets the same rule as `fund_balance_page`, which is what shows or hides that link; City and County keep their reserve as a Fund-list view only. The Overview keeps a compact **Fund Balance and Debt by Year** panel (one row per 30 June: the printed balance beside the printed total indebtedness, the newest form's figure for each date, the other form's balance footnoted), and the Fund list's Fund balance entry opens the page rather than drawing the balance twice.
+
+
 
 **This step is manual.** Nothing in the pipeline reads a tax rate yet — not for a school district, not for a City or County budget book. The district's form does print its rates (Real Estate Tax Rate Report, pages 8–12), but `build_school.py` does not read those pages; the rates reach the site only from the hand-kept file below. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
 
@@ -620,19 +672,28 @@ p12 states the change in words as well: `25.4775 → 26.6749, 4.70%, Yes, index 
 ```
 tax,year,label,rate,unit,assessed_year,account,source,evidence
 real_estate,2026,2025–26,25.4775,mills,2026,,2026-27 gfb lancaster sd.pdf#page=8,"b. Real Estate Mills 25.4775 (the 2025-26 rate this form compares against)"
-real_estate,2027,2026–27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=8,"l. 2026-27 Real Estate Tax Rate 26.6749"
+real_estate,2027,2026–27,26.6749,mills,2026,,2026-27 gfb lancaster sd.pdf#page=8,"l. 2026-27 Real Estate Tax Rate 26.6749, computed on the 2026-27 assessed value of $3,686,198,000 (d), with the base mills subject to the index still 25.4775, ""if no reassessment"""
 ```
 
-- `tax`: `real_estate` (mills on assessed value) or `earned_income` (percent). A PDE-2028 form prints only real estate.
+- `tax`: `real_estate` (mills on assessed value) or `earned_income` (percent). A PDE-2028 form prints the earned income rate only on its Act 1 page (`6151`, "%"), where a district has one.
 - `year`: the tax year the site's tax page compares (`site.yaml` `tax_estimate.this_year` and `next_year`). **The form labels rates by school year, not tax year.** Work out which calendar year the county bills each rate in from the county's millage table (Lancaster's table prints `25.4776` for `2025-2026 School`), write the choice down, and if the district's 2026-27 rate is billed in 2026, both years move down by one from the example above.
-- `assessed_year`: the year whose assessed values the rate applies to (p8 `a` and `d`). It differs from `year` only across a reassessment.
-- `account`: **leave it empty.** The schema takes a City/County `org-object` code (`1000001-400000`); a school form's codes are plain (`6111`), so `validate_config.py` rejects them. An empty `account` also means a `policy_notes.csv` row cannot attach a step to this rate (see below).
+- `assessed_year`: the county roll the rate is levied on, **not** the form's school-year label. Lancaster's 2026-27 rate applies to the 2026 assessment (p8 `d`, $3,686,198,000 — the 2025-26 roll plus new construction), so it names 2026, the same roll as the row above it: the tax page then asks for one value, and the reassessment note stays off the district's page. A rate across a reassessment names the new roll (the City's 2027 row names 2027), and the page asks for two values.
+- `account`: **leave it empty.** The schema takes a City/County `org-object` code (`1001-400000`) or a plain code, but a school rate is not booked to one budget line. A blank `account` also means a `policy_notes.csv` row cannot attach a step to this rate: the rate row's own figure is the one shown.
 - `source`: `<pdf>#page=N` under `web/pdfs/<route>/`, an `https://` address, or `user-provided; …` when no document prints it (the page then says so).
 - `evidence`: the form's own words or table row, so the next reader can check it.
 
 **Then the site's own settings:** `government.yaml` gets `features.tax_estimate: auto`, and `site.yaml` needs the tax page's years and groupings — `this_year`, `next_year`, a `combinations` entry naming the governments whose rates add up for one property, `default.<id>` for the district's opening view, and a `lookup` address where a reader finds their assessed value. Without a combination that includes the district, its tax page has no grouping to show.
 
 **Check it:** `python scripts/validate_config.py` (the CSV against its schema) and `python scripts/check_dataset.py --all` (or `--gov <id>`), whose "Tax rates for the tax estimate page" section validates every row, cross-checks a rate the government also prints as a context fact, and fails when `web/data/tax_rates.json` is out of date. Our code does **not** yet check the index arithmetic: compare your rows with p9 by hand (`26.6749 ≤ 26.7258`, excess `0.0000`, "within index Yes") until it does.
+
+**Give the district a "What it costs you" block.** `notes/policy_notes.csv` (schema `schemas/csv/policy_notes.schema.json`) carries the rate change the home page reports, one row for the newest budget:
+
+```
+year,figure,item,text,source,account,rate_from,rate_to,unit,change_pct
+2027,budget,Property tax,"The 2026-27 budget raises the real estate tax from 25.4775 to 26.6749 mills, 4.70% against the Act 1 index of 4.9%.",2026-27 gfb lancaster sd.pdf#page=12,,25.4775,26.6749,mills,4.70
+```
+
+`figure` is `budget` — a district shows one figure a year. `rate_from` must equal the year-before row in `tax_rates.csv` (`check_dataset.py` fails otherwise), and `unit` is `mills` or `%`. **Quote `text`**: an unquoted comma breaks the CSV and the schema rejects the row. Leave `account` empty (a district's rate is not booked to one line; see step 10). `build_school.py` writes the rows into `changes.json` `policy`; the home's **What it costs you** block and the What changed tax tile read them. A rate levied on the assessment as it stands — not a reassessed one — is named as such under the block, from the rate rows' `assessed_year`.
 
 ## 3. Taking it to the site
 
@@ -645,12 +706,12 @@ python scripts/check_dataset.py --gov <id>
 
 `build_dataset.py` sees that the district's books are `layout_family: pde2028` and runs the School District build (`scripts/build_school.py`); `check_dataset.py` runs its check (`scripts/check_school.py`).
 
-**Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it. Lancaster is built and checked but stays out of that list for now, so `--all` skips it and the site keeps the City's and County's pages. To verify it while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
+**Not listed, not published.** A district is on the site only when `site.yaml` `governments` lists it; Lancaster is listed and published with the City and the County. A district you have not listed is skipped by `--all`, and the site keeps the City's and County's pages; to verify one while it is unpublished, send the output to a scratch folder and check that instead (the last two commands in the Lancaster example below; `--data` takes the same folder):
 
-**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These are generated at build time and are not committed, published or not. Until the district is listed they are a preview: after you have looked at them, delete the folder, for Lancaster:
+**What the build writes.** Three files in `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`), a fresh `web/data/manifest.json`, and the address pages (`web/<route>/…/index.html`, for this district `web/school/…`) only when the district is listed in `site.yaml`. These are generated at build time and are not committed, published or not. Until the district is listed they are a preview: after you have looked at them, delete the folder (`rm -rf web/data/<id>`), and `git status --short` stays clean because `web/data/` is not tracked. Lancaster's are kept, the district being published:
 
 ```bash
-rm -rf web/data/lancaster-sd          # for another district: rm -rf web/data/<id>
+rm -rf web/data/<id>                  # only for a district you have not listed
 git status --short                    # clean: web/data/ is not tracked
 ```
 
@@ -676,22 +737,22 @@ python scripts/check_dataset.py --gov lancaster-sd
 
 ```
 Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
-  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
-  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  2026|budget   147 lines  revenue    282,998,632  income    278,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    282,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
   printed totals: 112, flagged 0
-  not in mapping/units.csv (each its own department): 22
+  not in mapping/units.csv (each its own department): 4
   2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 63,811 bytes
+  budget.json: 64,167 bytes
   conflicts.json: 3 bytes
-  changes.json: 12,086 bytes
-Manifest: web/data/manifest.json (55,255 bytes)
-Pages: 109 address pages + web/404.html under web/ (scripts/build_pages.py)
+  changes.json: 12,768 bytes
+Manifest: web/data/manifest.json (76,400 bytes)
+Pages: 107 address pages + web/404.html under web/ (scripts/build_pages.py)
 ```
 
-Read it as: in 2026-27 the form prints $301,400,000 of revenue (p5), of which $285,150,000 is income: the $16,000,000 of 9800 Intrafund Transfers In and the $250,000 of 9350 Enterprise Fund Transfers are left out by `income_rules.csv`. Spending is $300,800,000 (p13). All 112 printed totals match their lines. The 22 functions and revenue groups are each their own department until `units.csv` groups them. The 2025-26 form expects to end the year (June 30, 2026) with $6,738,584; the 2026-27 form starts from −$8,407,459 for the same day. Both are shown, with the difference.
+Read it as: in 2026-27 the form prints $301,400,000 of revenue and other financing sources (p5-7), of which $282,150,000 is income: borrowing is not counted (`9200`, $3,000,000) and neither are the $16,000,000 of 9800 Intrafund Transfers In and the $250,000 of 9350 Enterprise Fund Transfers, by `income_rules.csv`. Spending is $300,800,000 (p13). All 112 printed totals match their lines. Spending is grouped by the state's own thousands groups (Instruction, Support Services, Noninstructional Services, Debt & Other Financing), and each group's total is the Total the form prints for it (p15–17), not this site's sum; the 18 functions sit under those four areas. The 2025-26 form expects to end the year (June 30, 2026) with $6,738,584; the 2026-27 form starts from −$8,407,459 for the same day. Both are shown, with the difference.
 
 The check, shortened (it prints about 50 lines):
 
@@ -699,18 +760,18 @@ The check, shortened (it prints about 50 lines):
 ok   2026|budget  from 25-26 budget.pdf (expected 25-26 budget.pdf, book_year 2026)
 ok   2027|budget  from 2026-27 gfb lancaster sd.pdf (expected 2026-27 gfb lancaster sd.pdf, book_year 2027)
 ok   2027|budget: 145 lines shown, 145 non-zero CSV rows
-ok   58 account codes in 22 units and 22 departments (22 not in units.csv); unit and department totals add up in every series; income flags match the lines
+ok   58 account codes in 22 units and 8 departments (0 not in units.csv); unit and department totals add up in every series; income flags match the lines
 ok   112 printed totals of 112 re-read with page and document, sums re-added; 0 over rounding
 ok   2026-27 gfb lancaster sd.pdf: beginning -8,407,459 + revenues 301,400,000 - expenditures 300,800,000 = -7,807,459; printed ending -7,807,459
 ok   2026-06-30: 2026 form ending 6,738,584 and 2027 form beginning -8,407,459 shown side by side (difference -15,146,043, two estimates, not chained)
 ok   128 changed lines (expected 128), values, documents and pages
-ok   all            revenue  2027|budget  changes.json    285,150,000  CSV    285,150,000
+ok   all            revenue  2027|budget  changes.json    282,150,000  CSV    282,150,000
 ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look-alikes
 
 0 series mismatches
 ```
 
-The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax pages are not read (the tax estimate stays off for the district), and the review page still classes the form's pages `narrative`. During the pilot, Hermes fixes what you hit as a generic engine change (no district name in code). You report what you hit.
+The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax rates are not read from the form (the tax estimate stays off until you write `mapping/tax_rates.csv` and set `features.tax_estimate: auto` — step 10), and the review page classes the form's pages `narrative`. What the engine gets wrong, it fixes as a generic change (no district name in code). You report what you hit.
 
 ### Previewing the district on your computer
 
@@ -734,31 +795,31 @@ python scripts/build_dataset.py --all
 git status --short                # clean: web/data/ is not tracked
 ```
 
-For Lancaster, with `  - lancaster-sd` added after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged) and writes 50 more address pages, 159 in all:
+For Lancaster, with `  - lancaster-sd` listed after `lancaster-county`, `build_dataset.py --all` ends with the district's part of the build (the City and County parts above it are unchanged). The sample below is from the guide's two-form scratch set-up, 138 address pages in all; with the district's six forms as it stands today the same run reports the same shape of lines for each of the six years, 352 printed totals, and `Pages: 143 address pages + web/404.html` (then `build_pages.py --check`: 139 address pages and 5 redirects):
 
 ```
 == lancaster-sd
 Books: 25-26 budget.pdf (book_year 2026; used for 2026), 2026-27 gfb lancaster sd.pdf (book_year 2027; used for 2027)
-  2026|budget   147 lines  revenue    282,998,632  income    282,748,632  spending    281,548,710  from 25-26 budget.pdf
-  2027|budget   145 lines  revenue    301,400,000  income    285,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
+  2026|budget   147 lines  revenue    282,998,632  income    278,748,632  spending    281,548,710  from 25-26 budget.pdf
+  2027|budget   145 lines  revenue    301,400,000  income    282,150,000  spending    300,800,000  from 2026-27 gfb lancaster sd.pdf
   printed totals: 112, flagged 0
-  not in mapping/units.csv (each its own department): 22
+  not in mapping/units.csv (each its own department): 4
   2026|budget Fund Balance: beginning    5,288,662 (2025-06-30)  ending    6,738,584 (2026-06-30)  from 25-26 budget.pdf
   2027|budget Fund Balance: beginning   -8,407,459 (2026-06-30)  ending   -7,807,459 (2027-06-30)  from 2026-27 gfb lancaster sd.pdf
   2026-06-30: 2026 form ending 6,738,584 vs 2027 form beginning -8,407,459 (two estimates, difference -15,146,043; not chained)
 Conflicts: 0 (web/data/lancaster-sd/conflicts.json)
-  budget.json: 63,811 bytes
+  budget.json: 64,167 bytes
   conflicts.json: 3 bytes
-  changes.json: 12,086 bytes
-Manifest: web/data/manifest.json (58,528 bytes)
-Pages: 159 address pages + web/404.html under web/ (scripts/build_pages.py)
+  changes.json: 12,768 bytes
+Manifest: web/data/manifest.json (84,476 bytes)
+Pages: 138 address pages + web/404.html under web/ (scripts/build_pages.py)
 ```
 
 `check_dataset.py --all` checks the three governments; the district's part starts with its pages and ends like the City's and the County's:
 
 ```
 == lancaster-sd
-ok   pages: 50 address pages for lancaster-sd match web/index.html
+ok   pages: 31 address pages for lancaster-sd match web/index.html
 ...
 0 series mismatches
 --all: 3 government(s) passed
@@ -774,12 +835,14 @@ What you should see at `http://localhost:8765/school/`:
 
 - the switch at the top of the left rail has a third tab with your `text.switch_label`, and every page of the district is under `/school/…`;
 - every year as a school year: **2026–27 Budget**, "What changed in 2026–27", "2025–26 Budget" in Compare with, 2025–26 and 2026–27 on the Totals by Year chart;
-- Spending $300,800,000 as printed, and Income $285,150,000 marked *calculated* (it leaves out the two transfers); the spending list is the 18 functions, the income list the four revenue groups, and a revenue group's own page (`/school/department/6000-revenue-from-local-sources/`) opens on Income;
-- **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
-- no Staff section, no "Your taxes" link, no budget calendar link, and no Figure words on Funds and terms until the district has `content/terms.yaml`;
+- Spending $300,800,000 as printed, and Income $282,150,000 marked *calculated* (it leaves out the borrowed $3.0M and the two transfers); the spending list is the state's four areas — Instruction, Support Services, Noninstructional Services and Debt & Other Financing — with the 18 functions under them ("Spending by Function" on each area's page); the income list names 19 sources, and the four revenue groups' own pages (Local revenue, State revenue, Federal revenue, Other financing) open on Income;
+- **Fund Balance** last in the Fund list: "Estimated balance at June 30, 2027 −$7,807,459" in the shortfall colour, with the page's own note that a balance below zero is a deficit carried into the year and this budget's $600K only reduces it, the 2026–27 form's start and end, "Two Estimates for the Same Date" with June 30, 2026 at $6,738,584 (2025–26 form) beside −$8,407,459 (2026–27 form) and the difference −$15,146,043 *calculated*, the chart with two bars on that date and no line between them, and the parts of the balance the form lists;
+- no Staff section, and no Figure words on Funds and terms until the district has `content/terms.yaml`; the header shows "Your taxes" (the shared page, from `mapping/tax_rates.csv`) and "The Budget Calendar" (`content/calendar.yaml`: the Public School Code and Act 1 of 2006, with the 2027–28 cycle's election dates — refresh those each December from the Department of Education's new Act 1 timeline);
 - About shows the sections your `content/about.yaml` lists.
 
-The words on these pages come from `kinds/school_district.yaml` (Function, Program, budget form, Fund Balance Summary, School Board) unless your `government.yaml` sets its own; the names, tagline and footer are your `government.yaml` `text`, and `short_name` is the running head above every heading.
+The words on these pages come from `kinds/school_district.yaml` (Area, Function, budget form, Fund Balance Summary, School Board) unless your `government.yaml` sets its own; the names, tagline and footer are your `government.yaml` `text`, and `short_name` is the running head above every heading.
+
+The form's PDFs publish under `pdfs/<route>/`. `web/pdfs` is a symlink to the City's sources folder, which already holds `county` -> `../../lancaster-county/sources`; give the district a `<id>` -> `../../<id>/sources` link beside it (Lancaster's is `lancaster-sd`), or every source link on its pages, and on its About page, opens a 404. The publish workflow copies `web/` with `cp -RL`, which follows the link.
 
 When the build and `check_dataset.py` both work for the district and you want it published, add its id to the `governments:` list in `site.yaml`:
 
@@ -796,10 +859,11 @@ Not before: once it is listed, every `--all` build and check, and the publish wo
 
 Write each decision down (here, in the pilot notes, or in the file's `notes`/`evidence` column) with its source.
 
-- **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income (and what to do with borrowing, code 9200), and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 counted as income until a borrowing class exists."
+- **The function and object mapping** (step 9): which functions become which departments, which revenue codes are not income, and how income sources are named. Example: "Departments are the state's thousands groups; units are the functions (units.csv). 9200 is `borrowing` since 2026-12-02, so income is the form's revenue groups without it."
+- **The income sources** (step 9c): the names the income panel shows, how the What changed page groups income, and what borrowed money is called. Example (2026-12-02): 37 income lines in 19 sources, grouped only where the form itself groups them; `9200` a `borrowing` rule (not income), named in the deck's gap sentence; `display.income_group_by: source`, so What changed lists those sources instead of the form's bare 6000s groups; the four revenue groups named Local revenue, State revenue, Federal revenue and Other financing in `units.csv`.
 - **The tax-year check (D2):** the district's tax year runs July–June, and the homestead/farmstead exclusion applies to school tax. Verify both from the district's own documents before turning `tax_estimate` on, and say on the page which year each rate is for. Example: the district's 2026-27 tax resolution prints the millage and the homestead exclusion amount; cite its page. The rates themselves are typed in by hand until the form's pages 8–12 are read: [Step 10](#step-10-tax-rates-add-them-by-hand).
 - **The switch label** (`text.switch_label` in `government.yaml`): the short word on the City / County / School switch. The others are `City` and `County`, so `School` reads naturally; an abbreviation such as `SDoL` is shorter but readers may not know it.
-- **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `unit` Program and `unit_plural` Programs, `department` Function and `department_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary".
+- **The School District words** in `kinds/school_district.yaml`. They are generic defaults to confirm against the district's own documents: `department` Area and `department_plural` Areas (the state form's 1000s group), `unit` Function and `unit_plural` Functions, `self_possessive` "the District's", and `reserve_document` "Fund Balance Summary". A district that lists no `units.csv` rows shows the functions themselves at the department level, so it would want `department: Function` and `unit: Program` back.
   - **For this district only**, add a `vocabulary:` block to its `government.yaml`, just above `text:`. For example, if the district's own documents call its board the Board of School Directors:
 
     ```yaml
@@ -808,7 +872,7 @@ Write each decision down (here, in the pilot notes, or in the file's `notes`/`ev
     ```
 
     This block takes only the singular words (`governing_body`, `executive`, `department`, `unit`, `category`, `line_item`, `budget_document`, `reserve_document`, `division`, `self_reference`). Plurals and `self_possessive` can't be set here: `validate_config.py` stops with `unknown fields 'department_plural', 'unit_plural'`. If you change `department` or `unit` (for the grouping in step 9a), change the plurals in the kind file too.
-  - **For every school district**, edit `kinds/school_district.yaml` itself. For example, for the grouping in step 9a:
+  - **For every school district**, edit `kinds/school_district.yaml` itself. It already carries the words for the grouping in step 9a:
 
     ```yaml
       department: Area
@@ -816,6 +880,8 @@ Write each decision down (here, in the pilot notes, or in the file's `notes`/`ev
       unit: Function
       unit_plural: Functions
     ```
+
+    Leave them alone for a district grouped by the state's thousands groups; change them if the district's own documents use other words. The kind's `text` block carries the matching headings (`Spending by Area`, `Spending by Function`) and the Jump labels.
 
   - After editing, run `python scripts/validate_config.py` and `python scripts/check_vocabulary.py` (it checks the governments in `site.yaml`, so your district only once it is listed), and, if the kind file changed, `python scripts/manifest.py`.
 

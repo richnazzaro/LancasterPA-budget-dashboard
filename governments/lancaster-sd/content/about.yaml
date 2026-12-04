@@ -1,8 +1,39 @@
 # About page. Schema: schemas/about.schema.json. `text` keys are sections the page knows (see CONFIG.md "About page").
-# Replace the placeholder with the district's own wording, or copy sections from another government's about.yaml.
+# The district's own words. {0}, {1} … are filled from the data; a section whose data is missing is left out.
 layout:
   columns:
-    - [sources]
+    - [sources, reserve, books]
+    - [departments, validation, totals, income, data, contact]
   after: []
 text:
-  sources: "Facts and figures for the School District of Lancaster, Pennsylvania, from General Fund Budget data posted on the Department of Education website"
+  sources: |
+    <h2 class="about-h">Sources</h2>
+    <p>Every figure comes from {0} annual General Fund budget forms for the School District of Lancaster, Pennsylvania, as filed with the Pennsylvania Department of Education. Each form prints the district's budget for one school year, July 1 to June 30, so this site shows one figure per year: the <strong>Budget</strong> the form reports. Every number links to the page of the form it came from.</p>
+    <p>Years appear as soon as the form that reports them has been processed.</p>
+  reserve: |
+    <h2 class="about-h">{0}</h2>
+    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the Fund Balance Summary pages of the budget forms. Each form estimates the balance at the start of its school year (June 30 of the year before) and at its end (June 30), with the revenues and expenditures between them. The form for one year's budget makes its own estimate of the year before, so two forms can give different figures for the same June 30; both are shown side by side, and the site never uses one in place of the other.</p>
+  books: |
+    <p>Forms in use:</p><ul>{0}{1}</ul>
+    <p>Not sure what a word or fund means? See <a href="{2}">Funds and terms</a>.</p>
+    {3}
+  departments: |
+    <h2 class="about-h">Areas and functions</h2>
+    <p>The form prints its spending function by function — 1100 Regular Programs, 1200 Special Programs and so on — and this site groups the functions into the areas the form's codes mark: {5}. Each line item belongs to one function, and each function to its area, so a year can be read at either level: a line adds up to its function (1100-100 personnel salaries under 1100 Regular Programs), and a function to its area. The revenue codes group the money the same way — 6000 local, 7000 state and 8000 federal sources, then 9000 other financing, which the site does not count as income.</p>
+  validation: |
+    <h2 class="about-h">Validation</h2>
+    <p>Every line was read from the form's text by script, never retyped. Figures are shown as printed, never adjusted. Every total the form prints is kept with its page, and the site adds up the lines under it only to check it; a printed total the lines do not reach is kept and explained. Where two forms disagree about the same figure, the site uses the newer form and logs the disagreement ({0} so far). Lines of $0 are left out.</p>
+  totals: |
+    <h2 class="about-h" id="about-totals">Printed and calculated totals</h2>
+    <p>Every total is shown exactly as {0} printed it, and links to its page. The site adds up the lines under each printed total — each function, each spending category, each revenue group and the totals on the summary pages — only to check it. A difference of up to $5 on a section total, or up to 50 cents for each line in a larger roll-up, is {1} rounding to whole dollars and is not mentioned.</p>
+    <p>Where the lines add up to something else, the printed total is still the one shown. It carries a <span class="gap-mark" aria-hidden="true">{2}</span> sign, and a note beside it gives what the lines add up to and the difference.</p>
+    <p>Where the form prints no total for exactly what you are looking at — the areas regrouped from its functions, the spending categories, an income total that leaves out borrowing and transfers — the figure is this site's own sum of the lines, labelled <span class="calc-tag">calculated</span>.</p>
+  income: |
+    <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
+    <p>Income is money coming in: taxes, state and federal payments, tuition, interest and the like. The form also lists, beside its revenues, money the district <strong>borrows</strong> (extended-term financing and leases) and money <strong>moved between its own funds</strong>. The site leaves both out of income, so an income total is this site's own sum of the revenue lines, labelled calculated, rather than the form's printed total of revenues and other sources. Spending is shown as printed. The gap between income and spending is filled by those other financing lines, and the site's pages say how much borrowed money and how much transfers make it up. <a href="{1}">More on what counts as income</a></p>
+  data: |
+    <h2 class="about-h">Get the data</h2>
+    <p><a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}conflicts.json">conflicts.json</a>, <a href="{0}changes.json">changes.json</a> (what changed in {2}). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+  contact: |
+    <h2 class="about-h">Contact</h2>
+    <p>Found an error, or have a question about a figure? Email <a href="mailto:{0}">{0}</a>.</p>

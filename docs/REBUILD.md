@@ -1,10 +1,10 @@
 # Rebuilding everything by hand
 
-One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster** and the **County of Lancaster** (and the School District kept in a scratch folder): every CSV in `data/processed/` and `data/processed/county/`, every JSON file in `web/data/` and `web/data/county/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
+One ordered path from a fresh copy of the repository to the published site, for the **City of Lancaster**, the **County of Lancaster** and the **School District of Lancaster**: every CSV in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/`, every JSON file in `web/data/`, `web/data/county/` and `web/data/lancaster-sd/`, a local preview, and the live site. Nothing here needs Claude or any other assistant. For what each step does in detail, see [ONBOARDING.md](ONBOARDING.md); for what each page shows, [SITE.md](SITE.md); for every setting and label on the site, [REFERENCE.md](REFERENCE.md).
 
 Commands run from the repository root on macOS (Linux works the same way with its own package manager). After step 2, every `python` below is the project's Python 3.12, from the activated `.venv`.
 
-**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-01 (build/check for every government, `0 series mismatches`; school to a scratch folder, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
+**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-03 (build/check for every government in `site.yaml`, the three of them in one `--all` run, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
 
 ## 1. What you need
 
@@ -159,16 +159,16 @@ python scripts/build_dataset.py --all
 python scripts/check_dataset.py --all
 ```
 
-`--all` builds and checks every government in `site.yaml` (today the City and the County); each check must end with **"0 series mismatches"** and the run ends `--all: 2 government(s) passed`. `build_dataset.py` and `check_dataset.py` use only the Python standard library (plus PyYAML for the configuration files).
+`--all` builds and checks every government in `site.yaml` (today the City, the County and the School District); each check must end with **"0 series mismatches"** and the run ends `--all: 3 government(s) passed`. `build_dataset.py` and `check_dataset.py` use only the Python standard library (plus PyYAML for the configuration files).
 
-The publish workflow also builds and checks the committed but unpublished School District into a scratch folder, so nothing of it lands in `web/`:
+A government you have not listed yet is left out of `--all`; to build and check one anyway, send it to a scratch folder so nothing of it lands in `web/`:
 
 ```bash
-python scripts/build_dataset.py --gov lancaster-sd --out "$TMPDIR/lancaster-sd"
-python scripts/check_dataset.py --gov lancaster-sd --data "$TMPDIR/lancaster-sd"   # must end "0 series mismatches"
+python scripts/build_dataset.py --gov <id> --out "$TMPDIR/<id>"
+python scripts/check_dataset.py --gov <id> --data "$TMPDIR/<id>"   # must end "0 series mismatches"
 ```
 
-Without `--out`, `build_dataset.py --gov lancaster-sd` writes `web/data/lancaster-sd/` and the site pages; the district is not listed in `site.yaml`, and `web/data/` and the address pages are generated at build time and are not committed, so that output is a preview the build rewrites.
+Without `--out`, `build_dataset.py --gov <id>` writes `web/data/<id>/` and its site pages; `web/data/` and the address pages are generated at build time and are not committed, so that output is a preview the build rewrites.
 
 `build_dataset.py` writes `web/data/budget.json`, `staffing.json`, `changes.json`, `positions.json` and `conflicts.json`, then `web/data/manifest.json` (`scripts/manifest.py`) and last a copy of `web/index.html` at every address of the site (`scripts/build_pages.py`: `web/city/…/index.html`, `web/county/…/index.html`, `web/404.html`; run it alone with `python scripts/build_pages.py`, check with `--check`). `check_dataset.py` also fails when one of those pages is missing or stale. `check_dataset.py` recomputes every figure the site shows from the CSVs, checks every printed total and gap flag (it lists each ≠ flag the site shows), and must end with **"0 series mismatches"**.
 
@@ -181,7 +181,11 @@ git status --short
 git diff --stat
 ```
 
-On a clean rebuild of an unchanged repository, every file in `data/processed/` and `data/processed/county/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
+On a clean rebuild of an unchanged repository, every file in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
+
+### The School District's data
+
+The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
 
 ## 6. Preview locally
 
@@ -189,7 +193,7 @@ On a clean rebuild of an unchanged repository, every file in `data/processed/` a
 python -m http.server 8765 --directory web
 ```
 
-On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
+On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/`, `web/school/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
 
 Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/`, so the PDF links work for both entities. The City is at `#/` and the County at `#/county/`; the City / County tabs at the top of the left rail switch between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
 
@@ -199,7 +203,7 @@ Open http://localhost:8765. The site has to be served (opening `web/index.html` 
 
 1. Push the repository to GitHub.
 2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Every push to `main` now runs `.github/workflows/pages.yml`. It builds the City and County data, runs `check_dataset.py` for each (a mismatch in either stops the publish), copies `web/` with the PDFs themselves in place of the `pdfs` link, and publishes it. You can also run it by hand from the **Actions** tab ("Publish dashboard" → Run workflow).
+3. Every push to `main` now runs `.github/workflows/pages.yml`. It builds the City, County and School District data, runs `check_dataset.py` for each (a mismatch in any stops the publish), copies `web/` with the PDFs themselves in place of the `pdfs` link, and publishes it. You can also run it by hand from the **Actions** tab ("Publish dashboard" → Run workflow).
 4. **Custom domain (optional):**
    - At your DNS provider, add a `CNAME` record for the subdomain (for example `budget`) pointing to `<owner>.github.io`.
    - In **Settings → Pages → Custom domain**, enter the full name (for example `budget.example.net`) and save. GitHub stores it in the Pages settings; no `CNAME` file is needed in the repository.

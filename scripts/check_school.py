@@ -228,6 +228,8 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
 
     # ---- 5. fund balance -----------------------------------------------------------------------------------
     failures += check_reserve(gov, budget, live, want_book)
+    failures += check_debt(budget, docs)
+    failures += check_actuals(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------
     failures += check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of)
@@ -443,6 +445,80 @@ def check_reserve(gov, budget, live, want_book) -> int:
     return bad
 
 
+def check_actuals(budget, docs) -> int:
+    """mapping/actuals.csv (budget.json `actuals`): each column's revenues, spending and financing add to its net change,
+    and the net change to the ending fund balance, for the final budget and the actual."""
+    A = budget.get("actuals") or {}
+    print("\nBudget vs actual (mapping/actuals.csv):")
+    if not A.get("rows"):
+        print("   no rows: the government keeps no actuals.csv")
+        return 0
+    bad = 0
+    groups = defaultdict(lambda: defaultdict(dict))
+    for r in A["rows"]:
+        groups[(r["year"], r["fund"])][r["column"]][r["line"]] = r
+    for (year, fund), cols in sorted(groups.items()):
+        for col, L in sorted(cols.items()):
+            v = L.get
+            # The statement prints one Beginning of year for both columns; a column without its own row uses it.
+            beg = L.get("beginning_balance") or cols.get("budget", {}).get("beginning_balance")
+            net = (v("revenues")["v"] - v("expenditures")["v"] + v("transfers_in")["v"] + v("transfers_out")["v"]
+                   + v("debt_issued")["v"])
+            ok = abs(net - v("net_change")["v"]) <= 0.5
+            bad += not ok
+            print(f"{mark(ok)} {year} {fund} {col}: revenues - spending + financing = {net:,}, printed net change "
+                  f"{v('net_change')['v']:,}")
+            end = (beg["v"] + v("net_change")["v"]) if beg else None
+            if end is None:
+                bad += 1
+                print(f"FAIL {year} {fund} {col}: no printed Beginning of year")
+                continue
+            ok2 = abs(end - v("ending_balance")["v"]) <= 0.5
+            bad += not ok2
+            print(f"{mark(ok2)} {year} {fund} {col}: beginning + net change = {end:,}, printed ending "
+                  f"{v('ending_balance')['v']:,}")
+        b, a = cols.get("budget", {}), cols.get("actual", {})
+        if b.get("ending_balance") and a.get("ending_balance"):
+            d = a["ending_balance"]["v"] - b["ending_balance"]["v"]
+            print(f"     {year}: budgeted ending {b['ending_balance']['v']:,} against actual "
+                  f"{a['ending_balance']['v']:,} ({d:+,})")
+    return bad
+
+
+def check_debt(budget, docs) -> int:
+    """mapping/debt.csv (budget.json `debt`): each fund's printed lines add to its printed total, and long-term plus
+    short-term payables add to the printed total indebtedness, for every document and date."""
+    D = budget.get("debt") or {}
+    print("\nSchedule of Indebtedness (mapping/debt.csv):")
+    if not D.get("rows"):
+        print("   no rows: the government keeps no debt.csv")
+        return 0
+    bad = 0
+    groups = defaultdict(list)
+    for r in D["rows"]:
+        groups[(r["doc"], r["as_of"])].append(r)
+    for (doc, as_of), rows in sorted(groups.items()):
+        lines = [r for r in rows if r["kind"] == "line"]
+        find = lambda k: next((r for r in rows if r["kind"] == k), None)
+        lt, st, tot = find("long_term_total"), find("short_term"), find("total_indebtedness")
+        want = sum(r["v"] for r in lines)
+        ok = lt is not None and abs(lt["v"] - want) <= 0.5
+        bad += not ok
+        if lt:
+            print(f"{mark(ok)} {as_of} {docs[doc]}: lines add to {want:,}, printed long-term {lt['v']:,}")
+        else:
+            print(f"FAIL {as_of} {docs[doc]}: no printed long-term total")
+        if lt and st and tot:
+            ok2 = abs(tot["v"] - (lt["v"] + st["v"])) <= 0.5
+            bad += not ok2
+            print(f"{mark(ok2)} {as_of}: long-term {lt['v']:,} + short-term {st['v']:,} = "
+                  f"{lt['v'] + st['v']:,}, printed TOTAL INDEBTEDNESS {tot['v']:,}")
+        else:
+            bad += 1
+            print(f"FAIL {as_of}: a printed short-term or TOTAL INDEBTEDNESS row is missing")
+    return bad
+
+
 def check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of) -> int:
     print("\nWhat changed (newest year against the year before, recomputed from the CSVs):")
     to_key, from_key = f"{newest}|{MEASURE}", f"{newest - 1}|{MEASURE}"
@@ -497,7 +573,7 @@ def check_changes(gov, budget, changes, want_book, csv_rows, newest, kind_of) ->
                     if kind == "expense":
                         return True
                     c = classify(r["account_code"], r["fund"])
-                    return c not in ("draw", "transfer") and not (scope == "all" and c == "charge")
+                    return c not in ("draw", "transfer", "borrowing") and not (scope == "all" and c == "charge")
                 total = sum(e[0] for e in v.values() if counts(e[3]))
                 blk = comp["scopes"].get(scope, {}).get(kind, {}).get("total", {}).get(side)
                 ok = blk is not None and abs(blk["v"] - total) < 0.5

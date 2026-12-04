@@ -9,6 +9,7 @@
  *   /<route>/changes                          what changed in the newest year (changes.json, scripts/changes.py)
  *   /<route>/terms                            funds and terms: which funds are tax-funded, what each figure word means
  *   /<route>/budget-calendar                  how the budget is made (features.budget_calendar)
+ *   /<route>/fund-balance                     a form's Fund Balance and what it owes (manifest fund_balance_page)
  * Departments and bureaus follow the city's 2027 org chart (budget.json `org` block, built by
  * scripts/org_structure.py): every line's org code maps to one unit, and each unit to one department.
  * Older bureau links (/<route>/department/<dept>/bureau/<fund--printed group>) redirect to the unit.
@@ -266,12 +267,13 @@
   }
   const isRevenue = (r) => D.categories[r.cat] === 'Revenue';
   /* Income is money coming in: taxes, fees, grants, interest. The books also list as revenue money drawn from savings
-     ("draw") and money moved in from the government's own funds ("transfer"); neither is income anywhere on the site.
-     Charges to its own funds for services ("charge": indirect costs, Treasury and IT allocations) are income of the fund
-     that receives them, labelled, but not of All funds, where the paying fund's income already counts that money.
+     ("draw"), money moved in from the government's own funds ("transfer") and money borrowed ("borrowing": bond and note
+     proceeds, leases, extended-term financing); none is income anywhere on the site. Charges to its own funds for services
+     ("charge": indirect costs, Treasury and IT allocations) are income of the fund that receives them, labelled, but not
+     of All funds, where the paying fund's income already counts that money.
      budget.json `not_income`, from data/income_rules.csv. Spending is every expense line, as printed. */
   const nonIncome = (ai) => (D.not_income && D.not_income[ai]) || '';
-  const incomeAcct = (ai, allFunds = false) => { const c = nonIncome(ai); return c !== 'draw' && c !== 'transfer' && !(allFunds && c === 'charge'); };
+  const incomeAcct = (ai, allFunds = false) => { const c = nonIncome(ai); return c !== 'draw' && c !== 'transfer' && c !== 'borrowing' && !(allFunds && c === 'charge'); };
   const isIncome = (r, allFunds = false) => isRevenue(r) && incomeAcct(r.ai, allFunds);
   const ofKind = (r, kind, allFunds = false) => (kind === 'revenue' ? isIncome(r, allFunds) : !isRevenue(r));
   const acctKindOk = (ai, kind, allFunds = false) => (D.categories[D.accounts[ai][5]] === 'Revenue' ? kind === 'revenue' && incomeAcct(ai, allFunds) : kind === 'expense');
@@ -337,6 +339,7 @@
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
+    else if (parts[0] === 'fund-balance') r = { name: 'balance' };
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
       r = parts[2] === 'bureau' && parts[3] ? { name: 'bureau', dept: parts[1], bureau: parts[3] } : { name: 'dept', dept: parts[1] };
@@ -390,7 +393,8 @@
     if (other) parts.shift();
     return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
-  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
+  const balanceHash = (o) => eh(`fund-balance?${query(o)}`);
+  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
   function statusHTML() {
@@ -399,7 +403,9 @@
     return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
-  const knownLink = () => `<a class="known-link" href="${eh('about?s=about-issues')}">Known issues for this view</a>`;
+  // A link to the reviewed notes on the source books. Only where the government has notes: a link to a section the
+  // About page leaves out is a dead end (the School District's forms have none logged).
+  const knownLink = () => ((D.known_issues || []).length ? `<a class="known-link" href="${eh('about?s=about-issues')}">Known issues for this view</a>` : '');
 
   /* The one Fund list, used by every view: "All funds" (on a department page only while it is the choice), the funds that
    * have lines in what is shown (plus the current choice), and the Reserve Fund view where the page allows it. */
@@ -410,9 +416,6 @@
   }
   const fundOptions = (present, scope) => fundChoices(present, scope).map(([v, label]) => `<option value="${esc(v)}"${v === S.f ? ' selected' : ''}>${esc(label)}</option>`).join('');
 
-  /* One tab-group field for the controls (Spending / Income, Show first): square segmented buttons named by their visible
-     label, as a radio group: only the chosen button is in the Tab order; arrow keys (and Home / End) move the choice. */
-  const tabField = (name, label, items, cur, extra = '') => `<div class="field field-tabs"><span class="field-label" id="lbl-${name}">${label}</span><div class="tabs" role="radiogroup" aria-labelledby="lbl-${name}">${items.map(([v, l]) => `<button type="button" role="radio" aria-checked="${v === cur}" tabindex="${v === cur ? 0 : -1}" data-tab="${name}" data-v="${v}">${esc(l)}</button>`).join('')}</div>${extra}</div>`;
   /* A labelled select (Budget year, Compare with, Fund). `note` is a short line under it, read with it (aria-describedby). */
   const selField = (id, sel, label, opts, note = '') => `<div class="field"><label class="field-label" for="${id}">${label}</label><select id="${id}" data-sel="${sel}"${note ? ` aria-describedby="${id}-note"` : ''}>${opts}</select>${note ? `<p class="field-note" id="${id}-note">${note}</p>` : ''}</div>`;
   /* Year-and-figure options grouped by year (<optgroup label="2027">), each option named in full ("2027 Revised") so it
@@ -475,8 +478,7 @@
     }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
-    if (/data-tab="k"/.test(fields)) parts.push(kindWordPlain()); // the Spending / Income tab is a choice; the both-sides
-    return parts.join(' · ');                                      // page needs no label: the bar names the selections only
+    return parts.join(' · '); // the bar names the selections only: year, comparison and fund
   }
   function controlsWrap(fields, stamp = statusHTML(), explain = '') {
     const summary = esc(controlsSummary(fields));
@@ -497,7 +499,7 @@
     return ks.flatMap((kk) => rows(kk).filter((r) => (scope.dept == null || r.od === scope.dept) && (scope.unit == null || r.unit === scope.unit)));
   }
 
-  function filtersHTML({ fund = true, scope = null, kind = true } = {}) {
+  function filtersHTML({ fund = true, scope = null } = {}) {
     const allFunds = () => fundChoices(new Set(measuresFor(S.y)[0] ? rows(key(S.y, measuresFor(S.y)[0])).map((r) => r.fund) : D.funds.map((f, i) => i)), null).map(([v]) => v);
     if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${yl(S.y)}: ${balStamp()}<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: formRes() ? ['budget'] : ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
@@ -516,17 +518,14 @@
     const sr = scope ? scopeRows(scope) : null;
     const present = new Set((sr || rows(k)).map((r) => r.fund));
     const funds = fundOptions(present, scope), fundList = fundChoices(present, scope).map(([v]) => v);
-    // Offer Spending / Income only where the page has both kinds of lines.
-    const kinds = sr ? ['expense', 'revenue'].filter((kd) => kd === S.k || sr.some((r) => (kd === 'revenue') === isRevenue(r))) : ['expense', 'revenue'];
-    // No switch where both sides are on the page (merged home, a department with both kinds), and none where the
-    // sections it would switch are the "not revealed" placeholders (a year its reports print at department level).
-    const kindTabs = (!kind || mergedHome() || thinYear) ? ''
-      : kinds.length > 1 ? tabField('k', 'Show', [['expense', 'Spending'], ['revenue', 'Income']], S.k) : '';
+    // One view per page: a fund's income and spending are shown together where the page has both (the merged home, a
+    // department or bureau with both kinds), and the side it has where it has one. There is no Spending/Income switch:
+    // the page picks the side from its own rows (deptPage's `income` flag, bureauPage's redirect), so a control could
+    // only offer an empty view.
     const showFund = fund && (!scope || [...present].length + (S.f && !present.has(D.funds.indexOf(S.f)) ? 1 : 0) > 1 || !S.f);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(all, k))
       + selField('f-c', 'c', 'Compare with', cmp)
-      + (showFund ? selField('f-f', 'f', 'Fund', funds, scope ? `Only the funds this ${scope.unit != null ? 'bureau' : 'department'} uses are listed.` : '') : '')
-      + kindTabs;
+      + (showFund ? selField('f-f', 'f', 'Fund', funds, scope ? `Only the funds this ${scope.unit != null ? 'bureau' : 'department'} uses are listed.` : '') : '');
     // On the merged page the controls start collapsed, so the stamp that says which figure this is moves up
     // beside the heading rather than hiding behind a tap.
     return controlsWrap(fields, mergedHome() ? '' : statusHTML(), explainHTML({ shown: [S.m], comparing: [mOf(S.c)], funds: showFund ? fundList : [...present].map((i) => D.funds[i]) }));
@@ -541,8 +540,7 @@
     }
     const parts = [`Showing ${seriesLabel(key(S.y, S.m))}${S.c ? ` compared with ${seriesLabel(S.c)}` : ', no comparison'}`];
     if ($('f-f')) parts.push(fn(S.f) || 'All funds');
-    if ($('view').querySelector('[data-tab="k"]')) parts.push(`${kindWordPlain().toLowerCase()}${route.name === 'changes' ? ' first' : ''}`);
-    else if (bothPage) parts.push('spending and income');
+    if (bothPage || (route.name === 'changes' && !isReserve())) parts.push('spending and income');
     return `${parts.join(', ')}.`;
   }
   let announceTimer = null;
@@ -921,8 +919,9 @@
     return ` The budget also ${verb} the ${word} from ${from.toFixed(2)}% to ${to.toFixed(2)}%.`;
   }
   /* The Income view's tax-change tiles in "What changed", shaped like the Income change tile: the change with its arrow,
-     then the rate before → after. City: changes.json `policy` rows with a rate (rate_from, rate_to, unit) or only a
-   * change in percent (change_pct); County: the context facts' rates. General Fund or All funds only, where the tax is. */
+     then the rate before → after. City and School: changes.json `policy` rows with a rate (rate_from, rate_to, unit) or
+   * only a change in percent (change_pct); County: the context facts' rates, and for a year they do not cover (2027) the
+   * rate rows mapping/tax_rates.csv keeps for the tax page. General Fund or All funds only, where the tax is. */
   function taxTiles(k) {
     if (S.f && S.f !== DEFAULT_FUND) return [];
     const { y, m } = parseKey(k), lbl = esc(seriesLabel(k)), out = [];
@@ -932,8 +931,11 @@
         const mills = (n) => `${n.toFixed(3)} mills`;
         out.push(['Real estate tax', deltaHTML(now.v - was.v, was.v, mills), `${yl(y - 1)} ${ctxLink(was, mills(was.v))} → ${lbl} ${ctxLink(now, mills(now.v))}${taxLinkHTML(CFG.route, 'real_estate')}`,
           { from: was.v, to: now.v, unit: 'mills' }]);
+        return out;
       }
-      return out;
+      // The context facts describe one year (the County's, 2026). A newer budget's rate is still printed, in the
+      // resolution that set it, and mapping/tax_rates.csv carries it for the tax page: the block reads it below
+      // rather than going blank for the newest year.
     }
     const ps = (CH?.policy || []).filter((x) => x.year === y && x.figure === m && (x.rate_to != null || x.change_pct != null));
     for (const it of [...new Set(ps.map((x) => x.item))]) {
@@ -941,12 +943,26 @@
       const at = (t) => (x.d != null ? srcDoc(t, x.d, x.p) : t);
       const from = (/^user-provided/i.test(x.source) ? '<br><span class="muted">From the city\'s proposal; not printed in the budget book.</span>' : '') + taxLinkHTML(CFG.route, null, x.account);
       if (x.rate_to != null) {
-        const r = (n) => `${n.toFixed(2)}${x.unit}`;
-        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => `${n.toFixed(2)} points`), `${yl(y - 1)} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
+        // Mills to four decimals where the form prints them (25.4775 → 26.6749): two would round the School's rate.
+        const r = (n) => (x.unit === '%' ? `${n.toFixed(2)}%` : `${rateNum(n)} mills`);
+        out.push([esc(it), deltaHTML(x.rate_to - x.rate_from, x.rate_from, (n) => (x.unit === '%' ? `${n.toFixed(2)} points` : `${n.toFixed(2)} mills`)), `${yl(y - 1)} ${r(x.rate_from)} → ${lbl} ${at(r(x.rate_to))}${from}`,
           { from: x.rate_from, to: x.rate_to, unit: x.unit }]);
       } else {
         const d = x.change_pct;
         out.push([esc(it), deltaHTML(d, null, (n) => `${n}%`), d ? `${at(`Rate ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}%`)} from ${yl(y - 1)} to the ${lbl}.${from}` : `Rate unchanged from ${yl(y - 1)}. ${at(esc(x.text))}${from}`]);
+      }
+    }
+    // A year the context facts and the policy notes do not cover, but the rate rows do (the County's 2027 resolution sets
+    // 1.802 mills where its context stops at 2026): the same rows the tax page reads, so the two cannot disagree. A note
+    // with change_pct 0 (the County's "no tax increase") gives "No change" and the two rates, not a dollars-per-$1,000
+    // figure a reassessment would make meaningless.
+    if (!out.length) {
+      const now = taxRow(CFG.route, 'real_estate', y), was = taxRow(CFG.route, 'real_estate', y - 1);
+      if (now && was) {
+        const note = taxNoteFor(), pct = note && note.change_pct != null ? note.change_pct : null;
+        const revalued = now.assessed_year != null && was.assessed_year != null && now.assessed_year !== was.assessed_year;
+        out.push(['Real estate tax', pct != null ? deltaHTML(pct, 0, (x) => `${x}%`) : deltaHTML(now.rate - was.rate, was.rate, (n) => `${n.toFixed(2)} mills`),
+          `${yl(y - 1)} ${rateHTML(was)} → ${lbl} ${rateHTML(now)}${revalued ? ', the revenue-neutral rate on the reassessed values' : ''}${taxLinkHTML(CFG.route, 'real_estate')}`]);
       }
     }
     return out;
@@ -1068,7 +1084,21 @@
     const list = items.filter(Boolean);
     return list.length ? `<ul class="wc-sum">${list.join('')}</ul>` : '';
   };
-  const tileListHTML = (tiles) => `<ul class="wc-tiles">${tiles.map(([h, big, sub]) => `<li class="wc-tile"><h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p></li>`).join('')}</ul>`;
+  /* The tiles, as one ruled ledger. A tile flagged `pair` (the largest increase and the largest cut) is drawn in a
+     `.wc-pair` row: the two sit side by side at every width, in every layout, so the reader compares them directly.
+     One flagged on its own is an ordinary tile. */
+  const tileInner = ([h, big, sub]) => `<h2 class="wc-tile-h">${h}</h2><p class="wc-tile-v">${big}</p><p class="wc-tile-s">${sub}</p>`;
+  const tileHTML = (t) => `<li class="wc-tile">${tileInner(t)}</li>`;
+  const tileListHTML = (tiles) => {
+    const out = [];
+    for (let i = 0; i < tiles.length; i++) {
+      if (tiles[i][3] === 'pair' && tiles[i + 1]?.[3] === 'pair') {
+        out.push(`<li class="wc-pair"><div class="wc-tile">${tileInner(tiles[i])}</div><div class="wc-tile">${tileInner(tiles[i + 1])}</div></li>`);
+        i++;
+      } else out.push(tileHTML(tiles[i]));
+    }
+    return `<ul class="wc-tiles">${out.join('')}</ul>`;
+  };
   function taxChangeTile(k) {
     if (S.f && S.f !== DEFAULT_FUND) return null;
     const n = taxNoteFor();
@@ -1097,7 +1127,8 @@
     if (!rows.length) return null;
     const b = rows.sort((a, z) => (dir === 'up' ? (z.to - z.from) - (a.to - a.from) : (a.to - a.from) - (z.to - z.from)))[0];
     const name = `<a href="${esc(deptHash(b.d, { k: 'expense' }))}">${esc(O.departments[b.d].name)}</a>`;
-    return [dir === 'up' ? 'Largest department increase' : 'Largest department cut', deltaHTML(b.to - b.from, b.from, mny),
+    const word = V('department', 'department').toLowerCase();
+    return [dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`, deltaHTML(b.to - b.from, b.from, mny),
       `${name} · ${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`];
   }
   /* The same for the 2027 proposal, whose reports print department totals only. */
@@ -1110,12 +1141,12 @@
     const depts = t.depts.map((r) => ({ label: r.label, from: r.a, to: r.b, page: r.page, code: r.code }));
     const up = depts.filter((r) => r.to > r.from).sort((a, z) => (z.to - z.from) - (a.to - a.from))[0];
     const down = depts.filter((r) => r.to < r.from).sort((a, z) => (a.to - a.from) - (z.to - z.from))[0];
-    for (const [d, label] of [[up, 'Largest department increase'], [down, 'Largest department cut']]) {
+    for (const [d, label] of [[up, `Largest ${V('department', 'department').toLowerCase()} increase`], [down, `Largest ${V('department', 'department').toLowerCase()} cut`]]) {
       if (!d) continue;
       const href = O.codes[d.code] != null ? unitHash(O.codes[d.code]) : null;
       const name = href ? `<a href="${esc(href)}">${esc(d.label)}</a>` : esc(d.label);
       out.push([label, deltaHTML(d.to - d.from, d.from, mny),
-        `${name} · ${yl(t.P.year_before)} ${cell(d.from, d.page)} → ${yl(t.P.year)} ${cell(d.to, d.page)}`]);
+        `${name} · ${yl(t.P.year_before)} ${cell(d.from, d.page)} → ${yl(t.P.year)} ${cell(d.to, d.page)}`, 'pair']);
     }
     const tax = taxChangeTile(k);
     if (tax) out.push(tax);
@@ -1376,6 +1407,15 @@
     const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
     const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `: it plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
+    // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
+    // and what actually pays for the year's spending (a form's revenues plus its other financing sources).
+    const negNote = beg && beg.v < 0 ? (() => {
+      const f = formFinancing(key(y, 'budget'));
+      const bits = f ? [f.borrowing > 0.5 ? `${mny(f.borrowing)} borrowed` : '', f.transfer > 0.5 ? `${mny(f.transfer)} moved in from ${esc(V('self_possessive'))} own funds` : ''].filter(Boolean) : [];
+      const pays = bits.length ? ` The year's spending is paid for by its own income and by ${andList(bits)}, which this site does not count as income.` : '';
+      const moves = sur && sur.v > 0 ? `This budget's ${mny(sur.v)} surplus reduces the deficit but does not clear it.` : sur && sur.v < 0 ? `This budget adds ${mny(-sur.v)} to the deficit.` : 'This budget neither reduces the deficit nor adds to it.';
+      return `<p class="draw-note">A balance below zero is a deficit carried into the year, not money in the bank: the district's unreserved fund balance is under zero, so earlier years spent more than they took in. ${moves}${pays}</p>`;
+    })() : '';
     // What the balances are made of, as the form prints them: the start, then the end and its total with the budgetary reserve.
     const partRows = (t) => e.parts.filter((p) => p.t === t);
     const partTable = (title, list) => (list.length ? `<h3 class="wc-h3">${esc(title)}</h3><div class="table-scroll"><table class="table tight"><tbody>${list.map((p) => `<tr><td>${esc(p.l)}</td><td class="num">${balAmt(p.v, e.doc, p.p)}</td></tr>`).join('')}</tbody></table></div>` : '');
@@ -1390,21 +1430,95 @@
         <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">${SENT('form_earlier')}</th><th scope="col" class="num">${SENT('form_later')}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
     const dates = formDates();
+    const debt = debtBlock(y);
+    const actuals = actualsBlock();
+    // Where a form's other financing shows: the intrafund transfer has one printed line (9800) and no transfer-out line,
+    // so the page says so where the reader meets the parts of the balance.
+    const txNote = (() => {
+      const R = rows(key(y, 'budget')), r98 = R.find((r) => /^98/.test(r.code) && r.v > 0.5), r93 = R.find((r) => /^9350$/.test(r.code) && r.v > 0.5);
+      if (!r98) return '';
+      const side = r93 ? ` ${src(money(r93.v), key(y, 'budget'), r93.d, r93.p)} more comes from ${esc(V('self_possessive'))} enterprise funds (9350).` : '';
+      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In — its code for money moved between programs inside one fund — but the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only), so on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years — $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year — but nothing in the 2026–27 form says where this $16.0M comes from or what it is for. Until the district says, treat it as a movement inside the General Fund rather than money the district raised: this site does not count it as income.</p>`;
+    })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
       ${filtersHTML()}
       <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
+      ${negNote}
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Estimated Balance at Each Date</h2>
         <ul class="trend-legend" aria-hidden="true">${ents.map((x, i) => `<li><i class="sw hatched" style="--c:${PALETTE[i % PALETTE.length]}"></i>${esc(formWord(x.year))}</li>`).join('')}</ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${esc(`${pfName()} balance by date: ${dates.map((dt) => ents.map((x) => { const l = x.lines.find((q) => (q.t === 'beginning' || q.t === 'ending') && q.as_of === dt); return l ? `${longDate(dt)}, ${formWord(x.year)} ${money(l.v)}` : null; }).filter(Boolean).join(', ')).join('; ')}. The tables below have the values.`)}"></canvas></div>
         <p class="panel-note">One bar per form and date; two bars on one date are two estimates of the same balance.</p></section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">How the Balance Changes: ${esc(formWord(y))}</h2>${detail}</section>
-      ${same}${parts}
+      ${same}${debt}${actuals}${parts}${txNote}
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">At the start</th><th scope="col" class="num">At the end</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   // Every date a form prints a balance for, in order.
   const formDates = () => [...new Set(D.reserve.entries.flatMap((x) => x.lines.filter((l) => (l.t === 'beginning' || l.t === 'ending') && l.as_of).map((l) => l.as_of)))].sort();
+  /* What the district owes, from the form's Schedule of Indebtedness (budget.json `debt`, mapping/debt.csv): one column
+     per 30 June, the newest form that prints the date. A second form's figure for the same date is named under the table,
+     the same rule as the Fund Balance page's two estimates. */
+  /* What the audits say, from the ACFR's Budgetary Comparison Statement (budget.json `actuals`, mapping/actuals.csv):
+     the final budget beside the actual, per year. Only where the government keeps the file. */
+  function actualsBlock() {
+    const A = D.actuals, rows = (A && A.rows) || [];
+    if (!rows.length) return '';
+    const LAB = { revenues: 'Revenues', expenditures: 'Expenditures', transfers_out: 'Transfers out',
+      debt_issued: 'Debt issued', net_change: 'Net change in fund balance', ending_balance: 'Fund balance at year end' };
+    const order = ['revenues', 'expenditures', 'transfers_out', 'debt_issued', 'net_change', 'ending_balance'];
+    const cell = (r) => (r ? src(money(r.v), key(r.year, 'budget'), r.doc, r.p) : '—');
+    const body = (A.years || []).map((yr) => order.map((line, i) => {
+      const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === line);
+      const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === line);
+      if (!b && !a) return '';
+      const head = i === 0 ? `<th scope="rowgroup" rowspan="${order.length}">${esc(yl(yr))}</th>` : '';
+      return `<tr>${head}<th scope="row">${LAB[line]}</th><td class="num">${cell(b)}</td><td class="num">${cell(a)}</td></tr>`;
+    }).join('')).join('');
+    // What the statement shows that the budget forms do not: transfers out, which the form groups with other financing uses.
+    const tout = (A.years || []).map((yr) => {
+      const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === 'transfers_out');
+      const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === 'transfers_out');
+      return a && b ? `${yl(yr)}: ${mny(-b.v)} budgeted, ${mny(-a.v)} actual` : '';
+    }).filter(Boolean);
+    return `<section class="panel" aria-labelledby="audit-t"><h2 class="panel-title" id="audit-t">What the Audits Show</h2>
+      <p class="panel-note">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The report counts transfers to other funds and borrowed money as other financing, not as expenditures, so its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''} Its actuals are on the GAAP basis; the budget forms' figures are estimates.</p>
+      <div class="table-scroll"><table class="table tight" aria-label="Final budget and actual, by year"><thead><tr><th scope="col">Year</th><th scope="col">Line</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+  }
+
+  function debtBlock(y) {
+    const DBT = D.debt, rows = (DBT && DBT.rows) || [];
+    if (!rows.length) return '';
+    const dates = [...new Set(rows.map((r) => r.as_of))].sort();
+    const newest = (d) => rows.filter((r) => r.as_of === d).reduce((a, b) => (b.doc > a.doc ? b : a)).doc;
+    const at = (d, doc = newest(d)) => rows.filter((r) => r.as_of === d && r.doc === doc);
+    const find = (d, kind) => at(d).find((r) => r.kind === kind) || null;
+    const codes = [...new Set(rows.filter((r) => r.kind === 'line').map((r) => r.code))].sort();
+    const label = (c) => (rows.find((r) => r.code === c) || {}).name || c;
+    const cell = (r) => (r ? src(money(r.v), key(y, 'budget'), r.doc, r.p) : '—');
+    const lineRow = (name, f) => `<tr><th scope="row">${esc(name)}</th>${dates.map((d) => `<td class="num">${cell(f(d))}</td>`).join('')}</tr>`;
+    // A date two forms disagree about: the older form's total, and which liabilities moved between them.
+    const notes = dates.map((d) => {
+      const all = rows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness');
+      if (new Set(all.map((r) => r.v)).size < 2) return '';
+      const [a, b] = all.slice().sort((x, z) => x.doc - z.doc);
+      const byCode = (doc) => Object.fromEntries(rows.filter((r) => r.as_of === d && r.doc === doc && r.kind === 'line').map((r) => [r.code, r.v]));
+      const A = byCode(a.doc), B = byCode(b.doc);
+      const why = [...new Set([...Object.keys(A), ...Object.keys(B)])].filter((c) => (A[c] || 0) !== (B[c] || 0))
+        .map((c) => `${esc(label(c))} ${(B[c] || 0) - (A[c] || 0) > 0 ? 'up' : 'down'} ${money(Math.abs((B[c] || 0) - (A[c] || 0)))}`).join(', ');
+      const doc = (i) => esc(docLabel(i));
+      return `<p class="draw-note">Two forms estimate ${esc(longDate(d))}: ${doc(a.doc)} puts total indebtedness at ${money(a.v)}; ${doc(b.doc)}, made later, at ${money(b.v)}, ${money(Math.abs(b.v - a.v))} ${b.v > a.v ? 'higher' : 'lower'}${why ? ` (${why})` : ''}. The column shows the newer figure; the older one is named here.</p>`;
+    }).join('');
+    return `<section class="panel" aria-labelledby="debt-t"><h2 class="total-label" id="debt-t">What the District Owes</h2>
+      <p class="panel-note">The form's own Schedule of Indebtedness: what the district owed on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints — bonds, extended-term financing, leases and other right-to-use arrangements, compensated absences; short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>
+      <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${dates.map((d) => `<th scope="col" class="num">${esc(longDate(d))}</th>`).join('')}</tr></thead><tbody>
+      ${codes.map((c) => lineRow(label(c), (d) => at(d).find((r) => r.code === c))).join('')}
+      ${lineRow('Total long-term', (d) => find(d, 'long_term_total'))}
+      ${lineRow('Short-term payables', (d) => find(d, 'short_term'))}
+      ${lineRow('Total indebtedness', (d) => find(d, 'total_indebtedness'))}
+      </tbody></table></div>${notes}</section>`;
+  }
+
   function drawFormBalance() {
     const cv = $('res-chart');
     if (!cv || !window.Chart) return;
@@ -1522,6 +1636,58 @@
   // What covers the gap: the year's budget resolution, shown on the General Fund Balance page (null when none is printed).
   const countyGapCover = (k) => { const rb = D.reserve && cbFind(parseKey(k).y, 'budget'); return rb && cbLine(rb, 'ending') ? rb : null; };
   const countyGapLink = (k) => { const rb = countyGapCover(k); return rb ? ` <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name, y: rb.year }))}">See the ${esc(D.reserve.name)}</a>.` : ''; };
+  /* A form that prints "other financing sources" beside its revenues (the PDE-2028 form): the site's income leaves out
+     borrowing and transfers, so the gap between income and spending is filled by lines the form keeps out of revenue.
+     Sum those lines for one figure. Null for a budget-book government, and for a year whose income covers spending. */
+  function formFinancing(k) {
+    if (!singleBudget() || !D.not_income) return null;
+    const gf = D.funds.indexOf(primFund()), cls = { borrowing: 0, transfer: 0, intrafund: 0, enterprise: 0 };
+    let inc = 0, out = 0;
+    for (const r of rows(k)) {
+      if (gf >= 0 && r.fund !== gf) continue;
+      if (!isRevenue(r)) out += r.v;
+      else {
+        const c = nonIncome(r.ai);
+        if (!c) inc += r.v;
+        else if (c in cls) {
+          cls[c] += r.v;
+          // 9800 is a transfer between programs of one fund; 9350 comes from an enterprise fund (the Food Service Fund).
+          if (c === 'transfer') { if (/^98/.test(r.code)) cls.intrafund += r.v; else cls.enterprise += r.v; }
+        }
+      }
+    }
+    const gap = out - inc, other = cls.borrowing + cls.transfer;
+    return gap > 0.5 && other > 0.5 ? { gap, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, intrafund: cls.intrafund, enterprise: cls.enterprise, other } : null;
+  }
+  /* The sentence that names what fills the gap, and what the budget does to the balance: "It takes in $282.2M, $18.7M
+     less than it spends; the budget form fills that with $3.0M borrowed and $16.3M transferred in from the District's own
+     funds, which this site does not count as income. The budget adds $0.6M to the Fund Balance, which ends the year at
+     −$7.8M." Nothing for a government without such lines. */
+  function financingSentence(k) {
+    const p = formFinancing(k);
+    if (!p) return '';
+    const bits = [];
+    if (p.borrowing > 0.5) bits.push(`${mny(p.borrowing)} borrowed`);
+    if (p.intrafund > 0.5) bits.push(`${mny(p.intrafund)} of intrafund transfers`);
+    if (p.enterprise > 0.5) bits.push(`${mny(p.enterprise)} from ${esc(V('self_possessive'))} enterprise funds`);
+    const rest = p.other - p.gap; // over the gap: added to the balance; below it: drawn from it
+    const name = D.reserve ? esc(D.reserve.name) : 'fund';
+    const rb = D.reserve && cbFind(parseKey(k).y, 'budget'), beg = rb && cbLine(rb, 'beginning'), end = rb && cbLine(rb, 'ending');
+    const endTxt = end ? `, which ends the year at ${balAmt(end.v, rb.doc, end.p)}` : '';
+    let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends`;
+    if (p.other > 0.5) {
+      s += rest > 0.5
+        ? `. That is covered by ${mny(p.other)} of other financing sources — ${andList(bits)} — which this site does not count as income; the ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
+        : `; ${mny(p.other)} of it is other financing sources — ${andList(bits)} — which this site does not count as income, and ${mny(-rest)} comes out of the ${name}${endTxt}.`;
+      return s;
+    }
+    s += '.';
+    if (beg && end) {
+      const ch = end.v - beg.v;
+      s += ` The budget ${ch < 0 ? 'takes' : 'adds'} ${mny(Math.abs(ch))} ${ch < 0 ? 'from' : 'to'} the ${name}${endTxt}.`;
+    }
+    return s;
+  }
   // ", spending $9.0M more than it expects to collect, covered from the General Fund's balance". The arithmetic, the
   // resolution and the audited balance are on the General Fund Balance page, which the deck links to.
   const countyGap = (k) => { const g = countyGapParts(k); return g ? `, spending ${mny(g.gap)} more than it expects to collect${countyGapCover(k) ? `, covered from the ${pfName()}'s balance` : ''}` : ''; };
@@ -1725,14 +1891,22 @@
     const gap = out.v - inc.v;
     const gf = D.funds.indexOf(DEFAULT_FUND);
     const draw = drawOverride !== undefined ? drawOverride : (gap > 0 && D.reserve && gf >= 0 && S.f === D.funds[gf] ? reserveDraw(k, gf) : null);
-    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || (draw ? `paid from the ${esc(reserveFund())}` : 'not covered by income')}`;
+    // A form whose gap is filled by other financing sources (borrowing, transfers in) says so, rather than leaving the
+    // reader with "not covered by income" when the form does cover it - just not with income.
+    const fin = gap > 0 && !draw ? formFinancing(k) : null;
+    const finHow = fin ? andList([fin.borrowing > 0.5 ? `${mny(fin.borrowing)} borrowed` : '',
+      fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
+      fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
+    const finDraw = fin && fin.other < gap - 0.5 ? `${mny(gap - fin.other)} from the ${esc(reserveFund())}` : '';
+    const gapWhy = draw ? `paid from the ${esc(reserveFund())}` : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
+    const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? `paid from the ${esc(reserveFund())}, not income` : 'not covered by income'}.`}</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? `paid from the ${esc(reserveFund())}, not income` : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
           <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
-          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${draw ? `paid from the ${esc(reserveFund())}` : 'not covered by income'}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
+          <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${gapWhy}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
@@ -1758,6 +1932,9 @@
     // identity, so nothing here assumes one.
     const cChg = changeCmp();
     const scChg = cChg ? cChg.scopes[scopeName()] : null;
+    // changes.json may hold only the newest comparison (a two-year form government); a sentence about that pair must not
+    // sit under another year's totals, so the deck says what that pair says only when the pair is the one in view.
+    const chgInView = !!(cChg && parseKey(cChg.to).y === S.y && parseKey(cChg.to).m === S.m && scChg);
     const thinYear = !!(D.granularity && D.granularity[k] === 'department');
     const dSp = outCmp ? out.v - outCmp.v : null, pSp = outCmp && outCmp.v ? pctOf(dSp, outCmp.v) : null;
     // The same sentence the book years open with (headlineSentence), for a report that prints totals only: what the
@@ -1771,7 +1948,8 @@
       if (g) s += ` It's paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
       return s;
     })();
-    const deck = (thinYear ? thinDeck : (cChg && scChg && headlineSentence(cChg, scChg)))
+    const deck = (thinYear ? thinDeck : (chgInView ? headlineSentence(cChg, scChg) : ''))
+      || (financingSentence(k) || '').trim()
       || `Income minus spending: ${gap < 0 ? '+' : '\u2212'}${money(Math.abs(gap))}. ${gap > 0 ? 'It spends more than it takes in.' : 'It takes in more than it spends.'}`;
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
@@ -1818,9 +1996,18 @@
     const rows = taxes.map(([label, big, sub, meta]) => `<div><dt>${label}</dt><dd><b>${figure(big, meta)}.</b> <span class="mv-why">${bindRate(sub)
       .replace(/<a [^>]*>\s*Estimate what you would pay[^<]*<\/a>/i, '')
       .replace(/^Rate unchanged from \d{4}\.\s*/, '')}</span></dd></div>`).join('');
+    // A rate that is not a reassessed one says so here: the School's 2026-27 millage is levied on the 2026 assessment, so
+    // its rise is a rate change, and a reader must not take it for the 2027 reassessment's rate.
+    const R = BASE.site.tax_estimate?.reassessment_year, { now, next } = taxYears();
+    const onCurrentRoll = [CFG.route]
+      .map((g) => [g, taxRow(g, 'real_estate', now), taxRow(g, 'real_estate', next)])
+      .filter(([, a, b]) => a && b && R && b.assessed_year < R)
+      .map(([g, , b]) => `<p class="panel-note">The ${esc(govShort(g))}'s ${esc(b.label)} rate is levied on the ${b.assessed_year} assessment, so this is a rate change and not a reassessed millage.</p>`)
+      .join('');
     return `<section class="panel mv-panel" id="sec-costs" tabindex="-1" aria-labelledby="costs-t">
       <h2 class="panel-title" id="costs-t">What it costs you</h2>
       <dl class="mv-taxes">${rows}</dl>
+      ${onCurrentRoll}
       <a class="mv-go" href="${eh('tax')}">Estimate what you would pay →</a></section>`;
   }
 
@@ -1934,6 +2121,62 @@
   }
 
   let homePies = []; // [canvas id, items] for the side pies homeView laid out; drawn after render
+  /* The Fund Balance and what the government owes at each 30 June, for the Overview: the printed balance and the printed
+     total indebtedness, each from the newest form that prints the date, with a link to the page that shows the forms. */
+  function yearEndHTML() {
+    if (!D.reserve || !D.debt || !(D.debt.rows || []).length) return '';
+    const bal = new Map(); // date -> the balance one of the forms prints at it (an ending beats a beginning)
+    for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+      if (!l.as_of || (l.t !== 'beginning' && l.t !== 'ending')) continue;
+      const prev = bal.get(l.as_of);
+      // The newest form wins; within one form, the closing balance beats the opening one for the same date.
+      if (!prev || e.doc > prev.doc || (e.doc === prev.doc && l.t === 'ending' && prev.t === 'beginning')) {
+        bal.set(l.as_of, { v: l.v, doc: e.doc, p: l.p, y: e.year, m: e.measure, t: l.t });
+      }
+    }
+    const debtRows = D.debt.rows;
+    const dates = [...new Set([...bal.keys(), ...debtRows.map((r) => r.as_of)])].sort();
+    const debtAt = (d) => debtRows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness').sort((a, b) => b.doc - a.doc)[0] || null;
+    const rows = dates.map((d) => {
+      const b = bal.get(d), w = debtAt(d);
+      const bc = b ? src(money(b.v), key(b.y, b.m), b.doc, b.p) + (b.t === 'beginning' ? ' <span class="ctx-from">start of the year</span>' : '') : '—';
+      const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
+      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
+    }).join('');
+    // Where two forms give a balance for one date (each form estimates the date it opens with as well as the one it
+    // closes), one line names the dates; the page itself prints both figures side by side.
+    const dupes = dates.filter((d) => {
+      const vs = new Set();
+      for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+        if (l.as_of === d && (l.t === 'beginning' || l.t === 'ending')) vs.add(l.v);
+      }
+      return vs.size > 1;
+    });
+    const notes = !dupes.length ? '' : dupes.length === 1
+      ? (() => {
+        const seen = new Map();
+        for (const e of (resSorted() || [])) for (const l of e.lines || []) {
+          if (l.as_of === dupes[0] && (l.t === 'beginning' || l.t === 'ending') && !seen.has(l.v)) seen.set(l.v, { v: l.v, doc: e.doc, y: e.year });
+        }
+        const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
+        return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The column shows the newer one.</p>`;
+      })()
+      : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The column shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
+    return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
+      <h2 class="panel-title" id="yend-t">Fund Balance and Debt by Year</h2>
+      <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown. <a href="${esc(eh('fund-balance'))}">Fund balance and debt in detail</a> shows the forms behind each figure.</p>
+      <div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div>${notes}</section>`;
+  }
+
+
+  /* Income vs. Spending by Fund: one row per fund. A government with a single fund in the year gets nothing here —
+     its two rows (the fund and All funds) would be the same figures twice. */
+  const fundFlowPanelHTML = (k) => (new Set(rows(k).map((r) => r.fund)).size > 1
+    ? `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
+        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
+        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`
+    : '');
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -1976,7 +2219,7 @@
       const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
       if (D.granularity && D.granularity[k] === 'department') {
         return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-        <div class="home-flow">${filtersHTML()}
+        <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}</div>`;
@@ -1988,10 +2231,9 @@
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
       ${departmentsPanelHTML(k)}
+      ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
-        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -2002,9 +2244,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      <section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
-        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
   }
 
 
@@ -2069,6 +2309,7 @@
   }
 
   function revExpAfter() {
+    if (!$('re-chart') || !$('re-table')) return; // a single-fund government has no by-fund panel
     const k = key(S.y, S.m);
     const all = rows(k);
     const data = [...new Set(all.map((r) => r.fund))].map((fi) => {
@@ -2485,8 +2726,15 @@
     const foot = `<tr><th scope="row">All</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? ft(cmpTotal) : ''}</td>` : ''}<td class="num">${selTotal ? ft(selTotal) : ''}</td>${S.c ? `<td class="num">${deltaHTML((selTotal?.v || 0) - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr>`;
     const where = S.f ? ` in the ${esc(fn(S.f))}` : '';
     const allFunds = !S.f;
+    // The kind's sentence describes grouping by the printed revenue groups, which is what an unmapped government shows
+    // (`income_sources` empty); a government that names its sources gets the account-number sentence, as the City does.
+    const srcDefault = `Sources follow the ${bookWord()}s' account numbers: taxes are shown one by one, and other lines are grouped as the newest ${bookWord()} that prints them does, so a group renamed over the years stays one row.`;
+    const srcNote = D.income_sources && D.income_sources.names && D.income_sources.names.length ? srcDefault : SENT('income_sources_note', srcDefault);
+    // Borrowing is only named where the government has it: a book that lists money it borrowed (the school form's
+    // other financing sources) says so, and every one of them leaves it out of income.
+    const borrowed = Object.values(D.not_income || {}).some((c) => c === 'borrowing');
     return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${SENT('income_sources_note', "Sources follow the books' account numbers: taxes are shown one by one, and other lines are grouped as the newest book that prints them does, so a group renamed over the years stays one row.")} Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
+      <p class="panel-note">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from the ${esc(reserveFund())}${borrowed ? ', borrowing' : ''} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p>
       ${multi ? '<p class="hint li-hint">Select a source\'s name to see it year by year.</p>' : ''}
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
@@ -2596,7 +2844,7 @@
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope, kind: !both })}${flow}${changes}${compare}${bureauList}${staff}`;
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
@@ -2990,8 +3238,8 @@
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
     const UW = V('unit', 'unit').toLowerCase();
     // A one-level government (County) has no bureau list at all: its departments are the report's own, so the header
-    // says nothing about units rather than "No bureaus".
-    const count = O.flat ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
+    // says nothing about units rather than "No bureaus". A department of income lines has no children either.
+    const count = O.flat || dept.income ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
       : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
@@ -3058,6 +3306,11 @@
     if (!O.departments[di].bureaus) return { redirect: deptHash(di) }; // no bureau pages for departments without bureaus
     if (O.departments[di].slug !== route.dept) return { redirect: unitHash(ui) };
     route.deptIdx = di; route.unitIdx = ui;
+    // A unit whose shown figure holds only one side opens on that side, as a department does (deptPage's `income` flag):
+    // the City's department-wide groups hold fee revenue and no costs in 2027, and the page opened on an empty Spending
+    // view. Both sides present keeps the merged page.
+    const sideRows = (kind) => scoped(key(S.y, S.m), { unit: ui, kind }).length;
+    if (!sideRows(S.k) && sideRows(S.k === 'revenue' ? 'expense' : 'revenue')) return { redirect: unitHash(ui, { k: S.k === 'revenue' ? 'expense' : 'revenue' }) };
     const k = key(S.y, S.m), name = unitLabel(ui);
     const selRows = scoped(k, { unit: ui }), cmpRows = S.c ? scoped(S.c, { unit: ui }) : [];
     const scope = { unit: ui };
@@ -3240,7 +3493,13 @@
         block.by_unit = group((e) => e.unit);
         if (kind === 'expense') block.by_cat = group((e) => e.cat);
         else {
-          block.by_group = group((e) => e.bureau); // the printed revenue group (budget.json `bureaus`)
+          // The book's printed revenue group (budget.json `bureaus`), or the income source when the government's
+          // government.yaml sets display.income_group_by: source (CFG.income_group_by). Source names are strings;
+          // `by_group_of` says which the rows are.
+          if (CFG.income_group_by === 'source' && D.income_sources && (D.income_sources.names || []).length) {
+            block.by_group = group((e) => sourceOf({ ai: e.a, bureau: e.bureau }));
+            block.by_group_of = 'source';
+          } else block.by_group = group((e) => e.bureau);
           const dl = inscope.filter((e) => e.rev && e.draw);
           if (dl.length) block.draw = { f: cmpLink(dl.map((e) => e.f)), t: cmpLink(dl.map((e) => e.t)) };
         }
@@ -3345,8 +3604,11 @@
     } else {
       // No reserve-draw figure to read: where the year's resolution states the balance it spends down (the
       // County), say the same thing from the resolution, so a rise never ends without naming what pays for it.
+      // A form that prints other financing sources beside its revenues (the School District) says what fills the
+      // gap there: borrowing and transfers in, which the site does not count as income.
       const g = countyGapParts(c.to);
       if (g && countyGapCover(c.to)) s += ` It\'s paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
+      else s += financingSentence(c.to);
     }
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
     // the middle of the accounting. One sentence, from the same rows the tax tiles read.
@@ -3361,7 +3623,9 @@
     return `${toSubject(c, t, S.f ? `in the ${esc(S.f)}` : 'across all funds', false)}, `
       + (d === 0 ? `the same as ${fromPhrase(c, false)}.` : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than ${fromPhrase(c, false)}.`);
   }
-  const ledeFor = (c, sc) => (S.k === 'revenue' && sc.revenue ? incomeSentence(c) : headlineSentence(c, sc));
+  // The lede follows what the scope holds, not a switch: a fund with only income lines (the City's General Revenue) is
+  // described in income, every other scope in spending, with income in its own section below.
+  const ledeFor = (c, sc) => (!sc.expense && sc.revenue ? incomeSentence(c) : headlineSentence(c, sc));
 
   /* A line far above the years either side of it (lineSpikes) in either budget being compared: the generated note, and
      how much of the change it accounts for ("Leaving that line out, income rises rather than falling"). */
@@ -3411,9 +3675,9 @@
     const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
     if (ex && S.k !== 'revenue') {
       const up = largestDeptTile(c, sc, 'up');
-      if (up) tiles.push(up);
+      if (up) tiles.push([...up, 'pair']);
       const down = largestDeptTile(c, sc, 'down');
-      if (down) tiles.push(down);
+      if (down) tiles.push([...down, 'pair']);
     }
     const ttl = taxChangeTile(c.to);
     if (ttl) tiles.push(ttl);
@@ -3670,8 +3934,7 @@
     const funds = fundOptions(present, null);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${yl(D.newest_year)} only.` : '')
       + selField('f-c', 'c', 'Compare with', figureOptions(fromList, c.from))
-      + selField('f-f', 'f', 'Fund', funds)
-      + (isReserve() ? '' : tabField('k', 'Show first', [['expense', 'Spending'], ['revenue', 'Income']], S.k));
+      + selField('f-f', 'f', 'Fund', funds);
     return controlsWrap(fields, statusHTML(), explainHTML({ shown: [mOf(c.to)], comparing: [mOf(c.from)], funds: fundChoices(present, null).map(([v]) => v) }));
   }
 
@@ -3722,12 +3985,12 @@
         <ul class="wc-facts">${(() => { const { f, t } = grp('revenue', null), notes = new Map(); return `<li>Income: ${f ? fig(f, { notes, what: wcWhat('revenue') }) : money(0)} → ${t ? fig(t, { notes, what: wcWhat('revenue') }) : money(0)}, ${deltaHTML(vOf(t) - vOf(f), vOf(f))}${gapNotes(notes)}</li>`; })()}
 </ul>
         ${spikeWCNote(c, 'revenue')}
-        ${divBars(rv.by_group.map(([g]) => ({ label: plainName(D.bureaus[g]), ...grp('revenue', (r) => r.bureau === g) })), c, 'wc-inc-b', { title: 'Income source' })}
+        ${divBars(rv.by_group.map(([g]) => ({ label: rv.by_group_of === 'source' ? g : plainName(D.bureaus[g]), ...grp('revenue', rv.by_group_of === 'source' ? (r) => sourceOf(r) === g : (r) => r.bureau === g) })), c, 'wc-inc-b', { title: 'Income source' })}
         ${lineTableHTML(c, rv.up, { caption: 'Largest increases' })}${lineTableHTML(c, rv.down, { caption: 'Largest decreases' })}
         ${rv.new.n || rv.removed.n ? `<p class="wc-facts-line">${rv.new.n} new income line${rv.new.n === 1 ? '' : 's'} (${mny(rv.new.v)}) · ${rv.removed.n} removed (${mny(rv.removed.v)})</p>
         ${rv.new.n ? `<details class="values"><summary>New income lines</summary>${lineTableHTML(c, rv.new.i)}</details>` : ''}${rv.removed.n ? `<details class="values"><summary>Removed income lines</summary>${lineTableHTML(c, rv.removed.i)}</details>` : ''}` : ''}</section>`;
     }
-    html += S.k === 'revenue' ? income + spend : spend + income; // "Show first": the chosen side leads
+    html += spend + income; // one view: spending first, then what paid for it — no Spending/Income switch
     if (crossYear(c) && parseKey(c.to).y === D.newest_year) html += revisionHTML(c); // with the tax notes: the newest year only
     return { html };
   }
@@ -3739,13 +4002,18 @@
      key numbers for the newest year, linking to the full page. Newest year only; the Income view leads with income
      and links to "How it's paid for". */
   function homeChangesHTML() {
-    if (!CH || S.y !== D.newest_year) return '';
+    if (!CH) return '';
+    // The panel describes the newest year, so another year's view does not carry it. A form government has one comparison
+    // and two years, so it keeps the panel (with a line naming the year it is about) rather than losing the way in.
+    const other = S.y !== D.newest_year;
+    if (other && !singleBudget()) return '';
     const c = changeCmp();
     const sc = c?.scopes[scopeName()];
     const inc = S.k === 'revenue';
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
+    const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
   }
 
@@ -3971,7 +4239,7 @@
     route = r;
     if (scroll) { aboutOpen = false; explainOpen = false; controlsOpen = false; const ls = $('view-status'); if (ls) ls.textContent = ''; } // a new page: the last control announcement no longer applies
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
-    if (route.name !== 'home' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
+    if (route.name !== 'home' && route.name !== 'balance' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
     // A year its reports print only at department level: the report prints the year before beside it and nothing else at
     // that level, so Compare with is that year or none -- never a year the reports do not print.
@@ -3979,6 +4247,9 @@
       const printedCmp = key(D.proposed.year_before, 'budget');
       if (S.c && S.c !== printedCmp) S.c = printedCmp;
     }
+    // A government with a Fund balance page (manifest `fund_balance_page`): its Fund list entry opens that page, so the
+    // balance is not drawn twice (the Overview keeps the Fund Balance and debt by year panel).
+    if (route.name === 'home' && CFG.fund_balance_page && D.reserve && S.f === D.reserve.name) { navigate(eh(`fund-balance?${query()}`), true); return; }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
     destroyCharts();
@@ -3993,6 +4264,7 @@
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar') page = calendarPage();
     else if (route.name === 'tax') page = taxPage();
+    else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
     if (page.redirect) { navigate(page.redirect, true); return; }
@@ -4007,7 +4279,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'tax' ? 'tax' : 'home'; // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -4453,9 +4725,9 @@
     return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">What changed in ${y}</h1>
       <p class="wc-lede">Spending ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'} ${mny(Math.abs(d))}${p == null ? '' : ` (${fmtPct(Math.abs(p))})`} on the ${esc(seriesLabel(key(P.year_before, 'budget')))}${S.c && S.c !== key(P.year_before, 'budget') ? ` (compared with ${esc(seriesLabel(S.c))})` : ''}, from ${src(money(t.f.spending[0]), pk, t.f.doc, page)} to ${src(money(t.f.spending[1]), pk, t.f.doc, page)}.</p>
       <p class="panel-note">The proposed reports print department totals and account groups; the line items behind them are not in the reports, so the ${y} budget can be compared with ${yb} at these levels only. Every figure links to its report page.</p></header>
+      ${filtersHTML()}
       ${tileListHTML(thinTiles())}
       ${changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(pk) }))}
-      ${filtersHTML()}
       <section class="panel"><h2 class="panel-title">Spending by department</h2>${thinTable(t.depts, 'Department')}</section>
       <section class="panel"><h2 class="panel-title">Spending by account group</h2>${thinTable(t.groups, 'Group')}</section>
       <section class="panel"><h2 class="panel-title">Income by account group</h2>${thinTable(t.income, 'Group')}</section>` };
@@ -4517,7 +4789,8 @@
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
     // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
-    const groups = (O.departments || []).map((g) => (O.flat ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
+    // A government whose departments carry no letter (the School District's areas) shows the plain name.
+    const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
     const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
     const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
@@ -4544,7 +4817,7 @@
         return AT('context', [yl(D.context.year), pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
           yl(A.years[A.years.length - 1]), selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
       },
-      departments: () => AT('departments', [selfPos(), pdf(O.chart_doc), yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
+      departments: () => AT('departments', [selfPos(), O.chart_doc ? pdf(O.chart_doc) : '', yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
       elected: () => (O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
         yl(D.context?.year || D.newest_year), O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
       funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),
@@ -4776,16 +5049,19 @@ ${L.columns.map((keys) => `        <div class="about-col">
   function rateHTML(r, unit = r.unit) {
     const t = rateText({ rate: r.rate, unit });
     if (r.calculated) return `${esc(t)} (calculated)`;
-    if (r.href) return `<a class="src" href="${esc(r.href)}" target="_blank" rel="noopener" aria-label="${esc(t)}: open the source">${esc(t)}</a>`;
+    // `href` is a path from the site's root (pdfs/county/…): the tax page is two folders deep, so a bare relative link
+    // would resolve under /<route>/<page>/ and 404.
+    if (r.href) return `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${esc(t)}: open the source">${esc(t)}</a>`;
     return `${esc(t)} (not in the budget book)`;
   }
   const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
   // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
-  // that are not in it, then what no budget document supplies at all. The City's own municipal levies (township and
-  // borough taxes, and the Local Services Tax) are named only when the City is in the combination: on a County-only
-  // page the City's taxes are already named among the governments left out, and "outside the City" would read as if
-  // the reader's municipality had been counted (it has not: the County covers every township and borough in it).
+  // that are not in it (the School's, on a City-only page), then what no budget document supplies at all.
+  // The City's own municipal levies (township and borough taxes, and the Local Services Tax) are named only when
+  // the City is in the combination: on a County-only page the City's taxes are already named among the
+  // governments left out, and "outside the City" would read as if the reader's municipality had been counted
+  // (it has not: the County covers every township and borough in it).
   function taxNotIncludedHTML(govs) {
     const left = govIds().map((id) => GOV(id))
       .filter((g) => (TAXR?.rates || []).some((r) => r.gov === g.route) && !govs.includes(g.route))
@@ -4796,6 +5072,27 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const municipal = cityIn ? "your township's or borough's taxes outside the City" : "your township's or borough's taxes";
     const lst = cityIn ? ', the Local Services Tax for people who work in the City' : '';
     return `${left.length ? `${left.join(', ')}, ` : ''}${municipal}${lst}, homestead and farmstead exclusions, and discounts and penalties`;
+  }
+  // The governments among `govs` whose next-year rate sits on the reassessed roll: the next row names an assessment year
+  // at or past the reassessment, the current row one before it. A rate still levied on the current assessment — the
+  // School's 2026-27 millage, 26.6749 over the 2026 roll — is not one of them.
+  function taxRevalGovs(govs) {
+    const R = BASE.site.tax_estimate?.reassessment_year;
+    if (!R) return [];
+    const { now, next } = taxYears();
+    return govs.filter((g) => {
+      const a = taxRow(g, 'real_estate', now), b = taxRow(g, 'real_estate', next);
+      return a && b && b.assessed_year >= R && a.assessed_year < R;
+    });
+  }
+  // The property tax note, worded for the combination: a reassessment gives two values and two fields; without one the
+  // same value carries both years, and the change is the rate alone.
+  function taxPropNoteHTML(govs) {
+    const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
+    const reval = taxRevalGovs(govs), head = '<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.';
+    if (!reval.length) return `${head} The same assessed value is used for both years: the rate applies to your current assessment, so the change shows only the rate.`;
+    const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
+    return `${head} This year (${now}) uses your ${now} value; next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
   }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
@@ -4809,6 +5106,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
+
   function taxPage() {
     document.title = pageTitle('What would you pay?');
     // A government whose tax_estimate feature is off has no page of its own: it says so and points to the governments that do.
@@ -4819,7 +5117,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
     const { now, next } = taxYears();
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
-      <p class="lede-sm">Your property taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill: choose which governments to add up under Your details.${schoolRatesListed() ? '' : ' School district taxes are not included.'}</p></header>`;
+      <p class="lede-sm">Your property taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill: choose which governments to add up under Your details.</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
     if (!TX.who) TX.who = TAX_DEFAULT(CFG.route);
     const R = BASE.site.tax_estimate?.reassessment_year;
@@ -4828,12 +5126,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <p class="field-note" id="${id}-note">${note}</p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
       R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
-    // The earned income field is rendered whenever any government on the site sets a rate this year, and hidden by the
-    // selector when none of the chosen governments levies one (data-govs below). The notes name "each government you
-    // include that sets one" rather than the City alone: a County-only combination must not describe the City's tax.
-    const eitAll = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now);
-    const eitRow = eitAll.length ? taxRow(eitAll[0], 'earned_income', now) : null;
-    const inc = eitRow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. The same income is used for both years, and each government you include applies its own rate.', TX.inc, eitAll) : '';
+    // Every government that sets an earned income rate this year shares one income field: the reader types it once and
+    // each government shown applies its own rate. The field names all of them, so the selector hides it only when none
+    // of them is included (Slice B: the School's 0.5% was missing under "School only" while the City's owned the field).
+    const eitGovs = taxRateGovs((r) => r.tax === 'earned_income' && r.year === now);
+    const eitNow = eitGovs.length ? taxRow(eitGovs[0], 'earned_income', now) : null;
+    const inc = eitNow ? fld('tx-inc', 'Earned income', 'Wages and business profits, as on your PA tax return. The same income is used for both years, and each government you include applies its own rate.', TX.inc, eitGovs) : '';
     const html = `${head}
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
@@ -4853,9 +5151,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       </section>
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
-          <li><strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills. This year (${now}) uses your ${now} value; next year uses your ${R || next} value, because every property was reassessed for ${R || next}.</li>
-          <li><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
-          ${eitRow ? `<li id="tx-note-eit"${taxGovs().some((g) => taxRow(g, 'earned_income', now)) ? '' : ' hidden'}><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
+          <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
+          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
+          ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
         </ul>
@@ -4912,6 +5210,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       for (const [y] of taxValueYears()) TX.av[y] = $(`tx-av-${y}`)?.value || '';
       TX.inc = $('tx-inc')?.value || '';
       const govs = taxGovs();
+      const ni = $('tx-notincluded'); if (ni) ni.innerHTML = taxNotIncludedHTML(govs);
+      const np = $('tx-note-prop'); if (np) np.innerHTML = taxPropNoteHTML(govs);
+      const n2 = $('tx-note-two'); if (n2) n2.hidden = !taxRevalGovs(govs).length;
       form.querySelectorAll('[data-govs]').forEach((f) => { f.hidden = !f.dataset.govs.split(' ').some((g) => govs.includes(g)); });
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
@@ -5020,13 +5321,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <td class="num" data-label="Change">${set && nowOk && nextOk ? `<span class="tx-chgv">${taxChgHTML(nextV - nowV, nowV)}</span>` : '—'}</td></tr>`;
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
     foot.push(totRow(gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
-    // Notes: why the shown government's property tax rate is lower next year, and rates with no page to link to.
+    // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
-    const reval = R ? gs.map((g) => [g, taxRow(g, 'real_estate', now), taxRow(g, 'real_estate', next)]).find(([, a, b]) => a && b && b.assessed_year >= R && a.assessed_year < R) : null;
-    const [rgov, cNow, cNext] = reval || [null, null, null];
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
-    if (cNow && cNext) notes.push(`<strong>Why the ${govShort(rgov)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(rgov)}'s rate was reset from ${rateHTML(cNow)} on the old values to ${esc(rateText(cNext))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+    for (const g of taxRevalGovs(gs)) {
+      const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${esc(rateText(nx))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+    }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);
     const unprinted = [];
@@ -5151,13 +5453,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
-    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar') };
+    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), balance: eh('fund-balance') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
         a.closest('li').hidden = !has('budget_calendar');
         a.textContent = CFG.calendar?.nav_label || '';
       }
+      if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
     // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
@@ -5176,7 +5479,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       a.setAttribute('href', ehFor(id, tail));

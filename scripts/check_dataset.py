@@ -315,12 +315,21 @@ def check_changes(budget: dict) -> int:
                         bad += 1
                         print(f"FAIL {cid} {scope} {kind} total[{side}] {got:,} vs series {want:,}")
                     n_checked += 1
-                    for gname, keyf in (("by_cat", "cat"), ("by_dept", "dept"), ("by_unit", "unit"), ("by_group", "bureau")):
+                    keyfns = {"by_cat": lambda e: e["cat"], "by_dept": lambda e: e["dept"],
+                              "by_unit": lambda e: e["unit"], "by_group": lambda e: e["bureau"]}
+                    if b.get("by_group_of") == "source":
+                        # income grouped by mapping/income_sources.csv's names: strings, not bureau indexes
+                        isrc = budget.get("income_sources") or {}
+                        names = isrc.get("names") or []
+                        amap = {int(k): v for k, v in (isrc.get("a") or {}).items()}
+                        keyfns["by_group"] = (lambda e: names[amap[e["a"]]] if e["a"] in amap
+                                              else budget["bureaus"][e["bureau"]])
+                    for gname, keyf in keyfns.items():
                         if gname not in b:
                             continue
                         gsum = defaultdict(float)
                         for e in sel[side]:
-                            gsum[e[keyf]] += e["v"]
+                            gsum[keyf(e)] += e["v"]
                         shown = {r[0]: val(r[1 if side == "f" else 2]) for r in b[gname]}
                         for g in set(gsum) | set(shown):
                             n_checked += 1
@@ -939,7 +948,7 @@ def check_spikes(budget: dict) -> int:
         by, tot = defaultdict(float), defaultdict(float)
         for a, v in zip(ser[k]["a"], ser[k]["v"]):
             kind = "revenue" if cats[acc[a][5]] == "Revenue" else "expense"
-            if kind == "revenue" and budget["not_income"].get(str(a)) in ("draw", "transfer"):
+            if kind == "revenue" and budget["not_income"].get(str(a)) in ("draw", "transfer", "borrowing"):
                 continue  # not income (app.js lineSpikes leaves them out the same way)
             by[(kind, acc[a][2], acc[a][0])] += v
             tot[(kind, acc[a][2])] += v

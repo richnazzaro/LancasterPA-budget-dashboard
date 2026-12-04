@@ -59,7 +59,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
-from changes import compare
+from changes import compare, policy_notes
 import govconfig
 import income_rules
 import income_sources
@@ -325,6 +325,43 @@ def kind_text(gov, key: str) -> str:
     return text[key]
 
 
+def build_actuals(gov, docs) -> dict | None:
+    """mapping/actuals.csv: the audited report's own budget-vs-actual statement, kept by hand (no ACFR reader yet).
+
+    One row per printed line for each column, so the page can show the final budget beside the actual. Nothing is summed
+    here; check_school.py re-adds the revenue, spending and financing lines to each net change and the net change to the
+    ending balance."""
+    path = gov.mapping / "actuals.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    out = [{"year": int(r["fiscal_year"]), "fund": r["fund"], "column": r["column"], "line": r["line"],
+            "v": int(parse_amount(r["amount"])), "doc": docs(r["source_doc"]), "p": int(r["source_page"])} for r in rows]
+    years = sorted({r["year"] for r in out})
+    return {"years": years, "rows": out,
+            "basis": "budgetary (the ACFR's Budgetary Comparison Statement); the actual column is the report's "
+                     "Actual (GAAP Basis). The statement groups transfers in and out under other financing, not with "
+                     "expenditures as the budget form does."}
+
+
+def build_debt(gov, docs) -> dict | None:
+    """mapping/debt.csv: the form's Schedule of Indebtedness, kept by hand until the reader parses those pages.
+
+    Rows keep the document they come from, so two forms' estimates of one date stay two estimates (the site shows the
+    newest and names the other). Nothing is summed here; check_school.py re-adds the printed lines and totals."""
+    path = gov.mapping / "debt.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    return {"rows": [{"as_of": r["as_of"], "fund": r["fund"], "kind": r["kind"], "code": r["code"], "name": r["name"],
+                      "v": int(parse_amount(r["amount"])), "doc": docs(r["source_doc"]), "p": int(r["source_page"])}
+                     for r in rows]}
+
+
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
     """The Fund Balance Summary of every live book (see the module docstring)."""
     start = gov["fiscal_year"]["start_month"]
@@ -456,7 +493,8 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         cid = f"{to_key}~{from_key}"
         ctx = {"id": cid, "from_label": label(newest - 1), "to_label": label(newest)}
         view_budget = {"accounts": accounts.items, "categories": cats.items, "funds": funds.items, "org": org,
-                       "printed": printed}
+                       "printed": printed, "bureaus": bureaus.items,
+                       "income_sources": income_sources.income_sources(accounts.items, funds.items, cats.items, gov, REVENUE)}
         comp = {"to": to_key, "from": from_key, "same_kind": True}
         comp |= compare(view_budget, Lines(from_key, views[from_key]), Lines(to_key, views[to_key]), ctx, gov)
         comp["merges"] = []
@@ -466,6 +504,8 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         docs(b["doc"])
     used = {b["doc"] for b in fig_book.values()}
     reserve = build_reserve(gov, processed, live, docs, known)
+    debt = build_debt(gov, docs)
+    actuals = build_actuals(gov, docs)
     budget = {
         "entity": gov["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -482,7 +522,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "categories": cats.items,
         # [account_code, account_name, fund, department, bureau, category]
         "accounts": [list(a) for a in accounts.items],
-        # Revenue accounts that are not income: {account index: draw | transfer | charge} (mapping/income_rules.csv).
+        # Revenue accounts that are not income: {account index: draw | transfer | charge | borrowing} (mapping/income_rules.csv).
         "not_income": income_rules.not_income(accounts.items, funds.items, cats.items, REVENUE, gov),
         "income_sources": income_sources.income_sources(accounts.items, funds.items, cats.items, gov, REVENUE),
         "series": dict(sorted(series.items())),
@@ -490,10 +530,11 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "known_issues": known,
         "missing_bureaus": {},
         "reserve": reserve,
+        "debt": debt,
+        "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),
         "org": org,
-        "actuals": None,
         "actuals_note": [],
     }
     changes = {
@@ -505,7 +546,10 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "account_changes": [],
         "comparisons": comparisons,
         "shifts": [],
-        "policy": [],
+        # The tax-policy facts the form does not print (notes/policy_notes.csv): the real estate rate change, which the
+        # home's "What it costs you" block and the tax tiles read. `docs.items` is budget.json's own list, so a note's
+        # source page indexes it the same way.
+        "policy": policy_notes(docs.items, gov),
     }
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "budget.json", budget)

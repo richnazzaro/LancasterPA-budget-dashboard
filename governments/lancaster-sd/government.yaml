@@ -7,7 +7,7 @@
 # --- Identity ---------------------------------------------------------------------------------------------------
 id: "lancaster-sd"                         # lower case letters, digits, dashes (a short name with dashes). MUST equal this folder's name under governments/
 name: "School District of Lancaster, Pennsylvania"                # the district's full name as its PDE-2028 cover prints it
-short_name: "SDoL"         # running head above every page heading and the first part of every tab title
+short_name: "School District of Lancaster"         # the first part of every tab title and the fund tables' government name; short of the full name above
 kind: school_district                    # safe default: picks the words in kinds/school_district.yaml (School Board, Superintendent, Function, Object...)
 route: school                            # safe default (PLAN.md D6): addresses /school/... Only one School District can use this route per site
 
@@ -40,6 +40,7 @@ display:
       status: Budget
   primary_fund: General Fund             # the form is the General Fund budget; must equal the primary row of mapping/funds.csv
   reserve_name: Fund Balance             # safe default: the name of the savings view (fed by the form's Fund Balance Summary page). Reword in review
+  income_group_by: source                # What changed lists income by mapping/income_sources.csv's names, not by the form's bare 1000s groups
 
 # --- Optional pages ---------------------------------------------------------------------------------------------
 # auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
@@ -49,8 +50,8 @@ features:
   actuals: "off"                         # audited reports are not part of the first pass
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
-  tax_estimate: "off"                    # keep off until D2 is verified: the district's rates, its July-June tax year and the homestead exclusion; then add mapping/tax_rates.csv and switch to auto
-  budget_calendar: "off"                 # needs content/calendar.yaml written from the district's own documents
+  tax_estimate: auto                     # mapping/tax_rates.csv has the millage each form prints (2021-22 to 2026-27)
+  budget_calendar: auto                  # content/calendar.yaml: the Act 1 of 2006 and Public School Code calendar
   context_facts: "off"                   # needs notes/context_facts.csv
   unit_descriptions: "off"               # needs description text from the district's own documents
   income_sources: auto                   # shown when mapping/income_sources.csv has rows

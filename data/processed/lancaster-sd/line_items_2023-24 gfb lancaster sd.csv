@@ -1,0 +1,161 @@
+role,fund,department,bureau,account_code,org_code,object_code,account_name,category,budget_2024,source_page
+revenue,General Fund,,,6111,,6111,Current Real Estate Taxes,6000 Revenue from Local Sources,77658181,6
+revenue,General Fund,,,6112,,6112,Interim Real Estate Taxes,6000 Revenue from Local Sources,105000,6
+revenue,General Fund,,,6113,,6113,Public Utility Realty Taxes,6000 Revenue from Local Sources,80000,6
+revenue,General Fund,,,6114,,6114,Payments in Lieu of Current Taxes - State / Local,6000 Revenue from Local Sources,1650000,6
+revenue,General Fund,,,6140,,6140,Current Act 511 Taxes - Flat Rate Assessments,6000 Revenue from Local Sources,220000,6
+revenue,General Fund,,,6150,,6150,Current Act 511 Taxes - Proportional Assessments,6000 Revenue from Local Sources,9500000,6
+revenue,General Fund,,,6400,,6400,Delinquencies on Taxes Levied / Assessed by the LEA,6000 Revenue from Local Sources,3000000,6
+revenue,General Fund,,,6500,,6500,Earnings on Investments,6000 Revenue from Local Sources,800000,6
+revenue,General Fund,,,6800,,6800,Revenues from Intermediary Sources / Pass-Through Funds,6000 Revenue from Local Sources,2275000,6
+revenue,General Fund,,,6910,,6910,Rentals,6000 Revenue from Local Sources,650000,6
+revenue,General Fund,,,6920,,6920,Contributions and Donations from Private Sources,6000 Revenue from Local Sources,1000000,6
+revenue,General Fund,,,6940,,6940,Tuition from Patrons,6000 Revenue from Local Sources,2000000,6
+revenue,General Fund,,,6990,,6990,Refunds and Other Miscellaneous Revenue,6000 Revenue from Local Sources,1450000,6
+revenue,General Fund,,,7111,,7111,Basic Education Funding-Formula,7000 Revenue from State Sources,73836259,6
+revenue,General Fund,,,7112,,7112,Basic Education Funding-Social Security,7000 Revenue from State Sources,4500000,6
+revenue,General Fund,,,7160,,7160,Tuition for Orphans Subsidy,7000 Revenue from State Sources,300000,6
+revenue,General Fund,,,7220,,7220,Vocational Education,7000 Revenue from State Sources,421000,6
+revenue,General Fund,,,7250,,7250,Migratory Children,7000 Revenue from State Sources,5000,6
+revenue,General Fund,,,7271,,7271,Special Education funds for School-Aged Pupils,7000 Revenue from State Sources,11779085,6
+revenue,General Fund,,,7292,,7292,Pre-K Counts,7000 Revenue from State Sources,5830000,6
+revenue,General Fund,,,7311,,7311,Pupil Transportation Subsidy,7000 Revenue from State Sources,2250000,6
+revenue,General Fund,,,7312,,7312,Nonpublic and Charter School Pupil Transportation Subsidy,7000 Revenue from State Sources,350000,6
+revenue,General Fund,,,7320,,7320,Rental and Sinking Fund Payments / Building Reimbursement Subsidy,7000 Revenue from State Sources,2694393,6
+revenue,General Fund,,,7330,,7330,"Health Services (Medical, Dental, Nurse, Act 25)",7000 Revenue from State Sources,225000,6
+revenue,General Fund,,,7340,,7340,State Property Tax Reduction Allocation,7000 Revenue from State Sources,6317568,6
+revenue,General Fund,,,7505,,7505,Ready to Learn Block Grant,7000 Revenue from State Sources,2348858,6
+revenue,General Fund,,,7506,,7506,PAsmart Grants,7000 Revenue from State Sources,10000,6
+revenue,General Fund,,,7820,,7820,State Share of Retirement Contributions,7000 Revenue from State Sources,25033154,6
+revenue,General Fund,,,8514,,8514,Title I - Improving the Academic Achievement of the Disadvantaged,8000 Revenue from Federal Sources,7686000,6
+revenue,General Fund,,,8515,,8515,"Title II - Preparing, Training, and Recruiting High Quality Teachers and Principals",8000 Revenue from Federal Sources,500000,6
+revenue,General Fund,,,8516,,8516,Title III - Language Instruction for English Learners and Immigrant Students,8000 Revenue from Federal Sources,400000,7
+revenue,General Fund,,,8517,,8517,Title IV - 21st Century Schools,8000 Revenue from Federal Sources,450000,7
+revenue,General Fund,,,8521,,8521,Vocational Education - Operating Expenditures,8000 Revenue from Federal Sources,200000,7
+revenue,General Fund,,,8690,,8690,Other Restricted Federal Grants-in-Aid Through the Commonwealth of PA,8000 Revenue from Federal Sources,1164000,7
+revenue,General Fund,,,8732,,8732,ARRA - Qualified School Construction Bonds (QSCB),8000 Revenue from Federal Sources,3219064,7
+revenue,General Fund,,,8744,,8744,ARP ESSER - Elementary and Secondary School Emergency Relief Fund,8000 Revenue from Federal Sources,20957000,7
+revenue,General Fund,,,8751,,8751,ARP ESSER Learning Loss,8000 Revenue from Federal Sources,2000000,7
+revenue,General Fund,,,8754,,8754,ARP ESSER Homeless Children and Youth Funds,8000 Revenue from Federal Sources,175000,7
+revenue,General Fund,,,8755,,8755,ARP ESSER Emergency Relief for Other Educational Entities,8000 Revenue from Federal Sources,300000,7
+revenue,General Fund,,,8810,,8810,School-Based Access Medicaid Reimbursement Program (SBAP) Reimbursements (Access),8000 Revenue from Federal Sources,1050000,7
+revenue,General Fund,,,8820,,8820,Medical Assistance Reimbursement for Administrative Claiming (Quarterly) Program,8000 Revenue from Federal Sources,100000,7
+revenue,General Fund,,,9200,,9200,"Proceeds from Extended Term Financing, Leases, and Other Right to Use Arrangements",9000 Other Financing Sources,4400000,7
+revenue,General Fund,,,9350,,9350,Enterprise Fund Transfers,9000 Other Financing Sources,250000,7
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-100,1100,100,Personnel Services - Salaries,100 Personnel Services - Salaries,50201896,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-200,1100,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,32288255,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-300,1100,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,5744463,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-400,1100,400,Purchased Property Services,400 Purchased Property Services,117056,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-500,1100,500,Other Purchased Services,500 Other Purchased Services,6276094,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-600,1100,600,Supplies,600 Supplies,9046326,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-700,1100,700,Property,700 Property,1410679,14
+spending,General Fund,1100 Regular Programs - Elementary / Secondary,,1100-800,1100,800,Other Objects,800 Other Objects,246866,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-100,1200,100,Personnel Services - Salaries,100 Personnel Services - Salaries,20282011,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-200,1200,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,12768330,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-300,1200,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,4213032,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-400,1200,400,Purchased Property Services,400 Purchased Property Services,19067,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-500,1200,500,Other Purchased Services,500 Other Purchased Services,4542644,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-600,1200,600,Supplies,600 Supplies,358609,14
+spending,General Fund,1200 Special Programs - Elementary / Secondary,,1200-800,1200,800,Other Objects,800 Other Objects,15242,14
+spending,General Fund,1300 Vocational Education,,1300-100,1300,100,Personnel Services - Salaries,100 Personnel Services - Salaries,717606,14
+spending,General Fund,1300 Vocational Education,,1300-200,1300,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,386437,14
+spending,General Fund,1300 Vocational Education,,1300-300,1300,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,36488,14
+spending,General Fund,1300 Vocational Education,,1300-400,1300,400,Purchased Property Services,400 Purchased Property Services,993,14
+spending,General Fund,1300 Vocational Education,,1300-500,1300,500,Other Purchased Services,500 Other Purchased Services,573003,14
+spending,General Fund,1300 Vocational Education,,1300-600,1300,600,Supplies,600 Supplies,216392,14
+spending,General Fund,1300 Vocational Education,,1300-700,1300,700,Property,700 Property,993,14
+spending,General Fund,1300 Vocational Education,,1300-800,1300,800,Other Objects,800 Other Objects,163855,14
+spending,General Fund,1400 Other Instructional Programs - Elementary / Secondary,,1400-100,1400,100,Personnel Services - Salaries,100 Personnel Services - Salaries,1377311,14
+spending,General Fund,1400 Other Instructional Programs - Elementary / Secondary,,1400-200,1400,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,513409,14
+spending,General Fund,1400 Other Instructional Programs - Elementary / Secondary,,1400-300,1400,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,6368812,14
+spending,General Fund,1400 Other Instructional Programs - Elementary / Secondary,,1400-500,1400,500,Other Purchased Services,500 Other Purchased Services,314169,14
+spending,General Fund,1400 Other Instructional Programs - Elementary / Secondary,,1400-600,1400,600,Supplies,600 Supplies,298174,14
+spending,General Fund,1500 Nonpublic School Programs,,1500-300,1500,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,150000,14
+spending,General Fund,1500 Nonpublic School Programs,,1500-600,1500,600,Supplies,600 Supplies,20914,14
+spending,General Fund,1700 Higher Education Programs for Secondary Students,,1700-500,1700,500,Other Purchased Services,500 Other Purchased Services,120254,14
+spending,General Fund,1700 Higher Education Programs for Secondary Students,,1700-600,1700,600,Supplies,600 Supplies,3975,14
+spending,General Fund,1800 Pre-Kindergarten,,1800-100,1800,100,Personnel Services - Salaries,100 Personnel Services - Salaries,2486789,15
+spending,General Fund,1800 Pre-Kindergarten,,1800-200,1800,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,1571187,15
+spending,General Fund,1800 Pre-Kindergarten,,1800-300,1800,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,2471,15
+spending,General Fund,1800 Pre-Kindergarten,,1800-500,1800,500,Other Purchased Services,500 Other Purchased Services,9896,15
+spending,General Fund,1800 Pre-Kindergarten,,1800-600,1800,600,Supplies,600 Supplies,40521,15
+spending,General Fund,1800 Pre-Kindergarten,,1800-800,1800,800,Other Objects,800 Other Objects,2084803,15
+spending,General Fund,2100 Support Services - Students,,2100-100,2100,100,Personnel Services - Salaries,100 Personnel Services - Salaries,9309013,15
+spending,General Fund,2100 Support Services - Students,,2100-200,2100,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,5308642,15
+spending,General Fund,2100 Support Services - Students,,2100-300,2100,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,718500,15
+spending,General Fund,2100 Support Services - Students,,2100-400,2100,400,Purchased Property Services,400 Purchased Property Services,1200,15
+spending,General Fund,2100 Support Services - Students,,2100-500,2100,500,Other Purchased Services,500 Other Purchased Services,160800,15
+spending,General Fund,2100 Support Services - Students,,2100-600,2100,600,Supplies,600 Supplies,61573,15
+spending,General Fund,2100 Support Services - Students,,2100-700,2100,700,Property,700 Property,1000,15
+spending,General Fund,2100 Support Services - Students,,2100-800,2100,800,Other Objects,800 Other Objects,3200,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-100,2200,100,Personnel Services - Salaries,100 Personnel Services - Salaries,5865234,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-200,2200,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,4090267,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-300,2200,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,1520545,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-400,2200,400,Purchased Property Services,400 Purchased Property Services,616294,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-500,2200,500,Other Purchased Services,500 Other Purchased Services,688530,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-600,2200,600,Supplies,600 Supplies,1582285,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-700,2200,700,Property,700 Property,572000,15
+spending,General Fund,2200 Support Services - Instructional Staff,,2200-800,2200,800,Other Objects,800 Other Objects,1900,15
+spending,General Fund,2300 Support Services - Administration,,2300-100,2300,100,Personnel Services - Salaries,100 Personnel Services - Salaries,7395352,15
+spending,General Fund,2300 Support Services - Administration,,2300-200,2300,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,4047339,15
+spending,General Fund,2300 Support Services - Administration,,2300-300,2300,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,1005730,15
+spending,General Fund,2300 Support Services - Administration,,2300-400,2300,400,Purchased Property Services,400 Purchased Property Services,117535,15
+spending,General Fund,2300 Support Services - Administration,,2300-500,2300,500,Other Purchased Services,500 Other Purchased Services,266413,15
+spending,General Fund,2300 Support Services - Administration,,2300-600,2300,600,Supplies,600 Supplies,194045,15
+spending,General Fund,2300 Support Services - Administration,,2300-700,2300,700,Property,700 Property,7215,15
+spending,General Fund,2300 Support Services - Administration,,2300-800,2300,800,Other Objects,800 Other Objects,37555,15
+spending,General Fund,2400 Support Services - Pupil Health,,2400-100,2400,100,Personnel Services - Salaries,100 Personnel Services - Salaries,1905413,15
+spending,General Fund,2400 Support Services - Pupil Health,,2400-200,2400,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,1290446,15
+spending,General Fund,2400 Support Services - Pupil Health,,2400-300,2400,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,161000,16
+spending,General Fund,2400 Support Services - Pupil Health,,2400-400,2400,400,Purchased Property Services,400 Purchased Property Services,1500,16
+spending,General Fund,2400 Support Services - Pupil Health,,2400-500,2400,500,Other Purchased Services,500 Other Purchased Services,500,16
+spending,General Fund,2400 Support Services - Pupil Health,,2400-600,2400,600,Supplies,600 Supplies,20900,16
+spending,General Fund,2500 Support Services - Business,,2500-100,2500,100,Personnel Services - Salaries,100 Personnel Services - Salaries,1267179,16
+spending,General Fund,2500 Support Services - Business,,2500-200,2500,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,739954,16
+spending,General Fund,2500 Support Services - Business,,2500-300,2500,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,144606,16
+spending,General Fund,2500 Support Services - Business,,2500-400,2500,400,Purchased Property Services,400 Purchased Property Services,65000,16
+spending,General Fund,2500 Support Services - Business,,2500-500,2500,500,Other Purchased Services,500 Other Purchased Services,1025709,16
+spending,General Fund,2500 Support Services - Business,,2500-600,2500,600,Supplies,600 Supplies,364236,16
+spending,General Fund,2500 Support Services - Business,,2500-800,2500,800,Other Objects,800 Other Objects,18050,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-100,2600,100,Personnel Services - Salaries,100 Personnel Services - Salaries,1166844,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-200,2600,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,725304,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-300,2600,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,1927640,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-400,2600,400,Purchased Property Services,400 Purchased Property Services,13105493,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-500,2600,500,Other Purchased Services,500 Other Purchased Services,29260,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-600,2600,600,Supplies,600 Supplies,1667909,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-700,2600,700,Property,700 Property,1120000,16
+spending,General Fund,2600 Operation and Maintenance of Plant Services,,2600-800,2600,800,Other Objects,800 Other Objects,3000,16
+spending,General Fund,2700 Student Transportation Services,,2700-100,2700,100,Personnel Services - Salaries,100 Personnel Services - Salaries,127558,16
+spending,General Fund,2700 Student Transportation Services,,2700-200,2700,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,83246,16
+spending,General Fund,2700 Student Transportation Services,,2700-300,2700,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,25000,16
+spending,General Fund,2700 Student Transportation Services,,2700-500,2700,500,Other Purchased Services,500 Other Purchased Services,6509113,16
+spending,General Fund,2700 Student Transportation Services,,2700-600,2700,600,Supplies,600 Supplies,681943,16
+spending,General Fund,2700 Student Transportation Services,,2700-700,2700,700,Property,700 Property,1000,16
+spending,General Fund,2700 Student Transportation Services,,2700-800,2700,800,Other Objects,800 Other Objects,200,16
+spending,General Fund,2800 Support Services - Central,,2800-100,2800,100,Personnel Services - Salaries,100 Personnel Services - Salaries,3448544,16
+spending,General Fund,2800 Support Services - Central,,2800-200,2800,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,2061158,16
+spending,General Fund,2800 Support Services - Central,,2800-300,2800,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,943163,16
+spending,General Fund,2800 Support Services - Central,,2800-400,2800,400,Purchased Property Services,400 Purchased Property Services,13000,16
+spending,General Fund,2800 Support Services - Central,,2800-500,2800,500,Other Purchased Services,500 Other Purchased Services,102700,16
+spending,General Fund,2800 Support Services - Central,,2800-600,2800,600,Supplies,600 Supplies,936025,16
+spending,General Fund,2800 Support Services - Central,,2800-700,2800,700,Property,700 Property,87500,16
+spending,General Fund,2800 Support Services - Central,,2800-800,2800,800,Other Objects,800 Other Objects,5700,16
+spending,General Fund,2900 Other Support Services,,2900-500,2900,500,Other Purchased Services,500 Other Purchased Services,45000,16
+spending,General Fund,3200 Student Activities,,3200-100,3200,100,Personnel Services - Salaries,100 Personnel Services - Salaries,1315780,17
+spending,General Fund,3200 Student Activities,,3200-200,3200,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,525140,17
+spending,General Fund,3200 Student Activities,,3200-300,3200,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,163230,17
+spending,General Fund,3200 Student Activities,,3200-400,3200,400,Purchased Property Services,400 Purchased Property Services,56490,17
+spending,General Fund,3200 Student Activities,,3200-500,3200,500,Other Purchased Services,500 Other Purchased Services,215950,17
+spending,General Fund,3200 Student Activities,,3200-600,3200,600,Supplies,600 Supplies,181716,17
+spending,General Fund,3200 Student Activities,,3200-700,3200,700,Property,700 Property,16000,17
+spending,General Fund,3200 Student Activities,,3200-800,3200,800,Other Objects,800 Other Objects,17400,17
+spending,General Fund,3300 Community Services,,3300-100,3300,100,Personnel Services - Salaries,100 Personnel Services - Salaries,82083,17
+spending,General Fund,3300 Community Services,,3300-200,3300,200,Personnel Services - Employee Benefits,200 Personnel Services - Employee Benefits,52387,17
+spending,General Fund,3300 Community Services,,3300-300,3300,300,Purchased Professional and Technical Services,300 Purchased Professional and Technical Services,136000,17
+spending,General Fund,3300 Community Services,,3300-400,3300,400,Purchased Property Services,400 Purchased Property Services,1000,17
+spending,General Fund,3300 Community Services,,3300-500,3300,500,Other Purchased Services,500 Other Purchased Services,12583,17
+spending,General Fund,3300 Community Services,,3300-600,3300,600,Supplies,600 Supplies,67788,17
+spending,General Fund,3300 Community Services,,3300-800,3300,800,Other Objects,800 Other Objects,150000,17
+spending,General Fund,"4000 Facilities Acquisition, Construction and Improvement Services",,4000-400,4000,400,Purchased Property Services,400 Purchased Property Services,1000000,17
+spending,General Fund,5100 Debt Service / Other Expenditures and Financing Uses,,5100-800,5100,800,Other Objects,800 Other Objects,8542403,17
+spending,General Fund,5100 Debt Service / Other Expenditures and Financing Uses,,5100-900,5100,900,Other Uses of Funds,900 Other Uses of Funds,16198416,17

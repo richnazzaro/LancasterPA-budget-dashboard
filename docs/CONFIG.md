@@ -17,8 +17,10 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
+  - [actuals.csv](#actualscsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
+  - [debt.csv](#debtcsv)
   - [mapping/departments.csv](#mappingdepartmentscsv)
   - [content/elected_offices.csv](#contentelected_officescsv)
   - [funds.csv](#fundscsv)
@@ -126,6 +128,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.primary_fund` | text | yes | The fund the site opens on (the government's main tax-funded fund). | `General Fund` |
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
+| `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -400,6 +403,23 @@ Schema: `schemas/csv/account_changes.schema.json`. Today's file(s): `governments
 | `to_name` | text | yes | The new account's printed name. | `Professional (Full-Time Employees)` |
 | `evidence` | text | yes | The figures that prove the merge. | `The 2026 book budgets no 2026 money in 7112 Executive or 7114 Staff...` |
 
+### actuals.csv
+
+What the year actually did, from the audited report's Budgetary Comparison Statement for the main fund: the final budget and the actual beside it, line by line, with the page. Hand-kept (the ACFR is not read by a script); check_school.py re-adds each column to its ending fund balance.
+
+Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/actuals.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `fiscal_year` | number | column yes, value may be empty | The year the report's fiscal year ends in (a July-June year is stored as its ending year). | `2024` |
+| `fund` | text | yes | The fund the statement covers. | `General Fund` |
+| `column` | choice: `budget`, `actual` | yes | budget = the statement's Final budget column; actual = its Actual (GAAP Basis) column. | `actual` |
+| `line` | choice: `revenues`, `expenditures`, `transfers_in`, `transfers_out`, `debt_issued`, `net_change`, `beginning_balance`, `ending_balance` | yes | Which line of the statement. Transfers out are negative, as printed. | `revenues` |
+| `amount` | number | column yes, value may be empty | The printed amount in dollars. | `285286901` |
+| `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
+| `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
 ### change_notes.csv
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
@@ -441,6 +461,24 @@ Schema: `schemas/csv/context_facts.schema.json`. Today's file(s): `governments/l
 | `find` | text | column yes, value may be empty | The text the check looks for on the page (year\|value for a table row). | `10%` |
 | `also_in` | text | column yes, value may be empty | Other places that print it: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-2026-Budget-Presentation.pdf#4` |
 | `note` | text | column yes, value may be empty | A note shown with the fact. | `The audited report says the County maintained this rating during 2025.` |
+
+### debt.csv
+
+A form's Schedule of Indebtedness, kept by hand until the reader parses those pages: what the government owes at each printed date, line by line, with the printed totals. Rows are per document, so two forms' estimates of one date stay two estimates.
+
+Schema: `schemas/csv/debt.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/debt.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `as_of` | text | column yes, value may be empty | The date the form prints the balance at, YYYY-MM-DD. | `2026-06-30` |
+| `fund` | text | yes | The fund the form's block names. | `General Fund` |
+| `kind` | choice: `line`, `long_term_total`, `short_term`, `total_indebtedness` | yes | line = one 05xx liability line; long_term_total = the fund's printed total of those lines; short_term = the fund's printed short-term payables; total_indebtedness = the form's printed TOTAL INDEBTEDNESS. | `line` |
+| `code` | code | column yes, value may be empty | The form's 4-digit liability code (0510, 0520, 0530, 0540, 0550, 0560, 0599), or 'total' / 'short' for the printed totals. | `0510` |
+| `name` | text | yes | The line's name as printed. | `Bonds Payable` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars. | `266000000` |
+| `source_doc` | text | yes | The form's file name, as in books/. | `2026-27 gfb lancaster sd.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the form that prints the line. | `20` |
+| `evidence` | text | yes | The printed heading or total the row comes from. | `Schedule Of Indebtedness, Long-Term Indebtedness, 06/30/2026 Estimate` |
 
 ### mapping/departments.csv
 
@@ -496,7 +534,7 @@ Schema: `schemas/csv/funds.schema.json`. Today's file(s): `governments/lancaster
 
 ### income_rules.csv
 
-Revenue lines that are not income: draws from savings, transfers from the government's own funds, and charges between its own funds. The Income view and totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
+Revenue lines that are not income: draws from savings, borrowing, transfers from the government's own funds, and charges between its own funds. Income and the totals leave them out (charges stay in the paid fund's income, labelled). The check fails on a look-alike line with no rule here.
 
 Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/lancaster-city/mapping/income_rules.csv`, `governments/lancaster-county/mapping/income_rules.csv`, `governments/lancaster-sd/mapping/income_rules.csv`.
 
@@ -504,7 +542,7 @@ Schema: `schemas/csv/income_rules.schema.json`. Today's file(s): `governments/la
 |---|---|---|---|---|
 | `code` | code | yes | The revenue line's object (account) code. | `499000` |
 | `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund that prints the code. |  |
-| `class` | choice: `draw`, `transfer`, `charge`, `income` | yes | draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); income = a look-alike that is real income. | `draw` |
+| `class` | choice: `draw`, `transfer`, `charge`, `borrowing`, `income` | yes | draw = money taken from savings; transfer = money moved in from another of the government's funds; charge = a charge between the government's own funds (kept in the paid fund's income, labelled, left out of the All funds total); borrowing = money received by borrowing (bond and note proceeds, extended-term financing, leases, right-to-use agreements), which the form classes as an other financing source rather than revenue; income = a look-alike that is real income. | `draw` |
 | `lines` | text | yes | The line's printed name(s), for people reading the file. | `Fund Balance Reserve` |
 | `evidence` | text | yes | Why: the book's own words or page that shows what the line is. | `Money taken from the fund's own savings to balance the budget, not ...` |
 
@@ -617,7 +655,7 @@ Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lanca
 
 Tax-rate and policy facts the budget tables do not print (for example a tax rate change), each with its source.
 
-Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/policy_notes.csv`.
+Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/policy_notes.csv`, `governments/lancaster-sd/notes/policy_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -626,7 +664,7 @@ Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/la
 | `item` | text | yes | What the note is about, as shown. | `Property tax` |
 | `text` | text | yes | The note as the site shows it. | `The proposal raised the property tax rate by 5%.` |
 | `source` | text | yes | A PDF link (&lt;file&gt;#page=N) or a plain description of the source. | `user-provided; city proposal` |
-| `account` | account code | yes | The budget line the note belongs to (org-object). | `1000001-400000` |
+| `account` | account code | column yes, value may be empty | The budget line the note belongs to (org-object), or blank where the government's codes are the state form's own numbers (a school district's 6111). | `1000001-400000` |
 | `rate_from` | number | column yes, value may be empty | The old rate, if the note is a rate change. | `1.10` |
 | `rate_to` | number | column yes, value may be empty | The new rate. | `1.20` |
 | `unit` | choice: `%`, `mills`, (empty) | column yes, value may be empty | The rate's unit (% or mills). | `%` |
@@ -692,7 +730,7 @@ Schema: `schemas/csv/tax_limit_lines.schema.json`. Today's file(s): `governments
 
 Tax rates for the tax estimate page, one row per government, tax and year, each with its source.
 
-Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lancaster-city/mapping/tax_rates.csv`, `governments/lancaster-county/mapping/tax_rates.csv`.
+Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lancaster-city/mapping/tax_rates.csv`, `governments/lancaster-county/mapping/tax_rates.csv`, `governments/lancaster-sd/mapping/tax_rates.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

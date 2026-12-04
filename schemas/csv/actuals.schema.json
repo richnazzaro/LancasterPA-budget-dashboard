@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/actuals.schema.json",
+  "title": "actuals.csv",
+  "description": "What the year actually did, from the audited report's Budgetary Comparison Statement for the main fund: the final budget and the actual beside it, line by line, with the page. Hand-kept (the ACFR is not read by a script); check_school.py re-adds each column to its ending fund balance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fiscal_year", "fund", "column", "line", "amount", "source_doc", "source_page", "evidence"],
+  "properties": {
+    "fiscal_year": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The year the report's fiscal year ends in (a July-June year is stored as its ending year).",
+      "pattern": "^\\d{4}$",
+      "examples": ["2024"]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The fund the statement covers.",
+      "minLength": 1,
+      "examples": ["General Fund"]
+    },
+    "column": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "budget = the statement's Final budget column; actual = its Actual (GAAP Basis) column.",
+      "enum": ["budget", "actual"],
+      "examples": ["actual"]
+    },
+    "line": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "Which line of the statement. Transfers out are negative, as printed.",
+      "enum": ["revenues", "expenditures", "transfers_in", "transfers_out", "debt_issued", "net_change", "beginning_balance", "ending_balance"],
+      "examples": ["revenues"]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed amount in dollars.",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "examples": ["285286901"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The audited report's file name, as in sources/.",
+      "minLength": 1,
+      "examples": ["ACFR-2024.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of the report that prints the statement.",
+      "pattern": "^\\d+$",
+      "examples": ["43"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The statement's heading and the line's own words.",
+      "minLength": 1,
+      "examples": ["Budgetary Comparison Statement - General Fund: Total revenues, Actual (GAAP Basis)"]
+    }
+  }
+}

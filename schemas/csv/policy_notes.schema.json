@@ -76,9 +76,8 @@
     "account": {
       "type": "string",
       "x-type": "account code",
-      "description": "The budget line the note belongs to (org-object).",
-      "pattern": "^\\d+-(\\d+|TBD)$",
-      "minLength": 1,
+      "description": "The budget line the note belongs to (org-object), or blank where the government's codes are the state form's own numbers (a school district's 6111).",
+      "pattern": "^$|^\\d+(-(\\d+|TBD))?$",
       "examples": [
         "1000001-400000"
       ]

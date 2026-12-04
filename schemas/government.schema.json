@@ -293,6 +293,13 @@
           "description": "Longer names for funds whose printed name is a code (printed name -> name shown).",
           "additionalProperties": {"type": "string"},
           "examples": [{"Fund B": "Liquid Fuels (Fund B)"}]
+        },
+        "income_group_by": {
+          "type": "string",
+          "enum": ["group", "source"],
+          "default": "group",
+          "description": "How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use.",
+          "examples": ["source"]
         }
       }
     },

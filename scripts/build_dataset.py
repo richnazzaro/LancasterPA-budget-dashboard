@@ -313,6 +313,23 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         docs(b["doc"])
 
     org = build_org({a[0].split("-")[0] for a in accounts.items}, gov)
+    # A department whose newest figures hold only revenue lines opens on Income (web/app.js kindDept): the City's
+    # General Revenue is one. Counted from the newest year's series, and only where it has no spending line; the
+    # School District's build sets the same flag from the form's revenue groups.
+    if org.get("departments"):
+        sides: dict[int, list[int]] = {}
+        for key_ in (x for x in out_series if x.startswith(f"{newest}|")):
+            for ai in out_series[key_]["a"]:
+                row = accounts.items[ai]
+                unit = org["codes"].get(row[0].split("-")[0])
+                if unit is None:
+                    continue
+                side = sides.setdefault(org["units"][unit]["dept"], [0, 0])
+                side[0 if cats.items[row[5]] == "Revenue" else 1] += 1
+        for di, dept in enumerate(org["departments"]):
+            revenue, expense = sides.get(di, (0, 0))
+            if revenue and not expense:
+                dept["income"] = True
     # An address that moves leaves its old one behind in a stub page (scripts/build_pages.py); the org knows which.
     redirects = org.pop("redirects", None)
     budget = {
@@ -328,7 +345,7 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "categories": cats.items,
         # [account_code, account_name, fund, department, bureau, category]
         "accounts": [list(a) for a in accounts.items],
-        # Revenue accounts that are not income: {account index: draw | transfer | charge} (mapping/income_rules.csv).
+        # Revenue accounts that are not income: {account index: draw | transfer | charge | borrowing} (mapping/income_rules.csv).
         "not_income": income_rules.not_income(accounts.items, funds.items, cats.items, gov=gov),
         # Home Rule Charter § 8.08: each budget made under the charter tested against the 6% tax revenue limit
         # (scripts/tax_limit.py; content/rules/tax_limit.yaml, content/rules/tax_limit_lines.csv). Sums are calculated.

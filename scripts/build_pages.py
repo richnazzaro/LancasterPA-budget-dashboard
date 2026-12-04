@@ -80,6 +80,10 @@ def government_pages(entry: dict) -> list[str]:
     # address must exist for that direct open to work.
     pages = ["", "changes", "about", "terms", "tax", "budget-calendar"]
     budget = _read_json(WEB / entry["data_path"] / "budget.json")
+    # The Fund Balance and debt page exists where the forms print both a Fund Balance Summary and a debt schedule
+    # (manifest.py sets `fund_balance_page` on the same rule).
+    if budget.get("reserve") and budget.get("debt"):
+        pages.append("fund-balance")
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:
