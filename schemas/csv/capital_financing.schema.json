@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_financing.schema.json",
+  "title": "capital_financing.csv",
+  "description": "How a government's capital plan is paid for, printed at plan level by a document other than the plan itself (the City's CIP presentation, slide 8). One row per printed category, kept by hand because the chart is an image, with its page. The plan itself prints no funding, so this file is the only per-category answer and is never claimed for a single project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "amount",
+    "share",
+    "source_doc",
+    "source_page",
+    "basis"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The category as the slide prints it.",
+      "examples": [
+        "PENNVEST"
+      ]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed dollar amount.",
+      "examples": [
+        243938254
+      ]
+    },
+    "share": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The share of the plan the slide prints beside the amount, in whole percent.",
+      "examples": [
+        44
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The document that prints the figure (a file in the government's sources folder).",
+      "examples": [
+        "2027-2031-Capital-Budget-Presentation.pdf"
+      ]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The PDF page that prints it.",
+      "examples": [
+        8
+      ]
+    },
+    "basis": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "printed",
+        "calculated"
+      ],
+      "description": "printed = the slide prints it; calculated = added up from printed rows (say what in `note`).",
+      "examples": [
+        "printed"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts).",
+      "examples": [
+        "The slide's categories add to $550,009,044, $104,000 more than the plan's printed $549,905,044."
+      ]
+    }
+  }
+}

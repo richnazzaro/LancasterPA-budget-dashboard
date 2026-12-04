@@ -5474,6 +5474,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <thead><tr><th scope="col">Project</th><th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
           <tbody>${body}</tbody></table></div>
       </section>
+      ${P.financing && P.financing.length ? `<section class="panel" id="sec-cap-paid" tabindex="-1" aria-labelledby="cap-paid-t">
+        <h2 class="panel-title" id="cap-paid-t">How it is paid for</h2>
+        <div class="panel-note">${T.capital_financing || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${esc(f.label)}${f.note ? `<span class="cap-paid-note">${esc(f.note)}</span>` : ''}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
+        </table></div>
+      </section>` : ''}
       <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
         <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>
         ${T.capital_limits || ''}

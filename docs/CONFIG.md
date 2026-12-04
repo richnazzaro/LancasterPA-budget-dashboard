@@ -18,6 +18,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
@@ -431,6 +432,22 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
+### capital_financing.csv
+
+How a government's capital plan is paid for, printed at plan level by a document other than the plan itself (the City's CIP presentation, slide 8). One row per printed category, kept by hand because the chart is an image, with its page. The plan itself prints no funding, so this file is the only per-category answer and is never claimed for a single project.
+
+Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_financing.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `label` | text | yes | The category as the slide prints it. | `PENNVEST` |
+| `amount` | number | column yes, value may be empty | The printed dollar amount. | `243938254` |
+| `share` | number | column yes, value may be empty | The share of the plan the slide prints beside the amount, in whole percent. | `44` |
+| `source_doc` | text | yes | The document that prints the figure (a file in the government's sources folder). | `2027-2031-Capital-Budget-Presentation.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page that prints it. | `8` |
+| `basis` | choice: `printed`, `calculated` | yes | printed = the slide prints it; calculated = added up from printed rows (say what in `note`). | `printed` |
+| `note` | text | optional column | Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts). | `The slide's categories add to $550,009,044, $104,000 more than the ...` |
 
 ### change_notes.csv
 

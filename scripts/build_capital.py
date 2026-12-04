@@ -121,6 +121,18 @@ def build(processed: Path, gov) -> dict | None:
 
     funds = block("fund")
     departments = block("department")
+    # How the plan is paid for, at plan level only (mapping/capital_financing.csv, a chart on a slide): the plan itself
+    # prints no funding, so this is the only per-category answer and it is never attached to a project.
+    financing = []
+    fin_rows = _rows(gov.mapping / "capital_financing.csv")
+    if fin_rows:
+        for r in fin_rows:
+            if r["source_doc"] not in docs:
+                docs.append(r["source_doc"])
+            financing.append({"label": r["label"], "v": float(r["amount"] or 0),
+                              "share": int(r["share"] or 0), "basis": r.get("basis") or "printed",
+                              "note": (r.get("note") or "").strip(),
+                              "d": docs.index(r["source_doc"]), "p": int(r["source_page"])})
     plan_total = next((r for r in total_rows if r["level"] == "plan"), None)
     out = {
         "plan": {
@@ -136,7 +148,7 @@ def build(processed: Path, gov) -> dict | None:
         "departments": departments,
         "projects": projects,
         "balances": None,
-        "financing": None,
+        "financing": financing or None,
         "notes": [],
     }
     return out

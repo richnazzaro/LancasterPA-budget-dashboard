@@ -7,6 +7,9 @@ Fund and department totals are the City's printed totals. The General Fund is ta
 <!-- block: capital_projects -->
 Every project the plan lists, in the order it prints them. The General Fund's projects are grouped by department. Select a project to see its five years; the arrow beside an amount opens the page that prints it.
 
+<!-- block: capital_financing -->
+The plan itself prints no funding: this breakdown is at plan level only, from the City's 6 July 2026 capital presentation, slide 8. Its categories add to $550,009,044, which is $104,000 more than the plan's adopted $549,905,044, so the two do not tie to the dollar. The presentation's next slide re-cuts the same money and would double-count if its lines were added.
+
 <!-- block: capital_limits -->
 - **No per-project funding.** This plan prints what each project costs and nothing about how it is paid for. The City's capital presentation gives a plan-wide breakdown only.
 - **Some lines carry no money.** Where a row has no amount in any of the five years, the page says so; the City lists those projects without an amount in this plan.
