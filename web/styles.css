@@ -1535,3 +1535,23 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-d .pct { display: inline; }
   .mv-deck { max-width: none; }
 }
+
+/* Capital plan (/<route>/capital): the ledger carries the funds by year, the project table carries the five-year total,
+   and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
+   measure. */
+.cap-fact { margin: -.35rem 0 1.6rem; font-size: .95rem; color: var(--muted); }
+.cap-fact strong { color: var(--fg); }
+.cap-summary th[scope="row"] { white-space: normal; }
+.cap-summary .cap-paid, .cap-summary .cap-n { display: block; font-weight: 400; font-size: .76rem; line-height: 1.3; color: var(--muted); }
+.cap-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .7rem; margin: 0 0 .8rem; }
+.cap-controls label { font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cap-controls select { font: inherit; font-size: .9rem; padding: .28rem .45rem; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 0; }
+.cap-count { font-size: .82rem; color: var(--muted); }
+.cap-dept th { padding: 1.1rem 0 .25rem; font: 600 .78rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); border-bottom: 1px solid var(--border); }
+.cap-years-t { border-collapse: collapse; width: 100%; max-width: 44rem; margin: .15rem 0 .1rem; font-size: .88rem; }
+.cap-years-t th, .cap-years-t td { padding: .22rem .45rem; text-align: right; border-bottom: 1px dotted var(--border); }
+.cap-years-t th { text-align: left; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.cap-zero, .cap-cut { color: var(--muted); }
+.cap-nil { color: var(--muted); }
+.cap-none { display: block; margin-top: .1rem; font-size: .76rem; color: var(--muted); }
+@media (max-width: 480px) { .cap-years-t { font-size: .8rem; } .cap-years-t th, .cap-years-t td { padding: .2rem .25rem; } }

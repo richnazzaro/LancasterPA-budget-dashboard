@@ -1,0 +1,14 @@
+<!-- block: capital_lede -->
+The City adopts a five-year capital budget every year. This is the plan Council adopted for 2027&ndash;2031: the projects it lists, the year each cost falls in, and the five-year total as the City printed it.
+
+<!-- block: capital_years -->
+Fund and department totals are the City's printed totals. The General Fund is tax-supported; the Water, Sewer and Stormwater plans are paid for by those funds' own fees, not by taxes.
+
+<!-- block: capital_projects -->
+Every project the plan lists, in the order it prints them. The General Fund's projects are grouped by department. Select a project to see its five years; the arrow beside an amount opens the page that prints it.
+
+<!-- block: capital_limits -->
+- **No per-project funding.** This plan prints what each project costs and nothing about how it is paid for. The City's capital presentation gives a plan-wide breakdown only.
+- **Some lines carry no money.** Where a row has no amount in any of the five years, the page says so; the City lists those projects without an amount in this plan.
+- **The capital budget is separate from the operating budget.** Its money is not in the General Fund's operating totals, and it does not appear in Budget year or Compare with.
+- **Solid Waste &amp; Recycling has no capital plan.** The fund appears in the operating budget but not in this five-year plan.

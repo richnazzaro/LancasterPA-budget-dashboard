@@ -90,6 +90,9 @@ def government_pages(entry: dict) -> list[str]:
     # (manifest.py sets `fund_balance_page` on the same rule).
     if budget.get("reserve") and budget.get("debt"):
         pages.append("fund-balance")
+    # The capital plan page exists where the government's build wrote capital.json (manifest features.capital).
+    if (entry.get("features") or {}).get("capital"):
+        pages.append("capital")
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:

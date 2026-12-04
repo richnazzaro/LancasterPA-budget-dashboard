@@ -339,6 +339,7 @@
     if (parts[0] === 'changes') r = { name: 'changes' };
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
+    else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
     else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
@@ -4309,6 +4310,7 @@
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
+    else if (route.name === 'capital') page = await capitalPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -4324,7 +4326,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -5393,6 +5395,117 @@ ${L.columns.map((keys) => `        <div class="about-col">
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
      rules require — a charter's budget contents, a tax limit, a capital program). Both share this page shell, the
      citation filling and the documents; the second page exists only where calendar.yaml has a `home_rule` block. */
+  /* ---------- The capital plan (/<route>/capital) ----------
+     A capital plan is a second table shape, not an operating measure: projects, one cost column per plan year and
+     printed section totals, with no Proposed/Actual series and no Compare with. The page reads capital.json
+     (scripts/build_capital.py), which is fetched once and kept; a government whose build wrote none has no page. Every
+     amount links to the page of the plan that prints it, from the plan's own document list (P.docs), never from the
+     operating book list. */
+  let CAP;                                     // undefined: not fetched; null: none; else capital.json
+  const capSrc = (P, text, ref) => {
+    const rel = P.docs[ref.d] || '';
+    const href = `${CFG.pdf_path}${rel.split('/').map(encodeURIComponent).join('/')}#page=${ref.p}`;
+    return `<a class="src" href="${href}" target="_blank" rel="noopener" title="View in the capital plan" aria-label="${esc(text)}: open the capital plan, page ${ref.p}">${text}</a>`;
+  };
+  async function capitalPage() {
+    const T = CFG.text || {};
+    if (CAP === undefined) {
+      CAP = await fetch(`${CFG.data_path}capital.json`, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    const P = CAP;
+    if (!P) {
+      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Capital plan</h1></header>
+        <p class="lede-sm">${T.capital_missing || `This site has no capital plan for ${esc(CFG.label)} yet.`}</p>` };
+    }
+    const years = P.plan.years, first = years[0], last = years[years.length - 1];
+    const q = new URLSearchParams(location.search);
+    const fund = P.funds.find((f) => f.name === q.get('cf')) || P.funds[0];
+    const rows = P.projects.filter((p) => !fund || p.fund === fund.name);
+    const deptOf = (p) => p.department || '';
+    const byDept = rows.some((p) => deptOf(p));
+    const total = P.plan.total != null ? capSrc(P, money(P.plan.total), P.plan.source) : '';
+    document.title = pageTitle(`${CFG.label} capital plan`);
+    const zero = (p) => p.amounts.every((a) => !a.v);
+    const yearCell = (a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`;
+    const proj = (p, i) => {
+      const yearsHTML = `<table class="cap-years-t" aria-label="${esc(p.title)}, ${yl(first)} to ${yl(last)}"><tbody>
+        <tr><th scope="row">${yl(first)} to ${yl(last)}</th>${p.amounts.map(yearCell).join('')}</tr></tbody></table>`;
+      const name = p.title_printed && p.title !== p.title_printed
+        ? `${esc(p.title)}<span class="cap-cut" title="The printed title is cut by the department column"> …</span>`
+        : esc(p.title);
+      return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">no amount in the five years shown</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
+        <td class="num">${capSrc(P, money(p.total), p.print)}</td></tr>
+        <tr class="li-hist cap-years" id="cap-y-${i}" hidden><td colspan="2">${yearsHTML}</td></tr>`;
+    };
+    let body = '', lastDept = null, i = 0;
+    for (const p of rows) {
+      if (byDept && deptOf(p) !== lastDept) {
+        lastDept = deptOf(p);
+        body += `<tr class="cap-dept"><th colspan="2" scope="colgroup">${esc(lastDept || fund.name)}</th></tr>`;
+      }
+      body += proj(p, i++);
+    }
+    const fundRow = (f) => {
+      const cells = f.years.map((a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`).join('');
+      return `<tr><th scope="row">${esc(f.name)}${f.paid_by ? `<span class="cap-paid">${esc(f.paid_by)}</span>` : ''}<span class="cap-n">${f.projects} projects</span></th>${cells}<td class="num">${capSrc(P, money(f.total), f.years[0])}</td></tr>`;
+    };
+    const options = P.funds.map((f) => `<option value="${esc(f.name)}"${fund && f.name === fund.name ? ' selected' : ''}>${esc(f.name)}</option>`).join('');
+    const html = `
+      <header class="page-head"><h1 id="page-h" tabindex="-1">Capital plan</h1></header>
+      <div class="lede-sm">${T.capital_lede || ''}</div>
+      <p class="cap-fact">${T.capital_adopted ? `${T.capital_adopted} ` : ''}<strong>${total}</strong> over ${yl(first)}–${yl(last)}${P.plan.adopted_on ? `, adopted ${esc(P.plan.adopted_on)}` : ''}.</p>
+      <section class="panel" id="sec-cap-years" tabindex="-1" aria-labelledby="cap-years-t">
+        <h2 class="panel-title" id="cap-years-t">The plan by year and by fund</h2>
+        <div class="panel-note">${T.capital_years || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Capital plan by fund and year">
+          <thead><tr><th scope="col">Fund</th>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}<th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
+          <tbody>${P.funds.map(fundRow).join('')}</tbody></table></div>
+      </section>
+      <section class="panel" id="sec-cap-projects" tabindex="-1" aria-labelledby="cap-projects-t">
+        <h2 class="panel-title" id="cap-projects-t">The projects</h2>
+        <div class="panel-note">${T.capital_projects || ''}</div>
+        <div class="cap-controls">
+          <label for="cap-fund">Fund</label>
+          <select id="cap-fund">${options}</select>
+          <span class="cap-count">${rows.length} projects${fund ? ` in the ${esc(fund.name)}` : ''}</span>
+        </div>
+        <div class="table-scroll"><table class="table ledger cap-table" aria-label="Capital projects, ${esc(fund ? fund.name : 'all funds')}">
+          <thead><tr><th scope="col">Project</th><th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
+          <tbody>${body}</tbody></table></div>
+      </section>
+      <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
+        <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>
+        ${T.capital_limits || ''}
+      </section>`;
+    return {
+      html,
+      after: () => {
+        const sel = $('cap-fund');
+        if (sel) sel.addEventListener('change', () => {
+          const u = new URL(location.href);
+          u.searchParams.set('cf', sel.value);
+          history.replaceState(null, '', u.pathname + u.search);
+          onRoute(false);
+        });
+        const table = $('sec-cap-projects');
+        if (table) table.addEventListener('click', (e) => {
+          const b = e.target.closest('.cap-toggle');
+          if (!b) return;
+          const row = $(b.getAttribute('aria-controls'));
+          const open = b.getAttribute('aria-expanded') === 'true';
+          table.querySelectorAll('.cap-toggle[aria-expanded="true"]').forEach((x) => {
+            x.setAttribute('aria-expanded', 'false');
+            const r = $(x.getAttribute('aria-controls'));
+            if (r) r.hidden = true;
+          });
+          b.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (row) row.hidden = open;
+        });
+      },
+    };
+  }
+
   function calendarPage(route = { name: 'calendar' }) {
     const B = calB();
     const H = B && route.name === 'home-rule' ? B.home_rule : null;
@@ -5505,7 +5618,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
-    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance') };
+    const nav = { home: eh(''), changes: eh('changes'), capital: eh('capital'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
@@ -5517,6 +5630,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
         a.textContent = CFG.calendar?.home_rule?.nav_label || '';
       }
       if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
+      if (a.dataset.nav === 'capital') { // only a government whose build wrote capital.json (manifest features.capital)
+        a.closest('li').hidden = !has('capital');
+        a.textContent = CFG.text?.capital_nav || 'Capital plan';
+      }
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
     // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
@@ -5535,7 +5652,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       a.setAttribute('href', ehFor(id, tail));
