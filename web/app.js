@@ -2121,8 +2121,10 @@
   }
 
   let homePies = []; // [canvas id, items] for the side pies homeView laid out; drawn after render
+  let yendPts = null; // the dates, balances and debt the Overview's Fund Balance and Debt chart draws
   /* The Fund Balance and what the government owes at each 30 June, for the Overview: the printed balance and the printed
-     total indebtedness, each from the newest form that prints the date, with a link to the page that shows the forms. */
+     total indebtedness, each from the newest form that prints the date, drawn as two lines on one dollar scale, with a
+     link to the page that shows the forms. */
   function yearEndHTML() {
     if (!D.reserve || !D.debt || !(D.debt.rows || []).length) return '';
     const bal = new Map(); // date -> the balance one of the forms prints at it (an ending beats a beginning)
@@ -2137,8 +2139,9 @@
     const debtRows = D.debt.rows;
     const dates = [...new Set([...bal.keys(), ...debtRows.map((r) => r.as_of)])].sort();
     const debtAt = (d) => debtRows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness').sort((a, b) => b.doc - a.doc)[0] || null;
-    const rows = dates.map((d) => {
-      const b = bal.get(d), w = debtAt(d);
+    const pts = dates.map((d) => ({ d, b: bal.get(d) || null, w: debtAt(d) }));
+    yendPts = pts;
+    const rows = pts.map(({ d, b, w }) => {
       const bc = b ? src(money(b.v), key(b.y, b.m), b.doc, b.p) + (b.t === 'beginning' ? ' <span class="ctx-from">start of the year</span>' : '') : '—';
       const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
       return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
@@ -2159,13 +2162,53 @@
           if (l.as_of === dupes[0] && (l.t === 'beginning' || l.t === 'ending') && !seen.has(l.v)) seen.set(l.v, { v: l.v, doc: e.doc, y: e.year });
         }
         const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
-        return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The column shows the newer one.</p>`;
+        return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The line shows the newer one.</p>`;
       })()
-      : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The column shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
+      : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The line shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
+    // What the panel's charts announce: each line, date by date, since the lines themselves are painted on a canvas.
     return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
       <h2 class="panel-title" id="yend-t">Fund Balance and Debt by Year</h2>
       <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown. <a href="${esc(eh('fund-balance'))}">Fund balance and debt in detail</a> shows the forms behind each figure.</p>
-      <div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div>${notes}</section>`;
+      <div class="ye-charts">
+        <figure><figcaption>Fund balance at 30 June</figcaption>
+          <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
+          <p class="trend-axis" id="yend-bal-axis"></p></figure>
+        <figure><figcaption>Total indebtedness at 30 June</figcaption>
+          <div class="chart-box short"><canvas id="yend-debt" role="img" aria-label="${esc(`Total indebtedness at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.w ? money(p.w.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
+          <p class="trend-axis" id="yend-debt-axis"></p></figure>
+      </div>
+      <p class="panel-note">Each line has its own scale — the balance is about a tenth of the debt — so both shapes can be read against the years; the amounts are in the table below.</p>
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
+  }
+  /* The Fund Balance and Debt charts: one line each over the same 30 June dates, each on its own dollar scale. The
+     balance runs about a tenth of the debt, so a shared axis flattens it to a ribbon — the two shapes are read side by
+     side instead. Each axis says where it starts, and the zero line stays in ink because the balance can cross it. */
+  function drawYearEnd() {
+    if (!window.Chart || !yendPts || !yendPts.length) return;
+    const th = chartTheme();
+    const draw = (id, axisId, label, field, color, width, radius) => {
+      const cv = $(id);
+      if (!cv) return;
+      let tickFmt = null, tickSource = null;
+      const tickText = (n, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(n); };
+      const ch = new Chart(cv, { type: 'line',
+        data: { labels: yendPts.map((p) => p.d.slice(0, 4)),
+          datasets: [{ label, data: yendPts.map((p) => (p[field] ? p[field].v : null)), borderColor: color, backgroundColor: color,
+            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+          plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: {
+            title: (c) => longDate(yendPts[c[0].dataIndex].d),
+            label: (c) => `${label}: ${money(c.raw)}`,
+          } } },
+          scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
+            y: { ticks: { color: th.tick, callback: (n, i, ticks) => tickText(n, ticks) }, grid: { color: (c) => (c.tick && c.tick.value === 0 ? INK : th.grid) } } } } });
+      charts.push(ch);
+      // A line shows movement, not size, so each axis says where it starts — above or below zero.
+      const axisEl = $(axisId), min = ch.scales.y.min;
+      if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${short(min)}, not zero.` : '';
+    };
+    draw('yend-bal', 'yend-bal-axis', 'Fund balance', 'b', SEL, 2, 4);
+    draw('yend-debt', 'yend-debt-axis', 'Total indebtedness', 'w', CMP, 1.5, 3.5);
   }
 
 
@@ -4257,12 +4300,12 @@
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); revExpAfter(); drawContext(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
     else if (route.name === 'terms') page = termsPage(q);
-    else if (route.name === 'calendar') page = calendarPage();
+    else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
