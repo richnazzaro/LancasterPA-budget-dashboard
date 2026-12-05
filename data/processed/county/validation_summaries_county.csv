@@ -1853,3 +1853,7 @@ budget_year,source_doc,fund,side,check,label,column,printed,computed,diff,passed
 2027,2027-Budget-Reports-Other-Funds.pdf,,,percent change,7952 Bank Charges,% change,-60.94,-60.9375,-0.0024999999999977263,True,,27
 2027,2027-Budget-Reports-Other-Funds.pdf,,,variance = year 1 - year 0,7964 Indirect Expense,variance,5400.0,5400.0,0.0,True,,27
 2027,2027-Budget-Reports-Other-Funds.pdf,,,percent change,7964 Indirect Expense,% change,0.34,0.33566224918570825,0.004337750814291774,True,,27
+2027,resolutions,,,summary totals vs resolution,revenue general_fund,general_fund,197820663.0,197820662.68,0.3199999928474426,True,,1
+2027,resolutions,,,summary totals vs resolution,expense general_fund,general_fund,205260870.0,205260870.1,-0.09999999403953552,True,,1
+2027,resolutions,,,summary totals vs resolution,revenue other_funds,other_funds,142688432.0,142688431.52,0.47999998927116394,True,,1
+2027,resolutions,,,summary totals vs resolution,expense other_funds,other_funds,142688432.0,142688431.52,0.47999998927116394,True,,1
