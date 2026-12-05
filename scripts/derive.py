@@ -12,6 +12,7 @@ Module protocol: a drafter is scripts/derive_<name>.py exposing
     COLUMNS           every column of the hand file, in the hand file's order
     applies(gov)      True when the drafter covers this government; decided from config or data, never an id
     generate(gov)     list of dicts keyed by COLUMNS; a cell it cannot fill is ""
+    OPTIONAL          (optional) columns a person may leave blank: a blank cell there is not listed under "fill manually"
 A drafter reads only data/processed/** and config (never a PDF), so CI can run it. Several drafters may claim the same
 file for different governments; at most one may apply to a given government (an error otherwise).
 
@@ -21,8 +22,8 @@ Usage:
 Every run (except --check) writes <processed_dir>/derived/<name>.csv (rows sorted by KEY) and
 <processed_dir>/derived/<name>.todo.txt (git-ignored), and prints the to-do list:
   added            rows --write appended to the hand file
-  fill manually    <file>, row <key>, column <col>: a blank cell the drafter could not fill (in a row it drafted or in
-                   a hand row)
+  fill manually    <file>, row <key>, column <col>: a blank cell the drafter could not fill in a row it added (a blank
+                   cell in a row a person already keeps is that person's decision, and is not listed)
   filled           blank hand cells --write filled from the documents
   differs          a hand cell that is not blank and not what the documents say: keep or update (never changed)
   not produced     hand rows whose key the drafter no longer produces
@@ -120,11 +121,12 @@ def plan(mod, gov, rows: list[dict], hand: list[dict]) -> dict:
     hand_by = {key_of(mod, r): r for r in hand}
     draft_by = {key_of(mod, r): r for r in rows}
     p = {"added": [], "fill": [], "filled": [], "differs": [], "gone": [], "file": file}
+    optional = set(getattr(mod, "OPTIONAL", ()))
     for k, d in draft_by.items():
         h = hand_by.get(k)
         if h is None:
             p["added"].append(k)
-            p["fill"] += [(k, c) for c in mod.COLUMNS if not d[c].strip()]
+            p["fill"] += [(k, c) for c in mod.COLUMNS if not d[c].strip() and c not in optional]
             continue
         for c in mod.COLUMNS:
             if c in mod.KEY:
@@ -132,8 +134,6 @@ def plan(mod, gov, rows: list[dict], hand: list[dict]) -> dict:
             hv, dv = h[c].strip(), d[c].strip()
             if not hv and dv:
                 p["filled"].append((k, c))
-            elif not hv and not dv:
-                p["fill"].append((k, c))
             elif hv and dv and hv != dv:
                 p["differs"].append((k, c, h[c], d[c]))
     p["gone"] = [k for k in hand_by if k not in draft_by]
