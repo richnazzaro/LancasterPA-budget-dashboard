@@ -1,0 +1,11 @@
+source_doc,source_page,as_of,column,fund,kind,code,name,amount,line
+2023-24 gfb lancaster sd.pdf,20,2023-06-30,06/30/2023 Estimate,General Fund,line,0510,Bonds Payable,161069000,"0510 Bonds Payable 161,069,000 150,009,000"
+2023-24 gfb lancaster sd.pdf,20,2024-06-30,06/30/2024 Projection,General Fund,line,0510,Bonds Payable,150009000,"0510 Bonds Payable 161,069,000 150,009,000"
+2023-24 gfb lancaster sd.pdf,20,2023-06-30,06/30/2023 Estimate,General Fund,line,0540,Accumulated Compensated Absences,3400000,"0540 Accumulated Compensated Absences 3,400,000 3,400,000"
+2023-24 gfb lancaster sd.pdf,20,2024-06-30,06/30/2024 Projection,General Fund,line,0540,Accumulated Compensated Absences,3400000,"0540 Accumulated Compensated Absences 3,400,000 3,400,000"
+2023-24 gfb lancaster sd.pdf,20,2023-06-30,06/30/2023 Estimate,General Fund,long_term_total,,Total General Fund,164469000,"Total General Fund $164,469,000 $153,409,000"
+2023-24 gfb lancaster sd.pdf,20,2024-06-30,06/30/2024 Projection,General Fund,long_term_total,,Total General Fund,153409000,"Total General Fund $164,469,000 $153,409,000"
+2023-24 gfb lancaster sd.pdf,25,2023-06-30,06/30/2023 Estimate,General Fund,short_term,,Short-Term Payables,30000000,"General Fund 30,000,000 30,000,000"
+2023-24 gfb lancaster sd.pdf,25,2024-06-30,06/30/2024 Projection,General Fund,short_term,,Short-Term Payables,30000000,"General Fund 30,000,000 30,000,000"
+2023-24 gfb lancaster sd.pdf,25,2023-06-30,06/30/2023 Estimate,,total_indebtedness,,TOTAL INDEBTEDNESS,194469000,"TOTAL INDEBTEDNESS $194,469,000 $183,409,000"
+2023-24 gfb lancaster sd.pdf,25,2024-06-30,06/30/2024 Projection,,total_indebtedness,,TOTAL INDEBTEDNESS,183409000,"TOTAL INDEBTEDNESS $194,469,000 $183,409,000"
