@@ -355,6 +355,8 @@ mv "governments/lancaster-county/inbox/County-2027-Budget-Book.pdf" governments/
 python scripts/budget.py --gov lancaster-county --all
 ```
 
+`budget.py --all` ends with the drafters' to-do list: fill what it names, review what it added. (The drafters append rows to hand files such as `mapping/tax_rates.csv` and never overwrite a cell you wrote; see REFERENCE §6.)
+
 To run one County book on its own, pass its path: `python scripts/budget.py --gov lancaster-county "governments/lancaster-county/sources/County-2027-Budget-Book.pdf"`. Unlike `parse`, the family run does not move a PDF out of `inbox/`; the `mv` above is the move.
 
 The 2026 book's real run printed **1,720 line items**; the 2025 book 1,794 and the 2024 book 1,743. Resolutions print 181 figures with 201 checks; the ACFRs 677 checks. All must pass.
