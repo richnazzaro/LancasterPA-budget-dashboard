@@ -22,8 +22,8 @@ Usage:
 Every run (except --check) writes <processed_dir>/derived/<name>.csv (rows sorted by KEY) and
 <processed_dir>/derived/<name>.todo.txt (git-ignored), and prints the to-do list:
   added            rows --write appended to the hand file
-  fill manually    <file>, row <key>, column <col>: a blank cell the drafter could not fill (in a row it drafted or in
-                   a hand row)
+  fill manually    <file>, row <key>, column <col>: a blank cell the drafter could not fill in a row it added (a blank
+                   cell in a row a person already keeps is that person's decision, and is not listed)
   filled           blank hand cells --write filled from the documents
   differs          a hand cell that is not blank and not what the documents say: keep or update (never changed)
   not produced     hand rows whose key the drafter no longer produces
@@ -134,8 +134,6 @@ def plan(mod, gov, rows: list[dict], hand: list[dict]) -> dict:
             hv, dv = h[c].strip(), d[c].strip()
             if not hv and dv:
                 p["filled"].append((k, c))
-            elif not hv and not dv and c not in optional:
-                p["fill"].append((k, c))
             elif hv and dv and hv != dv:
                 p["differs"].append((k, c, h[c], d[c]))
     p["gone"] = [k for k in hand_by if k not in draft_by]
