@@ -5483,6 +5483,26 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
         </table></div>
       </section>` : ''}
+      ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
+        <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>
+        <div class="panel-note">${T.capital_previous || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="The plan before this one, by fund">
+          <thead><tr><th scope="col">Fund</th><th scope="col" class="num">${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan</th><th scope="col" class="num">This plan</th><th scope="col" class="num">Difference</th></tr></thead>
+          <tbody>${P.previous.funds.map((f) => {
+            const now = P.funds.find((x) => x.name === f.name);
+            const diff = now ? now.total - f.total : null;
+            return `<tr><th scope="row">${esc(f.name)}<span class="cap-n">${f.projects} projects</span></th>
+              <td class="num">${capSrc(P.previous, money(f.total), { d: f.years[0].d, p: f.years[0].p })}</td>
+              <td class="num">${now ? capSrc(P, money(now.total), now.years[0]) : '–'}</td>
+              <td class="num">${diff == null ? '–' : (diff > 0 ? '+' : '') + money(diff)}</td></tr>`;
+          }).join('')}</tbody>
+          <tfoot><tr><th scope="row">All funds</th>
+            <td class="num">${capSrc(P.previous, money(P.previous.plan.total), P.previous.plan.source)}</td>
+            <td class="num">${total}</td>
+            <td class="num">${P.plan.total != null && P.previous.plan.total != null ? (P.plan.total - P.previous.plan.total > 0 ? '+' : '') + money(P.plan.total - P.previous.plan.total) : '–'}</td></tr></tfoot>
+        </table></div>
+        <p class="draw-note">That plan printed how each project was paid for: ${money(P.previous.funding.funded)} funded and ${money(P.previous.funding.unfunded)} with no source identified, across ${P.previous.projects} projects. This plan prints no funding per project.</p>
+      </section>` : ''}
       <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
         <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>
         ${T.capital_limits || ''}

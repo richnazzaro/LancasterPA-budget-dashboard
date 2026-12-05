@@ -1,0 +1,41 @@
+level,label,fund,department,fiscal_year,amount,printed_total,project_count,source_doc,source_page
+department,Parks,General Fund,Parks,2026,5705000.0,15475000.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Parks,General Fund,Parks,2027,2920000.0,15475000.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Parks,General Fund,Parks,2028,2650000.0,15475000.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Parks,General Fund,Parks,2029,750000.0,15475000.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Parks,General Fund,Parks,2030,3450000.0,15475000.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Public Works Admin,General Fund,Public Works Admin,2026,8711380.0,15579140.0,9,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Public Works Admin,General Fund,Public Works Admin,2027,4556380.0,15579140.0,9,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Public Works Admin,General Fund,Public Works Admin,2028,811380.0,15579140.0,9,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Public Works Admin,General Fund,Public Works Admin,2029,750000.0,15579140.0,9,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Public Works Admin,General Fund,Public Works Admin,2030,750000.0,15579140.0,9,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Streets,General Fund,Streets,2026,16503000.0,54143000.0,19,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Streets,General Fund,Streets,2027,16330000.0,54143000.0,19,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Streets,General Fund,Streets,2028,8960000.0,54143000.0,19,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Streets,General Fund,Streets,2029,8100000.0,54143000.0,19,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+department,Streets,General Fund,Streets,2030,4250000.0,54143000.0,19,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,General Fund,General Fund,,2026,30919380.0,85197140.0,39,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,General Fund,General Fund,,2027,23806380.0,85197140.0,39,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,General Fund,General Fund,,2028,12421380.0,85197140.0,39,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,General Fund,General Fund,,2029,9600000.0,85197140.0,39,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,General Fund,General Fund,,2030,8450000.0,85197140.0,39,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+fund,Sewer,Sewer Fund,,2026,28871073.0,94282574.0,49,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Sewer,Sewer Fund,,2027,23404501.0,94282574.0,49,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Sewer,Sewer Fund,,2028,10751000.0,94282574.0,49,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Sewer,Sewer Fund,,2029,5756000.0,94282574.0,49,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Sewer,Sewer Fund,,2030,25500000.0,94282574.0,49,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Stormwater Management,Stormwater Management Fund,,2026,2948992.0,13638205.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Stormwater Management,Stormwater Management Fund,,2027,4008628.0,13638205.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Stormwater Management,Stormwater Management Fund,,2028,2427500.0,13638205.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Stormwater Management,Stormwater Management Fund,,2029,1934585.0,13638205.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Stormwater Management,Stormwater Management Fund,,2030,2318500.0,13638205.0,11,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Water,Water Fund,,2026,45536985.0,108364218.0,45,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Water,Water Fund,,2027,16581500.0,108364218.0,45,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Water,Water Fund,,2028,21928000.0,108364218.0,45,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Water,Water Fund,,2029,10630000.0,108364218.0,45,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+fund,Water,Water Fund,,2030,13687733.0,108364218.0,45,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+plan,2026-2030 Capital Improvement Plan,,,2026,108276430.0,301482137.0,144,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+plan,2026-2030 Capital Improvement Plan,,,2027,67801009.0,301482137.0,144,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+plan,2026-2030 Capital Improvement Plan,,,2028,47527880.0,301482137.0,144,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+plan,2026-2030 Capital Improvement Plan,,,2029,27920585.0,301482137.0,144,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+plan,2026-2030 Capital Improvement Plan,,,2030,49956233.0,301482137.0,144,26-30-Adopted-Capital-Improvement-Plan.pdf,9

@@ -1,0 +1,38 @@
+# 26-30-Adopted-Capital-Improvement-Plan.yaml — the City's first five-year capital plan (2026–2030).
+# Schema: schemas/book.schema.json. Read by scripts/extract_capital.py (layout_family capital_matrix) as a family:
+# `budget.py read` → `detect` → `review`, then `budget.py --gov lancaster-city --all`. Not `parse`.
+source_doc: 26-30-Adopted-Capital-Improvement-Plan.pdf
+layout_family: capital_matrix
+status: draft
+book_year: 2026
+years: [2026, 2027, 2028, 2029, 2030]
+edition: "Adopted plan, updated June 30, 2025 to reflect two additional sewer projects (printed on its pages). The
+  cover prints no adoption date."
+layout: "Introduction and fund summary pp2-7, then one table on pp8-9: each fund's blocks with a printed Total row per
+  block. Each row prints the five plan years, the row's total, the funded total, eight funding sources, the total
+  unfunded and three unfunded sources. pp10-14 are debt-service charts and are not read."
+pages:
+  projects: [[8, 9]]
+amount_columns:            # documentation and a cross-check for the reader; the page header prints the columns itself
+  - {fiscal_year: 2026, doc_type: adopted, header: "^FY2026$"}
+  - {fiscal_year: 2027, doc_type: adopted, header: "^FY2027$"}
+  - {fiscal_year: 2028, doc_type: adopted, header: "^FY2028$"}
+  - {fiscal_year: 2029, doc_type: adopted, header: "^FY2029$"}
+  - {fiscal_year: 2030, doc_type: adopted, header: "^FY2030$"}
+  - {fiscal_year: null, doc_type: adopted, header: "^Total$"}
+capital:
+  plan_title: 2026 – 2030 Capital Budget
+  doc_type: adopted
+  # The rows print no department label: the block headings ("General Fund", "Parks", …) stand above them, and the
+  # printed Total rows close each block. No labels to strip, so `labels` is empty.
+  row_labels: []
+  # Printed "Total <label>" -> where the rows above it belong.
+  sections:
+    Parks: {fund: General Fund, department: Parks}
+    Public Works Admin: {fund: General Fund, department: Public Works Admin}
+    Streets: {fund: General Fund, department: Streets}
+    General Fund: {fund: General Fund, department: null}
+    Sewer: {fund: Sewer Fund, department: null}
+    Stormwater Management: {fund: Stormwater Management Fund, department: null}
+    Water: {fund: Water Fund, department: null}
+    2026-2030 Capital Improvement Plan: {fund: null, department: null}

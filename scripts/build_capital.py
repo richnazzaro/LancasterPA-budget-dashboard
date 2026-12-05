@@ -137,7 +137,8 @@ def build(processed: Path, gov) -> dict | None:
     out = {
         "plan": {
             "title": (cfg.get("capital") or {}).get("plan_title") or cfg.get("title") or doc,
-            "doc_type": "adopted" if (cfg.get("capital") or {}).get("adopted_on") else "plan",
+            "doc_type": (cfg.get("capital") or {}).get("doc_type")
+            or ("adopted" if (cfg.get("capital") or {}).get("adopted_on") else "plan"),
             "adopted_on": (cfg.get("capital") or {}).get("adopted_on"),
             "years": years,
             "source": link(plan_total["source_page"] if plan_total else 1),
@@ -149,9 +150,54 @@ def build(processed: Path, gov) -> dict | None:
         "projects": projects,
         "balances": None,
         "financing": financing or None,
+        "previous": previous_plan(processed, gov, doc),
         "notes": [],
     }
     return out
+
+
+def previous_plan(processed: Path, gov, skip_doc: str) -> dict | None:
+    """The plan before the newest one, as much as the page compares: its printed fund totals, its project count and
+    how much of it the plan showed as funded. None when the government has only one plan."""
+    for cfg in books(gov):
+        if cfg["source_doc"] == skip_doc:
+            continue
+        stem = Path(cfg["source_doc"]).stem
+        proj = _rows(processed / f"capital_projects_{stem}.csv")
+        if not proj:
+            return None
+        years = [int(y) for y in cfg["years"]]
+        funds, index = [], {}
+        for r in _rows(processed / f"capital_totals_{stem}.csv"):
+            if r["level"] != "fund":
+                continue
+            b = index.get(r["fund"])
+            if b is None:
+                b = index[r["fund"]] = {"name": r["fund"], "total": float(r["printed_total"] or 0),
+                                        "projects": int(r["project_count"] or 0),
+                                        "years": [{"y": y, "v": 0.0, "d": 0, "p": int(r["source_page"])}
+                                                  for y in years]}
+                funds.append(b)
+            i = years.index(int(r["fiscal_year"]))
+            b["years"][i]["v"] = float(r["amount"] or 0)
+        lines = {}
+        for r in proj:
+            lines.setdefault(int(r["line"]), (float(r["funded"] or 0), float(r["unfunded"] or 0)))
+        plan_row = next((r for r in _rows(processed / f"capital_totals_{stem}.csv") if r["level"] == "plan"), None)
+        return {
+            "plan": {"title": (cfg.get("capital") or {}).get("plan_title") or cfg["source_doc"],
+                     "doc_type": (cfg.get("capital") or {}).get("doc_type") or "adopted",
+                     "adopted_on": (cfg.get("capital") or {}).get("adopted_on"),
+                     "years": years,
+                     "total": float(plan_row["printed_total"]) if plan_row else None,
+                     "source": {"d": 0, "p": int(plan_row["source_page"]) if plan_row else 1}},
+            "docs": [cfg["source_doc"]],
+            "funds": funds,
+            "projects": len(lines),
+            "funding": {"funded": sum(v[0] for v in lines.values()),
+                        "unfunded": sum(v[1] for v in lines.values())},
+        }
+    return None
 
 
 def write(processed: Path, gov, out_dir: Path) -> dict | None:

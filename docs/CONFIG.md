@@ -245,6 +245,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `capital` | group of fields | no | capital_matrix: how a capital-plan row is placed. The printed 'Total &lt;label&gt;' rows end the blocks, so every project between two totals belongs to the section its closing total names. Nothing about a government, fund or department is in the code. |  |
 | `capital.plan_title` | text | no | The plan's title as printed on the cover or the first table page. | `Adopted 2027 - 2031 Capital Budget` |
 | `capital.adopted_on` | text | no | The date the plan was adopted, as printed. | `2026-09-30` |
+| `capital.doc_type` | one of: `adopted`, `plan` | no | What the document is: an adopted plan, or a plan the government published without an adoption date (the page shows the difference). | `adopted` |
 | `capital.sections` | group of fields | yes | The printed label after 'Total ' -&gt; the fund and department its block's rows belong to. A label naming the plan (no fund) is the grand total. |  |
 | `capital.row_labels` | list of text | no | The labels the row column prints (a department or a fund, depending on the plan). Used only to strip a label the row text runs into; the closing section total decides the fund and department, so a row that prints no label is placed correctly. | `["PARKS", "PW ADMIN", "STREETS"]` |
 | `entity` | text | no | The government's name as recorded for the book (today's County files). | `County of Lancaster, PA` |

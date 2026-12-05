@@ -1,0 +1,633 @@
+check,level,label,fiscal_year,expected,actual,diff,tolerance,passed,note,source_page
+line_total,line,Buchanan Park Upper Restroom Restoration,2026,150000.0,150000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Buchanan Park Upper Restroom Restoration,2026,150000.0,150000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Buchanan Park Upper Restroom Restoration,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Buchanan Park Upper Restroom Restoration,2026,150000.0,150000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Pines Connection,2026,400000.0,400000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Pines Connection,2026,400000.0,400000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Pines Connection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Pines Connection,2026,400000.0,400000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Pines Park Renovation,2026,2300000.0,2300000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Pines Park Renovation,2026,50000.0,50000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Pines Park Renovation,2026,2250000.0,2250000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Pines Park Renovation,2026,2300000.0,2300000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Culliton Park ‐ Phase 2,2026,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Culliton Park ‐ Phase 2,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Culliton Park ‐ Phase 2,2026,1500000.0,1500000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Culliton Park ‐ Phase 2,2026,1500000.0,1500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Duke Street Mall/Linear Park,2026,300000.0,300000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Duke Street Mall/Linear Park,2026,300000.0,300000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Duke Street Mall/Linear Park,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Duke Street Mall/Linear Park,2026,300000.0,300000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Implementation of Parks Master Plan,2026,300000.0,300000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Implementation of Parks Master Plan,2026,300000.0,300000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Implementation of Parks Master Plan,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Implementation of Parks Master Plan,2026,300000.0,300000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Joe Jackson Tot Lot /Ewell Gantz Renovations,2026,2000000.0,2000000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Joe Jackson Tot Lot /Ewell Gantz Renovations,2026,2000000.0,2000000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Joe Jackson Tot Lot /Ewell Gantz Renovations,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Joe Jackson Tot Lot /Ewell Gantz Renovations,2026,2000000.0,2000000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Municipal Pool,2026,500000.0,500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Municipal Pool,2026,50000.0,50000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Municipal Pool,2026,450000.0,450000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Municipal Pool,2026,500000.0,500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Reservoir Park Renovations & Master Plan,2026,5250000.0,5250000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Reservoir Park Renovations & Master Plan,2026,250000.0,250000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Reservoir Park Renovations & Master Plan,2026,5000000.0,5000000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Reservoir Park Renovations & Master Plan,2026,5250000.0,5250000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Rodney Park Sr. Center Roof Replacement,2026,25000.0,25000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Rodney Park Sr. Center Roof Replacement,2026,25000.0,25000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Rodney Park Sr. Center Roof Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Rodney Park Sr. Center Roof Replacement,2026,25000.0,25000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,South End Park Improvements,2026,2750000.0,2750000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,South End Park Improvements,2026,2600000.0,2600000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,South End Park Improvements,2026,150000.0,150000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,South End Park Improvements,2026,2750000.0,2750000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Capital Projects for outyears based on FCA,2026,2630000.0,2630000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Capital Projects for outyears based on FCA,2026,380000.0,380000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Capital Projects for outyears based on FCA,2026,2250000.0,2250000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Capital Projects for outyears based on FCA,2026,2630000.0,2630000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,City Hall Facade Cleaning and Sealing,2026,50000.0,50000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,City Hall Facade Cleaning and Sealing,2026,50000.0,50000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,City Hall Facade Cleaning and Sealing,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,City Hall Facade Cleaning and Sealing,2026,50000.0,50000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,City‐wide Telephone Platform Replacement,2026,184140.0,184140.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,City‐wide Telephone Platform Replacement,2026,184140.0,184140.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,City‐wide Telephone Platform Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,City‐wide Telephone Platform Replacement,2026,184140.0,184140.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,LPD Station Roof Replacement,2026,300000.0,300000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,LPD Station Roof Replacement,2026,300000.0,300000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,LPD Station Roof Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,LPD Station Roof Replacement,2026,300000.0,300000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,On‐Site Solar Generation,2026,2500000.0,2500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,On‐Site Solar Generation,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,On‐Site Solar Generation,2026,2500000.0,2500000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,On‐Site Solar Generation,2026,2500000.0,2500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Ops Center Expansion (archives, warehousing, eq. storage, etc)",2026,6900000.0,6900000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Ops Center Expansion (archives, warehousing, eq. storage, etc)",2026,6900000.0,6900000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Ops Center Expansion (archives, warehousing, eq. storage, etc)",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Ops Center Expansion (archives, warehousing, eq. storage, etc)",2026,6900000.0,6900000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Recycling Center Boiler Replacement,2026,15000.0,15000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Recycling Center Boiler Replacement,2026,15000.0,15000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Recycling Center Boiler Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Recycling Center Boiler Replacement,2026,15000.0,15000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Salt Shed,2026,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Salt Shed,2026,1500000.0,1500000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Salt Shed,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Salt Shed,2026,1500000.0,1500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Welcome Center Renovation,2026,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Welcome Center Renovation,2026,1500000.0,1500000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Welcome Center Renovation,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Welcome Center Renovation,2026,1500000.0,1500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Ann/Juniata Streetscape,2026,1900000.0,1900000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Ann/Juniata Streetscape,2026,1900000.0,1900000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Ann/Juniata Streetscape,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Ann/Juniata Streetscape,2026,1900000.0,1900000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Chesapeake and Broad Bike Facilities,2026,3800000.0,3800000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Chesapeake and Broad Bike Facilities,2026,3800000.0,3800000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Chesapeake and Broad Bike Facilities,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Chesapeake and Broad Bike Facilities,2026,3800000.0,3800000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Christian Street ‐ Phase 3,2026,1700000.0,1700000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Christian Street ‐ Phase 3,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Christian Street ‐ Phase 3,2026,1700000.0,1700000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Christian Street ‐ Phase 3,2026,1700000.0,1700000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Church Street Improvements,2026,3000000.0,3000000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Church Street Improvements,2026,3000000.0,3000000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Church Street Improvements,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Church Street Improvements,2026,3000000.0,3000000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,EB Connector ‐ Phase 2,2026,930000.0,930000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,EB Connector ‐ Phase 2,2026,930000.0,930000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,EB Connector ‐ Phase 2,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,EB Connector ‐ Phase 2,2026,930000.0,930000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Future Traffic Signal Upgrade Projects,2026,4723000.0,4723000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Future Traffic Signal Upgrade Projects,2026,4723000.0,4723000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Future Traffic Signal Upgrade Projects,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Future Traffic Signal Upgrade Projects,2026,4723000.0,4723000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Implement Vision Zero Plan,2026,360000.0,360000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Implement Vision Zero Plan,2026,360000.0,360000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Implement Vision Zero Plan,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Implement Vision Zero Plan,2026,360000.0,360000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Implementation of Active Transportation Plan,2026,2800000.0,2800000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Implementation of Active Transportation Plan,2026,500000.0,500000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Implementation of Active Transportation Plan,2026,2300000.0,2300000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Implementation of Active Transportation Plan,2026,2800000.0,2800000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Longfellow/Tennyson Drive Traffic Calming,2026,50000.0,50000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Longfellow/Tennyson Drive Traffic Calming,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Longfellow/Tennyson Drive Traffic Calming,2026,50000.0,50000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Longfellow/Tennyson Drive Traffic Calming,2026,50000.0,50000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,NE Greenway Walkway,2026,5400000.0,5400000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,NE Greenway Walkway,2026,5357337.0,5357337.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,NE Greenway Walkway,2026,42663.0,42663.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,NE Greenway Walkway,2026,5400000.0,5400000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Pearl Street,2026,200000.0,200000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Pearl Street,2026,200000.0,200000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Pearl Street,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Pearl Street,2026,200000.0,200000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Pedestrian Signal Upgrades,2026,800000.0,800000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Pedestrian Signal Upgrades,2026,800000.0,800000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Pedestrian Signal Upgrades,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Pedestrian Signal Upgrades,2026,800000.0,800000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Queen/Farnum RRFB,2026,280000.0,280000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Queen/Farnum RRFB,2026,280000.0,280000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Queen/Farnum RRFB,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Queen/Farnum RRFB,2026,280000.0,280000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Race/Marietta replacement, Race/Buchanan removal",2026,235000.0,235000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Race/Marietta replacement, Race/Buchanan removal",2026,235000.0,235000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Race/Marietta replacement, Race/Buchanan removal",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Race/Marietta replacement, Race/Buchanan removal",2026,235000.0,235000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,South Duke Street,2026,1565000.0,1565000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,South Duke Street,2026,1565000.0,1565000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,South Duke Street,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,South Duke Street,2026,1565000.0,1565000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,SS4A Projects,2026,15000000.0,15000000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,SS4A Projects,2026,15000000.0,15000000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,SS4A Projects,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,SS4A Projects,2026,15000000.0,15000000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Street Paving (2025‐2027)/ADA ramps,2026,3750000.0,3750000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Street Paving (2025‐2027)/ADA ramps,2026,1050000.0,1050000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Street Paving (2025‐2027)/ADA ramps,2026,2700000.0,2700000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Street Paving (2025‐2027)/ADA ramps,2026,3750000.0,3750000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Traffic Signal Network Single Mode Fiber,2026,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Traffic Signal Network Single Mode Fiber,2026,1000000.0,1000000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Traffic Signal Network Single Mode Fiber,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Traffic Signal Network Single Mode Fiber,2026,1000000.0,1000000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Water Street Bike Boulevard ‐ North and South,2026,6650000.0,6650000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Water Street Bike Boulevard ‐ North and South,2026,6650000.0,6650000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Water Street Bike Boulevard ‐ North and South,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Water Street Bike Boulevard ‐ North and South,2026,6650000.0,6650000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",2026,1680000.0,1680000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",2026,1680000.0,1680000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",2026,1680000.0,1680000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,2026,2500000.0,2500000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,2026,1756750.0,1756750.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,2026,743250.0,743250.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,2026,2500000.0,2500000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,AWWTP Site Paving,2026,1273000.0,1273000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,AWWTP Site Paving,2026,691778.0,691778.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,AWWTP Site Paving,2026,581222.0,581222.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,AWWTP Site Paving,2026,1273000.0,1273000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Broad Street Sewer Separation,2026,2563073.0,2563073.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Broad Street Sewer Separation,2026,413073.0,413073.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Broad Street Sewer Separation,2026,2150000.0,2150000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Broad Street Sewer Separation,2026,2563073.0,2563073.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Chemical Feed System Study/Design,2026,192000.0,192000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Chemical Feed System Study/Design,2026,192000.0,192000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Chemical Feed System Study/Design,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Chemical Feed System Study/Design,2026,192000.0,192000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",2026,3960000.0,3960000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",2026,1997820.0,1997820.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",2026,1962180.0,1962180.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",2026,3960000.0,3960000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Chlorination System Crane,2026,29000.0,29000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Chlorination System Crane,2026,15000.0,15000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Chlorination System Crane,2026,14000.0,14000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Chlorination System Crane,2026,29000.0,29000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Chlorination System Study,2026,192000.0,192000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Chlorination System Study,2026,192000.0,192000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Chlorination System Study,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Chlorination System Study,2026,192000.0,192000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Collections Facility/Space,2026,270000.0,270000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Collections Facility/Space,2026,270000.0,270000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Collections Facility/Space,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Collections Facility/Space,2026,270000.0,270000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,2026,3000000.0,3000000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,2026,3000000.0,3000000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,2026,3000000.0,3000000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,2026,7951000.0,7951000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,2026,7951000.0,7951000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,2026,7951000.0,7951000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Gardens PS ‐ Instrumentation and Controls,2026,106000.0,106000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Gardens PS ‐ Instrumentation and Controls,2026,99000.0,99000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Gardens PS ‐ Instrumentation and Controls,2026,7000.0,7000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Gardens PS ‐ Instrumentation and Controls,2026,106000.0,106000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Gardens PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Gardens PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Gardens PS Wet Well Coating Inspection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Gardens PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Conestoga Gardens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Conestoga Gardens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Conestoga Gardens Pumping Station Wet Well Coatings,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Conestoga Gardens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Dewatering Crane,2026,16000.0,16000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Dewatering Crane,2026,16000.0,16000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Dewatering Crane,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Dewatering Crane,2026,16000.0,16000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",2026,2381000.0,2381000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",2026,1201214.0,1201214.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",2026,1179786.0,1179786.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",2026,2381000.0,2381000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Grofftown PS Pump (replace 1 pump, other 2 replaced)",2026,22000.0,22000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Grofftown PS Pump (replace 1 pump, other 2 replaced)",2026,22000.0,22000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Grofftown PS Pump (replace 1 pump, other 2 replaced)",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Grofftown PS Pump (replace 1 pump, other 2 replaced)",2026,22000.0,22000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Lime Stabilization ‐ Biofilter Odor Control System,2026,976000.0,976000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Lime Stabilization ‐ Biofilter Odor Control System,2026,492392.0,492392.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Lime Stabilization ‐ Biofilter Odor Control System,2026,483608.0,483608.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Lime Stabilization ‐ Biofilter Odor Control System,2026,976000.0,976000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Lime Stabilization ‐ Odor Control Fans,2026,353000.0,353000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Lime Stabilization ‐ Odor Control Fans,2026,178089.0,178089.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Lime Stabilization ‐ Odor Control Fans,2026,174911.0,174911.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Lime Stabilization ‐ Odor Control Fans,2026,353000.0,353000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Lime Stabilization ‐ Odor control System Pumps,2026,100000.0,100000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Lime Stabilization ‐ Odor control System Pumps,2026,50450.0,50450.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Lime Stabilization ‐ Odor control System Pumps,2026,49550.0,49550.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Lime Stabilization ‐ Odor control System Pumps,2026,100000.0,100000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Maintenance Bldg ‐ Hoist/Electric Trolley,2026,68000.0,68000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Maintenance Bldg ‐ Hoist/Electric Trolley,2026,34306.0,34306.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Maintenance Bldg ‐ Hoist/Electric Trolley,2026,33694.0,33694.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Maintenance Bldg ‐ Hoist/Electric Trolley,2026,68000.0,68000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",2026,2376000.0,2376000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",2026,1198692.0,1198692.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",2026,1177308.0,1177308.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",2026,2376000.0,2376000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North A/O trains Stage D8 and G8 Mixers,2026,120000.0,120000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North A/O trains Stage D8 and G8 Mixers,2026,120000.0,120000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North A/O trains Stage D8 and G8 Mixers,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North A/O trains Stage D8 and G8 Mixers,2026,120000.0,120000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North Primary Clarifiers Rehabilitation,2026,3796000.0,3796000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North Primary Clarifiers Rehabilitation,2026,2053326.0,2053326.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North Primary Clarifiers Rehabilitation,2026,1742674.0,1742674.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North Primary Clarifiers Rehabilitation,2026,3796000.0,3796000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North PS ‐ Instrumentation and Controls,2026,87000.0,87000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North PS ‐ Instrumentation and Controls,2026,87000.0,87000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North PS ‐ Instrumentation and Controls,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North PS ‐ Instrumentation and Controls,2026,87000.0,87000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North PS ‐ Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North PS ‐ Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North PS ‐ Wet Well Coating Inspection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North PS ‐ Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North PS Preminary Treatment Building‐ Instrumentation and Controls,2026,60000.0,60000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North PS Preminary Treatment Building‐ Instrumentation and Controls,2026,60000.0,60000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North PS Preminary Treatment Building‐ Instrumentation and Controls,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North PS Preminary Treatment Building‐ Instrumentation and Controls,2026,60000.0,60000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",2026,2150000.0,2150000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",2026,2150000.0,2150000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",2026,2150000.0,2150000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,North Secondary Clarifier #6,2026,11769000.0,11769000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,North Secondary Clarifier #6,2026,5931460.0,5931460.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,North Secondary Clarifier #6,2026,5837540.0,5837540.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,North Secondary Clarifier #6,2026,11769000.0,11769000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Oxygen Plant ‐ vaporization system,2026,744000.0,744000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Oxygen Plant ‐ vaporization system,2026,375000.0,375000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Oxygen Plant ‐ vaporization system,2026,369000.0,369000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Oxygen Plant ‐ vaporization system,2026,744000.0,744000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,2026,761000.0,761000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,2026,384000.0,384000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,2026,377000.0,377000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,2026,761000.0,761000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Oxygen Plant Roof Replacement,2026,54000.0,54000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Oxygen Plant Roof Replacement,2026,54000.0,54000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Oxygen Plant Roof Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Oxygen Plant Roof Replacement,2026,54000.0,54000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Pole Barn/Storage Facility at plant,2026,100000.0,100000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Pole Barn/Storage Facility at plant,2026,100000.0,100000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Pole Barn/Storage Facility at plant,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Pole Barn/Storage Facility at plant,2026,100000.0,100000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Primary Treatment North ‐ Grinder (1) on Sludge Line,2026,16000.0,16000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Primary Treatment North ‐ Grinder (1) on Sludge Line,2026,16000.0,16000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Primary Treatment North ‐ Grinder (1) on Sludge Line,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Primary Treatment North ‐ Grinder (1) on Sludge Line,2026,16000.0,16000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,2026,2080000.0,2080000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,2026,2080000.0,2080000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,2026,2080000.0,2080000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Replacement of Oxygen Plant Turbo‐ Expander,2026,364000.0,364000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Replacement of Oxygen Plant Turbo‐ Expander,2026,364000.0,364000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Replacement of Oxygen Plant Turbo‐ Expander,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Replacement of Oxygen Plant Turbo‐ Expander,2026,364000.0,364000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,SCADA Enhancements ‐ operator inspection sheets,2026,100000.0,100000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,SCADA Enhancements ‐ operator inspection sheets,2026,50450.0,50450.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,SCADA Enhancements ‐ operator inspection sheets,2026,49550.0,49550.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,SCADA Enhancements ‐ operator inspection sheets,2026,100000.0,100000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),2026,333000.0,333000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),2026,168000.0,168000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),2026,165000.0,165000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),2026,333000.0,333000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",2026,26486500.0,26486500.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",2026,13986500.0,13986500.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",2026,12500000.0,12500000.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",2026,26486500.0,26486500.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Solids Handling ‐ chemical systems (alum and polymer),2026,91000.0,91000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Solids Handling ‐ chemical systems (alum and polymer),2026,91000.0,91000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Solids Handling ‐ chemical systems (alum and polymer),2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Solids Handling ‐ chemical systems (alum and polymer),2026,91000.0,91000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Solids Handling ‐ Dewatering Biofilter Media Replacement,2026,339000.0,339000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Solids Handling ‐ Dewatering Biofilter Media Replacement,2026,339000.0,339000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Solids Handling ‐ Dewatering Biofilter Media Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Solids Handling ‐ Dewatering Biofilter Media Replacement,2026,339000.0,339000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,2026,232000.0,232000.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,2026,232000.0,232000.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,2026,232000.0,232000.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,South A/O Trains‐ (5) Mixers,2026,291001.0,291001.0,0.0,5,True,the row's years against its printed total,8
+line_funded,line,South A/O Trains‐ (5) Mixers,2026,146810.0,146810.0,0.0,5,True,the funded sources against the funded total,8
+line_unfunded,line,South A/O Trains‐ (5) Mixers,2026,144191.0,144191.0,0.0,5,True,the unfunded sources against the unfunded total,8
+line_funded_and_unfunded,line,South A/O Trains‐ (5) Mixers,2026,291001.0,291001.0,0.0,5,True,funded + unfunded against the row's total,8
+line_total,line,South Primary Clarifiers Rehabilitation,2026,2644000.0,2644000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,South Primary Clarifiers Rehabilitation,2026,2644000.0,2644000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,South Primary Clarifiers Rehabilitation,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,South Primary Clarifiers Rehabilitation,2026,2644000.0,2644000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,South Screening Headworks Improvements,2026,3360000.0,3360000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,South Screening Headworks Improvements,2026,1695120.0,1695120.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,South Screening Headworks Improvements,2026,1664880.0,1664880.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,South Screening Headworks Improvements,2026,3360000.0,3360000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,South Train Diversion(Outfall 100) Chlorination Facilities,2026,2090000.0,2090000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,South Train Diversion(Outfall 100) Chlorination Facilities,2026,1275893.0,1275893.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,South Train Diversion(Outfall 100) Chlorination Facilities,2026,814107.0,814107.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,South Train Diversion(Outfall 100) Chlorination Facilities,2026,2090000.0,2090000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Stevens Avenue PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Stevens Avenue PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Stevens Avenue PS Wet Well Coating Inspection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Stevens Avenue PS Wet Well Coating Inspection,2026,15000.0,15000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Stevens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Stevens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Stevens Pumping Station Wet Well Coatings,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Stevens Pumping Station Wet Well Coatings,2026,25000.0,25000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Water Street Sewer Separation Projects,2026,6112000.0,6112000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Water Street Sewer Separation Projects,2026,292000.0,292000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Water Street Sewer Separation Projects,2026,5820000.0,5820000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Water Street Sewer Separation Projects,2026,6112000.0,6112000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,ARI Projects,2026,1470000.0,1470000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,ARI Projects,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,ARI Projects,2026,1470000.0,1470000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,ARI Projects,2026,1470000.0,1470000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Bay Street Community Garden Green Infrastructure,2026,250000.0,250000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Bay Street Community Garden Green Infrastructure,2026,50000.0,50000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Bay Street Community Garden Green Infrastructure,2026,200000.0,200000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Bay Street Community Garden Green Infrastructure,2026,250000.0,250000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,GI Corrective Action,2026,612500.0,612500.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,GI Corrective Action,2026,107500.0,107500.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,GI Corrective Action,2026,505000.0,505000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,GI Corrective Action,2026,612500.0,612500.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,MS4 Collection System Upgrades,2026,1415000.0,1415000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,MS4 Collection System Upgrades,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,MS4 Collection System Upgrades,2026,1415000.0,1415000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,MS4 Collection System Upgrades,2026,1415000.0,1415000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Operations Center Facility Stormwater Contribution,2026,500000.0,500000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Operations Center Facility Stormwater Contribution,2026,500000.0,500000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Operations Center Facility Stormwater Contribution,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Operations Center Facility Stormwater Contribution,2026,500000.0,500000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Paving Plan GI Projects,2026,2824000.0,2824000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Paving Plan GI Projects,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Paving Plan GI Projects,2026,2824000.0,2824000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Paving Plan GI Projects,2026,2824000.0,2824000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Prince & Walnut GI Retrofit,2026,391200.0,391200.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Prince & Walnut GI Retrofit,2026,391200.0,391200.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Prince & Walnut GI Retrofit,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Prince & Walnut GI Retrofit,2026,391200.0,391200.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Reservoir Park GI,2026,561023.0,561023.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Reservoir Park GI,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Reservoir Park GI,2026,561023.0,561023.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Reservoir Park GI,2026,561023.0,561023.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,SS4A GI Projects,2026,2214482.0,2214482.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,SS4A GI Projects,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,SS4A GI Projects,2026,2214482.0,2214482.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,SS4A GI Projects,2026,2214482.0,2214482.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,SW Costs for Capital Improvements,2026,1450000.0,1450000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,SW Costs for Capital Improvements,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,SW Costs for Capital Improvements,2026,1450000.0,1450000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,SW Costs for Capital Improvements,2026,1450000.0,1450000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Trees for People Implementation,2026,1950000.0,1950000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Trees for People Implementation,2026,1950000.0,1950000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Trees for People Implementation,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Trees for People Implementation,2026,1950000.0,1950000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",2026,700000.0,700000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",2026,700000.0,700000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",2026,700000.0,700000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Cast iron pipe and materials for City crews,2026,1684000.0,1684000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Cast iron pipe and materials for City crews,2026,684000.0,684000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Cast iron pipe and materials for City crews,2026,1000000.0,1000000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Cast iron pipe and materials for City crews,2026,1684000.0,1684000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga Clearwell coating replacement,2026,1592000.0,1592000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga Clearwell coating replacement,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga Clearwell coating replacement,2026,1592000.0,1592000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga Clearwell coating replacement,2026,1592000.0,1592000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga Low/High Service Pump Station Upgrade,2026,150000.0,150000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga Low/High Service Pump Station Upgrade,2026,150000.0,150000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga Low/High Service Pump Station Upgrade,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga Low/High Service Pump Station Upgrade,2026,150000.0,150000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga Membrane Replacement,2026,1700000.0,1700000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga Membrane Replacement,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga Membrane Replacement,2026,1700000.0,1700000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga Membrane Replacement,2026,1700000.0,1700000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga Solids Handling,2026,2200000.0,2200000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga Solids Handling,2026,200000.0,200000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga Solids Handling,2026,2000000.0,2000000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga Solids Handling,2026,2200000.0,2200000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga WTP Install Sodium Permanganate System,2026,400000.0,400000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga WTP Install Sodium Permanganate System,2026,400000.0,400000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga WTP Install Sodium Permanganate System,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga WTP Install Sodium Permanganate System,2026,400000.0,400000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Conestoga WTP Strainers Replacement,2026,615000.0,615000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Conestoga WTP Strainers Replacement,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Conestoga WTP Strainers Replacement,2026,615000.0,615000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Conestoga WTP Strainers Replacement,2026,615000.0,615000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,CWTP Low/High PS‐ replace Electrical Equipment,2026,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,CWTP Low/High PS‐ replace Electrical Equipment,2026,1000000.0,1000000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,CWTP Low/High PS‐ replace Electrical Equipment,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,CWTP Low/High PS‐ replace Electrical Equipment,2026,1000000.0,1000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,"CWTP Rapid Mix, Equalization Tank Rehabilitation",2026,2200000.0,2200000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,"CWTP Rapid Mix, Equalization Tank Rehabilitation",2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,"CWTP Rapid Mix, Equalization Tank Rehabilitation",2026,2200000.0,2200000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,"CWTP Rapid Mix, Equalization Tank Rehabilitation",2026,2200000.0,2200000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,East Lampeter Line Relocation,2026,100000.0,100000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,East Lampeter Line Relocation,2026,100000.0,100000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,East Lampeter Line Relocation,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,East Lampeter Line Relocation,2026,100000.0,100000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Emergency Generator at Northwest PS,2026,925000.0,925000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Emergency Generator at Northwest PS,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Emergency Generator at Northwest PS,2026,925000.0,925000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Emergency Generator at Northwest PS,2026,925000.0,925000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Lafayette Tank Water Quality Improvements,2026,2500000.0,2500000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Lafayette Tank Water Quality Improvements,2026,2500000.0,2500000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Lafayette Tank Water Quality Improvements,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Lafayette Tank Water Quality Improvements,2026,2500000.0,2500000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,"Lead Service Line Customer Reimbursements since July 22, 2022",2026,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,"Lead Service Line Customer Reimbursements since July 22, 2022",2026,700000.0,700000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,"Lead Service Line Customer Reimbursements since July 22, 2022",2026,300000.0,300000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,"Lead Service Line Customer Reimbursements since July 22, 2022",2026,1000000.0,1000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Lead Service Line Inventory Costs on the City side,2026,8000000.0,8000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Lead Service Line Inventory Costs on the City side,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Lead Service Line Inventory Costs on the City side,2026,8000000.0,8000000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Lead Service Line Inventory Costs on the City side,2026,8000000.0,8000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,2026,5000000.0,5000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,2026,5000000.0,5000000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,2026,5000000.0,5000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Metering for leak detection,2026,461130.0,461130.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Metering for leak detection,2026,461130.0,461130.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Metering for leak detection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Metering for leak detection,2026,461130.0,461130.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Millersville Borough Water Line Replacement,2026,555000.0,555000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Millersville Borough Water Line Replacement,2026,555000.0,555000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Millersville Borough Water Line Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Millersville Borough Water Line Replacement,2026,555000.0,555000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Neffsville Tank Repaint and Install Mixing System,2026,50000.0,50000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Neffsville Tank Repaint and Install Mixing System,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Neffsville Tank Repaint and Install Mixing System,2026,50000.0,50000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Neffsville Tank Repaint and Install Mixing System,2026,50000.0,50000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Oyster Point Reservoir Clean out and perform structural inspection,2026,1000000.0,1000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Oyster Point Reservoir Clean out and perform structural inspection,2026,1000000.0,1000000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Oyster Point Reservoir Clean out and perform structural inspection,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Oyster Point Reservoir Clean out and perform structural inspection,2026,1000000.0,1000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,2026,50000.0,50000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,2026,50000.0,50000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,2026,50000.0,50000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,2026,1800000.0,1800000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,2026,1800000.0,1800000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,2026,1800000.0,1800000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Phase 2 Construction of the Susquehanna Transmission Main.,2026,40000000.0,40000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Phase 2 Construction of the Susquehanna Transmission Main.,2026,3800000.0,3800000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Phase 2 Construction of the Susquehanna Transmission Main.,2026,36200000.0,36200000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Phase 2 Construction of the Susquehanna Transmission Main.,2026,40000000.0,40000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Phase 3 Construction of the Susquehanna Transmission Main.,2026,11700000.0,11700000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Phase 3 Construction of the Susquehanna Transmission Main.,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Phase 3 Construction of the Susquehanna Transmission Main.,2026,11700000.0,11700000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Phase 3 Construction of the Susquehanna Transmission Main.,2026,11700000.0,11700000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Pipe Cleaning and Lining Allowance,2026,2389000.0,2389000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Pipe Cleaning and Lining Allowance,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Pipe Cleaning and Lining Allowance,2026,2389000.0,2389000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Pipe Cleaning and Lining Allowance,2026,2389000.0,2389000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Pole Barn for Conestoga WTP,2026,100000.0,100000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Pole Barn for Conestoga WTP,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Pole Barn for Conestoga WTP,2026,100000.0,100000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Pole Barn for Conestoga WTP,2026,100000.0,100000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Replace Water Meters (escalates 3% per year),2026,850000.0,850000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Replace Water Meters (escalates 3% per year),2026,850000.0,850000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Replace Water Meters (escalates 3% per year),2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Replace Water Meters (escalates 3% per year),2026,850000.0,850000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Replacement of Large Cast Iron Mains (inside City),2026,1801365.0,1801365.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Replacement of Large Cast Iron Mains (inside City),2026,701365.0,701365.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Replacement of Large Cast Iron Mains (inside City),2026,1100000.0,1100000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Replacement of Large Cast Iron Mains (inside City),2026,1801365.0,1801365.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,2026,150000.0,150000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,2026,150000.0,150000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,2026,150000.0,150000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Security Cameras,2026,157490.0,157490.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Security Cameras,2026,157490.0,157490.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Security Cameras,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Security Cameras,2026,157490.0,157490.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,South Pump Station,2026,5464000.0,5464000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,South Pump Station,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,South Pump Station,2026,5464000.0,5464000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,South Pump Station,2026,5464000.0,5464000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna Intake Design,2026,350000.0,350000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna Intake Design,2026,350000.0,350000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna Intake Design,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna Intake Design,2026,350000.0,350000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,"Susquehanna Low Service Intake, Grit System, and Traveling Screens",2026,3887733.0,3887733.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,"Susquehanna Low Service Intake, Grit System, and Traveling Screens",2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,"Susquehanna Low Service Intake, Grit System, and Traveling Screens",2026,3887733.0,3887733.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,"Susquehanna Low Service Intake, Grit System, and Traveling Screens",2026,3887733.0,3887733.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,2026,25000.0,25000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,2026,25000.0,25000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,2026,25000.0,25000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,2026,75000.0,75000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,2026,75000.0,75000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,2026,75000.0,75000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna WTP Clearwell Relining,2026,1045000.0,1045000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna WTP Clearwell Relining,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna WTP Clearwell Relining,2026,1045000.0,1045000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna WTP Clearwell Relining,2026,1045000.0,1045000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna WTP Install Sodium Permanganate System,2026,85000.0,85000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna WTP Install Sodium Permanganate System,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna WTP Install Sodium Permanganate System,2026,85000.0,85000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna WTP Install Sodium Permanganate System,2026,85000.0,85000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Susquehanna WTP Sludge Drying Beds Rehabilitation,2026,149000.0,149000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Susquehanna WTP Sludge Drying Beds Rehabilitation,2026,149000.0,149000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Susquehanna WTP Sludge Drying Beds Rehabilitation,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Susquehanna WTP Sludge Drying Beds Rehabilitation,2026,149000.0,149000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,SWTP Centrifuge Bldg ‐ replace 4 heaters,2026,40000.0,40000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,SWTP Centrifuge Bldg ‐ replace 4 heaters,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,SWTP Centrifuge Bldg ‐ replace 4 heaters,2026,40000.0,40000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,SWTP Centrifuge Bldg ‐ replace 4 heaters,2026,40000.0,40000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,SWTP High Service Pumps VFD Replacement,2026,50000.0,50000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,SWTP High Service Pumps VFD Replacement,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,SWTP High Service Pumps VFD Replacement,2026,50000.0,50000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,SWTP High Service Pumps VFD Replacement,2026,50000.0,50000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,2026,205000.0,205000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,2026,205000.0,205000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,2026,205000.0,205000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",2026,3000000.0,3000000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",2026,0.0,0.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",2026,3000000.0,3000000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",2026,3000000.0,3000000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Vactors for Transmission and Distribution,2026,1550000.0,1550000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Vactors for Transmission and Distribution,2026,750000.0,750000.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Vactors for Transmission and Distribution,2026,800000.0,800000.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Vactors for Transmission and Distribution,2026,1550000.0,1550000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Valve Replacement (escalator of 3%),2026,890000.0,890000.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Valve Replacement (escalator of 3%),2026,776650.0,776650.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Valve Replacement (escalator of 3%),2026,113350.0,113350.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Valve Replacement (escalator of 3%),2026,890000.0,890000.0,0.0,5,True,funded + unfunded against the row's total,9
+line_total,line,Water Street Pipe Replacement,2026,718500.0,718500.0,0.0,5,True,the row's years against its printed total,9
+line_funded,line,Water Street Pipe Replacement,2026,718500.0,718500.0,0.0,5,True,the funded sources against the funded total,9
+line_unfunded,line,Water Street Pipe Replacement,2026,0.0,0.0,0.0,5,True,the unfunded sources against the unfunded total,9
+line_funded_and_unfunded,line,Water Street Pipe Replacement,2026,718500.0,718500.0,0.0,5,True,funded + unfunded against the row's total,9
+section_total,department,Parks,2026,5705000.0,5705000.0,0.0,5.5,True,11 project rows,8
+section_total,department,Parks,2027,2920000.0,2920000.0,0.0,5.5,True,11 project rows,8
+section_total,department,Parks,2028,2650000.0,2650000.0,0.0,5.5,True,11 project rows,8
+section_total,department,Parks,2029,750000.0,750000.0,0.0,5.5,True,11 project rows,8
+section_total,department,Parks,2030,3450000.0,3450000.0,0.0,5.5,True,11 project rows,8
+section_funded,department,Parks,2026,6125000.0,6125000.0,0.0,5.5,True,11 project rows,8
+section_unfunded,department,Parks,2026,9350000.0,9350000.0,0.0,5.5,True,11 project rows,8
+section_total,department,Public Works Admin,2026,8711380.0,8711380.0,0.0,4.5,True,9 project rows,8
+section_total,department,Public Works Admin,2027,4556380.0,4556380.0,0.0,4.5,True,9 project rows,8
+section_total,department,Public Works Admin,2028,811380.0,811380.0,0.0,4.5,True,9 project rows,8
+section_total,department,Public Works Admin,2029,750000.0,750000.0,0.0,4.5,True,9 project rows,8
+section_total,department,Public Works Admin,2030,750000.0,750000.0,0.0,4.5,True,9 project rows,8
+section_funded,department,Public Works Admin,2026,10829140.0,10829140.0,0.0,4.5,True,9 project rows,8
+section_unfunded,department,Public Works Admin,2026,4750000.0,4750000.0,0.0,4.5,True,9 project rows,8
+section_total,department,Streets,2026,16503000.0,16503000.0,0.0,9.5,True,19 project rows,8
+section_total,department,Streets,2027,16330000.0,16330000.0,0.0,9.5,True,19 project rows,8
+section_total,department,Streets,2028,8960000.0,8960000.0,0.0,9.5,True,19 project rows,8
+section_total,department,Streets,2029,8100000.0,8100000.0,0.0,9.5,True,19 project rows,8
+section_total,department,Streets,2030,4250000.0,4250000.0,0.0,9.5,True,19 project rows,8
+section_funded,department,Streets,2026,47350337.0,47350337.0,0.0,9.5,True,19 project rows,8
+section_unfunded,department,Streets,2026,6792663.0,6792663.0,0.0,9.5,True,19 project rows,8
+section_total,fund,General Fund,2026,30919380.0,30919380.0,0.0,19.5,True,39 project rows,8
+section_total,fund,General Fund,2027,23806380.0,23806380.0,0.0,19.5,True,39 project rows,8
+section_total,fund,General Fund,2028,12421380.0,12421380.0,0.0,19.5,True,39 project rows,8
+section_total,fund,General Fund,2029,9600000.0,9600000.0,0.0,19.5,True,39 project rows,8
+section_total,fund,General Fund,2030,8450000.0,8450000.0,0.0,19.5,True,39 project rows,8
+section_funded,fund,General Fund,2026,64304477.0,64304477.0,0.0,19.5,True,39 project rows,8
+section_unfunded,fund,General Fund,2026,20892663.0,20892663.0,0.0,19.5,True,39 project rows,8
+section_total,fund,Sewer,2026,28871073.0,28871073.0,0.0,24.5,True,49 project rows,9
+section_total,fund,Sewer,2027,23404501.0,23404501.0,0.0,24.5,True,49 project rows,9
+section_total,fund,Sewer,2028,10751000.0,10751000.0,0.0,24.5,True,49 project rows,9
+section_total,fund,Sewer,2029,5756000.0,5756000.0,0.0,24.5,True,49 project rows,9
+section_total,fund,Sewer,2030,25500000.0,25500000.0,0.0,24.5,True,49 project rows,9
+section_funded,fund,Sewer,2026,56242123.0,56242123.0,0.0,24.5,True,49 project rows,9
+section_unfunded,fund,Sewer,2026,38040451.0,38040451.0,0.0,24.5,True,49 project rows,9
+section_total,fund,Stormwater Management,2026,2948992.0,2948992.0,0.0,5.5,True,11 project rows,9
+section_total,fund,Stormwater Management,2027,4008628.0,4008628.0,0.0,5.5,True,11 project rows,9
+section_total,fund,Stormwater Management,2028,2427500.0,2427500.0,0.0,5.5,True,11 project rows,9
+section_total,fund,Stormwater Management,2029,1934585.0,1934585.0,0.0,5.5,True,11 project rows,9
+section_total,fund,Stormwater Management,2030,2318500.0,2318500.0,0.0,5.5,True,11 project rows,9
+section_funded,fund,Stormwater Management,2026,2998700.0,2998700.0,0.0,5.5,True,11 project rows,9
+section_unfunded,fund,Stormwater Management,2026,10639505.0,10639505.0,0.0,5.5,True,11 project rows,9
+section_total,fund,Water,2026,45536985.0,45536985.0,0.0,22.5,True,45 project rows,9
+section_total,fund,Water,2027,16581500.0,16581500.0,0.0,22.5,True,45 project rows,9
+section_total,fund,Water,2028,21928000.0,21928000.0,0.0,22.5,True,45 project rows,9
+section_total,fund,Water,2029,10630000.0,10630000.0,0.0,22.5,True,45 project rows,9
+section_total,fund,Water,2030,13687733.0,13687733.0,0.0,22.5,True,45 project rows,9
+section_funded,fund,Water,2026,18653135.0,18653135.0,0.0,22.5,True,45 project rows,9
+section_unfunded,fund,Water,2026,89711083.0,89711083.0,0.0,22.5,True,45 project rows,9
+section_total,plan,2026-2030 Capital Improvement Plan,2026,108276430.0,108276430.0,0.0,72.0,True,144 project rows,9
+section_total,plan,2026-2030 Capital Improvement Plan,2027,67801009.0,67801009.0,0.0,72.0,True,144 project rows,9
+section_total,plan,2026-2030 Capital Improvement Plan,2028,47527880.0,47527880.0,0.0,72.0,True,144 project rows,9
+section_total,plan,2026-2030 Capital Improvement Plan,2029,27920585.0,27920585.0,0.0,72.0,True,144 project rows,9
+section_total,plan,2026-2030 Capital Improvement Plan,2030,49956233.0,49956233.0,0.0,72.0,True,144 project rows,9
+section_funded,plan,2026-2030 Capital Improvement Plan,2026,142198435.0,142198435.0,0.0,72.0,True,144 project rows,9
+section_unfunded,plan,2026-2030 Capital Improvement Plan,2026,159283702.0,159283702.0,0.0,72.0,True,144 project rows,9

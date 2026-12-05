@@ -1,26 +1,33 @@
-"""Extract a capital improvement plan: one row per project, one amount column per plan year.
+"""Extract a capital improvement plan: one row per project, one cost column per plan year.
 
 A capital plan is not an operating budget book: it prints project titles instead of account codes, its columns are
-future years rather than budget figures, and its printed totals are department, fund and plan subtotals. It is read as
-a family (`capital_matrix`), not by `parse`: its rows never become the canonical `budget_long` tables.
+future years (and, in some plans, how each project is funded) rather than budget figures, and its printed totals are
+department, fund and plan subtotals. It is read as a family (`capital_matrix`), not by `parse`: its rows never become
+the canonical `budget_long` tables.
 
 Row shape (this family):
-    <project title> <department label> <FY2027 cost> ... <FY2031 cost> <total cost>
-    Total <section label> <the same six columns>
+    <project title> <FY2026 cost> ... <FY2030 cost> <total> [<funded> <funding sources...> <total unfunded> <...>]
+    Total <section label> <the same columns>
+
+Columns come from the printed header, never from a fixed count: a cell starts at its printed `$` (the distinct `$`
+positions on the page are the columns), a header label belongs to the column it sits over, and the label decides the
+role — `FY<year>` is a plan year, `Total` the row's printed total, `Funded` the total funded, `Total Unfunded` the
+total unfunded; every other label is a funding source, and the sources before `Total Unfunded` are the funded ones.
 
 Placement (see the book YAML's `capital:` block):
-  * the amount row's baseline groups a row — columns sit on slightly different baselines and titles overflow into the
-    department column, so neither text order nor x0 sorting rebuilds a row;
-  * a cell is assigned to the column whose *right* edge is nearest (amounts are right-aligned), then the cell's tokens
-    are joined before converting: thousands print split inside a number ("$ 2 00,000.00");
+  * the amount row's baseline groups a row — columns sit on slightly different baselines, so neither text order nor
+    x0 sorting rebuilds a row;
+  * a token belongs to the column whose printed start is the nearest one at or before it (amounts are left-aligned
+    from the `$`; a bare dash sits centred in its cell);
   * a `Total <label>` row closes the block above it, so every project between two totals belongs to the section its
-    closing total names. The row's department label is cosmetic (it glues to a title the column truncates), so the
-    section decides placement and the label is only stripped off the title;
+    closing total names. A row label the plan prints is cosmetic and is stripped off a title the column cuts;
   * a label the book YAML does not map stops the run, naming the label and the file.
 
 Writes to the government's processed folder:
-    capital_projects_<doc>.csv   one row per project x plan year (long)
-    capital_totals_<doc>.csv     every printed department, fund and plan total, per year
+    capital_projects_<doc>.csv   one row per project x plan year (long), with the row's printed total and its funded
+                                 and unfunded totals where the plan prints them
+    capital_totals_<doc>.csv     every printed department, fund and plan total, per year, with its printed total
+    capital_funding_<doc>.csv    one row per project x printed funding source (kind: funded / unfunded)
     validation_capital_<doc>.csv every reconstructed row and section total against the printed one
 
 Usage:
@@ -42,11 +49,13 @@ import govconfig
 from budget_common import ROUNDING_TOLERANCE
 
 RE_TOTAL = re.compile(r"^Total\s+(.+)$", re.I)
-RE_FY = re.compile(r"^FY\s?(\d{4})$", re.I)
+RE_FY = re.compile(r"^FY\s?(\d{4})\b", re.I)
+DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2013": "-", "\u2014": "-"})
 PROJECT_COLUMNS = ["plan_year", "fiscal_year", "fund", "department", "line", "title", "title_printed",
-                   "truncated", "amount", "printed_total", "source_doc", "source_page"]
+                   "truncated", "amount", "printed_total", "funded", "unfunded", "source_doc", "source_page"]
 TOTAL_COLUMNS = ["level", "label", "fund", "department", "fiscal_year", "amount", "printed_total",
                  "project_count", "source_doc", "source_page"]
+FUNDING_COLUMNS = ["line", "label", "kind", "amount", "source_doc", "source_page"]
 CHECK_COLUMNS = ["check", "level", "label", "fiscal_year", "expected", "actual", "diff", "tolerance",
                  "passed", "note", "source_page"]
 
@@ -57,7 +66,7 @@ class PlanError(Exception):
 
 def money(tokens):
     """A cell's tokens -> a number. '$', commas and the split spaces inside a printed amount carry no value."""
-    s = "".join(tokens).replace("$", "").replace(",", "").replace(" ", "")
+    s = "".join(tokens).translate(DASHES).replace("$", "").replace(",", "").replace(" ", "")
     if s in ("", "-", "--"):
         return 0.0
     neg = s.startswith("(") and s.endswith(")")
@@ -83,121 +92,144 @@ def clusters(tokens, gap=3.0):
     return out
 
 
-def header(page, prev=None):
-    """(where the table starts, title/department boundary, amount area start, column right edges, printed years).
+def column_starts(words):
+    """The printed left edge of each amount column: the distinct x positions of the '$' glyph, merged within 2.5 pt."""
+    xs = sorted(w["x0"] for w in words if w["text"] == "$")
+    groups = []
+    for x in xs:
+        if groups and x - groups[-1][-1] <= 2.5:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    return [round(min(g), 1) for g in groups]
 
-    Most pages continue the table without repeating the column header, so the geometry is read once from the first
-    page that prints one (`prev`) and reused: it is the same table on every page."""
+
+def column_role(label):
+    """What a printed column label means. No government, year or source name is in this rule: the label says it."""
+    text = re.sub(r"\s+", " ", label or "").strip()
+    m = RE_FY.match(text)
+    if m:
+        return "year", int(m.group(1))
+    low = text.lower()
+    if low in ("total", "total cost"):
+        return "total", None
+    if low == "funded":
+        return "funded", None
+    if low in ("total unfunded", "total unfunded cost"):
+        return "unfunded", None
+    return "source", None
+
+
+def header(page, prev=None):
+    """The table's geometry: (where rows start, title boundary, column starts, columns with their printed labels).
+
+    Most pages continue the table without repeating the header, so it is read once from the first page that prints
+    one (`prev`) and reused: it is the same table on every page."""
     words = [w for w in page.extract_words() if w["text"].strip()]
-    dept = [w for w in words if w["text"].lower() == "department"]
-    years = [int(m.group(1)) for w in sorted(words, key=lambda w: w["x0"])
-             if (m := RE_FY.match(w["text"]))]
-    if dept and len(years) >= 2:
-        top = max(w["bottom"] for w in words if w["bottom"] <= dept[0]["bottom"] + 6)
-        boundary = dept[0]["x0"] - 4
-        body = [w for w in words if w["bottom"] > top]
-        dollars = [w for w in body if w["text"] == "$"]
-        if not dollars:
-            raise PlanError("no amount cells below the header")
-        area = min(w["x0"] for w in dollars) - 4
-        # The right edge of each amount column: the last token of a cell always ends on it. The '$' is not a cell, and
-        # a lone '-' ends short of the edge, so the clusters are built from the glide of every printed value.
-        xs = sorted({round(w["x1"], 1) for w in body if w["x0"] >= area and "$" not in w["text"]})
-        groups = []
-        for x in xs:
-            if groups and x - groups[-1][-1] <= 60:
-                groups[-1].append(x)
-            else:
-                groups.append([x])
-        bounds = [max(g) for g in groups]
-        if len(bounds) != len(years) + 1:
-            raise PlanError(f"{len(bounds)} amount columns found, but the header prints {len(years)} years "
-                            f"plus a total")
-        return top, boundary, area, bounds, years
+    starts = column_starts(words)
+    first_cell = min((w["bottom"] for w in words if w["text"] == "$"), default=None)
+    if len(starts) >= 2 and first_cell is not None:
+        head = [w for w in words if w["bottom"] < first_cell - 2]
+        # A header labels each column and names the table to the left of the first one.
+        if head and any(w["x1"] < starts[0] for w in head):
+            boundary = starts[0] - 10
+            labels = [[] for _ in starts]
+            for w in sorted(head, key=lambda w: w["x0"]):
+                i = max((k for k, s in enumerate(starts) if s <= w["x0"] + 3), default=None)
+                if i is None or w["x0"] < boundary:
+                    continue
+                labels[i].append(w["text"])
+            cols = []
+            for start, parts in zip(starts, labels):
+                label = re.sub(r"\s+", " ", " ".join(parts)).strip()
+                role, year = column_role(label)
+                cols.append({"start": start, "label": label, "role": role, "year": year})
+            years = [c["year"] for c in cols if c["role"] == "year"]
+            if years:
+                return max(w["bottom"] for w in head) + 0.5, boundary, starts, cols, years
     if prev:
         return 0.0, prev[1], prev[2], prev[3], prev[4]    # a continuation page: the table starts at the top margin
     raise PlanError("no column header line on the page")
 
 
-def cells_of(cluster, area, bounds):
-    """A row's amount cells, left to right: tokens touching (within a couple of points) belong to one cell.
-
-    A wide number starts left of its column's neighbour, so assigning each token by its own position misfiles its
-    leading digit. A cell ends where a gap wider than intra-cell kerning begins, and the cell's *last* token sits on
-    the column's right edge."""
-    toks = sorted((w for w in cluster if w["x0"] >= area), key=lambda w: w["x0"])
-    cells, cur = [], []
-    for w in toks:
-        if cur and w["x0"] - cur[-1]["x1"] > 8:
-            cells.append(cur)
-            cur = []
-        cur.append(w)
-    if cur:
-        cells.append(cur)
-    out = [[] for _ in bounds]
-    for cell in cells:
-        i = min(range(len(bounds)), key=lambda k: abs(bounds[k] - cell[-1]["x1"]))
-        out[i].extend(t["text"] for t in cell)
-    return out
-
-
-def page_rows(page, top, boundary, area, bounds):
-    """Every row of one page: the title text, the printed cells in column order, and the raw text."""
+def page_rows(page, top, boundary, starts, cols):
+    """Every row of one page: its title text, one value per column, and the row's raw text."""
     rows = []
     for cluster in clusters([w for w in page.extract_words() if w["bottom"] > top]):
-        cells = cells_of(cluster, area, bounds)
-        title, dept = [], []
-        for w in sorted((w for w in cluster if w["x0"] < area), key=lambda w: w["x0"]):
-            (dept if w["x0"] >= boundary else title).append(w["text"])
-        if sum(1 for c in cells if c) < 4:
-            continue                                  # a wrapped title line, or the page's own furniture
-        rows.append({"title": " ".join(title), "dept": " ".join(dept),
-                     "amounts": [money(c) for c in cells],
-                     "text": " ".join(title + dept)})
+        cells = [[] for _ in starts]
+        title = []
+        for w in sorted(cluster, key=lambda w: w["x0"]):
+            i = max((k for k, s in enumerate(starts) if s <= w["x0"] + 3), default=None)
+            if i is None:
+                title.append(w["text"])
+            else:
+                cells[i].append(w["text"])
+        if sum(1 for c in cells if c) < 3:
+            continue                                  # a section heading, a wrapped title line, or page furniture
+        rows.append({"labels": " ".join(title), "values": [money(c) for c in cells]})
     return rows
 
 
-def strip_label(title, labels):
-    """Take a department label out of the title. The column cuts titles, so the label can be glued to the last word.
-
-    Returns (title, torn) where `torn` says the label came out of the middle of a word (a cut title)."""
-    torn, words = False, []
-    for word in title.split():
-        hit = next((lab for lab in labels if word.endswith(lab) and word != lab), None)
-        if hit:
-            prefix = word[: -len(hit)].strip("$")
-            if prefix:
-                words.append(prefix)
-            torn = True
-        elif word.lstrip("$") in labels:
+def strip_labels(title, labels):
+    """Take a printed row label out of the title. The column can cut a title, so a label may be glued to the last
+    word. Returns (title, torn), `torn` = the label came out of the middle of a word."""
+    torn = False
+    for lab in sorted(labels, key=len, reverse=True):
+        if not lab or not title:
             continue
-        else:
-            words.append(word)
-    return " ".join(w for w in words if w).strip(), torn
+        if title == lab:
+            return "", torn
+        if title.endswith(" " + lab):
+            title = title[: -len(lab) - 1].rstrip()
+            continue
+        if title.endswith(lab):
+            prefix = title[: -len(lab)]
+            if prefix and prefix[-1] not in " ":
+                title = prefix.rstrip("$").rstrip()
+                torn = True
+    return title.strip(), torn
+
+
+def value_of(cols, values, role):
+    """The printed value for one role on a row (0.0 when the plan prints no such column)."""
+    return next((values[i] for i, c in enumerate(cols) if c["role"] == role), 0.0)
+
+
+def source_sum(cols, values, kind):
+    """The sum of the printed funding-source columns on one side (funded = before `Total Unfunded`)."""
+    u = next((i for i, c in enumerate(cols) if c["role"] == "unfunded"), len(cols))
+    return sum(values[i] for i, c in enumerate(cols)
+               if c["role"] == "source" and (i < u if kind == "funded" else i > u))
 
 
 def read_plan(pdf_path, cfg):
-    """One plan PDF -> (projects, totals). Every row keeps its page."""
+    """One plan PDF -> (projects, totals, cols, years). Every row keeps its page and its printed figures."""
     capital = cfg.get("capital") or {}
-    sections = capital.get("sections") or {}
+    sections = {k.translate(DASHES): v for k, v in (capital.get("sections") or {}).items()}
     labels = capital.get("labels") or capital.get("row_labels") or capital.get("department_labels") or []
     if not sections:
         raise PlanError("the book YAML has no capital.sections map")
     book_years = [int(y) for y in cfg.get("years") or []]
+    # The pages that print the table (a plan can end with charts that sit in the same columns). No range: every page.
+    pages = (cfg.get("pages") or {}).get("projects") or []
+    wanted = (lambda n: any((n == p) if isinstance(p, int) else (p[0] <= n <= p[1]) for p in pages)) if pages \
+        else (lambda n: True)
     projects, totals, buffer = [], [], []
     geom = None
     with pdfplumber.open(pdf_path) as pdf:
         for page_no, page in enumerate(pdf.pages, start=1):
-            if page_no == 1:
-                continue                              # the cover prints no table
+            if page_no == 1 or not wanted(page_no):
+                continue                              # the cover, or a page the book YAML leaves out
+            if geom is None and not any(w["text"] == "$" for w in page.extract_words()):
+                continue                              # a narrative page before the first table
             geom = header(page, geom)
-            top, boundary, area, bounds, years = geom
+            top, boundary, starts, cols, years = geom
             if book_years and years != book_years:
                 raise PlanError(f"page {page_no}: the header prints {years}, the book YAML says {book_years}")
-            for row in page_rows(page, top, boundary, area, bounds):
-                m = RE_TOTAL.match(row["text"])
+            for row in page_rows(page, top, boundary, starts, cols):
+                m = RE_TOTAL.match(row["labels"])
                 if m:
-                    label = re.sub(r"\s+", " ", m.group(1)).strip()
+                    label = re.sub(r"\s+", " ", m.group(1)).translate(DASHES).strip()
                     if label not in sections:
                         raise PlanError(f"{pdf_path.name} p{page_no}: printed total {label!r} is not in the book "
                                         f"YAML's capital.sections; known: {', '.join(sorted(sections))}")
@@ -208,31 +240,21 @@ def read_plan(pdf_path, cfg):
                     projects.extend(buffer)
                     buffer = []
                     totals.append({"level": level, "label": label, "fund": place.get("fund"),
-                                   "department": place.get("department"), "amounts": row["amounts"],
+                                   "department": place.get("department"), "values": row["values"],
                                    "source_page": page_no})
                     continue
-                title, torn = strip_label(row["title"], labels)
-                # A two-word label can straddle the column edge: the title ends with its first word and the
-                # department column holds the rest ("... for 2027-2031 PW" + "ADMIN"). Rejoin them and strip both.
-                dept_text, tw = row["dept"].strip(), title.split()
-                for lab in labels:
-                    if dept_text and lab.endswith(dept_text):
-                        head = lab[: len(lab) - len(dept_text)].split()
-                        if head and tw[-len(head):] == head:
-                            title = " ".join(tw[: -len(head)])
-                        break
+                title, torn = strip_labels(row["labels"], labels)
                 if not title:
-                    raise PlanError(f"{pdf_path.name} p{page_no}: a row has no title: {row['text']!r}")
-                buffer.append({"title": title, "title_printed": row["title"], "truncated": torn,
-                               "amounts": row["amounts"], "source_page": page_no,
-                               "department_label": row["dept"]})
+                    raise PlanError(f"{pdf_path.name} p{page_no}: a row has no title: {row['labels']!r}")
+                buffer.append({"title": title, "title_printed": row["labels"], "truncated": torn,
+                               "values": row["values"], "source_page": page_no})
     if buffer:
         raise PlanError(f"{pdf_path.name}: {len(buffer)} project rows after the last printed total; "
                         "the plan's last section has no closing total")
-    return projects, totals, book_years
+    return projects, totals, cols, book_years
 
 
-def checks(projects, totals, years, plan_year):
+def checks(projects, totals, cols, years, plan_year):
     """Foot every row and every printed total. House tolerances: $5 a cell, $0.50 a line for a roll-up."""
     out = []
 
@@ -242,17 +264,41 @@ def checks(projects, totals, years, plan_year):
                     "expected": round(expected, 2), "actual": round(actual, 2), "diff": round(diff, 2),
                     "tolerance": tol, "passed": abs(diff) <= tol, "note": note, "source_page": page})
 
+    has_funded = any(c["role"] == "funded" for c in cols)
+    has_unfunded = any(c["role"] == "unfunded" for c in cols)
     for p in projects:
-        add("line_total", "line", p["title"], plan_year, p["amounts"][-1], sum(p["amounts"][:-1]),
+        v = p["values"]
+        add("line_total", "line", p["title"], plan_year, value_of(cols, v, "total"),
+            sum(v[i] for i, c in enumerate(cols) if c["role"] == "year"),
             ROUNDING_TOLERANCE, p["source_page"], "the row's years against its printed total")
+        if has_funded:
+            add("line_funded", "line", p["title"], plan_year, value_of(cols, v, "funded"),
+                source_sum(cols, v, "funded"), ROUNDING_TOLERANCE, p["source_page"],
+                "the funded sources against the funded total")
+        if has_unfunded:
+            add("line_unfunded", "line", p["title"], plan_year, value_of(cols, v, "unfunded"),
+                source_sum(cols, v, "unfunded"), ROUNDING_TOLERANCE, p["source_page"],
+                "the unfunded sources against the unfunded total")
+        if has_funded and has_unfunded:
+            add("line_funded_and_unfunded", "line", p["title"], plan_year, value_of(cols, v, "total"),
+                value_of(cols, v, "funded") + value_of(cols, v, "unfunded"), ROUNDING_TOLERANCE,
+                p["source_page"], "funded + unfunded against the row's total")
     for t in totals:
         members = (projects if t["level"] == "plan" else
                    [p for p in projects if p["fund"] == t["fund"]] if t["level"] == "fund" else
                    [p for p in projects if p["fund"] == t["fund"] and p["department"] == t["department"]])
-        for i, year in enumerate(years):
-            add("section_total", t["level"], t["label"], year, t["amounts"][i],
-                sum(m["amounts"][i] for m in members), 0.5 * max(1, len(members)), t["source_page"],
+        for i, c in enumerate(cols):
+            if c["role"] != "year":
+                continue
+            add("section_total", t["level"], t["label"], c["year"], t["values"][i],
+                sum(m["values"][i] for m in members), 0.5 * max(1, len(members)), t["source_page"],
                 f"{len(members)} project rows")
+        for role, present in (("funded", has_funded), ("unfunded", has_unfunded)):
+            idx = next((k for k, c in enumerate(cols) if c["role"] == role), None)
+            if present and idx is not None:
+                add("section_" + role, t["level"], t["label"], plan_year, t["values"][idx],
+                    sum(m["values"][idx] for m in members), 0.5 * max(1, len(members)), t["source_page"],
+                    f"{len(members)} project rows")
     return out
 
 
@@ -265,37 +311,53 @@ def write_csv(path, rows, columns):
 
 
 def run_one(pdf_path, cfg, gov):
-    projects, totals, years = read_plan(pdf_path, cfg)
-    plan_year = cfg.get("budget_year")
-    rows = checks(projects, totals, years, plan_year)
+    projects, totals, cols, years = read_plan(pdf_path, cfg)
+    plan_year = cfg.get("book_year")
+    rows = checks(projects, totals, cols, years, plan_year)
     stem = pdf_path.stem
     processed = gov.processed
     processed.mkdir(parents=True, exist_ok=True)
-    long_rows = [{"plan_year": plan_year, "fiscal_year": year, "fund": p["fund"],
-                  "department": p["department"] or "", "line": i, "title": p["title"],
-                  "title_printed": p["title_printed"], "truncated": str(p["truncated"]).lower(),
-                  "amount": amount, "printed_total": p["amounts"][-1],
-                  "source_doc": pdf_path.name, "source_page": p["source_page"]}
-                 for i, p in enumerate(projects, start=1)
-                 for year, amount in zip(years, p["amounts"][:-1])]
+    has_funded = any(c["role"] == "funded" for c in cols)
+    has_unfunded = any(c["role"] == "unfunded" for c in cols)
+    year_cols = [k for k, c in enumerate(cols) if c["role"] == "year"]
+    un = next((i for i, c in enumerate(cols) if c["role"] == "unfunded"), len(cols))
+    long_rows, funding_rows = [], []
+    for i, p in enumerate(projects, start=1):
+        tot = value_of(cols, p["values"], "total")
+        funded = value_of(cols, p["values"], "funded") if has_funded else ""
+        unfunded = value_of(cols, p["values"], "unfunded") if has_unfunded else ""
+        for k in year_cols:
+            long_rows.append({"plan_year": plan_year, "fiscal_year": cols[k]["year"], "fund": p["fund"],
+                              "department": p["department"] or "", "line": i, "title": p["title"],
+                              "title_printed": p["title_printed"], "truncated": str(p["truncated"]).lower(),
+                              "amount": p["values"][k], "printed_total": tot, "funded": funded,
+                              "unfunded": unfunded, "source_doc": pdf_path.name, "source_page": p["source_page"]})
+        for k, c in enumerate(cols):
+            if c["role"] == "source" and p["values"][k]:
+                funding_rows.append({"line": i, "label": c["label"],
+                                     "kind": "unfunded" if k > un else "funded",
+                                     "amount": p["values"][k], "source_doc": pdf_path.name,
+                                     "source_page": p["source_page"]})
     total_rows = [{"level": t["level"], "label": t["label"], "fund": t["fund"] or "",
-                   "department": t["department"] or "", "fiscal_year": year, "amount": amount,
-                   "printed_total": t["amounts"][-1],
+                   "department": t["department"] or "", "fiscal_year": cols[k]["year"], "amount": t["values"][k],
+                   "printed_total": value_of(cols, t["values"], "total"),
                    "project_count": (len(projects) if t["level"] == "plan" else
                                      sum(1 for p in projects if p["fund"] == t["fund"] and
                                          (t["level"] == "fund" or p["department"] == t["department"]))),
                    "source_doc": pdf_path.name, "source_page": t["source_page"]}
-                  for t in totals for year, amount in zip(years, t["amounts"][:-1])]
+                  for t in totals for k in year_cols]
     write_csv(processed / f"capital_projects_{stem}.csv", long_rows, PROJECT_COLUMNS)
     write_csv(processed / f"capital_totals_{stem}.csv", total_rows, TOTAL_COLUMNS)
+    write_csv(processed / f"capital_funding_{stem}.csv", funding_rows, FUNDING_COLUMNS)
     write_csv(processed / f"validation_capital_{stem}.csv", rows, CHECK_COLUMNS)
     failed = [c for c in rows if not c["passed"]]
     print(f"{pdf_path.name}: {len(projects)} projects, {len(totals)} printed totals, {len(rows)} checks, "
           f"{len(failed)} failed")
     for t in totals:
         if t["level"] != "department":
-            print(f"  {t['level']:<10} {t['label']:<28} "
-                  + "  ".join(f"{v:>14,.0f}" for v in t["amounts"]))
+            print(f"  {t['level']:<10} {t['label']:<40} "
+                  + "  ".join(f"{t['values'][k]:>14,.0f}" for k in year_cols)
+                  + f"  | total {value_of(cols, t['values'], 'total'):>14,.0f}")
     for c in failed[:20]:
         print(f"  FAIL p{c['source_page']} [{c['level']}] {c['label']} {c['fiscal_year']}: "
               f"{c['actual']:,.0f} vs printed {c['expected']:,.0f} (diff {c['diff']:+,.0f}, "
