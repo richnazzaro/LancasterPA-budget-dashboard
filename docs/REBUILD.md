@@ -183,9 +183,14 @@ git diff --stat
 
 On a clean rebuild of an unchanged repository, every file in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
 
+Two committed files are not written by `budget.py --all`, so a rebuild that starts from an empty `data/processed/` does not bring them back; restore them with `git checkout` or regenerate them by hand:
+
+- `data/processed/detect_replay.json` is a report written only by `python scripts/detect_replay.py` (run it after changing the detection code; nothing reads it). Its first line is the time it ran, so a rerun always differs.
+- `governments/lancaster-city/data/*.csv` and `governments/lancaster-sd/data/*.csv` (balance, income, spending, staffing) are written by `budget.py parse`, one book at a time, and read only by `budget.py preview`. The site build and the checks do not use them.
+
 ### The School District's data
 
-The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
+The district's 31 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form, and `fund_balance_crossbook.csv`, which has only its header because no form's ending balance has the same date as the next form's beginning balance) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
 
 ## 6. Preview locally
 
