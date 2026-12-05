@@ -26,6 +26,7 @@ import govconfig
 CLAIMS = "mapping/tax_rates.csv"
 KEY = ("tax", "year")
 COLUMNS = ["tax", "year", "label", "rate", "unit", "assessed_year", "account", "source", "evidence"]
+OPTIONAL = ("account",)   # the resolution names no budget line; a person adds one only when a note needs it
 FAMILY = "budget_resolution"
 UNITS = {"MILLS": "mills"}
 
