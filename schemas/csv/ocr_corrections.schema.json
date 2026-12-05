@@ -38,7 +38,7 @@
     "row_label": {
       "type": "string",
       "x-type": "text",
-      "description": "The row: its account code (City) or printed label (County).",
+      "description": "The row: its account code (City) or the printed label as the reader builds it (County; the label as the reader builds it from the page, copied from its output and never typed).",
       "minLength": 1,
       "examples": [
         "1000004-415100"
@@ -57,7 +57,7 @@
     "ocr_text": {
       "type": "string",
       "x-type": "text",
-      "description": "What the OCR read (may be empty when it read nothing).",
+      "description": "What the OCR read (may be empty when it read nothing). Evidence only: the reader finds a correction by source_page, row_label and column, never by this text, so a different OCR engine still applies it.",
       "examples": [
         "T7,A17"
       ]

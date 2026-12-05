@@ -21,11 +21,15 @@ value's digits with at most two dropped, added or changed. Each printed cell
 is rounded on its own, so of the computed value and the values $1 either
 side, the one nearest the OCR'd digits is proposed.
 
-Proposals go to data/processed/county/ocr_proposals_<stem>.csv, in the
-columns of governments/lancaster-county/notes/ocr_corrections.csv. Review each against the page
-image before copying it into that file; extract_county.py then checks the
-fixed lines against the department totals and the by-department and
-by-account reports, which this script does not use.
+A value is proposed only when the arithmetic singles it out: exactly one of the
+three readings fits, and the value is the computed one (or $1 off it where the
+OCR'd digits are strictly closer to that, which the evidence states).
+
+Proposals are made by extract_county.py itself, on every row as OCR read it
+(before any hand correction), and written to <processed_dir>/ocr_proposals_<stem>.csv
+in the columns of notes/ocr_corrections.csv. scripts/derive_ocr_corrections.py
+drafts that file into the hand file (scripts/derive.py protocol); this script
+only runs the same reader to refresh the proposals for one book by hand.
 """
 
 import argparse
@@ -35,9 +39,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from county_rows import amount, page_kind  # noqa: E402
-from extract_county import FAMILY, Book, row_keys  # noqa: E402
-import govconfig  # noqa: E402
+from county_rows import amount  # noqa: E402
+
+PROPOSAL_COLUMNS = ["source_doc", "source_page", "row_label", "column", "ocr_text", "corrected_value", "evidence"]
 
 
 def pct(cell):
@@ -97,19 +101,49 @@ def propose(cells, years):
         return None
     j, value, why = options[0]
     # each printed cell is rounded on its own, so the printed figure can be
-    # $1 off the arithmetic: take whichever of value-1, value, value+1 is
-    # closest to what OCR read
-    best = min((edits(cells[j], v), abs(v - value), v) for v in (value - 1, value, value + 1))
-    if best[0] > 2:
+    # $1 off the arithmetic: the computed value, unless the digits OCR read are
+    # strictly closer to the value $1 below or above it (then that one, and the
+    # evidence says so)
+    ranked = sorted((edits(cells[j], v), abs(v - value), v) for v in (value - 1, value, value + 1))
+    if ranked[0][0] > 2:
         return None
-    if best[2] != value:
-        why += f" (printed {fmt(best[2])}: the cells are rounded separately)"
-        value = best[2]
+    best = ranked[0][2]
+    if best != value:
+        why += f" (printed {fmt(best)}: the cells are rounded separately)"
+        value = best
     column = ["budget_%d" % years[0], "budget_%d" % years[1], "variance"][j]
     return column, cells[j], fmt(value), f"Variance and % change agree: {why}."
 
 
+def proposals_for(doc, page_no, rows, keys, years):
+    """Proposals for one page's rows as OCR read them: dicts in PROPOSAL_COLUMNS, plus the count of rows
+    whose variance is off and that % change cannot settle. `keys` are the rows' labels (extract_county.row_keys)."""
+    out, unresolved = [], 0
+    for r, key in zip(rows, keys):
+        try:
+            prior, new, var = (amount(c) for c in r["cells"][:3])
+        except ValueError:
+            unresolved += 1
+            continue
+        if var is None or abs((new or 0) - (prior or 0) - var) <= 5:
+            continue
+        fix = propose(r["cells"], years)
+        if fix is None:
+            unresolved += 1
+            continue
+        column, read, value, why = fix
+        out.append(dict(source_doc=doc, source_page=page_no, row_label=key, column=column,
+                        ocr_text=read, corrected_value=value, evidence=why))
+    return out, unresolved
+
+
+def write_proposals(path, proposals):
+    pd.DataFrame(proposals, columns=PROPOSAL_COLUMNS).to_csv(path, index=False)
+
+
 def main():
+    from extract_county import FAMILY, Book  # noqa: E402 - extract_county imports this module
+    import govconfig  # noqa: E402
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("pdf", type=Path)
     ap.add_argument("--gov", help=f"government id (default: the only government with {FAMILY} books)")
@@ -119,35 +153,11 @@ def main():
     if cfg is None:
         sys.exit(f"{args.pdf.name}: no {govconfig.rel(gov.books / (args.pdf.stem + '.yaml'))}")
     book = Book(args.pdf, cfg, gov)
-    out, unresolved = [], 0
-    for page_no, text, reader in book.pages():
-        kind, _, _ = page_kind(text, book.primary)
-        if kind not in ("detail", "bydept", "byaccount"):
-            continue
-        b, rows = reader(None)
-        if not b:
-            continue
-        rows = book.corrections.apply(page_no, rows, b["years"])
-        for r, key in zip(rows, row_keys(rows)):
-            try:
-                prior, new, var = (amount(c) for c in r["cells"][:3])
-            except ValueError:
-                unresolved += 1
-                continue
-            if var is None or abs((new or 0) - (prior or 0) - var) <= 5:
-                continue
-            fix = propose(r["cells"], b["years"])
-            if fix is None:
-                unresolved += 1
-                continue
-            column, read, value, why = fix
-            out.append(dict(source_doc=book.doc, source_page=page_no, row_label=key,
-                            column=column, ocr_text=read, corrected_value=value, evidence=why))
+    book.read()
     path = gov.processed / f"ocr_proposals_{args.pdf.stem}.csv"
-    pd.DataFrame(out, columns=["source_doc", "source_page", "row_label", "column", "ocr_text",
-                               "corrected_value", "evidence"]).to_csv(path, index=False)
-    print(f"{len(out)} proposals in {govconfig.rel(path)}; "
-          f"{unresolved} rows still off that % change cannot settle")
+    write_proposals(path, book.proposals)
+    print(f"{len(book.proposals)} proposals in {govconfig.rel(path)}; "
+          f"{book.proposals_unresolved} rows still off that % change cannot settle")
 
 
 if __name__ == "__main__":

@@ -605,9 +605,9 @@ Schema: `schemas/csv/ocr_corrections.schema.json`. Today's file(s): `governments
 |---|---|---|---|---|
 | `source_doc` | file name | yes | The scanned PDF. | `2026-Adopted-Budget-2026.pdf` |
 | `source_page` | page number | yes | The PDF page. | `48` |
-| `row_label` | text | yes | The row: its account code (City) or printed label (County). | `1000004-415100` |
+| `row_label` | text | yes | The row: its account code (City) or the printed label as the reader builds it (County; the label as the reader builds it from the page, copied from its output and never typed). | `1000004-415100` |
 | `column` | column name | yes | The cell's column: a figure and year such as proposed_2026 or budget_2024, or account_name / label / variance. | `actual_ytd_2025` |
-| `ocr_text` | text | column yes, value may be empty | What the OCR read (may be empty when it read nothing). | `T7,A17` |
+| `ocr_text` | text | column yes, value may be empty | What the OCR read (may be empty when it read nothing). Evidence only: the reader finds a correction by source_page, row_label and column, never by this text, so a different OCR engine still applies it. | `T7,A17` |
 | `corrected_value` | text | column yes, value may be empty | The value on the page image. | `77,417` |
 | `evidence` | text | yes | How the correction is proven (totals, other books, the image). | `Read from the page image (Anti-Auto Theft grant, RECEIVED YTD). Wit...` |
 
