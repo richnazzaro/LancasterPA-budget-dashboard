@@ -251,14 +251,29 @@ draft: governments/demo-county/books/County-2026-Budget-Book.yaml
   note: line-item reports: 'General Fund- 2025/2026 Budgeted Revenues' pages [[9, 11]]; 'General Fund- 2025/2026 Budgeted Expenditures' pages [[12, 28]]; ...
 ```
 
-**Writes:** `review/<pdf-name>/headings.csv` (the page kinds) and a **draft** book, `books/<pdf-name>.yaml`.
+County reports and resolution (scratch runs on the 2027 General Fund reports and Resolution No. 78 of 2026, 2026-12-05):
+
+```
+draft: governments/demo-county/books/2027-Budget-Reports-General-Fund.yaml
+  entity None, kind budget, budget year 2027, family variance_rows, 0 layout(s)
+  title '2027 Budget Reports General Fund (Revenue and Expense Summaries)'
+  note: title is the file name and the cover's heading line ('Revenue and Expense Summaries'); reword if you want
+  note: fund_titles: General Fund -> General Fund: 2026 in County-2026-Budget-Book.pdf: expense 201,945,901 vs 201,945,911; revenue 192,961,058 vs 192,961,059
+  note: url is not printed in the PDF; add it
+draft: governments/demo-county/books/County-Resolution-78-of-2026.yaml
+  entity None, kind budget, budget year 2027, family budget_resolution, 0 layout(s)
+  title "Resolution No. 78 of 2026: the County of Lancaster's proposed 2027 budget"
+  note: url, saved_from and copies (reprints of this page in other documents) are not printed on the page; add them by hand
+```
+
+**Writes:** `review/<pdf-name>/headings.csv` (the page kinds) and a **draft** book, `books/<pdf-name>.yaml`. A draft is written only where no book YAML exists (or into `--out-dir`); `detect` never overwrites a book.
 
 **Check, in this order:**
 
-1. **Family** — the reader that recognised the layout. City `lineitem_columns`, County `xposition_rows`, School `pde2028`. A family you do not expect means the PDF is not the document the government uses.
+1. **Family** — the reader that recognised the layout. City `lineitem_columns`, County `xposition_rows` (budget books), `variance_rows` (report PDFs) or `budget_resolution`, School `pde2028`. A family you do not expect means the PDF is not the document the government uses.
 2. **Year** — the budget year the draft read from the cover/title. City 2027, County 2026, School 2026 (`2025-26` stored as its ending year).
 3. **Entity** — the publisher's own name. `None` is common on a City cover ("Proposed 2027 Budget" names no government); set it from the cover if you want it on the review page, or leave it; the site's name comes from `government.yaml`.
-4. **Pages/columns** — open the draft and compare with the PDF. City: each column's `fiscal_year` and `doc_type` against the printed header (6 columns on 2022–2026, 8 on 2027+ with revised projected/revised proposed). County: the line-item report pages and the two printed years. School: the five `pages` roles (revenue_summary, revenue, spending_summary, spending, balance).
+4. **Pages/columns** — open the draft and compare with the PDF. City: each column's `fiscal_year` and `figure` against the printed header (6 columns on 2022–2026, 8 on 2027+ with revised projected/revised proposed); one layout is written as `line_items.columns`, several as `line_items.layouts`; a book printed from a spreadsheet gets `reading: char_rows` and `amount_columns` (check `note_fonts` and the staffing columns, which are not drafted). County: the line-item report pages and the two printed years; for the Revenue and Expense Summary reports (`variance_rows`) also `folder`, the title (the file name and the cover's heading line), `budget_year`, `years`, the report `pages` and `fund_titles` (each printed fund title joined to the fund whose total for the older year it matches; a title the join cannot place is left out and listed), but not `url`; for a budget resolution `resolution`, `budget_year`, `title`, `page` and, for a proposal, `edition`, but not `url`, `saved_from` or `copies`. School: the five `pages` roles (revenue_summary, revenue, spending_summary, spending, balance); a form printed twice is drafted from its **first** printing (the one the reader reads), the other printing listed in the review notes.
 5. **Warnings** — a `NOT PLACED` header, a staffing row without `ft_pt`, a missing cover line. Each is a review item, not a failure.
 
 The draft is a proposal. It is normal for a City draft to miss the summary pages or a staffing field; copy those blocks from the previous year's reviewed book YAML (the same government's last book) and check them against the PDF. For a County book, copy `layout`, `department_pages`, `edition` and (for a scan) the `ocr` block from the previous County book, then check the pages.
