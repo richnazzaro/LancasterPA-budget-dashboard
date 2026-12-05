@@ -1,0 +1,15 @@
+# ACFR-2024.yaml: the School District's audited report (ACFR) for the year ended June 30, 2024: where its General Fund
+# Budgetary Comparison Statement is. Read by scripts/extract_county_acfr.py (layout_family audited_report); the page
+# shape is the family's (Original, Final, Actual, Variance columns). Draft until a person has checked every column.
+# Schema: schemas/book.schema.json. The PDF is in sources/.
+source_doc: ACFR-2024.pdf
+layout_family: audited_report
+status: draft
+title: School District of Lancaster, Annual Comprehensive Financial Report for the year ended June 30, 2024
+fiscal_year: 2024
+pdf_pages: 136
+page_note: Page numbers are PDF page numbers (the printed page number is 12 lower in 2023 and 7 lower in 2024).
+schedules:
+- fund: General Fund
+  acfr_fund: General Fund
+  page: 43
