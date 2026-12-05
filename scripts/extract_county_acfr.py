@@ -1,4 +1,4 @@
-"""Extract and check the County's audited actuals from its Annual Comprehensive
+"""Extract and check a government's audited actuals from its Annual Comprehensive
 Financial Reports (ACFR), budgetary basis.
 
     python scripts/extract_county_acfr.py            # every audited_report book of the government
@@ -6,10 +6,23 @@ Financial Reports (ACFR), budgetary basis.
     python scripts/extract_county_acfr.py --gov <id> # a government (default: the only one with audited reports)
 
 Each ACFR prints one "Schedule of Revenues, Expenditures, and Changes in Fund
-Balances - Budget and Actual, Budgetary Basis" per budgeted fund, with four
-columns: Original budget, Final budget, Actual, and Variance with final budget.
+Balances - Budget and Actual, Budgetary Basis" (or a "Budgetary Comparison
+Statement") per budgeted fund, with four columns: Original budget, Final budget,
+Actual, and Variance with final budget (positive / negative). The family covers
+every statement of that shape: the fourth-from-left header words (Original, Final,
+the actual column's own label, the variance label) place the columns, whatever the
+actual column is called ("Actual Amounts", "Actual (GAAP Basis)").
 governments/<id>/books/<pdf-name>.yaml (layout_family audited_report) names the
 PDF pages (docs/history/COUNTY_RESEARCH.md, "ACFR actuals: import spec").
+
+What a book names decides what is read beyond the schedules: `book_funds` on a
+schedule ties its original budget to the government's budget books; `gaap_statement_page`
+and `fund_balance_table_page` add the governmental funds statement and the ten-year
+fund balance table (and their checks). A statement printed with sub-totals (Total
+instruction, Total debt service ...) is checked line by line to each sub-total, and
+one printing "Beginning of year" / "End of year" rows is read through them: those rows
+are written (section fund_balance, row_type beginning / ending) and, per column,
+beginning + net change = ending.
 
 The 2023 and 2024 text layers split many amounts ("3 ,398,006", "( 18,962,872)",
 "$ 3 1,019,399"). As in county_rows.py, amounts are rebuilt by position, not by
@@ -72,7 +85,7 @@ VALIDATION_COLUMNS = ["check", "fund", "label", "column", "printed", "computed",
 GAAP_COLUMNS = ["fiscal_year", "group", "line", "amount", "basis", "source_doc", "source_page"]
 
 NUM_RE = re.compile(r"^[$(]*[\d,.\-–]*[\d\-–][\d,.)]*$|^[$()]+$")
-AMOUNT_RE = re.compile(r"^\(?\$?\(?([\d,]+|[-–])\)?$")
+AMOUNT_RE = re.compile(r"^\(?\$?\(?([\d,]+|[-–])(?:\.00)?\)?$")   # whole dollars; a printed ".00" is allowed
 
 
 def norm(text):
@@ -112,7 +125,7 @@ def amounts_of(words):
 
 def schedule_rows(page):
     """[(label, {cell: amount})] for every printed row from the column header to the net change line,
-    plus the rows below it (actual column only), and the header's column centres."""
+    plus the rows below it (actual column only), and the basis the actual column is printed on."""
     words = page.extract_words(x_tolerance=1.5, keep_blank_chars=False)
     rows = _cluster(words)
     header = None
@@ -120,8 +133,15 @@ def schedule_rows(page):
         texts = [w["text"] for w in r]
         if "Original" in texts and "Final" in texts and "(Negative)" in texts:
             find = lambda t: next(w for w in r if w["text"] == t)
-            actual = next(w for w in r if w["text"] == "Amounts")
+            # The actual column is whatever label sits between Final and (Negative): "Amounts", "(GAAP Basis)".
+            between = [w for w in r if find("Final")["x1"] <= w["x0"] and w["x1"] <= find("(Negative)")["x0"]]
+            if not between:
+                continue
+            actual = {"x0": min(w["x0"] for w in between), "x1": max(w["x1"] for w in between)}
+            # A printed "(GAAP Basis)" under the actual column names the basis; otherwise it is the budgetary basis.
+            m = re.search(r"\((.+?) basis\)", " ".join(w["text"] for w in between), re.I)
             header = {"top": r[0]["top"], "label_limit": find("Original")["x0"] - 15,
+                      "basis": f"{m.group(1)} basis" if m else "budgetary",
                       "centres": [(c, (w["x0"] + w["x1"]) / 2) for c, w in
                                   zip(CELLS, (find("Original"), find("Final"), actual, find("(Negative)")))]}
             break
@@ -133,6 +153,11 @@ def schedule_rows(page):
             continue
         label = [w for w in r if w["x1"] < header["label_limit"]]
         nums = [w for w in r if w["x1"] >= header["label_limit"]]
+        if nums and all(not NUM_RE.match(w["text"]) for w in nums):
+            # No amount on the row at all: a long heading or a footer line ("See accompanying notes") that runs
+            # under the amount columns. It is a label with no cells.
+            out.append((" ".join(w["text"] for w in r).strip(), {}))
+            continue
         if any(not NUM_RE.match(w["text"]) for w in nums):
             raise ValueError(f"p{page.page_number}: text in the amount columns: {' '.join(w['text'] for w in r)}")
         cells = {}
@@ -146,12 +171,20 @@ def schedule_rows(page):
                 raise ValueError(f"p{page.page_number}: two amounts in the {col} column: {' '.join(w['text'] for w in r)}")
             cells[col] = v
         out.append((" ".join(w["text"] for w in label).strip(), cells))
-    return out
+    return out, header["basis"]
 
 
 def parse_schedule(page, sched, cfg):
     """Rows of one schedule as CSV dicts, from REVENUES to the net change line."""
-    rows = schedule_rows(page)
+    rows, basis = schedule_rows(page)
+    # A label printed on two lines ("Excess (deficiency) of revenues over (under)" / "expenditures 1,2 ...") carries
+    # its amounts on the second; the second starts in lower case, no label does.
+    joined = []
+    for label, cells in rows:
+        if cells and label[:1].islower() and joined and not joined[-1][1]:
+            label = f"{joined.pop()[0]} {label}"
+        joined.append((label, cells))
+    rows = joined
     out, section, heading, done = [], None, "", False
     title = " ".join(w["text"] for w in page.extract_words()[:40])
     if norm(sched["acfr_fund"]) not in norm(title):
@@ -169,6 +202,8 @@ def parse_schedule(page, sched, cfg):
                 section = "transfer"
             elif label.endswith(":") and section:
                 heading = label[:-1] if low != "current:" else ""
+            elif section in ("revenue", "expenditure"):
+                heading = label   # a group heading printed without a colon ("Instruction", "Debt service")
             continue
         if section is None:
             continue  # page title lines carry no amounts; anything else before REVENUES is not ours
@@ -180,6 +215,8 @@ def parse_schedule(page, sched, cfg):
             row_type, sec, section, heading = "excess", "net_change", "transfer", ""
         elif low.startswith("total other financing"):
             row_type, sec = "total", "transfer"
+        elif low.startswith("total "):
+            row_type, sec = "subtotal", section   # a group's printed sub-total (Total instruction)
         elif low.startswith("net change in fund balance"):
             row_type, sec, done = "net_change", "net_change", True
         else:
@@ -187,9 +224,9 @@ def parse_schedule(page, sched, cfg):
             if low == "capital outlay":
                 heading = ""  # its own category, printed after the "Current:" lines
         out.append({"fiscal_year": cfg["fiscal_year"], "doc_type": "actual", "fund": sched["fund"],
-                    "book_funds": ";".join(sched["book_funds"]), "acfr_fund": sched["acfr_fund"],
+                    "book_funds": ";".join(sched.get("book_funds", [])), "acfr_fund": sched["acfr_fund"],
                     "section": sec, "row_type": row_type, "heading": heading if row_type == "line" else "",
-                    "line": label, "basis": "budgetary",
+                    "line": label, "basis": basis,
                     **{c: cells.get(c, "") for c in CELLS},
                     "source_doc": cfg["source_doc"], "source_page": page.page_number})
         if row_type != "line":
@@ -204,6 +241,16 @@ def parse_schedule(page, sched, cfg):
             continue
         if started and cells:
             below.append((label, cells))
+    # A statement that prints "Beginning of year" / "End of year" under the net change: read them (every column).
+    for label, cells in below:
+        low = label.lower()
+        kind = "beginning" if low.startswith("beginning of year") else "ending" if low.startswith("end of year") else None
+        if kind:
+            out.append({"fiscal_year": cfg["fiscal_year"], "doc_type": "actual", "fund": sched["fund"],
+                        "book_funds": ";".join(sched.get("book_funds", [])), "acfr_fund": sched["acfr_fund"],
+                        "section": "fund_balance", "row_type": kind, "heading": "", "line": label,
+                        "basis": basis, **{c: cells.get(c, "") for c in CELLS},
+                        "source_doc": cfg["source_doc"], "source_page": page.page_number})
     return out, below
 
 
@@ -251,6 +298,22 @@ def schedule_checks(rows, below, add):
         fav = v(r, "final") - v(r, "actual") if r["section"] == "expenditure" else v(r, "actual") - v(r, "final")
         add("variance = favourable difference from final", fund, f"{fund} {r['line']}", "variance",
             v(r, "variance"), fav, page)
+    # Sub-totals (Total instruction ...): the lines printed since the last total row add to it.
+    group = []
+    for r in rows:
+        if r["row_type"] == "line":
+            group.append(r)
+            continue
+        if r["row_type"] == "subtotal":
+            for c in CELLS:
+                add("lines add to sub-total", fund, f"{fund} {r['line']}", c, v(r, c), sum(v(g, c) for g in group), page)
+        group = []
+    # Fund balance roll-forward on the statement itself, per column: beginning + net change = ending.
+    begin, end = (by_type.get(("fund_balance", k), []) for k in ("beginning", "ending"))
+    if net and len(begin) == 1 and len(end) == 1:
+        for c in CELLS:
+            add("fund balance rolls forward", fund, f"{fund} {end[0]['line']}", c, v(end[0], c),
+                v(begin[0], c) + v(net, c), page)
     # Below the line: cash-basis roll-forward (fund balance January 1 + net change + interfund change = December 31).
     jan = [c["actual"] for lab, c in below if "january 1" in lab.lower() and "actual" in c]
     dec = [c["actual"] for lab, c in below if "december 31, cash basis" in lab.lower() and "actual" in c]
@@ -299,6 +362,8 @@ def book_totals(fy, gov):
 
 
 def tieouts(rows, cfg, add, gov):
+    if not any(s.get("book_funds") for s in cfg["schedules"]):
+        return   # a book that names no budget-book funds is not tied out (its budget is not a line-item book)
     fy = cfg["fiscal_year"]
     doc, book = book_totals(fy, gov)
     if doc is None:
@@ -426,6 +491,8 @@ def run(cfg, known, gov):
                        "known_issue": hit[0]["note"][:80] + "..." if hit and abs(diff) > TOLERANCE else ""})
 
     rows, gaap = [], []
+    gp, t3 = cfg.get("gaap_statement_page"), cfg.get("fund_balance_table_page")
+    gf_mod = gaap_out = None
     with pdfplumber.open(pdf_path) as pdf:
         for sched in cfg["schedules"]:
             page = pdf.pages[sched["page"] - 1]
@@ -434,19 +501,21 @@ def run(cfg, known, gov):
             extra = schedule_checks(srows, below, add)
             if sched["fund"] == primary:
                 gf_mod = extra["modified_accrual"]
-        gp = cfg["gaap_statement_page"]
-        gaap_out = gaap_transfers_out(pdf.pages[gp - 1])
-        t3 = cfg["fund_balance_table_page"]
-        gaap = fund_balance_table(pdf.pages[t3 - 1], cfg)
+        if gp:
+            gaap_out = gaap_transfers_out(pdf.pages[gp - 1])
+        if t3:
+            gaap = fund_balance_table(pdf.pages[t3 - 1], cfg)
     fy = cfg["fiscal_year"]
-    gf_t3 = next(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] == "Total general fund")
-    add(f"Table 3 vs {primary} schedule", primary, f"{fy} Total general fund (Table 3) vs schedule modified accrual balance",
-        "actual", gf_t3, gf_mod, t3)
+    if t3:
+        gf_t3 = next(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] == "Total general fund")
+        add(f"Table 3 vs {primary} schedule", primary, f"{fy} Total general fund (Table 3) vs schedule modified accrual balance",
+            "actual", gf_t3, gf_mod, t3)
     # Transfers are the same on both bases (2025 Notes to RSI): the schedule's actual must equal the statement's.
-    sched_out = next(v(r, "actual") for r in rows if r["fund"] == primary and r["line"] == "Transfers out")
-    gf_page = next(s["page"] for s in cfg["schedules"] if s["fund"] == primary)
-    add("schedule vs governmental funds statement", primary,
-        f"{fy} {primary} Transfers out actual vs governmental funds statement p{gp}", "actual", sched_out, gaap_out, gf_page)
+    if gp:
+        sched_out = next(v(r, "actual") for r in rows if r["fund"] == primary and r["line"] == "Transfers out")
+        gf_page = next(s["page"] for s in cfg["schedules"] if s["fund"] == primary)
+        add("schedule vs governmental funds statement", primary,
+            f"{fy} {primary} Transfers out actual vs governmental funds statement p{gp}", "actual", sched_out, gaap_out, gf_page)
     tieouts(rows, cfg, add, gov)
     gov.processed.mkdir(parents=True, exist_ok=True)
     write_csv(gov.processed / f"actuals_acfr_{fy}.csv", COLUMNS, rows)
@@ -482,7 +551,7 @@ def main(argv=None, gov=None):
             print(f"  {'KNOWN' if c['known_issue'] else 'FAIL '} p{c['source_page']} {c['label']} [{c['column']}]: "
                   f"printed {c['printed']:,} computed {c['computed']:,} diff {c['diff']:+,}")
     # Table 3: keep each year from its own ACFR; a later ACFR printing the same year must agree.
-    if not args.years:
+    if not args.years and gaap_all:
         year_of = {c["source_doc"]: y for y, c in cfgs.items()}   # each report's own year
         own = {}
         for r in gaap_all:
