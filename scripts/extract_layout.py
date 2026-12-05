@@ -26,6 +26,7 @@ Corrected values still have to pass the printed-total checks.
 
 import argparse
 import csv
+import io
 import json
 import re
 import sys
@@ -39,6 +40,7 @@ from budget_common import (
     total_check, check_counts,
 )
 from ocr_pages import cache_dir, ocr_document
+import sign_corrections
 
 def corrections_file(gov=None, name="ocr_corrections.csv") -> Path:
     """A government's hand-kept notes/<name> (the corrections this extractor applies)."""
@@ -308,7 +310,8 @@ def load_corrections(source_doc, gov=None):
 # Main extraction
 # --------------------------------------------------------------------------
 
-def extract(pdf_path, cfg, gov=None):
+def extract(pdf_path, cfg, gov=None, apply_signs=True):
+    """Read one book. apply_signs=False reads it as printed (the proposal pass)."""
     source_doc = cfg["source_doc"]
     li = cfg["line_items"]
     layouts = li.get("layouts") or [{"name": "main", "columns": li["columns"],
@@ -333,7 +336,7 @@ def extract(pdf_path, cfg, gov=None):
     STAFF_FIELD["count"] = re.compile(st.get("count_pattern") or DEFAULT_COUNT)
 
     corrections = load_corrections(source_doc, gov)
-    signs, used_signs = load_signs(source_doc, gov), set()
+    signs, used_signs = (load_signs(source_doc, gov) if apply_signs else {}), set()
     staff_fixes, used_staff_fixes = load_staff_fixes(source_doc, gov), set()
     used_corrections = set()
 
@@ -842,6 +845,26 @@ def cell_checks(cell_log):
     return checks
 
 
+def _line_items_frame(items, keys):
+    cols = ["fund", "department", "bureau", "account_code", "org_code",
+            "object_code", "account_name", "category", *keys, "ytd_as_of",
+            "description", "source_page", "as_printed", "ocr_flags"]
+    return pd.DataFrame(items).reindex(columns=cols)
+
+
+def _write_sign_proposals(path, source_doc, checks, wide):
+    """sign_proposals_<doc>.csv: the flips printed totals prove in the book as printed
+    (scripts/sign_corrections.py's rule, on the tables as the CSVs would hold them)."""
+    def back(df, **kw):          # through CSV text, exactly what sign_corrections.py reads
+        return pd.read_csv(io.StringIO(df.to_csv(index=False)), **kw)
+    flips, _ = sign_corrections.candidates_from(
+        back(checks), back(wide, dtype={"account_code": str}))
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=sign_corrections.FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows({**fl, "source_doc": source_doc} for fl in flips)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("pdf", type=Path)
@@ -876,11 +899,7 @@ def run(pdf, config=None, out=OUT_DIR, gov=None):
     doc = args.pdf.stem
     args.out.mkdir(parents=True, exist_ok=True)
 
-    wide = pd.DataFrame(items)
-    cols = ["fund", "department", "bureau", "account_code", "org_code",
-            "object_code", "account_name", "category", *keys, "ytd_as_of",
-            "description", "source_page", "as_printed", "ocr_flags"]
-    wide = wide.reindex(columns=cols)
+    wide = _line_items_frame(items, keys)
     wide.to_csv(args.out / f"line_items_{doc}.csv", index=False)
     to_long(items, columns, keys, args.pdf.name).to_csv(
         args.out / f"budget_long_{doc}.csv", index=False)
@@ -891,6 +910,16 @@ def run(pdf, config=None, out=OUT_DIR, gov=None):
     checks = pd.DataFrame(sections + staff_checks + cell_checks(cell_log))
     checks = acknowledge_known_issues(checks, args.pdf.name, gov)
     checks.to_csv(args.out / f"validation_{doc}.csv", index=False)
+
+    # Sign proposals come from the book read as printed, before the hand file's flips apply.
+    if load_signs(cfg["source_doc"], gov):
+        p_items, p_sections, _, p_staff_checks, _, p_cells, *_ = extract(
+            args.pdf, cfg, gov, apply_signs=False)
+        p_wide = _line_items_frame(p_items, keys)
+        p_checks = pd.DataFrame(p_sections + p_staff_checks + cell_checks(p_cells))
+    else:
+        p_wide, p_checks = wide, checks
+    _write_sign_proposals(args.out / f"sign_proposals_{doc}.csv", cfg["source_doc"], p_checks, p_wide)
 
     kinds = pd.Series(page_kinds).value_counts()
     print("Pages: " + ", ".join(f"{k} {v}" for k, v in kinds.items()))
