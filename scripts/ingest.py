@@ -465,6 +465,15 @@ AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance
 RUNS_WITH = {"xposition_rows": ["budget_resolution"]}
 
 
+def draft_hand_files(gov) -> int:
+    """The last step of a run over all the government's books: the drafters (scripts/derive.py --write) append the
+    rows the fresh output supports to the hand files and fill blank cells, never overwriting one, and print the to-do
+    list. Returns derive.py's exit status."""
+    import derive
+    print("\nDrafters (scripts/derive.py --write): to-do list")
+    return derive.main(["--gov", gov.id, "--write"])
+
+
 def non_book_documents(gov) -> set[str]:
     """Source PDFs the government names in government.yaml that are not budget books (an org chart, the descriptions
     of its units, a budget presentation that context facts cite); --all skips them, and naming one is an error."""
