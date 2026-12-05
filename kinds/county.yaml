@@ -30,6 +30,8 @@ text:                            # sentences that differ by kind (inline Markdow
   department_figure_word: Spending
   jump_label: Jump to a department or line item   # the Jump to… box, read by screen readers (web/app.js applyChrome)
   jump_placeholder: Jump to a department or line  # the box's placeholder; the County has no bureau level
+  tax_rate_label: "{year} Budget"                   # mapping/tax_rates.csv label drafted for an adopted resolution's rate (scripts/derive_tax_rates.py)
+  tax_rate_label_proposed: "{year} Proposed Budget" # the same, for a proposed resolution's rate
 figure_labels:                   # web/app.js LABEL
   budget: Budget
   actual: Actual
