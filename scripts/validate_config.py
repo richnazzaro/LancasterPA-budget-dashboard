@@ -60,8 +60,8 @@ GOVERNMENT_CSV = {
 # Each kind-level default table (its path inside kinds/) and its schema. A kind's rows are defaults a government's own
 # hand file adds to; the file may hold only its header until a drafter fills it.
 KIND_CSV = {
-    "school/pde2028_units.csv": "pde2028_units",
-    "school/pde2028_income_sources.csv": "pde2028_income_sources",
+    "school_district/pde2028_units.csv": "pde2028_units",
+    "school_district/pde2028_income_sources.csv": "pde2028_income_sources",
 }
 CSV_SCHEMAS = sorted(set(GOVERNMENT_CSV.values()) | set(KIND_CSV.values()))
 HAND_KEPT = ("mapping", "notes", "content")   # the folders whose CSVs are hand-kept (not sources/, data/, review/)

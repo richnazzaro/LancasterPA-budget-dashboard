@@ -663,7 +663,7 @@ Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lanca
 
 The kind's default income sources for a School District's PDE-2028 form: each revenue code and the source name it is shown under. A government's own mapping/income_sources.csv adds to or overrides these rows.
 
-Schema: `schemas/csv/pde2028_income_sources.schema.json`. Today's file(s): `kinds/school/pde2028_income_sources.csv`.
+Schema: `schemas/csv/pde2028_income_sources.schema.json`. Today's file(s): `kinds/school_district/pde2028_income_sources.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -676,7 +676,7 @@ Schema: `schemas/csv/pde2028_income_sources.schema.json`. Today's file(s): `kind
 
 The kind's default units for a School District's PDE-2028 form: each form function as a department or bureau, with the form page and a note naming it. A government's own mapping/units.csv adds to or overrides these rows.
 
-Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school/pde2028_units.csv`.
+Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school_district/pde2028_units.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
