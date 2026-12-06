@@ -5,7 +5,7 @@ The City adopts a five-year capital budget every year. This is the plan Council 
 Fund and department totals are the City's printed totals. The General Fund is tax-supported; the Water, Sewer and Stormwater plans are paid for by those funds' own fees, not by taxes.
 
 <!-- block: capital_projects -->
-Every project the plan lists, in the order it prints them. The General Fund's projects are grouped by department. Select a project to see its five years; the arrow beside an amount opens the page that prints it.
+Every project the adopted 2027&ndash;2031 plan lists, in the order it prints them &mdash; whether or not any money is attached to it, and whether or not it has a funding source, which this plan does not print. 29 of its 200 lines carry no amount in any year. The General Fund's projects are grouped by department. Select a project to see its five years; the arrow beside an amount opens the page that prints it.
 
 <!-- block: capital_financing -->
 The plan itself prints no funding: this breakdown is at plan level only, from the City's 6 July 2026 capital presentation, slide 8. Its categories add to $550,009,044, which is $104,000 more than the plan's adopted $549,905,044, so the two do not tie to the dollar. The presentation's next slide re-cuts the same money and would double-count if its lines were added.

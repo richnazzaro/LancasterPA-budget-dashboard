@@ -5481,7 +5481,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <div class="cap-controls">
           <label for="cap-fund">Fund</label>
           <select id="cap-fund">${options}</select>
-          <span class="cap-count">${rows.length} projects${fund ? ` in the ${esc(fund.name)}` : ''}</span>
+          <span class="cap-count">${rows.length} projects the plan lists${fund ? ` in the ${esc(fund.name)}` : ''}</span>
         </div>
         <div class="table-scroll"><table class="table ledger cap-table" aria-label="Capital projects, ${esc(fund ? fund.name : 'all funds')}">
           <thead><tr><th scope="col">Project</th><th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
