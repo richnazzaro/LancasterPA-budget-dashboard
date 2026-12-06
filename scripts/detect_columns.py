@@ -623,6 +623,17 @@ def _form_pages(page_texts, form):
             copies.append([p])
         else:
             copies[-1].append(p)
+
+    def start_stamp(copy):
+        return next((info[q]["printed"] for q in copy if info[q]["role"] == form["copy_start"]), None)
+
+    # A printing opens with pages before its money pages (the state's validations sheet): a page with no section role
+    # at the end of one printing that carries the NEXT printing's stamp, not its own, belongs to the next printing.
+    for k in range(1, len(copies)):
+        new, old = start_stamp(copies[k]), start_stamp(copies[k - 1])
+        while (len(copies[k - 1]) > 1 and new and new != old and info[copies[k - 1][-1]]["role"] is None
+               and info[copies[k - 1][-1]]["printed"] == new):
+            copies[k].insert(0, copies[k - 1].pop())
     out = {"pages": {}, "years": None, "layout": None, "title": None, "entity": None, "start": None, "end": None,
            "copies": [], "notes": notes}
     if not copies:
