@@ -74,7 +74,7 @@
     "placement": {
       "type": "string",
       "x-type": "choice",
-      "description": "The page the note appears on.",
+      "description": "The page the note appears on. A department note also shows under the What changed tiles (home and What changed) wherever the largest increase or cut tile names that department.",
       "enum": [
         "home",
         "changes",
