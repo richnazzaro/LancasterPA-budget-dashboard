@@ -198,10 +198,10 @@ git diff --stat
 
 On a clean rebuild of an unchanged repository, every file in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
 
-Two committed files are not written by `budget.py --all`, so a rebuild that starts from an empty `data/processed/` does not bring them back; restore them with `git checkout` or regenerate them by hand:
+Two kinds of file are not written by `budget.py --all`, so a rebuild that starts from an empty `data/processed/` does not bring them back:
 
-- `data/processed/detect_replay.json` is a report written only by `python scripts/detect_replay.py` (run it after changing the detection code; nothing reads it). Its first line is the time it ran, so a rerun always differs.
-- `governments/lancaster-city/data/*.csv` and `governments/lancaster-sd/data/*.csv` (balance, income, spending, staffing) are written by `budget.py parse`, one book at a time, and read only by `budget.py preview`. The site build and the checks do not use them.
+- `data/processed/detect_replay.json` (committed; restore it with `git checkout` or regenerate it by hand) is a report written only by `python scripts/detect_replay.py` (run it after changing the detection code; nothing reads it). Its first line is the time it ran, so a rerun always differs.
+- `governments/lancaster-city/data/*.csv` and `governments/lancaster-sd/data/*.csv` (balance, income, spending, staffing) are written by `budget.py parse`, one book at a time, and read only by `budget.py preview`. They are local working copies, git-ignored and not committed: the site build and the checks do not use them, and a full rebuild does not write them.
 
 ### The School District's data
 
