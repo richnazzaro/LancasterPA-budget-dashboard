@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/audited_debt.schema.json",
+  "title": "audited_debt.csv",
+  "description": "An audited report's note on long-term debt, kept by hand: one row per printed line per column, so the checker re-adds each line's beginning + additions - reductions = ending and the lines to the printed total, rather than trusting the figures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "fund", "line", "kind", "name", "column", "amount", "source_doc", "source_page", "evidence"],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the note's balances are at, YYYY-MM-DD (the end of the audit's fiscal year).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2025-06-30"]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The activities group the note's table names.",
+      "minLength": 1,
+      "examples": ["Governmental activities"]
+    },
+    "line": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A key for one printed line, lower case, the same key in every column: the page groups a line's four figures by it.",
+      "pattern": "^[a-z0-9_]+$",
+      "examples": ["general_obligation_debt"]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "line = one liability the note prints; total = the note's printed total of those lines, which the checker re-adds.",
+      "enum": ["line", "total"],
+      "examples": ["line"]
+    },
+    "name": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The line's name as printed.",
+      "minLength": 1,
+      "examples": ["General Obligation Debt"]
+    },
+    "form_code": {
+      "type": "string",
+      "x-type": "code",
+      "description": "The budget form's liability code this line corresponds to (so the page can show the form's own figure for the same date beside it), or blank where the form prints no counterpart (a premium or discount).",
+      "pattern": "^$|^\\w+$",
+      "examples": ["0510"]
+    },
+    "column": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "beginning = the prior year-end balance; additions = debt issued in the year; reductions = principal retired and amounts written off; ending = the year-end balance, the sum the checker tests.",
+      "enum": ["beginning", "additions", "reductions", "ending"],
+      "examples": ["ending"]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed amount, in dollars, with the printed sign (a figure printed in parentheses is negative).",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "examples": ["266589000"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The audited report's file name, as in books/.",
+      "minLength": 1,
+      "examples": ["ACFR-2025.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of the report that prints the line.",
+      "pattern": "^\\d+$",
+      "examples": ["70"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The printed note, heading and line the row comes from.",
+      "minLength": 1,
+      "examples": ["Note 8 General Long-Term Liabilities: General Obligation Debt, Ending Balance"]
+    }
+  }
+}
