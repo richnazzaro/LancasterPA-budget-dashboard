@@ -36,6 +36,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [org_units_2027.csv](#org_units_2027csv)
   - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
   - [pde2028_units.csv](#pde2028_unitscsv)
+  - [pennvest_awards.csv](#pennvest_awardscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -738,6 +739,23 @@ Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school_
 | `descriptions` | text | column yes, value may be empty | Description ids (from the descriptions file) for this unit; [n-m] picks paragraphs. | `p1-executive-department[1-2]` |
 | `aliases` | text | column yes, value may be empty | Other ids that mean the same unit. | `city-controller-treasurer` |
 | `notes` | text | column yes, value may be empty | Notes for people. | `The Mayor's department. Chart p1 shows Chief of Staff, Office of th...` |
+
+### pennvest_awards.csv
+
+What PENNVEST has awarded a government, one row per board action, typed from the Authority's own award release or board minutes with the address it came from. Kept by hand because an award is announced in a press release or a board minute, never on a page of the capital plan; the capital page lists them beside the bond issues, where the two kinds of committed money belong together. An award is a commitment already voted on, so it is never added to the plan's own funding categories (capital_financing.csv), which are what the plan expects to draw.
+
+Schema: `schemas/csv/pennvest_awards.schema.json`. Today's file(s): `governments/lancaster-city/mapping/pennvest_awards.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `awarded_on` | text | column yes, value may be empty | The date of the PENNVEST board meeting that made the award, YYYY-MM-DD. | `2026-01-21` |
+| `project` | text | yes | The project as the award describes it. | `Wastewater treatment plant: south train screens and the chlorinatio...` |
+| `kind` | choice: `award`, `increase` | yes | award = a new award; increase = more money added to an award the board already made. | `increase` |
+| `loan` | number | column yes, value may be empty | The loan principal the award approves, in dollars. Zero when the award is principal forgiveness only. | `49293000` |
+| `principal_forgiveness` | number | optional column | The part of the award PENNVEST's release calls a grant, which for federal revolving-fund money is principal forgiveness rather than a payment. Empty when the award has none. | `953206` |
+| `fund` | choice: `DWSRF`, `CWSRF`, `IIJA`, `state` | yes | The money behind the award: DWSRF = federal Drinking Water State Revolving Fund, CWSRF = federal Clean Water State Revolving Fund, IIJA = the 2021 Infrastructure Investment and Jobs Act, state = state funds only. PENNVEST's releases mark the first three with one, two or three asterisks. | `DWSRF` |
+| `note` | text | optional column | What the reader must know beside the row (an increase on an earlier award, a share paid by another party). | `An increase to the January 2026 award, approved at the board's July...` |
+| `source_url` | text | yes | The address of the release or board minutes that carries the award. Every figure on the row traces to it. | `https://www.pa.gov/agencies/pennvest/pennvest-newsroom/historic-sin...` |
 
 ### policy_notes.csv
 

@@ -3,8 +3,9 @@
 Reads what the capital reader wrote (`data/processed/capital_projects_<doc>.csv` and `capital_totals_<doc>.csv`) for
 every book whose YAML names `layout_family: capital_matrix`, takes the newest plan, and writes one JSON the site's
 capital page reads. A government with no capital book writes nothing, and its pages render exactly as before. The plan's
-own funding, and the bond issues behind it, come from two hand-kept tables (`mapping/capital_financing.csv`,
-`mapping/capital_bonds.csv`) that carry the page of the document that prints them.
+own funding, the bond issues behind it and what PENNVEST has awarded the government come from three hand-kept tables
+(`mapping/capital_financing.csv`, `mapping/capital_bonds.csv`, `mapping/pennvest_awards.csv`) that carry the document
+that prints each figure.
 
 The printed totals are carried, not recomputed: fund and department figures are the rows the book printed, and a project
 line's total is its printed five-year total. `scripts/check_dataset.py` recomputes both against the CSV.
@@ -169,6 +170,22 @@ def build(processed: Path, gov) -> dict | None:
             "d": cut["d"] if cut else None,
             "p": cut["p"] if cut else None,
         })
+    # What PENNVEST has awarded the government (mapping/pennvest_awards.csv, typed from the Authority's releases and
+    # board minutes with the address of each): money already voted on, so it sits beside the bond issues and is never
+    # added to the plan's own categories, which are what the plan expects to draw.
+    awards = []
+    for r in _rows(gov.mapping / "pennvest_awards.csv"):
+        awards.append({
+            "awarded_on": r["awarded_on"],
+            "project": r["project"],
+            "kind": r.get("kind") or "award",
+            "loan": float(r["loan"] or 0),
+            "forgiveness": float(r.get("principal_forgiveness") or 0),
+            "fund": r.get("fund") or "",
+            "note": (r.get("note") or "").strip(),
+            "url": (r.get("source_url") or "").strip(),
+        })
+    awards.sort(key=lambda a: (a["awarded_on"], -a["loan"]))
     out = {
         "plan": {
             "title": (cfg.get("capital") or {}).get("plan_title") or cfg.get("title") or doc,
@@ -186,6 +203,7 @@ def build(processed: Path, gov) -> dict | None:
         "balances": None,
         "financing": financing or None,
         "bonds": bonds or None,
+        "pennvest": awards or None,
         "previous": previous_plan(processed, gov, doc),
         "notes": [],
     }

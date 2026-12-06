@@ -13,6 +13,9 @@ The plan itself prints no funding: this breakdown is at plan level only, from th
 <!-- block: capital_bonds -->
 Each row's principal is the whole borrowing, as the series' public notice of sale advertises it. The figure beside it is the part of that series this plan assigns to its projects: the City spends an issue over several years and across plans, so a plan's bond figure is a slice of the issue, not its size, and the two are never added. The presentation's own bond categories are those slices, and the newest of them is a 2028 issue the City has not sold, so no notice of sale exists for it.
 
+<!-- block: capital_awards -->
+These are the awards PENNVEST's board has voted on since 2025, as the Authority announces them: money already committed, not what the plan expects. The PENNVEST category above is the plan's five-year estimate; this table is what has been approved, and the two are different questions. A grant here is principal forgiveness, money that does not have to be repaid. DWSRF and CWSRF are the federal drinking-water and clean-water revolving funds behind an award, and IIJA is the 2021 infrastructure law.
+
 <!-- block: capital_previous -->
 These are two vintages of one program, not two programs. The same projects appear in both plans at different amounts, and the years overlap from 2027 to 2030: 2026 is only in the earlier plan, 2031 only in this one. Never add the two totals.
 

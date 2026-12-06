@@ -1167,6 +1167,28 @@ def check_capital(gov) -> int:
         if not b.get("url") or not b.get("published_on"):
             print(f"FAIL capital bond {b['series']}: no notice address or publication date")
             failures += 1
+    # What PENNVEST has awarded: every row in the JSON against its CSV row, each with a source address, and each
+    # amount a number the page can print.
+    award_rows = list(csv.DictReader((gov.mapping / "pennvest_awards.csv").open(newline="", encoding="utf-8"))) \
+        if (gov.mapping / "pennvest_awards.csv").exists() else []
+    shown_awards = plan.get("pennvest") or []
+    if len(shown_awards) != len(award_rows):
+        print(f"FAIL capital awards: {len(shown_awards)} in the JSON, {len(award_rows)} in pennvest_awards.csv")
+        failures += 1
+    for a in shown_awards:
+        row = next((r for r in award_rows if r["awarded_on"] == a["awarded_on"] and r["project"] == a["project"]), None)
+        if row is None:
+            print(f"FAIL capital award {a['awarded_on']} {a['project'][:40]}: no row in pennvest_awards.csv")
+            failures += 1
+            continue
+        for k, col in (("loan", "loan"), ("forgiveness", "principal_forgiveness")):
+            if abs(a[k] - float(row.get(col) or 0)) > 0.005:
+                print(f"FAIL capital award {a['awarded_on']} {a['project'][:40]}: {k} {a[k]:,.0f} vs csv "
+                      f"{float(row.get(col) or 0):,.0f}")
+                failures += 1
+        if not a.get("url") or not a.get("awarded_on"):
+            print(f"FAIL capital award {a['project'][:40]}: no source address or award date")
+            failures += 1
     doc = plan["docs"][0] if plan.get("docs") else None
     if doc:
         import pdfplumber

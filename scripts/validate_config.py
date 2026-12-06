@@ -42,6 +42,7 @@ GOVERNMENT_CSV = {
     "mapping/debt.csv": "debt",
     "mapping/capital_financing.csv": "capital_financing",
     "mapping/capital_bonds.csv": "capital_bonds",
+    "mapping/pennvest_awards.csv": "pennvest_awards",
     "mapping/actuals.csv": "actuals",
     "mapping/org_structure.csv": "org_structure",
     "mapping/units.csv": "org_units",

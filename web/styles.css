@@ -1569,7 +1569,12 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .cap-bonds th[scope="row"] .cap-paid-note { max-width: none; }
 .cap-bonds td:last-child { white-space: nowrap; }
 /* Six columns on a phone: keep the columns readable and let .table-scroll carry the overflow (the house pattern). */
-@media (max-width: 640px) { .cap-bonds { min-width: 34rem; } }
+@media (max-width: 640px) { .cap-bonds { min-width: 34rem; } .cap-awards { min-width: 38rem; } }
+/* The award table's first column is a date: keep it on one line, and tag an increase rather than hide it. */
+.cap-awards tbody th[scope="row"] { white-space: nowrap; font-weight: 600; }
+.cap-tag { font-size: .76rem; font-weight: 500; color: var(--muted); }
+.cap-tag::before { content: "("; }
+.cap-tag::after { content: ")"; }
 .cap-fin tbody th[scope="row"] { font-weight: 600; }
 .cap-fin tr.cap-unfunded th[scope="row"] { color: var(--red); }
 .cap-fin td.num, .cap-summary td.num { white-space: nowrap; }

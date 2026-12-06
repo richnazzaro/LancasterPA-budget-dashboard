@@ -5555,6 +5555,18 @@ ${L.columns.map((keys) => `        <div class="about-col">
               <td>${b.maturities ? esc(b.maturities) : '<span class="cap-zero">–</span>'}</td></tr>`;
           }).join('')}</tbody>
         </table></div>` : ''}
+        ${P.pennvest && P.pennvest.length ? `<h3 class="wc-h3">What PENNVEST has awarded</h3>
+        <div class="panel-note">${T.capital_awards || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-awards" aria-label="What PENNVEST has awarded the City">
+          <thead><tr><th scope="col">Awarded</th><th scope="col">Project</th><th scope="col" class="num">Loan</th><th scope="col" class="num">Principal forgiveness</th><th scope="col">Fund</th></tr></thead>
+          <tbody>${P.pennvest.map((a) => `<tr>
+              <th scope="row"><a class="src" href="${esc(a.url)}" target="_blank" rel="noopener" title="Read the award at its source" aria-label="Award of ${esc(money(a.loan + a.forgiveness))} voted ${esc(longDate(a.awarded_on))}: open the source">${esc(longDate(a.awarded_on))}</a></th>
+              <td>${esc(a.project)}${a.kind === 'increase' ? ' <span class="cap-tag">increase</span>' : ''}${a.note ? `<span class="cap-paid-note">${esc(a.note)}</span>` : ''}</td>
+              <td class="num">${a.loan ? money(a.loan) : '<span class="cap-zero">–</span>'}</td>
+              <td class="num">${a.forgiveness ? money(a.forgiveness) : '<span class="cap-zero">–</span>'}</td>
+              <td>${esc(a.fund)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row" colspan="2">Awards to date</th><td class="num">${money(P.pennvest.reduce((s, a) => s + a.loan, 0))} ${CALC_TAG}</td><td class="num">${money(P.pennvest.reduce((s, a) => s + a.forgiveness, 0))} ${CALC_TAG}</td><td></td></tr></tfoot>
+        </table></div>` : ''}
       </section>` : ''}
       ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
         <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>
