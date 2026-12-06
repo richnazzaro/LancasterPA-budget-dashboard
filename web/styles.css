@@ -501,6 +501,7 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
   #view .mv-panel { order: -1; }
   /* The merged Overview opens with its own title: the view bar is a control, and on a phone it sat above the
      verdict. Head, then contents, then the bar. */
+  body.mv-home #view .mv-intro { order: -6; }
   body.mv-home #view .page-head { order: -5; }
   body.mv-home #view .phone-toc { order: -4; }
   body.mv-home #view .controls { order: -3; }
@@ -792,6 +793,18 @@ a.src { white-space: nowrap; }
      second row rather than scrolling: with Capital plan there are eight, and a hidden one is a worse trade than one more
      line of header (2026-12-04) */
   .jump-search { order: 4; flex: 1 1 100%; max-width: none; margin: 0; }
+}
+/* Phones: the header was 390px of an 812px screen, so the Overview's own lines and the first figures started below the
+   fold. The sections still wrap (no hidden entry), each link keeps its 44px target; what goes is the padding around them. */
+@media (max-width: 767px) {
+  .header-row { padding-top: 12px; padding-bottom: 12px; gap: 8px 12px; }
+  .entity-switch { margin: 0; }
+  .site-nav li { padding: 0; }
+  .site-nav { padding-top: 0; }
+  /* The compact controls bar: "Comparing:" and the cue left the values 125px, so "2027 Revised · 2026 Projected ·…" lost
+     the fund. The cue keeps only its chevron (the button's label still says "Change view"), and the values may take a third line. */
+  .controls-compact-vals { -webkit-line-clamp: 3; }
+  .controls-compact-cue { font-size: 0; letter-spacing: 0; gap: 0; }
 }
 @media (min-width: 1100px) {
   body { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; }
@@ -1329,6 +1342,20 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-axis { width: 1px; height: 56px; background: var(--fg); opacity: .3; align-self: center; }
 .mv-deck { font-family: var(--serif); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.4; max-width: 74ch;
   margin-top: 15px; text-wrap: pretty; }
+/* The Overview's own orientation (reader review): one line above the heading saying what the page is, a line under the
+   fund's name tying it to the all-funds total, and the next date in the budget calendar under the two totals. */
+.mv-intro { margin: 0 0 14px; max-width: 120ch; font: 400 14px/20px var(--font); color: var(--muted); text-wrap: pretty; }
+.mv-fundnote { margin: -4px 0 0; max-width: 90ch; font: 400 15px/22px var(--font); color: var(--muted); text-wrap: pretty; }
+.mv-fundnote a.src, .mv-next a.src { white-space: normal; }
+.mv-next { margin: 16px 0 0; max-width: 100ch; font: 500 15px/22px var(--font); text-wrap: pretty; }
+.mv-next .cites { white-space: nowrap; }
+.mv-next-k { margin-right: 2px; font: 700 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mv-next-more { white-space: nowrap; }
+@media (max-width: 767px) {
+  .mv-intro { margin-bottom: 10px; font-size: 13px; line-height: 18px; }
+  .mv-fundnote { margin-top: -8px; font-size: 14px; line-height: 20px; }
+  .mv-next { margin-top: 12px; font-size: 14px; line-height: 20px; }
+}
 .mv-gap { color: var(--red); white-space: nowrap; }
 .mv-gap.mv-cover { color: var(--fg); }
 .mv-why { color: var(--muted); }
@@ -1515,12 +1542,15 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
-  .mv-ticks, .mv-row { grid-template-columns: 64px minmax(0,1fr) 92px; }
-  .mv-scale span:nth-child(even):not(:last-child) { display: none; }
-  /* Below 400px four labels cannot sit apart on a 130px plot; the axis keeps its extent, which is what the
-     bar's ends are read against, and the ledger carries the exact figures. */
-  @media (max-width: 440px) {
-    .mv-scale span:not(:first-child):not(:last-child) { display: none; }
+  /* The bars take the full width: the name and amount sit on a line above each bar instead of in columns beside it, which
+     left a phone's bar 120px wide and every segment too small to name (reader review F30). */
+  .mv-ticks { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  .mv-row { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: 4px; margin-top: 12px; }
+  .mv-row .mv-who { grid-column: 1; grid-row: 1; }
+  .mv-row .mv-amt { grid-column: 2; grid-row: 1; }
+  .mv-row .mv-barwrap { grid-column: 1 / -1; grid-row: 2; }
+  @media (max-width: 359px) {
+    .mv-scale span:nth-child(even):not(:last-child) { display: none; }
   }
   .mv-barwrap, .mv-bar { height: 36px; }
   .mv-who { font-size: 11px; letter-spacing: .04em; }
@@ -1529,6 +1559,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   /* The name stays on the bar on a phone, wrapped over two or three lines; the segment clips it rather than
      running into its neighbour. */
   .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
+  .mv-seg { padding: 0 6px; }
   .mv-rule, .mv-bracket { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);

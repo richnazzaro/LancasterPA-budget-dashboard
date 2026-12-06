@@ -127,6 +127,9 @@ steps:
   deadline: false
   when: Tuesday, December 8, 2026, 6:00 p.m.
   date: '2026-12-08'
+  date_source:
+    label: the notice
+    url: https://lancasteronline.com/publicnotices/public-notice-the-board-of-county-commissioners-will-hold-a-public-meeting-on-december-8/article_0a7cc2fa-f90d-51bd-95c2-ffda1eb3d4d7.html
   title: Public meeting on the budget
   who:
   - Commissioners

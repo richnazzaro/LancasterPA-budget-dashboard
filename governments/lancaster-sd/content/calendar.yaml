@@ -31,6 +31,9 @@ intro: >-
   winter when a tax rate would rise by more than the state's index, a proposed final budget in May,
   then public inspection and public notice, and adoption by June 30. Every rule here links to the
   section and page that sets it.
+take_part:                       # the Overview's "Next:" line also links this panel (web/app.js overviewNextHTML)
+  section: cal-public
+  label: When you can take part
 documents:
   code:
     title: Public School Code of 1949, Article VI

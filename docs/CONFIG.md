@@ -176,6 +176,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.tagline` | text | yes | The independence statement under the site header. | `This is an independent project, not associated with the City of Lan...` |
 | `text.footer` | text | yes | The sentence in the page footer. | `An independent transparency project using the City of Lancaster's p...` |
 | `text.proposed_total_only` | text | no | The subtitle on a department page for a year the reports print only at department level: says the year is a total, not a list of lines. | `The proposed report prints this department's total only.` |
+| `text.overview_intro` | text | no | The line at the top of this government's Overview: what the page is and whose published documents it reads. {others} is replaced by links to the site's other governments, each under its overview_name. Leave out for no line. | `The City of Lancaster's budget, read from its published books. Also...` |
+| `text.overview_name` | text | no | How the other governments' Overview lines name this one when they list it ("Also here: the County and the School District"); the short name when left out. | `the County` |
 | `text.proposed_no_detail` | text | no | The sentence shown where the newest year's reports print no line items or breakdown (the Revenue and Expense Summary reports): the department pages' Breakdown and Line items sections say this instead. Leave out when the government still publishes a detailed book. | `The proposed County Budget does not reveal this information.` |
 | `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
 | `text.data_center_line` | text | no | The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total. | `Committed data center revenue` |
@@ -344,6 +346,9 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `title` | text | yes | The page heading. | `How the City budget is made` |
 | `nav_label` | text | no | The page's name in the header navigation (may be shorter than the heading). | `The Budget Calendar` |
 | `intro` | text | no | Opening paragraph (Markdown). | `Who prepares and approves the budget, and by when.` |
+| `take_part` | group of fields | no | The Overview's "Next:" line links here as well: the panel of this page that says how a resident can take part (speak, send a comment). Leave out when the page has no such panel. |  |
+| `take_part.section` | text | yes | The id of that panel in sections. | `cal-public` |
+| `take_part.label` | text | yes | The link's words. | `How to take part` |
 | `home_rule` | group of fields | no | A second page from the same file, at /&lt;route&gt;/home-rule: the panels marked page: home-rule, under this heading and intro. A government without this block has no Home Rule page and no rail item for it. |  |
 | `home_rule.title` | text | yes | The page heading. | `Home Rule` |
 | `home_rule.nav_label` | text | no | Its name in the header navigation (the heading when absent). | `Home Rule` |
@@ -365,6 +370,9 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].body` | text | yes | What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link). | `Council adopts the budget ordinance.` |
 | `steps[].missed` | text | no | What the rules say happens when the deadline is missed. | `The Mayor's proposed budget becomes the official budget for the year.` |
 | `steps[].missed_label` | text | no | The heading for missed, if not the default. | `If it does not pass` |
+| `steps[].date_source` | group of fields | no | Where the date of this step was posted (a legal notice, an agenda), for the Overview's "Next:" line. Without it the line links the step's `cite` section; with neither it carries no source link. |  |
+| `steps[].date_source.label` | text | yes | The link's words. | `the notice` |
+| `steps[].date_source.url` | text | yes | The notice's address. |  |
 | `steps[].cite` | group of fields | no | The main rule behind the step. |  |
 | `steps[].cite.doc` | text | yes | A document id from documents. | `charter` |
 | `steps[].cite.section` | text | yes | The section number. | `8.05(e)` |

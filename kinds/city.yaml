@@ -30,6 +30,7 @@ text:                            # sentences that differ by kind (inline Markdow
   funding_note: The kinds of money a capital plan draws on. Each differs in who decides, who is repaid and over how long.
   years_note: "Each year shows one kind of figure: actual, projected or proposed{projections}."
   department_figure_word: Budget
+  primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
 figure_labels:                   # web/app.js LABEL
   actual: Actual
   projected: Projected
