@@ -32,7 +32,7 @@ text:
     <h2 class="about-h">Sources</h2>
     <p>This is the City of Lancaster in Lancaster County, Pennsylvania. Every figure comes from {0} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
     <ul>
-      <li><strong>{1}: Actual</strong>, the audited spending reported in the budget book published two years later.</li>
+      <li><strong>{1}: Actual</strong>, the actual spending reported in the budget book published two years later. The books' Actuals are unaudited; for the years the City's audit report covers, its figures are shown beside them, never in their place.</li>
       {2}
       <li><strong>{3}: Proposed and Revised</strong>, both from the {3} book, so you can compare what changed between them. Neither is an adopted budget.</li>
       {4}
