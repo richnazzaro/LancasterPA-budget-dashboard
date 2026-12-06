@@ -32,6 +32,8 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [org_descriptions.csv](#org_descriptionscsv)
   - [org_structure_2027.csv](#org_structure_2027csv)
   - [org_units_2027.csv](#org_units_2027csv)
+  - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
+  - [pde2028_units.csv](#pde2028_unitscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -645,6 +647,36 @@ Schema: `schemas/csv/org_structure.schema.json`. Today's file(s): `governments/l
 The units on the newest City org chart: departments and the bureaus under them, with chart pages and links to their descriptions.
 
 Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`, `governments/lancaster-sd/mapping/units.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `department` | text | yes | The department. | `Executive` |
+| `unit` | text | column yes, value may be empty | The bureau or office; empty on a department's own row. | `Office of the Mayor` |
+| `kind` | choice: `department`, `bureau`, `whole-department`, `department-wide` | yes | department = the department itself; bureau = a unit under it; whole-department = a department with no separate units; department-wide = lines that belong to the department, not one bureau. | `department` |
+| `division` | text | column yes, value may be empty | The division the bureau belongs to, where the chart prints one. | `Public Right of Way` |
+| `chart_page` | page number | column yes, value may be empty | The org chart PDF page. | `1` |
+| `descriptions` | text | column yes, value may be empty | Description ids (from the descriptions file) for this unit; [n-m] picks paragraphs. | `p1-executive-department[1-2]` |
+| `aliases` | text | column yes, value may be empty | Other ids that mean the same unit. | `city-controller-treasurer` |
+| `notes` | text | column yes, value may be empty | Notes for people. | `The Mayor's department. Chart p1 shows Chief of Staff, Office of th...` |
+
+### pde2028_income_sources.csv
+
+The kind's default income sources for a School District's PDE-2028 form: each revenue code and the source name it is shown under. A government's own mapping/income_sources.csv adds to or overrides these rows.
+
+Schema: `schemas/csv/pde2028_income_sources.schema.json`. Today's file(s): `kinds/school_district/pde2028_income_sources.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `code` | code | yes | The revenue line's object code. | `400000` |
+| `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund. |  |
+| `source` | text | yes | The income source name shown on the site. | `Real estate tax` |
+| `evidence` | text | yes | Where the book prints the line, quoting its exact name. | `Line "City Real Estate Taxes" in Tax Revenue.` |
+
+### pde2028_units.csv
+
+The kind's default units for a School District's PDE-2028 form: each form function as a department or bureau, with the form page and a note naming it. A government's own mapping/units.csv adds to or overrides these rows.
+
+Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school_district/pde2028_units.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

@@ -26,6 +26,15 @@ What it writes (in the government's processed folder, the same files the other b
   validation_<doc>.csv        every printed total against the sum of what was read ($5 per cell)
   fund_balance_<doc>.csv      the beginning and ending fund balance lines, revenues and expenditures
   fund_balance_checks_<doc>.csv  the fund balance chain
+  debt_<doc>.csv              the Schedule Of Indebtedness, found by its printed title (any page; a filing that carries
+                              the form twice is read once): one row per printed figure per printed date -- a fund's
+                              liability lines, its printed long-term Total, its short-term payables and TOTAL
+                              INDEBTEDNESS -- with the printed line and the printed column heading
+  tax_rates_<doc>.csv         the "Comparison of Tax Rate Changes to Index" page, found by its printed title: one row
+                              per printed tax line (code, name, the prior and the budget year's rate, percent change,
+                              the index) with the printed line
+  validation_<doc>.csv also holds the schedule's footing (each fund's lines to its printed Total, the short-term
+  lines to the printed Total Short-Term Payables, long-term totals plus short-term payables to TOTAL INDEBTEDNESS)
 
 Fund = the government's primary fund (mapping/funds.csv role primary). Year and figure = the book YAML's one
 `line_items.columns` entry (else its book_year and the form's figure). Parentheses mean negative; a blank amount is
@@ -132,11 +141,11 @@ def page_rows(lines, page: int, unit: float, form: dict) -> list[Row]:
     return out
 
 
-def read_pages(pdf, source: str, pages: dict, form: dict) -> dict:
-    """{role: [Row, ...]} for the roles' pages, in page order."""
+def read_pages(pdf, source: str, pages: dict, form: dict, loaded=None) -> dict:
+    """{role: [Row, ...]} for the roles' pages, in page order. `loaded` is the document's pages, when already read."""
     want = {p: role for role, spec in pages.items() for p in _expand(spec)}
     out = {role: [] for role in pages}
-    for page_no, lines, unit in dc._pages(pdf, source):
+    for page_no, lines, unit in (dc._pages(pdf, source) if loaded is None else loaded):
         if page_no in want:
             out[want[page_no]].extend(page_rows(lines, page_no, unit, form))
     return out
@@ -412,6 +421,213 @@ def unread_checks(sections) -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+# The Schedule of Indebtedness and the tax-rate comparison page (found by their printed headings, any page)
+# --------------------------------------------------------------------------
+
+# The state form's printed grammar for these two pages (the same for every district; nothing here is one district's).
+DEBT_FORM = {
+    "section": r"Schedule\s+Of\s+Indebtedness\b",                  # on every page of the schedule (title line)
+    "long_term": r"^Long-Term\s+Indebtedness\s+(?P<cols>(?:\d{2}/\d{2}/\d{4}\s+[A-Za-z]+\s*)+)$",
+    "short_term": r"^(?P<what>Short-Term\s+Payables)\s+(?P<cols>(?:\d{2}/\d{2}/\d{4}\s+[A-Za-z]+\s*)+)$",
+    "column": r"(\d{2})/(\d{2})/(\d{4})\s+([A-Za-z]+)",           # one printed column: the date and its word
+    "line": r"^(?P<code>\d{4})\s+(?P<name>\S.*)$",                 # a liability line: code and name
+    "fund_total": r"^Total\s+(?P<name>\S.*)$",                     # 'Total <fund>' closes a fund's block
+    "short_total": r"^Total\s+Short-Term\s+Payables$",
+    "long_total": r"^Total\s+Long-Term\s+Indebtedness$",          # the printed sum of every fund's Total
+    "grand_total": r"^TOTAL\s+INDEBTEDNESS$",
+    "skip": [r"^Page\s*-", r"^P+a+g+e+\b"],                        # page furniture the form's own skip list lacks
+}
+TAX_FORM = {
+    "section": r"Comparison\s+of\s+Tax\s+Rate\s+Changes\s+to\s+Index\b",
+    "row": (r"^(?:(?P<code>\d{4})\s+)?(?P<name>\S.*?)\s+(?P<prior>\$?\d[\d,]*(?:\.\d+)?%?)\s+(?P<rate>\$?\d[\d,]*(?:\.\d+)?%?)"
+            r"\s+(?P<change>-?\d+(?:\.\d+)?%)\s+(?P<within>Yes|No)(?:\s+(?P<index>\d+(?:\.\d+)?%))?\s*$"),
+    "heading": r"^(?P<code>\d{4})\s+(?P<name>[^\d$%]+)$",           # a tax's code line; its rate row is printed below
+}
+CSV_DEBT = ["source_doc", "source_page", "as_of", "column", "fund", "kind", "code", "name", "amount", "line"]
+CSV_TAX = ["source_doc", "source_page", "fiscal_year", "period", "code", "name", "area", "prior_rate", "rate",
+           "change", "within_index", "index", "unit", "heading", "line"]
+
+
+def _money_tail(text: str):
+    """(the text before its trailing amounts, [the amounts as printed]); an amount carries a comma, $ or parentheses."""
+    toks = text.split()
+    vals = []
+    while toks and _is_money(toks[-1]) and any(c in toks[-1] for c in ",$("):
+        vals.append(toks.pop())
+    return " ".join(toks), vals[::-1]
+
+
+def _clean_lines(lines, form: dict, extra_skip) -> list[str]:
+    skip = [re.compile(p, re.I) for p in list(form["skip"]) + list(extra_skip)]
+    title = re.compile(form["title"], re.I)
+    out = []
+    for l in lines:
+        t = re.sub(r"\s+", " ", l.text).strip() if l.words else ""
+        if t and not any(rx.search(t) for rx in skip) and not title.match(t):
+            out.append(t)
+    return out
+
+
+def _label(col) -> str:
+    """A printed column heading: '06/30/2026 Estimate'."""
+    return f"{col[0]}/{col[1]}/{col[2]} {col[3]}"
+
+
+def _iso(col) -> str:
+    m, d, y, _word = col
+    return f"{y}-{m}-{d}"
+
+
+def read_schedule(pages, form: dict) -> tuple[list[dict], list[dict]]:
+    """The Schedule Of Indebtedness: (rows, checks). A row per printed figure per printed date (two columns).
+
+    The schedule starts on the first page whose title names it and ends on the page that prints TOTAL INDEBTEDNESS (a
+    filing that carries the form twice is read once). kind: `line` (a liability line of a fund), `long_term_total`
+    (the fund's printed Total), `short_term` (the fund's line on the Short-Term Payables page), `total_indebtedness`.
+    A line whose number of amounts is not the number of printed columns, or whose printed total names another fund,
+    fails as unread; so does a missing schedule."""
+    spec = DEBT_FORM
+    rx = {k: re.compile(v, re.I) for k, v in spec.items() if isinstance(v, str)}
+    rows, short_totals, long_totals, unread, checks = [], {}, {}, [], []
+    mode, cols, fund, what, started, done = None, [], None, "", False, False
+    page_of_total = None
+    for page_no, lines, _unit in pages:
+        texts = _clean_lines(lines, form, spec["skip"])
+        if not started:
+            started = any(rx["section"].search(t) for t in texts) and any(rx["long_term"].match(t) for t in texts)
+        if not started:
+            continue
+        for t in texts:
+            hm = rx["long_term"].match(t) or rx["short_term"].match(t)
+            if hm:
+                mode = "long_term" if rx["long_term"].match(t) else "short_term"
+                cols = [tuple(c) for c in re.findall(spec["column"], hm["cols"])]
+                fund, what = None, (hm.groupdict().get("what") or "")
+                continue
+            if rx["section"].search(t) or mode is None:
+                continue
+            head, vals = _money_tail(t)
+            if vals and len(vals) != len(cols):
+                unread.append((page_no, t, vals))
+                continue
+            if rx["grand_total"].match(head) and vals:
+                for c, v in zip(cols, vals):
+                    rows.append({"source_page": page_no, "as_of": _iso(c), "column": _label(c),
+                                 "fund": "", "kind": "total_indebtedness", "code": "", "name": head,
+                                 "amount": to_number(v), "line": t})
+                done, page_of_total = True, page_no
+            elif rx["short_total"].match(head) and vals:
+                for c, v in zip(cols, vals):
+                    short_totals[_iso(c)] = (to_number(v), page_no)
+            elif mode == "long_term" and rx["long_total"].match(head) and vals:
+                for c, v in zip(cols, vals):
+                    long_totals[_iso(c)] = (to_number(v), page_no)
+            elif mode == "long_term" and rx["fund_total"].match(head) and vals:
+                name = rx["fund_total"].match(head)["name"]
+                if name != fund:
+                    unread.append((page_no, t, vals))
+                    continue
+                for c, v in zip(cols, vals):
+                    rows.append({"source_page": page_no, "as_of": _iso(c), "column": _label(c),
+                                 "fund": fund, "kind": "long_term_total", "code": "", "name": head,
+                                 "amount": to_number(v), "line": t})
+            elif mode == "long_term" and rx["line"].match(head):
+                if vals:
+                    m = rx["line"].match(head)
+                    for c, v in zip(cols, vals):
+                        rows.append({"source_page": page_no, "as_of": _iso(c), "column": _label(c),
+                                     "fund": fund, "kind": "line", "code": m["code"], "name": m["name"],
+                                     "amount": to_number(v), "line": t})
+            elif mode == "long_term" and not vals:
+                fund = head                                    # a fund's heading
+            elif mode == "short_term" and vals:
+                for c, v in zip(cols, vals):
+                    rows.append({"source_page": page_no, "as_of": _iso(c), "column": _label(c),
+                                 "fund": head, "kind": "short_term", "code": "", "name": what,
+                                 "amount": to_number(v), "line": t})
+            elif vals:
+                unread.append((page_no, t, vals))
+        if done:
+            break
+    if not rows or not done:
+        checks.append(check("debt_schedule", "schedule of indebtedness: not found, or no printed TOTAL INDEBTEDNESS",
+                            None, 0, None, 0))
+        return rows, checks
+    for page_no, t, vals in unread:
+        c = check("unread", f"debt: amount on a line not read: {t[:80]}", page_no, 1, to_number(vals[0]), 0)
+        c["passed"] = False
+        checks.append(c)
+    dates = sorted({r["as_of"] for r in rows})
+    funds = sorted({r["fund"] for r in rows if r["kind"] in ("line", "long_term_total")})
+    for d in dates:
+        for f in funds:
+            lines_ = [r for r in rows if (r["as_of"], r["fund"], r["kind"]) == (d, f, "line")]
+            tot = next((r for r in rows if (r["as_of"], r["fund"], r["kind"]) == (d, f, "long_term_total")), None)
+            if not lines_ and tot is None:
+                continue
+            page = tot["source_page"] if tot else lines_[-1]["source_page"]
+            checks.append(check("debt_fund_total", f"debt {d} {f}: lines = printed long-term total", page, len(lines_),
+                                None if tot is None else tot["amount"], sum(r["amount"] for r in lines_)))
+        shorts = [r for r in rows if (r["as_of"], r["kind"]) == (d, "short_term")]
+        st = short_totals.get(d)
+        checks.append(check("debt_short_term", f"debt {d}: short-term payables lines = printed Total Short-Term Payables",
+                            st[1] if st else page_of_total, len(shorts), None if st is None else st[0],
+                            sum(r["amount"] for r in shorts)))
+        grand = next((r for r in rows if (r["as_of"], r["kind"]) == (d, "total_indebtedness")), None)
+        long_total = sum(r["amount"] for r in rows if (r["as_of"], r["kind"]) == (d, "long_term_total"))
+        lt = long_totals.get(d)
+        checks.append(check("debt_long_term", f"debt {d}: fund totals = printed Total Long-Term Indebtedness",
+                            lt[1] if lt else page_of_total, len([r for r in rows if (r["as_of"], r["kind"]) == (d, "long_term_total")]),
+                            None if lt is None else lt[0], long_total))
+        checks.append(check("debt_total", f"debt {d}: printed long-term totals + short-term payables = printed TOTAL INDEBTEDNESS",
+                            page_of_total, 2, None if grand is None else grand["amount"],
+                            long_total + (st[0] if st else 0)))
+    return rows, checks
+
+
+def read_tax_page(pages, form: dict) -> tuple[list[dict], str, list[dict]]:
+    """The first page titled "Comparison of Tax Rate Changes to Index": (rows, the printed period, checks).
+
+    A row per printed tax line: the code, the printed name (a rate printed on its own line under the code line, like the
+    real estate millage, names its area), both printed rates (the prior year's and the budget year's), the percent
+    change, whether it is within the index, the index, and the printed line(s). An unmatched line with a percent fails."""
+    rx = {k: re.compile(v, re.I) for k, v in TAX_FORM.items()}
+    title = re.compile(form["title"], re.I)
+    checks, rows, period = [], [], ""
+    for page_no, lines, _unit in pages:
+        raw = [re.sub(r"\s+", " ", l.text).strip() for l in lines if l.words]
+        if not any(rx["section"].search(t) for t in raw):
+            continue
+        period = next((f"{m['start']}-{m['end']}" for m in (title.match(t) for t in raw) if m), "")
+        pending = None
+        for t in _clean_lines(lines, form, DEBT_FORM["skip"]):
+            m = rx["row"].match(t)
+            if m:
+                code, name, area, heading = m["code"], m["name"], "", ""
+                if not code and pending:
+                    code, name, area, heading = pending["code"], pending["name"], m["name"], pending["line"]
+                pending = None
+                unit = "%" if m["rate"].endswith("%") else "$" if m["rate"].startswith("$") else ""
+                bare = lambda s: s.strip("$%").replace(",", "")
+                rows.append({"source_page": page_no, "code": code or "", "name": name, "area": area,
+                             "prior_rate": bare(m["prior"]), "rate": bare(m["rate"]), "change": m["change"],
+                             "within_index": m["within"], "index": m["index"] or "", "unit": unit,
+                             "heading": heading, "line": t})
+                continue
+            h = rx["heading"].match(t)
+            if h:
+                pending = {"code": h["code"], "name": h["name"].strip(), "line": t}
+            elif "%" in t:
+                c = check("unread", f"tax rates: a line with a percent was not read: {t[:80]}", page_no, 1, 0, 0)
+                c["passed"] = False
+                checks.append(c)
+        break
+    if not rows:
+        checks.append(check("tax_rates", "tax rate comparison page: not found or no rate row read", None, 0, None, 0))
+    return rows, period, checks
+
+
+# --------------------------------------------------------------------------
 # The book
 # --------------------------------------------------------------------------
 
@@ -439,17 +655,21 @@ def extract(pdf, cfg, gov, source):
     if missing:
         raise ValueError(f"{cfg['source_doc']}: the book YAML gives no pages for {', '.join(missing)} "
                          f"(pages.{missing[0]}); detect places them, or add them from the PDF")
-    rows = read_pages(pdf, source, {r: pages[r] for r in ROLES}, form)
+    loaded = list(dc._pages(pdf, source))
+    rows = read_pages(pdf, source, {r: pages[r] for r in ROLES}, form, loaded)
     rsum = read_revenue_summary(rows["revenue_summary"], gr)
     titles = {code: name for code, (name, _r) in rsum["groups"].items()}
     rdet = read_revenue_detail(rows["revenue"], gr, titles)
     ssum = read_spending(rows["spending_summary"], gr, detail=False)
     sdet = read_spending(rows["spending"], gr, detail=True)
     bal = read_balance(rows["balance"], gr)
+    debt, debt_checks = read_schedule(loaded, form)
+    tax, period, tax_checks = read_tax_page(loaded, form)
     checks = (revenue_checks(rsum, rdet) + spending_checks(ssum, sdet)
               + unread_checks({"revenue_summary": rsum, "revenue": rdet, "spending_summary": ssum, "spending": sdet,
-                               "balance": bal}))
+                               "balance": bal}) + debt_checks + tax_checks)
     return {"rsum": rsum, "rdet": rdet, "ssum": ssum, "sdet": sdet, "bal": bal, "checks": checks,
+            "debt": debt, "tax": tax, "period": period,
             "fb_checks": balance_checks(rsum, ssum, bal, gr), "titles": titles}
 
 
@@ -498,6 +718,10 @@ def run(pdf, out=None, gov=None, cfg=None):
 
     checks = _checks_frame(res["checks"], pdf.name, gov)
     checks.to_csv(out / f"validation_{pdf.stem}.csv", index=False)
+    pd.DataFrame([{**r, "source_doc": pdf.name} for r in res["debt"]], columns=CSV_DEBT).to_csv(
+        out / f"debt_{pdf.stem}.csv", index=False)
+    pd.DataFrame([{**r, "source_doc": pdf.name, "fiscal_year": year, "period": res["period"]} for r in res["tax"]],
+                 columns=CSV_TAX).to_csv(out / f"tax_rates_{pdf.stem}.csv", index=False)
 
     begin, end = _fiscal_dates(gov, year)
     rsum, bal, ssum, b = res["rsum"], res["bal"], res["ssum"], form["balance"]

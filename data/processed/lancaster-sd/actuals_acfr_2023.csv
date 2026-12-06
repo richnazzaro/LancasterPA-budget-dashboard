@@ -1,0 +1,40 @@
+fiscal_year,doc_type,fund,book_funds,acfr_fund,section,row_type,heading,line,basis,original,final,actual,variance,source_doc,source_page
+2023,actual,General Fund,,General Fund,revenue,line,,Local sources,GAAP basis,94126026,94126026,99960296,5834270,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,revenue,line,,State sources,GAAP basis,128798480,128798480,134227701,5429221,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,revenue,line,,Federal sources,GAAP basis,34990821,34990821,33723980,-1266841,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,revenue,total,,Total revenues,GAAP basis,257915327,257915327,267911977,9996650,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Regular programs,GAAP basis,101441660,101441660,97370146,4071514,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Special programs,GAAP basis,38810985,38810985,39811128,-1000143,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Vocational programs,GAAP basis,2157983,2157983,1758235,399748,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Other instructional programs,GAAP basis,8086060,8086060,9743840,-1657780,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Nonpublic school programs,GAAP basis,0,0,100618,-100618,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Community/junior college education programs,GAAP basis,111676,111676,63283,48393,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Instruction,Pre-kindergarten programs,GAAP basis,5584146,5584146,6473141,-888995,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,subtotal,,Total instruction,GAAP basis,156192510,156192510,155320391,872119,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Pupil personnel services,GAAP basis,13742325,13742325,15545259,-1802934,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Instructional staff services,GAAP basis,18026378,18026378,13244645,4781733,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Administrative services,GAAP basis,11701181,11701181,12194676,-493495,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Pupil health,GAAP basis,3588530,3588530,3287582,300948,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Business services,GAAP basis,3402064,3402064,3707335,-305271,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Operation and maintenance of plant services,GAAP basis,15423495,15423495,19980837,-4557342,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Student transportation services,GAAP basis,6429184,6429184,7261907,-832723,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Central support services,GAAP basis,6121883,6121883,6256653,-134770,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Support services,Other support services,GAAP basis,45000,45000,46648,-1648,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,subtotal,,Total support services,GAAP basis,78480040,78480040,81525542,-3045502,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Operation of noninstructional services,Student activities,GAAP basis,2226287,2226287,2383652,-157365,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Operation of noninstructional services,Community services,GAAP basis,464331,464331,815828,-351497,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,subtotal,,Total operation of noninstructional services,GAAP basis,2690618,2690618,3199480,-508862,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,"Facilities acquisition, construction, and improvement services",Existing building improvement services,GAAP basis,2709456,2709456,1105684,1603772,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,subtotal,,"Total facilities, construction and improvement services",GAAP basis,2709456,2709456,1105684,1603772,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Debt service,Principal,GAAP basis,4756276,4756276,11438775,-6682499,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,line,Debt service,Interest,GAAP basis,15880800,15880800,9898920,5981880,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,subtotal,,Total debt service,GAAP basis,20637076,20637076,21337695,-700619,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,expenditure,total,,Total expenditures,GAAP basis,260709700,260709700,262488792,-1779092,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,net_change,excess,,Excess (deficiency) of revenues over (under) expenditures,GAAP basis,-2794373,-2794373,5423185,8217558,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,transfer,line,,Issuance of debt,GAAP basis,4400000,4400000,5736112,1336112,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,transfer,line,,Transfers in,GAAP basis,250000,250000,110699,-139301,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,transfer,line,,Transfers out,GAAP basis,-3510000,-3510000,-16112883,-12602883,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,transfer,total,,Total other financing sources (uses),GAAP basis,1140000,1140000,-10266072,-11406072,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,net_change,net_change,,NET CHANGE IN FUND BALANCE,GAAP basis,-1654373,-1654373,-4842887,-3188514,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,fund_balance,beginning,,Beginning of year,GAAP basis,22699238,22699238,22699238,0,ACFR-2023.pdf,44
+2023,actual,General Fund,,General Fund,fund_balance,ending,,End of year,GAAP basis,21044865,21044865,17856351,-3188514,ACFR-2023.pdf,44

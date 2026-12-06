@@ -316,6 +316,9 @@ def _xposition_books(gov, pdfs):
         code, rep = extract_county.run(p, gov)
         print("\n".join(rep))
         status = max(status, code)
+        if (cfg.get("pages") or {}).get("descriptions"):       # the book's executive-summary pages (department descriptions)
+            import extract_org_descriptions
+            status = max(status, extract_org_descriptions.run(p, cfg, gov))
     for year, a, b, n, nd, net in extract_county.crossbook(gov):
         print(f"cross-book {year}: {a} vs {b}: {n} lines, {nd} differ (net {net:+,.0f}); "
               f"see {govconfig.rel(gov.processed)}/crosscheck_{year}_{a}_vs_{b}.csv")
@@ -463,6 +466,15 @@ def context_facts(gov, pdfs):
 AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance_rows", "audited_report"]
 # A family that runs whenever another one does (the resolutions are re-checked against fresh budget books).
 RUNS_WITH = {"xposition_rows": ["budget_resolution"]}
+
+
+def draft_hand_files(gov) -> int:
+    """The last step of a run over all the government's books: the drafters (scripts/derive.py --write) append the
+    rows the fresh output supports to the hand files and fill blank cells, never overwriting one, and print the to-do
+    list. Returns derive.py's exit status."""
+    import derive
+    print("\nDrafters (scripts/derive.py --write): to-do list")
+    return derive.main(["--gov", gov.id, "--write"])
 
 
 def non_book_documents(gov) -> set[str]:

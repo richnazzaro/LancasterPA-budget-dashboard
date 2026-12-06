@@ -57,17 +57,26 @@ GOVERNMENT_CSV = {
     "content/elected_offices.csv": "elected_offices",
     "content/rules/tax_limit_lines.csv": "tax_limit_lines",
 }
-CSV_SCHEMAS = sorted(set(GOVERNMENT_CSV.values()))
+# Each kind-level default table (its path inside kinds/) and its schema. A kind's rows are defaults a government's own
+# hand file adds to; the file may hold only its header until a drafter fills it.
+KIND_CSV = {
+    "school_district/pde2028_units.csv": "pde2028_units",
+    "school_district/pde2028_income_sources.csv": "pde2028_income_sources",
+}
+CSV_SCHEMAS = sorted(set(GOVERNMENT_CSV.values()) | set(KIND_CSV.values()))
 HAND_KEPT = ("mapping", "notes", "content")   # the folders whose CSVs are hand-kept (not sources/, data/, review/)
 
 
 def csv_targets() -> list[tuple[Path, str | None]]:
-    """Every hand-kept CSV of every government, with its schema name (None: no schema covers it)."""
+    """Every hand-kept CSV of every government and every kind-level table, with its schema name (None: no schema
+    covers it)."""
     out = []
     for g in sorted(govconfig.GOVERNMENTS_DIR.glob("*/")):
         for folder in HAND_KEPT:
             for p in sorted((g / folder).rglob("*.csv")):
                 out.append((p, GOVERNMENT_CSV.get(p.relative_to(g).as_posix())))
+    for p in sorted(govconfig.KINDS_DIR.rglob("*.csv")):
+        out.append((p, KIND_CSV.get(p.relative_to(govconfig.KINDS_DIR).as_posix())))
     return out
 
 
@@ -91,6 +100,11 @@ def yaml_targets() -> list[tuple[Path, str]]:
 
 def csv_schema_for(path: Path) -> str | None:
     """The schema of a CSV inside a government's folder, from its path there."""
+    try:
+        inside = path.resolve().relative_to(govconfig.KINDS_DIR.resolve())
+        return KIND_CSV.get(inside.as_posix())
+    except ValueError:
+        pass
     try:
         inside = path.resolve().relative_to(govconfig.GOVERNMENTS_DIR.resolve())
     except ValueError:
