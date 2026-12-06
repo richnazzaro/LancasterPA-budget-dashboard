@@ -49,20 +49,22 @@ python scripts/budget.py --gov lancaster-county --all
 
 The 2026 book's real run printed **1,720 line items**; the 2025 book 1,794 and the 2024 book 1,743. The resolutions print **181 figures** (245 checks in the 2027 run), the context facts **64 checks**, the ACFRs **677 checks**, and the 2027 summary reports 844 rows (627 account, 98 department, 83 group, 36 total). The report cross-checks against older books are reported, not failed: a newer book may restate a year, and the site shows the newest book printing it.
 
-The 2024 book is a scan read at 400 DPI with the page cleaned, and pages 111 and 112 are bound in the wrong order; its `page_order` puts them right. `notes/ocr_corrections.csv` holds 177 reviewed corrections. To propose corrections for a new scan, run `python scripts/county_ocr_corrections.py "<pdf>"` and review every row against the page image before copying it in.
+The 2024 book is a scan read at 400 DPI with the page cleaned, and pages 111 and 112 are bound in the wrong order; its `page_order` puts them right. `notes/ocr_corrections.csv` holds 177 reviewed corrections. To propose corrections for a new scan, run `python scripts/county_ocr_corrections.py "<pdf>"` and review every row against the page image before you keep it. The drafter adds the arithmetic-proven rows to `notes/ocr_corrections.csv` on the next `budget.py --all`; it never reads the page image.
 
 ## Mapping and site text
 
 | File | What it decides |
 |---|---|
-| `mapping/departments.csv` | the letter groups and the department names |
+| `mapping/departments.csv` | the letter groups and the department names; the drafter adds each code with its printed name, and you add the group, section and descriptions |
 | `mapping/funds.csv` | the nine funds, their letters and the printed long names (`Fund B` is Liquid Fuels, `Fund Y` is Children & Youth, …) |
 | `mapping/income_rules.csv` | which revenue lines are not income (transfers, charges, draws) |
-| `mapping/account_changes.csv` | accounts the County merged or renamed across years, so a line can be compared |
-| `mapping/tax_rates.csv` | the millage rows, with the resolution page or a `user-provided` note |
+| `mapping/account_changes.csv` | accounts the County merged or renamed across years, so a line can be compared; drafted from the books' printed columns, and checked by you |
+| `mapping/tax_rates.csv` | the millage rows, with the resolution page or a `user-provided` note; drafted from each adopting resolution |
 | `notes/context_facts.csv` | the 34 cited facts (bond rating, staffing, CIP, agency grants, millage history) shown for the newest year |
 | `notes/known_issues.csv` | printed errors, each with the page and the evidence |
-| `notes/ocr_corrections.csv` | the 2024 scan's reviewed corrections |
+| `notes/ocr_corrections.csv` | the 2024 scan's corrections; the drafter appends the arithmetic-proven ones, and the image-read rows are yours |
+
+`budget.py --gov lancaster-county --all` drafts the department codes and names, the account-change rows, the County's tax rows and the OCR proposals, then prints the to-do list (REFERENCE §6 names each file's manual columns).
 
 For the 2027 reports, the build also records `granularity: department` and the printed `printed` totals (18 fund totals), so a fund total links to its report page and the site says plainly that the reports do not reveal a department's accounts.
 

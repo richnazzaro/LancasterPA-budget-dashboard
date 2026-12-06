@@ -41,5 +41,4 @@ Features are set for a first run: `staffing`, `projections`, `tax_limit`, `actua
 Turn one on only when its data file exists (`tax_estimate` after the district's rates, its July–June tax year and the
 homestead exclusion are verified).
 
-`mapping/units.csv`, `income_rules.csv`, `income_sources.csv` and `notes/known_issues.csv` hold only headers; the
-review step fills them. `books/` holds only its README until `budget.py detect` writes a draft.
+`mapping/units.csv`, `income_rules.csv`, `income_sources.csv` and `notes/known_issues.csv` hold only headers; the review step fills them. After the first `python scripts/budget.py --gov <id> --all`, the drafters fill `units.csv`, `income_sources.csv`, `debt.csv`, `actuals.csv` and `tax_rates.csv` from the form and print a to-do list; `income_rules.csv` and `known_issues.csv` stay yours. `books/` holds only its README until `budget.py detect` writes a draft.
