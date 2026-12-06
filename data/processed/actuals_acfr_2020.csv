@@ -1,0 +1,62 @@
+fiscal_year,doc_type,fund,book_funds,acfr_fund,section,row_type,heading,line,basis,original,final,actual,variance,source_doc,source_page
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,"Real estate taxes, net of discount",budgetary,30450000,30450000,30323804,-126196,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Real estate transfer tax,budgetary,1200000,1200000,1469793,269793,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,"Penalties, interest, and costs on delinquent real estate taxes",budgetary,103500,103500,30077,-73423,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Earned income tax,budgetary,6700000,6700000,6562099,-137901,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Local services tax,budgetary,1670000,1670000,1490588,-179412,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,subtotal,,Total taxes,budgetary,40123500,40123500,39876361,-247139,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Grants,budgetary,11000,11000,1024366,1013366,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,PA state reimbursement,budgetary,50000,50000,90933,40933,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Pension state aid,budgetary,3320000,3320000,3005048,-314952,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Public utility realty tax,budgetary,37000,37000,37973,973,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Alcohol beverage tax,budgetary,35000,35000,32250,-2750,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,subtotal,,Total intergovernmental revenues,budgetary,3453000,3453000,4190570,737570,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,,Licenses and permits,budgetary,2200000,2200000,2333703,133703,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,,Fines and forfeitures,budgetary,2150000,2150000,1673098,-476902,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,,Rents and charges for services,budgetary,1368792,1368792,1047766,-321026,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,,Investment income,budgetary,50000,50000,1590,-48410,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,revenue,line,,Miscellaneous,budgetary,2572633,2572633,2567161,-5472,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,transfer_in,line,,Interfund reimbursements,budgetary,3496601,3496601,3301012,-195589,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,transfer_in,line,,Sale of general capital assets,budgetary,300000,300000,529179,229179,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,transfer_in,line,,Transfers in,budgetary,4000000,4000000,4000000,0,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,transfer_in,subtotal,,Total other financing sources,budgetary,7796601,7796601,7830191,33590,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,sources,total,,Total revenues and other financing sources,budgetary,59714526,59714526,59520440,-194086,COL-Financial-Statements-2020.pdf,175
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of the Mayor,budgetary,287652,286828,281660,5168,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of Neighborhood Engagement,budgetary,215832,213780,159002,54778,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of the City Solicitor,budgetary,284000,284000,348712,-64712,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Executive department,budgetary,787484,784608,789374,-4766,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Legislative department,Office of the City Council,budgetary,69700,69700,62727,6973,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Legislative department,Office of the City Clerk,budgetary,80926,80926,78187,2739,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Legislative department,budgetary,150626,150626,140914,9712,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,,Office of the City Treasurer/Controller,budgetary,17000,17000,17123,-123,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Accounting,budgetary,947572,947572,954025,-6453,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Procurement and Collections,budgetary,106677,106677,79540,27137,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Human Resources,budgetary,459191,459191,400237,58954,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Information Services,budgetary,727512,727512,622927,104585,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Community Involvement,budgetary,640656,640656,865715,-225059,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Insurance,budgetary,628750,628750,543491,85259,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Fringe benefits,budgetary,2881171,2980713,3003904,-23191,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Administrative services,budgetary,6391529,6491071,6469839,21232,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public safety,Bureau of Police,budgetary,26187353,26121642,25012340,1109302,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public safety,Bureau of Fire,budgetary,11511362,11482466,11678546,-196080,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Public safety,budgetary,37698715,37604108,36690886,913222,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Office of the Director,budgetary,1792398,1792398,1640805,151593,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Building Code Administration,budgetary,512279,512279,451220,61059,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Property Maintenance,budgetary,1415423,1415423,1017539,397884,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Lancaster Office of Promotion,budgetary,433433,433433,306328,127105,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Bureau of Planning,budgetary,637451,637451,452240,185211,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Community planning and economic development,budgetary,4790984,4790984,3868132,922852,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Office of the Director,budgetary,1387770,1387770,1366630,21140,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Engineering,budgetary,795139,795139,769104,26035,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Administration,budgetary,238182,238182,221319,16863,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Maintenance,budgetary,565294,565294,324360,240934,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Traffic,budgetary,1114314,1114314,987433,126881,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Motor Vehicles,budgetary,353282,353282,334130,19152,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Administration,budgetary,160850,160850,129387,31463,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Buildings,budgetary,1334274,1332215,1150734,181481,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Parks,budgetary,686296,686296,519041,167255,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Trees,budgetary,218774,218774,188811,29963,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Central Market building,budgetary,114107,114107,96621,17486,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Public works,budgetary,6968282,6966223,6087570,878653,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,transfer_out,line,,Transfers out,budgetary,5901127,5901127,5849771,51356,COL-Financial-Statements-2020.pdf,176
+2020,actual,General Fund,General Fund,General Fund,uses,total,,Total expenditures and other financing uses,budgetary,62705747,62705747,59913609,2792138,COL-Financial-Statements-2020.pdf,176

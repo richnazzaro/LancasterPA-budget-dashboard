@@ -307,8 +307,11 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `schedules[].fund` | text | yes | The fund as the site names it. | `Fund Y` |
 | `schedules[].acfr_fund` | text | no | The fund as the report names it. | `Children and Youth Services Fund` |
 | `schedules[].book_funds` | list of text | no | The budget-book funds the schedule covers. | `["Fund H", "Fund R", "Fund EI"]` |
-| `schedules[].page` | whole number | yes | The schedule's PDF page. | `117` |
+| `schedules[].page` | whole number | yes | The schedule's PDF page; the sources page when the schedule is printed on two pages. | `117` |
+| `schedules[].uses_page` | whole number | no | Audited report: PDF page of the second page of a schedule printed on two pages, the expenditures and other financing uses page. `page` is then the revenues and other financing sources page. | `118` |
 | `fund_balance_table_page` | whole number | no | Audited report: PDF page of the fund balance history table. | `127` |
+| `balance_sheet_page` | whole number | no | Audited report: PDF page of the balance sheet of the governmental funds (fund balance lines of the primary fund). | `27` |
+| `fund_statement_page` | whole number | no | Audited report: PDF page of the statement of revenues, expenditures and changes in fund balance of the governmental funds (the primary fund's beginning balance, net change and ending balance). | `29` |
 | `gaap_statement_page` | whole number | no | Audited report: PDF page of the governmental funds statement. | `43` |
 | `budget_to_gaap_note_page` | whole number | no | Audited report: PDF page of the note reconciling budget and GAAP figures. | `116` |
 
