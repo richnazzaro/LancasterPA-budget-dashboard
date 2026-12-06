@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/audit_lines.schema.json",
+  "title": "audit_lines.csv",
+  "description": "The crosswalk from the audited budget-to-actual schedule's spending lines to the budget books' org codes: one row per distinct printed (heading, line) on any uses page, with the 7-digit org codes whose book Actual the audit line covers, or blank where the books print no counterpart, and the years that mapping holds for. A code is chosen by name first and then by the arithmetic: the summed book Actual of the codes against the audited figure, year by year (scripts/crosscheck_audit.py). Where the audit splits a line in a later year, a second row carries the split's codes and that year.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "heading",
+    "line",
+    "org_codes",
+    "evidence"
+  ],
+  "properties": {
+    "heading": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The department heading printed above the line on the schedule's uses page; empty where the line prints with no heading above it (e.g. Transfers out).",
+      "examples": [
+        "Public safety"
+      ]
+    },
+    "line": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The line's printed words exactly as the schedule prints them, typos included (Bureaur of Health), with a nested sub-heading prefixed as 'Bureau of Streets: Maintenance'.",
+      "minLength": 1,
+      "examples": [
+        "Bureau of Police"
+      ]
+    },
+    "org_codes": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The book org codes whose Actual the audit line covers, ';'-separated, each 7 digits; empty where the books print no counterpart. Summing the codes' book Actual is the line's test.",
+      "pattern": "^$|^\\d{7}(;\\d{7})*$",
+      "examples": [
+        "1501001"
+      ]
+    },
+    "years": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The years this row's codes hold for: empty = every year the line is printed; one year (2024); or an inclusive range (2020-2023). Where the audit splits a line in a later year, its earlier row ends before the split and the split row carries that year.",
+      "pattern": "^$|^\\d{4}(-\\d{4})?$",
+      "examples": [
+        "2020-2023"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The arithmetic that chose the codes: the audited figure against the codes' summed book Actual, year by year, and any book line the codes cannot reach.",
+      "minLength": 1,
+      "examples": [
+        "1501001 Police Bureau Exp. Audit vs book: 2023 27,834,595 vs 28,431,378 (-596,783)"
+      ]
+    }
+  }
+}

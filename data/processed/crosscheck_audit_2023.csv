@@ -1,0 +1,37 @@
+year,level,heading,line,org_codes,audited,book,diff,book_doc,book_page
+2023,line,Executive department,Office of the Mayor,1101000,492373,492373,0,City-of-Lancaster-Adopted-2025-Budget.pdf,47
+2023,line,Executive department,Office of Neighborhood Engagement,1103000;1104000,933666,0,933666,City-of-Lancaster-Adopted-2025-Budget.pdf,
+2023,line,Executive department,Office of the City Solicitor,1102000,478721,478721,0,City-of-Lancaster-Adopted-2025-Budget.pdf,49
+2023,line,Legislative department,Office of the City Council,1201000,64414,64414,0,City-of-Lancaster-Adopted-2025-Budget.pdf,52
+2023,line,Legislative department,Office of the City Clerk,1202000,86313,86313,0,City-of-Lancaster-Adopted-2025-Budget.pdf,54
+2023,line,,Office of the City Treasurer/Controller,1403000,17000,17000,0,City-of-Lancaster-Adopted-2025-Budget.pdf,57
+2023,line,Administrative services,Bureau of Accounting,1400000;1401000,1297599,1295726,1873,City-of-Lancaster-Adopted-2025-Budget.pdf,68
+2023,line,Administrative services,Bureau of Procurement and Collections,1402000,119267,119267,0,City-of-Lancaster-Adopted-2025-Budget.pdf,74
+2023,line,Administrative services,Bureau of Human Resources,1405000,727267,727267,0,City-of-Lancaster-Adopted-2025-Budget.pdf,80
+2023,line,Administrative services,Bureau of Information Services,1404000,1246361,1246361,0,City-of-Lancaster-Adopted-2025-Budget.pdf,78
+2023,line,Administrative services,Community Involvement,1406000,632208,632208,0,City-of-Lancaster-Adopted-2025-Budget.pdf,83
+2023,line,Administrative services,Insurance,1407000,728117,728117,0,City-of-Lancaster-Adopted-2025-Budget.pdf,84
+2023,line,Administrative services,Fringe benefits,1408000,3731183,3731183,0,City-of-Lancaster-Adopted-2025-Budget.pdf,85
+2023,line,Public safety,Bureau of Police,1501001,27834595,28431378,-596783,City-of-Lancaster-Adopted-2025-Budget.pdf,88
+2023,line,Public safety,Bureau of Fire,1502001,13073588,13512707,-439119,City-of-Lancaster-Adopted-2025-Budget.pdf,99
+2023,line,Community planning and economic development,Office of the Director,1601000,1313053,1313061,-8,City-of-Lancaster-Adopted-2025-Budget.pdf,106
+2023,line,Community planning and economic development,Building Code Administration,1603000,631461,631461,0,City-of-Lancaster-Adopted-2025-Budget.pdf,113
+2023,line,Community planning and economic development,Property Maintenance,1604000;1605000,1800062,1800062,0,City-of-Lancaster-Adopted-2025-Budget.pdf,117
+2023,line,Community planning and economic development,Bureau of Planning,1602000;1606000,571711,571711,0,City-of-Lancaster-Adopted-2025-Budget.pdf,110
+2023,line,Community planning and economic development,Bureaur of Health,1607000,396558,396558,0,City-of-Lancaster-Adopted-2025-Budget.pdf,123
+2023,line,Public works,Office of the Director,1810000,1880024,1880024,0,City-of-Lancaster-Adopted-2025-Budget.pdf,126
+2023,line,Public works,Bureau of Engineering,1820000,514495,514795,-300,City-of-Lancaster-Adopted-2025-Budget.pdf,130
+2023,line,Public works,Bureau of Streets: Administration,1841000,159047,159047,0,City-of-Lancaster-Adopted-2025-Budget.pdf,132
+2023,line,Public works,Bureau of Streets: Maintenance,1843000,509098,509098,0,City-of-Lancaster-Adopted-2025-Budget.pdf,135
+2023,line,Public works,Bureau of Streets: Traffic,1830000,840075,840075,0,City-of-Lancaster-Adopted-2025-Budget.pdf,138
+2023,line,Public works,Bureau of Streets: Motor Vehicles,1850000,441046,441046,0,City-of-Lancaster-Adopted-2025-Budget.pdf,140
+2023,line,Public works,Bureau of Parks: Administration,1860000,148923,148923,0,City-of-Lancaster-Adopted-2025-Budget.pdf,144
+2023,line,Public works,Bureau of Parks: Buildings,1861000,1634577,0,1634577,City-of-Lancaster-Adopted-2025-Budget.pdf,
+2023,line,Public works,Bureau of Parks: Parks,1862000,1078670,1071225,7445,City-of-Lancaster-Adopted-2025-Budget.pdf,146
+2023,line,,Transfers out,1409000,6640308,5605635,1034673,City-of-Lancaster-Adopted-2025-Budget.pdf,87
+2023,fund,General Fund,sources (Original),,69869102,69869102,0,2024-Adopted-Budget.pdf,39
+2023,fund,General Fund,sources (Final),,69869102,69869102,0,2024-Adopted-Budget.pdf,39
+2023,fund,General Fund,uses (Original),,71865430,71854731,10699,2024-Adopted-Budget.pdf,39
+2023,fund,General Fund,uses (Final),,71864731,71854731,10000,2024-Adopted-Budget.pdf,39
+2023,fund,General Fund,sources (Actual),,70088497,70116184,-27687,City-of-Lancaster-Adopted-2025-Budget.pdf,37
+2023,fund,General Fund,uses (Actual),,70021780,67445756,2576024,City-of-Lancaster-Adopted-2025-Budget.pdf,37

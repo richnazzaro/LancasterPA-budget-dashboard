@@ -39,6 +39,7 @@ figures:
     text: >-
       The city's own multi-year estimate for the years after the newest budget as required by Home Rule.
   - id: income
+    title: Income
     text: >-
       Money coming in from outside the City: taxes, fees and charges for services, fines, grants, state and federal
       payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site
@@ -52,3 +53,28 @@ figures:
       This site's own sum of the figures it covers, shown where the government prints no total for exactly what you
       are looking at (for example all funds together, or a group of departments). A total it does print is shown as
       printed, with a link to its page. Details are under {{totals_link}} in About the data.
+
+# The ways a capital project is paid for, in their own panel after the figure words (the capital page links each one
+# here by its anchor, `term-<id>`). Same shape as a figure word, with its heading printed as `title`.
+funding:
+  - id: bond
+    title: Bond
+    text: >-
+      Money the city borrows from investors, repaid with interest over decades, and spent on capital projects rather
+      than day-to-day costs. Councillors vote on each bond issue and on the list of projects it pays for, so a project
+      marked for a bond is not funded until that vote happens. Debt service — the yearly repayment — is a fixed cost in
+      the funds that carry it, which is why a large bond issue reduces what those funds can spend elsewhere.
+  - id: grant
+    title: Grant
+    text: >-
+      Money from another government or an agency for a named purpose, which does not have to be repaid but usually
+      carries conditions: a matching share the city must find, a deadline, and reporting. A grant the city has been
+      awarded is committed; one it may apply for is potential. One project can stack several grants, which is why the
+      plans print the committed grants as more than one column.
+  - id: pennvest
+    title: PENNVEST
+    text: >-
+      The Pennsylvania Infrastructure Investment Authority: a state lender that offers low-interest money — its
+      rates are set under a 1988 state law and can go as low as 1% — for drinking water, wastewater, stormwater
+      and non-point source pollution projects. An award must still be applied for and approved by its board,
+      takes time, and is repaid from the utility's own rates rather than from taxes.

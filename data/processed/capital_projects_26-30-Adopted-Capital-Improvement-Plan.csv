@@ -1,0 +1,721 @@
+plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,printed_total,funded,unfunded,source_doc,source_page
+2026,2026,General Fund,Parks,1,Buchanan Park Upper Restroom Restoration,Buchanan Park Upper Restroom Restoration,false,30000.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,1,Buchanan Park Upper Restroom Restoration,Buchanan Park Upper Restroom Restoration,false,120000.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,1,Buchanan Park Upper Restroom Restoration,Buchanan Park Upper Restroom Restoration,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,1,Buchanan Park Upper Restroom Restoration,Buchanan Park Upper Restroom Restoration,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,1,Buchanan Park Upper Restroom Restoration,Buchanan Park Upper Restroom Restoration,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,2,Conestoga Pines Connection,Conestoga Pines Connection,false,400000.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,2,Conestoga Pines Connection,Conestoga Pines Connection,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,2,Conestoga Pines Connection,Conestoga Pines Connection,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,2,Conestoga Pines Connection,Conestoga Pines Connection,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,2,Conestoga Pines Connection,Conestoga Pines Connection,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,3,Conestoga Pines Park Renovation,Conestoga Pines Park Renovation,false,50000.0,2300000.0,50000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,3,Conestoga Pines Park Renovation,Conestoga Pines Park Renovation,false,0.0,2300000.0,50000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,3,Conestoga Pines Park Renovation,Conestoga Pines Park Renovation,false,0.0,2300000.0,50000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,3,Conestoga Pines Park Renovation,Conestoga Pines Park Renovation,false,250000.0,2300000.0,50000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,3,Conestoga Pines Park Renovation,Conestoga Pines Park Renovation,false,2000000.0,2300000.0,50000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,4,Culliton Park ‐ Phase 2,Culliton Park ‐ Phase 2,false,0.0,1500000.0,0.0,1500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,4,Culliton Park ‐ Phase 2,Culliton Park ‐ Phase 2,false,0.0,1500000.0,0.0,1500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,4,Culliton Park ‐ Phase 2,Culliton Park ‐ Phase 2,false,0.0,1500000.0,0.0,1500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,4,Culliton Park ‐ Phase 2,Culliton Park ‐ Phase 2,false,500000.0,1500000.0,0.0,1500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,4,Culliton Park ‐ Phase 2,Culliton Park ‐ Phase 2,false,1000000.0,1500000.0,0.0,1500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,5,Duke Street Mall/Linear Park,Duke Street Mall/Linear Park,false,100000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,5,Duke Street Mall/Linear Park,Duke Street Mall/Linear Park,false,100000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,5,Duke Street Mall/Linear Park,Duke Street Mall/Linear Park,false,100000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,5,Duke Street Mall/Linear Park,Duke Street Mall/Linear Park,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,5,Duke Street Mall/Linear Park,Duke Street Mall/Linear Park,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,6,Implementation of Parks Master Plan,Implementation of Parks Master Plan,false,100000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,6,Implementation of Parks Master Plan,Implementation of Parks Master Plan,false,150000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,6,Implementation of Parks Master Plan,Implementation of Parks Master Plan,false,50000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,6,Implementation of Parks Master Plan,Implementation of Parks Master Plan,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,6,Implementation of Parks Master Plan,Implementation of Parks Master Plan,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,7,Joe Jackson Tot Lot /Ewell Gantz Renovations,Joe Jackson Tot Lot /Ewell Gantz Renovations,false,2000000.0,2000000.0,2000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,7,Joe Jackson Tot Lot /Ewell Gantz Renovations,Joe Jackson Tot Lot /Ewell Gantz Renovations,false,0.0,2000000.0,2000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,7,Joe Jackson Tot Lot /Ewell Gantz Renovations,Joe Jackson Tot Lot /Ewell Gantz Renovations,false,0.0,2000000.0,2000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,7,Joe Jackson Tot Lot /Ewell Gantz Renovations,Joe Jackson Tot Lot /Ewell Gantz Renovations,false,0.0,2000000.0,2000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,7,Joe Jackson Tot Lot /Ewell Gantz Renovations,Joe Jackson Tot Lot /Ewell Gantz Renovations,false,0.0,2000000.0,2000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,8,Municipal Pool,Municipal Pool,false,0.0,500000.0,50000.0,450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,8,Municipal Pool,Municipal Pool,false,50000.0,500000.0,50000.0,450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,8,Municipal Pool,Municipal Pool,false,0.0,500000.0,50000.0,450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,8,Municipal Pool,Municipal Pool,false,0.0,500000.0,50000.0,450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,8,Municipal Pool,Municipal Pool,false,450000.0,500000.0,50000.0,450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,9,Reservoir Park Renovations & Master Plan,Reservoir Park Renovations & Master Plan,false,250000.0,5250000.0,250000.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,9,Reservoir Park Renovations & Master Plan,Reservoir Park Renovations & Master Plan,false,2500000.0,5250000.0,250000.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,9,Reservoir Park Renovations & Master Plan,Reservoir Park Renovations & Master Plan,false,2500000.0,5250000.0,250000.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,9,Reservoir Park Renovations & Master Plan,Reservoir Park Renovations & Master Plan,false,0.0,5250000.0,250000.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,9,Reservoir Park Renovations & Master Plan,Reservoir Park Renovations & Master Plan,false,0.0,5250000.0,250000.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,10,Rodney Park Sr. Center Roof Replacement,Rodney Park Sr. Center Roof Replacement,false,25000.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,10,Rodney Park Sr. Center Roof Replacement,Rodney Park Sr. Center Roof Replacement,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,10,Rodney Park Sr. Center Roof Replacement,Rodney Park Sr. Center Roof Replacement,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,10,Rodney Park Sr. Center Roof Replacement,Rodney Park Sr. Center Roof Replacement,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,10,Rodney Park Sr. Center Roof Replacement,Rodney Park Sr. Center Roof Replacement,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Parks,11,South End Park Improvements,South End Park Improvements,false,2750000.0,2750000.0,2600000.0,150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Parks,11,South End Park Improvements,South End Park Improvements,false,0.0,2750000.0,2600000.0,150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Parks,11,South End Park Improvements,South End Park Improvements,false,0.0,2750000.0,2600000.0,150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Parks,11,South End Park Improvements,South End Park Improvements,false,0.0,2750000.0,2600000.0,150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Parks,11,South End Park Improvements,South End Park Improvements,false,0.0,2750000.0,2600000.0,150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,12,Capital Projects for outyears based on FCA,Capital Projects for outyears based on FCA,false,185000.0,2630000.0,380000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,12,Capital Projects for outyears based on FCA,Capital Projects for outyears based on FCA,false,195000.0,2630000.0,380000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,12,Capital Projects for outyears based on FCA,Capital Projects for outyears based on FCA,false,750000.0,2630000.0,380000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,12,Capital Projects for outyears based on FCA,Capital Projects for outyears based on FCA,false,750000.0,2630000.0,380000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,12,Capital Projects for outyears based on FCA,Capital Projects for outyears based on FCA,false,750000.0,2630000.0,380000.0,2250000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,13,City Hall Facade Cleaning and Sealing,City Hall Facade Cleaning and Sealing,false,50000.0,50000.0,50000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,13,City Hall Facade Cleaning and Sealing,City Hall Facade Cleaning and Sealing,false,0.0,50000.0,50000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,13,City Hall Facade Cleaning and Sealing,City Hall Facade Cleaning and Sealing,false,0.0,50000.0,50000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,13,City Hall Facade Cleaning and Sealing,City Hall Facade Cleaning and Sealing,false,0.0,50000.0,50000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,13,City Hall Facade Cleaning and Sealing,City Hall Facade Cleaning and Sealing,false,0.0,50000.0,50000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,14,City‐wide Telephone Platform Replacement,City‐wide Telephone Platform Replacement,false,61380.0,184140.0,184140.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,14,City‐wide Telephone Platform Replacement,City‐wide Telephone Platform Replacement,false,61380.0,184140.0,184140.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,14,City‐wide Telephone Platform Replacement,City‐wide Telephone Platform Replacement,false,61380.0,184140.0,184140.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,14,City‐wide Telephone Platform Replacement,City‐wide Telephone Platform Replacement,false,0.0,184140.0,184140.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,14,City‐wide Telephone Platform Replacement,City‐wide Telephone Platform Replacement,false,0.0,184140.0,184140.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,15,LPD Station Roof Replacement,LPD Station Roof Replacement,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,15,LPD Station Roof Replacement,LPD Station Roof Replacement,false,300000.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,15,LPD Station Roof Replacement,LPD Station Roof Replacement,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,15,LPD Station Roof Replacement,LPD Station Roof Replacement,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,15,LPD Station Roof Replacement,LPD Station Roof Replacement,false,0.0,300000.0,300000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,16,On‐Site Solar Generation,On‐Site Solar Generation,false,2500000.0,2500000.0,0.0,2500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,16,On‐Site Solar Generation,On‐Site Solar Generation,false,0.0,2500000.0,0.0,2500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,16,On‐Site Solar Generation,On‐Site Solar Generation,false,0.0,2500000.0,0.0,2500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,16,On‐Site Solar Generation,On‐Site Solar Generation,false,0.0,2500000.0,0.0,2500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,16,On‐Site Solar Generation,On‐Site Solar Generation,false,0.0,2500000.0,0.0,2500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,17,"Ops Center Expansion (archives, warehousing, eq. storage, etc)","Ops Center Expansion (archives, warehousing, eq. storage, etc)",false,3900000.0,6900000.0,6900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,17,"Ops Center Expansion (archives, warehousing, eq. storage, etc)","Ops Center Expansion (archives, warehousing, eq. storage, etc)",false,3000000.0,6900000.0,6900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,17,"Ops Center Expansion (archives, warehousing, eq. storage, etc)","Ops Center Expansion (archives, warehousing, eq. storage, etc)",false,0.0,6900000.0,6900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,17,"Ops Center Expansion (archives, warehousing, eq. storage, etc)","Ops Center Expansion (archives, warehousing, eq. storage, etc)",false,0.0,6900000.0,6900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,17,"Ops Center Expansion (archives, warehousing, eq. storage, etc)","Ops Center Expansion (archives, warehousing, eq. storage, etc)",false,0.0,6900000.0,6900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,18,Recycling Center Boiler Replacement,Recycling Center Boiler Replacement,false,15000.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,18,Recycling Center Boiler Replacement,Recycling Center Boiler Replacement,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,18,Recycling Center Boiler Replacement,Recycling Center Boiler Replacement,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,18,Recycling Center Boiler Replacement,Recycling Center Boiler Replacement,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,18,Recycling Center Boiler Replacement,Recycling Center Boiler Replacement,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,19,Salt Shed,Salt Shed,false,500000.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,19,Salt Shed,Salt Shed,false,1000000.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,19,Salt Shed,Salt Shed,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,19,Salt Shed,Salt Shed,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,19,Salt Shed,Salt Shed,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Public Works Admin,20,Welcome Center Renovation,Welcome Center Renovation,false,1500000.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Public Works Admin,20,Welcome Center Renovation,Welcome Center Renovation,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Public Works Admin,20,Welcome Center Renovation,Welcome Center Renovation,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Public Works Admin,20,Welcome Center Renovation,Welcome Center Renovation,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Public Works Admin,20,Welcome Center Renovation,Welcome Center Renovation,false,0.0,1500000.0,1500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,21,Ann/Juniata Streetscape,Ann/Juniata Streetscape,false,1900000.0,1900000.0,1900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,21,Ann/Juniata Streetscape,Ann/Juniata Streetscape,false,0.0,1900000.0,1900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,21,Ann/Juniata Streetscape,Ann/Juniata Streetscape,false,0.0,1900000.0,1900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,21,Ann/Juniata Streetscape,Ann/Juniata Streetscape,false,0.0,1900000.0,1900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,21,Ann/Juniata Streetscape,Ann/Juniata Streetscape,false,0.0,1900000.0,1900000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,22,Chesapeake and Broad Bike Facilities,Chesapeake and Broad Bike Facilities,false,1200000.0,3800000.0,3800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,22,Chesapeake and Broad Bike Facilities,Chesapeake and Broad Bike Facilities,false,2600000.0,3800000.0,3800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,22,Chesapeake and Broad Bike Facilities,Chesapeake and Broad Bike Facilities,false,0.0,3800000.0,3800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,22,Chesapeake and Broad Bike Facilities,Chesapeake and Broad Bike Facilities,false,0.0,3800000.0,3800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,22,Chesapeake and Broad Bike Facilities,Chesapeake and Broad Bike Facilities,false,0.0,3800000.0,3800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,23,Christian Street ‐ Phase 3,Christian Street ‐ Phase 3,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,23,Christian Street ‐ Phase 3,Christian Street ‐ Phase 3,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,23,Christian Street ‐ Phase 3,Christian Street ‐ Phase 3,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,23,Christian Street ‐ Phase 3,Christian Street ‐ Phase 3,false,150000.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,23,Christian Street ‐ Phase 3,Christian Street ‐ Phase 3,false,1550000.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,24,Church Street Improvements,Church Street Improvements,false,1500000.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,24,Church Street Improvements,Church Street Improvements,false,1500000.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,24,Church Street Improvements,Church Street Improvements,false,0.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,24,Church Street Improvements,Church Street Improvements,false,0.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,24,Church Street Improvements,Church Street Improvements,false,0.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,25,EB Connector ‐ Phase 2,EB Connector ‐ Phase 2,false,250000.0,930000.0,930000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,25,EB Connector ‐ Phase 2,EB Connector ‐ Phase 2,false,680000.0,930000.0,930000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,25,EB Connector ‐ Phase 2,EB Connector ‐ Phase 2,false,0.0,930000.0,930000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,25,EB Connector ‐ Phase 2,EB Connector ‐ Phase 2,false,0.0,930000.0,930000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,25,EB Connector ‐ Phase 2,EB Connector ‐ Phase 2,false,0.0,930000.0,930000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,26,Future Traffic Signal Upgrade Projects,Future Traffic Signal Upgrade Projects,false,923000.0,4723000.0,4723000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,26,Future Traffic Signal Upgrade Projects,Future Traffic Signal Upgrade Projects,false,1000000.0,4723000.0,4723000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,26,Future Traffic Signal Upgrade Projects,Future Traffic Signal Upgrade Projects,false,1000000.0,4723000.0,4723000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,26,Future Traffic Signal Upgrade Projects,Future Traffic Signal Upgrade Projects,false,1000000.0,4723000.0,4723000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,26,Future Traffic Signal Upgrade Projects,Future Traffic Signal Upgrade Projects,false,800000.0,4723000.0,4723000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,27,Implement Vision Zero Plan,Implement Vision Zero Plan,false,0.0,360000.0,360000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,27,Implement Vision Zero Plan,Implement Vision Zero Plan,false,150000.0,360000.0,360000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,27,Implement Vision Zero Plan,Implement Vision Zero Plan,false,210000.0,360000.0,360000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,27,Implement Vision Zero Plan,Implement Vision Zero Plan,false,0.0,360000.0,360000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,27,Implement Vision Zero Plan,Implement Vision Zero Plan,false,0.0,360000.0,360000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,28,Implementation of Active Transportation Plan,Implementation of Active Transportation Plan,false,200000.0,2800000.0,500000.0,2300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,28,Implementation of Active Transportation Plan,Implementation of Active Transportation Plan,false,300000.0,2800000.0,500000.0,2300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,28,Implementation of Active Transportation Plan,Implementation of Active Transportation Plan,false,0.0,2800000.0,500000.0,2300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,28,Implementation of Active Transportation Plan,Implementation of Active Transportation Plan,false,1150000.0,2800000.0,500000.0,2300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,28,Implementation of Active Transportation Plan,Implementation of Active Transportation Plan,false,1150000.0,2800000.0,500000.0,2300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,29,Longfellow/Tennyson Drive Traffic Calming,Longfellow/Tennyson Drive Traffic Calming,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,29,Longfellow/Tennyson Drive Traffic Calming,Longfellow/Tennyson Drive Traffic Calming,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,29,Longfellow/Tennyson Drive Traffic Calming,Longfellow/Tennyson Drive Traffic Calming,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,29,Longfellow/Tennyson Drive Traffic Calming,Longfellow/Tennyson Drive Traffic Calming,false,50000.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,29,Longfellow/Tennyson Drive Traffic Calming,Longfellow/Tennyson Drive Traffic Calming,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,30,NE Greenway Walkway,NE Greenway Walkway,false,250000.0,5400000.0,5357337.0,42663.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,30,NE Greenway Walkway,NE Greenway Walkway,false,1150000.0,5400000.0,5357337.0,42663.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,30,NE Greenway Walkway,NE Greenway Walkway,false,3000000.0,5400000.0,5357337.0,42663.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,30,NE Greenway Walkway,NE Greenway Walkway,false,1000000.0,5400000.0,5357337.0,42663.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,30,NE Greenway Walkway,NE Greenway Walkway,false,0.0,5400000.0,5357337.0,42663.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,31,Pearl Street,Pearl Street,false,50000.0,200000.0,200000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,31,Pearl Street,Pearl Street,false,150000.0,200000.0,200000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,31,Pearl Street,Pearl Street,false,0.0,200000.0,200000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,31,Pearl Street,Pearl Street,false,0.0,200000.0,200000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,31,Pearl Street,Pearl Street,false,0.0,200000.0,200000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,32,Pedestrian Signal Upgrades,Pedestrian Signal Upgrades,false,800000.0,800000.0,800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,32,Pedestrian Signal Upgrades,Pedestrian Signal Upgrades,false,0.0,800000.0,800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,32,Pedestrian Signal Upgrades,Pedestrian Signal Upgrades,false,0.0,800000.0,800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,32,Pedestrian Signal Upgrades,Pedestrian Signal Upgrades,false,0.0,800000.0,800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,32,Pedestrian Signal Upgrades,Pedestrian Signal Upgrades,false,0.0,800000.0,800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,33,Queen/Farnum RRFB,Queen/Farnum RRFB,false,280000.0,280000.0,280000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,33,Queen/Farnum RRFB,Queen/Farnum RRFB,false,0.0,280000.0,280000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,33,Queen/Farnum RRFB,Queen/Farnum RRFB,false,0.0,280000.0,280000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,33,Queen/Farnum RRFB,Queen/Farnum RRFB,false,0.0,280000.0,280000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,33,Queen/Farnum RRFB,Queen/Farnum RRFB,false,0.0,280000.0,280000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,34,"Race/Marietta replacement, Race/Buchanan removal","Race/Marietta replacement, Race/Buchanan removal",false,235000.0,235000.0,235000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,34,"Race/Marietta replacement, Race/Buchanan removal","Race/Marietta replacement, Race/Buchanan removal",false,0.0,235000.0,235000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,34,"Race/Marietta replacement, Race/Buchanan removal","Race/Marietta replacement, Race/Buchanan removal",false,0.0,235000.0,235000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,34,"Race/Marietta replacement, Race/Buchanan removal","Race/Marietta replacement, Race/Buchanan removal",false,0.0,235000.0,235000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,34,"Race/Marietta replacement, Race/Buchanan removal","Race/Marietta replacement, Race/Buchanan removal",false,0.0,235000.0,235000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,35,South Duke Street,South Duke Street,false,1565000.0,1565000.0,1565000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,35,South Duke Street,South Duke Street,false,0.0,1565000.0,1565000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,35,South Duke Street,South Duke Street,false,0.0,1565000.0,1565000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,35,South Duke Street,South Duke Street,false,0.0,1565000.0,1565000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,35,South Duke Street,South Duke Street,false,0.0,1565000.0,1565000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,36,SS4A Projects,SS4A Projects,false,3000000.0,15000000.0,15000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,36,SS4A Projects,SS4A Projects,false,4000000.0,15000000.0,15000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,36,SS4A Projects,SS4A Projects,false,4000000.0,15000000.0,15000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,36,SS4A Projects,SS4A Projects,false,4000000.0,15000000.0,15000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,36,SS4A Projects,SS4A Projects,false,0.0,15000000.0,15000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,37,Street Paving (2025‐2027)/ADA ramps,Street Paving (2025‐2027)/ADA ramps,false,750000.0,3750000.0,1050000.0,2700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,37,Street Paving (2025‐2027)/ADA ramps,Street Paving (2025‐2027)/ADA ramps,false,750000.0,3750000.0,1050000.0,2700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,37,Street Paving (2025‐2027)/ADA ramps,Street Paving (2025‐2027)/ADA ramps,false,750000.0,3750000.0,1050000.0,2700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,37,Street Paving (2025‐2027)/ADA ramps,Street Paving (2025‐2027)/ADA ramps,false,750000.0,3750000.0,1050000.0,2700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,37,Street Paving (2025‐2027)/ADA ramps,Street Paving (2025‐2027)/ADA ramps,false,750000.0,3750000.0,1050000.0,2700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,38,Traffic Signal Network Single Mode Fiber,Traffic Signal Network Single Mode Fiber,false,500000.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,38,Traffic Signal Network Single Mode Fiber,Traffic Signal Network Single Mode Fiber,false,500000.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,38,Traffic Signal Network Single Mode Fiber,Traffic Signal Network Single Mode Fiber,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,38,Traffic Signal Network Single Mode Fiber,Traffic Signal Network Single Mode Fiber,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,38,Traffic Signal Network Single Mode Fiber,Traffic Signal Network Single Mode Fiber,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,General Fund,Streets,39,Water Street Bike Boulevard ‐ North and South,Water Street Bike Boulevard ‐ North and South,false,3100000.0,6650000.0,6650000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,General Fund,Streets,39,Water Street Bike Boulevard ‐ North and South,Water Street Bike Boulevard ‐ North and South,false,3550000.0,6650000.0,6650000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,General Fund,Streets,39,Water Street Bike Boulevard ‐ North and South,Water Street Bike Boulevard ‐ North and South,false,0.0,6650000.0,6650000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,General Fund,Streets,39,Water Street Bike Boulevard ‐ North and South,Water Street Bike Boulevard ‐ North and South,false,0.0,6650000.0,6650000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,General Fund,Streets,39,Water Street Bike Boulevard ‐ North and South,Water Street Bike Boulevard ‐ North and South,false,0.0,6650000.0,6650000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,40,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$","Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",false,140000.0,1680000.0,1680000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,40,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$","Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",false,1540000.0,1680000.0,1680000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,40,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$","Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",false,0.0,1680000.0,1680000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,40,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$","Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",false,0.0,1680000.0,1680000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,40,"Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$","Chlorine Contact Tank Upgrades: Drives, Flyghts and Chains Replacement; Conc$",false,0.0,1680000.0,1680000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,41,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,false,500000.0,2500000.0,1756750.0,743250.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,41,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,false,500000.0,2500000.0,1756750.0,743250.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,41,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,false,500000.0,2500000.0,1756750.0,743250.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,41,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,false,500000.0,2500000.0,1756750.0,743250.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,41,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,Annual Escrow ‐ Special & Emergency Improvements (scheduled to be paid Sep$,false,500000.0,2500000.0,1756750.0,743250.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,42,AWWTP Site Paving,AWWTP Site Paving,false,100000.0,1273000.0,691778.0,581222.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,42,AWWTP Site Paving,AWWTP Site Paving,false,1173000.0,1273000.0,691778.0,581222.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,42,AWWTP Site Paving,AWWTP Site Paving,false,0.0,1273000.0,691778.0,581222.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,42,AWWTP Site Paving,AWWTP Site Paving,false,0.0,1273000.0,691778.0,581222.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,42,AWWTP Site Paving,AWWTP Site Paving,false,0.0,1273000.0,691778.0,581222.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,43,Broad Street Sewer Separation,Broad Street Sewer Separation,false,413073.0,2563073.0,413073.0,2150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,43,Broad Street Sewer Separation,Broad Street Sewer Separation,false,1500000.0,2563073.0,413073.0,2150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,43,Broad Street Sewer Separation,Broad Street Sewer Separation,false,650000.0,2563073.0,413073.0,2150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,43,Broad Street Sewer Separation,Broad Street Sewer Separation,false,0.0,2563073.0,413073.0,2150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,43,Broad Street Sewer Separation,Broad Street Sewer Separation,false,0.0,2563073.0,413073.0,2150000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,44,Chemical Feed System Study/Design,Chemical Feed System Study/Design,false,192000.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,44,Chemical Feed System Study/Design,Chemical Feed System Study/Design,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,44,Chemical Feed System Study/Design,Chemical Feed System Study/Design,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,44,Chemical Feed System Study/Design,Chemical Feed System Study/Design,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,44,Chemical Feed System Study/Design,Chemical Feed System Study/Design,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,45,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,","Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",false,3960000.0,3960000.0,1997820.0,1962180.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,45,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,","Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",false,0.0,3960000.0,1997820.0,1962180.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,45,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,","Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",false,0.0,3960000.0,1997820.0,1962180.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,45,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,","Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",false,0.0,3960000.0,1997820.0,1962180.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,45,"Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,","Chlorination Facilities Improvements ‐ Scrubber, Flyghts and Chains, Scrubber,",false,0.0,3960000.0,1997820.0,1962180.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,46,Chlorination System Crane,Chlorination System Crane,false,0.0,29000.0,15000.0,14000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,46,Chlorination System Crane,Chlorination System Crane,false,0.0,29000.0,15000.0,14000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,46,Chlorination System Crane,Chlorination System Crane,false,0.0,29000.0,15000.0,14000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,46,Chlorination System Crane,Chlorination System Crane,false,29000.0,29000.0,15000.0,14000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,46,Chlorination System Crane,Chlorination System Crane,false,0.0,29000.0,15000.0,14000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,47,Chlorination System Study,Chlorination System Study,false,192000.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,47,Chlorination System Study,Chlorination System Study,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,47,Chlorination System Study,Chlorination System Study,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,47,Chlorination System Study,Chlorination System Study,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,47,Chlorination System Study,Chlorination System Study,false,0.0,192000.0,192000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,48,Collections Facility/Space,Collections Facility/Space,false,270000.0,270000.0,270000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,48,Collections Facility/Space,Collections Facility/Space,false,0.0,270000.0,270000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,48,Collections Facility/Space,Collections Facility/Space,false,0.0,270000.0,270000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,48,Collections Facility/Space,Collections Facility/Space,false,0.0,270000.0,270000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,48,Collections Facility/Space,Collections Facility/Space,false,0.0,270000.0,270000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,49,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,false,1000000.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,49,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,false,1000000.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,49,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,false,1000000.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,49,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,false,0.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,49,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,Collections System Improvement ‐ placeholder in 30 year capital plan for next b$,false,0.0,3000000.0,3000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,50,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,false,1051000.0,7951000.0,7951000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,50,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,false,3450000.0,7951000.0,7951000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,50,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,false,3450000.0,7951000.0,7951000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,50,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,false,0.0,7951000.0,7951000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,50,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,Conestoga Gardens Interceptor Condition Assessment and Interceptor Rehabilit$,false,0.0,7951000.0,7951000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,51,Conestoga Gardens PS ‐ Instrumentation and Controls,Conestoga Gardens PS ‐ Instrumentation and Controls,false,0.0,106000.0,99000.0,7000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,51,Conestoga Gardens PS ‐ Instrumentation and Controls,Conestoga Gardens PS ‐ Instrumentation and Controls,false,0.0,106000.0,99000.0,7000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,51,Conestoga Gardens PS ‐ Instrumentation and Controls,Conestoga Gardens PS ‐ Instrumentation and Controls,false,0.0,106000.0,99000.0,7000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,51,Conestoga Gardens PS ‐ Instrumentation and Controls,Conestoga Gardens PS ‐ Instrumentation and Controls,false,106000.0,106000.0,99000.0,7000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,51,Conestoga Gardens PS ‐ Instrumentation and Controls,Conestoga Gardens PS ‐ Instrumentation and Controls,false,0.0,106000.0,99000.0,7000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,52,Conestoga Gardens PS Wet Well Coating Inspection,Conestoga Gardens PS Wet Well Coating Inspection,false,15000.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,52,Conestoga Gardens PS Wet Well Coating Inspection,Conestoga Gardens PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,52,Conestoga Gardens PS Wet Well Coating Inspection,Conestoga Gardens PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,52,Conestoga Gardens PS Wet Well Coating Inspection,Conestoga Gardens PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,52,Conestoga Gardens PS Wet Well Coating Inspection,Conestoga Gardens PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,53,Conestoga Gardens Pumping Station Wet Well Coatings,Conestoga Gardens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,53,Conestoga Gardens Pumping Station Wet Well Coatings,Conestoga Gardens Pumping Station Wet Well Coatings,false,25000.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,53,Conestoga Gardens Pumping Station Wet Well Coatings,Conestoga Gardens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,53,Conestoga Gardens Pumping Station Wet Well Coatings,Conestoga Gardens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,53,Conestoga Gardens Pumping Station Wet Well Coatings,Conestoga Gardens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,54,Dewatering Crane,Dewatering Crane,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,54,Dewatering Crane,Dewatering Crane,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,54,Dewatering Crane,Dewatering Crane,false,16000.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,54,Dewatering Crane,Dewatering Crane,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,54,Dewatering Crane,Dewatering Crane,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,55,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$","General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",false,2381000.0,2381000.0,1201214.0,1179786.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,55,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$","General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",false,0.0,2381000.0,1201214.0,1179786.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,55,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$","General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",false,0.0,2381000.0,1201214.0,1179786.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,55,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$","General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",false,0.0,2381000.0,1201214.0,1179786.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,55,"General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$","General Structural Rehab and Piping System Upgrades (A/O deck handrail, Nort$",false,0.0,2381000.0,1201214.0,1179786.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,56,"Grofftown PS Pump (replace 1 pump, other 2 replaced)","Grofftown PS Pump (replace 1 pump, other 2 replaced)",false,22000.0,22000.0,22000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,56,"Grofftown PS Pump (replace 1 pump, other 2 replaced)","Grofftown PS Pump (replace 1 pump, other 2 replaced)",false,0.0,22000.0,22000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,56,"Grofftown PS Pump (replace 1 pump, other 2 replaced)","Grofftown PS Pump (replace 1 pump, other 2 replaced)",false,0.0,22000.0,22000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,56,"Grofftown PS Pump (replace 1 pump, other 2 replaced)","Grofftown PS Pump (replace 1 pump, other 2 replaced)",false,0.0,22000.0,22000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,56,"Grofftown PS Pump (replace 1 pump, other 2 replaced)","Grofftown PS Pump (replace 1 pump, other 2 replaced)",false,0.0,22000.0,22000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,57,Lime Stabilization ‐ Biofilter Odor Control System,Lime Stabilization ‐ Biofilter Odor Control System,false,0.0,976000.0,492392.0,483608.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,57,Lime Stabilization ‐ Biofilter Odor Control System,Lime Stabilization ‐ Biofilter Odor Control System,false,0.0,976000.0,492392.0,483608.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,57,Lime Stabilization ‐ Biofilter Odor Control System,Lime Stabilization ‐ Biofilter Odor Control System,false,976000.0,976000.0,492392.0,483608.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,57,Lime Stabilization ‐ Biofilter Odor Control System,Lime Stabilization ‐ Biofilter Odor Control System,false,0.0,976000.0,492392.0,483608.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,57,Lime Stabilization ‐ Biofilter Odor Control System,Lime Stabilization ‐ Biofilter Odor Control System,false,0.0,976000.0,492392.0,483608.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,58,Lime Stabilization ‐ Odor Control Fans,Lime Stabilization ‐ Odor Control Fans,false,0.0,353000.0,178089.0,174911.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,58,Lime Stabilization ‐ Odor Control Fans,Lime Stabilization ‐ Odor Control Fans,false,0.0,353000.0,178089.0,174911.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,58,Lime Stabilization ‐ Odor Control Fans,Lime Stabilization ‐ Odor Control Fans,false,353000.0,353000.0,178089.0,174911.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,58,Lime Stabilization ‐ Odor Control Fans,Lime Stabilization ‐ Odor Control Fans,false,0.0,353000.0,178089.0,174911.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,58,Lime Stabilization ‐ Odor Control Fans,Lime Stabilization ‐ Odor Control Fans,false,0.0,353000.0,178089.0,174911.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,59,Lime Stabilization ‐ Odor control System Pumps,Lime Stabilization ‐ Odor control System Pumps,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,59,Lime Stabilization ‐ Odor control System Pumps,Lime Stabilization ‐ Odor control System Pumps,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,59,Lime Stabilization ‐ Odor control System Pumps,Lime Stabilization ‐ Odor control System Pumps,false,100000.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,59,Lime Stabilization ‐ Odor control System Pumps,Lime Stabilization ‐ Odor control System Pumps,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,59,Lime Stabilization ‐ Odor control System Pumps,Lime Stabilization ‐ Odor control System Pumps,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,60,Maintenance Bldg ‐ Hoist/Electric Trolley,Maintenance Bldg ‐ Hoist/Electric Trolley,false,0.0,68000.0,34306.0,33694.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,60,Maintenance Bldg ‐ Hoist/Electric Trolley,Maintenance Bldg ‐ Hoist/Electric Trolley,false,68000.0,68000.0,34306.0,33694.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,60,Maintenance Bldg ‐ Hoist/Electric Trolley,Maintenance Bldg ‐ Hoist/Electric Trolley,false,0.0,68000.0,34306.0,33694.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,60,Maintenance Bldg ‐ Hoist/Electric Trolley,Maintenance Bldg ‐ Hoist/Electric Trolley,false,0.0,68000.0,34306.0,33694.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,60,Maintenance Bldg ‐ Hoist/Electric Trolley,Maintenance Bldg ‐ Hoist/Electric Trolley,false,0.0,68000.0,34306.0,33694.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,61,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear","MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",false,2376000.0,2376000.0,1198692.0,1177308.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,61,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear","MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",false,0.0,2376000.0,1198692.0,1177308.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,61,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear","MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",false,0.0,2376000.0,1198692.0,1177308.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,61,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear","MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",false,0.0,2376000.0,1198692.0,1177308.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,61,"MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear","MCC Replacement B,K,A,G,F,SB,A1 and Control Building Switchgear",false,0.0,2376000.0,1198692.0,1177308.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,62,North A/O trains Stage D8 and G8 Mixers,North A/O trains Stage D8 and G8 Mixers,false,120000.0,120000.0,120000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,62,North A/O trains Stage D8 and G8 Mixers,North A/O trains Stage D8 and G8 Mixers,false,0.0,120000.0,120000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,62,North A/O trains Stage D8 and G8 Mixers,North A/O trains Stage D8 and G8 Mixers,false,0.0,120000.0,120000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,62,North A/O trains Stage D8 and G8 Mixers,North A/O trains Stage D8 and G8 Mixers,false,0.0,120000.0,120000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,62,North A/O trains Stage D8 and G8 Mixers,North A/O trains Stage D8 and G8 Mixers,false,0.0,120000.0,120000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,63,North Primary Clarifiers Rehabilitation,North Primary Clarifiers Rehabilitation,false,279000.0,3796000.0,2053326.0,1742674.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,63,North Primary Clarifiers Rehabilitation,North Primary Clarifiers Rehabilitation,false,1758500.0,3796000.0,2053326.0,1742674.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,63,North Primary Clarifiers Rehabilitation,North Primary Clarifiers Rehabilitation,false,1758500.0,3796000.0,2053326.0,1742674.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,63,North Primary Clarifiers Rehabilitation,North Primary Clarifiers Rehabilitation,false,0.0,3796000.0,2053326.0,1742674.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,63,North Primary Clarifiers Rehabilitation,North Primary Clarifiers Rehabilitation,false,0.0,3796000.0,2053326.0,1742674.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,64,North PS ‐ Instrumentation and Controls,North PS ‐ Instrumentation and Controls,false,0.0,87000.0,87000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,64,North PS ‐ Instrumentation and Controls,North PS ‐ Instrumentation and Controls,false,87000.0,87000.0,87000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,64,North PS ‐ Instrumentation and Controls,North PS ‐ Instrumentation and Controls,false,0.0,87000.0,87000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,64,North PS ‐ Instrumentation and Controls,North PS ‐ Instrumentation and Controls,false,0.0,87000.0,87000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,64,North PS ‐ Instrumentation and Controls,North PS ‐ Instrumentation and Controls,false,0.0,87000.0,87000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,65,North PS ‐ Wet Well Coating Inspection,North PS ‐ Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,65,North PS ‐ Wet Well Coating Inspection,North PS ‐ Wet Well Coating Inspection,false,15000.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,65,North PS ‐ Wet Well Coating Inspection,North PS ‐ Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,65,North PS ‐ Wet Well Coating Inspection,North PS ‐ Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,65,North PS ‐ Wet Well Coating Inspection,North PS ‐ Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,66,North PS Preminary Treatment Building‐ Instrumentation and Controls,North PS Preminary Treatment Building‐ Instrumentation and Controls,false,0.0,60000.0,60000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,66,North PS Preminary Treatment Building‐ Instrumentation and Controls,North PS Preminary Treatment Building‐ Instrumentation and Controls,false,60000.0,60000.0,60000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,66,North PS Preminary Treatment Building‐ Instrumentation and Controls,North PS Preminary Treatment Building‐ Instrumentation and Controls,false,0.0,60000.0,60000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,66,North PS Preminary Treatment Building‐ Instrumentation and Controls,North PS Preminary Treatment Building‐ Instrumentation and Controls,false,0.0,60000.0,60000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,66,North PS Preminary Treatment Building‐ Instrumentation and Controls,North PS Preminary Treatment Building‐ Instrumentation and Controls,false,0.0,60000.0,60000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,67,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation","North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",false,215000.0,2150000.0,2150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,67,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation","North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",false,1935000.0,2150000.0,2150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,67,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation","North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",false,0.0,2150000.0,2150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,67,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation","North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",false,0.0,2150000.0,2150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,67,"North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation","North Pumping Station, Clay Street CSO Outfall 005 Structural Rehabilitation",false,0.0,2150000.0,2150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,68,North Secondary Clarifier #6,North Secondary Clarifier #6,false,5884500.0,11769000.0,5931460.0,5837540.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,68,North Secondary Clarifier #6,North Secondary Clarifier #6,false,5884500.0,11769000.0,5931460.0,5837540.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,68,North Secondary Clarifier #6,North Secondary Clarifier #6,false,0.0,11769000.0,5931460.0,5837540.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,68,North Secondary Clarifier #6,North Secondary Clarifier #6,false,0.0,11769000.0,5931460.0,5837540.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,68,North Secondary Clarifier #6,North Secondary Clarifier #6,false,0.0,11769000.0,5931460.0,5837540.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,69,Oxygen Plant ‐ vaporization system,Oxygen Plant ‐ vaporization system,false,0.0,744000.0,375000.0,369000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,69,Oxygen Plant ‐ vaporization system,Oxygen Plant ‐ vaporization system,false,0.0,744000.0,375000.0,369000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,69,Oxygen Plant ‐ vaporization system,Oxygen Plant ‐ vaporization system,false,744000.0,744000.0,375000.0,369000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,69,Oxygen Plant ‐ vaporization system,Oxygen Plant ‐ vaporization system,false,0.0,744000.0,375000.0,369000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,69,Oxygen Plant ‐ vaporization system,Oxygen Plant ‐ vaporization system,false,0.0,744000.0,375000.0,369000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,70,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,false,0.0,761000.0,384000.0,377000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,70,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,false,0.0,761000.0,384000.0,377000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,70,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,false,0.0,761000.0,384000.0,377000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,70,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,false,761000.0,761000.0,384000.0,377000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,70,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back based on$,false,0.0,761000.0,384000.0,377000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,71,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement,false,54000.0,54000.0,54000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,71,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement,false,0.0,54000.0,54000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,71,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement,false,0.0,54000.0,54000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,71,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement,false,0.0,54000.0,54000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,71,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement,false,0.0,54000.0,54000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,72,Pole Barn/Storage Facility at plant,Pole Barn/Storage Facility at plant,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,72,Pole Barn/Storage Facility at plant,Pole Barn/Storage Facility at plant,false,100000.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,72,Pole Barn/Storage Facility at plant,Pole Barn/Storage Facility at plant,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,72,Pole Barn/Storage Facility at plant,Pole Barn/Storage Facility at plant,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,72,Pole Barn/Storage Facility at plant,Pole Barn/Storage Facility at plant,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,73,Primary Treatment North ‐ Grinder (1) on Sludge Line,Primary Treatment North ‐ Grinder (1) on Sludge Line,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,73,Primary Treatment North ‐ Grinder (1) on Sludge Line,Primary Treatment North ‐ Grinder (1) on Sludge Line,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,73,Primary Treatment North ‐ Grinder (1) on Sludge Line,Primary Treatment North ‐ Grinder (1) on Sludge Line,false,16000.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,73,Primary Treatment North ‐ Grinder (1) on Sludge Line,Primary Treatment North ‐ Grinder (1) on Sludge Line,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,73,Primary Treatment North ‐ Grinder (1) on Sludge Line,Primary Treatment North ‐ Grinder (1) on Sludge Line,false,0.0,16000.0,16000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,74,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,false,2080000.0,2080000.0,2080000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,74,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,false,0.0,2080000.0,2080000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,74,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,false,0.0,2080000.0,2080000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,74,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,false,0.0,2080000.0,2080000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,74,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,Rebuild Four Belt Filter Presses and Two Discharge Conveyors,false,0.0,2080000.0,2080000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,75,Replacement of Oxygen Plant Turbo‐ Expander,Replacement of Oxygen Plant Turbo‐ Expander,false,0.0,364000.0,364000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,75,Replacement of Oxygen Plant Turbo‐ Expander,Replacement of Oxygen Plant Turbo‐ Expander,false,5000.0,364000.0,364000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,75,Replacement of Oxygen Plant Turbo‐ Expander,Replacement of Oxygen Plant Turbo‐ Expander,false,359000.0,364000.0,364000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,75,Replacement of Oxygen Plant Turbo‐ Expander,Replacement of Oxygen Plant Turbo‐ Expander,false,0.0,364000.0,364000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,75,Replacement of Oxygen Plant Turbo‐ Expander,Replacement of Oxygen Plant Turbo‐ Expander,false,0.0,364000.0,364000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,76,SCADA Enhancements ‐ operator inspection sheets,SCADA Enhancements ‐ operator inspection sheets,false,100000.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,76,SCADA Enhancements ‐ operator inspection sheets,SCADA Enhancements ‐ operator inspection sheets,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,76,SCADA Enhancements ‐ operator inspection sheets,SCADA Enhancements ‐ operator inspection sheets,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,76,SCADA Enhancements ‐ operator inspection sheets,SCADA Enhancements ‐ operator inspection sheets,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,76,SCADA Enhancements ‐ operator inspection sheets,SCADA Enhancements ‐ operator inspection sheets,false,0.0,100000.0,50450.0,49550.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,77,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),Secondary Clarifiers ‐ South RAS Pumps (4 pumps),false,0.0,333000.0,168000.0,165000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,77,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),Secondary Clarifiers ‐ South RAS Pumps (4 pumps),false,0.0,333000.0,168000.0,165000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,77,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),Secondary Clarifiers ‐ South RAS Pumps (4 pumps),false,333000.0,333000.0,168000.0,165000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,77,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),Secondary Clarifiers ‐ South RAS Pumps (4 pumps),false,0.0,333000.0,168000.0,165000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,77,Secondary Clarifiers ‐ South RAS Pumps (4 pumps),Secondary Clarifiers ‐ South RAS Pumps (4 pumps),false,0.0,333000.0,168000.0,165000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,78,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.","Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",false,495500.0,26486500.0,13986500.0,12500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,78,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.","Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",false,495500.0,26486500.0,13986500.0,12500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,78,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.","Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",false,495500.0,26486500.0,13986500.0,12500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,78,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.","Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",false,0.0,26486500.0,13986500.0,12500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,78,"Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.","Solids Expansion: Anaerobic Digestion, BFP Feed Pumps, GBTs, etc.",false,25000000.0,26486500.0,13986500.0,12500000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,79,Solids Handling ‐ chemical systems (alum and polymer),Solids Handling ‐ chemical systems (alum and polymer),false,0.0,91000.0,91000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,79,Solids Handling ‐ chemical systems (alum and polymer),Solids Handling ‐ chemical systems (alum and polymer),false,91000.0,91000.0,91000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,79,Solids Handling ‐ chemical systems (alum and polymer),Solids Handling ‐ chemical systems (alum and polymer),false,0.0,91000.0,91000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,79,Solids Handling ‐ chemical systems (alum and polymer),Solids Handling ‐ chemical systems (alum and polymer),false,0.0,91000.0,91000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,79,Solids Handling ‐ chemical systems (alum and polymer),Solids Handling ‐ chemical systems (alum and polymer),false,0.0,91000.0,91000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,80,Solids Handling ‐ Dewatering Biofilter Media Replacement,Solids Handling ‐ Dewatering Biofilter Media Replacement,false,339000.0,339000.0,339000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,80,Solids Handling ‐ Dewatering Biofilter Media Replacement,Solids Handling ‐ Dewatering Biofilter Media Replacement,false,0.0,339000.0,339000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,80,Solids Handling ‐ Dewatering Biofilter Media Replacement,Solids Handling ‐ Dewatering Biofilter Media Replacement,false,0.0,339000.0,339000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,80,Solids Handling ‐ Dewatering Biofilter Media Replacement,Solids Handling ‐ Dewatering Biofilter Media Replacement,false,0.0,339000.0,339000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,80,Solids Handling ‐ Dewatering Biofilter Media Replacement,Solids Handling ‐ Dewatering Biofilter Media Replacement,false,0.0,339000.0,339000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,81,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,false,232000.0,232000.0,232000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,81,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,false,0.0,232000.0,232000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,81,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,false,0.0,232000.0,232000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,81,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,false,0.0,232000.0,232000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,81,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,Solids Handling ‐‐Hauled Waste Receiving Station Study/Design,false,0.0,232000.0,232000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,82,South A/O Trains‐ (5) Mixers,South A/O Trains‐ (5) Mixers,false,0.0,291001.0,146810.0,144191.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2027,Sewer Fund,,82,South A/O Trains‐ (5) Mixers,South A/O Trains‐ (5) Mixers,false,291001.0,291001.0,146810.0,144191.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2028,Sewer Fund,,82,South A/O Trains‐ (5) Mixers,South A/O Trains‐ (5) Mixers,false,0.0,291001.0,146810.0,144191.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2029,Sewer Fund,,82,South A/O Trains‐ (5) Mixers,South A/O Trains‐ (5) Mixers,false,0.0,291001.0,146810.0,144191.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2030,Sewer Fund,,82,South A/O Trains‐ (5) Mixers,South A/O Trains‐ (5) Mixers,false,0.0,291001.0,146810.0,144191.0,26-30-Adopted-Capital-Improvement-Plan.pdf,8
+2026,2026,Sewer Fund,,83,South Primary Clarifiers Rehabilitation,South Primary Clarifiers Rehabilitation,false,2644000.0,2644000.0,2644000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,83,South Primary Clarifiers Rehabilitation,South Primary Clarifiers Rehabilitation,false,0.0,2644000.0,2644000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,83,South Primary Clarifiers Rehabilitation,South Primary Clarifiers Rehabilitation,false,0.0,2644000.0,2644000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,83,South Primary Clarifiers Rehabilitation,South Primary Clarifiers Rehabilitation,false,0.0,2644000.0,2644000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,83,South Primary Clarifiers Rehabilitation,South Primary Clarifiers Rehabilitation,false,0.0,2644000.0,2644000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Sewer Fund,,84,South Screening Headworks Improvements,South Screening Headworks Improvements,false,3360000.0,3360000.0,1695120.0,1664880.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,84,South Screening Headworks Improvements,South Screening Headworks Improvements,false,0.0,3360000.0,1695120.0,1664880.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,84,South Screening Headworks Improvements,South Screening Headworks Improvements,false,0.0,3360000.0,1695120.0,1664880.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,84,South Screening Headworks Improvements,South Screening Headworks Improvements,false,0.0,3360000.0,1695120.0,1664880.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,84,South Screening Headworks Improvements,South Screening Headworks Improvements,false,0.0,3360000.0,1695120.0,1664880.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Sewer Fund,,85,South Train Diversion(Outfall 100) Chlorination Facilities,South Train Diversion(Outfall 100) Chlorination Facilities,false,149000.0,2090000.0,1275893.0,814107.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,85,South Train Diversion(Outfall 100) Chlorination Facilities,South Train Diversion(Outfall 100) Chlorination Facilities,false,1941000.0,2090000.0,1275893.0,814107.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,85,South Train Diversion(Outfall 100) Chlorination Facilities,South Train Diversion(Outfall 100) Chlorination Facilities,false,0.0,2090000.0,1275893.0,814107.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,85,South Train Diversion(Outfall 100) Chlorination Facilities,South Train Diversion(Outfall 100) Chlorination Facilities,false,0.0,2090000.0,1275893.0,814107.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,85,South Train Diversion(Outfall 100) Chlorination Facilities,South Train Diversion(Outfall 100) Chlorination Facilities,false,0.0,2090000.0,1275893.0,814107.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Sewer Fund,,86,Stevens Avenue PS Wet Well Coating Inspection,Stevens Avenue PS Wet Well Coating Inspection,false,15000.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,86,Stevens Avenue PS Wet Well Coating Inspection,Stevens Avenue PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,86,Stevens Avenue PS Wet Well Coating Inspection,Stevens Avenue PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,86,Stevens Avenue PS Wet Well Coating Inspection,Stevens Avenue PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,86,Stevens Avenue PS Wet Well Coating Inspection,Stevens Avenue PS Wet Well Coating Inspection,false,0.0,15000.0,15000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Sewer Fund,,87,Stevens Pumping Station Wet Well Coatings,Stevens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,87,Stevens Pumping Station Wet Well Coatings,Stevens Pumping Station Wet Well Coatings,false,25000.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,87,Stevens Pumping Station Wet Well Coatings,Stevens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,87,Stevens Pumping Station Wet Well Coatings,Stevens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,87,Stevens Pumping Station Wet Well Coatings,Stevens Pumping Station Wet Well Coatings,false,0.0,25000.0,25000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Sewer Fund,,88,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects,false,292000.0,6112000.0,292000.0,5820000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Sewer Fund,,88,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects,false,1460000.0,6112000.0,292000.0,5820000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Sewer Fund,,88,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects,false,0.0,6112000.0,292000.0,5820000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Sewer Fund,,88,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects,false,4360000.0,6112000.0,292000.0,5820000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Sewer Fund,,88,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects,false,0.0,6112000.0,292000.0,5820000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,89,ARI Projects,ARI Projects,false,0.0,1470000.0,0.0,1470000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,89,ARI Projects,ARI Projects,false,0.0,1470000.0,0.0,1470000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,89,ARI Projects,ARI Projects,false,90000.0,1470000.0,0.0,1470000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,89,ARI Projects,ARI Projects,false,210000.0,1470000.0,0.0,1470000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,89,ARI Projects,ARI Projects,false,1170000.0,1470000.0,0.0,1470000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,90,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure,false,50000.0,250000.0,50000.0,200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,90,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure,false,200000.0,250000.0,50000.0,200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,90,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure,false,0.0,250000.0,50000.0,200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,90,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure,false,0.0,250000.0,50000.0,200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,90,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure,false,0.0,250000.0,50000.0,200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,91,GI Corrective Action,GI Corrective Action,false,107500.0,612500.0,107500.0,505000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,91,GI Corrective Action,GI Corrective Action,false,115000.0,612500.0,107500.0,505000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,91,GI Corrective Action,GI Corrective Action,false,122500.0,612500.0,107500.0,505000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,91,GI Corrective Action,GI Corrective Action,false,130000.0,612500.0,107500.0,505000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,91,GI Corrective Action,GI Corrective Action,false,137500.0,612500.0,107500.0,505000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,92,MS4 Collection System Upgrades,MS4 Collection System Upgrades,false,283000.0,1415000.0,0.0,1415000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,92,MS4 Collection System Upgrades,MS4 Collection System Upgrades,false,283000.0,1415000.0,0.0,1415000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,92,MS4 Collection System Upgrades,MS4 Collection System Upgrades,false,283000.0,1415000.0,0.0,1415000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,92,MS4 Collection System Upgrades,MS4 Collection System Upgrades,false,283000.0,1415000.0,0.0,1415000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,92,MS4 Collection System Upgrades,MS4 Collection System Upgrades,false,283000.0,1415000.0,0.0,1415000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,93,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution,false,500000.0,500000.0,500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,93,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution,false,0.0,500000.0,500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,93,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution,false,0.0,500000.0,500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,93,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution,false,0.0,500000.0,500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,93,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution,false,0.0,500000.0,500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,94,Paving Plan GI Projects,Paving Plan GI Projects,false,275000.0,2824000.0,0.0,2824000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,94,Paving Plan GI Projects,Paving Plan GI Projects,false,1450000.0,2824000.0,0.0,2824000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,94,Paving Plan GI Projects,Paving Plan GI Projects,false,532000.0,2824000.0,0.0,2824000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,94,Paving Plan GI Projects,Paving Plan GI Projects,false,189000.0,2824000.0,0.0,2824000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,94,Paving Plan GI Projects,Paving Plan GI Projects,false,378000.0,2824000.0,0.0,2824000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,95,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit,false,391200.0,391200.0,391200.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,95,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit,false,0.0,391200.0,391200.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,95,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit,false,0.0,391200.0,391200.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,95,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit,false,0.0,391200.0,391200.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,95,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit,false,0.0,391200.0,391200.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,96,Reservoir Park GI,Reservoir Park GI,false,160292.0,561023.0,0.0,561023.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,96,Reservoir Park GI,Reservoir Park GI,false,400731.0,561023.0,0.0,561023.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,96,Reservoir Park GI,Reservoir Park GI,false,0.0,561023.0,0.0,561023.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,96,Reservoir Park GI,Reservoir Park GI,false,0.0,561023.0,0.0,561023.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,96,Reservoir Park GI,Reservoir Park GI,false,0.0,561023.0,0.0,561023.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,97,SS4A GI Projects,SS4A GI Projects,false,282000.0,2214482.0,0.0,2214482.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,97,SS4A GI Projects,SS4A GI Projects,false,409897.0,2214482.0,0.0,2214482.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,97,SS4A GI Projects,SS4A GI Projects,false,750000.0,2214482.0,0.0,2214482.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,97,SS4A GI Projects,SS4A GI Projects,false,772585.0,2214482.0,0.0,2214482.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,97,SS4A GI Projects,SS4A GI Projects,false,0.0,2214482.0,0.0,2214482.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,98,SW Costs for Capital Improvements,SW Costs for Capital Improvements,false,50000.0,1450000.0,0.0,1450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,98,SW Costs for Capital Improvements,SW Costs for Capital Improvements,false,350000.0,1450000.0,0.0,1450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,98,SW Costs for Capital Improvements,SW Costs for Capital Improvements,false,350000.0,1450000.0,0.0,1450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,98,SW Costs for Capital Improvements,SW Costs for Capital Improvements,false,350000.0,1450000.0,0.0,1450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,98,SW Costs for Capital Improvements,SW Costs for Capital Improvements,false,350000.0,1450000.0,0.0,1450000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Stormwater Management Fund,,99,Trees for People Implementation,Trees for People Implementation,false,850000.0,1950000.0,1950000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Stormwater Management Fund,,99,Trees for People Implementation,Trees for People Implementation,false,800000.0,1950000.0,1950000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Stormwater Management Fund,,99,Trees for People Implementation,Trees for People Implementation,false,300000.0,1950000.0,1950000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Stormwater Management Fund,,99,Trees for People Implementation,Trees for People Implementation,false,0.0,1950000.0,1950000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Stormwater Management Fund,,99,Trees for People Implementation,Trees for People Implementation,false,0.0,1950000.0,1950000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,100,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave","8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",false,700000.0,700000.0,700000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,100,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave","8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",false,0.0,700000.0,700000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,100,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave","8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",false,0.0,700000.0,700000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,100,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave","8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",false,0.0,700000.0,700000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,100,"8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave","8‐&10‐inch Replacement, N.George from E.Frederick to Landis Ave",false,0.0,700000.0,700000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,101,Cast iron pipe and materials for City crews,Cast iron pipe and materials for City crews,false,300000.0,1684000.0,684000.0,1000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,101,Cast iron pipe and materials for City crews,Cast iron pipe and materials for City crews,false,384000.0,1684000.0,684000.0,1000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,101,Cast iron pipe and materials for City crews,Cast iron pipe and materials for City crews,false,250000.0,1684000.0,684000.0,1000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,101,Cast iron pipe and materials for City crews,Cast iron pipe and materials for City crews,false,250000.0,1684000.0,684000.0,1000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,101,Cast iron pipe and materials for City crews,Cast iron pipe and materials for City crews,false,500000.0,1684000.0,684000.0,1000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,102,Conestoga Clearwell coating replacement,Conestoga Clearwell coating replacement,false,0.0,1592000.0,0.0,1592000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,102,Conestoga Clearwell coating replacement,Conestoga Clearwell coating replacement,false,0.0,1592000.0,0.0,1592000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,102,Conestoga Clearwell coating replacement,Conestoga Clearwell coating replacement,false,1592000.0,1592000.0,0.0,1592000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,102,Conestoga Clearwell coating replacement,Conestoga Clearwell coating replacement,false,0.0,1592000.0,0.0,1592000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,102,Conestoga Clearwell coating replacement,Conestoga Clearwell coating replacement,false,0.0,1592000.0,0.0,1592000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,103,Conestoga Low/High Service Pump Station Upgrade,Conestoga Low/High Service Pump Station Upgrade,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,103,Conestoga Low/High Service Pump Station Upgrade,Conestoga Low/High Service Pump Station Upgrade,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,103,Conestoga Low/High Service Pump Station Upgrade,Conestoga Low/High Service Pump Station Upgrade,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,103,Conestoga Low/High Service Pump Station Upgrade,Conestoga Low/High Service Pump Station Upgrade,false,150000.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,103,Conestoga Low/High Service Pump Station Upgrade,Conestoga Low/High Service Pump Station Upgrade,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,104,Conestoga Membrane Replacement,Conestoga Membrane Replacement,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,104,Conestoga Membrane Replacement,Conestoga Membrane Replacement,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,104,Conestoga Membrane Replacement,Conestoga Membrane Replacement,false,1700000.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,104,Conestoga Membrane Replacement,Conestoga Membrane Replacement,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,104,Conestoga Membrane Replacement,Conestoga Membrane Replacement,false,0.0,1700000.0,0.0,1700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,105,Conestoga Solids Handling,Conestoga Solids Handling,false,200000.0,2200000.0,200000.0,2000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,105,Conestoga Solids Handling,Conestoga Solids Handling,false,0.0,2200000.0,200000.0,2000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,105,Conestoga Solids Handling,Conestoga Solids Handling,false,2000000.0,2200000.0,200000.0,2000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,105,Conestoga Solids Handling,Conestoga Solids Handling,false,0.0,2200000.0,200000.0,2000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,105,Conestoga Solids Handling,Conestoga Solids Handling,false,0.0,2200000.0,200000.0,2000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,106,Conestoga WTP Install Sodium Permanganate System,Conestoga WTP Install Sodium Permanganate System,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,106,Conestoga WTP Install Sodium Permanganate System,Conestoga WTP Install Sodium Permanganate System,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,106,Conestoga WTP Install Sodium Permanganate System,Conestoga WTP Install Sodium Permanganate System,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,106,Conestoga WTP Install Sodium Permanganate System,Conestoga WTP Install Sodium Permanganate System,false,400000.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,106,Conestoga WTP Install Sodium Permanganate System,Conestoga WTP Install Sodium Permanganate System,false,0.0,400000.0,400000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,107,Conestoga WTP Strainers Replacement,Conestoga WTP Strainers Replacement,false,0.0,615000.0,0.0,615000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,107,Conestoga WTP Strainers Replacement,Conestoga WTP Strainers Replacement,false,0.0,615000.0,0.0,615000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,107,Conestoga WTP Strainers Replacement,Conestoga WTP Strainers Replacement,false,0.0,615000.0,0.0,615000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,107,Conestoga WTP Strainers Replacement,Conestoga WTP Strainers Replacement,false,0.0,615000.0,0.0,615000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,107,Conestoga WTP Strainers Replacement,Conestoga WTP Strainers Replacement,false,615000.0,615000.0,0.0,615000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,108,CWTP Low/High PS‐ replace Electrical Equipment,CWTP Low/High PS‐ replace Electrical Equipment,false,600000.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,108,CWTP Low/High PS‐ replace Electrical Equipment,CWTP Low/High PS‐ replace Electrical Equipment,false,400000.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,108,CWTP Low/High PS‐ replace Electrical Equipment,CWTP Low/High PS‐ replace Electrical Equipment,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,108,CWTP Low/High PS‐ replace Electrical Equipment,CWTP Low/High PS‐ replace Electrical Equipment,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,108,CWTP Low/High PS‐ replace Electrical Equipment,CWTP Low/High PS‐ replace Electrical Equipment,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,109,"CWTP Rapid Mix, Equalization Tank Rehabilitation","CWTP Rapid Mix, Equalization Tank Rehabilitation",false,0.0,2200000.0,0.0,2200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,109,"CWTP Rapid Mix, Equalization Tank Rehabilitation","CWTP Rapid Mix, Equalization Tank Rehabilitation",false,0.0,2200000.0,0.0,2200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,109,"CWTP Rapid Mix, Equalization Tank Rehabilitation","CWTP Rapid Mix, Equalization Tank Rehabilitation",false,200000.0,2200000.0,0.0,2200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,109,"CWTP Rapid Mix, Equalization Tank Rehabilitation","CWTP Rapid Mix, Equalization Tank Rehabilitation",false,2000000.0,2200000.0,0.0,2200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,109,"CWTP Rapid Mix, Equalization Tank Rehabilitation","CWTP Rapid Mix, Equalization Tank Rehabilitation",false,0.0,2200000.0,0.0,2200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,110,East Lampeter Line Relocation,East Lampeter Line Relocation,false,100000.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,110,East Lampeter Line Relocation,East Lampeter Line Relocation,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,110,East Lampeter Line Relocation,East Lampeter Line Relocation,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,110,East Lampeter Line Relocation,East Lampeter Line Relocation,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,110,East Lampeter Line Relocation,East Lampeter Line Relocation,false,0.0,100000.0,100000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,111,Emergency Generator at Northwest PS,Emergency Generator at Northwest PS,false,0.0,925000.0,0.0,925000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,111,Emergency Generator at Northwest PS,Emergency Generator at Northwest PS,false,0.0,925000.0,0.0,925000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,111,Emergency Generator at Northwest PS,Emergency Generator at Northwest PS,false,125000.0,925000.0,0.0,925000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,111,Emergency Generator at Northwest PS,Emergency Generator at Northwest PS,false,400000.0,925000.0,0.0,925000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,111,Emergency Generator at Northwest PS,Emergency Generator at Northwest PS,false,400000.0,925000.0,0.0,925000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,112,Lafayette Tank Water Quality Improvements,Lafayette Tank Water Quality Improvements,false,2500000.0,2500000.0,2500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,112,Lafayette Tank Water Quality Improvements,Lafayette Tank Water Quality Improvements,false,0.0,2500000.0,2500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,112,Lafayette Tank Water Quality Improvements,Lafayette Tank Water Quality Improvements,false,0.0,2500000.0,2500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,112,Lafayette Tank Water Quality Improvements,Lafayette Tank Water Quality Improvements,false,0.0,2500000.0,2500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,112,Lafayette Tank Water Quality Improvements,Lafayette Tank Water Quality Improvements,false,0.0,2500000.0,2500000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,113,"Lead Service Line Customer Reimbursements since July 22, 2022","Lead Service Line Customer Reimbursements since July 22, 2022",false,350000.0,1000000.0,700000.0,300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,113,"Lead Service Line Customer Reimbursements since July 22, 2022","Lead Service Line Customer Reimbursements since July 22, 2022",false,350000.0,1000000.0,700000.0,300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,113,"Lead Service Line Customer Reimbursements since July 22, 2022","Lead Service Line Customer Reimbursements since July 22, 2022",false,100000.0,1000000.0,700000.0,300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,113,"Lead Service Line Customer Reimbursements since July 22, 2022","Lead Service Line Customer Reimbursements since July 22, 2022",false,100000.0,1000000.0,700000.0,300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,113,"Lead Service Line Customer Reimbursements since July 22, 2022","Lead Service Line Customer Reimbursements since July 22, 2022",false,100000.0,1000000.0,700000.0,300000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,114,Lead Service Line Inventory Costs on the City side,Lead Service Line Inventory Costs on the City side,false,0.0,8000000.0,0.0,8000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,114,Lead Service Line Inventory Costs on the City side,Lead Service Line Inventory Costs on the City side,false,0.0,8000000.0,0.0,8000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,114,Lead Service Line Inventory Costs on the City side,Lead Service Line Inventory Costs on the City side,false,4000000.0,8000000.0,0.0,8000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,114,Lead Service Line Inventory Costs on the City side,Lead Service Line Inventory Costs on the City side,false,0.0,8000000.0,0.0,8000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,114,Lead Service Line Inventory Costs on the City side,Lead Service Line Inventory Costs on the City side,false,4000000.0,8000000.0,0.0,8000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,115,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,false,1000000.0,5000000.0,0.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,115,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,false,1000000.0,5000000.0,0.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,115,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,false,1000000.0,5000000.0,0.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,115,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,false,1000000.0,5000000.0,0.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,115,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,Lead Service Line Replacement under the Improved Lead and Copper rule. ‐ ass$,false,1000000.0,5000000.0,0.0,5000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,116,Metering for leak detection,Metering for leak detection,false,461130.0,461130.0,461130.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,116,Metering for leak detection,Metering for leak detection,false,0.0,461130.0,461130.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,116,Metering for leak detection,Metering for leak detection,false,0.0,461130.0,461130.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,116,Metering for leak detection,Metering for leak detection,false,0.0,461130.0,461130.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,116,Metering for leak detection,Metering for leak detection,false,0.0,461130.0,461130.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,117,Millersville Borough Water Line Replacement,Millersville Borough Water Line Replacement,false,555000.0,555000.0,555000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,117,Millersville Borough Water Line Replacement,Millersville Borough Water Line Replacement,false,0.0,555000.0,555000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,117,Millersville Borough Water Line Replacement,Millersville Borough Water Line Replacement,false,0.0,555000.0,555000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,117,Millersville Borough Water Line Replacement,Millersville Borough Water Line Replacement,false,0.0,555000.0,555000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,117,Millersville Borough Water Line Replacement,Millersville Borough Water Line Replacement,false,0.0,555000.0,555000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,118,Neffsville Tank Repaint and Install Mixing System,Neffsville Tank Repaint and Install Mixing System,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,118,Neffsville Tank Repaint and Install Mixing System,Neffsville Tank Repaint and Install Mixing System,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,118,Neffsville Tank Repaint and Install Mixing System,Neffsville Tank Repaint and Install Mixing System,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,118,Neffsville Tank Repaint and Install Mixing System,Neffsville Tank Repaint and Install Mixing System,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,118,Neffsville Tank Repaint and Install Mixing System,Neffsville Tank Repaint and Install Mixing System,false,50000.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,119,Oyster Point Reservoir Clean out and perform structural inspection,Oyster Point Reservoir Clean out and perform structural inspection,false,1000000.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,119,Oyster Point Reservoir Clean out and perform structural inspection,Oyster Point Reservoir Clean out and perform structural inspection,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,119,Oyster Point Reservoir Clean out and perform structural inspection,Oyster Point Reservoir Clean out and perform structural inspection,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,119,Oyster Point Reservoir Clean out and perform structural inspection,Oyster Point Reservoir Clean out and perform structural inspection,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,119,Oyster Point Reservoir Clean out and perform structural inspection,Oyster Point Reservoir Clean out and perform structural inspection,false,0.0,1000000.0,1000000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,120,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,120,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,120,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,120,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,120,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,Oyster Point Reservoir Structural Repairs ‐ Placeholder ‐ will be informed by ins$,false,50000.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,121,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,false,1800000.0,1800000.0,1800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,121,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,false,0.0,1800000.0,1800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,121,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,false,0.0,1800000.0,1800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,121,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,false,0.0,1800000.0,1800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,121,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,PFAS Compliance at Conestoga Water Treatment Plant ‐ Design Phase,false,0.0,1800000.0,1800000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,122,Phase 2 Construction of the Susquehanna Transmission Main.,Phase 2 Construction of the Susquehanna Transmission Main.,false,33000000.0,40000000.0,3800000.0,36200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,122,Phase 2 Construction of the Susquehanna Transmission Main.,Phase 2 Construction of the Susquehanna Transmission Main.,false,7000000.0,40000000.0,3800000.0,36200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,122,Phase 2 Construction of the Susquehanna Transmission Main.,Phase 2 Construction of the Susquehanna Transmission Main.,false,0.0,40000000.0,3800000.0,36200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,122,Phase 2 Construction of the Susquehanna Transmission Main.,Phase 2 Construction of the Susquehanna Transmission Main.,false,0.0,40000000.0,3800000.0,36200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,122,Phase 2 Construction of the Susquehanna Transmission Main.,Phase 2 Construction of the Susquehanna Transmission Main.,false,0.0,40000000.0,3800000.0,36200000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,123,Phase 3 Construction of the Susquehanna Transmission Main.,Phase 3 Construction of the Susquehanna Transmission Main.,false,0.0,11700000.0,0.0,11700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,123,Phase 3 Construction of the Susquehanna Transmission Main.,Phase 3 Construction of the Susquehanna Transmission Main.,false,6700000.0,11700000.0,0.0,11700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,123,Phase 3 Construction of the Susquehanna Transmission Main.,Phase 3 Construction of the Susquehanna Transmission Main.,false,5000000.0,11700000.0,0.0,11700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,123,Phase 3 Construction of the Susquehanna Transmission Main.,Phase 3 Construction of the Susquehanna Transmission Main.,false,0.0,11700000.0,0.0,11700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,123,Phase 3 Construction of the Susquehanna Transmission Main.,Phase 3 Construction of the Susquehanna Transmission Main.,false,0.0,11700000.0,0.0,11700000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,124,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance,false,0.0,2389000.0,0.0,2389000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,124,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance,false,0.0,2389000.0,0.0,2389000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,124,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance,false,773000.0,2389000.0,0.0,2389000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,124,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance,false,796000.0,2389000.0,0.0,2389000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,124,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance,false,820000.0,2389000.0,0.0,2389000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,125,Pole Barn for Conestoga WTP,Pole Barn for Conestoga WTP,false,0.0,100000.0,0.0,100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,125,Pole Barn for Conestoga WTP,Pole Barn for Conestoga WTP,false,0.0,100000.0,0.0,100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,125,Pole Barn for Conestoga WTP,Pole Barn for Conestoga WTP,false,100000.0,100000.0,0.0,100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,125,Pole Barn for Conestoga WTP,Pole Barn for Conestoga WTP,false,0.0,100000.0,0.0,100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,125,Pole Barn for Conestoga WTP,Pole Barn for Conestoga WTP,false,0.0,100000.0,0.0,100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,126,Replace Water Meters (escalates 3% per year),Replace Water Meters (escalates 3% per year),false,150000.0,850000.0,850000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,126,Replace Water Meters (escalates 3% per year),Replace Water Meters (escalates 3% per year),false,160000.0,850000.0,850000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,126,Replace Water Meters (escalates 3% per year),Replace Water Meters (escalates 3% per year),false,170000.0,850000.0,850000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,126,Replace Water Meters (escalates 3% per year),Replace Water Meters (escalates 3% per year),false,180000.0,850000.0,850000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,126,Replace Water Meters (escalates 3% per year),Replace Water Meters (escalates 3% per year),false,190000.0,850000.0,850000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,127,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City),false,701365.0,1801365.0,701365.0,1100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,127,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City),false,0.0,1801365.0,701365.0,1100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,127,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City),false,0.0,1801365.0,701365.0,1100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,127,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City),false,100000.0,1801365.0,701365.0,1100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,127,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City),false,1000000.0,1801365.0,701365.0,1100000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,128,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,false,150000.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,128,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,128,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,128,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,128,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,Replacement of Large Cast Iron Mains (outside City) (16 inch transmission main$,false,0.0,150000.0,150000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,129,Security Cameras,Security Cameras,false,157490.0,157490.0,157490.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,129,Security Cameras,Security Cameras,false,0.0,157490.0,157490.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,129,Security Cameras,Security Cameras,false,0.0,157490.0,157490.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,129,Security Cameras,Security Cameras,false,0.0,157490.0,157490.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,129,Security Cameras,Security Cameras,false,0.0,157490.0,157490.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,130,South Pump Station,South Pump Station,false,0.0,5464000.0,0.0,5464000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,130,South Pump Station,South Pump Station,false,0.0,5464000.0,0.0,5464000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,130,South Pump Station,South Pump Station,false,2732000.0,5464000.0,0.0,5464000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,130,South Pump Station,South Pump Station,false,2732000.0,5464000.0,0.0,5464000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,130,South Pump Station,South Pump Station,false,0.0,5464000.0,0.0,5464000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,131,Susquehanna Intake Design,Susquehanna Intake Design,false,300000.0,350000.0,350000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,131,Susquehanna Intake Design,Susquehanna Intake Design,false,50000.0,350000.0,350000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,131,Susquehanna Intake Design,Susquehanna Intake Design,false,0.0,350000.0,350000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,131,Susquehanna Intake Design,Susquehanna Intake Design,false,0.0,350000.0,350000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,131,Susquehanna Intake Design,Susquehanna Intake Design,false,0.0,350000.0,350000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,132,"Susquehanna Low Service Intake, Grit System, and Traveling Screens","Susquehanna Low Service Intake, Grit System, and Traveling Screens",false,0.0,3887733.0,0.0,3887733.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,132,"Susquehanna Low Service Intake, Grit System, and Traveling Screens","Susquehanna Low Service Intake, Grit System, and Traveling Screens",false,0.0,3887733.0,0.0,3887733.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,132,"Susquehanna Low Service Intake, Grit System, and Traveling Screens","Susquehanna Low Service Intake, Grit System, and Traveling Screens",false,0.0,3887733.0,0.0,3887733.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,132,"Susquehanna Low Service Intake, Grit System, and Traveling Screens","Susquehanna Low Service Intake, Grit System, and Traveling Screens",false,0.0,3887733.0,0.0,3887733.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,132,"Susquehanna Low Service Intake, Grit System, and Traveling Screens","Susquehanna Low Service Intake, Grit System, and Traveling Screens",false,3887733.0,3887733.0,0.0,3887733.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,133,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,false,0.0,25000.0,0.0,25000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,133,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,false,0.0,25000.0,0.0,25000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,133,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,false,0.0,25000.0,0.0,25000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,133,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,false,0.0,25000.0,0.0,25000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,133,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,Susquehanna Low Service PS Building Upgrades ‐ HVAC and Electrical Systems,false,25000.0,25000.0,0.0,25000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,134,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,false,0.0,75000.0,0.0,75000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,134,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,false,0.0,75000.0,0.0,75000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,134,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,false,0.0,75000.0,0.0,75000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,134,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,false,75000.0,75000.0,0.0,75000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,134,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,Susquehanna WTP 1950s Abandoned Filter/Admin Building ‐ Demolition,false,0.0,75000.0,0.0,75000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,135,Susquehanna WTP Clearwell Relining,Susquehanna WTP Clearwell Relining,false,0.0,1045000.0,0.0,1045000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,135,Susquehanna WTP Clearwell Relining,Susquehanna WTP Clearwell Relining,false,0.0,1045000.0,0.0,1045000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,135,Susquehanna WTP Clearwell Relining,Susquehanna WTP Clearwell Relining,false,95000.0,1045000.0,0.0,1045000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,135,Susquehanna WTP Clearwell Relining,Susquehanna WTP Clearwell Relining,false,950000.0,1045000.0,0.0,1045000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,135,Susquehanna WTP Clearwell Relining,Susquehanna WTP Clearwell Relining,false,0.0,1045000.0,0.0,1045000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,136,Susquehanna WTP Install Sodium Permanganate System,Susquehanna WTP Install Sodium Permanganate System,false,0.0,85000.0,0.0,85000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,136,Susquehanna WTP Install Sodium Permanganate System,Susquehanna WTP Install Sodium Permanganate System,false,0.0,85000.0,0.0,85000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,136,Susquehanna WTP Install Sodium Permanganate System,Susquehanna WTP Install Sodium Permanganate System,false,0.0,85000.0,0.0,85000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,136,Susquehanna WTP Install Sodium Permanganate System,Susquehanna WTP Install Sodium Permanganate System,false,85000.0,85000.0,0.0,85000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,136,Susquehanna WTP Install Sodium Permanganate System,Susquehanna WTP Install Sodium Permanganate System,false,0.0,85000.0,0.0,85000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,137,Susquehanna WTP Sludge Drying Beds Rehabilitation,Susquehanna WTP Sludge Drying Beds Rehabilitation,false,149000.0,149000.0,149000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,137,Susquehanna WTP Sludge Drying Beds Rehabilitation,Susquehanna WTP Sludge Drying Beds Rehabilitation,false,0.0,149000.0,149000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,137,Susquehanna WTP Sludge Drying Beds Rehabilitation,Susquehanna WTP Sludge Drying Beds Rehabilitation,false,0.0,149000.0,149000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,137,Susquehanna WTP Sludge Drying Beds Rehabilitation,Susquehanna WTP Sludge Drying Beds Rehabilitation,false,0.0,149000.0,149000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,137,Susquehanna WTP Sludge Drying Beds Rehabilitation,Susquehanna WTP Sludge Drying Beds Rehabilitation,false,0.0,149000.0,149000.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,138,SWTP Centrifuge Bldg ‐ replace 4 heaters,SWTP Centrifuge Bldg ‐ replace 4 heaters,false,0.0,40000.0,0.0,40000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,138,SWTP Centrifuge Bldg ‐ replace 4 heaters,SWTP Centrifuge Bldg ‐ replace 4 heaters,false,0.0,40000.0,0.0,40000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,138,SWTP Centrifuge Bldg ‐ replace 4 heaters,SWTP Centrifuge Bldg ‐ replace 4 heaters,false,40000.0,40000.0,0.0,40000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,138,SWTP Centrifuge Bldg ‐ replace 4 heaters,SWTP Centrifuge Bldg ‐ replace 4 heaters,false,0.0,40000.0,0.0,40000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,138,SWTP Centrifuge Bldg ‐ replace 4 heaters,SWTP Centrifuge Bldg ‐ replace 4 heaters,false,0.0,40000.0,0.0,40000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,139,SWTP High Service Pumps VFD Replacement,SWTP High Service Pumps VFD Replacement,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,139,SWTP High Service Pumps VFD Replacement,SWTP High Service Pumps VFD Replacement,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,139,SWTP High Service Pumps VFD Replacement,SWTP High Service Pumps VFD Replacement,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,139,SWTP High Service Pumps VFD Replacement,SWTP High Service Pumps VFD Replacement,false,0.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,139,SWTP High Service Pumps VFD Replacement,SWTP High Service Pumps VFD Replacement,false,50000.0,50000.0,0.0,50000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,140,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,false,0.0,205000.0,0.0,205000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,140,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,false,0.0,205000.0,0.0,205000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,140,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,false,25000.0,205000.0,0.0,205000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,140,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,false,180000.0,205000.0,0.0,205000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,140,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,SWTP Solids Handling Improvements ‐ Automatic dumpstervayer,false,0.0,205000.0,0.0,205000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,141,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)","Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",false,0.0,3000000.0,0.0,3000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,141,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)","Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",false,0.0,3000000.0,0.0,3000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,141,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)","Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",false,1000000.0,3000000.0,0.0,3000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,141,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)","Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",false,1000000.0,3000000.0,0.0,3000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,141,"Transite Pipe Replacement, multi‐ year plan (ref LTIIP)","Transite Pipe Replacement, multi‐ year plan (ref LTIIP)",false,1000000.0,3000000.0,0.0,3000000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,142,Vactors for Transmission and Distribution,Vactors for Transmission and Distribution,false,750000.0,1550000.0,750000.0,800000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,142,Vactors for Transmission and Distribution,Vactors for Transmission and Distribution,false,0.0,1550000.0,750000.0,800000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,142,Vactors for Transmission and Distribution,Vactors for Transmission and Distribution,false,800000.0,1550000.0,750000.0,800000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,142,Vactors for Transmission and Distribution,Vactors for Transmission and Distribution,false,0.0,1550000.0,750000.0,800000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,142,Vactors for Transmission and Distribution,Vactors for Transmission and Distribution,false,0.0,1550000.0,750000.0,800000.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,143,Valve Replacement (escalator of 3%),Valve Replacement (escalator of 3%),false,213000.0,890000.0,776650.0,113350.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,143,Valve Replacement (escalator of 3%),Valve Replacement (escalator of 3%),false,219000.0,890000.0,776650.0,113350.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,143,Valve Replacement (escalator of 3%),Valve Replacement (escalator of 3%),false,226000.0,890000.0,776650.0,113350.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,143,Valve Replacement (escalator of 3%),Valve Replacement (escalator of 3%),false,232000.0,890000.0,776650.0,113350.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,143,Valve Replacement (escalator of 3%),Valve Replacement (escalator of 3%),false,0.0,890000.0,776650.0,113350.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2026,Water Fund,,144,Water Street Pipe Replacement,Water Street Pipe Replacement,false,400000.0,718500.0,718500.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2027,Water Fund,,144,Water Street Pipe Replacement,Water Street Pipe Replacement,false,318500.0,718500.0,718500.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2028,Water Fund,,144,Water Street Pipe Replacement,Water Street Pipe Replacement,false,0.0,718500.0,718500.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2029,Water Fund,,144,Water Street Pipe Replacement,Water Street Pipe Replacement,false,0.0,718500.0,718500.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9
+2026,2030,Water Fund,,144,Water Street Pipe Replacement,Water Street Pipe Replacement,false,0.0,718500.0,718500.0,0.0,26-30-Adopted-Capital-Improvement-Plan.pdf,9

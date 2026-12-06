@@ -300,6 +300,33 @@
           "default": "group",
           "description": "How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use.",
           "examples": ["source"]
+        },
+        "audited": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schedule_label", "balance_label", "note"],
+          "description": "The words the audited section uses: its two labels (the auditor's opinion covers the basic statements, not the budgetary schedule) and the note shown under it.",
+          "properties": {
+            "schedule_label": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information).",
+              "examples": ["Audit report"]
+            },
+            "balance_label": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers).",
+              "examples": ["Audited"]
+            },
+            "note": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1},
+              "description": "Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none.",
+              "examples": [["These figures come from the government's annual financial statements."]]
+            }
+          }
         }
       }
     },
@@ -307,7 +334,7 @@
       "type": "object",
       "additionalProperties": false,
       "description": "Optional pages and sections. Each is auto, on or off.",
-      "required": ["reserve", "staffing", "actuals", "projections", "tax_limit", "tax_estimate", "budget_calendar", "context_facts", "unit_descriptions", "income_sources"],
+      "required": ["reserve", "staffing", "actuals", "audited", "projections", "tax_limit", "tax_estimate", "budget_calendar", "context_facts", "unit_descriptions", "income_sources"],
       "properties": {
         "changes_any_pair": {
           "type": "string",
@@ -330,13 +357,15 @@
         "reserve": {"$ref": "#/$defs/feature_mode", "description": "The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off.", "examples": ["auto"]},
         "staffing": {"$ref": "#/$defs/feature_mode", "description": "Staff sections: budgeted positions from the books' staffing schedules. auto, on or off.", "examples": ["auto"]},
         "actuals": {"$ref": "#/$defs/feature_mode", "description": "Audited actual figures from annual financial reports, shown beside the budget. auto, on or off.", "examples": ["off"]},
+        "audited": {"$ref": "#/$defs/feature_mode", "description": "Figures from the annual audit report beside the budget books' Actual, and the audited fund balance. auto, on or off.", "examples": ["auto"]},
         "projections": {"$ref": "#/$defs/feature_mode", "description": "Projection years after the newest budget, from a projections book. auto, on or off.", "examples": ["auto"]},
         "tax_limit": {"$ref": "#/$defs/feature_mode", "description": "A legal tax-revenue limit test (content/rules/tax_limit.yaml). auto, on or off.", "examples": ["auto"]},
         "tax_estimate": {"$ref": "#/$defs/feature_mode", "description": "This government's rates on the property-tax estimate page. auto, on or off.", "examples": ["auto"]},
         "budget_calendar": {"$ref": "#/$defs/feature_mode", "description": "The page that explains how the budget is made, step by step (content/calendar.yaml). auto, on or off.", "examples": ["auto"]},
         "context_facts": {"$ref": "#/$defs/feature_mode", "description": "Context figures from outside the budget tables (tax rate history, ratings, grants), each with its source page. auto, on or off.", "examples": ["off"]},
         "unit_descriptions": {"$ref": "#/$defs/feature_mode", "description": "Descriptions of departments and units from the government's own documents. auto, on or off.", "examples": ["auto"]},
-        "income_sources": {"$ref": "#/$defs/feature_mode", "description": "The Income Sources breakdown (taxes one by one, grants...). auto, on or off.", "examples": ["auto"]}
+        "income_sources": {"$ref": "#/$defs/feature_mode", "description": "The Income Sources breakdown (taxes one by one, grants...). auto, on or off.", "examples": ["auto"]},
+        "capital": {"$ref": "#/$defs/feature_mode", "description": "The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages.", "examples": ["auto"]}
       }
     },
     "vocabulary": {

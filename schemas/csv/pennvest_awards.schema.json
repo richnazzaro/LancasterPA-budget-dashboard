@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/pennvest_awards.schema.json",
+  "title": "pennvest_awards.csv",
+  "description": "What PENNVEST has awarded a government, one row per board action, typed from the Authority's own award release or board minutes with the address it came from. Kept by hand because an award is announced in a press release or a board minute, never on a page of the capital plan; the capital page lists them beside the bond issues, where the two kinds of committed money belong together. An award is a commitment already voted on, so it is never added to the plan's own funding categories (capital_financing.csv), which are what the plan expects to draw.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "awarded_on",
+    "project",
+    "kind",
+    "loan",
+    "fund",
+    "source_url"
+  ],
+  "properties": {
+    "awarded_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date of the PENNVEST board meeting that made the award, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": [
+        "2026-01-21"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The project as the award describes it.",
+      "examples": [
+        "Wastewater treatment plant: south train screens and the chlorination building"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "award",
+        "increase"
+      ],
+      "description": "award = a new award; increase = more money added to an award the board already made.",
+      "examples": [
+        "increase"
+      ]
+    },
+    "loan": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The loan principal the award approves, in dollars. Zero when the award is principal forgiveness only.",
+      "examples": [
+        49293000
+      ]
+    },
+    "principal_forgiveness": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The part of the award PENNVEST's release calls a grant, which for federal revolving-fund money is principal forgiveness rather than a payment. Empty when the award has none.",
+      "examples": [
+        953206
+      ]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "DWSRF",
+        "CWSRF",
+        "IIJA",
+        "state"
+      ],
+      "description": "The money behind the award: DWSRF = federal Drinking Water State Revolving Fund, CWSRF = federal Clean Water State Revolving Fund, IIJA = the 2021 Infrastructure Investment and Jobs Act, state = state funds only. PENNVEST's releases mark the first three with one, two or three asterisks.",
+      "examples": [
+        "DWSRF"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What the reader must know beside the row (an increase on an earlier award, a share paid by another party).",
+      "examples": [
+        "An increase to the January 2026 award, approved at the board's July meeting; with it the award is $63,380,000."
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The address of the release or board minutes that carries the award. Every figure on the row traces to it.",
+      "examples": [
+        "https://www.pa.gov/agencies/pennvest/pennvest-newsroom/historic-single-round-pennvest-award----559-4-million-investment"
+      ]
+    }
+  }
+}

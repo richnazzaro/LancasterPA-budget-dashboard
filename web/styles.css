@@ -735,6 +735,9 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .res-annot { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 .res-flag { font-weight: 700; color: var(--fg); }
 .table .res-note-row td { font-size: 14px; line-height: 20px; padding: 12px 16px; color: var(--muted); background: var(--hover); }
+/* A note row spans a table that can be wider than its scroll box: the text stays within the visible width, pinned left. */
+.table-scroll:has(.res-note-text) { container-type: inline-size; }
+.table-scroll .res-note-text { position: sticky; left: 16px; max-width: calc(100cqw - 32px); }
 .nb { white-space: nowrap; }
 
 /* The comparison bar is thinner and lighter than the selected one, so gray never outweighs green. */
@@ -785,7 +788,9 @@ a.src { white-space: nowrap; }
   .brand { flex: 1 1 0; min-width: 0; }
   .header-actions { order: 2; }
   .site-header nav { order: 3; flex: 1 1 100%; min-width: 0; border-top: 1px solid var(--border); }
-  .site-nav { padding: 2px 0 0; gap: 16px; } /* six sections, including Home Rule and the Budget, fit in one row from about 750px */
+  .site-nav { padding: 2px 0 0; gap: 0 16px; flex-wrap: wrap; overflow-x: visible; } /* the sections wrap onto a
+     second row rather than scrolling: with Capital plan there are eight, and a hidden one is a worse trade than one more
+     line of header (2026-12-04) */
   .jump-search { order: 4; flex: 1 1 100%; max-width: none; margin: 0; }
 }
 @media (min-width: 1100px) {
@@ -1535,3 +1540,44 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-d .pct { display: inline; }
   .mv-deck { max-width: none; }
 }
+
+/* Capital plan (/<route>/capital): the ledger carries the funds by year, the project table carries the five-year total,
+   and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
+   measure. */
+.cap-fact { margin: -.35rem 0 1.6rem; font-size: .95rem; color: var(--muted); }
+.cap-fact strong { color: var(--fg); }
+.cap-summary th[scope="row"] { white-space: normal; }
+.cap-summary .cap-paid, .cap-summary .cap-n { display: block; font-weight: 400; font-size: .76rem; line-height: 1.3; color: var(--muted); }
+.cap-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .9rem; }
+.cap-controls label { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* The site's own select look (the arrow and the solid rule come from the global rule); only its width is set here,
+   so it sizes to the fund's name instead of filling the row. */
+.cap-controls select { width: auto; min-width: 14rem; max-width: 100%; }
+.cap-count { font-size: .82rem; color: var(--muted); }
+.cap-h3 { margin: 1.5rem 0 .45rem; font: 600 .74rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); }
+.cap-facts { margin: .5rem 0 0; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.cap-dept th { padding: 1.1rem 0 .25rem; font: 600 .78rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); border-bottom: 1px solid var(--border); }
+.cap-years-t { border-collapse: collapse; width: 100%; max-width: 44rem; margin: .15rem 0 .1rem; font-size: .88rem; }
+.cap-years-t th, .cap-years-t td { padding: .22rem .45rem; text-align: right; border-bottom: 1px dotted var(--border); }
+.cap-years-t th { text-align: right; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.cap-years-t thead th { padding-bottom: .35rem; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.cap-years-t .num { text-align: right; } /* the house `.num` idiom: outranks the descendant `.table th` rule */
+.cap-zero, .cap-cut { color: var(--muted); }
+.cap-nil { color: var(--muted); }
+.cap-none { display: block; margin-top: .1rem; font-size: .76rem; color: var(--muted); }
+@media (max-width: 480px) { .cap-years-t { font-size: .8rem; } .cap-years-t th, .cap-years-t td { padding: .2rem .25rem; } }
+.cap-fin .cap-paid-note { display: block; margin-top: .15rem; font-size: .76rem; font-weight: 400; line-height: 1.35; color: var(--muted); max-width: 44rem; }
+/* The bond table's rows carry a sentence under the issue's name, so its row heading wraps rather than stretching the table. */
+.cap-bonds th[scope="row"] { white-space: normal; max-width: 22rem; }
+.cap-bonds th[scope="row"] .cap-paid-note { max-width: none; }
+.cap-bonds td:last-child { white-space: nowrap; }
+/* Six columns on a phone: keep the columns readable and let .table-scroll carry the overflow (the house pattern). */
+@media (max-width: 640px) { .cap-bonds { min-width: 34rem; } .cap-awards { min-width: 38rem; } }
+/* The award table's first column is a date: keep it on one line, and tag an increase rather than hide it. */
+.cap-awards tbody th[scope="row"] { white-space: nowrap; font-weight: 600; }
+.cap-tag { font-size: .76rem; font-weight: 500; color: var(--muted); }
+.cap-tag::before { content: "("; }
+.cap-tag::after { content: ")"; }
+.cap-fin tbody th[scope="row"] { font-weight: 600; }
+.cap-fin tr.cap-unfunded th[scope="row"] { color: var(--red); }
+.cap-fin td.num, .cap-summary td.num { white-space: nowrap; }

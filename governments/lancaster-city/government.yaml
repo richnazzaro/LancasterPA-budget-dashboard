@@ -76,6 +76,14 @@ display:
   hidden_columns: [actual_ytd]           # AGENTS.md: YTD columns (and a book's own-year proposed column) are never shown; OCR cross-check only
   primary_fund: General Fund
   reserve_name: Reserve Fund             # web/data/budget.json reserve.name; listed last in every Fund list (AGENTS.md)
+  audited:                               # the Audited section's words (budget.json `audited`, schemas/government.schema.json)
+    schedule_label: Audit report         # the Budgetary Comparison Schedule: required supplementary information, no opinion
+    balance_label: Audited               # the General Fund balance from the basic statements, which the opinion covers
+    note:
+      - "These figures come from the City's annual financial statements: the General Fund's Budgetary Comparison Schedule, printed by bureau and by income source with the original budget, the final budget and the year's actual."
+      - "The schedule is Required Supplementary Information. The auditor applied limited procedures to it and writes: \"We do not express an opinion or provide any assurance on the information.\" The General Fund balance comes from the audited balance sheet, which the auditor's opinion covers."
+      - "The schedule counts money drawn from the reserve and transfers between the City's own funds as other financing, not as income, so its totals differ from the budget books' totals by those amounts."
+      - "The budget books' Actual column is unaudited. Where it differs from the audit report, both figures are shown with the difference. The site does not say why they differ."
 
 features:
   reserve: auto
@@ -84,6 +92,7 @@ features:
   elected_units: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
   staffing: auto                         # web/data/staffing.json from the books' staffing schedules
   actuals: "off"                           # the City has no audited-actuals view
+  audited: auto                          # data/processed/actuals_acfr_*.csv (scripts/build_audited.py)
   projections: auto                      # data/processed/budget_long_2028-2029-Budget-Projections.csv
   tax_limit: auto                        # content/rules/tax_limit.yaml + content/rules/tax_limit_lines.csv (Charter § 8.08 6% test)
   tax_estimate: auto                     # mapping/tax_rates.csv has City rows
@@ -91,6 +100,7 @@ features:
   context_facts: "off"                     # County only (governments/lancaster-county/notes/context_facts.csv)
   unit_descriptions: auto                # content/org_descriptions.csv
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
+  capital: auto                          # web/data/capital.json from books/2027-31-Adopted-Capital-Budget.yaml (scripts/build_capital.py): the /city/capital page
 
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"
