@@ -134,7 +134,7 @@ When one fund charges another for services (for example the Water Fund paying th
 
 **School District**
 - **Budgets only, one year per form.** Each form prints its own year's budget, so the site shows one figure per year and there is no budget-versus-actual comparison except the audited statements for 2022–23 and 2023–24. The 2024–25 audit could not be read, so that year's drop in fund balance is shown only as the forms estimate it.
-- **No staffing, no descriptions, no calendar, no projections.** The state form prints no position counts, the district has not published a budget calendar this site has read, and no later-year projections exist.
+- **No staffing, no descriptions, no projections.** The state form prints no position counts, the site carries no description of what each area does, and no later-year projections exist. The About page lists what the site does not cover: those three, the District's other funds, enrollment and spending per student, the pension liability, building plans, and the two splits its form does not print (a proposed or amended stage, and how much of its transfers line is debt principal).
 - **The 2026–27 form prints a $16.0M transfer between the district's own programs with no matching transfer-out line.** The site does not count it as income and says on the balance page how large it is; the audit records transfers out of $16.1M (2022–23) and $16.6M (2023–24) against $3.5M budgeted.
 - **June 30, 2026 has two printed balances,** $6,738,584 in the 2025–26 form and −$8,407,459 in the 2026–27 one. Both are shown; they are not added, chained or reconciled.
 
