@@ -44,6 +44,7 @@ Activate the venv again (`source .venv/bin/activate`) in every new terminal befo
 | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf` | 2027 | text (the 11/19/2026 amended Revised book) |
 | `2028-2029-Budget-Projections.pdf` | 2028 and 2029 projections (made with the 2027 budget) | text; its own extractor, not a budget book |
 | `2027 Org Chart.pdf`, `Org Descriptions 2027.pdf` | org chart and unit descriptions | text; not budget books |
+| `2027-Revised-Budget-Overview.pdf` | the City's 2027 Revised Budget Overview deck (Nov 17, 2026) | text; not a budget book, cited only for the revenue-neutral 5.71-mill rate (page 2) in `mapping/tax_rates.csv` |
 
 `governments/lancaster-county/sources/` also comes with the clone (99 MB, every file under GitHub's 100 MB limit). If a file is ever missing, download it from the source below and save it under exactly the name in the table; the book YAMLs are keyed by these names, and the books are byte-identical to the County's own downloads.
 

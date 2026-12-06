@@ -2001,6 +2001,27 @@
 
   /* "1 department", "2 departments": the noun a count takes, singular when the count is one. */
   const one = (noun, n) => (n === 1 && /s$/.test(noun) ? noun.replace(/s$/, '') : noun);
+  /* Income split by the areas that hold only income (government.yaml display.income_split: department), e.g. a school
+     form's local / state / federal revenue groups: one row each with its amount (the form's own total where it prints
+     one, else our sum, labelled calculated), its share and its page. Empty where the government does not ask for it. */
+  function incomeSplitHTML(k) {
+    if (CFG.income_split !== 'department' || !series(k)) return '';
+    const list = scoped(k, { kind: 'revenue' });
+    const sel = groupTotals(list, (r) => r.od, k);
+    const cmp = S.c && series(S.c) ? groupTotals(scoped(S.c, { kind: 'revenue' }), (r) => r.od, S.c) : new Map();
+    const ds = [...new Set([...sel.keys(), ...cmp.keys()])].filter((d) => O.departments[d]?.income === true)
+      .sort((a, b) => (sel.get(b)?.v || 0) - (sel.get(a)?.v || 0));
+    if (ds.length < 2) return '';
+    const total = totalOf(list, k).v, notes = new Map();
+    const calc = ds.every((d) => !sel.get(d) || !sel.get(d).x);
+    const body = ds.map((d) => {
+      const t = sel.get(d), c = cmp.get(d)?.v || 0, v = t ? t.v : 0, sh = total > 0 ? (v / total) * 100 : 0;
+      return `<tr><th scope="row"><a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
+    }).join('');
+    return `<div class="mv-split" id="income-split"><h3 class="mv-lh"><b>${esc(SENT('income_split_title', 'Income by area'))}</b></h3>
+      <p class="panel-note">${esc(SENT('income_split_note', ''))}</p>
+      <div class="table-scroll"><table class="table ledger" aria-label="${esc(SENT('income_split_title', 'Income by area'))}"><thead><tr><th scope="col">${esc(V('department'))}</th><th scope="col" class="num">${esc(seriesLabel(k))}${calc ? '<span class="calc-tag calc-head">calculated</span>' : ''}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr></thead><tbody>${body}</tbody></table></div>${gapNotes(notes)}</div>`;
+  }
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride, opts = {}) {
     // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
@@ -2039,6 +2060,7 @@
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
+        ${opts.split || ''}
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${one(opts.inNoun, inAll.length)}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${one(spendNoun, outAll.length)}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
@@ -2439,7 +2461,7 @@
       return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
+      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
       ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
@@ -5391,6 +5413,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
+  // A sentence from site.yaml `tax_estimate` with {now} (this year) and {year} (the reassessment year) filled in.
+  const taxFill = (s) => esc(s || '').replace(/\{now\}/g, esc(String(taxYears().now))).replace(/\{year\}/g, esc(String(BASE.site.tax_estimate?.reassessment_year || taxYears().next)));
 
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -5421,7 +5445,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
         <form class="tx-form" id="tx-form" novalidate>
-          <div class="field tx-field"><label class="field-label" for="tx-who">Taxes to include</label>
+          <p class="panel-note tx-two-intro" id="tx-two-intro"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}>${taxFill(BASE.site.tax_estimate?.two_values_intro)}</p>          <div class="field tx-field"><label class="field-label" for="tx-who">Taxes to include</label>
             <select id="tx-who">${TAX_WHO().map(([v, l]) => `<option value="${v}"${v === TX.who ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
           ${vals}${inc}
         </form>
@@ -5437,7 +5461,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
-          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
+          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total, because the comparison would then show the rate change only, not your bill — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
@@ -5498,6 +5522,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const ni = $('tx-notincluded'); if (ni) ni.innerHTML = taxNotIncludedHTML(govs);
       const np = $('tx-note-prop'); if (np) np.innerHTML = taxPropNoteHTML(govs);
       const n2 = $('tx-note-two'); if (n2) n2.hidden = !taxRevalGovs(govs).length;
+      const n3 = $('tx-two-intro'); if (n3) n3.hidden = !taxRevalGovs(govs).length;
       form.querySelectorAll('[data-govs]').forEach((f) => { f.hidden = !f.dataset.govs.split(' ').some((g) => govs.includes(g)); });
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
@@ -5529,7 +5554,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
      { col, lines: [{ g, tax, rn, rx, cn, cx, d }], govs: {g: {now, next, ok, set}}, all }. `rx` is null where next year's
      rate is not set yet (the County today); `d` is next − this year where both amounts are known. */
   function taxModel(govs) {
-    const { now, next } = taxYears(), col = taxNextCols(govs)[0], lines = [], G = {};
+    const { now, next } = taxYears(), col = taxNextCols(govs)[0], lines = [], G = {}, reval = taxRevalGovs(govs);
     for (const g of govs) {
       G[g] = { now: 0, next: 0, nowOk: true, nextOk: true, set: true, n: 0 };
       for (const tax of taxKinds(g)) {
@@ -5537,9 +5562,13 @@ ${L.columns.map((keys) => `        <div class="about-col">
         if (!rn) continue;
         const rx = taxNextRate(g, tax, col.figure);
         const cn = taxCell(rn, tax, rn.assessed_year);
-        const cx = rx ? taxCell(rx, tax, taxRow(g, tax, next)?.assessed_year ?? rn.assessed_year) : null;
+        let cx = rx ? taxCell(rx, tax, taxRow(g, tax, next)?.assessed_year ?? rn.assessed_year) : null;
+        // The same value typed for both years of a reassessed rate would compare the old rate with the new one on one
+        // value: that is the rate change alone, not the reader's bill, so no amount is shown for it.
+        const same = !!cx && tax === 'real_estate' && reval.includes(g) && cn.base != null && cx.base === cn.base;
+        if (same) cx = { amt: null, base: cx.base };
         const d = cx && cx.amt != null && cn.amt != null ? cx.amt - cn.amt : null;
-        lines.push({ g, tax, rn, rx, cn, cx, d });
+        lines.push({ g, tax, rn, rx, cn, cx, d, same });
         G[g].n += 1;
         if (cn.amt == null) G[g].nowOk = false; else G[g].now += cn.amt;
         if (!rx) G[g].set = false; else if (cx.amt == null) G[g].nextOk = false; else G[g].next += cx.amt;
@@ -5547,10 +5576,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!G[g].n) delete G[g];
     }
     const gs = Object.keys(G), withNext = gs.filter((g) => G[g].set);
+    // The total adds the taxes whose inputs are both known (property tax alone before an income is typed); `missing`
+    // are the taxes with a next-year rate still waiting for an input, and `same` means no total at all (see above).
+    const done = (L) => L.rx && L.cn.amt != null && L.cx.amt != null;
+    const counted = lines.filter(done), missing = lines.filter((L) => L.rx && !L.same && !done(L));
     const all = { now: gs.reduce((s, g) => s + G[g].now, 0), nowOk: gs.every((g) => G[g].nowOk),
       // The change covers the governments with next year's rates; the others show this year only.
-      from: withNext.reduce((s, g) => s + G[g].now, 0), to: withNext.reduce((s, g) => s + G[g].next, 0),
-      ok: withNext.length > 0 && withNext.every((g) => G[g].nowOk && G[g].nextOk), withNext, unset: gs.filter((g) => !G[g].set) };
+      from: counted.reduce((s, L) => s + L.cn.amt, 0), to: counted.reduce((s, L) => s + L.cx.amt, 0),
+      ok: counted.length > 0 && !lines.some((L) => L.same), same: lines.some((L) => L.same), counted, missing,
+      withNext, unset: gs.filter((g) => !G[g].set) };
     return { now, next, col, lines, G, gs, all };
   }
   const taxLineName = (L, M) => `${M.gs.length > 1 ? `${govShort(L.g)} ` : ''}${TAX_NAME[L.tax].toLowerCase()}`.replace(/^./, (c) => c.toUpperCase());
@@ -5564,17 +5598,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(String(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
       return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), L.cx.amt == null ? '—' : money(L.cx.amt), L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt));
     });
-    let total = '';
-    if (all.withNext.length) {
+    let total = '', samePrompt = '';
+    if (all.same) samePrompt = `<p class="tx-deck tx-same" role="status">${taxFill(BASE.site.tax_estimate?.same_value_prompt)}</p>`;
+    else if (all.withNext.length && all.counted.length) {
       const d = all.ok ? all.to - all.from : null;
       const word = d == null ? 'Total change' : d > 0.5 ? 'Total increase' : d < -0.5 ? 'Total decrease' : 'Total change';
-      const who = all.unset.length ? ` <span class="tx-sum-who">(${esc(all.withNext.map(govShort).join(' and '))} taxes)</span>` : '';
+      // What the total leaves out: governments with no rate yet, and taxes still waiting for a value to apply to.
+      const scope = [];
+      if (all.unset.length) scope.push(`${all.withNext.map(govShort).join(' and ')} taxes`);
+      if (all.ok && all.missing.length) scope.push(`${andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))])} only`);
+      const who = scope.length ? ` <span class="tx-sum-who">(${esc(scope.join(', '))})</span>` : '';
       total = row(`${word}${who}`, all.ok ? money(all.from) : '—', all.ok ? money(all.to) : '—', d == null ? '—' : taxChgHTML(d, all.from), ' tx-sum-total');
     }
     const head = `<p class="tx-sum-head"><span>${esc(String(now))} → ${esc(col.label)}</span></p>`;
     const empty = M.lines.every((L) => L.cn.amt == null) ? '<p class="tx-deck">Type in your values above to see how your taxes change.</p>' : '';
     const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${M.next} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
-    return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${unsetNote}`;
+    const missNote = !all.same && !empty && all.missing.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(all.missing.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(all.missing.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
+    return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
   }
   // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
   function taxTableHTML(M) {
@@ -5605,14 +5645,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <td class="num" data-label="${esc(hNext)}">${set && nextOk ? money(nextV) : '—'}</td>
       <td class="num" data-label="Change">${set && nowOk && nextOk ? `<span class="tx-chgv">${taxChgHTML(nextV - nowV, nowV)}</span>` : '—'}</td></tr>`;
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
-    foot.push(totRow(gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
+    const grandName = gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`;
+    // The grand total adds the taxes whose inputs are known, like the summary above it, and names what is still missing.
+    if (!all.same && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
+    else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
-      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${esc(rateText(nx))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
     }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);

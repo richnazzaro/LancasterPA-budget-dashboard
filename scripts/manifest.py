@@ -231,6 +231,8 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         # government.yaml display.income_group_by: "group" (the book's printed revenue groups) or "source"
         # (mapping/income_sources.csv names). app.js re-groups income for other year pairs by the same rule.
         "income_group_by": gov["display"].get("income_group_by", "group"),
+        # government.yaml display.income_split: "department" shows the Overview's income by income-only area
+        "income_split": gov["display"].get("income_split", "none"),
         "data_path": gov["data_path"],
         "pdf_path": gov["pdf_path"],
         "files": list(files.get("eager", [])),

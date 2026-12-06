@@ -121,6 +121,20 @@
       "A rate of 1 mill is $1 of tax for every $1,000 of assessed value."
      ]
     },
+    "two_values_intro": {
+     "type": "string",
+     "description": "One sentence above the assessed-value boxes, shown when a chosen government's rate was reset by the reassessment, saying why there are two boxes. {now} is this year and {year} the reassessment year.",
+     "examples": [
+      "Two values, because every property was reassessed for {year}: type the value on your current {now} bill in the first box and the value on your {year} reassessment notice in the second."
+     ]
+    },
+    "same_value_prompt": {
+     "type": "string",
+     "description": "What the page says in place of the total when the two assessed values are the same in a reassessment year (the comparison would show the rate change only, not the reader's bill). {year} is the reassessment year.",
+     "examples": [
+      "Enter the value on your reassessment notice for {year}. With the same value in both years the comparison shows the rate change only, not your bill."
+     ]
+    },
     "lookup": {
      "type": "array",
      "description": "Outside websites where a reader can look up their assessed value, one per assessment year.",

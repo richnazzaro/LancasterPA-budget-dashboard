@@ -301,6 +301,13 @@
           "description": "How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use.",
           "examples": ["source"]
         },
+        "income_split": {
+          "type": "string",
+          "enum": ["none", "department"],
+          "default": "none",
+          "description": "Whether the Overview's income section also shows income split by the areas that hold only income (department = one row per income-only area, each linked to its page, with its amount and share). Use it where the form groups revenue by who pays it, such as local, state and federal; leave it off where income areas are not a split of all income.",
+          "examples": ["department"]
+        },
         "audited": {
           "type": "object",
           "additionalProperties": false,
