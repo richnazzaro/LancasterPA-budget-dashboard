@@ -516,7 +516,7 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
 
-Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-county/notes/change_notes.csv`.
+Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -524,7 +524,7 @@ Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/la
 | `from_year` | year | yes | The earlier year of the pair the note is about. | `2026` |
 | `to_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The later year's figure the note is about; blank means any figure for that year. | `proposed` |
 | `from_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The earlier year's figure the note is about; blank means any figure for that year. | `budget` |
-| `placement` | choice: `home`, `changes`, `tax`, `department`, `bureau`, `fund` | yes | The page the note appears on. | `changes` |
+| `placement` | choice: `home`, `changes`, `tax`, `department`, `bureau`, `fund` | yes | The page the note appears on. A department note also shows under the What changed tiles (home and What changed) wherever the largest increase or cut tile names that department. | `changes` |
 | `target` | text | column yes, value may be empty | What the note is about: a department slug, &lt;department-slug&gt;/&lt;bureau-slug&gt;, a fund name, or blank for home, changes and tax. | `general-government/fiscal-affairs` |
 | `kind` | choice: (empty), `tax`, `spending`, `income`, `general` | optional column | What the note is about, for its label and style; blank means general. | `spending` |
 | `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
