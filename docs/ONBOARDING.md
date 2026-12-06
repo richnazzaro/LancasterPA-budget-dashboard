@@ -370,7 +370,15 @@ mv "governments/lancaster-county/inbox/County-2027-Budget-Book.pdf" governments/
 python scripts/budget.py --gov lancaster-county --all
 ```
 
-`budget.py --all` ends with the drafters' to-do list: fill what it names, review what it added. (The drafters append rows to hand files such as `mapping/tax_rates.csv` and never overwrite a cell you wrote; see REFERENCE §6.)
+`budget.py --gov <id> --all` ends with the drafters' to-do list. Its last step runs `derive.py --gov <id> --write`, which fills the hand files that a drafter covers (listed in A7 and A8, and in [REFERENCE §6](REFERENCE.md#6-hand-kept-data-files-data)) and prints one section per kind of finding:
+
+- **added**: rows the run appended to a hand file. Read each one and keep or correct it.
+- **fill manually**: a blank cell in a row the run added, which the drafter could not fill (for example an org code with two possible units, or a `group` name). Fill it.
+- **filled**: blank cells the run filled from the documents. Read them.
+- **differs**: a cell you wrote that is not what the documents say. Nothing changes it; keep it, or update it.
+- **not produced**: a hand row whose key the documents no longer produce. Check it.
+
+A cell you wrote is never overwritten. Columns a person may leave blank are not listed under "fill manually".
 
 To run one County book on its own, pass its path: `python scripts/budget.py --gov lancaster-county "governments/lancaster-county/sources/County-2027-Budget-Book.pdf"`. Unlike `parse`, the family run does not move a PDF out of `inbox/`; the `mv` above is the move.
 
@@ -396,23 +404,24 @@ Never widen the tolerance. A City new year also cross-checks against the previou
 
 The draft copies the previous book's maps. Anything new in this year's book is review work:
 
-| File | What to add | When |
-|---|---|---|
-| `mapping/funds.csv` | a new fund (its code prefix, name, role, `paid_by`/descriptions) | a new fund appears |
-| `mapping/departments.csv` (County) / `mapping/units.csv` (City, School) | the new department/unit and its printed names | a new department, bureau or function |
-| `mapping/org_structure.csv` (City) | each new 7-digit org code's department | the City prints a new org code |
-| `mapping/income_rules.csv` | a row for each revenue line that looks like a transfer or a draw and is not income | a new look-alike line; the parse fails with a message naming it |
-| `mapping/income_sources.csv` | a reader-facing name for a revenue source | optional; without rows the form's own groups are used |
-| `notes/known_issues.csv` | a printed error or a documented gap | a check fails for a reason in the document |
-| `notes/context_facts.csv` (County) | the year's rate, assessed value, balances, grants | a new County year |
+| File | What to add | When | Who fills it |
+|---|---|---|---|
+| `mapping/funds.csv` | a new fund (its code prefix, name, role, `paid_by`/descriptions) | a new fund appears | you |
+| `mapping/departments.csv` (County) | the code and printed name are drafted from the books; you add the group, book section, section page and description id | a new department appears | the drafter, then you |
+| `mapping/units.csv` (City, School) | City: the drafter adds each unit from `org_structure.csv`; you set its kind, division and chart page. School: the drafter adds each function the form prints; you set division and descriptions if you want them | a new department, bureau or function | the drafter, then you |
+| `mapping/org_structure.csv` (City) | the drafter adds each new 7-digit org code with its fund and printed names; you set its unit where the to-do list says "which unit?" | the City prints a new org code | the drafter, then you |
+| `mapping/income_rules.csv` | a row for each revenue line that looks like a transfer or a draw and is not income | a new look-alike line; the parse fails with a message naming it | you |
+| `mapping/income_sources.csv` | City: a reader-facing name for a revenue source. School: the drafter adds the form's default names | optional; without rows the form's own groups are used | the drafter (School), otherwise you |
+| `notes/known_issues.csv` | a printed error or a documented gap | a check fails for a reason in the document | you |
+| `notes/context_facts.csv` (County) | the year's rate, assessed value, balances, grants | a new County year | you |
 
-The build stops on an unmapped City org code; add it to `org_structure.csv`. A County department with no row still builds under its printed name with a note. `income_rules.csv` is the file that changes most years: a transfer or a draw counted as income distorts the income totals, so the parse fails until a rule row explains it.
+The build stops on an unmapped City org code; add it to `org_structure.csv`, or let the next `budget.py --all` draft its row and set the unit yourself. A County department with no row still builds under its printed name with a note. `income_rules.csv` is the file that changes most years: a transfer or a draw counted as income distorts the income totals, so the parse fails until a rule row explains it. No drafter writes this file.
 
 Detailed column tables for every mapping file are in [CONFIG.md](CONFIG.md).
 
 ### A8. Tax rates and policy notes
 
-None of the four commands reads a tax rate. Most budget books do not print one: the City's 2027 book prints no millage, the County's rate is in its adopting resolution, and the school form prints its rates on pages nothing reads yet. The tax estimate page gets its rates from a file a person keeps.
+None of the four commands reads a tax rate. Most budget books do not print one: the City's 2027 book prints no millage, so the City's rates are typed by hand. The County's rate is in its adopting resolution, and the School District's is on its form's tax page. `budget.py --all` drafts those rows (`derive_tax_rates.py` and `derive_tax_rates_pde2028.py`), so check each row the to-do list names as **differs**, and write the policy note yourself.
 
 `governments/<id>/mapping/tax_rates.csv` — one row per tax and year, the rate in force for that year **before** the budget's change:
 
@@ -441,7 +450,7 @@ Then the settings: `government.yaml` `features.tax_estimate: auto`, and in `site
 
 `check_dataset.py` validates the rows, cross-checks rates printed elsewhere, and fails if `web/data/tax_rates.json` is stale. It does **not** check coverage: a new year with no rate row passes silently, so add the row when the rate is set.
 
-School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then write the rows ([the School District page, step 10](kinds/school.md#step-10-tax-rates-add-them-by-hand)).
+School specifics: the form's codes are plain (`6111`), not `org-object`, so `account` stays empty and a change cannot attach; its tax year runs July–June, and the homestead/farmstead exclusion applies — settle both, then check the drafted rows ([the School District page, step 10](kinds/school.md#step-10-tax-rates-check-the-drafted-rows)).
 
 ### A9. Build, check, preview
 
@@ -727,7 +736,8 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `kinds/<kind>.yaml` | no | rarely | shared vocabulary for a government kind |
 | `governments/<id>/government.yaml` | no | the area's maintainer | names, route, paths, figures, features, words |
 | `governments/<id>/books/<pdf-name>.yaml` | draft by `detect` | reviewer | how to read one PDF |
-| `governments/<id>/mapping/*.csv` | no | reviewer | funds, units/departments, income rules, sources, tax rates |
+| `governments/<id>/mapping/*.csv` | no | reviewer; the drafters fill some (REFERENCE §6) | funds, units/departments, income rules, sources, tax rates |
+| `data/processed/<id>/derived/*.csv` | yes | `derive.py` (run by `budget.py --all`) | each drafter's proposal, committed; never edited by hand |
 | `governments/<id>/notes/*.csv` | no | reviewer | printed errors, corrections, context facts, policy notes |
 | `governments/<id>/content/*.yaml` | no | reviewer | About, terms, calendar text |
 | `governments/<id>/inbox/`, `sources/` | no | reviewer | PDFs before and after a successful parse |

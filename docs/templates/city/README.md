@@ -55,7 +55,7 @@ Put the PDF in `governments/<id>/inbox/` and follow [ONBOARDING.md Part A](../..
 | `mapping/tax_rates.csv` | header only until you turn the tax page on |
 
 `mapping/org_structure.csv` is header only at first. `parse` stops on an org code it cannot place and prints the code;
-add the row and run it again. `mapping/units.csv` is not required for a first build: unmapped departments show under
+add the row and run it again. After the first `python scripts/budget.py --gov <id> --all`, the drafters fill the rows the books support (`org_structure.csv`, `units.csv` and `notes/sign_corrections.csv`) and print a to-do list; the City's `tax_rates.csv` and `income_rules.csv` stay yours. `mapping/units.csv` is not required for a first build: unmapped departments show under
 their printed name.
 
 ## 5. Pages that start off

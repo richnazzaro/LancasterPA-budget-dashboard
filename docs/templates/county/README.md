@@ -5,8 +5,7 @@ audited annual reports (ACFRs) for the actuals. Copy this folder when you are se
 to a County that already exists, follow [ONBOARDING.md Part A](../../ONBOARDING.md#part-a--add-a-new-budget-year) and
 the family command for a County instead of `parse`.
 
-The folder is deliberately empty of Lancaster's funds, departments and book YAMLs. `mapping/funds.csv` holds only the
-primary fund with markers; `mapping/departments.csv` is header only.
+The folder is deliberately empty of Lancaster's funds, departments and book YAMLs. After the first `python scripts/budget.py --gov <id> --all`, the drafters fill `mapping/departments.csv` (codes and printed names), `mapping/account_changes.csv` and the rate in `mapping/tax_rates.csv` from the books and the resolution, and print a to-do list.
 
 ```bash
 mkdir -p governments/<id>/{inbox,sources}

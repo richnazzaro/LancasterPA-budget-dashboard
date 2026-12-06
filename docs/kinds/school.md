@@ -426,6 +426,8 @@ Parse again: the check then counts as `acknowledged` rather than `UNREVIEWED`, a
 
 ### Step 9. Decide the mapping
 
+Step 9 is the mapping. Five of its files are drafted by `python scripts/budget.py --gov lancaster-sd --all`: `mapping/units.csv` (the state's default function table), `mapping/income_sources.csv` (the default names), `mapping/debt.csv`, `mapping/actuals.csv` and `mapping/tax_rates.csv`. A drafter appends rows and fills blank cells, never overwrites one you wrote, and the to-do list it prints names what is left for you. `mapping/income_rules.csv` and the notes are not drafted.
+
 These are your decisions, written into three files in `governments/<id>/mapping/`. They use the files `parse` wrote in step 7, so write them once every year's form has parsed. The School District build (section 3) applies them; a file that is missing or has only its header row means "no decisions yet" (every function is its own department, every revenue line counts as income, income is grouped by the printed groups).
 
 The parsed data keeps the form's own grammar. Each spending line's `department` is the printed function, its `category` the printed object, and its `account_code` is function-object. A line from `governments/lancaster-sd/data/spending.csv`:
@@ -613,7 +615,7 @@ To put a quote inside a quoted field, double it (`""Current Real Estate Taxes""`
 
 The form prints a **Schedule of Indebtedness** (Lancaster: pages 20–25, headed "Schedule Of Indebtedness (DEBT)"): each fund's `0510` Bonds Payable, `0520` Extended-Term Financing Agreements, `0530` Lease and Other Right-To-Use Obligations, `0540` Accumulated Compensated Absences, `0550` Authority Lease Obligations, `0560` OPEB and `0599` Other Noncurrent Liabilities, at two dates (its prior 30 June, estimated, and the budget year's 30 June, projected), then the fund's printed Total, the Short-Term Payables block and **TOTAL INDEBTEDNESS**.
 
-The reader does not parse those pages yet, so the file is hand-kept, one row per printed line and total:
+The reader `extract_pde2028.py` writes the schedule to `data/processed/lancaster-sd/debt_<book>.csv`, and `derive_debt.py` drafts one row per printed line and total into the file, with the printed line as `evidence`. Check the drafted rows against the form. The columns are:
 
 | Column | What to write |
 |---|---|
@@ -632,7 +634,7 @@ For Lancaster the schedule shows `0510` bonds of $150.0M at 6/30/2025 and $266.0
 
 ### The audits: `mapping/actuals.csv`
 
-The ACFR's **Budgetary Comparison Statement – General Fund** prints the final budget and the actual side by side (revenues by source, spending by function, other financing, net change, beginning and ending fund balance). The site does not read the ACFR, so the General Fund's totals are kept by hand in `mapping/actuals.csv`, one row per line for both columns (`budget`, `actual`), with the page. Two years are there now (2022–23, `ACFR-2023.pdf` p. 44; 2023–24, `ACFR-2024.pdf` p. 43); the FY2024-25 report is not readable here (the district's site answers 403 and no archive holds it), so add it when a copy is available.
+The ACFR's **Budgetary Comparison Statement – General Fund** prints the final budget and the actual side by side (revenues by source, spending by function, other financing, net change, beginning and ending fund balance). `extract_county_acfr.py` reads that statement into `data/processed/lancaster-sd/actuals_acfr_<year>.csv`, and `derive_actuals.py` drafts one row per line and column into `mapping/actuals.csv` (`budget`, `actual`, with the page). You fill each drafted row's `evidence`. Two years are there now (2022–23, `ACFR-2023.pdf` p. 44; 2023–24, `ACFR-2024.pdf` p. 43); the FY2024-25 report is not readable here (the district's site answers 403 and no archive holds it), so add it when a copy is available.
 
 `build_school.py` `build_actuals()` writes it to `budget.json` `actuals`; `check_school.py` re-adds each column's revenues, spending and financing to its net change and the net change to the ending balance. The page prints it as **What the Audits Show**.
 
@@ -640,7 +642,7 @@ Two things the statements show that the forms do not: the audit groups **transfe
 
 ### The tax rate: `mapping/tax_rates.csv`
 
-Each form's "Comparison of Tax Rate Changes to Index" page prints the millage for the year and the year before, with the Act 1 index. `mapping/tax_rates.csv` holds one row per year (2021–22 22.6731 → 2026–27 26.6749), which `features.tax_estimate: auto` turns into the **Your taxes** page: the rate table and a box that puts the rate on an assessed value. The Act 1 index stays in each row's evidence; the page says a rate is tested against it but does not test it.
+Each form's "Comparison of Tax Rate Changes to Index" page prints the millage for the year and the year before, with the Act 1 index. `derive_tax_rates_pde2028.py` drafts one row per year into `mapping/tax_rates.csv` (2021–22 22.6731 → 2026–27 26.6749) from the page the reader writes, which `features.tax_estimate: auto` turns into the **Your taxes** page: the rate table and a box that puts the rate on an assessed value. The Act 1 index stays in each row's evidence; the page says a rate is tested against it but does not test it.
 
 ### The Fund balance page
 
@@ -648,7 +650,9 @@ Each form's "Comparison of Tax Rate Changes to Index" page prints the millage fo
 
 
 
-**This step is manual.** Nothing in the pipeline reads a tax rate yet — not for a school district, not for a City or County budget book. The district's form does print its rates (Real Estate Tax Rate Report, pages 8–12), but `build_school.py` does not read those pages; the rates reach the site only from the hand-kept file below. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
+### Step 10. Tax rates: check the drafted rows
+
+**Check the drafted rates.** `budget.py --gov lancaster-sd --all` drafts `mapping/tax_rates.csv` from each form's tax page (`derive_tax_rates_pde2028.py`, which reads the page the reader writes). The form prints its rates on the Real Estate Tax Rate Report (pages 8–12). The to-do list names any cell that differs from the form; the rows below show what the drafted rows should say. The policy note is yours to write. Do this step once you want the district's "What would you pay?" page, and only after the three points in [section 4](#4-decisions-you-make-in-the-pilot) under D2 are settled.
 
 **What the form prints** (Lancaster's 2026-27 form; the letters are the form's own labels on p8–p9):
 
@@ -697,7 +701,7 @@ year,figure,item,text,source,account,rate_from,rate_to,unit,change_pct
 
 ## 3. Taking it to the site
 
-Once every year's form has parsed (step 7) and the mapping is written (step 9), build the district's site data and check it. The tax page's rates are a separate, manual step (step 10):
+Once every year's form has parsed (step 7) and the mapping is written (step 9), build the district's site data and check it. The tax page's rates are a separate step (step 10):
 
 ```bash
 python scripts/build_dataset.py --gov <id>
@@ -771,7 +775,7 @@ ok   revenue accounts not counted as income: {'transfer': 2}; no unreviewed look
 0 series mismatches
 ```
 
-The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax rates are not read from the form (the tax estimate stays off until you write `mapping/tax_rates.csv` and set `features.tax_estimate: auto` — step 10), and the review page classes the form's pages `narrative`. What the engine gets wrong, it fixes as a generic change (no district name in code). You report what you hit.
+The build writes `web/data/<id>/` (`budget.json`, `changes.json`, `conflicts.json`). Tax rates are drafted from the form (`derive_tax_rates_pde2028.py`, step 10), and the tax estimate stays off until you set `features.tax_estimate: auto`. The review page classes the form's pages `narrative`. What the engine gets wrong, it fixes as a generic change (no district name in code). You report what you hit.
 
 ### Previewing the district on your computer
 
