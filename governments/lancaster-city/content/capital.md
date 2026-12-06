@@ -13,8 +13,14 @@ The plan itself prints no funding: this breakdown is at plan level only, from th
 <!-- block: capital_previous -->
 The City's first five-year plan, a year earlier: 144 projects worth $301.5 million over 2026&ndash;2030. Its years overlap this plan's, so the two can be read side by side, but they are different documents, not a revision of one another. It is also the last City capital plan that printed how each project was paid for.
 
+<!-- block: capital_funding_states -->
+The two plans do not print the same things, so these are not the same kind of list. The 2026&ndash;2030 plan printed, for every project, how much was funded and which source paid it. The 2027&ndash;2031 plan prints costs only.
+
+<!-- block: capital_unknown -->
+This plan contains less than the one before it. It prints no funded total, no source columns and no unfunded total for any project &mdash; the thirteen funding columns the 2026&ndash;2030 plan had. It also has no introduction, no fund summary, no funding-source chart and no debt-service schedules: six pages of table against fourteen. What it adds is 56 more projects and a fifth year.
+
 <!-- block: capital_unfunded -->
-The City calls a project unfunded when no source of money has been identified for it yet: the project stays in the plan, it is just not paid for. Only the 2026&ndash;2030 plan printed that project by project. The 2027&ndash;2031 plan prints no funding at all; its presentation gives one plan-wide figure and no project list.
+The City calls a project unfunded when no source of money has been identified for it yet: the project stays in the plan, it is just not paid for.
 
 <!-- block: capital_limits -->
 - **No per-project funding.** This plan prints what each project costs and nothing about how it is paid for. The City's capital presentation gives a plan-wide breakdown only.
