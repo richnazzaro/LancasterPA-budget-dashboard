@@ -5429,10 +5429,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const zero = (p) => p.amounts.every((a) => !a.v);
     const yearCell = (a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`;
     const proj = (p, i) => {
-      const yearsHTML = `<table class="cap-years-t" aria-label="${esc(p.title)}, ${yl(first)} to ${yl(last)}"><tbody>
-        <tr><th scope="row">${yl(first)} to ${yl(last)}</th>${p.amounts.map(yearCell).join('')}</tr></tbody></table>`;
-      const name = p.title_printed && p.title !== p.title_printed
-        ? `${esc(p.title)}<span class="cap-cut" title="The printed title is cut by the department column"> …</span>`
+      const yearsHTML = `<table class="cap-years-t" aria-label="${esc(p.title)}, ${yl(first)} to ${yl(last)}">
+        <thead><tr>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}</tr></thead>
+        <tbody><tr>${p.amounts.map(yearCell).join('')}</tr></tbody></table>`;
+      const name = p.truncated
+        ? `${esc(p.title)}<span class="cap-cut" title="The printed title is cut by the column"> …</span>`
         : esc(p.title);
       return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">no amount in the five years shown</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
         <td class="num">${capSrc(P, money(p.total), p.print)}</td></tr>
