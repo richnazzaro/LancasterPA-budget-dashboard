@@ -1,0 +1,39 @@
+fiscal_year,doc_type,fund,book_funds,acfr_fund,section,row_type,heading,line,basis,original,final,actual,variance,source_doc,source_page
+2025,actual,General Fund,,General Fund,revenue,line,,Local Sources,GAAP basis,100356553,100356553,102344333,1987780,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,revenue,line,,State Sources,GAAP basis,148124871,148124871,150273046,2148175,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,revenue,line,,Federal Sources,GAAP basis,24199000,24199000,23759793,-439207,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,revenue,total,,Total Revenues,GAAP basis,272680424,272680424,276377172,3696748,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Regular Programs,GAAP basis,99163522,99163522,107704719,-8541197,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Special Programs,GAAP basis,42315975,42315975,46414347,-4098372,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Vocational Programs,GAAP basis,1858573,1858573,1896203,-37630,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Other Instructional Programs,GAAP basis,9804102,9804102,10702673,-898571,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Nonpublic School Programs,GAAP basis,0,0,114075,-114075,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Community/Junior College Education Programs,GAAP basis,15300,15300,59968,-44668,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Instruction,Pre-Kindergarten Programs,GAAP basis,6674876,6674876,6865809,-190933,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,subtotal,,Total Instruction,GAAP basis,159832348,159832348,173757794,-13925446,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Pupil Personnel Services,GAAP basis,16576295,16576295,18344314,-1768019,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Instructional Staff Services,GAAP basis,17065618,17065618,16445619,619999,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Administrative Services,GAAP basis,15596220,15596220,15342290,253930,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Pupil Health,GAAP basis,3557369,3557369,3650123,-92754,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Business Services,GAAP basis,3630769,3630769,3887126,-256357,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Operation and Maintenance of Plant Services,GAAP basis,19553997,19553997,20019166,-465169,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Student Transportation Services,GAAP basis,7348267,7348267,7930765,-582498,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Central Support Services,GAAP basis,8499633,8499633,8299163,200470,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Support Services,Other Support Services,GAAP basis,45000,45000,72193,-27193,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,subtotal,,Total Support Services,GAAP basis,91873168,91873168,93990759,-2117591,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Operation of Noninstructional Services,Student Activities,GAAP basis,2896496,2896496,2734523,161973,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Operation of Noninstructional Services,Community Services,GAAP basis,627011,627011,911539,-284528,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,subtotal,,Total Operation of Noninstructional Services,GAAP basis,3523507,3523507,3646062,-122555,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,"Facilities Acquisition, Construction, and Improvement Services",Existing Building Improvement Services,GAAP basis,0,0,322429,-322429,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Debt Service,Principal,GAAP basis,10474365,10474365,12017934,-1543569,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,line,Debt Service,Interest,GAAP basis,9886946,9886946,11178330,-1291384,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,subtotal,,Total Debt Service,GAAP basis,20361311,20361311,23196264,-2834953,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,expenditure,total,,Total Expenditures,GAAP basis,275590334,275590334,294913308,-19322974,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,net_change,excess,,EXCESS (DEFICIENCY) OF REVENUES OVER (UNDER) EXPENDITURES,GAAP basis,-2909910,-2909910,-18536136,-15626226,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,transfer,line,,Issuance of Debt,GAAP basis,4400000,4400000,6091256,1691256,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,transfer,line,,Transfers In,GAAP basis,250000,250000,151359,-98641,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,transfer,line,,Transfers Out,GAAP basis,-4040000,-4040000,-5305562,-1265562,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,transfer,total,,Total Other Financing Sources (Uses),GAAP basis,610000,610000,937053,327053,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,net_change,net_change,,NET CHANGE IN FUND BALANCE,GAAP basis,-2299910,-2299910,-17599083,-15299173,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,fund_balance,beginning,,Fund Balance - Beginning of Year,GAAP basis,7955681,7955681,7955681,0,ACFR-2025.pdf,47
+2025,actual,General Fund,,General Fund,fund_balance,ending,,FUND BALANCE - END OF YEAR,GAAP basis,5655771,5655771,-9643402,-15299173,ACFR-2025.pdf,47

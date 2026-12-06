@@ -362,6 +362,24 @@ def build_debt(gov, docs) -> dict | None:
                      for r in rows]}
 
 
+def build_audited_debt(gov, docs) -> dict | None:
+    """mapping/audited_debt.csv: an audited report's long-term debt note, kept by hand.
+
+    One row per printed line per column (beginning, additions, reductions, ending), so the page can put the audit's
+    year-end figure beside the forms' and check_school.py can re-add each line's change to its printed ending. The
+    note covers the government's whole general-obligation debt, which is a wider measure than a form's fund block."""
+    path = gov.mapping / "audited_debt.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    out = [{"as_of": r["as_of"], "fund": r["fund"], "line": r["line"], "kind": r["kind"], "name": r["name"],
+            "form_code": r.get("form_code", ""), "column": r["column"], "v": int(parse_amount(r["amount"])),
+            "doc": docs(r["source_doc"]), "p": int(r["source_page"])} for r in rows]
+    return {"rows": out, "dates": sorted({r["as_of"] for r in out})}
+
+
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
     """The Fund Balance Summary of every live book (see the module docstring)."""
     start = gov["fiscal_year"]["start_month"]
@@ -505,6 +523,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
     used = {b["doc"] for b in fig_book.values()}
     reserve = build_reserve(gov, processed, live, docs, known)
     debt = build_debt(gov, docs)
+    audited_debt = build_audited_debt(gov, docs)
     actuals = build_actuals(gov, docs)
     budget = {
         "entity": gov["route"],
@@ -531,6 +550,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "missing_bureaus": {},
         "reserve": reserve,
         "debt": debt,
+        "audited_debt": audited_debt,
         "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),

@@ -9,6 +9,7 @@ text:
   sources: |
     <h2 class="about-h">Sources</h2>
     <p>Every figure comes from {0} annual General Fund budget forms for the School District of Lancaster, Pennsylvania, as filed with the Pennsylvania Department of Education. Each form prints the district's budget for one school year, July 1 to June 30, so this site shows one figure per year: the <strong>Budget</strong> the form reports. Every number links to the page of the form it came from.</p>
+    <p>The Fund balance page also carries the district's audited annual financial reports for 2022–23, 2023–24 and 2024–25: each report's Budgetary Comparison Statement (the final budget beside what was actually received and spent) and the auditor's own figure for the district's general-obligation debt. Those figures are the auditor's; the forms' figures are the district's estimates, and the two are shown side by side and never added together.</p>
     <p>Years appear as soon as the form that reports them has been processed.</p>
   reserve: |
     <h2 class="about-h">{0}</h2>
