@@ -15,6 +15,7 @@ tax_estimate:
   this_year: 2026
   next_year: 2027
   reassessment_year: 2027
+  mill_note: A rate of 1 mill is $1 of tax for every $1,000 of assessed value.
   combinations:                                  # what the tax page can add up: each with its label and governments
     - id: both
       label: City and County (property in the City)

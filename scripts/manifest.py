@@ -74,6 +74,17 @@ def _funds(gov: govconfig.Gov) -> list[dict]:
     return out
 
 
+def _corrections(gov: govconfig.Gov) -> list[dict] | None:
+    """notes/site_corrections.csv (corrections to the site itself), newest first; None when the government keeps no
+    such file. Rows with the same date keep the file's order."""
+    path = gov.notes / "site_corrections.csv"
+    if not path.exists():
+        return None
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
 def _feature(mode, present: bool) -> bool:
     if mode is True or mode == "on":
         return True
@@ -166,6 +177,8 @@ def _terms(gov: govconfig.Gov) -> dict | None:
     out: dict = {"figures": [term(f) for f in data["figures"]]}
     if data.get("funding"):
         out["funding"] = [term(t) for t in data["funding"]]
+    if data.get("words"):
+        out["words"] = [term(t) for t in data["words"]]
     if data.get("balance"):
         out["balance"] = _inline(markdown_lite.convert(data["balance"]))
     if data.get("not_shown"):
@@ -248,6 +261,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
     ab = govconfig.about(gov.id)
     if ab is not None:
         entry["about"] = ab
+        corrections = _corrections(gov)
+        if corrections is not None:
+            entry["about"] = {**ab, "corrections": corrections}
     return entry
 
 

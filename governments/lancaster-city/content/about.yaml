@@ -24,7 +24,7 @@
 layout:
   columns:
     - [sources, projections, reserve, books]
-    - [departments, validation, totals, income, known, data, contact]
+    - [departments, validation, totals, income, known, corrections, data, who, contact]
   after: []
 
 text:
@@ -90,9 +90,19 @@ text:
     <p>These come from errors in {0} documents, not the extraction. A person reviewed each one.</p>
     <details class="values" id="about-issues" tabindex="-1"><summary>Show all {1} notes</summary><ul>{2}</ul></details>
 
+  corrections: |
+    <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>Mistakes in this site itself that could have misled a reader, newest first. Errors in the source documents are under Known problems above.</p>
+    {0}
+
   data: |
     <h2 class="about-h">Get the data</h2>
     <p><a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}staffing.json">staffing.json</a> (budgeted positions), <a href="{0}conflicts.json">conflicts.json</a>, <a href="{0}changes.json">changes.json</a> (what changed in {2}, with the fund shifts and position counts). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+
+  who: |
+    <h2 class="about-h" id="about-who">Who runs this site</h2>
+    <p>This site is run by Rich Nazzaro, a Lancaster City resident, as an independent, unpaid project. It is not affiliated with or funded by the City of Lancaster, Lancaster County or the School District of Lancaster.</p>
+    <p>The figures are read by scripts from the governments' own published budget documents and checked against the totals those documents print. Every figure links to the page it comes from. Corrections go to <a href="mailto:{0}">{0}</a> and are listed on this page.</p>
 
   contact: |
     <h2 class="about-h">Contact</h2>

@@ -1370,6 +1370,49 @@ def check_capital(gov) -> int:
     return failures
 
 
+def check_about(gov) -> int:
+    """About (content/about.yaml): every section the layout lists has its words, and a government with a budget
+    calendar has the note that points to it. The page leaves out a section whose words are missing, so without this
+    check the gap would pass unseen. notes/site_corrections.csv: each row's date is a real day, not in the future."""
+    import datetime
+    import govconfig
+    ab = govconfig.about(gov.id)
+    print("\nAbout (content/about.yaml, notes/site_corrections.csv):")
+    if ab is None:
+        print("ok   no About page")
+        return 0
+    bad = 0
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL {msg}")
+
+    text = ab["text"]
+    layout = ab.get("layout") or {}
+    keys = [k for col in layout.get("columns", []) for k in col] + list(layout.get("after", []))
+    # Sections with no words of their own (a table the page builds) or with two wordings (one is shown).
+    wordless, either = {"balance_table"}, {"balance": ("balance", "balance_absent")}
+    for k in keys:
+        if k not in wordless and not any(w in text for w in either.get(k, (k,))):
+            fail(f"layout lists {k!r} but about.yaml `text` has no {k!r}: the section would be left out of the page")
+    if "books" in keys and (gov.content / "calendar.yaml").exists() and "calendar_note" not in text:
+        fail("the government has a budget calendar but about.yaml `text` has no 'calendar_note' to point to it")
+    path = gov.notes / "site_corrections.csv"
+    rows = list(csv.DictReader(path.open(newline="", encoding="utf-8"))) if path.exists() else []
+    if "corrections" in keys and not path.exists():
+        fail("layout lists 'corrections' but notes/site_corrections.csv does not exist")
+    for r in rows:
+        try:
+            if datetime.date.fromisoformat(r["date"]) > datetime.date.today():
+                fail(f"site_corrections.csv: {r['date']} is in the future")
+        except ValueError:
+            fail(f"site_corrections.csv: {r['date']!r} is not a date")
+    if not bad:
+        print(f"ok   {len(keys)} About sections each have their words; {len(rows)} site corrections")
+    return bad
+
+
 def check_one(gov, data: Path | None = None) -> int:
     global GOV
     import inspect
@@ -1382,7 +1425,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV)
+        cap_failures = check_capital(GOV) + check_about(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -1455,6 +1498,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += bad_years
 
     failures += check_capital(GOV)
+    failures += check_about(GOV)
     failures += check_printed(budget)
 
     failures += check_reserve(budget)

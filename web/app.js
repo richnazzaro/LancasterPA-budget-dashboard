@@ -1724,9 +1724,8 @@
      column (it is not used). */
   const fileLabelSteps = () => (SENT('source_labels', []) || []).map((s) => [
     new RegExp(s.file.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{year}', '(\\d{4})'), 'g'), s.label.replace('{year}', '$1')]);
-  const cleanNote = (t) => fileLabelSteps().reduce((x, [rx, to]) => x.replace(rx, to), t)
-    .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed')
-    .replace(/\s*\bpp?\.?\s*\d+(?:\s*[-–]\s*\d+)?/g, '').replace(/\(\s*\)/g, '').replace(/\s+([,.;)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  const cleanNote = (t) => scrubPages(fileLabelSteps().reduce((x, [rx, to]) => x.replace(rx, to), t)
+    .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed'));
   const noOriginal = (t) => /original/i.test(t);
   const gbHref = (r) => `${CFG.pdf_path}ACFR/${encodeURIComponent(r.doc)}#page=${r.p}`;
   const gbLink = (text, r) => `<a class="src" href="${gbHref(r)}" target="_blank" rel="noopener" title="View in the County's audited report" aria-label="${esc(text)}: open source page in the ${r.year} audited annual report">${text}</a>`;
@@ -4897,9 +4896,26 @@
   }
 
   /* ---------- about ---------- */
+  /* Notes quote source page numbers; the site does not show page references. Each reference is removed whole, with the
+     words that introduce it ("on", "as on", "see") and any brackets it leaves empty, so the sentence still reads. A
+     reference that opens a sentence ("p133 sits where…") becomes "That page" / "Those pages". */
   function scrubPages(text) {
-    // Notes quote source page numbers; the site does not show page references.
-    return text.replace(/\s*(?:\(|,)?\s*(?:on |from |at )?\b(?:pp?\.?|pages?)\s*\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:and|,)\s*(?:pp?\.?|pages?)?\s*\d+)*\)?/gi, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+    const lone = String.raw`(?:\d{4}\s+)?(?:\b(?:pp\.?|pages)\s*\d+(?:\s*(?:[-–/,]|and|&|or)\s*\d+)*|\b(?:p\.?|page)\s*\d+(?:\s*[-–/]\s*\d+)?)`;
+    const list = String.raw`${lone}(?:\s*(?:,|and|&|or|/)\s*${lone})*`;
+    const has = new RegExp(list, 'i'), strip = new RegExp(String.raw`(?:,?\s*\bas(?: on| in)?\s+|\s*\b(?:on|from|at|in|for)\s+)?${list}`, 'gi');
+    const filler = String.raw`(?:see|also|and|or|as|on|from|at|in|for|the)`;
+    const bare = (t) => !/[A-Za-z0-9]/.test(t.replace(new RegExp(String.raw`\b${filler}\b`, 'gi'), ''));
+    let t = text.replace(/(\s*)\(([^()]*)\)/g, (m, sp, inner) => {
+      if (!has.test(inner)) return m;
+      let s = inner.replace(strip, '');
+      for (let prev = null; prev !== s;) { prev = s; s = s.replace(/^\s*[,;:]\s*/, '').replace(new RegExp(String.raw`(?:^|[\s,;])${filler}\s*$`, 'i'), '').replace(/\s*[,;:]\s*$/, ''); }
+      return bare(s) ? '' : `${sp}(${s.trim()})`;
+    });
+    t = t.replace(new RegExp(String.raw`(^|[.!?:;]\s+)(${list})(?=\s*,?\s*[a-z])`, 'gi'), (m, lead, refs) => {
+      const w = /[-–/,&]|\b(?:and|or)\b|\bpp|\bpages/i.test(refs) ? 'those pages' : 'that page';
+      return lead + (/;/.test(lead) ? w : w.charAt(0).toUpperCase() + w.slice(1));
+    });
+    return t.replace(strip, '').replace(/\(\s*\)/g, '').replace(/,\s*,/g, ',').replace(/\s+([,.;:)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
   }
   /* Group each heading with what follows it, so wide screens can lay the sections out as a grid. */
   function groupAbout() {
@@ -4912,11 +4928,15 @@
     $('generated').textContent = `Data built ${D.generated.slice(0, 10)}.`;
   }
   /* The page's words come from governments/<id>/content/about.yaml (manifest `about.text`); {0}, {1} … are filled from
-     the values passed in order — links and counts built from the data. A missing key shows as [key] on the page. */
+     the values passed in order — links and counts built from the data. A missing key shows nothing (never a placeholder);
+     check_dataset.py fails the build when a section the layout lists, or the calendar note, has no words. */
   const AT = (k, v = []) => {
     const t = (CFG.about && CFG.about.text || {})[k];
-    return t == null ? `[${k}]` : String(t).replace(/\{(\d+)\}/g, (m, i) => (v[+i] != null ? v[+i] : m));
+    return t == null ? '' : String(t).replace(/\{(\d+)\}/g, (m, i) => (v[+i] != null ? v[+i] : m));
   };
+  /* "The 2026 Budget was adopted Dec 24, 2025 (Resolution 79 of 2025).": government.yaml `adopted` names the one year
+     it belongs to; no other year carries it. Empty for a government with none. */
+  const adoptedSentence = () => (CFG.adopted ? `The ${yl(CFG.adopted.year)} Budget was ${esc(CFG.adopted.text)}.` : '');
   /* The government's own words for itself, from its vocabulary (kinds/*.yaml `self_reference` / `self_possessive`:
      "the city" / "the City's" for the City, "the County" / "the County's" for the County). */
   const selfWord = (k, cap) => { const w = V(k); return esc(cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); };
@@ -4951,6 +4971,9 @@
     const tidy = A ? cleanNote : scrubPages;
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
+    // Corrections to the site itself (notes/site_corrections.csv, newest first): what was wrong, then what it says now.
+    const corrections = (CFG.about?.corrections || []).map((c) => `<li><strong>${esc(longDate(c.date))}${c.page ? `, ${esc(c.page)}` : ''}.</strong> ${esc(c.what_was_wrong)} <em>Now:</em> ${esc(c.what_changed)}</li>`).join('');
+    const correctionsHTML = corrections ? `<ul>${corrections}</ul>` : '<p>No corrections yet.</p>';
     // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
     // A government whose departments carry no letter (the School District's areas) shows the plain name.
     const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
@@ -4966,7 +4989,8 @@
         yl(D.newest_year),
         projectionYears().length ? AT('sources_projection', [projectionYears().map(yl).join(' and '), selfPos(), yl(P.after_year), srcDoc(esc(projBook()), P.doc, 1), yl(D.newest_year)]) : '',
         am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : '',
-        ac ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books]),
+        ac && ac.year === D.newest_year ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books,
+        adoptedSentence()]),
       projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.map(yl).join(' and '),
         (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, yl(D.newest_year)]) : ''),
       reserve: () => (D.reserve ? AT('reserve', [resv, prime]) : ''),
@@ -4990,8 +5014,10 @@
       validation: () => AT('validation', [D.conflict_count]),
       merges: () => AT('merges', [selfRef(), merges || '<li>None recorded.</li>']),
       totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
-      income: () => AT('income', [ownFunds(), termHref('term-income')]),
+      income: () => AT('income', [ownFunds(), termHref('term-income'), resv]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
+      corrections: () => AT('corrections', [correctionsHTML]),
+      who: () => (CFG.contact_email ? AT('who', [esc(CFG.contact_email)]) : ''),
       data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
       contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),
     };
@@ -5038,7 +5064,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yr = (m) => (yrsOf(m).length ? rangeText(yrsOf(m)) : '');
     const vars = {
       newest_year: yl(D.newest_year),
-      adopted_text: CFG.adopted ? `, ${esc(CFG.adopted.text)}` : '',
+      adopted_text: CFG.adopted && CFG.adopted.year === D.newest_year ? `, ${esc(CFG.adopted.text)}` : '',
+      adopted_sentence: adoptedSentence(),
+      repository: CFG.repository,
       adopted_years: yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : '',
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
@@ -5048,6 +5076,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
   // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.
   const fundingWords = () => (CFG.terms?.funding || []).map((f) => [f.id, esc(f.title), fill(f.text, {})]);
+  // Words the pages use that are not figure words (a mill, a bureau): content/terms.yaml `words`, in the government's order.
+  const otherWords = () => (CFG.terms?.words || []).map((f) => [f.id, esc(f.title), fill(f.text, { repository: CFG.repository })]);
   function termsPage(q) {
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
@@ -5057,7 +5087,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }).join('');
     const bal = balanceWord();
     const ns = CFG.terms?.not_shown;
-    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted ? ` (${esc(CFG.adopted.text)})` : '', adopted_years: '' })}</dd>` : '';
+    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted && CFG.adopted.year === D.newest_year ? ` (${esc(CFG.adopted.text)})` : '', adopted_sentence: adoptedSentence(), adopted_years: '' })}</dd>` : '';
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
         <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
@@ -5067,6 +5097,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${figureWords().length || notShown ? `<section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>` : ''}
+      ${otherWords().length ? `<section class="panel" id="terms-words" tabindex="-1" aria-labelledby="tov-t"><h2 class="panel-title" id="tov-t">Other words</h2>
+        <p class="hint" style="margin-top:0">Words the pages use without explaining each time.</p>
+        ${termDl(otherWords())}</section>` : ''}
       ${fundingWords().length ? `<section class="panel" id="terms-funding" tabindex="-1" aria-labelledby="tfund-t"><h2 class="panel-title" id="tfund-t">Types of funding</h2>
         <p class="hint" style="margin-top:0">${SENT('funding_note')}</p>
         ${termDl(fundingWords())}</section>` : ''}
@@ -5258,7 +5291,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // same value carries both years, and the change is the rate alone.
   function taxPropNoteHTML(govs) {
     const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
-    const reval = taxRevalGovs(govs), head = '<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.';
+    const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.${mill ? ` ${esc(mill)}` : ''}`;
     if (!reval.length) return `${head} The same assessed value is used for both years: the rate applies to your current assessment, so the change shows only the rate.`;
     const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
     return `${head} This year (${now}) uses your ${now} value; next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;

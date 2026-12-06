@@ -51,6 +51,7 @@ GOVERNMENT_CSV = {
     "mapping/account_changes.csv": "account_changes",
     "notes/change_notes.csv": "change_notes",
     "notes/known_issues.csv": "known_issues",
+    "notes/site_corrections.csv": "site_corrections",
     "notes/line_notes.csv": "line_notes",
     "notes/policy_notes.csv": "policy_notes",
     "notes/ocr_corrections.csv": "ocr_corrections",

@@ -40,6 +40,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pennvest_awards.csv](#pennvest_awardscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
+  - [site_corrections.csv](#site_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
   - [tax_limit_lines.csv](#tax_limit_linescsv)
   - [tax_rates.csv](#tax_ratescsv)
@@ -63,6 +64,7 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 | `tax_estimate.this_year` | whole number | yes | The tax year the page treats as "this year". | `2026` |
 | `tax_estimate.next_year` | whole number | yes | The tax year the page treats as "next year" (the newest budget's year). | `2027` |
 | `tax_estimate.reassessment_year` | whole number | no | The first tax year that uses new assessed values after a countywide reassessment. Rates before and after it apply to different values, so the page pairs each rate with the value from the same year. | `2027` |
+| `tax_estimate.mill_note` | text | no | One plain sentence saying what a mill is, shown after the property tax formula on the tax page (the glossary's Mill entry says the same, in each government's content/terms.yaml). | `A rate of 1 mill is $1 of tax for every $1,000 of assessed value.` |
 | `tax_estimate.lookup` | list | no | Outside websites where a reader can look up their assessed value, one per assessment year. |  |
 | `tax_estimate.lookup[].assessed_year` | whole number | yes | The assessment year this lookup site shows values for. | `2026` |
 | `tax_estimate.lookup[].name` | text | yes | The lookup site's name as the page shows it. | `Property Tax Inquiry` |
@@ -819,6 +821,19 @@ Schema: `schemas/csv/sign_corrections.schema.json`. Today's file(s): `government
 | `line_sum` | whole number | yes | The sum of the section's lines as read. | `1390329` |
 | `gap` | whole number | yes | Printed total minus the sum. | `969` |
 | `evidence` | text | yes | The arithmetic in words. | `Lines of 'Director CPED Exp' sum to 1,390,329, 969 above the printe...` |
+
+### site_corrections.csv
+
+Corrections to the site itself: something a page said or showed that could have misled a reader, and what was changed. Hand-kept, one government per file. About lists the rows under the known problems, newest first. A mistake in a source document goes in known_issues.csv, not here.
+
+Schema: `schemas/csv/site_corrections.schema.json`. Today's file(s): `governments/lancaster-city/notes/site_corrections.csv`, `governments/lancaster-county/notes/site_corrections.csv`, `governments/lancaster-sd/notes/site_corrections.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `date` | date | yes | The day the fix was made (YYYY-MM-DD). | `2026-12-06` |
+| `page` | text | column yes, value may be empty | The page it was on, in a reader's words ("About", "Funds and terms"). May be blank when it affected the whole site. | `About` |
+| `what_was_wrong` | text | yes | What the page said or showed, in plain words, as a reader met it. No page numbers or file names. | `The 2027 Proposed budget was described as adopted on December 24, 2...` |
+| `what_changed` | text | yes | What it says or shows now. | `The adoption date is attached only to the 2026 budget it belongs to.` |
 
 ### staffing_corrections.csv
 

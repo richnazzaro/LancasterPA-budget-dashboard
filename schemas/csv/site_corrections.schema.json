@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/site_corrections.schema.json",
+  "title": "site_corrections.csv",
+  "description": "Corrections to the site itself: something a page said or showed that could have misled a reader, and what was changed. Hand-kept, one government per file. About lists the rows under the known problems, newest first. A mistake in a source document goes in known_issues.csv, not here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "date",
+    "page",
+    "what_was_wrong",
+    "what_changed"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The day the fix was made (YYYY-MM-DD).",
+      "pattern": "^20\\d\\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "minLength": 1,
+      "examples": [
+        "2026-12-06"
+      ]
+    },
+    "page": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The page it was on, in a reader's words (\"About\", \"Funds and terms\"). May be blank when it affected the whole site.",
+      "examples": [
+        "About"
+      ]
+    },
+    "what_was_wrong": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What the page said or showed, in plain words, as a reader met it. No page numbers or file names.",
+      "minLength": 1,
+      "examples": [
+        "The 2027 Proposed budget was described as adopted on December 24, 2025."
+      ]
+    },
+    "what_changed": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What it says or shows now.",
+      "minLength": 1,
+      "examples": [
+        "The adoption date is attached only to the 2026 budget it belongs to."
+      ]
+    }
+  }
+}
