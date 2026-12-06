@@ -2,7 +2,7 @@
 # Schema: schemas/book.schema.json. Read by scripts/extract_county_acfr.py (layout_family audited_report).
 source_doc: COL-Financial-Statements-2022.pdf
 layout_family: audited_report
-status: draft
+status: reviewed
 title: City of Lancaster, Pennsylvania, Financial Statements and Required Supplementary Information, year ended December 31, 2022
 fiscal_year: 2022
 url: https://www.cityoflancasterpa.gov/wp-content/uploads/2023/10/COL-Financial-Statements-2022.pdf

@@ -3,7 +3,7 @@
 # `budget.py read` → `detect` → `review`, then `budget.py --gov lancaster-city --all`. Not `parse`.
 source_doc: 26-30-Adopted-Capital-Improvement-Plan.pdf
 layout_family: capital_matrix
-status: draft
+status: reviewed
 book_year: 2026
 years: [2026, 2027, 2028, 2029, 2030]
 edition: "Adopted plan, updated June 30, 2025 to reflect two additional sewer projects (printed on its pages). The

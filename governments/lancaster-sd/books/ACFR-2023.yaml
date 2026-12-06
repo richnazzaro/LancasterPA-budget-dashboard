@@ -4,7 +4,7 @@
 # Schema: schemas/book.schema.json. The PDF is in sources/.
 source_doc: ACFR-2023.pdf
 layout_family: audited_report
-status: draft
+status: reviewed
 title: School District of Lancaster, Annual Comprehensive Financial Report for the year ended June 30, 2023
 fiscal_year: 2023
 pdf_pages: 140
