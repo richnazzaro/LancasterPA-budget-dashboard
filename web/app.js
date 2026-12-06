@@ -5537,45 +5537,42 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <h2 class="panel-title" id="cap-funding-t">Funded, unfunded, and unknown</h2>
         <div class="panel-note">${T.capital_funding_states || ''}</div>
         ${(() => {
-          const prev = P.previous;
-          const py = prev.plan.years, pyLabel = `${yl(py[0])}–${yl(py[py.length - 1])}`;
-          const ref = (p) => ({ d: 0, p: p.page });
-          const full = prev.projects.filter((p) => p.funded > 0 && p.unfunded === 0);
-          const part = prev.projects.filter((p) => p.funded > 0 && p.unfunded > 0);
-          const none = prev.projects.filter((p) => p.funded === 0 && p.unfunded > 0);
-          const unf = prev.projects.filter((p) => p.unfunded > 0).sort((a, b) => b.unfunded - a.unfunded);
-          const buckets = prev.sources.filter((s) => s.kind === 'unfunded');
-          const plan = P.financing && P.financing.find((f) => f.label === 'Unfunded');
-          const sum = (list, key) => list.reduce((a, p) => a + p[key], 0);
-          return `<h3 class="cap-h3">Funded: ${full.length} projects, ${money(sum(full, 'funded'))} — the ${pyLabel} plan</h3>
-          <p class="panel-note">Every project that plan printed as funded in full, with what it set aside. ${part.length} more are partly funded; they are in the unfunded list below, with what they do have.</p>
-          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects funded in full, ${pyLabel} plan">
-            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded</th></tr></thead>
-            <tbody>${full.map((p) => `<tr><th scope="row">${esc(p.title)}</th><td>${esc(p.fund)}</td>
-              <td class="num">${capSrc(prev, money(p.funded), ref(p))}</td></tr>`).join('')}</tbody>
+          const prev = P.previous, py = prev.plan.years, pyLabel = `${yl(py[0])}–${yl(py[py.length - 1])}`;
+          const ref = (p) => ({ d: 0, p: p.print.p });
+          const known = P.projects.filter((p) => p.previous);
+          const full = known.filter((p) => p.previous.unfunded === 0);
+          const unf = known.filter((p) => p.previous.unfunded > 0).sort((a, b) => b.previous.unfunded - a.previous.unfunded);
+          const fresh = P.projects.filter((p) => !p.previous);
+          const sum = (list, get) => list.reduce((t, p) => t + get(p), 0);
+          const changed = (p) => p.total !== p.previous.total;
+          const thenCell = (p, v) => capSrc(prev, money(v), { d: 0, p: p.previous.page });
+          const nowCell = (p) => capSrc(P, money(p.total), p.print);
+          return `<h3 class="cap-h3">Funded: ${full.length} projects — as the ${pyLabel} plan funded them</h3>
+          <p class="panel-note">These projects appear in both plans and the ${pyLabel} plan had a source for all of them, ${money(sum(full, (p) => p.previous.funded))} then. The numbers here are this plan's; where the two differ, the change is shown.</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects funded in the ${pyLabel} plan">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then, ${pyLabel}</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${full.map((p) => `<tr><th scope="row">${esc(p.title)}${changed(p) ? '<span class="cap-n">estimate changed</span>' : ''}</th><td>${esc(p.fund)}</td>
+              <td class="num">${thenCell(p, p.previous.funded)}</td><td class="num">${nowCell(p)}</td></tr>`).join('')}</tbody>
           </table></div>
 
-          <h3 class="cap-h3">Unfunded: ${unf.length} projects, ${money(prev.funding.unfunded)} with no source — the ${pyLabel} plan</h3>
-          <p class="panel-note">${none.length} of them have no source at all; the other ${part.length} are partly funded, and the row shows the gap. ${T.capital_unfunded || ''}</p>
-          <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Unfunded amounts by the kind of source the City expects">
-            <thead><tr><th scope="col">Kind of source the City expects</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
-            <tbody>${buckets.map((b) => `<tr><th scope="row">${esc(b.label.replace(/\\s*\\(unfunded\\)/i, ''))}</th>
-              <td class="num">${capSrc(prev, money(b.v), { d: 0, p: prev.plan.source.p })}</td>
-              <td class="num">${(100 * b.v / prev.funding.unfunded).toFixed(0)}%</td></tr>`).join('')}</tbody>
-            <tfoot><tr><th scope="row">All with no source</th><td class="num">${money(prev.funding.unfunded)}</td><td class="num">100%</td></tr></tfoot>
+          <h3 class="cap-h3">Unfunded: ${unf.length} projects — as the ${pyLabel} plan left them</h3>
+          <p class="panel-note">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects with no funding source in the ${pyLabel} plan">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then</th><th scope="col" class="num">No source then</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${unf.map((p) => `<tr><th scope="row">${esc(p.title)}${changed(p) ? '<span class="cap-n">estimate changed</span>' : ''}</th><td>${esc(p.fund)}</td>
+              <td class="num">${p.previous.funded ? thenCell(p, p.previous.funded) : '<span class="cap-zero">–</span>'}</td>
+              <td class="num">${thenCell(p, p.previous.unfunded)}</td><td class="num">${nowCell(p)}</td></tr>`).join('')}</tbody>
           </table></div>
-          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects with no funding source, ${pyLabel} plan">
-            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded</th><th scope="col" class="num">No source</th><th scope="col" class="num">Share</th></tr></thead>
-            <tbody>${unf.map((p) => `<tr><th scope="row">${esc(p.title)}</th><td>${esc(p.fund)}</td>
-              <td class="num">${p.funded ? capSrc(prev, money(p.funded), ref(p)) : '<span class="cap-zero">–</span>'}</td>
-              <td class="num">${capSrc(prev, money(p.unfunded), ref(p))}</td>
-              <td class="num">${(100 * p.unfunded / prev.funding.unfunded).toFixed(1)}%</td></tr>`).join('')}</tbody>
-          </table></div>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
 
-          <h3 class="cap-h3">Unknown: all ${P.projects.length} projects — the ${yl(first)}–${yl(last)} plan</h3>
+          <h3 class="cap-h3">Unknown funding: ${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</h3>
           <div class="panel-note">${T.capital_unknown || ''}</div>
-          ${plan ? `<p class="cap-fact">The only funding figure this plan's own documents give is plan-wide: <strong>${capSrc(P, money(plan.v), plan)}</strong> of ${money(P.plan.total)} (${plan.share}%) has no source identified, and the presentation does not say which projects it belongs to.</p>` : ''}
-          <p class="draw-note">The projects themselves are in <a href="#sec-cap-projects">The projects</a> above, each with the year it first gets money.</p>`;
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects first listed in this plan, with no funding printed">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${fresh.map((p) => `<tr><th scope="row">${esc(p.title)}${zero(p) ? '<span class="cap-none">no amount in the five years shown</span>' : ''}</th><td>${esc(p.fund)}</td>
+              <td class="num">${nowCell(p)}</td></tr>`).join('')}</tbody>
+          </table></div>
+          <p class="draw-note">${T.capital_record || ''}</p>`;
         })()}
       </section>` : ''}
       <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">

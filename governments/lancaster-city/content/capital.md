@@ -14,10 +14,10 @@ The plan itself prints no funding: this breakdown is at plan level only, from th
 These are two vintages of one program, not two programs. The same projects appear in both plans at different amounts, and the years overlap from 2027 to 2030: 2026 is only in the earlier plan, 2031 only in this one. Never add the two totals.
 
 <!-- block: capital_funding_states -->
-The two plans do not print the same things, so these are not the same kind of list. The 2026&ndash;2030 plan printed, for every project, how much was funded and which source paid it. The 2027&ndash;2031 plan prints costs only.
+Every project appears once on this page. A project the two plans share takes this plan's numbers, with the change called out, and its funding is the funding the 2026&ndash;2030 plan gave it &mdash; the last time the City said who would pay. A project only this plan lists has no funding on the record at all.
 
 <!-- block: capital_unknown -->
-This plan contains less than the one before it. It prints no funded total, no source columns and no unfunded total for any project &mdash; the thirteen funding columns the 2026&ndash;2030 plan had. It also has no introduction, no fund summary, no funding-source chart and no debt-service schedules: six pages of table against fourteen. What it adds is 56 more projects and a fifth year.
+These are the projects the 2026&ndash;2030 plan did not list, so nothing on the record says how they would be paid. This plan prints no funded total, no source columns and no unfunded total for any project &mdash; the thirteen funding columns the earlier plan had &mdash; and no introduction, fund summary, funding-source chart or debt-service schedules: six pages of table against fourteen. What it adds is 56 more projects and a fifth year.
 
 <!-- block: capital_unfunded -->
 The City calls a project unfunded when no source of money has been identified for it yet: the project stays in the plan, it is just not paid for.
@@ -27,3 +27,6 @@ The City calls a project unfunded when no source of money has been identified fo
 - **Some lines carry no money.** Where a row has no amount in any of the five years, the page says so; the City lists those projects without an amount in this plan.
 - **The capital budget is separate from the operating budget.** Its money is not in the General Fund's operating totals, and it does not appear in Budget year or Compare with.
 - **Solid Waste &amp; Recycling has no capital plan.** The fund appears in the operating budget but not in this five-year plan.
+
+<!-- block: capital_record -->
+The plan was reviewed at six public meetings before it was adopted. The City's own account of what "unfunded" means, and why those lines stay in the plan, is in the [30 September 2026 meeting record](https://youtu.be/z7X3TjV-mJM?t=690); the six meetings are noted at [4:28](https://youtu.be/z7X3TjV-mJM?t=268).
