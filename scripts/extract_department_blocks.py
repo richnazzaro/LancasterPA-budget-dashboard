@@ -186,7 +186,7 @@ def read_book(path, cfg):
                                                        "amounts": amounts})
                         st["side"] = st["item"] = None
                     elif b is None and st["sum_side"] is not None and amounts:
-                        summary.append((st["fund"], st["sum_side"], amounts[1], page_no))
+                        summary.append((st["fund"], st["sum_side"], amounts, page_no))
                     continue
                 if OBJECT_RE.match(first) or ORG_RE.match(first):
                     label = label[1:]
@@ -297,6 +297,8 @@ def run(pdf, gov):
     for block in blocks:
         if block["fund"] is None:
             raise ValueError(f"p{block['page']}: the block {block['code']} is under no fund heading")
+        section = "General Fund" if block["fund"] == gov.primary_fund else "Other Funds"
+        dept = names.get(block["code"]) or " ".join(block["title"]).strip()
         for side in ("revenue", "expense"):
             entries = block["items"][side]
             lines = [i for i in entries if i["code"] != "Grand Total"]
@@ -305,27 +307,39 @@ def run(pdf, gov):
                 if i["amounts"] is None:
                     raise ValueError(f"p{i['page']}: the row {i['code']} {i['name']!r} prints no amounts")
                 emit(block, side, i)
-            label = f"{block['code']} {side}"
+            label = f"{section} {side}: {dept}"
             if total is None or total["amounts"] is None:
-                check("block total missing", label, "", None, None, block["page"])
+                check("department total", label, "", None, None, block["page"])
                 continue
+            # "department total": the check name build_county's printed totals read (the figure the book prints for a
+            # department's side, against the sum of the lines under it).
             for col, y in ((0, year0), (1, year1)):
-                check("rows foot to the block total", label, str(y), total["amounts"][col] or 0,
+                check("department total", label, f"budget_{y}", total["amounts"][col] or 0,
                       sum(i["amounts"][col] or 0 for i in lines), total["page"])
             printed = block["printed"].get(side)
             if printed is not None:
-                check("block total is the heading's total", label, str(year1), total["amounts"][1] or 0, printed,
-                      block["page"])
+                check("block total is the heading's total", f"{block['code']} {side}", str(year1),
+                      total["amounts"][1] or 0, printed, block["page"])
 
     for fund in sorted({b["fund"] for b in blocks}):
+        section = "General Fund" if fund == gov.primary_fund else "Other Funds"
         for side in ("revenue", "expense"):
-            printed = [s for s in summary if s[0] == fund and s[1] == side]
-            blocksum = sum(i["amounts"][1] or 0 for b in blocks if b["fund"] == fund
-                           for i in b["items"][side] if i["code"] == "Grand Total")
-            for _, _, value, page in printed:
-                check("blocks add up to the fund's summary", f"{fund} {side}", str(year1), value, blocksum, page)
-            if not printed:
-                check("fund summary missing", f"{fund} {side}", str(year1), None, blocksum, None)
+            printeds = [s for s in summary if s[0] == fund and s[1] == side]
+            blocksum = {col: sum(i["amounts"][col] or 0 for b in blocks if b["fund"] == fund
+                                 for i in b["items"][side] if i["code"] == "Grand Total")
+                        for col in (0, 1)}
+            for _, _, amounts, page in printeds:
+                for col, y in ((0, year0), (1, year1)):
+                    check("blocks add up to the fund's summary", f"{fund} {side}", str(y), amounts[col] or 0,
+                          blocksum[col], page)
+            if not printeds:
+                check("fund summary missing", f"{fund} {side}", str(year1), None, blocksum[1], None)
+            elif fund == gov.primary_fund:
+                # "grand total vs departments": the fund's own Grand Total against the department totals under it, in
+                # both years the book prints (build_county's printed totals read this check by its name).
+                for col, y in ((0, year0), (1, year1)):
+                    check("grand total vs departments", f"{section} {side}", f"budget_{y}", printeds[0][2][col],
+                          blocksum[col], printeds[0][3])
 
     checks = acknowledge(pd.DataFrame(checks), doc, gov)
     out_dir = gov.processed

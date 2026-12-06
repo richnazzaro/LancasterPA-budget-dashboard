@@ -406,9 +406,12 @@
 
   /* ---------- shared UI pieces ---------- */
   function statusHTML() {
-    const draft = S.m === 'proposed' || S.m === 'revised';
+    // A year whose book prints the proposal while its adopting resolution is still on record says so even though the
+    // figure it shows is the Budget one (budget.json `proposed.proposal`, from the resolution's edition).
+    const proposal = !!(D.proposed && D.proposed.proposal && D.proposed.year === S.y && S.m === 'budget');
+    const draft = proposal || S.m === 'proposed' || S.m === 'revised';
     const ad = CFG.adopted && CFG.adopted.year === S.y && S.m === 'budget' ? `, ${CFG.adopted.text}` : ''; // the County's newest budget cites its resolution
-    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
+    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${proposal ? STATUS.proposed : STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
   // A link to the reviewed notes on the source books. Only where the government has notes: a link to a section the
