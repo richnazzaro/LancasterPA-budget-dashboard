@@ -5,7 +5,7 @@ id: lancaster-city                       # PLAN.md decision D6
 name: City of Lancaster, Pennsylvania
 short_name: City of Lancaster
 kind: city
-route: city                              # PLAN.md decision D6 (/city/...); today the City has no hash prefix (#/...)
+route: city                              # every City page lives under /city/... (old #/... links redirect)
 
 fiscal_year:
   start_month: 1                         # January to December: Home Rule Charter § 8.01, quoted in web/app.js calSteps()
@@ -72,7 +72,7 @@ display:
     projection:
       label: Projection
       columns: [projection]
-      source: projections_book           # config/2028-2029-Budget-Projections.json (kind: projection)
+      source: projections_book           # books/2028-2029-Budget-Projections.yaml (kind: projection)
   hidden_columns: [actual_ytd]           # AGENTS.md: YTD columns (and a book's own-year proposed column) are never shown; OCR cross-check only
   primary_fund: General Fund
   reserve_name: Reserve Fund             # web/data/budget.json reserve.name; listed last in every Fund list (AGENTS.md)
@@ -83,14 +83,14 @@ features:
   reserve_curve: auto
   elected_units: auto                          # data/processed/fund_balance_*.csv (Fund Balance Projection page)
   staffing: auto                         # web/data/staffing.json from the books' staffing schedules
-  actuals: "off"                           # the City has no audited-actuals view today (web/app.js shows D.actuals only for the County)
+  actuals: "off"                           # the City has no audited-actuals view
   projections: auto                      # data/processed/budget_long_2028-2029-Budget-Projections.csv
-  tax_limit: auto                        # config/tax_limit.json + data/tax_limit_lines.csv (Charter § 8.08 6% test)
-  tax_estimate: auto                     # data/tax_rates.csv has City rows
+  tax_limit: auto                        # content/rules/tax_limit.yaml + content/rules/tax_limit_lines.csv (Charter § 8.08 6% test)
+  tax_estimate: auto                     # mapping/tax_rates.csv has City rows
   budget_calendar: auto                  # content/calendar.yaml; the page "How the City budget is made"
-  context_facts: "off"                     # County only today (data/county/context_facts.csv)
-  unit_descriptions: auto                # data/org_descriptions_2027.csv
-  income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not data/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
+  context_facts: "off"                     # County only (governments/lancaster-county/notes/context_facts.csv)
+  unit_descriptions: auto                # content/org_descriptions.csv
+  income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
 
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"
