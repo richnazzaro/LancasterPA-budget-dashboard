@@ -372,3 +372,29 @@ What can be proven for 2025 (General Fund, original budget, ACFR function agains
 3. Add the flags in section 4 to `governments/lancaster-county/notes/known_issues.csv` and to the About panel.
 4. Combine H, R and EI in any actuals view; keep B, E, F, G, Y separate.
 5. Do the 2023 tie-out again once the 2024 book's OCR gives the 2023 column.
+
+---
+
+# The 2027 book: what it prints and how it is read
+
+Source: `governments/lancaster-county/sources/County-2027-Budget-Book.pdf` (148 pages, text layer, created 2026-12-04, sha256 `8551db27…`, byte-identical to the County's `DocumentCenter/View/23111`). Page numbers below are PDF pages.
+
+**Why a new layout family.** No existing reader could read it, and `detect` showed why: it classed all 148 pages `narrative`, named the family `variance_rows` (the book's column header is the same two-year header the report PDFs print), and the report reader then stopped at p1 with "no line prints four amounts". The geometry says the same thing:
+
+- `xposition_rows` (2024–2026 books) expects a printed `Department` label column (x ≈ 52–160) and a `$` in its own cell (p12, p32); the 2027 book has no label column and no separate `$`.
+- `variance_rows` expects one whole page per fund and side, opened by a `Fund- 2026/2027 Budgeted Revenues` heading, and requires a four-amount line on every page.
+- The 2027 book opens a *department* block with `A - A1111 - Commissioners' Office`, prints the director and the department's two totals, then `Revenues` and `Expenses` tables whose column header repeats on every continuation page, with account names wrapping onto a second line and the amounts sometimes printed before the code on the same line (sub-point ordering).
+
+So the family is `department_blocks` (`scripts/extract_department_blocks.py`). It is `priority` in `detect_columns.FAMILY_SIGNATURES`: both signatures match a block page, and only this reader can read one, so it wins whenever its marker (`<letter> - <department code> - <title>`) is met; a report-only PDF has no such line and still reads as `variance_rows`.
+
+**What it prints, measured.** 51 department blocks, not the 50 the handoff note listed: 37 in the General Fund (pp.16–87) and **14** in the special funds — pp.92, 97, 103, 106, 111, 119, 122, 123, 127, **132**, 139, 142, 144, 145. The note's list of 13 omitted p132 (Early Intervention, `D2100`). Two codes print three times (`A3100` in the General Fund, Fund H and Fund Y) and one block prints another department's code as its only expense line (`B1711` inside the Fund F block on p106). A special fund's block heading still says `General Fund`, so the fund comes from the block's position under the fund's summary pages, never from that line. The fund summaries are at pp.6–15 (General Fund, department and account levels) and pp.89, 94, 99, 107, 114, 124, 129, 134 (the eight special funds).
+
+**Extraction and checks.** 3,694 rows (1,847 per year), 374 checks, none failing: every block's lines foot to its own Grand Total in both printed years, that Grand Total is the total the block's heading prints, and every fund's blocks add up to the Grand Total on that fund's summary pages (both years). The checks the builder reads are named `department total` and `grand total vs departments`, so the site shows the book's printed fund totals rather than labelling its own sum.
+
+**Tie-out (2027).** General Fund revenue 197,820,662.68 and expense 205,260,870.12 — the resolution prints 197,820,663 and 205,260,870, and the summary reports print 197,820,662.68 and 205,260,870.10. The 2-cent gap on expense is the book's own rounding: its 37 department totals add to 205,260,870.12 while its county-wide Grand Total reads 205,260,870.10. Other Funds 142,688,431.52 (resolution 142,688,432; reports 142,688,431.52). Fiscal Affairs p22: revenue 10,381,173.00, expense 40,740,375.60 as printed. All funds, the site's own sum: revenue 340,509,094.20 / expense 347,949,301.64.
+
+**The 2026 column restated.** Compared line by line with the 2026 book, 20 of 1,851 lines differ and they net to 0.14: each is an account reclassification (`7323` Travel → `7343`, `7215` Office Supplies → `7216` Printing, `7334` → `7336`, `7345` → `7349`, and pairs like them). The newest book wins, so 2026's displayed figures come from this book and the differences are listed in `conflicts.json`. Comparisons ignore differences under 50 cents a line: the older books print whole dollars and this one prints cents, which otherwise made ~500 lines look like conflicts.
+
+**Income.** With real lines the site's income rules apply for the first time in 2027: the County Match transfers (`7965` and the receiving funds' `6965` lines, 18,128,846.04) are not income, and charges between the County's own funds (4,978,710.00) are left out of All funds. All funds income therefore shows 317,401,538.16 against the resolution's gross receipts total of 340,509,095 — the reports-based year could only show the gross figure.
+
+**Not read.** The agency-grant summary (p148) and the fund-summary account pages beyond category names (they are used only for the category names and the fund totals). Nothing in the book is inferred: a line the book does not print is not on the site.
