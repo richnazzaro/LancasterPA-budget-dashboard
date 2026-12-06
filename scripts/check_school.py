@@ -73,6 +73,58 @@ def mark(ok: bool) -> str:
     return "ok  " if ok else "FAIL"
 
 
+def check_estimate_conflicts(gov, conflicts, live) -> int:
+    """conflicts.json `kind: estimate`: two forms that estimate one 30 June differently — the fund balance each form's
+    Fund Balance Summary puts at that date, and total indebtedness each form's Schedule of Indebtedness prints. Both
+    are recomputed from the CSVs (fund_balance_*.csv, mapping/debt.csv), so a pair must be listed with both figures and
+    both pages, and every such pair must be listed. The site shows both and names the difference; this is the log."""
+    print("\nTwo forms, one date (conflicts.json `estimate`):")
+    stems = {}
+    for path in sorted(gov.processed.glob("budget_long_*.csv")):
+        for r in read(path):
+            stems.setdefault(r["source_doc"], path.name[len("budget_long_"):-len(".csv")])
+    want = set()
+    at_date = defaultdict(list)
+    for year, doc in sorted(live.items()):
+        path = gov.processed / f"fund_balance_{stems[doc]}.csv"
+        if not path.exists():
+            continue
+        one = {r["line_type"]: r for r in read(path)}
+        for t, lt in (("ending", "ending_balance"), ("beginning", "beginning_balance")):
+            r = one.get(lt)
+            if r and r["as_of_date"]:
+                at_date[r["as_of_date"]].append((t, doc, num(amt(r["amount"])), int(r["source_page"])))
+    for as_of, rows in at_date.items():
+        for e in (x for x in rows if x[0] == "ending"):
+            for b in (x for x in rows if x[0] == "beginning"):
+                if e[1] != b[1] and e[2] != b[2]:
+                    want.add(("balance", as_of, e[1], e[2], e[3], b[1], b[2], b[3]))
+    year_of = {doc: year for year, doc in live.items()}
+    by_date = defaultdict(list)
+    dpath = gov.mapping / "debt.csv"
+    for r in (read(dpath) if dpath.exists() else []):
+        if r["kind"] == "total_indebtedness":
+            by_date[r["as_of"]].append((year_of.get(r["source_doc"], 0), r["source_doc"],
+                                        num(amt(r["amount"])), int(r["source_page"])))
+    for as_of, rows in by_date.items():
+        if len({v for _y, _d, v, _p in rows}) < 2:
+            continue
+        rows.sort()
+        a, b = rows[0], rows[-1]
+        want.add(("total_indebtedness", as_of, a[1], a[2], a[3], b[1], b[2], b[3]))
+    got = {(c["subject"], c["as_of"], c["older"]["doc"], c["older"]["v"], c["older"]["page"],
+            c["newer"]["doc"], c["newer"]["v"], c["newer"]["page"])
+           for c in conflicts if c["kind"] == "estimate"}
+    for x in sorted(want - got):
+        print(f"FAIL {x[0]} at {x[1]}: two forms print different figures; not in conflicts.json")
+    for x in sorted(got - want):
+        print(f"FAIL {x[0]} at {x[1]}: in conflicts.json but the CSVs do not pair these forms")
+    ok = got == want
+    print(f"{mark(ok)} {len(got)} dates two forms estimate differently (expected {len(want)}): "
+          f"{', '.join(sorted({x[0] for x in got})) or 'none'}")
+    return 0 if ok else 1
+
+
 def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     """extra_failures: problems check_dataset.py already found (the government's address pages). data: the folder
     with the JSON to check (default: the government's web/<data_path>)."""
@@ -229,6 +281,7 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     # ---- 5. fund balance -----------------------------------------------------------------------------------
     failures += check_reserve(gov, budget, live, want_book)
     failures += check_debt(budget, docs)
+    failures += check_audited_debt(budget, docs)
     failures += check_actuals(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------
@@ -253,12 +306,19 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
              for c in conflicts if c["kind"] == "value"}
     dup = [c for c in conflicts if c["kind"] == "duplicate_book"]
     want_dup = sum(len(ds) > 1 for ds in editions.values())
+    failures += check_estimate_conflicts(gov, conflicts, live)
     ok = got_c == want_c and len(dup) == want_dup and budget["conflict_count"] == len(conflicts)
     failures += not ok
-    print(f"{mark(ok)} {len(got_c)} value conflicts (expected {len(want_c)}), {len(dup)} duplicate books (expected {want_dup})")
+    print(f"{mark(ok)} {len(got_c)} value conflicts (expected {len(want_c)}), {len(dup)} duplicate books (expected {want_dup}), "
+          f"{budget['conflict_count']} entries in all")
 
     # ---- 8. income rules -----------------------------------------------------------------------------------
     failures += income_rules.check(budget, gov=gov)
+
+    # Hand-kept change notes (notes/change_notes.csv): the same check the City and County run, so every
+    # government prints it — a family check returns before check_dataset's shared tail.
+    from check_dataset import check_change_notes
+    failures += check_change_notes(budget)
 
     print(f"\n{failures} series mismatches")
     return 1 if failures else 0
@@ -516,6 +576,45 @@ def check_debt(budget, docs) -> int:
         else:
             bad += 1
             print(f"FAIL {as_of}: a printed short-term or TOTAL INDEBTEDNESS row is missing")
+    return bad
+
+
+def check_audited_debt(budget, docs) -> int:
+    """mapping/audited_debt.csv (budget.json `audited_debt`): each printed line's beginning + additions - reductions =
+    its printed ending, and the printed lines add to the note's printed total, for every date."""
+    A = budget.get("audited_debt") or {}
+    print("\nAudited long-term debt note (mapping/audited_debt.csv):")
+    if not A.get("rows"):
+        print("   no rows: the government keeps no audited_debt.csv")
+        return 0
+    bad = 0
+    groups = defaultdict(lambda: defaultdict(dict))
+    for r in A["rows"]:
+        groups[(r["as_of"], r["fund"])][r["line"]][r["column"]] = r
+    for (as_of, fund), lines in sorted(groups.items()):
+        total_key = next((k for k, L in lines.items() if next(iter(L.values()))["kind"] == "total"), None)
+        total = lines.get(total_key) if total_key else None
+        for key, L in sorted(lines.items()):
+            if not all(c in L for c in ("beginning", "additions", "reductions", "ending")):
+                bad += 1
+                print(f"FAIL {as_of} {fund} {key}: a printed column is missing")
+                continue
+            want = L["beginning"]["v"] + L["additions"]["v"] - L["reductions"]["v"]
+            ok = abs(L["ending"]["v"] - want) <= 0.5
+            bad += not ok
+            print(f"{mark(ok)} {as_of} {fund} {key}: beginning {L['beginning']['v']:,} + additions "
+                  f"{L['additions']['v']:,} - reductions {L['reductions']['v']:,} = {want:,}, printed ending "
+                  f"{L['ending']['v']:,}")
+        if total is None:
+            bad += 1
+            print(f"FAIL {as_of} {fund}: no printed total row")
+            continue
+        for c in ("beginning", "additions", "reductions", "ending"):
+            want = sum(L[c]["v"] for k, L in lines.items() if k != total_key and c in L)
+            ok = abs(total[c]["v"] - want) <= 0.5
+            bad += not ok
+            print(f"{mark(ok)} {as_of} {fund} {c}: lines add to {want:,}, printed total {total[c]['v']:,}")
+        print(f"     {as_of} {fund}: {docs[total['ending']['doc']]}")
     return bad
 
 

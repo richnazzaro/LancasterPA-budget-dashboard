@@ -49,5 +49,5 @@
    }
   }
  },
- "$comment": "Sections app.js knows: sources, sources_projected, sources_projection, sources_budget_figure, projections, reserve, books, calendar_note, actuals, context, departments, elected, funds, balance, balance_absent, balance_table (layout only), validation, merges, totals, income, known, data, contact."
+ "$comment": "Sections app.js knows: sources, sources_projected, sources_projection, sources_budget_figure, projections, reserve, books, calendar_note, actuals, context, departments, elected, funds, balance, balance_absent, balance_table (layout only), validation, merges, totals, income, known, limits, data, contact."
 }

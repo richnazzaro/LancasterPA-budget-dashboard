@@ -19,6 +19,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
   - [audit_lines.csv](#audit_linescsv)
+  - [audited_debt.csv](#audited_debtcsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
@@ -474,6 +475,26 @@ Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lan
 | `years` | text | optional column | The years this row's codes hold for: empty = every year the line is printed; one year (2024); or an inclusive range (2020-2023). Where the audit splits a line in a later year, its earlier row ends before the split and the split row carries that year. | `2020-2023` |
 | `evidence` | text | yes | The arithmetic that chose the codes: the audited figure against the codes' summed book Actual, year by year, and any book line the codes cannot reach. | `1501001 Police Bureau Exp. Audit vs book: 2023 27,834,595 vs 28,431...` |
 
+### audited_debt.csv
+
+An audited report's note on long-term debt, kept by hand: one row per printed line per column, so the checker re-adds each line's beginning + additions - reductions = ending and the lines to the printed total, rather than trusting the figures.
+
+Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/audited_debt.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `as_of` | text | column yes, value may be empty | The date the note's balances are at, YYYY-MM-DD (the end of the audit's fiscal year). | `2025-06-30` |
+| `fund` | text | yes | The activities group the note's table names. | `Governmental activities` |
+| `line` | text | column yes, value may be empty | A key for one printed line, lower case, the same key in every column: the page groups a line's four figures by it. | `general_obligation_debt` |
+| `kind` | choice: `line`, `total` | yes | line = one liability the note prints; total = the note's printed total of those lines, which the checker re-adds. | `line` |
+| `name` | text | yes | The line's name as printed. | `General Obligation Debt` |
+| `form_code` | code | optional column | The budget form's liability code this line corresponds to (so the page can show the form's own figure for the same date beside it), or blank where the form prints no counterpart (a premium or discount). | `0510` |
+| `column` | choice: `beginning`, `additions`, `reductions`, `ending` | yes | beginning = the prior year-end balance; additions = debt issued in the year; reductions = principal retired and amounts written off; ending = the year-end balance, the sum the checker tests. | `ending` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars, with the printed sign (a figure printed in parentheses is negative). | `266589000` |
+| `source_doc` | text | yes | The audited report's file name, as in books/. | `ACFR-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report that prints the line. | `70` |
+| `evidence` | text | yes | The printed note, heading and line the row comes from. | `Note 8 General Long-Term Liabilities: General Obligation Debt, Endi...` |
+
 ### capital_bonds.csv
 
 The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.
@@ -519,7 +540,7 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
 
-Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`.
+Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`, `governments/lancaster-sd/notes/change_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

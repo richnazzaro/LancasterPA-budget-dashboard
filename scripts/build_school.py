@@ -11,7 +11,9 @@ Figure rule: each form prints one column, its own budget year, so every year sho
 taken from the newest book (by the book YAML's `book_year`, never the file name) that prints the year. Two books
 that print the same line and year differently: the newer book is used and the difference goes to conflicts.json
 (with one year per form this does not normally happen). Two books with the same `book_year`: the later file name is
-used and the other is listed as a duplicate_book conflict.
+used and the other is listed as a duplicate_book conflict. Two forms that estimate one 30 June differently — the
+fund balance, or total indebtedness — are listed too (`kind: "estimate"`, subject `balance` / `total_indebtedness`),
+because the site shows both and names the difference: the About page's conflict count is every disagreement it shows.
 
 Shapes follow the City and County JSON so web/app.js can reuse its code:
   accounts   [account_code, account_name, fund, department, bureau, category]
@@ -59,7 +61,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
-from changes import compare, policy_notes
+from changes import change_notes, compare, policy_notes
 import govconfig
 import income_rules
 import income_sources
@@ -362,6 +364,24 @@ def build_debt(gov, docs) -> dict | None:
                      for r in rows]}
 
 
+def build_audited_debt(gov, docs) -> dict | None:
+    """mapping/audited_debt.csv: an audited report's long-term debt note, kept by hand.
+
+    One row per printed line per column (beginning, additions, reductions, ending), so the page can put the audit's
+    year-end figure beside the forms' and check_school.py can re-add each line's change to its printed ending. The
+    note covers the government's whole general-obligation debt, which is a wider measure than a form's fund block."""
+    path = gov.mapping / "audited_debt.csv"
+    if not path.exists():
+        return None
+    rows = read_csv(path)
+    if not rows:
+        return None
+    out = [{"as_of": r["as_of"], "fund": r["fund"], "line": r["line"], "kind": r["kind"], "name": r["name"],
+            "form_code": r.get("form_code", ""), "column": r["column"], "v": int(parse_amount(r["amount"])),
+            "doc": docs(r["source_doc"]), "p": int(r["source_page"])} for r in rows]
+    return {"rows": out, "dates": sorted({r["as_of"] for r in out})}
+
+
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
     """The Fund Balance Summary of every live book (see the module docstring)."""
     start = gov["fiscal_year"]["start_month"]
@@ -505,7 +525,35 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
     used = {b["doc"] for b in fig_book.values()}
     reserve = build_reserve(gov, processed, live, docs, known)
     debt = build_debt(gov, docs)
+    audited_debt = build_audited_debt(gov, docs)
     actuals = build_actuals(gov, docs)
+    # Two forms, one 30 June: a balance and a debt total each form estimates are disagreements the site shows side by
+    # side (reserve `same_date`, the debt table's note under it). Listed here so the About page's count is the whole set,
+    # each entry carrying both documents and their pages; the newer form's figure is the one the site shows.
+    doc_name = lambda i: docs.items[i]
+    year_of_doc = {b["doc"]: b["year"] for b in live}
+    for x in (reserve or {}).get("same_date", []):
+        conflicts.append({"kind": "estimate", "subject": "balance", "fund": primary, "as_of": x["as_of"],
+                          "older": {"year": x["ending"]["year"], "v": x["ending"]["v"],
+                                    "doc": doc_name(x["ending"]["doc"]), "page": x["ending"]["p"]},
+                          "newer": {"year": x["beginning"]["year"], "v": x["beginning"]["v"],
+                                    "doc": doc_name(x["beginning"]["doc"]), "page": x["beginning"]["p"]},
+                          "difference": x["difference"]})
+    totals = defaultdict(list)
+    for r in (debt or {}).get("rows", []):
+        if r["kind"] == "total_indebtedness":
+            totals[r["as_of"]].append(r)
+    for as_of, rows in sorted(totals.items()):
+        rows = sorted(rows, key=lambda r: year_of_doc.get(doc_name(r["doc"]), 0))
+        if len({r["v"] for r in rows}) < 2:
+            continue
+        old, new = rows[0], rows[-1]
+        conflicts.append({"kind": "estimate", "subject": "total_indebtedness", "fund": new["fund"], "as_of": as_of,
+                          "older": {"year": year_of_doc.get(doc_name(old["doc"])), "v": old["v"],
+                                    "doc": doc_name(old["doc"]), "page": old["p"]},
+                          "newer": {"year": year_of_doc.get(doc_name(new["doc"])), "v": new["v"],
+                                    "doc": doc_name(new["doc"]), "page": new["p"]},
+                          "difference": new["v"] - old["v"]})
     budget = {
         "entity": gov["route"],
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -528,9 +576,12 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "series": dict(sorted(series.items())),
         "printed": printed,
         "known_issues": known,
+        # Hand-kept notes about one pair of figures, by page and target (notes/change_notes.csv).
+        "change_notes": change_notes(docs.items, gov),
         "missing_bureaus": {},
         "reserve": reserve,
         "debt": debt,
+        "audited_debt": audited_debt,
         "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),

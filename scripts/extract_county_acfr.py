@@ -209,16 +209,30 @@ def schedule_rows(page):
     return out, header["basis"]
 
 
+SECTION_WORDS = {"revenues", "expenditures", "other financing sources (uses)", "other financing sources",
+                 "other financing uses"}
+
+
 def join_wrapped(rows):
     """A label printed on two lines ("Excess (deficiency) of revenues over (under)" / "expenditures 1,2 ...") carries
-    its amounts on the second; the second starts in lower case, no label does. The joined row keeps the first
+    its amounts on the second; the second starts in lower case, no label does. A statement printed in capitals wraps
+    the same way ("EXCESS (DEFICIENCY) OF REVENUES" / "OVER (UNDER) EXPENDITURES"): both lines are capitals, and no
+    section heading ("REVENUES", "EXPENDITURES") is followed by a capitals line. The joined row keeps the first
     line's indent, where the label starts."""
+
+    def caps(text):
+        return any(ch.isalpha() for ch in text) and text.upper() == text
+
     out = []
     for label, cells, indent in rows:
-        if cells and label[:1].islower() and out and not out[-1][1]:
-            first = out.pop()
-            out.append((f"{first[0]} {label}", cells, first[2]))
-            continue
+        prev = out[-1] if out else None
+        if cells and prev and not prev[1]:
+            lower = label[:1].islower()
+            capitals = caps(label) and caps(prev[0]) and prev[0].strip().lower() not in SECTION_WORDS
+            if lower or capitals:
+                first = out.pop()
+                out.append((f"{first[0]} {label}", cells, first[2]))
+                continue
         out.append((label, cells, indent))
     return out
 
@@ -286,7 +300,10 @@ def parse_schedule(page, sched, cfg):
     # A statement that prints "Beginning of year" / "End of year" under the net change: read them (every column).
     for label, cells in below:
         low = label.lower()
-        kind = "beginning" if low.startswith("beginning of year") else "ending" if low.startswith("end of year") else None
+        # "Beginning of year" / "End of year", or the same words inside a printed prefix ("Fund Balance - Beginning
+        # of Year", "FUND BALANCE - END OF YEAR").
+        kind = ("beginning" if "beginning of year" in low else
+                "ending" if "end of year" in low else None)
         if kind:
             out.append({"fiscal_year": cfg["fiscal_year"], "doc_type": "actual", "fund": sched["fund"],
                         "book_funds": ";".join(sched.get("book_funds", [])), "acfr_fund": sched["acfr_fund"],
@@ -340,15 +357,24 @@ def schedule_checks(rows, below, add):
         fav = v(r, "final") - v(r, "actual") if r["section"] == "expenditure" else v(r, "actual") - v(r, "final")
         add("variance = favourable difference from final", fund, f"{fund} {r['line']}", "variance",
             v(r, "variance"), fav, page)
-    # Sub-totals (Total instruction ...): the lines printed since the last total row add to it.
+    # Sub-totals (Total instruction ...): the lines under the sub-total's own heading add to it. A heading can print
+    # one line and no sub-total of its own (the 2025 School District statement's facilities line, immediately before
+    # Debt service), so the lines since the last total row are not always the block: take the run of lines ending at
+    # the sub-total that share the heading printed above it.
     group = []
     for r in rows:
         if r["row_type"] == "line":
             group.append(r)
             continue
         if r["row_type"] == "subtotal":
+            head = group[-1]["heading"] if group else ""
+            block = []
+            for g in reversed(group):
+                if g["heading"] != head:
+                    break
+                block.append(g)
             for c in CELLS:
-                add("lines add to sub-total", fund, f"{fund} {r['line']}", c, v(r, c), sum(v(g, c) for g in group), page)
+                add("lines add to sub-total", fund, f"{fund} {r['line']}", c, v(r, c), sum(v(g, c) for g in block), page)
         group = []
     # Fund balance roll-forward on the statement itself, per column: beginning + net change = ending.
     begin, end = (by_type.get(("fund_balance", k), []) for k in ("beginning", "ending"))

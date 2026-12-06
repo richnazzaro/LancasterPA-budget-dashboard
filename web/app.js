@@ -1060,11 +1060,14 @@
   const resEnd = (e) => e.lines.find((l) => l.t === 'ending');
   const resLabel = (e) => `${yl(e.year)} ${e.proposed ? 'Proposed' : e.measure === 'actual' && e.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[e.measure]}`;
   const resBookYear = (e) => (D.books.find((b) => b.doc === D.docs[e.doc]) || {}).year;
-  // What a source document is called in link titles: a budget book, or (County) a budget resolution or an audited report.
+  // What a source document is called in link titles: a budget book, or a budget resolution or an audited report.
+  const auditedDoc = (d) => !!((D.actuals || {}).rows || []).some((x) => x.doc === d)
+    || !!((D.audited_debt || {}).rows || []).some((x) => x.doc === d);
   const docTitle = (d) => {
     const f = D.docs[d], r = (D.reserve?.sources || []).find((x) => x.file === f), a = /^County-ACFR-(\d{4})/.exec(f);
     if (/Presentation\.pdf$/.test(f)) return `${D.context?.year || ''} budget presentation`.trim();
-    return r ? `budget resolution (${r.resolution})` : a ? `${a[1]} audited annual report` : docLabel(d);
+    return r ? `budget resolution (${r.resolution})` : a ? `${a[1]} audited annual report`
+      : auditedDoc(d) ? 'audited annual report' : docLabel(d);
   };
   const srcDoc = (text, d, p) => `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View in the ${esc(docTitle(d))}" aria-label="${esc(text)}: open source page in the ${esc(docTitle(d))}">${text}</a>`;
   /* ---------- Hand-written change notes, and the automatic "what else changed" ----------
@@ -1504,7 +1507,7 @@
     const LAB = { revenues: 'Revenues', expenditures: 'Expenditures', transfers_out: 'Transfers out',
       debt_issued: 'Debt issued', net_change: 'Net change in fund balance', ending_balance: 'Fund balance at year end' };
     const order = ['revenues', 'expenditures', 'transfers_out', 'debt_issued', 'net_change', 'ending_balance'];
-    const cell = (r) => (r ? src(money(r.v), key(r.year, 'budget'), r.doc, r.p) : '—');
+    const cell = (r) => (r ? srcDoc(money(r.v), r.doc, r.p) : '—');
     const body = (A.years || []).map((yr) => order.map((line, i) => {
       const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === line);
       const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === line);
@@ -1518,9 +1521,63 @@
       const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === 'transfers_out');
       return a && b ? `${yl(yr)}: ${mny(-b.v)} budgeted, ${mny(-a.v)} actual` : '';
     }).filter(Boolean);
+    // The audited year-end beside the budget forms' own forecasts for the same 30 June: the audit is what the year
+    // left, the forms are estimates made before it closed, and the page never adds or chains the two.
+    const R = (D.reserve && D.reserve.entries) || [];
+    const estimates = (yr) => R.flatMap((e) => e.lines
+      .filter((l) => l.fy === yr && (l.t === 'beginning' || l.t === 'ending'))
+      .map((l) => ({ year: e.year, v: l.v, doc: e.doc, p: l.p })))
+      .filter((x, i, all) => all.findIndex((z) => z.year === x.year && z.v === x.v) === i)
+      .map((x) => `${srcDoc(money(x.v), x.doc, x.p)} (the ${formWord(x.year)})`);
+    const against = (A.years || []).map((yr) => {
+      const a = rows.find((r) => r.year === yr && r.column === 'actual' && r.line === 'ending_balance');
+      const es = estimates(yr);
+      return a && es.length ? `${yl(yr)}, ${money(a.v)}: ${andList(es)}` : '';
+    }).filter(Boolean);
     return `<section class="panel" aria-labelledby="audit-t"><h2 class="panel-title" id="audit-t">What the Audits Show</h2>
-      <p class="panel-note">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The report counts transfers to other funds and borrowed money as other financing, not as expenditures, so its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''} Its actuals are on the GAAP basis; the budget forms' figures are estimates.</p>
-      <div class="table-scroll"><table class="table tight" aria-label="Final budget and actual, by year"><thead><tr><th scope="col">Year</th><th scope="col">Line</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+      <p class="panel-note">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The auditor's opinion covers this statement, so its actual column is audited; the budget forms' figures are estimates. The report counts transfers to other funds and borrowed money as other financing, not as expenditures, so its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''}</p>
+      <div class="table-scroll"><table class="table tight" aria-label="Final budget and actual, by year"><thead><tr><th scope="col">Year</th><th scope="col">Line</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual</th></tr></thead><tbody>${body}</tbody></table></div>
+      ${against.length ? `<p class="draw-note">Each audited year-end beside the budget forms' forecasts for the same 30 June — audit first, then the forms' figures: ${against.join('; ')}. The audit is what the year left; the forms are estimates made before it closed. Both are shown, never added together and never used to correct one another.</p>` : ''}</section>`;
+  }
+
+  /* The audit's own long-term debt note (budget.json `audited_debt`, mapping/audited_debt.csv): the general-obligation
+     debt the auditor reports at a year-end, how it moved over the year, and the form's line for the same date. It is a
+     wider measure than the form's fund block, so its figures sit beside the form's and are never added to them; where
+     the two disagree the page gives both, and where the newest form prints that line for the following 30 June it says
+     whether the schedule's step is its own earlier estimate catching up or a year's borrowing. */
+  function auditedDebt(form) {
+    const A = D.audited_debt, rows = (A && A.rows) || [];
+    if (!rows.length) return '';
+    const COLS = [['beginning', 'Beginning balance'], ['additions', 'Additions'], ['reductions', 'Reductions']];
+    return [...new Set(rows.map((r) => r.as_of))].sort().reverse().map((asOf) => {
+      const at = rows.filter((r) => r.as_of === asOf), keys = [...new Set(at.map((r) => r.line))];
+      const one = (ln, c) => at.find((r) => r.line === ln && r.column === c) || null;
+      const cell = (r) => (r ? srcDoc(money(r.v), r.doc, r.p) : '—');
+      const body = keys.map((ln) => `<tr><th scope="row">${esc(one(ln, 'ending').name)}</th>${COLS.map(([c]) => `<td class="num">${cell(one(ln, c))}</td>`).join('')}<td class="num">${cell(one(ln, 'ending'))}</td></tr>`).join('');
+      // The line the form prints for the same date, and its figure for the 30 June after: enough to tell a correction
+      // from borrowing without naming a fund or a code in the code.
+      const linked = at.find((r) => r.form_code) || null;
+      const goEnd = linked ? one(linked.line, 'ending') : null;
+      const formAt = (d) => (linked && d ? form.at(d).find((r) => r.kind === 'line' && r.code === linked.form_code) : null);
+      const here = formAt(asOf), laterDate = form.dates.find((d) => d > asOf), later = formAt(laterDate);
+      const added = linked ? one(linked.line, 'additions') : null, cut = linked ? one(linked.line, 'reductions') : null;
+      const cmp = [];
+      if (here && goEnd) {
+        const diff = goEnd.v - here.v;
+        cmp.push(`For the same date the form's schedule lists ${money(here.v)} of ${esc(linked.name.toLowerCase())}; the audit's figure is ${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}.`);
+      }
+      if (added && cut) {
+        cmp.push(`The audit records ${money(added.v)} added and ${money(cut.v)} of reductions in the year to ${longDate(asOf)}.`);
+      }
+      if (later && goEnd && here) {
+        const gap = later.v - goEnd.v, step = later.v - here.v;
+        cmp.push(`The newest form's figure for ${longDate(laterDate)} is ${money(later.v)}, ${money(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} the audited ${longDate(asOf)} figure, so the ${money(step)} step the schedule shows between the two dates is its earlier estimate catching up with debt the audit already reports, not ${money(step)} borrowed in the year between.`);
+      }
+      return `<h3 class="wc-h3">The Audit's Figure for ${esc(longDate(asOf))}</h3>
+        <p class="panel-note">From the report's note on long-term liabilities: the debt is at face value, and the premium and discount the report carries with it are the other two lines (the discount is carried as a negative amount). The beginning balance is at the 30 June before; amounts printed in parentheses in the report are negative here.</p>
+        <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${COLS.map(([, t]) => `<th scope="col" class="num">${t}</th>`).join('')}<th scope="col" class="num">${esc(longDate(asOf))}</th></tr></thead><tbody>${body}</tbody></table></div>
+        <p class="draw-note">The audit's figure covers the district's whole general-obligation debt; the form's schedule covers the fund block it prints, so the two are set side by side and never added. ${cmp.join(' ')}</p>`;
+    }).join('');
   }
 
   function debtBlock(y) {
@@ -1547,13 +1604,13 @@
       return `<p class="draw-note">Two forms estimate ${esc(longDate(d))}: ${doc(a.doc)} puts total indebtedness at ${money(a.v)}; ${doc(b.doc)}, made later, at ${money(b.v)}, ${money(Math.abs(b.v - a.v))} ${b.v > a.v ? 'higher' : 'lower'}${why ? ` (${why})` : ''}. The column shows the newer figure; the older one is named here.</p>`;
     }).join('');
     return `<section class="panel" aria-labelledby="debt-t"><h2 class="total-label" id="debt-t">What the District Owes</h2>
-      <p class="panel-note">The form's own Schedule of Indebtedness: what the district owed on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints — bonds, extended-term financing, leases and other right-to-use arrangements, compensated absences; short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>
+      <p class="panel-note">The form's own Schedule of Indebtedness: the debt the form's schedule lists on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints — bonds, extended-term financing, leases and other right-to-use arrangements, compensated absences; short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>
       <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${dates.map((d) => `<th scope="col" class="num">${esc(longDate(d))}</th>`).join('')}</tr></thead><tbody>
       ${codes.map((c) => lineRow(label(c), (d) => at(d).find((r) => r.code === c))).join('')}
       ${lineRow('Total long-term', (d) => find(d, 'long_term_total'))}
       ${lineRow('Short-term payables', (d) => find(d, 'short_term'))}
       ${lineRow('Total indebtedness', (d) => find(d, 'total_indebtedness'))}
-      </tbody></table></div>${notes}</section>`;
+      </tbody></table></div>${notes}${auditedDebt({ at, dates })}</section>`;
   }
 
   function drawFormBalance() {
@@ -5125,6 +5182,7 @@
       income: () => AT('income', [ownFunds(), termHref('term-income'), resv]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
       corrections: () => AT('corrections', [correctionsHTML]),
+      limits: () => AT('limits'),
       who: () => (CFG.contact_email ? AT('who', [esc(CFG.contact_email)]) : ''),
       data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
       contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),

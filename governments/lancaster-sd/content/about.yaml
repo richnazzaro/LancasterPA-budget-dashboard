@@ -4,11 +4,12 @@ layout:
   columns:
     - [sources, reserve, books]
     - [departments, validation, totals, income, corrections, data, who, contact]
-  after: []
+  after: [limits]
 text:
   sources: |
     <h2 class="about-h">Sources</h2>
     <p>Every figure comes from {0} annual General Fund budget forms for the School District of Lancaster, Pennsylvania, as filed with the Pennsylvania Department of Education. Each form prints the district's budget for one school year, July 1 to June 30, so this site shows one figure per year: the <strong>Budget</strong> the form reports. Every number links to the page of the form it came from.</p>
+    <p>The Fund balance page also carries the district's audited annual financial reports for 2022–23, 2023–24 and 2024–25: each report's Budgetary Comparison Statement (the final budget beside what was actually received and spent) and the auditor's own figure for the district's general-obligation debt. Those figures are the auditor's; the forms' figures are the district's estimates, and the two are shown side by side and never added together.</p>
     <p>Years appear as soon as the form that reports them has been processed.</p>
   reserve: |
     <h2 class="about-h">{0}</h2>
@@ -24,7 +25,7 @@ text:
     <p>The form prints its spending function by function — 1100 Regular Programs, 1200 Special Programs and so on — and this site groups the functions into the areas the form's codes mark: {5}. Each line item belongs to one function, and each function to its area, so a year can be read at either level: a line adds up to its function (1100-100 personnel salaries under 1100 Regular Programs), and a function to its area. The revenue codes group the money the same way — 6000 local, 7000 state and 8000 federal sources, then 9000 other financing, which the site does not count as income.</p>
   validation: |
     <h2 class="about-h">Validation</h2>
-    <p>Every line was read from the form's text by script, never retyped. Figures are shown as printed, never adjusted. Every total the form prints is kept with its page, and the site adds up the lines under it only to check it; a printed total the lines do not reach is kept and explained. Where two forms disagree about the same figure, the site uses the newer form and logs the disagreement ({0} so far). Lines of $0 are left out.</p>
+    <p>Every line was read from the form's text by script, never retyped. Figures are shown as printed, never adjusted. Every total the form prints is kept with its page, and the site adds up the lines under it only to check it; a printed total the lines do not reach is kept and explained. Where two forms disagree about the same figure, the site shows both or uses the newer form, and logs the disagreement ({0} so far). Lines of $0 are left out.</p>
   totals: |
     <h2 class="about-h" id="about-totals">Printed and calculated totals</h2>
     <p>Every total is shown exactly as {0} printed it, and links to its page. The site adds up the lines under each printed total — each function, each spending category, each revenue group and the totals on the summary pages — only to check it. A difference of up to $5 on a section total, or up to 50 cents for each line in a larger roll-up, is {1} rounding to whole dollars and is not mentioned.</p>
@@ -49,3 +50,8 @@ text:
   contact: |
     <h2 class="about-h">Contact</h2>
     <p>Found an error, or have a question about a figure? Email <a href="mailto:{0}">{0}</a>.</p>
+
+  limits: |
+    <h2 class="about-h" id="about-limits">What this site doesn't cover</h2>
+    <p>These pages are the District's General Fund, from its annual state budget forms. The other funds it keeps — food service, building projects, student activities — are not here, so their money is in none of the totals. Also not here: how many people the District employs, which the form does not print; how many students it enrolls, and spending per student; the District's pension liability; descriptions of what each area's work is; and the plans behind its building projects.</p>
+    <p>Each form prints one school year's budget, so every year has one figure and the site projects none. It shows no proposed or amended version of a year's budget: the figure is the form's Budget. The form also prints no split between the parts of its 900 Other Uses of Funds line — what is debt principal and what is money moved to another fund — so the site cannot show that split.</p>
