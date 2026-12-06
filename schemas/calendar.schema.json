@@ -32,6 +32,16 @@
     "Who prepares and approves the budget, and by when."
    ]
   },
+  "take_part": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["section", "label"],
+   "description": "The Overview's \"Next:\" line links here as well: the panel of this page that says how a resident can take part (speak, send a comment). Leave out when the page has no such panel.",
+   "properties": {
+    "section": {"type": "string", "description": "The id of that panel in sections.", "examples": ["cal-public"]},
+    "label": {"type": "string", "description": "The link's words.", "examples": ["How to take part"]}
+   }
+  },
   "home_rule": {
    "type": "object",
    "description": "A second page from the same file, at /<route>/home-rule: the panels marked page: home-rule, under this heading and intro. A government without this block has no Home Rule page and no rail item for it.",
@@ -228,6 +238,16 @@
       "examples": [
        "If it does not pass"
       ]
+     },
+     "date_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "description": "Where the date of this step was posted (a legal notice, an agenda), for the Overview's \"Next:\" line. Without it the line links the step's `cite` section; with neither it carries no source link.",
+      "properties": {
+       "label": {"type": "string", "description": "The link's words.", "examples": ["the notice"]},
+       "url": {"type": "string", "pattern": "^https://", "description": "The notice's address."}
+      }
      },
      "cite": {
       "type": "object",

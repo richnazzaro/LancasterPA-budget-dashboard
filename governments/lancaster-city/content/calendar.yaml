@@ -20,6 +20,9 @@
 title: How the City budget is made
 nav_label: The Budget Calendar
 intro: Who prepares the City's budget, who approves it, and by when, under the City's {charter_title}. Every rule here links to the page that sets it out.
+take_part:                       # the Overview's "Next:" line also links this panel (web/app.js overviewNextHTML)
+  section: cal-public
+  label: When you can take part
 # A second page from this file, at /city/home-rule (owner, 2026-12-03): the panels marked `page: home-rule` state what the
 # charter requires, which is a different question from when it happens, so they are not on the calendar page. A
 # government without this block has no Home Rule page and no rail item for it.
@@ -199,6 +202,9 @@ steps:
   deadline: false
   when: Tuesday, December 8, 2026, 6:30 p.m.
   date: '2026-12-08'
+  date_source:
+    label: the notice
+    url: https://lancasteronline.com/publicnotices/notice-of-availability-of-budget-and-action-on-ordinances-by-the-city-of-lancaster-notice/article_1f8005cf-320c-5f56-b780-21793db26645.html
   cite:
     doc: charter
     section: 7.04(a)

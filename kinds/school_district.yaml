@@ -29,6 +29,7 @@ text:                            # sentences that differ by kind (inline Markdow
   figures_note: Every figure on the District pages is one of these.
   years_note: Each year shows the District's budget for that school year.
   department_figure_word: Spending
+  primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
   department_label: Area               # generic default; one area as a label: the list that switches between areas on an area's page, "Area not found"
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
   jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers

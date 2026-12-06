@@ -69,15 +69,17 @@
         <div class="entity-switch" id="entity-switch" role="group" aria-label="Budget"></div>
         <p class="tagline" id="tagline"></p>
       </div>
-      <!-- Every link here points at / until app.js sets each one to the open government's address (applyChrome). This
+      <!-- Every link here points at / until app.js sets each one to the open government's address (applyChrome). The entries
+           that start hidden (the calendar, Capital Plan, Home Rule) have no href at all: applyChrome gives one only to a
+           government that has the page, so no government carries a link to a page it lacks. This
            file is also copied to every address (scripts/build_pages.py), so its own links are root-absolute. -->
       <nav aria-label="Sections"><ul class="site-nav" id="site-nav">
         <li><a href="/" data-nav="home">Overview</a></li>
         <li><a href="/" data-nav="changes">What changed</a></li>
         <li><a href="/" data-nav="tax">Your taxes</a></li>
-        <li hidden><a href="/" data-nav="calendar"></a></li>
-        <li hidden><a href="/" data-nav="capital">Capital Plan</a></li>
-        <li hidden><a href="/" data-nav="home-rule"></a></li>
+        <li hidden><a data-nav="calendar"></a></li>
+        <li hidden><a data-nav="capital">Capital Plan</a></li>
+        <li hidden><a data-nav="home-rule"></a></li>
         <li><a href="/" data-nav="terms">Funds and terms</a></li>
         <li><a href="/" data-nav="about">About the data</a></li>
       </ul></nav>
@@ -110,6 +112,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="/app.js?v=20261206capaudit1"></script>
+  <script src="/app.js?v=20261206rroverview3"></script>
 </body>
 </html>
