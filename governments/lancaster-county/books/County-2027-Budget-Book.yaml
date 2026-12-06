@@ -1,0 +1,35 @@
+# County-2027-Budget-Book.yaml — one County PDF: how to read it.
+# Schema: schemas/book.schema.json. The County's 2027 book is an OpenBook print (PDF title "Budget Book Print Page"),
+# one block per department: a heading line, the year's revenue and expense totals, then Revenues and Expenses tables
+# of account lines in the two-year columns. Read by scripts/extract_department_blocks.py (layout family
+# department_blocks). Kept in sources/ at the top, like the older books.
+source_doc: County-2027-Budget-Book.pdf
+layout_family: department_blocks
+status: reviewed
+entity: County of Lancaster, PA
+book_year: 2027
+years: [2026, 2027]
+title: County Budget for the Fiscal Year
+edition: >-
+  Proposed: published 2026-12-04 as the 2027 Budget Book, the account lines behind the 2027 Budget Reports;
+  Resolution No. 78 of 2026 is on record for public inspection until the adoption vote on 2026-12-23.
+url: https://www.lancastercountypa.gov/DocumentCenter/View/23111
+original_file_name: 2027%20Budget%20Book.pdf
+# The fund title printed above a fund's summary pages -> the fund name used everywhere else (mapping/funds.csv).
+# A special fund's department block still prints "General Fund" in its own heading; the fund is taken from the block's
+# position under these summaries, never from that line.
+fund_titles:
+  General Fund: General Fund
+  Liquid Fuels Fund: Fund B
+  Drug & Alcohol Fund: Fund E
+  Domestic Relations Fund: Fund F
+  Office of Aging Fund: Fund G
+  Mental Health Fund: Fund H
+  Intellectual Disabilities Fund: Fund R
+  Early Intervention Fund: Fund EI
+  Child Welfare Fund: Fund Y
+_reviewed: >-
+  Checked against the PDF: 148 pages, text layer, created 2026-12-04 (byte-identical to the County's DocumentCenter
+  View/23111). The 50 department blocks (37 in the General Fund) and the eight special-fund summaries print the
+  two-year columns the reader places by position; every block foots to its own Grand Total and to the totals its
+  heading prints, and each fund's blocks add up to that fund's printed summary total.

@@ -52,8 +52,8 @@
     },
     "layout_family": {
       "type": "string",
-      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution", "variance_rows", "capital_matrix"],
-      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows); capital_matrix = a capital improvement plan (one row per project, one amount column per plan year, printed section totals). lineitem_columns books choose how pages are read with `reading`.",
+      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution", "variance_rows", "department_blocks", "capital_matrix"],
+      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows); department_blocks = a budget book of one block per department (a heading, then that department's Revenues and Expenses tables in the same two-year columns); capital_matrix = a capital improvement plan (one row per project, one amount column per plan year, printed section totals). lineitem_columns books choose how pages are read with `reading`.",
       "examples": ["lineitem_columns"]
     },
     "folder": {

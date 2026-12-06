@@ -332,6 +332,22 @@ def _resolutions(gov, pdfs):
     return extract_county_resolutions.main([], gov=gov)
 
 
+def _department_blocks(gov, pdfs):
+    """A budget book of one block per department (extract_department_blocks.py), then every pair of books printing the
+    same year -- its older column is checked against the book that budgeted that year."""
+    import extract_department_blocks
+    import extract_county
+    status = 0
+    for p in pdfs:
+        code, rep = extract_department_blocks.run(p, gov)
+        print("\n".join(rep))
+        status = max(status, code)
+    for year, a, b, n, nd, net in extract_county.crossbook(gov):
+        print(f"cross-book {year}: {a} vs {b}: {n} lines, {nd} differ (net {net:+,.0f}); "
+              f"see {govconfig.rel(gov.processed)}/crosscheck_{year}_{a}_vs_{b}.csv")
+    return status
+
+
 def _audited_reports(gov, pdfs):
     """Audited reports: actuals by fund (budgetary basis) and fund balances (GAAP), tied out to the budget books."""
     import extract_county_acfr
@@ -366,13 +382,14 @@ READERS = {
     ("xposition_rows", None): Reader("family", _xposition_books),
     ("budget_resolution", None): Reader("family", _resolutions),
     ("variance_rows", None): Reader("family", _summaries),
+    ("department_blocks", None): Reader("family", _department_blocks),
     ("audited_report", None): Reader("family", _audited_reports),
     ("capital_matrix", None): Reader("family", _capital_books),
 }
 # The order the "family" readers run in after the per-book readers: resolutions and audited reports are checked
 # against the budget books' output, and the summary reports against the resolutions', so they come after them. A
 # capital plan depends on no other family, so it runs last.
-FAMILY_ORDER = ["xposition_rows", "budget_resolution", "variance_rows", "audited_report", "capital_matrix"]
+FAMILY_ORDER = ["xposition_rows", "department_blocks", "budget_resolution", "variance_rows", "audited_report", "capital_matrix"]
 
 
 def reader_key(cfg):
@@ -472,7 +489,7 @@ def context_facts(gov, pdfs):
 # After the per-book readers: the family readers and the context-facts check, in this order. The resolutions are
 # checked against the budget books' output, the summary reports against the resolutions', context facts cite the
 # resolutions and books, and the audited reports are tied out to the books.
-AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance_rows", "audited_report",
+AFTER_BOOKS = ["xposition_rows", "department_blocks", "budget_resolution", "context_facts", "variance_rows", "audited_report",
                "capital_matrix"]
 # A family that runs whenever another one does (the resolutions are re-checked against fresh budget books).
 RUNS_WITH = {"xposition_rows": ["budget_resolution"]}

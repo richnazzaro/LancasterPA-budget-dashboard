@@ -12,6 +12,7 @@ A County year is a **family of documents**, not one book:
 | Budget resolution | one page: receipts, expenditures, fund balance, the tax rate, the assessed value | `budget_resolution` | `sources/Resolutions/` |
 | Audited annual report (ACFR) | the budget-versus-actual schedules and the GAAP fund balances, 2023–2025 | `audited_report` | `sources/ACFR/` |
 | Revenue and Expense Summary reports | the County's 2027 OpenBook reports: every fund's revenue and expense by department (totals only) and by account (fund-wide), the 2026 and 2027 columns with the variance | `variance_rows` | `sources/Reports/` |
+| 2027 Budget Book | the County's 2027 book, an OpenBook print: one block per department (a heading, the year's revenue and expense totals, then that department's Revenues and Expenses account lines in the 2026 and 2027 columns), and a summary page per fund | `department_blocks` | `sources/` |
 | Budget presentation | slides used only for the context facts, never as a primary source | — | `sources/` |
 
 The budget presentation is named in `government.yaml` `context.presentation` and skipped by the book run. A County book is **not** a line-item book with org-object codes: it prints funds, letter groups (General Government, Public Safety, …) and departments, and account totals for the fund as a whole.

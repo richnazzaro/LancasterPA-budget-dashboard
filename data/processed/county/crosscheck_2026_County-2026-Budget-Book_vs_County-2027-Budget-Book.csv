@@ -1,0 +1,1852 @@
+fiscal_year,section,fund,department_code,side,account,older,account_name,older_page,newer,newer_page,diff,differs
+2026,General Fund,,A1100,expense,7361,0.0,Program Support Payment,12.0,0.0,,0.0,False
+2026,General Fund,,A1111,expense,7111,309404.0,Elected Officials,12.0,309403.82,16.0,-0.17999999999301508,False
+2026,General Fund,,A1111,expense,7112,0.0,Executive,12.0,0.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7113,475435.0,Professional (Full-Time Employees),12.0,475434.74,16.0,-0.2600000000093132,False
+2026,General Fund,,A1111,expense,7114,0.0,Staff,12.0,0.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7115,0.0,Wages (Part-Time Employees),12.0,0.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7119,0.0,Tax Collectors,12.0,0.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7121,60040.0,Fica,12.0,60040.15,16.0,0.1500000000014552,False
+2026,General Fund,,A1111,expense,7122,54350.0,Retirement,12.0,54350.07,16.0,0.06999999999970896,False
+2026,General Fund,,A1111,expense,7123,3632.0,Life Insurance,12.0,3632.23,16.0,0.2300000000000182,False
+2026,General Fund,,A1111,expense,7127,540.0,Unemployment Comp,12.0,540.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7128,3218.0,Worker's Comp,12.0,3217.84,16.0,-0.15999999999985448,False
+2026,General Fund,,A1111,expense,7131,155719.0,Capital BlueCross,12.0,155718.72,16.0,-0.27999999999883585,False
+2026,General Fund,,A1111,expense,7132,3957.0,Dental,12.0,3957.12,16.0,0.11999999999989086,False
+2026,General Fund,,A1111,expense,7133,1518.0,Vision,12.0,1518.48,16.0,0.4800000000000182,False
+2026,General Fund,,A1111,expense,7215,4579.0,Office Supplies,12.0,4578.93,16.0,-0.06999999999970896,False
+2026,General Fund,,A1111,expense,7216,0.0,,,0.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7228,800.0,Other Equipment & Furniture,12.0,800.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7318,1200.0,Other Professional Services,12.0,1200.0,16.0,0.0,False
+2026,General Fund,,A1111,expense,7321,1473.0,Phone Lines and Internet Services,12.0,1472.72,17.0,-0.2799999999999727,False
+2026,General Fund,,A1111,expense,7322,1400.0,Postage,12.0,1400.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7323,3250.0,Travel,12.0,3250.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7326,4200.0,Advertising & Public Relations,12.0,4200.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7328,5600.0,Staff Development,12.0,5600.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7332,1500.0,Printing,12.0,1500.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7334,1310.0,Rent,12.0,1309.88,17.0,-0.11999999999989086,False
+2026,General Fund,,A1111,expense,7336,500.0,Equipment Maintenance & Repair,12.0,500.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7344,0.0,Travel - Other,12.0,0.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7349,17200.0,Subscription Software,12.0,17200.2,17.0,0.2000000000007276,False
+2026,General Fund,,A1111,expense,7361,2500.0,Program Support Payment,12.0,2500.0,17.0,0.0,False
+2026,General Fund,,A1111,expense,7367,41100.0,Association Dues,12.0,41100.0,17.0,0.0,False
+2026,General Fund,,A1111,revenue,6311,0.0,,,0.0,16.0,0.0,False
+2026,General Fund,,A1111,revenue,6444,581368.0,Other Fees,9.0,581368.0,16.0,0.0,False
+2026,General Fund,,A1111,revenue,6721,7200.0,Rent & Royalty,9.0,7200.0,16.0,0.0,False
+2026,General Fund,,A1111,revenue,6734,0.0,,,0.0,16.0,0.0,False
+2026,General Fund,,A1112,expense,7111,0.0,Elected Officials,12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7112,0.0,Executive,12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7113,577259.0,Professional (Full-Time Employees),12.0,577259.18,18.0,0.18000000005122274,False
+2026,General Fund,,A1112,expense,7114,0.0,Staff,12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7115,0.0,Wages (Part-Time Employees),12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7119,0.0,Tax Collectors,12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7121,44160.0,Fica,12.0,44160.33,18.0,0.33000000000174623,False
+2026,General Fund,,A1112,expense,7122,39975.0,Retirement,12.0,39975.2,18.0,0.19999999999708962,False
+2026,General Fund,,A1112,expense,7123,2672.0,Life Insurance,12.0,2671.56,18.0,-0.44000000000005457,False
+2026,General Fund,,A1112,expense,7127,600.0,Unemployment Comp,12.0,600.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7128,2367.0,Worker's Comp,12.0,2366.76,18.0,-0.23999999999978172,False
+2026,General Fund,,A1112,expense,7131,173021.0,Capital BlueCross,12.0,173020.8,18.0,-0.20000000001164153,False
+2026,General Fund,,A1112,expense,7132,4397.0,Dental,12.0,4396.8,18.0,-0.1999999999998181,False
+2026,General Fund,,A1112,expense,7133,1687.0,Vision,12.0,1687.2,18.0,0.20000000000004547,False
+2026,General Fund,,A1112,expense,7215,9480.0,Office Supplies,12.0,9480.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7222,100.0,Cleaning Supplies,12.0,100.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7227,1200.0,Other Oper Supplies,12.0,1200.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7229,0.0,Uniforms,12.0,0.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7244,3600.0,Equip & Motor Vehicle Supplies,12.0,3600.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7251,980.0,Other Software,12.0,980.0,18.0,0.0,False
+2026,General Fund,,A1112,expense,7318,790.0,Other Professional Services,12.0,790.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7321,2400.0,Phone Lines and Internet Services,12.0,2400.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7322,3100.0,Postage,12.0,3100.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7323,450.0,Travel,12.0,450.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7326,6000.0,Advertising & Public Relations,12.0,6000.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7328,5000.0,Staff Development,12.0,5000.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7332,790.0,Printing,12.0,790.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7334,14796.0,Rent,12.0,14796.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7336,1100.0,Equipment Maintenance & Repair,12.0,1100.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7337,2700.0,Auto/Vehicle Maint & Repair,12.0,2700.0,19.0,0.0,False
+2026,General Fund,,A1112,expense,7360,15801.0,Vehicle Leases,12.0,15801.48,19.0,0.47999999999956344,False
+2026,General Fund,,A1112,expense,7367,1105.0,Association Dues,12.0,1105.0,19.0,0.0,False
+2026,General Fund,,A1112,revenue,6734,0.0,,,0.0,18.0,0.0,False
+2026,General Fund,,A1112,revenue,6741,0.0,,,0.0,18.0,0.0,False
+2026,General Fund,,A1113,expense,7111,0.0,Elected Officials,12.0,0.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7112,0.0,Executive,12.0,0.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7113,665197.0,Professional (Full-Time Employees),12.0,665197.22,20.0,0.21999999997206032,False
+2026,General Fund,,A1113,expense,7114,0.0,Staff,13.0,0.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7115,0.0,Wages (Part-Time Employees),13.0,0.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7119,0.0,Tax Collectors,13.0,0.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7121,50888.0,Fica,13.0,50887.59,20.0,-0.41000000000349246,False
+2026,General Fund,,A1113,expense,7122,46065.0,Retirement,13.0,46064.91,20.0,-0.08999999999650754,False
+2026,General Fund,,A1113,expense,7123,3079.0,Life Insurance,13.0,3078.53,20.0,-0.4699999999997999,False
+2026,General Fund,,A1113,expense,7127,540.0,Unemployment Comp,13.0,540.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7128,2727.0,Worker's Comp,13.0,2727.31,20.0,0.30999999999994543,False
+2026,General Fund,,A1113,expense,7131,155719.0,Capital BlueCross,13.0,155718.72,20.0,-0.27999999999883585,False
+2026,General Fund,,A1113,expense,7132,3957.0,Dental,13.0,3957.12,20.0,0.11999999999989086,False
+2026,General Fund,,A1113,expense,7133,1518.0,Vision,13.0,1518.48,20.0,0.4800000000000182,False
+2026,General Fund,,A1113,expense,7215,8000.0,Office Supplies,13.0,8000.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7251,4000.0,Other Software,13.0,4000.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7318,128600.0,Other Professional Services,13.0,128600.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7321,4280.0,Phone Lines and Internet Services,13.0,4280.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7322,800.0,Postage,13.0,800.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7323,1340.0,Travel,13.0,1340.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7326,2500.0,Advertising & Public Relations,13.0,2500.0,20.0,0.0,False
+2026,General Fund,,A1113,expense,7328,4000.0,Staff Development,13.0,4000.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7329,6000.0,Transportation,13.0,6000.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7330,0.0,,,0.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7332,600.0,Printing,13.0,600.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7334,2080.0,Rent,13.0,2080.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7336,2000.0,Equipment Maintenance & Repair,13.0,2000.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7346,500.0,Misc Services,13.0,500.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7367,2125.0,Association Dues,13.0,2125.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7387,45000.0,Wellness,13.0,45000.0,21.0,0.0,False
+2026,General Fund,,A1113,expense,7395,0.0,,,0.0,21.0,0.0,False
+2026,General Fund,,A1113,revenue,6444,148000.0,Other Fees,9.0,148000.0,20.0,0.0,False
+2026,General Fund,,A1113,revenue,6734,0.0,,,0.0,20.0,0.0,False
+2026,General Fund,,A1114,expense,7114,0.0,Staff,13.0,0.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7199,0.0,Payroll Contra,13.0,0.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7312,14750.0,Management Consulting,13.0,14750.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7331,1326103.0,Insurance,13.0,1326103.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7334,700000.0,Rent,13.0,700000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7336,394379.0,Equipment Maintenance & Repair,13.0,394379.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7347,20000.0,Refunds,13.0,20000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7361,80000.0,Program Support Payment,13.0,80000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7376,300000.0,Constable Costs,13.0,300000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7377,600000.0,Sheriff Constables,13.0,600000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7951,4740278.0,Interest Expense,13.0,4740277.86,22.0,-0.13999999966472387,False
+2026,General Fund,,A1114,expense,7952,77900.0,Bank Charges,13.0,77900.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7953,10800000.0,Bond Redemption,13.0,10800000.0,22.0,0.0,False
+2026,General Fund,,A1114,expense,7965,17293198.0,Transfers To Other Funds,13.0,17293198.0,22.0,0.0,False
+2026,General Fund,,A1114,revenue,6444,723000.0,Other Fees,9.0,723000.0,22.0,0.0,False
+2026,General Fund,,A1114,revenue,6711,1500000.0,Interest,9.0,1500000.0,22.0,0.0,False
+2026,General Fund,,A1114,revenue,6713,145000.0,Loan Repayment Principal,9.0,145000.0,22.0,0.0,False
+2026,General Fund,,A1114,revenue,6721,1184900.0,Rent & Royalty,9.0,1184900.0,22.0,0.0,False
+2026,General Fund,,A1114,revenue,6964,4382588.0,Indirect Revenue,9.0,4382588.0,22.0,0.0,False
+2026,General Fund,,A1120,expense,7111,0.0,Elected Officials,13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7112,0.0,Executive,13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7113,177521.0,Professional (Full-Time Employees),13.0,177520.96,23.0,-0.04000000000814907,False
+2026,General Fund,,A1120,expense,7114,0.0,Staff,13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7115,0.0,Wages (Part-Time Employees),13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7119,0.0,Tax Collectors,13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7121,13580.0,Fica,13.0,13580.35,23.0,0.3500000000003638,False
+2026,General Fund,,A1120,expense,7122,12293.0,Retirement,13.0,12293.33,23.0,0.32999999999992724,False
+2026,General Fund,,A1120,expense,7123,822.0,Life Insurance,13.0,821.57,23.0,-0.42999999999995,False
+2026,General Fund,,A1120,expense,7127,120.0,Unemployment Comp,13.0,120.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7128,728.0,Worker's Comp,13.0,727.84,23.0,-0.15999999999996817,False
+2026,General Fund,,A1120,expense,7131,34604.0,Capital BlueCross,13.0,34604.16,23.0,0.16000000000349246,False
+2026,General Fund,,A1120,expense,7132,879.0,Dental,13.0,879.36,23.0,0.36000000000001364,False
+2026,General Fund,,A1120,expense,7133,337.0,Vision,13.0,337.44,23.0,0.4399999999999977,False
+2026,General Fund,,A1120,expense,7215,400.0,Office Supplies,13.0,400.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7328,2000.0,Staff Development,13.0,2000.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7334,0.0,Rent,13.0,0.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7349,300.0,Subscription Software,13.0,300.0,23.0,0.0,False
+2026,General Fund,,A1120,expense,7367,4000.0,Association Dues,13.0,4000.0,23.0,0.0,False
+2026,General Fund,,A1150,expense,7361,3102724.0,Program Support Payment,13.0,3102724.0,24.0,0.0,False
+2026,General Fund,,A1212,expense,7111,0.0,Elected Officials,13.0,0.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7112,0.0,Executive,13.0,0.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7113,1158264.0,Professional (Full-Time Employees),13.0,1158264.18,25.0,0.17999999993480742,False
+2026,General Fund,,A1212,expense,7114,0.0,Staff,13.0,0.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7115,24677.0,Wages (Part-Time Employees),14.0,24677.05,25.0,0.049999999999272404,False
+2026,General Fund,,A1212,expense,7119,0.0,Tax Collectors,14.0,0.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7121,90495.0,Fica,14.0,90495.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7122,80210.0,Retirement,14.0,80209.79,25.0,-0.21000000000640284,False
+2026,General Fund,,A1212,expense,7123,5360.0,Life Insurance,14.0,5360.45,25.0,0.4499999999998181,False
+2026,General Fund,,A1212,expense,7127,1140.0,Unemployment Comp,14.0,1140.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7128,4850.0,Worker's Comp,14.0,4850.06,25.0,0.06000000000040018,False
+2026,General Fund,,A1212,expense,7131,311437.0,Capital BlueCross,14.0,311437.44,25.0,0.4400000000023283,False
+2026,General Fund,,A1212,expense,7132,7914.0,Dental,14.0,7914.24,25.0,0.23999999999978172,False
+2026,General Fund,,A1212,expense,7133,3037.0,Vision,14.0,3036.96,25.0,-0.03999999999996362,False
+2026,General Fund,,A1212,expense,7215,14705.0,Office Supplies,14.0,14704.5,25.0,-0.5,False
+2026,General Fund,,A1212,expense,7221,0.0,Food,14.0,0.0,25.0,0.0,False
+2026,General Fund,,A1212,expense,7251,7384.0,Other Software,14.0,7383.62,25.0,-0.38000000000010914,False
+2026,General Fund,,A1212,expense,7318,563978.0,Other Professional Services,14.0,563978.28,26.0,0.2800000000279397,False
+2026,General Fund,,A1212,expense,7321,0.0,Phone Lines and Internet Services,14.0,0.0,26.0,0.0,False
+2026,General Fund,,A1212,expense,7322,197874.0,Postage,14.0,197873.56,26.0,-0.4400000000023283,False
+2026,General Fund,,A1212,expense,7323,79561.0,Travel,14.0,63405.8,26.0,-16155.199999999997,True
+2026,General Fund,,A1212,expense,7326,725.0,Advertising & Public Relations,14.0,725.42,26.0,0.4199999999999591,False
+2026,General Fund,,A1212,expense,7328,25081.0,Staff Development,14.0,25080.97,26.0,-0.029999999998835847,False
+2026,General Fund,,A1212,expense,7332,2941.0,Printing,14.0,2940.9,26.0,-0.09999999999990905,False
+2026,General Fund,,A1212,expense,7334,1412.0,Rent,14.0,1411.63,26.0,-0.36999999999989086,False
+2026,General Fund,,A1212,expense,7336,2157.0,Equipment Maintenance & Repair,14.0,2156.66,26.0,-0.3400000000001455,False
+2026,General Fund,,A1212,expense,7343,0.0,Travel-Certification-Licenses,14.0,16155.34,26.0,16155.34,True
+2026,General Fund,,A1212,expense,7349,176.0,Subscription Software,14.0,176.46,26.0,0.46000000000000796,False
+2026,General Fund,,A1212,expense,7367,2363.0,Association Dues,14.0,2362.53,26.0,-0.4699999999997999,False
+2026,General Fund,,A1212,revenue,6323,2000.0,State Direct,9.0,2000.0,25.0,0.0,False
+2026,General Fund,,A1212,revenue,6444,1000.0,Other Fees,9.0,1000.0,25.0,0.0,False
+2026,General Fund,,A1212,revenue,6477,4000.0,Assessment Appeals,9.0,4000.0,25.0,0.0,False
+2026,General Fund,,A1212,revenue,6480,12000.0,Assessment Data,9.0,12000.0,25.0,0.0,False
+2026,General Fund,,A1212,revenue,6481,1200.0,Assessment Sales Data,9.0,1200.0,25.0,0.0,False
+2026,General Fund,,A1212,revenue,6734,0.0,,,0.0,25.0,0.0,False
+2026,General Fund,,A1218,expense,7111,0.0,Elected Officials,14.0,0.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7112,0.0,Executive,14.0,0.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7113,241680.0,Professional (Full-Time Employees),14.0,241679.54,27.0,-0.4599999999918509,False
+2026,General Fund,,A1218,expense,7114,0.0,Staff,14.0,0.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7115,0.0,Wages (Part-Time Employees),14.0,0.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7119,0.0,Tax Collectors,14.0,0.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7121,18488.0,Fica,14.0,18488.49,27.0,0.4900000000016007,False
+2026,General Fund,,A1218,expense,7122,16736.0,Retirement,14.0,16736.31,27.0,0.3100000000013097,False
+2026,General Fund,,A1218,expense,7123,1118.0,Life Insurance,14.0,1118.49,27.0,0.4900000000000091,False
+2026,General Fund,,A1218,expense,7127,240.0,Unemployment Comp,14.0,240.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7128,991.0,Worker's Comp,14.0,990.89,27.0,-0.11000000000001364,False
+2026,General Fund,,A1218,expense,7131,69208.0,Capital BlueCross,14.0,69208.32,27.0,0.3200000000069849,False
+2026,General Fund,,A1218,expense,7132,1759.0,Dental,14.0,1758.72,27.0,-0.2799999999999727,False
+2026,General Fund,,A1218,expense,7133,675.0,Vision,14.0,674.88,27.0,-0.12000000000000455,False
+2026,General Fund,,A1218,expense,7215,2109.0,Office Supplies,14.0,2108.78,27.0,-0.2199999999997999,False
+2026,General Fund,,A1218,expense,7244,1015.0,Equip & Motor Vehicle Supplies,14.0,1015.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7321,4065.0,Phone Lines and Internet Services,14.0,4064.7,27.0,-0.3000000000001819,False
+2026,General Fund,,A1218,expense,7322,2307.0,Postage,14.0,2307.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7323,2796.0,Travel,14.0,2796.07,27.0,0.07000000000016371,False
+2026,General Fund,,A1218,expense,7326,1015.0,Advertising & Public Relations,14.0,1015.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7328,5105.0,Staff Development,14.0,5105.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7332,600.0,Printing,14.0,600.0,27.0,0.0,False
+2026,General Fund,,A1218,expense,7334,2032.0,Rent,14.0,2031.98,28.0,-0.01999999999998181,False
+2026,General Fund,,A1218,expense,7336,3790.0,Equipment Maintenance & Repair,14.0,3790.0,28.0,0.0,False
+2026,General Fund,,A1218,expense,7349,503.0,Subscription Software,14.0,502.88,28.0,-0.12000000000000455,False
+2026,General Fund,,A1218,expense,7360,1933.0,Vehicle Leases,14.0,1932.96,28.0,-0.03999999999996362,False
+2026,General Fund,,A1218,expense,7381,8400.0,Headstones,14.0,8400.0,28.0,0.0,False
+2026,General Fund,,A1218,expense,7382,43423.0,Burials,14.0,43423.0,28.0,0.0,False
+2026,General Fund,,A1218,expense,7383,64000.0,Flags & Markers,14.0,64000.0,28.0,0.0,False
+2026,General Fund,,A1218,expense,7384,10000.0,Maintenance Of Graves,14.0,10000.0,28.0,0.0,False
+2026,General Fund,,A1219,expense,7111,0.0,Elected Officials,14.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7112,0.0,Executive,14.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7113,746099.0,Professional (Full-Time Employees),14.0,746098.82,29.0,-0.18000000005122274,False
+2026,General Fund,,A1219,expense,7114,0.0,Staff,14.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7115,0.0,Wages (Part-Time Employees),14.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7119,0.0,Tax Collectors,14.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7121,57077.0,Fica,14.0,57076.56,29.0,-0.4400000000023283,False
+2026,General Fund,,A1219,expense,7122,51667.0,Retirement,14.0,51667.34,29.0,0.33999999999650754,False
+2026,General Fund,,A1219,expense,7123,3453.0,Life Insurance,14.0,3452.95,29.0,-0.0500000000001819,False
+2026,General Fund,,A1219,expense,7127,480.0,Unemployment Comp,14.0,480.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7128,3059.0,Worker's Comp,14.0,3059.01,29.0,0.010000000000218279,False
+2026,General Fund,,A1219,expense,7131,138417.0,Capital BlueCross,15.0,138416.64,29.0,-0.35999999998603016,False
+2026,General Fund,,A1219,expense,7132,3517.0,Dental,15.0,3517.44,29.0,0.44000000000005457,False
+2026,General Fund,,A1219,expense,7133,1350.0,Vision,15.0,1349.76,29.0,-0.2400000000000091,False
+2026,General Fund,,A1219,expense,7215,0.0,Office Supplies,15.0,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7216,0.0,,,0.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7251,600.0,Other Software,15.0,600.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7314,762413.0,Legal,15.0,762413.48,29.0,0.47999999998137355,False
+2026,General Fund,,A1219,expense,7321,560.0,Phone Lines and Internet Services,15.0,560.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7322,800.0,Postage,15.0,800.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7323,400.0,Travel,15.0,400.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7328,8700.0,Staff Development,15.0,8700.0,29.0,0.0,False
+2026,General Fund,,A1219,expense,7332,1900.0,Printing,15.0,1900.0,30.0,0.0,False
+2026,General Fund,,A1219,revenue,6444,328000.0,Other Fees,9.0,328000.0,29.0,0.0,False
+2026,General Fund,,A1220,expense,7111,0.0,Elected Officials,15.0,0.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7112,0.0,Executive,15.0,0.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7113,476042.0,Professional (Full-Time Employees),15.0,476042.03,31.0,0.030000000027939677,False
+2026,General Fund,,A1220,expense,7114,0.0,Staff,15.0,0.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7115,96033.0,Wages (Part-Time Employees),15.0,96033.25,31.0,0.25,False
+2026,General Fund,,A1220,expense,7119,0.0,Tax Collectors,15.0,0.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7121,43764.0,Fica,15.0,43763.76,31.0,-0.23999999999796273,False
+2026,General Fund,,A1220,expense,7122,36403.0,Retirement,15.0,36402.59,31.0,-0.41000000000349246,False
+2026,General Fund,,A1220,expense,7123,2433.0,Life Insurance,15.0,2432.8,31.0,-0.1999999999998181,False
+2026,General Fund,,A1220,expense,7127,840.0,Unemployment Comp,15.0,840.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7128,2346.0,Worker's Comp,15.0,2345.51,31.0,-0.4899999999997817,False
+2026,General Fund,,A1220,expense,7131,155719.0,Capital BlueCross,15.0,155718.72,31.0,-0.27999999999883585,False
+2026,General Fund,,A1220,expense,7132,3957.0,Dental,15.0,3957.12,31.0,0.11999999999989086,False
+2026,General Fund,,A1220,expense,7133,1518.0,Vision,15.0,1518.48,31.0,0.4800000000000182,False
+2026,General Fund,,A1220,expense,7213,350.0,"Books, Films, & Materials",15.0,350.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7215,21000.0,Office Supplies,15.0,21000.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7221,1200.0,Food,15.0,1200.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7228,44500.0,Other Equipment & Furniture,15.0,44500.0,31.0,0.0,False
+2026,General Fund,,A1220,expense,7244,1200.0,Equip & Motor Vehicle Supplies,15.0,1200.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7318,610800.0,Other Professional Services,15.0,610800.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7321,2000.0,Phone Lines and Internet Services,15.0,2000.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7322,203640.0,Postage,15.0,203640.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7323,9600.0,Travel,15.0,9600.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7324,20000.0,Freight & Messenger,15.0,20000.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7326,41850.0,Advertising & Public Relations,15.0,41850.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7328,3370.0,Staff Development,15.0,3370.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7332,0.0,Printing,15.0,0.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7333,200.0,Bonding Premium,15.0,200.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7334,154910.0,Rent,15.0,154910.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7335,5000.0,Electric,15.0,5000.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7336,262789.0,Equipment Maintenance & Repair,15.0,262789.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7338,4000.0,Heat,15.0,4000.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7344,0.0,Travel - Other,15.0,0.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7345,116400.0,Other Contractual Services,15.0,116400.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7352,335700.0,Election Printing,15.0,335700.0,32.0,0.0,False
+2026,General Fund,,A1220,expense,7376,10000.0,Constable Costs,15.0,10000.0,32.0,0.0,False
+2026,General Fund,,A1220,revenue,6311,0.0,,,0.0,31.0,0.0,False
+2026,General Fund,,A1220,revenue,6321,1819063.0,State Grants,9.0,1819062.67,31.0,-0.3300000000745058,False
+2026,General Fund,,A1220,revenue,6323,0.0,,,0.0,31.0,0.0,False
+2026,General Fund,,A1220,revenue,6418,1000.0,Filing Fees,9.0,1000.0,31.0,0.0,False
+2026,General Fund,,A1220,revenue,6463,400.0,Concessions,9.0,400.0,31.0,0.0,False
+2026,General Fund,,A1220,revenue,6734,0.0,,,0.0,31.0,0.0,False
+2026,General Fund,,A1400,expense,7111,89469.0,Elected Officials,15.0,89468.92,33.0,-0.08000000000174623,False
+2026,General Fund,,A1400,expense,7112,0.0,Executive,15.0,0.0,33.0,0.0,False
+2026,General Fund,,A1400,expense,7113,505313.0,Professional (Full-Time Employees),15.0,505313.39,33.0,0.39000000001396984,False
+2026,General Fund,,A1400,expense,7114,0.0,Staff,15.0,0.0,33.0,0.0,False
+2026,General Fund,,A1400,expense,7115,16290.0,Wages (Part-Time Employees),15.0,16289.68,33.0,-0.31999999999970896,False
+2026,General Fund,,A1400,expense,7119,0.0,Tax Collectors,15.0,0.0,33.0,0.0,False
+2026,General Fund,,A1400,expense,7121,46747.0,Fica,15.0,46747.01,33.0,0.010000000002037268,False
+2026,General Fund,,A1400,expense,7122,41189.0,Retirement,15.0,41188.68,33.0,-0.31999999999970896,False
+2026,General Fund,,A1400,expense,7123,2753.0,Life Insurance,15.0,2752.66,33.0,-0.3400000000001455,False
+2026,General Fund,,A1400,expense,7127,638.0,Unemployment Comp,15.0,637.74,33.0,-0.2599999999999909,False
+2026,General Fund,,A1400,expense,7128,2505.0,Worker's Comp,15.0,2505.4,34.0,0.40000000000009095,False
+2026,General Fund,,A1400,expense,7131,155719.0,Capital BlueCross,15.0,155718.72,34.0,-0.27999999999883585,False
+2026,General Fund,,A1400,expense,7132,3957.0,Dental,15.0,3957.12,34.0,0.11999999999989086,False
+2026,General Fund,,A1400,expense,7133,1518.0,Vision,15.0,1518.48,34.0,0.4800000000000182,False
+2026,General Fund,,A1400,expense,7212,0.0,Forms & Documents,15.0,0.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7215,4300.0,Office Supplies,15.0,4300.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7228,2500.0,Other Equipment & Furniture,15.0,2500.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7314,3000.0,Legal,15.0,3000.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7321,0.0,Phone Lines and Internet Services,15.0,0.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7322,18000.0,Postage,16.0,18000.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7323,1450.0,Travel,16.0,1450.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7326,0.0,Advertising & Public Relations,16.0,0.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7328,4200.0,Staff Development,16.0,4200.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7331,0.0,Insurance,16.0,0.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7332,5500.0,Printing,16.0,5500.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7334,3280.0,Rent,16.0,3280.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7336,12200.0,Equipment Maintenance & Repair,16.0,12200.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7344,0.0,Travel - Other,16.0,0.0,34.0,0.0,False
+2026,General Fund,,A1400,expense,7952,130000.0,Bank Charges,16.0,130000.0,34.0,0.0,False
+2026,General Fund,,A1400,revenue,6163,1728000.0,Delinquent Tax,9.0,1728000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6164,95000.0,Delinquent Tax/Interest,9.0,95000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6211,65000.0,Dog Licenses,9.0,65000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6212,65.0,Fish Licenses,9.0,65.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6213,800.0,Hunting Licenses,9.0,800.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6251,165.0,Firearms Licenses,9.0,165.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6252,40000.0,Bingo Licenses,9.0,40000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6415,204000.0,Delinquent Tax Fees,9.0,204000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6442,815000.0,Real Estate Fee,9.0,815000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6444,220000.0,Other Fees,9.0,220000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6467,115000.0,Excise Tax Reimbursement,9.0,115000.0,33.0,0.0,False
+2026,General Fund,,A1400,revenue,6800,0.0,,,0.0,33.0,0.0,False
+2026,General Fund,,A1511,expense,7111,89469.0,Elected Officials,16.0,89468.92,35.0,-0.08000000000174623,False
+2026,General Fund,,A1511,expense,7112,0.0,Executive,16.0,0.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7113,1291561.0,Professional (Full-Time Employees),16.0,1291560.81,35.0,-0.18999999994412065,False
+2026,General Fund,,A1511,expense,7114,0.0,Staff,16.0,0.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7115,16759.0,Wages (Part-Time Employees),16.0,16758.92,35.0,-0.08000000000174623,False
+2026,General Fund,,A1511,expense,7119,0.0,Tax Collectors,16.0,0.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7121,106931.0,Fica,16.0,106930.83,35.0,-0.16999999999825377,False
+2026,General Fund,,A1511,expense,7122,95636.0,Retirement,16.0,95636.31,35.0,0.3099999999976717,False
+2026,General Fund,,A1511,expense,7123,6391.0,Life Insurance,16.0,6391.41,35.0,0.4099999999998545,False
+2026,General Fund,,A1511,expense,7127,1260.0,Unemployment Comp,16.0,1260.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7128,5731.0,Worker's Comp,16.0,5730.93,35.0,-0.06999999999970896,False
+2026,General Fund,,A1511,expense,7131,346042.0,Capital BlueCross,16.0,346041.6,35.0,-0.40000000002328306,False
+2026,General Fund,,A1511,expense,7132,8794.0,Dental,16.0,8793.6,35.0,-0.3999999999996362,False
+2026,General Fund,,A1511,expense,7133,3374.0,Vision,16.0,3374.4,35.0,0.40000000000009095,False
+2026,General Fund,,A1511,expense,7212,1500.0,Forms & Documents,16.0,1500.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7215,3500.0,Office Supplies,16.0,3500.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7228,300.0,Other Equipment & Furniture,16.0,300.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7251,1500.0,Other Software,16.0,1500.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7252,1000.0,Other Hardware,16.0,1000.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7311,106400.0,Accounting & Auditing,16.0,106400.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7314,2500.0,Legal,16.0,2500.0,35.0,0.0,False
+2026,General Fund,,A1511,expense,7317,12291.0,Solicitor,16.0,12291.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7322,26000.0,Postage,16.0,26000.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7323,4975.0,Travel,16.0,4975.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7326,1500.0,Advertising & Public Relations,16.0,1500.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7328,3765.0,Staff Development,16.0,3765.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7332,6499.0,Printing,16.0,6499.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7334,11342.0,Rent,16.0,11342.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7336,400.0,Equipment Maintenance & Repair,16.0,400.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7343,0.0,Travel-Certification-Licenses,16.0,0.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7344,0.0,Travel - Other,16.0,0.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7349,0.0,,,0.0,36.0,0.0,False
+2026,General Fund,,A1511,expense,7367,1000.0,Association Dues,16.0,1000.0,36.0,0.0,False
+2026,General Fund,,A1511,revenue,6444,38000.0,Other Fees,9.0,38000.0,35.0,0.0,False
+2026,General Fund,,A1511,revenue,6711,0.0,,,0.0,35.0,0.0,False
+2026,General Fund,,A1611,expense,7111,89469.0,Elected Officials,16.0,89468.92,37.0,-0.08000000000174623,False
+2026,General Fund,,A1611,expense,7112,0.0,Executive,16.0,0.0,37.0,0.0,False
+2026,General Fund,,A1611,expense,7113,314123.0,Professional (Full-Time Employees),16.0,314122.88,37.0,-0.11999999999534339,False
+2026,General Fund,,A1611,expense,7114,0.0,Staff,16.0,0.0,37.0,0.0,False
+2026,General Fund,,A1611,expense,7115,0.0,Wages (Part-Time Employees),16.0,0.0,37.0,0.0,False
+2026,General Fund,,A1611,expense,7119,0.0,Tax Collectors,16.0,0.0,37.0,0.0,False
+2026,General Fund,,A1611,expense,7121,30875.0,Fica,16.0,30874.77,37.0,-0.22999999999956344,False
+2026,General Fund,,A1611,expense,7122,27949.0,Retirement,16.0,27948.73,37.0,-0.27000000000043656,False
+2026,General Fund,,A1611,expense,7123,1868.0,Life Insurance,16.0,1867.82,37.0,-0.18000000000006366,False
+2026,General Fund,,A1611,expense,7127,480.0,Unemployment Comp,16.0,480.0,37.0,0.0,False
+2026,General Fund,,A1611,expense,7128,1655.0,Worker's Comp,16.0,1654.73,37.0,-0.2699999999999818,False
+2026,General Fund,,A1611,expense,7131,138417.0,Capital BlueCross,16.0,138416.64,37.0,-0.35999999998603016,False
+2026,General Fund,,A1611,expense,7132,3517.0,Dental,16.0,3517.44,37.0,0.44000000000005457,False
+2026,General Fund,,A1611,expense,7133,1350.0,Vision,16.0,1349.76,37.0,-0.2400000000000091,False
+2026,General Fund,,A1611,expense,7213,200.0,"Books, Films, & Materials",16.0,200.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7215,6600.0,Office Supplies,16.0,5000.0,38.0,-1600.0,True
+2026,General Fund,,A1611,expense,7216,0.0,,,1600.0,38.0,1600.0,True
+2026,General Fund,,A1611,expense,7317,5700.0,Solicitor,16.0,5700.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7318,74000.0,Other Professional Services,16.0,74000.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7321,0.0,Phone Lines and Internet Services,16.0,0.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7322,100.0,Postage,16.0,100.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7323,120.0,Travel,16.0,120.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7328,4250.0,Staff Development,16.0,4250.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7332,6650.0,Printing,16.0,6650.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7334,0.0,Rent,16.0,0.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7336,1000.0,Equipment Maintenance & Repair,17.0,1000.0,38.0,0.0,False
+2026,General Fund,,A1611,expense,7346,303.0,Misc Services,17.0,303.45,38.0,0.44999999999998863,False
+2026,General Fund,,A1611,revenue,6215,984.0,Office Comm/Notary,9.0,984.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6216,318000.0,Pa Stamps,9.0,318000.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6231,626800.0,Local Realty Tax,9.0,626800.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6321,0.0,,,0.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6412,690400.0,Record Legal Instruments,9.0,690400.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6441,11400.0,Secured Transaction,9.0,11400.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6444,1000.0,Other Fees,9.0,1000.0,37.0,0.0,False
+2026,General Fund,,A1611,revenue,6734,0.0,,,0.0,37.0,0.0,False
+2026,General Fund,,A1700,expense,7111,0.0,Elected Officials,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7112,0.0,Executive,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7113,0.0,Professional (Full-Time Employees),17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7114,0.0,Staff,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7115,0.0,Wages (Part-Time Employees),17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7119,20520.0,Tax Collectors,17.0,20520.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7121,1568.0,Fica,17.0,1568.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7122,0.0,Retirement,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7123,0.0,Life Insurance,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7127,0.0,Unemployment Comp,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7128,0.0,Worker's Comp,17.0,0.0,39.0,0.0,False
+2026,General Fund,,A1700,expense,7131,0.0,Capital BlueCross,17.0,0.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7132,0.0,Dental,17.0,0.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7133,0.0,Vision,17.0,0.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7322,107175.0,Postage,17.0,107175.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7333,25775.0,Bonding Premium,17.0,25775.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7346,3500.0,Misc Services,17.0,3500.0,40.0,0.0,False
+2026,General Fund,,A1700,expense,7356,7082.0,Commission To Tax Collectors,17.0,7082.0,40.0,0.0,False
+2026,General Fund,,A1700,revenue,6111,142786672.0,Real Estate At Discount,9.0,142786671.98,39.0,-0.02000001072883606,False
+2026,General Fund,,A1700,revenue,6112,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6113,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6114,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6115,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6116,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6124,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6127,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A1700,revenue,6800,0.0,,,0.0,39.0,0.0,False
+2026,General Fund,,A2311,expense,7111,0.0,Elected Officials,17.0,0.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7112,0.0,Executive,17.0,0.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7113,2815603.0,Professional (Full-Time Employees),17.0,2815602.7,41.0,-0.2999999998137355,False
+2026,General Fund,,A2311,expense,7114,0.0,Staff,17.0,0.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7115,0.0,Wages (Part-Time Employees),17.0,0.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7119,0.0,Tax Collectors,17.0,0.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7121,215394.0,Fica,17.0,215393.61,41.0,-0.39000000001396984,False
+2026,General Fund,,A2311,expense,7122,194980.0,Retirement,17.0,194980.49,41.0,0.4899999999906868,False
+2026,General Fund,,A2311,expense,7123,13031.0,Life Insurance,17.0,13030.61,41.0,-0.3899999999994179,False
+2026,General Fund,,A2311,expense,7127,2220.0,Unemployment Comp,17.0,2220.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7128,11544.0,Worker's Comp,17.0,11543.97,41.0,-0.030000000000654836,False
+2026,General Fund,,A2311,expense,7131,640177.0,Capital BlueCross,17.0,640176.96,41.0,-0.0400000000372529,False
+2026,General Fund,,A2311,expense,7132,16268.0,Dental,17.0,16268.16,41.0,0.15999999999985448,False
+2026,General Fund,,A2311,expense,7133,6243.0,Vision,17.0,6242.64,41.0,-0.3599999999996726,False
+2026,General Fund,,A2311,expense,7213,42642.0,"Books, Films, & Materials",17.0,42641.92,41.0,-0.08000000000174623,False
+2026,General Fund,,A2311,expense,7215,12800.0,Office Supplies,17.0,12800.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7252,1200.0,Other Hardware,17.0,1200.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7314,89982.0,Legal,17.0,89982.04,41.0,0.03999999999359716,False
+2026,General Fund,,A2311,expense,7318,60800.0,Other Professional Services,17.0,60800.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7321,7800.0,Phone Lines and Internet Services,17.0,7800.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7322,5313.0,Postage,17.0,5313.0,41.0,0.0,False
+2026,General Fund,,A2311,expense,7323,6160.0,Travel,17.0,5300.0,41.0,-860.0,True
+2026,General Fund,,A2311,expense,7328,28800.0,Staff Development,17.0,28800.0,42.0,0.0,False
+2026,General Fund,,A2311,expense,7332,1600.0,Printing,17.0,1600.0,42.0,0.0,False
+2026,General Fund,,A2311,expense,7334,7200.0,Rent,17.0,7200.0,42.0,0.0,False
+2026,General Fund,,A2311,expense,7343,0.0,Travel-Certification-Licenses,17.0,860.0,42.0,860.0,True
+2026,General Fund,,A2311,expense,7345,20700.0,Other Contractual Services,17.0,20700.0,42.0,0.0,False
+2026,General Fund,,A2311,revenue,6321,109429.0,State Grants,9.0,109429.0,41.0,0.0,False
+2026,General Fund,,A2410,expense,7111,0.0,Elected Officials,17.0,0.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7112,0.0,Executive,17.0,0.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7113,7171851.0,Professional (Full-Time Employees),17.0,7171850.91,43.0,-0.08999999985098839,False
+2026,General Fund,,A2410,expense,7114,0.0,Staff,17.0,0.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7115,482670.0,Wages (Part-Time Employees),17.0,482670.14,43.0,0.14000000001396984,False
+2026,General Fund,,A2410,expense,7119,0.0,Tax Collectors,17.0,0.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7121,585571.0,Fica,17.0,585570.86,43.0,-0.14000000001396984,False
+2026,General Fund,,A2410,expense,7122,516500.0,Retirement,17.0,516499.63,43.0,-0.3699999999953434,False
+2026,General Fund,,A2410,expense,7123,34518.0,Life Insurance,17.0,34517.83,43.0,-0.16999999999825377,False
+2026,General Fund,,A2410,expense,7127,7740.0,Unemployment Comp,17.0,7740.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7128,31384.0,Worker's Comp,17.0,31383.53,43.0,-0.47000000000116415,False
+2026,General Fund,,A2410,expense,7129,0.0,Dental/Vision,17.0,0.0,43.0,0.0,False
+2026,General Fund,,A2410,expense,7131,1885927.0,Capital BlueCross,17.0,1885926.72,43.0,-0.2800000000279397,False
+2026,General Fund,,A2410,expense,7132,47925.0,Dental,17.0,47925.12,43.0,0.12000000000261934,False
+2026,General Fund,,A2410,expense,7133,18390.0,Vision,17.0,18390.48,43.0,0.47999999999956344,False
+2026,General Fund,,A2410,expense,7213,29435.0,"Books, Films, & Materials",17.0,29435.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7215,18773.0,Office Supplies,17.0,18773.17,44.0,0.16999999999825377,False
+2026,General Fund,,A2410,expense,7221,0.0,Food,17.0,0.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7222,11000.0,Cleaning Supplies,18.0,11000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7226,0.0,Grounds Maintenance Supplies,18.0,0.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7227,29649.0,Other Oper Supplies,18.0,29648.91,44.0,-0.09000000000014552,False
+2026,General Fund,,A2410,expense,7228,60725.0,Other Equipment & Furniture,18.0,60725.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7229,25000.0,Uniforms,18.0,25000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7230,8000.0,Advertising,18.0,8000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7232,1275.0,Medical & Dental Supplies,18.0,1275.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7241,14000.0,Building & Bridge Supplies,18.0,14000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7244,55500.0,Equip & Motor Vehicle Supplies,18.0,55500.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7252,11000.0,Other Hardware,18.0,11000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7318,657612.0,Other Professional Services,18.0,657611.93,44.0,-0.06999999994877726,False
+2026,General Fund,,A2410,expense,7321,587306.0,Phone Lines and Internet Services,18.0,587306.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7322,2350.0,Postage,18.0,2350.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7323,14840.0,Travel,18.0,14840.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7324,700.0,Freight & Messenger,18.0,700.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7326,2000.0,Advertising & Public Relations,18.0,2000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7328,70763.0,Staff Development,18.0,70762.75,44.0,-0.25,False
+2026,General Fund,,A2410,expense,7331,1000.0,Insurance,18.0,1000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7332,2500.0,Printing,18.0,2500.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7334,768647.0,Rent,18.0,768647.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7335,75000.0,Electric,18.0,75000.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7336,1313822.0,Equipment Maintenance & Repair,18.0,1313822.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7337,17950.0,Auto/Vehicle Maint & Repair,18.0,17950.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7338,15500.0,Heat,18.0,15500.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7343,0.0,Travel-Certification-Licenses,18.0,0.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7344,0.0,Travel - Other,18.0,0.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7349,448040.0,Subscription Software,18.0,448040.0,44.0,0.0,False
+2026,General Fund,,A2410,expense,7354,7177.0,Payment For Local Services,18.0,7176.99,45.0,-0.010000000000218279,False
+2026,General Fund,,A2410,expense,7360,0.0,,,0.0,45.0,0.0,False
+2026,General Fund,,A2410,expense,7367,2790.0,Association Dues,18.0,2790.0,45.0,0.0,False
+2026,General Fund,,A2410,expense,7395,3000.0,Tuition Program,18.0,3000.0,45.0,0.0,False
+2026,General Fund,,A2410,expense,7952,850.0,Bank Charges,18.0,850.0,45.0,0.0,False
+2026,General Fund,,A2410,revenue,6311,120000.0,Federal Grants,9.0,120000.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6321,51721.0,State Grants,9.0,51721.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6444,13036228.0,Other Fees,9.0,13036227.56,43.0,-0.43999999947845936,False
+2026,General Fund,,A2410,revenue,6454,90248.0,Other Support,9.0,90248.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6465,160000.0,Pavilion Fees,9.0,160000.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6469,459000.0,Training Fees,9.0,459000.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6721,149067.0,Rent & Royalty,9.0,149067.0,43.0,0.0,False
+2026,General Fund,,A2410,revenue,6734,0.0,,,0.0,43.0,0.0,False
+2026,General Fund,,A2600,expense,7111,0.0,Elected Officials,18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7112,0.0,Executive,18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7113,1663076.0,Professional (Full-Time Employees),18.0,1663076.44,46.0,0.43999999994412065,False
+2026,General Fund,,A2600,expense,7114,0.0,Staff,18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7115,0.0,Wages (Part-Time Employees),18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7119,0.0,Tax Collectors,18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7121,127225.0,Fica,18.0,127225.35,46.0,0.35000000000582077,False
+2026,General Fund,,A2600,expense,7122,115168.0,Retirement,18.0,115168.04,46.0,0.03999999999359716,False
+2026,General Fund,,A2600,expense,7123,7697.0,Life Insurance,18.0,7696.72,46.0,-0.27999999999974534,False
+2026,General Fund,,A2600,expense,7127,1560.0,Unemployment Comp,18.0,1560.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7128,6819.0,Worker's Comp,18.0,6818.61,46.0,-0.3900000000003274,False
+2026,General Fund,,A2600,expense,7131,449854.0,Capital BlueCross,18.0,449854.08,46.0,0.08000000001629815,False
+2026,General Fund,,A2600,expense,7132,11432.0,Dental,18.0,11431.68,46.0,-0.31999999999970896,False
+2026,General Fund,,A2600,expense,7133,4387.0,Vision,18.0,4386.72,46.0,-0.27999999999974534,False
+2026,General Fund,,A2600,expense,7213,100.0,"Books, Films, & Materials",18.0,100.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7215,5722.0,Office Supplies,18.0,5721.95,46.0,-0.0500000000001819,False
+2026,General Fund,,A2600,expense,7221,0.0,Food,18.0,0.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7227,3350.0,Other Oper Supplies,18.0,3350.0,46.0,0.0,False
+2026,General Fund,,A2600,expense,7228,2000.0,Other Equipment & Furniture,18.0,2000.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7230,1250.0,Advertising,18.0,1250.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7244,0.0,Equip & Motor Vehicle Supplies,18.0,0.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7251,34260.0,Other Software,18.0,34259.68,47.0,-0.31999999999970896,False
+2026,General Fund,,A2600,expense,7318,225069.0,Other Professional Services,18.0,225068.82,47.0,-0.17999999999301508,False
+2026,General Fund,,A2600,expense,7321,500.0,Phone Lines and Internet Services,18.0,500.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7322,350.0,Postage,18.0,350.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7323,8741.0,Travel,18.0,8741.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7326,3800.0,Advertising & Public Relations,18.0,3800.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7328,13806.0,Staff Development,18.0,13806.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7332,3250.0,Printing,18.0,3250.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7334,2715.0,Rent,18.0,2715.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7336,7160.0,Equipment Maintenance & Repair,18.0,7160.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7337,264.0,Auto/Vehicle Maint & Repair,18.0,264.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7344,0.0,Travel - Other,18.0,0.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7345,3000.0,Other Contractual Services,18.0,7258.0,47.0,4258.0,True
+2026,General Fund,,A2600,expense,7349,4258.0,Subscription Software,18.0,0.0,,-4258.0,True
+2026,General Fund,,A2600,expense,7354,67600.0,Payment For Local Services,18.0,67600.0,47.0,0.0,False
+2026,General Fund,,A2600,expense,7360,2890.0,Vehicle Leases,19.0,2890.32,47.0,0.3200000000001637,False
+2026,General Fund,,A2600,expense,7367,10930.0,Association Dues,19.0,10930.0,47.0,0.0,False
+2026,General Fund,,A2600,revenue,6311,856000.0,Federal Grants,9.0,856000.0,46.0,0.0,False
+2026,General Fund,,A2600,revenue,6321,87000.0,State Grants,9.0,87000.0,46.0,0.0,False
+2026,General Fund,,A2600,revenue,6417,150000.0,Zoning & Subdivision Fees,9.0,150000.0,46.0,0.0,False
+2026,General Fund,,A2600,revenue,6755,0.0,Private Grants,9.0,0.0,46.0,0.0,False
+2026,General Fund,,A2700,expense,7111,0.0,Elected Officials,19.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7112,0.0,Executive,19.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7113,390413.0,Professional (Full-Time Employees),19.0,390413.17,48.0,0.16999999998370185,False
+2026,General Fund,,A2700,expense,7114,0.0,Staff,19.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7115,0.0,Wages (Part-Time Employees),19.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7119,0.0,Tax Collectors,19.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7121,29867.0,Fica,19.0,29866.61,48.0,-0.3899999999994179,False
+2026,General Fund,,A2700,expense,7122,27036.0,Retirement,19.0,27036.11,48.0,0.11000000000058208,False
+2026,General Fund,,A2700,expense,7123,1807.0,Life Insurance,19.0,1806.83,48.0,-0.17000000000007276,False
+2026,General Fund,,A2700,expense,7127,360.0,Unemployment Comp,19.0,360.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7128,1601.0,Worker's Comp,19.0,1600.69,48.0,-0.30999999999994543,False
+2026,General Fund,,A2700,expense,7131,103812.0,Capital BlueCross,19.0,103812.48,48.0,0.47999999999592546,False
+2026,General Fund,,A2700,expense,7132,2638.0,Dental,19.0,2638.08,48.0,0.07999999999992724,False
+2026,General Fund,,A2700,expense,7133,1012.0,Vision,19.0,1012.32,48.0,0.32000000000005,False
+2026,General Fund,,A2700,expense,7215,5000.0,Office Supplies,19.0,5000.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7319,200.0,Advisory Council,19.0,200.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7322,3095.0,Postage,19.0,3095.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7323,2580.0,Travel,19.0,2579.5,48.0,-0.5,False
+2026,General Fund,,A2700,expense,7326,800.0,Advertising & Public Relations,19.0,800.0,48.0,0.0,False
+2026,General Fund,,A2700,expense,7328,710.0,Staff Development,19.0,710.0,49.0,0.0,False
+2026,General Fund,,A2700,expense,7332,1500.0,Printing,19.0,1500.0,49.0,0.0,False
+2026,General Fund,,A2700,expense,7334,1680.0,Rent,19.0,1680.0,49.0,0.0,False
+2026,General Fund,,A2700,expense,7345,1440.0,Other Contractual Services,19.0,1440.0,49.0,0.0,False
+2026,General Fund,,A2700,expense,7349,3791.0,Subscription Software,19.0,3791.28,49.0,0.2800000000002001,False
+2026,General Fund,,A2700,revenue,6323,195000.0,State Direct,9.0,195000.0,48.0,0.0,False
+2026,General Fund,,A2700,revenue,6351,135000.0,Other Governmental,9.0,135000.0,48.0,0.0,False
+2026,General Fund,,A2700,revenue,6444,0.0,Other Fees,10.0,0.0,48.0,0.0,False
+2026,General Fund,,A2700,revenue,6734,0.0,,,0.0,48.0,0.0,False
+2026,General Fund,,A2800,expense,7111,0.0,Elected Officials,19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7112,0.0,Executive,19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7113,3051809.0,Professional (Full-Time Employees),19.0,3051809.21,50.0,0.2099999999627471,False
+2026,General Fund,,A2800,expense,7114,0.0,Staff,19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7115,0.0,Wages (Part-Time Employees),19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7119,0.0,Tax Collectors,19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7121,233463.0,Fica,19.0,233463.41,50.0,0.41000000000349246,False
+2026,General Fund,,A2800,expense,7122,211338.0,Retirement,19.0,211337.8,50.0,-0.20000000001164153,False
+2026,General Fund,,A2800,expense,7123,14124.0,Life Insurance,19.0,14123.77,50.0,-0.22999999999956344,False
+2026,General Fund,,A2800,expense,7127,2520.0,Unemployment Comp,19.0,2520.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7128,12512.0,Worker's Comp,19.0,12512.42,50.0,0.42000000000007276,False
+2026,General Fund,,A2800,expense,7131,726687.0,Capital BlueCross,19.0,726687.36,50.0,0.35999999998603016,False
+2026,General Fund,,A2800,expense,7132,18467.0,Dental,19.0,18466.56,50.0,-0.4399999999986903,False
+2026,General Fund,,A2800,expense,7133,7086.0,Vision,19.0,7086.24,50.0,0.23999999999978172,False
+2026,General Fund,,A2800,expense,7215,13650.0,Office Supplies,19.0,13650.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7216,0.0,,,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7228,0.0,Other Equipment & Furniture,19.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7244,400.0,Equip & Motor Vehicle Supplies,19.0,400.0,50.0,0.0,False
+2026,General Fund,,A2800,expense,7251,5500.0,Other Software,19.0,5500.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7252,62500.0,Other Hardware,19.0,62500.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7318,414930.0,Other Professional Services,19.0,414930.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7321,943000.0,Phone Lines and Internet Services,19.0,943000.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7322,1275.0,Postage,19.0,1275.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7323,1300.0,Travel,19.0,1300.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7324,500.0,Freight & Messenger,19.0,500.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7326,300.0,Advertising & Public Relations,19.0,300.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7328,93600.0,Staff Development,19.0,93600.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7332,0.0,Printing,19.0,0.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7334,700.0,Rent,19.0,700.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7336,436662.0,Equipment Maintenance & Repair,19.0,436662.19,51.0,0.1900000000023283,False
+2026,General Fund,,A2800,expense,7337,600.0,Auto/Vehicle Maint & Repair,19.0,600.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7344,0.0,Travel - Other,19.0,0.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7349,2580789.0,Subscription Software,19.0,2580789.18,51.0,0.18000000016763806,False
+2026,General Fund,,A2800,expense,7360,13297.0,Vehicle Leases,19.0,13296.6,51.0,-0.3999999999996362,False
+2026,General Fund,,A2800,expense,7367,6750.0,Association Dues,19.0,6750.0,51.0,0.0,False
+2026,General Fund,,A2800,expense,7536,25000.0,Computer Hardware,19.0,25000.0,51.0,0.0,False
+2026,General Fund,,A2800,revenue,6321,0.0,State Grants,10.0,0.0,50.0,0.0,False
+2026,General Fund,,A2800,revenue,6439,18625.0,Mapping & Publication,10.0,18625.0,50.0,0.0,False
+2026,General Fund,,A2800,revenue,6444,567451.0,Other Fees,10.0,567451.01,50.0,0.010000000009313226,False
+2026,General Fund,,A2800,revenue,6734,0.0,,,0.0,50.0,0.0,False
+2026,General Fund,,A3100,expense,7111,0.0,Elected Officials,19.0,0.0,52.0,0.0,False
+2026,General Fund,,A3100,expense,7112,0.0,Executive,19.0,0.0,52.0,0.0,False
+2026,General Fund,,A3100,expense,7113,2517689.0,Professional (Full-Time Employees),19.0,2517688.78,52.0,-0.22000000020489097,False
+2026,General Fund,,A3100,expense,7114,0.0,Staff,19.0,0.0,52.0,0.0,False
+2026,General Fund,,A3100,expense,7115,435100.0,Wages (Part-Time Employees),20.0,435099.97,52.0,-0.030000000027939677,False
+2026,General Fund,,A3100,expense,7119,0.0,Tax Collectors,20.0,0.0,52.0,0.0,False
+2026,General Fund,,A3100,expense,7121,221187.0,Fica,20.0,221186.65,52.0,-0.35000000000582077,False
+2026,General Fund,,A3100,expense,7122,173988.0,Retirement,20.0,173988.29,52.0,0.2900000000081491,False
+2026,General Fund,,A3100,expense,7123,11628.0,Life Insurance,20.0,11627.71,52.0,-0.2900000000008731,False
+2026,General Fund,,A3100,expense,7127,4852.0,Unemployment Comp,20.0,4852.44,52.0,0.4399999999995998,False
+2026,General Fund,,A3100,expense,7128,14773.0,Worker's Comp,20.0,14773.22,52.0,0.21999999999934516,False
+2026,General Fund,,A3100,expense,7131,726687.0,Capital BlueCross,20.0,726687.36,53.0,0.35999999998603016,False
+2026,General Fund,,A3100,expense,7132,18467.0,Dental,20.0,18466.56,53.0,-0.4399999999986903,False
+2026,General Fund,,A3100,expense,7133,7086.0,Vision,20.0,7086.24,53.0,0.23999999999978172,False
+2026,General Fund,,A3100,expense,7213,156.0,"Books, Films, & Materials",20.0,156.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7215,8088.0,Office Supplies,20.0,8088.33,53.0,0.32999999999992724,False
+2026,General Fund,,A3100,expense,7221,0.0,Food,20.0,0.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7222,123088.0,Cleaning Supplies,20.0,123088.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7225,3934.0,Clothing,20.0,3934.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7226,29892.0,Grounds Maintenance Supplies,20.0,29892.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7227,59398.0,Other Oper Supplies,20.0,59397.52,53.0,-0.4800000000032014,False
+2026,General Fund,,A3100,expense,7228,15460.0,Other Equipment & Furniture,20.0,15460.04,53.0,0.040000000000873115,False
+2026,General Fund,,A3100,expense,7229,7713.0,Uniforms,20.0,7712.96,53.0,-0.03999999999996362,False
+2026,General Fund,,A3100,expense,7232,15397.0,Medical & Dental Supplies,20.0,15397.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7241,302381.0,Building & Bridge Supplies,20.0,302380.52,53.0,-0.47999999998137355,False
+2026,General Fund,,A3100,expense,7244,84376.0,Equip & Motor Vehicle Supplies,20.0,84376.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7318,51680.0,Other Professional Services,20.0,51680.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7321,48809.0,Phone Lines and Internet Services,20.0,48808.76,53.0,-0.23999999999796273,False
+2026,General Fund,,A3100,expense,7322,776.0,Postage,20.0,776.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7323,18770.0,Travel,20.0,18769.52,53.0,-0.47999999999956344,False
+2026,General Fund,,A3100,expense,7326,1628.0,Advertising & Public Relations,20.0,1627.52,53.0,-0.4800000000000182,False
+2026,General Fund,,A3100,expense,7328,21039.0,Staff Development,20.0,21038.52,53.0,-0.47999999999956344,False
+2026,General Fund,,A3100,expense,7332,8660.0,Printing,20.0,8660.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7334,5328.0,Rent,20.0,5327.52,53.0,-0.47999999999956344,False
+2026,General Fund,,A3100,expense,7335,1695400.0,Electric,20.0,1695400.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7336,88231.0,Equipment Maintenance & Repair,20.0,88231.22,53.0,0.22000000000116415,False
+2026,General Fund,,A3100,expense,7337,60000.0,Auto/Vehicle Maint & Repair,20.0,60000.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7338,517172.0,Heat,20.0,517171.53,53.0,-0.4699999999720603,False
+2026,General Fund,,A3100,expense,7339,568404.0,Water & Sewage,20.0,568404.0,53.0,0.0,False
+2026,General Fund,,A3100,expense,7342,203161.0,Laundry & Sanitation,20.0,203160.72,53.0,-0.27999999999883585,False
+2026,General Fund,,A3100,expense,7345,1820499.0,Other Contractual Services,20.0,1820499.08,53.0,0.0800000000745058,False
+2026,General Fund,,A3100,expense,7349,4187.0,Subscription Software,20.0,4187.2,54.0,0.1999999999998181,False
+2026,General Fund,,A3100,expense,7351,300335.0,Building Maintenance & Repair,20.0,300334.52,54.0,-0.47999999998137355,False
+2026,General Fund,,A3100,expense,7353,5746.0,Payment To State,20.0,5745.84,54.0,-0.15999999999985448,False
+2026,General Fund,,A3100,expense,7354,32922.0,Payment For Local Services,20.0,32922.24,54.0,0.23999999999796273,False
+2026,General Fund,,A3100,expense,7360,221285.0,Vehicle Leases,20.0,221285.44,54.0,0.4400000000023283,False
+2026,General Fund,,A3100,expense,7515,0.0,,,0.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7521,0.0,,,0.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7522,503500.0,Building Improvements,20.0,503500.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7527,0.0,,,0.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7531,0.0,,,0.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7532,1200.0,Machinery & Equipment,20.0,1200.0,54.0,0.0,False
+2026,General Fund,,A3100,expense,7952,25200.0,Bank Charges,20.0,25200.0,54.0,0.0,False
+2026,General Fund,,A3100,revenue,6321,100000.0,State Grants,10.0,100000.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6413,6387.0,County Fines,10.0,6387.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6444,2978.0,Other Fees,10.0,2978.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6461,45900.0,Season Pass Collections,10.0,45900.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6462,155040.0,Admission Fees,10.0,155040.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6463,422.0,Concessions,10.0,422.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6464,122738.0,Recreation & Education Fees,10.0,122738.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6465,102000.0,Pavilion Fees,10.0,102000.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6721,97101.0,Rent & Royalty,10.0,97101.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6734,0.0,,,0.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6753,650.0,Reimbursement For Damage,10.0,650.0,52.0,0.0,False
+2026,General Fund,,A3100,revenue,6800,0.0,,,0.0,52.0,0.0,False
+2026,General Fund,,B1111,expense,7111,0.0,Elected Officials,20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7112,0.0,Executive,20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7113,1163148.0,Professional (Full-Time Employees),20.0,1163147.58,55.0,-0.4199999999254942,False
+2026,General Fund,,B1111,expense,7114,0.0,Staff,20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7115,0.0,Wages (Part-Time Employees),20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7119,0.0,Tax Collectors,20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7121,88981.0,Fica,20.0,88980.79,55.0,-0.21000000000640284,False
+2026,General Fund,,B1111,expense,7122,80548.0,Retirement,20.0,80547.97,55.0,-0.029999999998835847,False
+2026,General Fund,,B1111,expense,7123,5383.0,Life Insurance,20.0,5383.05,55.0,0.0500000000001819,False
+2026,General Fund,,B1111,expense,7127,1200.0,Unemployment Comp,20.0,1200.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7128,4769.0,Worker's Comp,20.0,4768.91,55.0,-0.09000000000014552,False
+2026,General Fund,,B1111,expense,7131,346042.0,Capital BlueCross,20.0,346041.6,55.0,-0.40000000002328306,False
+2026,General Fund,,B1111,expense,7132,8794.0,Dental,20.0,8793.6,55.0,-0.3999999999996362,False
+2026,General Fund,,B1111,expense,7133,3374.0,Vision,20.0,3374.4,55.0,0.40000000000009095,False
+2026,General Fund,,B1111,expense,7213,1021.0,"Books, Films, & Materials",20.0,1021.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7215,6000.0,Office Supplies,20.0,6000.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7221,500.0,Food,20.0,500.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7229,0.0,Uniforms,20.0,0.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7314,2000.0,Legal,20.0,2000.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7318,13340.0,Other Professional Services,20.0,13340.29,55.0,0.2900000000008731,False
+2026,General Fund,,B1111,expense,7321,1200.0,Phone Lines and Internet Services,20.0,1200.0,55.0,0.0,False
+2026,General Fund,,B1111,expense,7322,15000.0,Postage,20.0,15000.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7323,4160.0,Travel,21.0,4160.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7328,31698.0,Staff Development,21.0,31698.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7332,4225.0,Printing,21.0,4225.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7334,117371.0,Rent,21.0,112371.0,56.0,-5000.0,True
+2026,General Fund,,B1111,expense,7336,0.0,Equipment Maintenance & Repair,21.0,5000.0,56.0,5000.0,True
+2026,General Fund,,B1111,expense,7344,0.0,Travel - Other,21.0,0.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7345,27125.0,Other Contractual Services,21.0,27125.0,56.0,0.0,False
+2026,General Fund,,B1111,expense,7367,1525.0,Association Dues,21.0,1525.0,56.0,0.0,False
+2026,General Fund,,B1111,revenue,6323,0.0,,,0.0,55.0,0.0,False
+2026,General Fund,,B1111,revenue,6734,0.0,,,0.0,55.0,0.0,False
+2026,General Fund,,B1112,expense,7111,0.0,Elected Officials,21.0,0.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7112,0.0,Executive,21.0,0.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7113,75081.0,Professional (Full-Time Employees),21.0,75080.76,57.0,-0.2400000000052387,False
+2026,General Fund,,B1112,expense,7114,0.0,Staff,21.0,0.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7115,44978.0,Wages (Part-Time Employees),21.0,44977.85,57.0,-0.1500000000014552,False
+2026,General Fund,,B1112,expense,7119,0.0,Tax Collectors,21.0,0.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7121,9184.0,Fica,21.0,9184.48,57.0,0.47999999999956344,False
+2026,General Fund,,B1112,expense,7122,6952.0,Retirement,21.0,6951.82,57.0,-0.18000000000029104,False
+2026,General Fund,,B1112,expense,7123,465.0,Life Insurance,21.0,464.59,57.0,-0.410000000000025,False
+2026,General Fund,,B1112,expense,7127,180.0,Unemployment Comp,21.0,180.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7128,492.0,Worker's Comp,21.0,492.24,57.0,0.2400000000000091,False
+2026,General Fund,,B1112,expense,7131,17302.0,Capital BlueCross,21.0,17302.08,57.0,0.08000000000174623,False
+2026,General Fund,,B1112,expense,7132,440.0,Dental,21.0,439.68,57.0,-0.3199999999999932,False
+2026,General Fund,,B1112,expense,7133,169.0,Vision,21.0,168.72,57.0,-0.28000000000000114,False
+2026,General Fund,,B1112,expense,7213,387200.0,"Books, Films, & Materials",21.0,387200.27,57.0,0.27000000001862645,False
+2026,General Fund,,B1112,expense,7215,2850.0,Office Supplies,21.0,2850.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7318,2000.0,Other Professional Services,21.0,2000.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7322,60.0,Postage,21.0,60.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7323,1925.0,Travel,21.0,1925.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7326,400.0,Advertising & Public Relations,21.0,400.0,57.0,0.0,False
+2026,General Fund,,B1112,expense,7328,1440.0,Staff Development,21.0,1440.0,58.0,0.0,False
+2026,General Fund,,B1112,expense,7332,300.0,Printing,21.0,300.0,58.0,0.0,False
+2026,General Fund,,B1112,expense,7336,1250.0,Equipment Maintenance & Repair,21.0,1250.0,58.0,0.0,False
+2026,General Fund,,B1112,expense,7349,1450.0,Subscription Software,21.0,1450.0,58.0,0.0,False
+2026,General Fund,,B1112,expense,7375,15300.0,Rep Typ Interpreter,21.0,15300.0,58.0,0.0,False
+2026,General Fund,,B1112,revenue,6463,8250.0,Concessions,10.0,8250.0,57.0,0.0,False
+2026,General Fund,,B1112,revenue,6465,0.0,,,0.0,57.0,0.0,False
+2026,General Fund,,B1112,revenue,6734,0.0,,,0.0,57.0,0.0,False
+2026,General Fund,,B1113,expense,7314,506664.0,Legal,21.0,506664.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7318,60000.0,Other Professional Services,21.0,60000.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7345,50000.0,Other Contractual Services,21.0,50000.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7346,49600.0,Misc Services,21.0,49600.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7373,4000.0,Viewers,21.0,4000.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7374,30000.0,Arbitrators,21.0,30000.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7375,370300.0,Rep Typ Interpreter,21.0,370300.0,59.0,0.0,False
+2026,General Fund,,B1113,expense,7399,1168396.0,Other Services,21.0,1168396.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6323,100000.0,State Direct,10.0,100000.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6351,100000.0,Other Governmental,10.0,100000.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6411,75000.0,County Costs,10.0,75000.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6444,75000.0,Other Fees,10.0,75000.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6456,600.0,Act 66 PFA Fees,10.0,600.0,59.0,0.0,False
+2026,General Fund,,B1113,revenue,6734,0.0,,,0.0,59.0,0.0,False
+2026,General Fund,,B1115,expense,7111,0.0,Elected Officials,21.0,0.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7112,0.0,Executive,21.0,0.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7113,1913197.0,Professional (Full-Time Employees),21.0,1913197.29,60.0,0.2900000000372529,False
+2026,General Fund,,B1115,expense,7114,0.0,Staff,21.0,0.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7115,541512.0,Wages (Part-Time Employees),21.0,541512.41,60.0,0.4100000000325963,False
+2026,General Fund,,B1115,expense,7119,0.0,Tax Collectors,21.0,0.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7121,187785.0,Fica,21.0,187785.29,60.0,0.2900000000081491,False
+2026,General Fund,,B1115,expense,7122,132489.0,Retirement,21.0,132488.91,60.0,-0.08999999999650754,False
+2026,General Fund,,B1115,expense,7123,8854.0,Life Insurance,21.0,8854.28,60.0,0.28000000000065484,False
+2026,General Fund,,B1115,expense,7127,3660.0,Unemployment Comp,21.0,3660.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7128,10064.0,Worker's Comp,21.0,10064.31,60.0,0.3099999999994907,False
+2026,General Fund,,B1115,expense,7131,536364.0,Capital BlueCross,21.0,536364.48,60.0,0.47999999998137355,False
+2026,General Fund,,B1115,expense,7132,13630.0,Dental,21.0,13630.08,60.0,0.07999999999992724,False
+2026,General Fund,,B1115,expense,7133,5230.0,Vision,21.0,5230.32,60.0,0.31999999999970896,False
+2026,General Fund,,B1115,expense,7213,148443.0,"Books, Films, & Materials",21.0,148443.3,60.0,0.29999999998835847,False
+2026,General Fund,,B1115,expense,7215,10000.0,Office Supplies,21.0,10000.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7221,3000.0,Food,21.0,3000.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7225,750.0,Clothing,21.0,750.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7227,0.0,,,0.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7228,4000.0,Other Equipment & Furniture,21.0,4000.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7252,3000.0,Other Hardware,21.0,3000.0,60.0,0.0,False
+2026,General Fund,,B1115,expense,7321,0.0,Phone Lines and Internet Services,21.0,0.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7322,4500.0,Postage,21.0,4500.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7323,2000.0,Travel,21.0,2000.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7328,19623.0,Staff Development,21.0,19623.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7332,5000.0,Printing,22.0,5000.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7334,2400.0,Rent,22.0,2400.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7336,0.0,Equipment Maintenance & Repair,22.0,0.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7344,0.0,Travel - Other,22.0,0.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7345,15000.0,Other Contractual Services,22.0,15000.0,61.0,0.0,False
+2026,General Fund,,B1115,expense,7367,14400.0,Association Dues,22.0,14400.0,61.0,0.0,False
+2026,General Fund,,B1115,revenue,6323,699873.0,State Direct,10.0,699873.0,60.0,0.0,False
+2026,General Fund,,B1115,revenue,6444,0.0,,,0.0,60.0,0.0,False
+2026,General Fund,,B1116,expense,7111,0.0,Elected Officials,22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7112,0.0,Executive,22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7113,1354025.0,Professional (Full-Time Employees),22.0,1354024.69,62.0,-0.31000000005587935,False
+2026,General Fund,,B1116,expense,7114,0.0,Staff,22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7115,0.0,Wages (Part-Time Employees),22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7119,0.0,Tax Collectors,22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7121,103583.0,Fica,22.0,103582.89,62.0,-0.11000000000058208,False
+2026,General Fund,,B1116,expense,7122,93766.0,Retirement,22.0,93766.21,62.0,0.21000000000640284,False
+2026,General Fund,,B1116,expense,7123,6266.0,Life Insurance,22.0,6266.43,62.0,0.43000000000029104,False
+2026,General Fund,,B1116,expense,7127,960.0,Unemployment Comp,22.0,960.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7128,5552.0,Worker's Comp,22.0,5551.5,62.0,-0.5,False
+2026,General Fund,,B1116,expense,7131,276833.0,Capital BlueCross,22.0,276833.28,62.0,0.2800000000279397,False
+2026,General Fund,,B1116,expense,7132,7035.0,Dental,22.0,7034.88,62.0,-0.11999999999989086,False
+2026,General Fund,,B1116,expense,7133,2700.0,Vision,22.0,2699.52,62.0,-0.4800000000000182,False
+2026,General Fund,,B1116,expense,7215,9996.0,Office Supplies,22.0,9996.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7318,53000.0,Other Professional Services,22.0,53000.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7322,120.0,Postage,22.0,1070.0,62.0,950.0,True
+2026,General Fund,,B1116,expense,7323,0.0,Travel,22.0,0.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7328,7665.0,Staff Development,22.0,7664.87,62.0,-0.13000000000010914,False
+2026,General Fund,,B1116,expense,7331,500.0,Insurance,22.0,500.0,62.0,0.0,False
+2026,General Fund,,B1116,expense,7334,950.0,Rent,22.0,0.0,62.0,-950.0,True
+2026,General Fund,,B1116,expense,7336,0.0,Equipment Maintenance & Repair,22.0,0.0,63.0,0.0,False
+2026,General Fund,,B1116,expense,7345,85000.0,Other Contractual Services,22.0,84999.96,63.0,-0.03999999999359716,False
+2026,General Fund,,B1116,expense,7349,500.0,Subscription Software,22.0,500.0,63.0,0.0,False
+2026,General Fund,,B1116,expense,7367,5180.0,Association Dues,22.0,5180.0,63.0,0.0,False
+2026,General Fund,,B1116,expense,7375,3000.0,Rep Typ Interpreter,22.0,3000.0,63.0,0.0,False
+2026,General Fund,,B1116,revenue,6444,138000.0,Other Fees,10.0,138000.0,62.0,0.0,False
+2026,General Fund,,B1116,revenue,6476,11900.0,Stipend,10.0,11900.0,62.0,0.0,False
+2026,General Fund,,B1117,expense,7111,0.0,Elected Officials,22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7112,0.0,Executive,22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7113,41254.0,Professional (Full-Time Employees),22.0,41254.45,64.0,0.4499999999970896,False
+2026,General Fund,,B1117,expense,7114,0.0,Staff,22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7115,0.0,Wages (Part-Time Employees),22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7119,0.0,Tax Collectors,22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7121,3156.0,Fica,22.0,3155.97,64.0,-0.03000000000020009,False
+2026,General Fund,,B1117,expense,7122,2857.0,Retirement,22.0,2856.87,64.0,-0.13000000000010914,False
+2026,General Fund,,B1117,expense,7123,191.0,Life Insurance,22.0,190.93,64.0,-0.06999999999999318,False
+2026,General Fund,,B1117,expense,7127,60.0,Unemployment Comp,22.0,60.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7128,169.0,Worker's Comp,22.0,169.14,64.0,0.13999999999998636,False
+2026,General Fund,,B1117,expense,7131,17302.0,Capital BlueCross,22.0,17302.08,64.0,0.08000000000174623,False
+2026,General Fund,,B1117,expense,7132,440.0,Dental,22.0,439.68,64.0,-0.3199999999999932,False
+2026,General Fund,,B1117,expense,7133,169.0,Vision,22.0,168.72,64.0,-0.28000000000000114,False
+2026,General Fund,,B1117,expense,7215,3000.0,Office Supplies,22.0,3000.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7221,6500.0,Food,22.0,6500.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7321,0.0,Phone Lines and Internet Services,22.0,0.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7322,34000.0,Postage,22.0,34000.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7329,300.0,Transportation,22.0,300.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7332,13500.0,Printing,22.0,13500.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7334,63467.0,Rent,22.0,63467.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7336,22620.0,Equipment Maintenance & Repair,22.0,22620.0,64.0,0.0,False
+2026,General Fund,,B1117,expense,7371,102000.0,Jury Pay & Expense,22.0,102000.0,65.0,0.0,False
+2026,General Fund,,B1117,revenue,6323,15500.0,State Direct,10.0,15500.0,64.0,0.0,False
+2026,General Fund,,B1120,expense,7111,0.0,Elected Officials,22.0,0.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7112,0.0,Executive,22.0,0.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7113,9356810.0,Professional (Full-Time Employees),22.0,9356810.18,66.0,0.17999999970197678,False
+2026,General Fund,,B1120,expense,7114,0.0,Staff,22.0,0.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7115,8560.0,Wages (Part-Time Employees),22.0,8560.14,66.0,0.13999999999941792,False
+2026,General Fund,,B1120,expense,7119,0.0,Tax Collectors,22.0,0.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7121,716451.0,Fica,22.0,716450.83,66.0,-0.17000000004190952,False
+2026,General Fund,,B1120,expense,7122,647959.0,Retirement,22.0,647959.11,66.0,0.10999999998603016,False
+2026,General Fund,,B1120,expense,7123,43303.0,Life Insurance,22.0,43303.32,66.0,0.31999999999970896,False
+2026,General Fund,,B1120,expense,7127,7191.0,Unemployment Comp,22.0,7191.36,66.0,0.3599999999996726,False
+2026,General Fund,,B1120,expense,7128,38398.0,Worker's Comp,23.0,38398.02,66.0,0.01999999999679858,False
+2026,General Fund,,B1120,expense,7131,2058948.0,Capital BlueCross,23.0,2058947.52,66.0,-0.47999999998137355,False
+2026,General Fund,,B1120,expense,7132,52322.0,Dental,23.0,52321.92,66.0,-0.08000000000174623,False
+2026,General Fund,,B1120,expense,7133,20078.0,Vision,23.0,20077.68,66.0,-0.31999999999970896,False
+2026,General Fund,,B1120,expense,7213,531.0,"Books, Films, & Materials",23.0,531.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7215,23125.0,Office Supplies,23.0,23124.92,66.0,-0.08000000000174623,False
+2026,General Fund,,B1120,expense,7220,0.0,,,0.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7221,1900.0,Food,23.0,1900.0,66.0,0.0,False
+2026,General Fund,,B1120,expense,7222,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7227,90416.0,Other Oper Supplies,23.0,90415.89,67.0,-0.11000000000058208,False
+2026,General Fund,,B1120,expense,7228,2050.0,Other Equipment & Furniture,23.0,2050.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7229,42000.0,Uniforms,23.0,42000.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7230,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7232,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7244,7160.0,Equip & Motor Vehicle Supplies,23.0,7160.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7251,2243.0,Other Software,23.0,2243.1,67.0,0.09999999999990905,False
+2026,General Fund,,B1120,expense,7252,0.0,Other Hardware,23.0,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7318,23812.0,Other Professional Services,23.0,23812.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7321,31188.0,Phone Lines and Internet Services,23.0,31188.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7322,13600.0,Postage,23.0,13600.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7323,84720.0,Travel,23.0,68180.0,67.0,-16540.0,True
+2026,General Fund,,B1120,expense,7324,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7326,5600.0,Advertising & Public Relations,23.0,5600.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7328,37692.0,Staff Development,23.0,37692.34,67.0,0.33999999999650754,False
+2026,General Fund,,B1120,expense,7329,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7332,2000.0,Printing,23.0,2000.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7334,392429.0,Rent,23.0,392428.8,67.0,-0.20000000001164153,False
+2026,General Fund,,B1120,expense,7336,7248.0,Equipment Maintenance & Repair,23.0,7247.5,67.0,-0.5,False
+2026,General Fund,,B1120,expense,7337,5301.0,Auto/Vehicle Maint & Repair,23.0,5300.84,67.0,-0.15999999999985448,False
+2026,General Fund,,B1120,expense,7343,0.0,Travel-Certification-Licenses,23.0,16540.0,67.0,16540.0,True
+2026,General Fund,,B1120,expense,7344,0.0,Travel - Other,23.0,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7345,132000.0,Other Contractual Services,23.0,132000.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7349,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7360,58444.0,Vehicle Leases,23.0,58443.92,67.0,-0.08000000000174623,False
+2026,General Fund,,B1120,expense,7367,2702.0,Association Dues,23.0,2702.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7522,0.0,,,0.0,67.0,0.0,False
+2026,General Fund,,B1120,expense,7534,44350.0,Computer Software,23.0,44350.0,67.0,0.0,False
+2026,General Fund,,B1120,revenue,6321,530863.0,State Grants,10.0,530863.0,66.0,0.0,False
+2026,General Fund,,B1120,revenue,6413,0.0,,,0.0,66.0,0.0,False
+2026,General Fund,,B1120,revenue,6444,2062674.0,Other Fees,10.0,2062674.0,66.0,0.0,False
+2026,General Fund,,B1120,revenue,6734,0.0,,,0.0,66.0,0.0,False
+2026,General Fund,,B1121,expense,7111,0.0,Elected Officials,23.0,0.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7112,0.0,Executive,23.0,0.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7113,3903889.0,Professional (Full-Time Employees),23.0,3903889.05,68.0,0.049999999813735485,False
+2026,General Fund,,B1121,expense,7114,0.0,Staff,23.0,0.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7115,99517.0,Wages (Part-Time Employees),23.0,99517.44,68.0,0.4400000000023283,False
+2026,General Fund,,B1121,expense,7119,0.0,Tax Collectors,23.0,0.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7121,306261.0,Fica,23.0,306260.6,68.0,-0.40000000002328306,False
+2026,General Fund,,B1121,expense,7122,270344.0,Retirement,23.0,270344.32,68.0,0.3200000000069849,False
+2026,General Fund,,B1121,expense,7123,18067.0,Life Insurance,23.0,18067.2,68.0,0.2000000000007276,False
+2026,General Fund,,B1121,expense,7127,2820.0,Unemployment Comp,23.0,2820.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7128,16414.0,Worker's Comp,23.0,16413.97,68.0,-0.029999999998835847,False
+2026,General Fund,,B1121,expense,7131,778594.0,Capital BlueCross,23.0,778593.6,68.0,-0.40000000002328306,False
+2026,General Fund,,B1121,expense,7132,19786.0,Dental,23.0,19785.6,68.0,-0.4000000000014552,False
+2026,General Fund,,B1121,expense,7133,7592.0,Vision,23.0,7592.4,68.0,0.3999999999996362,False
+2026,General Fund,,B1121,expense,7213,500.0,"Books, Films, & Materials",23.0,500.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7215,6000.0,Office Supplies,23.0,6000.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7228,1500.0,Other Equipment & Furniture,23.0,1500.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7229,9000.0,Uniforms,23.0,9000.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7244,4600.0,Equip & Motor Vehicle Supplies,23.0,4600.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7251,360.0,Other Software,23.0,360.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7252,0.0,,,0.0,68.0,0.0,False
+2026,General Fund,,B1121,expense,7318,18900.0,Other Professional Services,23.0,18900.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7321,19600.0,Phone Lines and Internet Services,23.0,19600.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7322,7000.0,Postage,23.0,7000.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7323,25000.0,Travel,23.0,25000.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7325,21500.0,State Aided Staff Development,23.0,21500.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7328,4450.0,Staff Development,23.0,4450.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7332,800.0,Printing,23.0,800.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7334,29600.0,Rent,23.0,29600.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7336,400.0,Equipment Maintenance & Repair,23.0,400.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7337,3000.0,Auto/Vehicle Maint & Repair,23.0,3000.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7349,0.0,,,0.0,69.0,0.0,False
+2026,General Fund,,B1121,expense,7360,23104.0,Vehicle Leases,23.0,23104.08,69.0,0.08000000000174623,False
+2026,General Fund,,B1121,expense,7421,16980.0,Rehabilitation,23.0,16980.0,69.0,0.0,False
+2026,General Fund,,B1121,revenue,6311,100000.0,Federal Grants,10.0,100000.0,68.0,0.0,False
+2026,General Fund,,B1121,revenue,6321,718863.0,State Grants,10.0,718863.0,68.0,0.0,False
+2026,General Fund,,B1122,expense,7111,0.0,Elected Officials,23.0,0.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7112,0.0,Executive,23.0,0.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7113,1080739.0,Professional (Full-Time Employees),23.0,1080738.87,70.0,-0.1299999998882413,False
+2026,General Fund,,B1122,expense,7114,0.0,Staff,23.0,0.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7115,15063.0,Wages (Part-Time Employees),23.0,15062.75,70.0,-0.25,False
+2026,General Fund,,B1122,expense,7119,0.0,Tax Collectors,24.0,0.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7121,83829.0,Fica,24.0,83828.82,70.0,-0.17999999999301508,False
+2026,General Fund,,B1122,expense,7122,73731.0,Retirement,24.0,73731.48,70.0,0.47999999999592546,False
+2026,General Fund,,B1122,expense,7123,4927.0,Life Insurance,24.0,4927.5,70.0,0.5,False
+2026,General Fund,,B1122,expense,7127,1027.0,Unemployment Comp,24.0,1026.52,70.0,-0.4800000000000182,False
+2026,General Fund,,B1122,expense,7128,4493.0,Worker's Comp,24.0,4492.79,70.0,-0.21000000000003638,False
+2026,General Fund,,B1122,expense,7131,242229.0,Capital BlueCross,24.0,242229.12,70.0,0.11999999999534339,False
+2026,General Fund,,B1122,expense,7132,6156.0,Dental,24.0,6155.52,70.0,-0.47999999999956344,False
+2026,General Fund,,B1122,expense,7133,2362.0,Vision,24.0,2362.08,70.0,0.07999999999992724,False
+2026,General Fund,,B1122,expense,7221,1024.0,Food,24.0,1024.02,70.0,0.01999999999998181,False
+2026,General Fund,,B1122,expense,7228,0.0,Other Equipment & Furniture,24.0,0.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7229,5000.0,Uniforms,24.0,5000.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7318,8740.0,Other Professional Services,24.0,8740.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7323,2520.0,Travel,24.0,2520.0,70.0,0.0,False
+2026,General Fund,,B1122,expense,7326,1000.0,Advertising & Public Relations,24.0,1000.0,71.0,0.0,False
+2026,General Fund,,B1122,revenue,6444,1751727.0,Other Fees,10.0,1751727.0,70.0,0.0,False
+2026,General Fund,,B1122,revenue,6734,0.0,,,0.0,70.0,0.0,False
+2026,General Fund,,B1211,expense,7111,89469.0,Elected Officials,24.0,89468.92,72.0,-0.08000000000174623,False
+2026,General Fund,,B1211,expense,7112,0.0,Executive,24.0,0.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7113,414381.0,Professional (Full-Time Employees),24.0,414380.92,72.0,-0.08000000001629815,False
+2026,General Fund,,B1211,expense,7114,0.0,Staff,24.0,0.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7115,79424.0,Wages (Part-Time Employees),24.0,79423.63,72.0,-0.3699999999953434,False
+2026,General Fund,,B1211,expense,7119,0.0,Tax Collectors,24.0,0.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7121,44620.0,Fica,24.0,44620.42,72.0,0.41999999999825377,False
+2026,General Fund,,B1211,expense,7122,34892.0,Retirement,24.0,34891.6,72.0,-0.4000000000014552,False
+2026,General Fund,,B1211,expense,7123,2332.0,Life Insurance,24.0,2331.82,72.0,-0.1799999999998363,False
+2026,General Fund,,B1211,expense,7127,900.0,Unemployment Comp,24.0,900.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7128,2391.0,Worker's Comp,24.0,2391.42,72.0,0.42000000000007276,False
+2026,General Fund,,B1211,expense,7131,190323.0,Capital BlueCross,24.0,190322.88,72.0,-0.11999999999534339,False
+2026,General Fund,,B1211,expense,7132,4836.0,Dental,24.0,4836.48,72.0,0.47999999999956344,False
+2026,General Fund,,B1211,expense,7133,1856.0,Vision,24.0,1855.92,72.0,-0.07999999999992724,False
+2026,General Fund,,B1211,expense,7212,25.0,Forms & Documents,24.0,25.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7213,145.0,"Books, Films, & Materials",24.0,145.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7215,8500.0,Office Supplies,24.0,8500.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7251,770.0,Other Software,24.0,770.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7314,2000.0,Legal,24.0,2000.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7322,16000.0,Postage,24.0,16000.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7323,0.0,Travel,24.0,0.0,72.0,0.0,False
+2026,General Fund,,B1211,expense,7328,1500.0,Staff Development,24.0,1500.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7332,1090.0,Printing,24.0,1090.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7334,2000.0,Rent,24.0,2000.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7336,500.0,Equipment Maintenance & Repair,24.0,500.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7344,0.0,Travel - Other,24.0,0.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7363,17136.0,Debit Card Fees,24.0,17136.0,73.0,0.0,False
+2026,General Fund,,B1211,expense,7367,1000.0,Association Dues,24.0,1000.0,73.0,0.0,False
+2026,General Fund,,B1211,revenue,6411,600000.0,County Costs,10.0,600000.0,72.0,0.0,False
+2026,General Fund,,B1211,revenue,6444,300000.0,Other Fees,10.0,300000.0,72.0,0.0,False
+2026,General Fund,,B1300,expense,7111,229977.0,Elected Officials,24.0,229976.97,74.0,-0.029999999998835847,False
+2026,General Fund,,B1300,expense,7112,0.0,Executive,24.0,0.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7113,5896027.0,Professional (Full-Time Employees),24.0,5896026.53,74.0,-0.4699999997392297,False
+2026,General Fund,,B1300,expense,7114,0.0,Staff,24.0,0.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7115,93015.0,Wages (Part-Time Employees),24.0,93015.48,74.0,0.47999999999592546,False
+2026,General Fund,,B1300,expense,7119,0.0,Tax Collectors,24.0,0.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7121,472036.0,Fica,24.0,472036.38,74.0,0.3800000000046566,False
+2026,General Fund,,B1300,expense,7122,426305.0,Retirement,24.0,426304.68,74.0,-0.3200000000069849,False
+2026,General Fund,,B1300,expense,7123,28490.0,Life Insurance,24.0,28490.08,74.0,0.08000000000174623,False
+2026,General Fund,,B1300,expense,7127,5100.0,Unemployment Comp,24.0,5100.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7128,25498.0,Worker's Comp,24.0,25497.98,74.0,-0.020000000000436557,False
+2026,General Fund,,B1300,expense,7131,1418771.0,Capital BlueCross,24.0,1418770.56,74.0,-0.43999999994412065,False
+2026,General Fund,,B1300,expense,7132,36054.0,Dental,24.0,36053.76,74.0,-0.23999999999796273,False
+2026,General Fund,,B1300,expense,7133,13835.0,Vision,24.0,13835.04,74.0,0.040000000000873115,False
+2026,General Fund,,B1300,expense,7213,21668.0,"Books, Films, & Materials",24.0,21667.8,74.0,-0.2000000000007276,False
+2026,General Fund,,B1300,expense,7215,21100.0,Office Supplies,24.0,21100.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7220,42500.0,Ammunition,24.0,42500.0,74.0,0.0,False
+2026,General Fund,,B1300,expense,7221,750.0,Food,24.0,750.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7227,6000.0,Other Oper Supplies,24.0,6000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7228,5838.0,Other Equipment & Furniture,24.0,5838.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7229,4800.0,Uniforms,24.0,4800.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7244,15000.0,Equip & Motor Vehicle Supplies,24.0,15000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7251,2750.0,Other Software,24.0,2750.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7252,4250.0,Other Hardware,25.0,4250.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7314,1000.0,Legal,25.0,1000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7318,92000.0,Other Professional Services,25.0,92000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7321,19568.0,Phone Lines and Internet Services,25.0,19568.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7322,20000.0,Postage,25.0,20000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7323,20900.0,Travel,25.0,20900.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7328,43865.0,Staff Development,25.0,43865.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7332,12600.0,Printing,25.0,12600.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7334,6400.0,Rent,25.0,6400.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7336,14243.0,Equipment Maintenance & Repair,25.0,14243.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7337,8250.0,Auto/Vehicle Maint & Repair,25.0,8250.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7343,0.0,Travel-Certification-Licenses,25.0,0.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7345,126138.0,Other Contractual Services,25.0,126138.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7349,164886.0,Subscription Software,25.0,164886.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7360,118132.0,Vehicle Leases,25.0,118132.32,75.0,0.3200000000069849,False
+2026,General Fund,,B1300,expense,7361,100000.0,Program Support Payment,25.0,100000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7367,23607.0,Association Dues,25.0,23607.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7372,33000.0,Witness Expense,25.0,33000.0,75.0,0.0,False
+2026,General Fund,,B1300,expense,7375,24000.0,Rep Typ Interpreter,25.0,24000.0,75.0,0.0,False
+2026,General Fund,,B1300,revenue,6311,536036.0,Federal Grants,10.0,536036.0,74.0,0.0,False
+2026,General Fund,,B1300,revenue,6321,145842.0,State Grants,10.0,145842.0,74.0,0.0,False
+2026,General Fund,,B1300,revenue,6351,22000.0,Other Governmental,10.0,22000.0,74.0,0.0,False
+2026,General Fund,,B1300,revenue,6421,68000.0,Administrative Fee,10.0,68000.0,74.0,0.0,False
+2026,General Fund,,B1300,revenue,6444,564000.0,Other Fees,10.0,564000.0,74.0,0.0,False
+2026,General Fund,,B1300,revenue,6734,0.0,,,0.0,74.0,0.0,False
+2026,General Fund,,B1411,expense,7111,89469.0,Elected Officials,25.0,89468.92,76.0,-0.08000000000174623,False
+2026,General Fund,,B1411,expense,7112,0.0,Executive,25.0,0.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7113,331340.0,Professional (Full-Time Employees),25.0,331339.53,76.0,-0.4699999999720603,False
+2026,General Fund,,B1411,expense,7114,0.0,Staff,25.0,0.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7115,0.0,Wages (Part-Time Employees),25.0,0.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7119,0.0,Tax Collectors,25.0,0.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7121,32192.0,Fica,25.0,32191.85,76.0,-0.1500000000014552,False
+2026,General Fund,,B1411,expense,7122,29141.0,Retirement,25.0,29140.99,76.0,-0.00999999999839929,False
+2026,General Fund,,B1411,expense,7123,1948.0,Life Insurance,25.0,1947.5,76.0,-0.5,False
+2026,General Fund,,B1411,expense,7127,540.0,Unemployment Comp,25.0,540.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7128,1725.0,Worker's Comp,25.0,1725.31,76.0,0.30999999999994543,False
+2026,General Fund,,B1411,expense,7131,155719.0,Capital BlueCross,25.0,155718.72,76.0,-0.27999999999883585,False
+2026,General Fund,,B1411,expense,7132,3957.0,Dental,25.0,3957.12,76.0,0.11999999999989086,False
+2026,General Fund,,B1411,expense,7133,1518.0,Vision,25.0,1518.48,76.0,0.4800000000000182,False
+2026,General Fund,,B1411,expense,7215,6000.0,Office Supplies,25.0,6000.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7222,0.0,Cleaning Supplies,25.0,0.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7314,3680.0,Legal,25.0,3680.0,76.0,0.0,False
+2026,General Fund,,B1411,expense,7317,0.0,Solicitor,25.0,0.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7318,950.0,Other Professional Services,25.0,950.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7322,4200.0,Postage,25.0,4200.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7323,1200.0,Travel,25.0,1200.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7326,9500.0,Advertising & Public Relations,25.0,9500.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7328,4100.0,Staff Development,25.0,4100.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7332,2450.0,Printing,25.0,2450.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7334,1600.0,Rent,25.0,1600.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7336,1000.0,Equipment Maintenance & Repair,25.0,1000.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7344,0.0,Travel - Other,25.0,0.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7345,0.0,,,0.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7349,42569.0,Subscription Software,25.0,42569.0,77.0,0.0,False
+2026,General Fund,,B1411,expense,7367,750.0,Association Dues,25.0,750.0,77.0,0.0,False
+2026,General Fund,,B1411,revenue,6217,1200000.0,Writs,10.0,1200000.0,76.0,0.0,False
+2026,General Fund,,B1411,revenue,6218,183700.0,Marriage Licenses,10.0,183700.0,76.0,0.0,False
+2026,General Fund,,B1411,revenue,6323,325000.0,State Direct,10.0,325000.0,76.0,0.0,False
+2026,General Fund,,B1411,revenue,6412,175000.0,Record Legal Instruments,10.0,175000.0,76.0,0.0,False
+2026,General Fund,,B1411,revenue,6444,175000.0,Other Fees,10.0,175000.0,76.0,0.0,False
+2026,General Fund,,B1411,revenue,6800,0.0,,,0.0,76.0,0.0,False
+2026,General Fund,,B1511,expense,7111,89469.0,Elected Officials,25.0,89468.92,78.0,-0.08000000000174623,False
+2026,General Fund,,B1511,expense,7112,0.0,Executive,25.0,0.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7113,849634.0,Professional (Full-Time Employees),25.0,849633.6,78.0,-0.40000000002328306,False
+2026,General Fund,,B1511,expense,7114,0.0,Staff,25.0,0.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7115,42323.0,Wages (Part-Time Employees),25.0,42323.09,78.0,0.08999999999650754,False
+2026,General Fund,,B1511,expense,7119,0.0,Tax Collectors,25.0,0.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7121,75079.0,Fica,25.0,75079.06,78.0,0.059999999997671694,False
+2026,General Fund,,B1511,expense,7122,66707.0,Retirement,25.0,66707.49,78.0,0.4900000000052387,False
+2026,General Fund,,B1511,expense,7123,4458.0,Life Insurance,25.0,4458.08,78.0,0.07999999999992724,False
+2026,General Fund,,B1511,expense,7127,1380.0,Unemployment Comp,25.0,1380.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7128,4024.0,Worker's Comp,25.0,4023.84,78.0,-0.15999999999985448,False
+2026,General Fund,,B1511,expense,7131,363344.0,Capital BlueCross,25.0,363343.68,78.0,-0.3200000000069849,False
+2026,General Fund,,B1511,expense,7132,9233.0,Dental,25.0,9233.28,78.0,0.28000000000065484,False
+2026,General Fund,,B1511,expense,7133,3543.0,Vision,25.0,3543.12,78.0,0.11999999999989086,False
+2026,General Fund,,B1511,expense,7213,1200.0,"Books, Films, & Materials",25.0,1200.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7215,28000.0,Office Supplies,25.0,28000.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7221,200.0,Food,25.0,200.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7232,800.0,Medical & Dental Supplies,25.0,800.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7251,125.0,Other Software,26.0,125.0,78.0,0.0,False
+2026,General Fund,,B1511,expense,7252,517.0,Other Hardware,26.0,516.75,78.0,-0.25,False
+2026,General Fund,,B1511,expense,7314,1300.0,Legal,26.0,1300.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7317,0.0,Solicitor,26.0,0.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7318,0.0,Other Professional Services,26.0,0.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7322,27200.0,Postage,26.0,27200.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7323,4800.0,Travel,26.0,4800.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7326,1000.0,Advertising & Public Relations,26.0,1000.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7328,5000.0,Staff Development,26.0,5000.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7332,5000.0,Printing,26.0,5000.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7334,1400.0,Rent,26.0,1400.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7336,45000.0,Equipment Maintenance & Repair,26.0,45000.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7344,0.0,Travel - Other,26.0,0.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7347,1000.0,Refunds,26.0,1000.0,79.0,0.0,False
+2026,General Fund,,B1511,expense,7367,1000.0,Association Dues,26.0,1000.0,79.0,0.0,False
+2026,General Fund,,B1511,revenue,6436,1100000.0,Prothonotary Fee,10.0,1100000.0,78.0,0.0,False
+2026,General Fund,,B1511,revenue,6444,0.0,,,0.0,78.0,0.0,False
+2026,General Fund,,B1511,revenue,6734,0.0,,,0.0,78.0,0.0,False
+2026,General Fund,,B1600,expense,7111,0.0,Elected Officials,26.0,0.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7112,0.0,Executive,26.0,0.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7113,3255567.0,Professional (Full-Time Employees),26.0,3255566.71,80.0,-0.2900000000372529,False
+2026,General Fund,,B1600,expense,7114,0.0,Staff,26.0,0.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7115,346239.0,Wages (Part-Time Employees),26.0,346238.93,80.0,-0.07000000000698492,False
+2026,General Fund,,B1600,expense,7119,0.0,Tax Collectors,26.0,0.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7121,275538.0,Fica,26.0,275538.12,80.0,0.11999999999534339,False
+2026,General Fund,,B1600,expense,7122,249425.0,Retirement,26.0,249425.03,80.0,0.029999999998835847,False
+2026,General Fund,,B1600,expense,7123,16669.0,Life Insurance,26.0,16669.15,80.0,0.1500000000014552,False
+2026,General Fund,,B1600,expense,7127,5400.0,Unemployment Comp,26.0,5400.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7128,14767.0,Worker's Comp,26.0,14767.39,80.0,0.3899999999994179,False
+2026,General Fund,,B1600,expense,7131,1263052.0,Capital BlueCross,26.0,1263051.84,80.0,-0.15999999991618097,False
+2026,General Fund,,B1600,expense,7132,32097.0,Dental,26.0,32096.64,80.0,-0.3600000000005821,False
+2026,General Fund,,B1600,expense,7133,12317.0,Vision,26.0,12316.56,80.0,-0.4400000000005093,False
+2026,General Fund,,B1600,expense,7212,4000.0,Forms & Documents,26.0,4000.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7213,14200.0,"Books, Films, & Materials",26.0,14200.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7215,92012.0,Office Supplies,26.0,92011.92,80.0,-0.08000000000174623,False
+2026,General Fund,,B1600,expense,7222,2500.0,Cleaning Supplies,26.0,2500.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7228,20000.0,Other Equipment & Furniture,26.0,20000.0,80.0,0.0,False
+2026,General Fund,,B1600,expense,7252,0.0,,,0.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7318,20000.0,Other Professional Services,26.0,20000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7321,55000.0,Phone Lines and Internet Services,26.0,55000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7322,454416.0,Postage,26.0,454416.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7323,13500.0,Travel,26.0,13500.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7326,600.0,Advertising & Public Relations,26.0,600.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7328,1400.0,Staff Development,26.0,1400.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7329,126000.0,Transportation,26.0,126000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7332,19000.0,Printing,26.0,19000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7334,833785.0,Rent,26.0,833784.64,81.0,-0.35999999998603016,False
+2026,General Fund,,B1600,expense,7335,41292.0,Electric,26.0,41291.52,81.0,-0.4800000000032014,False
+2026,General Fund,,B1600,expense,7336,35000.0,Equipment Maintenance & Repair,26.0,35000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7338,3450.0,Heat,26.0,3450.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7345,10200.0,Other Contractual Services,26.0,10200.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7346,3000.0,Misc Services,26.0,3000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7367,1550.0,Association Dues,26.0,1550.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7395,3000.0,Tuition Program,26.0,3000.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7399,0.0,,,0.0,81.0,0.0,False
+2026,General Fund,,B1600,expense,7952,0.0,Bank Charges,26.0,0.0,81.0,0.0,False
+2026,General Fund,,B1600,revenue,6321,20000.0,State Grants,10.0,20000.0,80.0,0.0,False
+2026,General Fund,,B1600,revenue,6411,2060571.0,County Costs,10.0,2060570.92,80.0,-0.0800000000745058,False
+2026,General Fund,,B1600,revenue,6444,0.0,,,0.0,80.0,0.0,False
+2026,General Fund,,B1711,expense,7111,89469.0,Elected Officials,26.0,89468.92,82.0,-0.08000000000174623,False
+2026,General Fund,,B1711,expense,7112,0.0,Executive,26.0,0.0,82.0,0.0,False
+2026,General Fund,,B1711,expense,7113,4547443.0,Professional (Full-Time Employees),26.0,4547443.28,82.0,0.2800000002607703,False
+2026,General Fund,,B1711,expense,7114,0.0,Staff,26.0,0.0,82.0,0.0,False
+2026,General Fund,,B1711,expense,7115,55836.0,Wages (Part-Time Employees),26.0,55836.41,82.0,0.41000000000349246,False
+2026,General Fund,,B1711,expense,7119,0.0,Tax Collectors,26.0,0.0,82.0,0.0,False
+2026,General Fund,,B1711,expense,7121,358995.0,Fica,26.0,358995.26,82.0,0.2600000000093132,False
+2026,General Fund,,B1711,expense,7122,324973.0,Retirement,26.0,324972.84,82.0,-0.15999999997438863,False
+2026,General Fund,,B1711,expense,7123,21718.0,Life Insurance,26.0,21718.04,82.0,0.040000000000873115,False
+2026,General Fund,,B1711,expense,7127,4020.0,Unemployment Comp,26.0,4020.0,82.0,0.0,False
+2026,General Fund,,B1711,expense,7128,19240.0,Worker's Comp,26.0,19240.27,83.0,0.27000000000043656,False
+2026,General Fund,,B1711,expense,7131,1107333.0,Capital BlueCross,26.0,1107333.12,83.0,0.12000000011175871,False
+2026,General Fund,,B1711,expense,7132,28140.0,Dental,26.0,28139.52,83.0,-0.47999999999956344,False
+2026,General Fund,,B1711,expense,7133,10798.0,Vision,26.0,10798.08,83.0,0.07999999999992724,False
+2026,General Fund,,B1711,expense,7213,5288.0,"Books, Films, & Materials",26.0,5288.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7215,22250.0,Office Supplies,27.0,22250.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7216,0.0,,,0.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7220,64500.0,Ammunition,27.0,64500.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7221,1000.0,Food,27.0,1000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7222,750.0,Cleaning Supplies,27.0,750.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7227,213660.0,Other Oper Supplies,27.0,213660.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7228,30100.0,Other Equipment & Furniture,27.0,30100.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7229,94400.0,Uniforms,27.0,94400.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7232,13850.0,Medical & Dental Supplies,27.0,13850.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7244,49025.0,Equip & Motor Vehicle Supplies,27.0,49025.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7251,66300.0,Other Software,27.0,66300.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7252,5000.0,Other Hardware,27.0,5000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7312,30000.0,Management Consulting,27.0,30000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7314,24000.0,Legal,27.0,24000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7315,1000.0,Medical & Dental,27.0,1000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7318,14412.0,Other Professional Services,27.0,14412.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7321,53800.0,Phone Lines and Internet Services,27.0,53800.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7322,50000.0,Postage,27.0,50000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7323,54500.0,Travel,27.0,54500.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7326,65800.0,Advertising & Public Relations,27.0,65800.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7328,50000.0,Staff Development,27.0,50000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7329,254000.0,Transportation,27.0,254000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7331,15000.0,Insurance,27.0,15000.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7332,26540.0,Printing,27.0,26540.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7334,138300.0,Rent,27.0,138300.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7336,169640.0,Equipment Maintenance & Repair,27.0,169640.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7337,27500.0,Auto/Vehicle Maint & Repair,27.0,27500.0,83.0,0.0,False
+2026,General Fund,,B1711,expense,7342,1500.0,Laundry & Sanitation,27.0,1500.0,84.0,0.0,False
+2026,General Fund,,B1711,expense,7343,0.0,Travel-Certification-Licenses,27.0,0.0,84.0,0.0,False
+2026,General Fund,,B1711,expense,7347,2500.0,Refunds,27.0,2500.0,84.0,0.0,False
+2026,General Fund,,B1711,expense,7349,20900.0,Subscription Software,27.0,20900.0,84.0,0.0,False
+2026,General Fund,,B1711,expense,7360,397490.0,Vehicle Leases,27.0,397489.58,84.0,-0.41999999998370185,False
+2026,General Fund,,B1711,expense,7367,5750.0,Association Dues,27.0,5750.0,84.0,0.0,False
+2026,General Fund,,B1711,expense,7527,25000.0,Law Enforcement Equipment,27.0,25000.0,84.0,0.0,False
+2026,General Fund,,B1711,revenue,6251,240000.0,Firearms Licenses,10.0,240000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6311,32000.0,Federal Grants,10.0,32000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6321,18000.0,State Grants,11.0,18000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6323,0.0,,,0.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6411,200000.0,County Costs,11.0,200000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6437,8000.0,Act 79 Disability Fund,11.0,8000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6438,200000.0,Writ Fees,11.0,200000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6442,175000.0,Real Estate Fee,11.0,175000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6443,75000.0,Personal Property Fees,11.0,75000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6444,283000.0,Other Fees,11.0,283000.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6456,1500.0,Act 66 PFA Fees,11.0,1500.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6734,0.0,,,0.0,82.0,0.0,False
+2026,General Fund,,B1711,revenue,6800,0.0,,,0.0,82.0,0.0,False
+2026,General Fund,,B1811,expense,7111,89469.0,Elected Officials,27.0,89468.92,85.0,-0.08000000000174623,False
+2026,General Fund,,B1811,expense,7112,0.0,Executive,27.0,0.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7113,855598.0,Professional (Full-Time Employees),27.0,855597.54,85.0,-0.4599999999627471,False
+2026,General Fund,,B1811,expense,7114,0.0,Staff,27.0,0.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7115,38785.0,Wages (Part-Time Employees),27.0,38785.41,85.0,0.41000000000349246,False
+2026,General Fund,,B1811,expense,7119,0.0,Tax Collectors,27.0,0.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7121,75265.0,Fica,27.0,75264.67,85.0,-0.33000000000174623,False
+2026,General Fund,,B1811,expense,7122,65446.0,Retirement,27.0,65445.85,85.0,-0.1500000000014552,False
+2026,General Fund,,B1811,expense,7123,4374.0,Life Insurance,27.0,4373.77,85.0,-0.22999999999956344,False
+2026,General Fund,,B1811,expense,7127,960.0,Unemployment Comp,27.0,960.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7128,4034.0,Worker's Comp,27.0,4033.79,85.0,-0.21000000000003638,False
+2026,General Fund,,B1811,expense,7131,224927.0,Capital BlueCross,27.0,224927.04,85.0,0.04000000000814907,False
+2026,General Fund,,B1811,expense,7132,5716.0,Dental,27.0,5715.84,85.0,-0.15999999999985448,False
+2026,General Fund,,B1811,expense,7133,2193.0,Vision,27.0,2193.36,85.0,0.36000000000012733,False
+2026,General Fund,,B1811,expense,7213,700.0,"Books, Films, & Materials",27.0,700.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7215,2200.0,Office Supplies,27.0,2200.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7220,750.0,Ammunition,27.0,750.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7221,1250.0,Food,27.0,1250.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7222,1800.0,Cleaning Supplies,27.0,1800.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7227,4000.0,Other Oper Supplies,27.0,4000.0,85.0,0.0,False
+2026,General Fund,,B1811,expense,7228,24248.0,Other Equipment & Furniture,27.0,24247.86,86.0,-0.13999999999941792,False
+2026,General Fund,,B1811,expense,7229,6950.0,Uniforms,27.0,6950.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7232,30000.0,Medical & Dental Supplies,27.0,30000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7244,12000.0,Equip & Motor Vehicle Supplies,27.0,12000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7252,1000.0,Other Hardware,27.0,1000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7314,12000.0,Legal,27.0,12000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7315,474707.0,Medical & Dental,27.0,474707.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7318,175960.0,Other Professional Services,27.0,175960.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7321,5880.0,Phone Lines and Internet Services,27.0,5880.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7322,312.0,Postage,27.0,312.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7323,10120.0,Travel,27.0,10120.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7328,15380.0,Staff Development,27.0,15380.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7332,1000.0,Printing,27.0,1000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7334,15106.0,Rent,27.0,15106.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7336,34912.0,Equipment Maintenance & Repair,28.0,34912.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7337,8736.0,Auto/Vehicle Maint & Repair,28.0,8736.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7342,18960.0,Laundry & Sanitation,28.0,18960.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7345,80703.0,Other Contractual Services,28.0,80703.04,86.0,0.03999999999359716,False
+2026,General Fund,,B1811,expense,7349,23312.0,Subscription Software,28.0,23312.07,86.0,0.06999999999970896,False
+2026,General Fund,,B1811,expense,7354,8600.0,Payment For Local Services,28.0,8600.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7360,74298.0,Vehicle Leases,28.0,74297.82,86.0,-0.17999999999301508,False
+2026,General Fund,,B1811,expense,7367,885.0,Association Dues,28.0,885.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7375,1000.0,Rep Typ Interpreter,28.0,1000.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7376,1600.0,Constable Costs,28.0,1600.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7381,1300.0,Headstones,28.0,1300.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7382,2400.0,Burials,28.0,2400.0,86.0,0.0,False
+2026,General Fund,,B1811,expense,7395,0.0,Tuition Program,28.0,0.0,86.0,0.0,False
+2026,General Fund,,B1811,revenue,6444,250000.0,Other Fees,11.0,250000.0,85.0,0.0,False
+2026,General Fund,,B1811,revenue,6463,0.0,,,0.0,85.0,0.0,False
+2026,General Fund,,C1200,expense,7111,0.0,Elected Officials,28.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7112,0.0,Executive,28.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7113,21209733.0,Professional (Full-Time Employees),28.0,21209732.68,87.0,-0.3200000002980232,False
+2026,General Fund,,C1200,expense,7114,0.0,Staff,28.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7115,0.0,Wages (Part-Time Employees),28.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7119,0.0,Tax Collectors,28.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7121,1622545.0,Fica,28.0,1622544.55,87.0,-0.44999999995343387,False
+2026,General Fund,,C1200,expense,7122,1468774.0,Retirement,28.0,1468773.99,87.0,-0.010000000009313226,False
+2026,General Fund,,C1200,expense,7123,98159.0,Life Insurance,28.0,98158.65,87.0,-0.35000000000582077,False
+2026,General Fund,,C1200,expense,7127,14940.0,Unemployment Comp,28.0,14940.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7128,245609.0,Worker's Comp,28.0,245608.7,87.0,-0.29999999998835847,False
+2026,General Fund,,C1200,expense,7131,4308218.0,Capital BlueCross,28.0,4308217.92,87.0,-0.0800000000745058,False
+2026,General Fund,,C1200,expense,7132,109480.0,Dental,28.0,109480.32,87.0,0.3200000000069849,False
+2026,General Fund,,C1200,expense,7133,42011.0,Vision,28.0,42011.28,87.0,0.27999999999883585,False
+2026,General Fund,,C1200,expense,7212,10000.0,Forms & Documents,28.0,10000.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7213,13000.0,"Books, Films, & Materials",28.0,13000.0,87.0,0.0,False
+2026,General Fund,,C1200,expense,7215,38918.0,Office Supplies,28.0,38918.42,88.0,0.41999999999825377,False
+2026,General Fund,,C1200,expense,7220,30000.0,Ammunition,28.0,30000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7221,43100.0,Food,28.0,43100.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7222,64450.0,Cleaning Supplies,28.0,64450.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7225,118000.0,Clothing,28.0,118000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7228,131450.0,Other Equipment & Furniture,28.0,131450.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7229,38500.0,Uniforms,28.0,38500.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7232,108000.0,Medical & Dental Supplies,28.0,108000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7233,8400.0,Linens,28.0,8400.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7235,25000.0,Kitchenware,28.0,25000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7244,8280.0,Equip & Motor Vehicle Supplies,28.0,8280.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7251,6175.0,Other Software,28.0,6175.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7318,174000.0,Other Professional Services,28.0,174000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7321,758400.0,Phone Lines and Internet Services,28.0,758400.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7322,3035.0,Postage,28.0,3035.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7323,1815.0,Travel,28.0,1815.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7326,2000.0,Advertising & Public Relations,28.0,2000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7328,44750.0,Staff Development,28.0,44750.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7329,1400.0,Transportation,28.0,1400.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7332,1750.0,Printing,28.0,1750.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7334,36300.0,Rent,28.0,36300.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7336,52000.0,Equipment Maintenance & Repair,28.0,52000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7337,2000.0,Auto/Vehicle Maint & Repair,28.0,2000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7343,0.0,Travel-Certification-Licenses,28.0,0.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7345,11078372.0,Other Contractual Services,28.0,11078372.04,88.0,0.03999999910593033,False
+2026,General Fund,,C1200,expense,7346,74000.0,Misc Services,28.0,74000.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7360,96582.0,Vehicle Leases,28.0,96581.5,88.0,-0.5,False
+2026,General Fund,,C1200,expense,7367,5150.0,Association Dues,28.0,5150.0,88.0,0.0,False
+2026,General Fund,,C1200,expense,7395,18000.0,Tuition Program,28.0,18000.0,88.0,0.0,False
+2026,General Fund,,C1200,revenue,6321,275000.0,State Grants,11.0,275000.0,87.0,0.0,False
+2026,General Fund,,C1200,revenue,6444,1793170.0,Other Fees,11.0,1793169.64,87.0,-0.3600000001024455,False
+2026,General Fund,,C1200,revenue,6446,25000.0,Weekender Fee-Prison,11.0,25000.0,87.0,0.0,False
+2026,General Fund,,C1200,revenue,6475,0.0,Booking Center Fees,11.0,0.0,87.0,0.0,False
+2026,General Fund,,C1200,revenue,6721,107000.0,Rent & Royalty,11.0,107000.0,87.0,0.0,False
+2026,General Fund,,C1200,revenue,6734,0.0,Refunds,11.0,0.0,87.0,0.0,False
+2026,Other Funds,B,A1300,expense,7215,50.0,Office Supplies,116.0,50.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7222,0.0,,,0.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7226,600.0,Agricultrl Supplies,116.0,600.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7228,3200.0,Other Equipment & Furniture,116.0,3200.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7241,24000.0,Building & Bridge Supplies,116.0,24000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7244,10000.0,Equip & Motor Vehicle Supplies,116.0,10000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7313,80000.0,Engineer & Architect,116.0,80000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7314,2000.0,Legal,116.0,2000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7318,25000.0,Other Professional Services,116.0,25000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7323,200.0,Travel - Mileage Reimbursement,116.0,200.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7326,3000.0,Advertising & Public Relations,116.0,3000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7334,4000.0,Rent,116.0,4000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7335,1600.0,Electric,116.0,1600.0,92.0,0.0,False
+2026,Other Funds,B,A1300,expense,7336,1200.0,Equipment Maintenance & Repair,116.0,1200.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7337,4000.0,Auto/Vehicle Maint & Repair,116.0,4000.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7345,275000.0,Other Contractual Services,116.0,275000.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7351,180000.0,Building Maintenance & Repair,116.0,180000.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7399,0.0,,,0.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7523,1120000.0,Bridge & Road Improvements,116.0,1120000.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7532,53000.0,Machnry & Equipment,116.0,53000.0,93.0,0.0,False
+2026,Other Funds,B,A1300,expense,7533,0.0,Vehicles,116.0,0.0,93.0,0.0,False
+2026,Other Funds,B,A1300,revenue,6311,0.0,Federal Grants,114.0,0.0,92.0,0.0,False
+2026,Other Funds,B,A1300,revenue,6321,1700000.0,State Grants,114.0,1700000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,revenue,6711,1000.0,Interest,114.0,1000.0,92.0,0.0,False
+2026,Other Funds,B,A1300,revenue,6753,0.0,,,0.0,92.0,0.0,False
+2026,Other Funds,B,A1300,revenue,6965,0.0,,,0.0,92.0,0.0,False
+2026,Other Funds,E,D1700,expense,7111,0.0,Elected Officials,116.0,0.0,97.0,0.0,False
+2026,Other Funds,E,D1700,expense,7112,0.0,Executive,116.0,0.0,97.0,0.0,False
+2026,Other Funds,E,D1700,expense,7113,581587.0,Professional (Full-Time Employees),116.0,581587.49,97.0,0.4899999999906868,False
+2026,Other Funds,E,D1700,expense,7114,0.0,Staff,116.0,0.0,97.0,0.0,False
+2026,Other Funds,E,D1700,expense,7115,57658.0,Wages (Part-Time Employees),116.0,57657.61,97.0,-0.3899999999994179,False
+2026,Other Funds,E,D1700,expense,7119,0.0,Tax Collectors,116.0,0.0,97.0,0.0,False
+2026,Other Funds,E,D1700,expense,7121,48902.0,Fica,116.0,48902.25,97.0,0.25,False
+2026,Other Funds,E,D1700,expense,7122,47806.0,Retirement,116.0,47806.49,97.0,0.48999999999796273,False
+2026,Other Funds,E,D1700,expense,7123,2692.0,Life Insurance,116.0,2691.58,97.0,-0.42000000000007276,False
+2026,Other Funds,E,D1700,expense,7127,720.0,Unemployment Comp,116.0,720.0,97.0,0.0,False
+2026,Other Funds,E,D1700,expense,7128,7402.0,Worker's Comp,116.0,7402.46,97.0,0.4600000000000364,False
+2026,Other Funds,E,D1700,expense,7131,173021.0,Capital BlueCross,116.0,173020.8,97.0,-0.20000000001164153,False
+2026,Other Funds,E,D1700,expense,7132,4397.0,Dental,116.0,4396.8,98.0,-0.1999999999998181,False
+2026,Other Funds,E,D1700,expense,7133,1687.0,Vision,116.0,1687.2,98.0,0.20000000000004547,False
+2026,Other Funds,E,D1700,expense,7215,6000.0,Office Supplies,116.0,6000.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7221,600.0,Food,116.0,600.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7222,0.0,Cleaning Supplies,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7251,5160.0,Other Software,116.0,5160.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7312,0.0,Management Consulting,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7318,3334782.0,Other Professional Services,116.0,3334782.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7321,3785.0,Telephone & Telegraph,116.0,3785.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7322,200.0,Postage,116.0,200.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7323,7320.0,Travel - Mileage Reimbursement,116.0,7320.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7328,2090.0,Staff Development,116.0,2090.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7331,0.0,Insurance,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7332,4000.0,Printing,116.0,4000.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7334,4200.0,Rent,116.0,7200.0,98.0,3000.0,True
+2026,Other Funds,E,D1700,expense,7336,40000.0,Equipment Maintenance & Repair,116.0,40000.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7344,0.0,Travel - Other,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7345,0.0,Other Contractual Services,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7346,0.0,Misc Services,116.0,0.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7349,110.0,Software Subscription,116.0,110.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7367,8525.0,Association Dues,116.0,8525.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7388,180.0,Employee,116.0,180.0,98.0,0.0,False
+2026,Other Funds,E,D1700,expense,7421,3266802.0,Rehabilitation,116.0,3266802.3,98.0,0.2999999998137355,False
+2026,Other Funds,E,D1700,expense,7693,3000.0,Rent - Copiers,116.0,0.0,,-3000.0,True
+2026,Other Funds,E,D1700,expense,7964,178792.0,Indirect Expense,116.0,178792.0,98.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6311,4048451.0,Federal Grants,114.0,4048451.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6321,2952335.0,State Grants,114.0,2952335.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6471,192178.0,Act 198 Revenue,114.0,192178.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6472,300.0,DUI - Title 42,114.0,300.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6473,369357.0,Health Choice Revenues,114.0,369357.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6711,18796.0,Interest,114.0,18796.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6734,0.0,,,0.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6751,21002.0,Contributions,114.0,21002.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6965,160000.0,Transfer From Other Funds,114.0,160000.0,97.0,0.0,False
+2026,Other Funds,E,D1700,revenue,6967,29000.0,HSDF,114.0,29000.0,97.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7111,0.0,Elected Officials,116.0,0.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7112,0.0,Executive,116.0,0.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7113,2166243.0,Professional (Full-Time Employees),116.0,2166243.31,132.0,0.31000000005587935,False
+2026,Other Funds,EI,D2100,expense,7114,0.0,Staff,116.0,0.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7115,0.0,Wages (Part-Time Employees),116.0,0.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7119,0.0,Tax Collectors,116.0,0.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7121,165718.0,Fica,116.0,165717.62,132.0,-0.3800000000046566,False
+2026,Other Funds,EI,D2100,expense,7122,178065.0,Retirement,117.0,178065.2,132.0,0.20000000001164153,False
+2026,Other Funds,EI,D2100,expense,7123,10025.0,Life Insurance,117.0,10025.38,132.0,0.37999999999919964,False
+2026,Other Funds,EI,D2100,expense,7127,2160.0,Unemployment Comp,117.0,2160.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7128,25085.0,Worker's Comp,117.0,25085.1,132.0,0.09999999999854481,False
+2026,Other Funds,EI,D2100,expense,7131,622875.0,Capital BlueCross,117.0,622874.88,132.0,-0.11999999999534339,False
+2026,Other Funds,EI,D2100,expense,7132,15828.0,Dental,117.0,15828.48,132.0,0.47999999999956344,False
+2026,Other Funds,EI,D2100,expense,7133,6074.0,Vision,117.0,6073.92,132.0,-0.07999999999992724,False
+2026,Other Funds,EI,D2100,expense,7213,1200.0,"Books, Films, & Materials",117.0,1200.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7215,4500.0,Office Supplies,117.0,4500.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7221,1550.0,Food,117.0,1550.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7222,2220.0,Cleaning Supplies,117.0,220.0,133.0,-2000.0,True
+2026,Other Funds,EI,D2100,expense,7227,0.0,,,0.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7228,0.0,,,2000.0,133.0,2000.0,True
+2026,Other Funds,EI,D2100,expense,7251,4000.0,Other Software,117.0,4000.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7252,500.0,Other Hardware,117.0,500.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7318,60000.0,Other Professional Services,117.0,60000.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7321,0.0,Telephone & Telegraph,117.0,0.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7322,21200.0,Postage,117.0,21200.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7323,21950.0,Travel - Mileage Reimbursement,117.0,21950.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7326,200.0,Advertising & Public Relations,117.0,200.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7328,950.0,Staff Development,117.0,950.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7331,0.0,Insurance,117.0,0.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7332,1600.0,Printing,117.0,1600.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7334,354985.0,Rent,117.0,354985.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7336,100.0,Equipment Maintenance & Repair,117.0,100.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7344,0.0,Travel - Other,117.0,0.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7345,23710.0,Other Contractual Services,117.0,23710.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7346,2000.0,Misc Services,117.0,2000.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7349,0.0,,,0.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7386,4400.0,Boarding Fees,117.0,4400.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7399,12000.0,Other Services,117.0,12000.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7401,4969878.0,MASTRR Claims,117.0,4969877.5,133.0,-0.5,False
+2026,Other Funds,EI,D2100,expense,7534,37500.0,Computer Software,117.0,37500.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7638,42000.0,"Equipment - Telecommunications, Cell",117.0,42000.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7693,4400.0,Rent - Copiers,117.0,4400.0,133.0,0.0,False
+2026,Other Funds,EI,D2100,expense,7694,600.0,Other Contractual Services,117.0,0.0,,-600.0,True
+2026,Other Funds,EI,D2100,expense,7964,180000.0,Indirect Expense,117.0,180600.0,133.0,600.0,True
+2026,Other Funds,EI,D2100,revenue,6311,803376.0,Federal Grants,114.0,803376.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,revenue,6321,5240040.0,State Grants,114.0,5240040.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,revenue,6327,2357888.0,Medical Assistance,114.0,2357888.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,revenue,6444,18208.0,Other Fees,114.0,18208.0,132.0,0.0,False
+2026,Other Funds,EI,D2100,revenue,6965,524004.0,Transfer From Other Funds,114.0,524004.0,132.0,0.0,False
+2026,Other Funds,F,B1118,expense,7111,0.0,Elected Officials,117.0,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7112,0.0,Executive,117.0,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7113,5905201.0,Professional (Full-Time Employees),117.0,5905201.44,103.0,0.44000000040978193,False
+2026,Other Funds,F,B1118,expense,7114,0.0,Staff,117.0,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7115,0.0,Wages (Part-Time Employees),117.0,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7119,0.0,Tax Collectors,117.0,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7121,451748.0,Fica,117.0,451747.91,103.0,-0.09000000002561137,False
+2026,Other Funds,F,B1118,expense,7122,485408.0,Retirement,117.0,485407.56,103.0,-0.4400000000023283,False
+2026,Other Funds,F,B1118,expense,7123,27329.0,Life Insurance,117.0,27329.28,103.0,0.27999999999883585,False
+2026,Other Funds,F,B1118,expense,7127,4800.0,Unemployment Comp,117.0,4800.0,103.0,0.0,False
+2026,Other Funds,F,B1118,expense,7128,24211.0,Worker's Comp,117.0,24211.33,103.0,0.33000000000174623,False
+2026,Other Funds,F,B1118,expense,7131,1384166.0,Capital BlueCross,117.0,1384166.4,103.0,0.39999999990686774,False
+2026,Other Funds,F,B1118,expense,7132,35174.0,Dental,117.0,35174.4,104.0,0.4000000000014552,False
+2026,Other Funds,F,B1118,expense,7133,13498.0,Vision,117.0,13497.6,104.0,-0.3999999999996362,False
+2026,Other Funds,F,B1118,expense,7213,5246.0,"Books, Films, & Materials",117.0,5246.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7215,60000.0,Office Supplies,117.0,60000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7228,100000.0,Other Equipment & Furniture,117.0,100000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7230,0.0,,,0.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7251,1000.0,Other Software,117.0,1000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7252,17000.0,Other Hardware,117.0,17000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7314,1500.0,Legal,117.0,1500.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7316,14400.0,Hospital Services,117.0,14400.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7318,222560.0,Other Professional Services,117.0,222560.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7321,36800.0,Telephone & Telegraph,117.0,36800.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7322,75000.0,Postage,117.0,75000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7323,50550.0,Travel - Mileage Reimbursement,117.0,50550.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7324,300.0,Freight & Messenger,117.0,300.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7326,3000.0,Advertising & Public Relations,117.0,3000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7328,20705.0,Staff Development,117.0,20705.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7331,66800.0,Insurance,117.0,66800.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7332,3000.0,Printing,117.0,3000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7334,18880.0,Rent,118.0,18880.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7336,2500.0,Equipment Maintenance & Repair,118.0,2500.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7343,0.0,Travel-Certification-Licenses,118.0,0.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7344,0.0,Travel - Other,118.0,0.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7349,5000.0,Subscription Software,118.0,5000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7360,15200.0,Vehicle Leases,118.0,15200.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7367,1030.0,Association Dues,118.0,1030.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7395,3000.0,Tuition Program,118.0,3000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7522,400000.0,Building Improvements,118.0,400000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7531,50000.0,Furniture & Fixtures,118.0,50000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7532,5000.0,Machnry & Equipment,118.0,5000.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7534,6500.0,Computer Software,118.0,6500.0,104.0,0.0,False
+2026,Other Funds,F,B1118,expense,7536,0.0,Computer Hardware,118.0,0.0,105.0,0.0,False
+2026,Other Funds,F,B1118,expense,7952,2200.0,Bank Charges,118.0,2200.0,105.0,0.0,False
+2026,Other Funds,F,B1118,expense,7964,787300.0,Indirect Expense,118.0,787300.0,105.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6312,1555887.0,Incentive Payment,114.0,1555886.83,103.0,-0.1699999999254942,False
+2026,Other Funds,F,B1118,revenue,6313,5648125.0,Federal Direct,114.0,5648124.81,103.0,-0.19000000040978193,False
+2026,Other Funds,F,B1118,revenue,6315,0.0,,,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6444,7500.0,Other Fees,114.0,7500.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6445,4500.0,Blood Test Fees,114.0,4500.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6448,0.0,,,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6453,0.0,,,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6711,700000.0,Interest,114.0,700000.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6734,0.0,,,0.0,103.0,0.0,False
+2026,Other Funds,F,B1118,revenue,6965,2389995.0,Transfer From Other Funds,114.0,2389995.26,103.0,0.2599999997764826,False
+2026,Other Funds,F,B1711,expense,0000,0.0,,,0.0,106.0,0.0,False
+2026,Other Funds,G,D1600,expense,7111,0.0,Elected Officials,118.0,0.0,111.0,0.0,False
+2026,Other Funds,G,D1600,expense,7112,0.0,Executive,118.0,0.0,111.0,0.0,False
+2026,Other Funds,G,D1600,expense,7113,4121271.0,Professional (Full-Time Employees),118.0,4121271.22,111.0,0.22000000020489097,False
+2026,Other Funds,G,D1600,expense,7114,0.0,Staff,118.0,0.0,111.0,0.0,False
+2026,Other Funds,G,D1600,expense,7115,324438.0,Wages (Part-Time Employees),118.0,324437.8,111.0,-0.20000000001164153,False
+2026,Other Funds,G,D1600,expense,7119,0.0,Tax Collectors,118.0,0.0,111.0,0.0,False
+2026,Other Funds,G,D1600,expense,7121,340097.0,Fica,118.0,340096.75,111.0,-0.25,False
+2026,Other Funds,G,D1600,expense,7122,365437.0,Retirement,118.0,365437.29,111.0,0.28999999997904524,False
+2026,Other Funds,G,D1600,expense,7123,20575.0,Life Insurance,118.0,20574.74,111.0,-0.2599999999983993,False
+2026,Other Funds,G,D1600,expense,7127,5249.0,Unemployment Comp,118.0,5249.29,111.0,0.2899999999999636,False
+2026,Other Funds,G,D1600,expense,7128,51481.0,Worker's Comp,118.0,51481.3,111.0,0.3000000000029104,False
+2026,Other Funds,G,D1600,expense,7131,1211146.0,Capital BlueCross,118.0,1211145.6,111.0,-0.39999999990686774,False
+2026,Other Funds,G,D1600,expense,7132,30778.0,Dental,118.0,30777.6,111.0,-0.4000000000014552,False
+2026,Other Funds,G,D1600,expense,7133,11810.0,Vision,118.0,11810.4,111.0,0.3999999999996362,False
+2026,Other Funds,G,D1600,expense,7213,300.0,"Books, Films & Materials",118.0,300.0,111.0,0.0,False
+2026,Other Funds,G,D1600,expense,7215,20300.0,Office Supplies,118.0,20300.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7221,21600.0,Food,118.0,21600.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7227,20300.0,Other Oper Supplies,118.0,20300.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7228,500.0,Other Equipment & Furniture,118.0,500.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7230,0.0,,,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7231,2500.0,Drugs & Medicine,118.0,2500.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7232,130000.0,Medical & Dental Supplies,118.0,130000.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7235,200.0,Kitchenware,118.0,200.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7244,700.0,Equip & Motor Vehicle Supplies,118.0,700.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7251,0.0,Other Software,118.0,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7252,0.0,Other Hardware,118.0,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7314,162000.0,Legal,118.0,162000.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7318,16000.0,Other Professional Services,118.0,16000.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7319,1800.0,Advisory Council,118.0,1800.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7321,77156.0,Telephone & Telegraph,118.0,77156.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7322,12000.0,Postage,118.0,12000.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7323,110040.0,Travel - Mileage Reimbursement,118.0,110040.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7326,37950.0,Advertising & Public Relations,118.0,37950.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7328,17550.0,Staff Development,118.0,17550.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7329,175000.0,Transportation,118.0,175000.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7330,0.0,,,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7331,60350.0,Insurance,118.0,60350.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7332,2100.0,Printing,118.0,2100.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7334,8400.0,Rent,118.0,8400.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7337,0.0,,,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7345,2456881.0,Other Contractual Services,118.0,2456881.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7346,24560.0,Misc Services,118.0,24560.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7349,41831.0,Subscription Software,118.0,41831.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7353,0.0,Payment To State,118.0,0.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7358,2940.0,Provider Mileage,118.0,2940.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7360,7208.0,Vehicle Lease,118.0,7208.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7367,18760.0,Association Dues,118.0,18760.0,112.0,0.0,False
+2026,Other Funds,G,D1600,expense,7375,0.0,Rep Typ Interpreter,118.0,0.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7388,1.0,Employee,118.0,1.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7434,47118.0,Recreation & Education,118.0,47118.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7438,962000.0,Home Delivered Meals,118.0,962000.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7443,1249556.0,Homemaker,118.0,1249555.64,113.0,-0.3600000001024455,False
+2026,Other Funds,G,D1600,expense,7447,79000.0,Outreach,119.0,79000.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7531,40000.0,Furniture & Fixtures,119.0,40000.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7534,0.0,Computer Software,119.0,0.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7536,0.0,Computer Hardware,119.0,0.0,113.0,0.0,False
+2026,Other Funds,G,D1600,expense,7964,877128.0,Indirect Expense,119.0,877128.0,113.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6311,410809.0,Federal Grants,114.0,410809.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6321,9479733.0,State Grants,114.0,9479733.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6323,2029999.0,State Direct,114.0,2029999.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6444,65544.0,Other Fees,114.0,65544.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6734,0.0,,,0.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6751,137798.0,Contributions,114.0,137798.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6964,877128.0,Indirect Costs,114.0,877128.0,111.0,0.0,False
+2026,Other Funds,G,D1600,revenue,6965,165000.0,County Cash,114.0,165000.0,111.0,0.0,False
+2026,Other Funds,H,A3100,expense,7222,3400.0,Cleaning Supplies,120.0,3400.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7241,9160.0,Building & Bridge Supplies,120.0,9160.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7244,1800.0,Equip & Motor Vehicle Supplies,120.0,1800.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7321,800.0,Telephone & Telegraph,120.0,800.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7335,30000.0,Electric,120.0,30000.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7336,900.0,Equipment Maintenance & Repair,120.0,900.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7338,8600.0,Heat,120.0,8600.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7339,3000.0,Water & Sewage,120.0,3000.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7342,11000.0,Laundry & Sanitation,120.0,11000.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7345,39340.0,Other Contractual Services,120.0,39340.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7351,29800.0,Building Maintenance & Repair,120.0,29800.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7353,120.0,Payment To State,120.0,120.0,122.0,0.0,False
+2026,Other Funds,H,A3100,expense,7354,120.0,Payment For Local Services,120.0,120.0,122.0,0.0,False
+2026,Other Funds,H,D1800,expense,7111,0.0,Elected Officials,119.0,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,expense,7112,0.0,Executive,119.0,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,expense,7113,5578861.0,Professional (Full-Time Employees),119.0,5578860.57,119.0,-0.4299999997019768,False
+2026,Other Funds,H,D1800,expense,7114,0.0,Staff,119.0,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,expense,7115,93467.0,Wages (Part-Time Employees),119.0,93466.77,119.0,-0.22999999999592546,False
+2026,Other Funds,H,D1800,expense,7119,0.0,Tax Collectors,119.0,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,expense,7121,433933.0,Fica,119.0,433933.04,119.0,0.03999999997904524,False
+2026,Other Funds,H,D1800,expense,7122,461797.0,Retirement,119.0,461797.26,119.0,0.2600000000093132,False
+2026,Other Funds,H,D1800,expense,7123,26000.0,Life Insurance,119.0,25999.97,119.0,-0.029999999998835847,False
+2026,Other Funds,H,D1800,expense,7127,5940.0,Unemployment Comp,119.0,5940.0,119.0,0.0,False
+2026,Other Funds,H,D1800,expense,7128,65686.0,Worker's Comp,119.0,65685.56,119.0,-0.4400000000023283,False
+2026,Other Funds,H,D1800,expense,7131,1643698.0,Capital BlueCross,119.0,1643697.6,119.0,-0.39999999990686774,False
+2026,Other Funds,H,D1800,expense,7132,41770.0,Dental,119.0,41769.6,120.0,-0.4000000000014552,False
+2026,Other Funds,H,D1800,expense,7133,16028.0,Vision,119.0,16028.4,120.0,0.3999999999996362,False
+2026,Other Funds,H,D1800,expense,7213,550.0,"Books, Films, & Materials",119.0,550.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7215,28050.0,Office Supplies,119.0,28050.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7221,1500.0,Food,119.0,1500.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7222,1700.0,Cleaning Supplies,119.0,1700.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7227,700.0,Other Oper Supplies,119.0,700.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7228,2600.0,Other Equipment & Furniture,119.0,2600.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7229,4000.0,Uniforms,119.0,4000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7230,0.0,,,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7232,0.0,Medical & Dental Supplies,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7251,50400.0,Other Software,119.0,50400.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7252,25000.0,Other Hardware,119.0,25000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7314,80000.0,Legal,119.0,80000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7321,78000.0,Telephone & Telegraph,119.0,78000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7322,20450.0,Postage,119.0,20450.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7323,106000.0,Travel - Mileage Reimbursement,119.0,106000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7326,1100.0,Advertising & Public Relations,119.0,1100.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7327,2000.0,Independent Monitoring,119.0,2000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7328,18300.0,Staff Development,119.0,18300.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7331,0.0,Insurance,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7332,1000.0,Printing,119.0,1000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7334,704520.0,Rent,119.0,704520.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7336,6900.0,Equipment Maintenance & Repair,119.0,6900.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7341,0.0,Administrative Cost,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7344,0.0,Travel - Other,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7345,87000.0,Other Contractual Services,119.0,87000.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7346,11700.0,Misc Services,119.0,11700.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7347,0.0,Refunds,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7349,0.0,,,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7357,0.0,Security Deposits,119.0,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7360,0.0,,,0.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7367,26700.0,Association Dues,119.0,26700.0,120.0,0.0,False
+2026,Other Funds,H,D1800,expense,7386,112000.0,Boarding Fees,119.0,112000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7388,0.0,Employee,119.0,0.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7399,50000.0,Other Services,119.0,50000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7401,10739181.0,MASTRR Claims,119.0,10739180.77,121.0,-0.23000000044703484,False
+2026,Other Funds,H,D1800,expense,7446,200000.0,Legal Hearing,119.0,200000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7451,2000.0,Transportation (N),119.0,2000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7470,3447000.0,MH/MR Base Funded Svcs-Non-SSR,119.0,3447000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7522,0.0,Building Improvements,119.0,0.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7531,0.0,Furniture & Fixtures,119.0,0.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7534,112000.0,Computer Software,119.0,112000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7536,0.0,Computer Hardware,119.0,0.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7638,3500.0,"Equipment - Telecommunications, Cell",119.0,3500.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7674,3100.0,"Supplies - Signs, Sign Materials",119.0,3100.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7689,4500.0,Printing - Envelopes,119.0,4500.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7693,5300.0,Rent - Copiers,119.0,5300.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7694,4540.0,Services - Shredding,119.0,4540.0,121.0,0.0,False
+2026,Other Funds,H,D1800,expense,7964,395000.0,Indirect Expense,119.0,395000.0,121.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6311,1268820.0,Federal Grants,114.0,1268820.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6314,179086.0,Title Xx,114.0,179086.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6321,17426779.0,State Grants,114.0,17426779.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6327,188500.0,Medical Assistance,114.0,188500.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6444,268700.0,Other Fees,114.0,268700.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6454,3000.0,Other Support,114.0,3000.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6463,200.0,Concessions,114.0,200.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6473,4916425.0,Health Choice Revenues,114.0,4916425.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6734,0.0,,,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6751,0.0,,,0.0,119.0,0.0,False
+2026,Other Funds,H,D1800,revenue,6965,590000.0,Transfer From Other Funds,114.0,590000.0,119.0,0.0,False
+2026,Other Funds,H,D2400,expense,7334,197084.0,Rent,120.0,197084.0,123.0,0.0,False
+2026,Other Funds,H,D2400,expense,7341,8248.0,Administrative Cost,120.0,8248.0,123.0,0.0,False
+2026,Other Funds,H,D2400,expense,7345,38136.0,Other Contractual Services,120.0,38136.0,123.0,0.0,False
+2026,Other Funds,H,D2400,expense,7346,38136.0,Misc Services,120.0,38136.0,123.0,0.0,False
+2026,Other Funds,H,D2400,expense,7357,8000.0,Security Deposits,120.0,8000.0,123.0,0.0,False
+2026,Other Funds,H,D2400,expense,7401,108648.0,MASTRR Claims,120.0,108648.0,123.0,0.0,False
+2026,Other Funds,H,D2400,revenue,6311,301980.0,Federal Grants,114.0,301980.0,123.0,0.0,False
+2026,Other Funds,H,D2400,revenue,6444,20000.0,Other Fees,114.0,20000.0,123.0,0.0,False
+2026,Other Funds,H,D2400,revenue,6479,76272.0,Grant Match,114.0,76272.0,123.0,0.0,False
+2026,Other Funds,H,D2400,revenue,6734,0.0,,,0.0,123.0,0.0,False
+2026,Other Funds,R,D1900,expense,7111,0.0,Elected Officials,120.0,0.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7112,0.0,Executive,120.0,0.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7113,2613887.0,Professional (Full-Time Employees),120.0,2613886.66,127.0,-0.3399999998509884,False
+2026,Other Funds,R,D1900,expense,7114,0.0,Staff,120.0,0.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7115,69287.0,Wages (Part-Time Employees),120.0,69287.3,127.0,0.3000000000029104,False
+2026,Other Funds,R,D1900,expense,7119,0.0,Tax Collectors,120.0,0.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7121,205263.0,Fica,120.0,205262.81,127.0,-0.1900000000023283,False
+2026,Other Funds,R,D1900,expense,7122,219280.0,Retirement,120.0,219279.62,127.0,-0.3800000000046566,False
+2026,Other Funds,R,D1900,expense,7123,12346.0,Life Insurance,120.0,12345.81,127.0,-0.19000000000050932,False
+2026,Other Funds,R,D1900,expense,7127,2880.0,Unemployment Comp,120.0,2880.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7128,31071.0,Worker's Comp,120.0,31071.16,127.0,0.15999999999985448,False
+2026,Other Funds,R,D1900,expense,7131,795896.0,Capital BlueCross,120.0,795895.68,127.0,-0.31999999994877726,False
+2026,Other Funds,R,D1900,expense,7132,20225.0,Dental,120.0,20225.28,127.0,0.27999999999883585,False
+2026,Other Funds,R,D1900,expense,7133,7761.0,Vision,120.0,7761.12,127.0,0.11999999999989086,False
+2026,Other Funds,R,D1900,expense,7213,1950.0,"Books, Films, & Materials",120.0,1950.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7215,9600.0,Office Supplies,120.0,9600.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7221,1920.0,Food,120.0,1920.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7222,1000.0,Cleaning Supplies,120.0,1000.0,127.0,0.0,False
+2026,Other Funds,R,D1900,expense,7227,0.0,,,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7228,8400.0,Other Equipment & Furniture,120.0,8400.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7251,49000.0,Other Software,120.0,49000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7252,10092.0,Other Hardware,120.0,10092.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7318,5000.0,Other Professional Services,120.0,5000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7321,86000.0,Telephone & Telegraph,120.0,86000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7322,40000.0,Postage,120.0,40000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7323,92000.0,Travel - Mileage Reimbursement,120.0,92000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7326,1000.0,Advertising & Public Relations,120.0,1000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7328,9040.0,Staff Development,120.0,9040.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7331,0.0,Insurance,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7332,4000.0,Printing,120.0,4000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7334,1231855.0,Rent,120.0,1231855.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7336,2000.0,Equipment Maintenance & Repair,120.0,2000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7344,0.0,Travel - Other,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7345,42000.0,Other Contractual Services,120.0,42000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7346,4400.0,Misc Services,120.0,4400.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7349,0.0,,,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7357,0.0,Security Deposits,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7367,6700.0,Association Dues,120.0,6700.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7385,0.0,Moving Expense,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7386,0.0,Boarding Fees,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7399,0.0,Other Services,120.0,0.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7401,1709623.0,MASTRR Claims,120.0,1709623.2,128.0,0.19999999995343387,False
+2026,Other Funds,R,D1900,expense,7470,2390890.0,MH/MR Base Funded Svcs-Non-SSR,120.0,2390889.66,128.0,-0.3399999998509884,False
+2026,Other Funds,R,D1900,expense,7476,330821.0,MR Person Dir Waiv Svcs-NonSRR,120.0,330821.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7534,69824.0,Computer Software,120.0,69824.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7536,4000.0,Computer Hardware,121.0,4000.0,128.0,0.0,False
+2026,Other Funds,R,D1900,expense,7964,421711.0,Indirect Expense,121.0,421711.4,128.0,0.40000000002328306,False
+2026,Other Funds,R,D1900,revenue,6311,1000000.0,Federal Grants,114.0,1000000.0,127.0,0.0,False
+2026,Other Funds,R,D1900,revenue,6314,153522.0,Title Xx,114.0,153522.0,127.0,0.0,False
+2026,Other Funds,R,D1900,revenue,6321,5285000.0,State Grants,114.0,5285000.0,127.0,0.0,False
+2026,Other Funds,R,D1900,revenue,6327,4000000.0,Medical Assistance,114.0,4000000.0,127.0,0.0,False
+2026,Other Funds,R,D1900,revenue,6444,72200.0,Other Fees,114.0,72200.0,127.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7111,0.0,Elected Officials,121.0,0.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7112,0.0,Executive,121.0,0.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7113,127087.0,Professional (Full-Time Employees),121.0,127086.82,142.0,-0.17999999999301508,False
+2026,Other Funds,Y,A3100,expense,7114,0.0,Staff,122.0,0.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7115,0.0,Wages (Part-Time Employees),122.0,0.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7119,0.0,Tax Collectors,122.0,0.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7121,9497.0,Fica,122.0,9497.31,142.0,0.3099999999994907,False
+2026,Other Funds,Y,A3100,expense,7122,9792.0,Retirement,122.0,9792.06,142.0,0.05999999999949068,False
+2026,Other Funds,Y,A3100,expense,7123,551.0,Life Insurance,122.0,551.31,142.0,0.30999999999994543,False
+2026,Other Funds,Y,A3100,expense,7127,120.0,Unemployment Comp,122.0,120.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7128,610.0,Worker's Comp,122.0,609.92,142.0,-0.08000000000004093,False
+2026,Other Funds,Y,A3100,expense,7131,34604.0,Capital BlueCross,122.0,34604.16,142.0,0.16000000000349246,False
+2026,Other Funds,Y,A3100,expense,7132,879.0,Dental,122.0,879.36,142.0,0.36000000000001364,False
+2026,Other Funds,Y,A3100,expense,7133,337.0,Vision,122.0,337.44,142.0,0.4399999999999977,False
+2026,Other Funds,Y,A3100,expense,7222,2000.0,Cleaning Supplies,122.0,2000.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7226,648.0,Agricultrl Supplies,122.0,648.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7241,35876.0,Building & Bridge Supplies,122.0,35876.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7244,2504.0,Equip & Motor Vehicle Supplies,122.0,2504.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7335,239608.0,Electric,122.0,239608.0,142.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7336,5576.0,Equipment Maintenance & Repair,122.0,5576.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7337,1168.0,Auto/Vehicle Maint & Repair,122.0,1168.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7338,53548.0,Heat,122.0,53548.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7339,67004.0,Water & Sewage,122.0,67004.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7342,51204.0,Laundry & Sanitation,122.0,51204.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7345,167768.0,Other Contractual Services,122.0,167768.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7351,178916.0,Building Maintenance & Repair,122.0,178916.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7353,1304.0,Payment To State,122.0,1304.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7522,0.0,Building Improvements,122.0,0.0,143.0,0.0,False
+2026,Other Funds,Y,A3100,expense,7532,0.0,Machnry & Equipment,122.0,0.0,143.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7225,6900.0,Clothing,122.0,6900.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7231,1700.0,Drugs & Medicine,122.0,1700.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7315,3000.0,Medical & Dental,122.0,3000.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7318,123579.0,Other Professional Services,122.0,123579.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7329,4000.0,Transportation,122.0,4000.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7334,0.0,,,0.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7345,2213956.0,Other Contractual Services,122.0,2213956.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7347,6500.0,Refunds,122.0,6500.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7437,1578240.0,Group Homes,122.0,1578240.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,expense,7442,1734659.0,Board,122.0,1734659.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6321,346540.0,State Grants,115.0,346540.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6323,3808773.0,State Direct,115.0,3808773.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6444,0.0,,,0.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6452,1059.0,Social Security,115.0,1059.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6453,0.0,Dependent Support,115.0,0.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6734,0.0,,,0.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6965,1516162.0,Transfer From Other Funds,115.0,1516162.0,144.0,0.0,False
+2026,Other Funds,Y,C1300,revenue,6999,0.0,YDC Costs - County Share,115.0,0.0,144.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7111,0.0,Elected Officials,122.0,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7112,0.0,Executive,122.0,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7113,5239768.0,Professional (Full-Time Employees),122.0,5239768.24,145.0,0.24000000022351742,False
+2026,Other Funds,Y,C1411,expense,7114,0.0,Staff,122.0,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7115,546409.0,Wages (Part-Time Employees),122.0,546408.88,145.0,-0.11999999999534339,False
+2026,Other Funds,Y,C1411,expense,7119,0.0,Tax Collectors,122.0,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7121,442643.0,Fica,122.0,442642.55,145.0,-0.45000000001164153,False
+2026,Other Funds,Y,C1411,expense,7122,473747.0,Retirement,122.0,473746.62,145.0,-0.3800000000046566,False
+2026,Other Funds,Y,C1411,expense,7123,26673.0,Life Insurance,122.0,26672.75,145.0,-0.25,False
+2026,Other Funds,Y,C1411,expense,7127,5220.0,Unemployment Comp,122.0,5220.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7128,67004.0,Worker's Comp,122.0,67003.94,145.0,-0.059999999997671694,False
+2026,Other Funds,Y,C1411,expense,7131,1193844.0,Capital BlueCross,122.0,1193843.52,145.0,-0.47999999998137355,False
+2026,Other Funds,Y,C1411,expense,7132,30338.0,Dental,122.0,30337.92,145.0,-0.08000000000174623,False
+2026,Other Funds,Y,C1411,expense,7133,11642.0,Vision,122.0,11641.68,145.0,-0.31999999999970896,False
+2026,Other Funds,Y,C1411,expense,7213,0.0,,,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7215,20000.0,Office Supplies,122.0,20000.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7221,2500.0,Food,122.0,2500.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7222,16751.0,Cleaning Supplies,122.0,16751.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7225,7000.0,Clothing,122.0,7000.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7227,67000.0,Other Oper Supplies,122.0,67000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7228,8000.0,Other Equipment & Furniture,122.0,8000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7229,5000.0,Uniforms,122.0,5000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7232,0.0,,,0.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7233,4000.0,Linens,122.0,4000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7241,35000.0,Building & Bridge Supplies,122.0,35000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7244,7500.0,Equip & Motor Vehicle Supplies,122.0,7500.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7251,71200.0,Other Software,122.0,71200.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7252,1250.0,Other Hardware,122.0,1250.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7314,30000.0,Legal,122.0,30000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7315,0.0,,,0.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7318,0.0,,,0.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7321,20800.0,Telephone & Telegraph,122.0,20800.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7322,3400.0,Postage,123.0,3400.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7323,5000.0,Travel - Mileage Reimbursement,123.0,5000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7326,1600.0,Advertising & Public Relations,123.0,1600.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7328,50000.0,Staff Development,123.0,50000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7331,47206.0,Insurance,123.0,47206.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7332,2500.0,Printing,123.0,2500.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7334,61732.0,Rent,123.0,61731.8,146.0,-0.19999999999708962,False
+2026,Other Funds,Y,C1411,expense,7336,0.0,,,0.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7337,2000.0,Auto/Vehicle Maint & Repair,123.0,2000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7342,2000.0,Laundry & Sanitation,123.0,2000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7345,1139851.0,Other Contractual Services,123.0,1139851.2,146.0,0.19999999995343387,False
+2026,Other Funds,Y,C1411,expense,7346,5000.0,Misc Services,123.0,5000.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7360,0.0,,,0.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7367,600.0,Association Dues,123.0,600.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7434,56500.0,Recreation & Education,123.0,56500.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7522,153500.0,Building Improvements,123.0,153500.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,expense,7964,408760.0,Indirect Expense,123.0,408760.0,146.0,0.0,False
+2026,Other Funds,Y,C1411,revenue,6313,84251.0,Federal Direct,115.0,84251.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,revenue,6323,7243730.0,State Direct,115.0,7243730.32,145.0,0.3200000002980232,False
+2026,Other Funds,Y,C1411,revenue,6734,0.0,,,0.0,145.0,0.0,False
+2026,Other Funds,Y,C1411,revenue,6965,3875966.0,Transfer From Other Funds,115.0,3875966.0,145.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7111,0.0,Elected Officials,121.0,0.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7112,0.0,Executive,121.0,0.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7113,7562754.0,Professional (Full-Time Employees),121.0,7562754.48,139.0,0.48000000044703484,False
+2026,Other Funds,Y,D1400,expense,7114,0.0,Staff,121.0,0.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7115,247190.0,Wages (Part-Time Employees),121.0,247189.5,139.0,-0.5,False
+2026,Other Funds,Y,D1400,expense,7119,0.0,Tax Collectors,121.0,0.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7121,597461.0,Fica,121.0,597460.72,139.0,-0.2800000000279397,False
+2026,Other Funds,Y,D1400,expense,7122,637751.0,Retirement,121.0,637750.66,139.0,-0.3399999999674037,False
+2026,Other Funds,Y,D1400,expense,7123,35906.0,Life Insurance,121.0,35906.46,139.0,0.4599999999991269,False
+2026,Other Funds,Y,D1400,expense,7127,8355.0,Unemployment Comp,121.0,8355.22,139.0,0.21999999999934516,False
+2026,Other Funds,Y,D1400,expense,7128,90439.0,Worker's Comp,121.0,90439.15,139.0,0.14999999999417923,False
+2026,Other Funds,Y,D1400,expense,7131,2283875.0,Capital BlueCross,121.0,2283874.56,139.0,-0.43999999994412065,False
+2026,Other Funds,Y,D1400,expense,7132,58038.0,Dental,121.0,58037.76,139.0,-0.23999999999796273,False
+2026,Other Funds,Y,D1400,expense,7133,22271.0,Vision,121.0,22271.04,139.0,0.040000000000873115,False
+2026,Other Funds,Y,D1400,expense,7213,2000.0,"Books, Films, & Materials",121.0,2000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7215,23500.0,Office Supplies,121.0,23500.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7221,5500.0,Food,121.0,5500.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7222,800.0,Cleaning Supplies,121.0,800.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7225,59900.0,Clothing,121.0,59900.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7227,1500.0,Other Oper Supplies,121.0,1500.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7228,13000.0,Other Equipment & Furniture,121.0,13000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7231,800.0,Drugs & Medicine,121.0,800.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7244,4200.0,Equip & Motor Vehicle Supplies,121.0,4200.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7251,162000.0,Other Software,121.0,162000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7252,37752.0,Other Hardware,121.0,37752.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7314,745000.0,Legal,121.0,745000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7315,56000.0,Medical & Dental,121.0,56000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7318,725288.0,Other Professional Services,121.0,725288.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7319,1000.0,Advisory Council,121.0,1000.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7321,137752.0,Telephone & Telegraph,121.0,137752.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7322,41684.0,Postage,121.0,41684.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7323,292424.0,Travel - Mileage Reimbursement,121.0,292424.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7326,9900.0,Advertising & Public Relations,121.0,9900.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7328,32800.0,Staff Development,121.0,32800.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7329,142756.0,Transportation,121.0,142756.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7330,28300.0,Clearances,121.0,28300.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7331,140500.0,Insurance,121.0,140500.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7332,5800.0,Printing,121.0,5800.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7334,760300.0,Rent,121.0,760300.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7336,7800.0,Equipment Maintenance & Repair,121.0,7800.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7337,1300.0,Auto/Vehicle Maint & Repair,121.0,1300.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7342,3500.0,Laundry & Sanitation,121.0,3500.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7344,0.0,Travel - Other,121.0,0.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7345,7738572.0,Other Contractual Services,121.0,7738572.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7346,72.0,Misc Services,121.0,72.0,140.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7357,25000.0,Security Deposits,121.0,25000.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7360,22400.0,Vehicle Leases,121.0,22400.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7364,6542880.0,Subsidies,121.0,6542880.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7367,11000.0,Association Dues,121.0,11000.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7385,100000.0,Moving Expense,121.0,100000.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7399,1517764.0,Other Services,121.0,1517764.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7421,310744.0,Rehabilitation,121.0,310744.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7431,28000.0,Day Care,121.0,28000.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7434,6500.0,Recreation & Education,121.0,6500.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7442,10645332.0,Board,121.0,10645332.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7536,209428.0,Computer Hardware,121.0,209428.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7952,256.0,Bank Charges,121.0,256.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,expense,7964,1200000.0,Indirect Expense,121.0,1200000.0,141.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6311,1810186.0,Federal Grants,114.0,1810186.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6313,6614950.0,Federal Direct,114.0,6614950.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6314,291072.0,Title Xx,114.0,291072.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6321,2908855.0,State Grants,114.0,2908855.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6323,23163860.0,State Direct,114.0,23163860.08,139.0,0.07999999821186066,False
+2026,Other Funds,Y,D1400,revenue,6452,269604.0,Social Security,115.0,269604.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6453,180652.0,Dependent Support,115.0,180652.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6734,0.0,,,0.0,139.0,0.0,False
+2026,Other Funds,Y,D1400,revenue,6965,8165456.0,Transfer From Other Funds,115.0,8165456.04,139.0,0.0400000000372529,False
