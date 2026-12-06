@@ -362,6 +362,14 @@ FAMILY_SIGNATURES = {
             "period": r"\b[A-Za-z]+\s+\d{1,2},\s+(?P<y0>\d{4})\s+to\s+[A-Za-z]+\s+\d{1,2},\s*(?P<y1>\d{4})\b",
             "title": "{name} ({cover})",     # {name}: the PDF's file name as words; {cover}: the cover's heading line
         }},
+    # A budget book whose pages are one block per department (the County's 2027 OpenBook print): a heading line
+    # "<fund letter> - <department code> - <title>" opens each block, and the block's tables reuse the two-year
+    # header `variance_rows` prints. Both signatures match such a book, and only this reader can read its blocks, so
+    # this family is `priority`: it wins whenever it is met (see `match_family`).
+    "department_blocks": {
+        "page": r"^[A-Z]{1,2}\s+-\s+[A-Z]{1,2}\d{4}\s+-\s+\S",
+        "min_pages": 3,
+        "priority": True},
     # A capital improvement plan: one table of projects, one cost column per plan year and a total (the header is
     # repeated on some pages only; the reader reuses the geometry it reads once). Its rows are projects, not accounts,
     # and its printed totals are sections, so scripts/extract_capital.py reads it as a family.
@@ -445,6 +453,11 @@ def match_family(page_texts, header_pages):
         n = sum(bool(pat.search(t)) and not (skip and skip.search(t)) for t in page_texts.values())
         if n >= sig["min_pages"]:
             evidence[family] = n
+    # A `priority` family wins whenever its signature is met: its pages share another family's header but only it can
+    # read them (a department-block book counts toward `variance_rows` on every page that repeats the column header).
+    preferred = [(f, n) for f, n in evidence.items() if FAMILY_SIGNATURES[f].get("priority")]
+    if preferred:
+        return max(preferred, key=lambda kv: kv[1])[0], evidence
     ranked = sorted(evidence.items(), key=lambda kv: -kv[1])
     if len(ranked) == 1 or (ranked and ranked[0][1] >= DOMINANCE * ranked[1][1]):
         return ranked[0][0], evidence

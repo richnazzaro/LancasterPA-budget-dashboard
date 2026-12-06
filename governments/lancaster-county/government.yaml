@@ -76,7 +76,7 @@ text:
   overview_intro: "The County's budget, read from its published budget books and audited reports. Also here: {others}."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
   overview_name: the County                # how the other governments' Overview lines name this one
   footer: An independent transparency project using the County of Lancaster's published budget books and annual financial reports.
-  proposed_no_detail: The proposed County Budget does not reveal this information.
+  proposed_no_detail: The summary reports behind this year print department totals only. The County's budget book prints every department's line items.
   proposed_total_only: The proposed report prints this department's total only.
   source_labels:                         # how the County's notes name its documents (web/app.js cleanNote)
     - {file: "County-ACFR-{year}.pdf", label: "the {year} audited report"}

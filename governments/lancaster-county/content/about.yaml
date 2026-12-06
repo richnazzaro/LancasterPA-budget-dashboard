@@ -37,7 +37,7 @@ text:
     <h2 class="about-h">Sources</h2>
     <p>The County of Lancaster, Pennsylvania. Every Budget figure comes from {0} published budget books. Each book reports two or three years side by side; this site shows <strong>one Budget figure per year</strong>, from the newest book that prints that year, and labels it simply "Budget."</p>
     <ul>
-      <li><strong>{3}: Proposed</strong>, the proposed budget, which has not been adopted. It is read from the proposal's summary reports, which print department totals only.</li>
+      <li><strong>{3}: Proposed</strong>, the proposed budget, which has not been adopted. It is read from the County's budget book for that year, which prints every department's account lines; the proposal's summary reports are kept as a cross-check.</li>
       <li><strong>{7}: Budget</strong>, as the next year's book prints them. The books do not say whether these are the original or an amended budget, so the site calls them Budget. {9}</li>
     </ul>
     <p>Books in use:</p><ul>{8}</ul>

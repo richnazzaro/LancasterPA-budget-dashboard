@@ -783,7 +783,9 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
             for k in sorted(set(mine) | set(theirs)):
                 u, o = mine.get(k), theirs.get(k)
                 uv, ov = (parse_amount(u["amount"]) or 0) if u else 0, (parse_amount(o["amount"]) or 0) if o else 0
-                if uv == ov:
+                # Rounding is not a difference: the older books print whole dollars, the 2027 book prints cents
+                # (ROUNDING_PER_LINE, the house rule for a line summed).
+                if abs(uv - ov) <= ROUNDING_PER_LINE:
                     continue
                 acct = k[1].split("-", 1)[1]
                 c = {"kind": "value", "account_code": k[1], "fund": k[0], "fiscal_year": fy, "measure": MEASURE,
@@ -818,8 +820,13 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     # The newest year's Revenue and Expense Summary reports, when the government publishes them: one line per
     # department per fund and side. The reports print no account under a department, so this year's lines stop at
     # department level; app.js shows a plain "not revealed" note where a year like this has no breakdown or lines.
+    # A book that prints the same year supersedes them (the newest book that prints a year wins): the year is then an
+    # ordinary book year, and `proposed` stays only as the year's status and its source list for the deck.
     proposed = build_proposed(processed, docs)
-    if proposed:
+    book_prints_proposed = bool(proposed) and f"{proposed['year']}|{MEASURE}" in series
+    if proposed and book_prints_proposed:
+        proposed["from_book"] = True
+    if proposed and not book_prints_proposed:
         # The reports print a Grand Total for every fund and side; the site shows that figure, not its own sum of
         # the department rows (printed_totals reads books, and these reports are not books). Each entry carries the
         # fund's report and the page its Grand Total is printed on, so the figure links to its source like a book year's.
@@ -837,7 +844,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         # No All funds entry: the reports print a Grand Total per fund and no county-wide total, so All funds is the
         # site's own sum of the fund totals. totalOf() labels it calculated, the rule for a grouping of our own.
     granularity = {}
-    if proposed:
+    if proposed and not book_prints_proposed:
         names = {r["department_code"]: r["department"] for r in read_csv(DATA_FILES["units"])}
         prop_key = f"{proposed['year']}|proposed"
         s = {"a": [], "v": [], "p": [], "doc": []}
@@ -886,6 +893,13 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     used = {b["doc"] for b in fig_book.values()}
     actuals = build_actuals(processed, docs, known, fig_book)
     reserve = build_fund_balance(processed, docs, known)
+    # Whether the newest year is a proposal comes from its adopting document, not from the book's title: the
+    # resolution on record says "Proposed" until the adopted one replaces it (scripts/build_county.py, entries).
+    if proposed:
+        e = next((x for x in (reserve or {}).get("entries", [])
+                  if x["year"] == proposed["year"] and x["measure"] == MEASURE), None)
+        if e is not None:
+            proposed["proposal"] = bool(e.get("proposed"))
     context = build_context(docs)
     # An address that moves leaves its old one behind in a stub page (scripts/build_pages.py); the org says which.
     redirects = org.pop("redirects", None)

@@ -88,6 +88,7 @@ web/data/<id>/            generated site JSON (budget, changes, conflicts); not 
 | `xposition_rows` | Lancaster County budget books | `extract_county.py` |
 | `budget_resolution` | County budget resolutions (one page) | `extract_county_resolutions.py` |
 | `variance_rows` | Revenue and Expense Summary reports, one set per fund (County 2027) | `extract_variance.py` |
+| `department_blocks` | A budget book of one block per department: a heading, that department's totals, then its Revenues and Expenses tables (the County's 2027 book) | `extract_department_blocks.py` |
 | `audited_report` | County audited annual reports (ACFR) | `extract_county_acfr.py` |
 | `pde2028` | Any Pennsylvania school district's PDE-2028 form | `extract_pde2028.py` |
 
@@ -270,7 +271,7 @@ draft: governments/demo-county/books/County-Resolution-78-of-2026.yaml
 
 **Check, in this order:**
 
-1. **Family** — the reader that recognised the layout. City `lineitem_columns`, County `xposition_rows` (budget books), `variance_rows` (report PDFs) or `budget_resolution`, School `pde2028`. A family you do not expect means the PDF is not the document the government uses.
+1. **Family** — the reader that recognised the layout. City `lineitem_columns`, County `xposition_rows` (the older budget books), `department_blocks` (a book printed one block per department) or `variance_rows` (report PDFs) or `budget_resolution`, School `pde2028`. A family you do not expect means the PDF is not the document the government uses.
 2. **Year** — the budget year the draft read from the cover/title. City 2027, County 2026, School 2026 (`2025-26` stored as its ending year).
 3. **Entity** — the publisher's own name. `None` is common on a City cover ("Proposed 2027 Budget" names no government); set it from the cover if you want it on the review page, or leave it; the site's name comes from `government.yaml`.
 4. **Pages/columns** — open the draft and compare with the PDF. City: each column's `fiscal_year` and `figure` against the printed header (6 columns on 2022–2026, 8 on 2027+ with revised projected/revised proposed); one layout is written as `line_items.columns`, several as `line_items.layouts`; a book printed from a spreadsheet gets `reading: char_rows` and `amount_columns` (check `note_fonts` and the staffing columns, which are not drafted). County: the line-item report pages and the two printed years; for the Revenue and Expense Summary reports (`variance_rows`) also `folder`, the title (the file name and the cover's heading line), `budget_year`, `years`, the report `pages` and `fund_titles` (each printed fund title joined to the fund whose total for the older year it matches; a title the join cannot place is left out and listed), but not `url`; for a budget resolution `resolution`, `budget_year`, `title`, `page` and, for a proposal, `edition`, but not `url`, `saved_from` or `copies`. School: the five `pages` roles (revenue_summary, revenue, spending_summary, spending, balance); a form printed twice is drafted from its **first** printing (the one the reader reads), the other printing listed in the review notes.

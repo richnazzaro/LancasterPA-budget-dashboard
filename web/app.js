@@ -406,9 +406,12 @@
 
   /* ---------- shared UI pieces ---------- */
   function statusHTML() {
-    const draft = S.m === 'proposed' || S.m === 'revised';
+    // A year whose book prints the proposal while its adopting resolution is still on record says so even though the
+    // figure it shows is the Budget one (budget.json `proposed.proposal`, from the resolution's edition).
+    const proposal = !!(D.proposed && D.proposed.proposal && D.proposed.year === S.y && S.m === 'budget');
+    const draft = proposal || S.m === 'proposed' || S.m === 'revised';
     const ad = CFG.adopted && CFG.adopted.year === S.y && S.m === 'budget' ? `, ${CFG.adopted.text}` : ''; // the County's newest budget cites its resolution
-    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
+    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${proposal ? STATUS.proposed : STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
   // A link to the reviewed notes on the source books. Only where the government has notes: a link to a section the
@@ -3135,12 +3138,13 @@
     // The flow needs parts to list; a bureau page shows both totals and the chips, and nothing below them to split.
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
-      ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']].filter(Boolean)
-      : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      ? [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], ['sec-compare', 'Over time']].filter(Boolean)
+      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
     html += audit;
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${flow}${changes}${compare}${bureauList}${staff}`;
+    // What changed before Income and spending, the order the Overview uses (verdict, then what moved, then the shape).
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });

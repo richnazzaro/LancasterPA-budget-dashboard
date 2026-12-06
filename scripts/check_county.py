@@ -233,7 +233,7 @@ def main(extra_failures: int = 0) -> int:
     # The proposed year's fund totals are the summary reports' Grand Totals (extract_variance.py checks each against
     # the department rows). The site shows the printed figure, so check that the rows it covers add up to it.
     prop = budget.get("proposed")
-    if prop:
+    if prop and f"{prop['year']}|proposed" in budget["series"]:
         pk = f"{prop['year']}|proposed"
         s, accts, cats = budget["series"].get(pk) or {}, budget["accounts"], budget["categories"]
         bad_prop = 0
@@ -674,7 +674,9 @@ def check_conflicts(conflicts, rows_by_doc, live, want_book) -> int:
                 continue
             theirs = lines(doc)
             for k in set(mine) | set(theirs):
-                if mine.get(k, 0) != theirs.get(k, 0):
+                # The same rounding rule the build applies: a few cents is not a difference (the older books print
+                # whole dollars, the 2027 book prints cents).
+                if abs(mine.get(k, 0) - theirs.get(k, 0)) > ROUNDING_PER_LINE:
                     want[(fy, k[0], k[1], mine.get(k, 0), theirs.get(k, 0), used, doc)] += 1
     got = Counter((c["fiscal_year"], c["fund"], c["account_code"], float(c["used"]), float(c["other"]), c["used_doc"], c["other_doc"])
                   for c in conflicts if c["kind"] == "value")
