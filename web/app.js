@@ -5435,9 +5435,21 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const name = p.truncated
         ? `${esc(p.title)}<span class="cap-cut" title="The printed title is cut by the column"> …</span>`
         : esc(p.title);
+      /* What the plans say about this project, when the plan itself says nothing else. No status: the City
+         publishes none, so the row says so rather than guessing from a year. */
+      const paid = p.amounts.map((a, k) => (a.v ? k : -1)).filter((k) => k >= 0);
+      const facts = [];
+      if (paid.length) facts.push(`Money first in ${yl(years[paid[0]])}${paid.length > 1 ? `, over ${paid.length} years to ${yl(years[paid[paid.length - 1]])}` : ''}.`);
+      if (P.previous && p.previous) {
+        const diff = p.total - p.previous.total;
+        facts.push(`In the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan at ${money(p.previous.total)}, ${diff === 0 ? 'unchanged' : `${diff > 0 ? 'up' : 'down'} ${money(Math.abs(diff))}`} now.`);
+      } else if (P.previous) {
+        facts.push(`Not matched by title to the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan.`); /* titles change between plans; say what was done, not what is true */
+      }
+      facts.push('The City does not publish project status.');
       return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">no amount in the five years shown</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
         <td class="num">${capSrc(P, money(p.total), p.print)}</td></tr>
-        <tr class="li-hist cap-years" id="cap-y-${i}" hidden><td colspan="2">${yearsHTML}</td></tr>`;
+        <tr class="li-hist cap-years" id="cap-y-${i}" hidden><td colspan="2">${yearsHTML}<p class="cap-facts">${facts.join(' ')}</p></td></tr>`;
     };
     let body = '', lastDept = null, i = 0;
     for (const p of rows) {
@@ -5502,7 +5514,45 @@ ${L.columns.map((keys) => `        <div class="about-col">
             <td class="num">${total}</td>
             <td class="num">${P.plan.total != null && P.previous.plan.total != null ? (P.plan.total - P.previous.plan.total > 0 ? '+' : '') + money(P.plan.total - P.previous.plan.total) : '–'}</td></tr></tfoot>
         </table></div>
-        <p class="draw-note">That plan printed how each project was paid for: ${money(P.previous.funding.funded)} funded and ${money(P.previous.funding.unfunded)} with no source identified, across ${P.previous.projects} projects. This plan prints no funding per project.</p>
+        <p class="draw-note">That plan printed how each project was paid for: ${money(P.previous.funding.funded)} funded and ${money(P.previous.funding.unfunded)} with no source identified, across ${P.previous.projects.length} projects. This plan prints no funding per project.</p>
+        <details class="values"><summary>Show the ${P.previous.projects.length} projects, and what that plan funded</summary>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects in the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan, with what it funded">
+            <thead><tr><th scope="col">Project</th><th scope="col" class="num">Total</th><th scope="col" class="num">Funded</th><th scope="col" class="num">No source</th></tr></thead>
+            <tbody>${P.previous.projects.map((p) => {
+              const ref = { d: 0, p: p.page };
+              return `<tr><th scope="row">${esc(p.title)}<span class="cap-n">${esc(p.fund)}</span></th>
+                <td class="num">${capSrc(P.previous, money(p.total), ref)}</td>
+                <td class="num">${capSrc(P.previous, money(p.funded), ref)}</td>
+                <td class="num">${p.unfunded ? capSrc(P.previous, money(p.unfunded), ref) : '–'}</td></tr>`;
+            }).join('')}</tbody>
+          </table></div>
+        </details>
+      </section>` : ''}
+      ${P.previous && P.previous.funding.unfunded ? `<section class="panel" id="sec-cap-unfunded" tabindex="-1" aria-labelledby="cap-unfunded-t">
+        <h2 class="panel-title" id="cap-unfunded-t">What has no funding yet</h2>
+        <div class="panel-note">${T.capital_unfunded || ''}</div>
+        ${(() => {
+          const plan = P.financing && P.financing.find((f) => f.label === 'Unfunded');
+          const prev = P.previous, total = prev.plan.total || 1;
+          const buckets = prev.sources.filter((s) => s.kind === 'unfunded');
+          const rows = prev.projects.filter((p) => p.unfunded > 0).sort((a, b) => b.unfunded - a.unfunded);
+          return `${plan ? `<p class="cap-fact">This plan, ${yl(first)}–${yl(last)}: <strong>${capSrc(P, money(plan.v), plan)}</strong> of ${money(P.plan.total)} (${plan.share}%) has no funding source identified. The presentation gives that total only; the plan does not say which projects it belongs to.</p>` : ''}
+          <h3 class="cap-h3">By the kind of source the City expects to use, ${yl(prev.plan.years[0])}–${yl(prev.plan.years[prev.plan.years.length - 1])}</h3>
+          <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Unfunded amounts by expected source">
+            <thead><tr><th scope="col">Kind of source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share of the unfunded</th></tr></thead>
+            <tbody>${buckets.map((b) => `<tr><th scope="row">${esc(b.label.replace(/\\s*\\(unfunded\\)/i, ''))}</th>
+              <td class="num">${capSrc(prev, money(b.v), { d: 0, p: prev.plan.source.p })}</td>
+              <td class="num">${(100 * b.v / prev.funding.unfunded).toFixed(0)}%</td></tr>`).join('')}</tbody>
+            <tfoot><tr><th scope="row">All with no source</th><td class="num">${money(prev.funding.unfunded)}</td><td class="num">100%</td></tr></tfoot>
+          </table></div>
+          <h3 class="cap-h3">The ${rows.length} projects with no source, largest first</h3>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects with no funding source">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">No source</th><th scope="col" class="num">Share</th></tr></thead>
+            <tbody>${rows.map((p) => `<tr><th scope="row">${esc(p.title)}</th><td>${esc(p.fund)}</td>
+              <td class="num">${capSrc(prev, money(p.unfunded), { d: 0, p: p.page })}</td>
+              <td class="num">${(100 * p.unfunded / prev.funding.unfunded).toFixed(1)}%</td></tr>`).join('')}</tbody>
+          </table></div>`;
+        })()}
       </section>` : ''}
       <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
         <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>

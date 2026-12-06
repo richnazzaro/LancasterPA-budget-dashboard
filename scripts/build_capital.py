@@ -29,6 +29,11 @@ def _rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _norm(title: str) -> str:
+    """A project title reduced to its words, for matching one plan's project against the other's."""
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+
 def _slug(text: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s or "project"
@@ -153,6 +158,15 @@ def build(processed: Path, gov) -> dict | None:
         "previous": previous_plan(processed, gov, doc),
         "notes": [],
     }
+    prev = out["previous"]
+    if prev:
+        by_title = {}
+        for q in prev["projects"]:
+            by_title.setdefault(_norm(q["title"]), q)
+        for p in out["projects"]:
+            m = by_title.get(_norm(p["title"]))
+            p["previous"] = ({"total": m["total"], "page": m["page"], "funded": m["funded"],
+                              "unfunded": m["unfunded"]} if m else None)
     return out
 
 
@@ -182,7 +196,18 @@ def previous_plan(processed: Path, gov, skip_doc: str) -> dict | None:
             b["years"][i]["v"] = float(r["amount"] or 0)
         lines = {}
         for r in proj:
-            lines.setdefault(int(r["line"]), (float(r["funded"] or 0), float(r["unfunded"] or 0)))
+            lines.setdefault(int(r["line"]), {"title": r["title"], "fund": r["fund"],
+                                              "department": r["department"] or None,
+                                              "total": float(r["printed_total"] or 0),
+                                              "funded": float(r["funded"] or 0),
+                                              "unfunded": float(r["unfunded"] or 0),
+                                              "page": int(r["source_page"])})
+        sources = {}
+        for r in _rows(processed / f"capital_funding_{stem}.csv"):
+            key = (r["kind"], r["label"])
+            sources[key] = sources.get(key, 0.0) + float(r["amount"] or 0)
+            lines[int(r["line"])].setdefault("sources", []).append(
+                {"label": r["label"], "kind": r["kind"], "v": float(r["amount"] or 0)})
         plan_row = next((r for r in _rows(processed / f"capital_totals_{stem}.csv") if r["level"] == "plan"), None)
         return {
             "plan": {"title": (cfg.get("capital") or {}).get("plan_title") or cfg["source_doc"],
@@ -193,9 +218,11 @@ def previous_plan(processed: Path, gov, skip_doc: str) -> dict | None:
                      "source": {"d": 0, "p": int(plan_row["source_page"]) if plan_row else 1}},
             "docs": [cfg["source_doc"]],
             "funds": funds,
-            "projects": len(lines),
-            "funding": {"funded": sum(v[0] for v in lines.values()),
-                        "unfunded": sum(v[1] for v in lines.values())},
+            "projects": [p for _, p in sorted(lines.items())],
+            "sources": [{"label": k[1], "kind": k[0], "v": v}
+                        for k, v in sorted(sources.items(), key=lambda x: -x[1])],
+            "funding": {"funded": sum(v["funded"] for v in lines.values()),
+                        "unfunded": sum(v["unfunded"] for v in lines.values())},
         }
     return None
 
