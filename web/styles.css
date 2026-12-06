@@ -735,6 +735,9 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .res-annot { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 .res-flag { font-weight: 700; color: var(--fg); }
 .table .res-note-row td { font-size: 14px; line-height: 20px; padding: 12px 16px; color: var(--muted); background: var(--hover); }
+/* A note row spans a table that can be wider than its scroll box: the text stays within the visible width, pinned left. */
+.table-scroll:has(.res-note-text) { container-type: inline-size; }
+.table-scroll .res-note-text { position: sticky; left: 16px; max-width: calc(100cqw - 32px); }
 .nb { white-space: nowrap; }
 
 /* The comparison bar is thinner and lighter than the selected one, so gray never outweighs green. */

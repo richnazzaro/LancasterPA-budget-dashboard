@@ -1229,6 +1229,15 @@
     // A printed column whose own lines do not add up: the printed lines stay; the note gives the gap (no box).
     const resGap = e.note ? `<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> ${esc(e.note)} The lines are shown as printed. ${knownLink()}</p>` : '';
     const entries = resSorted();
+    // The audit report's balance sheet, where the government's audit covers a year (budget.json `audited`): one column
+    // beside the book's year-end balance, a quiet note where the two differ, and the balance's components below.
+    const au = auA(), balLab = au ? au.labels.balance_label : '', cols = au ? 6 : 4;
+    // The audited balance's own change from the year before, side by side with the book's change and never mixed with it:
+    // only where the audit prints both year-ends.
+    const auChg = (x) => {
+      const cur = x.measure === 'actual' ? auBalTotal(x.year) : null, prev = cur ? auBalTotal(x.year - 1) : null;
+      return cur && prev ? chgHTML({ d: cur.v - prev.v, p: pctOf(cur.v - prev.v, prev.v) }) : '—';
+    };
     const colorsLegend = [
       entries.some((x) => x.measure === 'actual') && `<li><i class="sw"></i>Actual</li>`,
       entries.some((x) => x.measure === 'projected') && `<li><i class="sw hatched" style="--c:${SEL}"></i>Projected</li>`,
@@ -1236,14 +1245,24 @@
       entries.some((x) => x.measure === 'revised') && `<li><i class="sw hatched" style="--c:${PALETTE[1]}"></i>Revised</li>`,
     ].filter(Boolean).join('');
     const yrRows = entries.map((x) => {
-      const xc = resChange(x), xe = resEnd(x);
-      const noteRow = x.alt ? `<tr class="res-note-row"><td colspan="4"><div class="res-note-text"><span class="res-flag">Two balances printed.</span> ${resAltNote(x)}</div></td></tr>` : '';
-      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td></tr>${noteRow}`;
+      const xc = resChange(x), xe = resEnd(x), ab = au ? auBalTotal(x.year) : null;
+      const figLab = x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure];
+      const d = ab ? Math.round(xe.v - ab.v) : 0;
+      const notes = [
+        x.alt ? `<div class="res-note-text"><span class="res-flag">Two balances printed.</span> ${resAltNote(x)}</div>` : '',
+        ab && Math.abs(d) > 5 ? `<div class="res-note-text"><span class="res-flag">${esc(balLab)}.</span> The ${esc(balLab.toLowerCase())} balance sheet puts the 12/31/${x.year} balance at ${srcDoc(money(ab.v), ab.doc, ab.p)}, ${money(Math.abs(d))} ${d > 0 ? 'below' : 'above'} the ${srcDoc(money(xe.v), x.doc, xe.p)} the ${resBookYear(x)} ${esc(bookWord())} printed as ${esc(figLab)}.</div>` : '',
+      ].filter(Boolean).join('');
+      const noteRow = notes ? `<tr class="res-note-row"><td colspan="${cols}">${notes}</td></tr>` : '';
+      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td><td class="num">${auChg(x)}</td>` : ''}</tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
     const detail = e.lines.length > 1
       ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="panel-note" style="margin:0 0 12px">For actual years the city's budget book prints only the closing balance.</p><div class="table-scroll"><table class="table"><tbody><tr><td>${esc(resLineLabel(end, e))}</td><td class="num">${srcDoc(money(end.v), e.doc, end.p)}</td></tr></tbody></table></div>`;
+    // An Actual year the audit covers: the balance sheet's own components, then its total (printed, so no `calculated`).
+    const auBal = au && e.measure === 'actual' ? au.balance.filter((b) => b.year === e.year).sort((a, b) => (a.total ? 1 : 0) - (b.total ? 1 : 0)) : [];
+    const auBalHTML = auBal.length ? `<h3 class="wc-h3">${esc(balLab)} ${esc(au.fund)} balance at 12/31/${e.year}</h3>
+      <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${auBal.map((b) => `<tr><td>${esc(b.line)}</td><td class="num">${srcDoc(money(b.v), b.doc, b.p)}</td></tr>`).join('')}</tbody></table></div>` : '';
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(resLabel(e))}</h1>
         <p class="big-total"><span class="big-label">Year-end balance</span> ${srcDoc(money(end.v), e.doc, end.p)}</p>
         ${ch && ch.p != null ? `<p class="deck"><span class="${ch.d < 0 ? 'down' : ch.d > 0 ? 'up' : 'flat'}">${ch.d < 0 ? 'Down' : ch.d > 0 ? 'Up' : 'No change'} ${mny(Math.abs(ch.d))} (${fmtPct(Math.abs(ch.p))})</span> from ${esc(ch.from)}.</p>` : ''}
@@ -1253,9 +1272,9 @@
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Year-End Balance, ${entries[0].year}–${entries[entries.length - 1].year}</h2>
         <ul class="trend-legend" aria-hidden="true">${colorsLegend}</ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="Year-end ${pfName()} balance by year: ${esc(entries.map((x) => `${yl(x.year)} ${LABEL[x.measure]} ${money(resEnd(x).v)}`).join(', '))}. The table below has the values."></canvas></div>${annot}</section>
-      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}</section>
+      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}${auBalHTML}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Year-End Balance by Year</h2><div class="table-scroll"><table class="table tight">
-        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
+        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th>${au ? `<th scope="col" class="num">${esc(balLab)}</th><th scope="col" class="num">${esc(balLab)} change</th>` : ''}</tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   function drawReserve() {
     if (!has('reserve_curve')) { if (formRes()) drawFormBalance(); else drawCountyBalance(); return; }
@@ -1727,6 +1746,95 @@
     }
     return out.join('');
   };
+
+  /* ---------- The audit report's own figures (budget.json `audited`) ----------
+     The auditor's Budgetary Comparison Schedule prints the primary fund's spending by bureau and its income by source
+     with the original budget, the final budget and the year's actual; the balance sheet gives the fund's year-end
+     balance. The site's own Actual column is the budget book's and is unaudited, so where the two differ both figures
+     are shown and the difference is marked, never explained (the plan's D3). Nothing here joins a trend series, the
+     Budget year control, Compare with, Totals by Year, the headline or What changed: these are closed years printed
+     once by the auditor. Every figure is linked to its PDF page; a sum of the site's own rows carries `calculated`. */
+  const auA = () => (has('audited') ? D.audited || null : null);
+  const auLab = () => auA().labels.schedule_label;
+  const auJoin = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '');
+  // The budget book's Actual for one audit line: its org codes' non-revenue rows of that year's Actual series.
+  function auBook(year, line) {
+    const k = key(year, 'actual'), codes = line.codes || [];
+    if (!codes.length || !series(k)) return null;
+    const list = rows(k).filter((r) => !isRevenue(r) && codes.includes(r.code.split('-')[0]));
+    return list.length ? totalOf(list, k) : null;
+  }
+  // A marked difference between the book's Actual and the audit report's, in either direction (no cause stated).
+  const auGapMark = (book, a) => {
+    const d = Math.round(book - a);
+    if (Math.abs(d) <= 5) return '';
+    const t = `The budget book's Actual is ${money(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than the ${auLab().toLowerCase()}`;
+    return ` <span class="gap-mark" title="${esc(t)}"><span aria-hidden="true">${GAP_SIGN}</span><span class="sr-only"> (${esc(t)})</span></span>`;
+  };
+  const auBookCell = (year, line) => { const t = auBook(year, line); return t ? fig(t) + auGapMark(t.v, line.a) : '—'; };
+  // An audit balance-sheet row's total for a year, or null where the audit does not cover that year.
+  const auBalTotal = (year) => { const A = auA(); return A ? A.balance.find((b) => b.year === year && b.total) || null : null; };
+  const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
+  // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
+  const auVar = (r) => deltaHTML(r.var, r.f);
+
+  function auditedHTML() {
+    const A = auA();
+    if (!A || !isPrim(S.f)) return '';
+    const lab = auLab(), yrs = A.years.slice().sort((a, b) => a - b);
+    if (!A.years.includes(S.y)) {
+      const links = yrs.map((y) => `<a href="${esc(homeHash({ y, m: 'actual' }))}">${esc(yl(y))}</a>`);
+      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p></section>`;
+    }
+    const y = S.y, rowsY = A.lines.filter((r) => r.year === y);
+    const spend = rowsY.filter((r) => r.section === 'expenditure' || r.section === 'transfer_out');
+    const income = rowsY.filter((r) => r.section === 'revenue' || r.section === 'transfer_in');
+    const uses = auVal(y, 'uses'), sources = auVal(y, 'sources');
+    const span = (r, what) => esc(r[what]);
+    // The schedule's own department subtotals stay bold as their department's row; the lines under them are plain.
+    const spendRow = (r) => (r.row_type === 'subtotal'
+      ? `<tr><td><strong>${esc(r.line)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">—</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(r.line)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${auBookCell(y, r)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+    const incomeRow = (r) => (r.row_type === 'subtotal'
+      ? `<tr><td><strong>${esc(r.line)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(r.line)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+    const foot = (t, book) => `<tfoot><tr><td>${esc(t.line)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${auVar(t)}</td></tr></tfoot>`;
+    const over = spend.filter((r) => r.row_type === 'line' && r.var < 0)
+      .map((r) => `${span(r, 'line')} (${srcDoc(money(-r.var), r.doc, r.p)} over)`);
+    const overHTML = over.length ? `<p class="panel-note">Spent more than the final budget in ${esc(yl(y))}: ${auJoin(over)}.</p>` : '';
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}</h2>
+      <p class="panel-note">The ${esc(lab)} columns come from the auditor's budgetary comparison schedule for ${esc(y)}, printed with the original budget, the final budget and the year's actual. The budget book's own Actual column is unaudited: where the two differ, both figures are shown, the difference is marked, and the site does not say why.</p>
+      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
+      <h3 class="wc-h3">Spending</h3>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}`)}">
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
+        <tbody>${spend.map(spendRow).join('')}</tbody>${uses ? foot(uses, true) : ''}</table></div>
+      ${overHTML}
+      <h3 class="wc-h3">Income</h3>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}`)}">
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
+        <tbody>${income.map(incomeRow).join('')}</tbody>${sources ? foot(sources, false) : ''}</table></div></section>`;
+  }
+
+  /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
+     Actual is built the same way as on the home section; a line the audit groups across units says so. */
+  function auditedUnitHTML(ui) {
+    const A = auA();
+    if (!A || (S.f && S.f !== A.fund)) return '';
+    const lab = auLab(), mine = A.lines.filter((l) => (l.units || []).includes(ui));
+    if (!mine.length) return '';
+    const years = [...new Set(mine.map((l) => l.year))].sort((a, b) => b - a);
+    const body = years.map((y) => mine.filter((l) => l.year === y).map((l) =>
+      `<tr><td>${esc(yl(y))}</td><td>${esc(l.line)}</td><td class="num">${srcDoc(money(l.o), l.doc, l.p)}</td><td class="num">${srcDoc(money(l.f), l.doc, l.p)}</td><td class="num">${auBookCell(y, l)}</td><td class="num">${srcDoc(money(l.a), l.doc, l.p)}</td><td class="num">${auVar(l)}</td></tr>`).join('')).join('');
+    const others = [...new Map(mine.filter((l) => (l.units || []).length > 1).map((l) => [l.line, l])).values()]
+      .map((l) => `<p class="panel-note">${esc(l.line)} in the ${esc(lab)} also covers ${auJoin(l.units.filter((u) => u !== ui).map((u) => esc(unitLabel(u, 'expense'))))}.</p>`).join('');
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-u-t"><h2 class="panel-title" id="aud-u-t">${esc(lab)}, by year</h2>
+      <p class="panel-note">Original and final budget, the audit report's actual and the budget book's own Actual for this line, as the auditor printed it. The book's Actual is unaudited and marked where it differs.</p>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`${lab}, by year`)}">
+        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under</th></tr></thead>
+        <tbody>${body}</tbody></table></div>${others}</section>`;
+  }
+
   function actualsHTML() {
     if (!has('actuals') || !D.actuals) return '';
     const A = D.actuals, bk = (y) => key(y, 'budget');
@@ -2279,7 +2387,7 @@
       ${departmentsPanelHTML(k)}
       ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${auditedHTML()}${contextHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -2290,7 +2398,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${auditedHTML()}${contextHTML()}</div>`;
   }
 
 
@@ -2815,7 +2923,7 @@
   }
 
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
-  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null }) {
+  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null, audit = '' }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     bothPage = !!both;
     // An old link's ?k= chose the side; now it chooses the line table's chip, so the link lands on the same rows.
@@ -2889,6 +2997,7 @@
       ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']].filter(Boolean)
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
+    html += audit;
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
@@ -3383,7 +3492,7 @@
       items: [], inGroups: [],
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;
-    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both });
+    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both, audit: auditedUnitHTML(ui) });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 

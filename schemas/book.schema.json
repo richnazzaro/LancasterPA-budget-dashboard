@@ -323,11 +323,14 @@
           "fund": {"type": "string", "description": "The fund as the site names it.", "examples": ["Fund Y"]},
           "acfr_fund": {"type": "string", "description": "The fund as the report names it.", "examples": ["Children and Youth Services Fund"]},
           "book_funds": {"type": "array", "items": {"type": "string"}, "description": "The budget-book funds the schedule covers.", "examples": [["Fund H", "Fund R", "Fund EI"]]},
-          "page": {"$ref": "#/$defs/page", "description": "The schedule's PDF page.", "examples": [117]}
+          "page": {"$ref": "#/$defs/page", "description": "The schedule's PDF page; the sources page when the schedule is printed on two pages.", "examples": [117]},
+          "uses_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the second page of a schedule printed on two pages, the expenditures and other financing uses page. `page` is then the revenues and other financing sources page.", "examples": [118]}
         }
       }
     },
     "fund_balance_table_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the fund balance history table.", "examples": [127]},
+    "balance_sheet_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the balance sheet of the governmental funds (fund balance lines of the primary fund).", "examples": [27]},
+    "fund_statement_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the statement of revenues, expenditures and changes in fund balance of the governmental funds (the primary fund's beginning balance, net change and ending balance).", "examples": [29]},
     "gaap_statement_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the governmental funds statement.", "examples": [43]},
     "budget_to_gaap_note_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the note reconciling budget and GAAP figures.", "examples": [116]}
   }

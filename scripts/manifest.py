@@ -95,6 +95,7 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "elected_units": any((u or {}).get("elected") for u in (budget.get("org") or {}).get("units") or []),
         "staffing": (data / "staffing.json").exists(),
         "actuals": bool(budget.get("actuals")),
+        "audited": bool(budget.get("audited")),
         "projections": bool(budget.get("projection")),
         "tax_limit": bool(budget.get("tax_limit")),
         "tax_estimate": any(r.get("gov") == gov["route"] for r in tax_rows),

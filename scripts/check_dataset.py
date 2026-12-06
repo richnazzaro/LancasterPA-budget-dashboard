@@ -40,10 +40,15 @@
    each fund's printed Surplus/(Deficit) equals the CSV and its printed Total Revenue less Total Expense; the
    assumptions equal the extracted assumptions page.
 10. Home Rule 6% tax revenue limit (budget.json `tax_limit`, scripts/tax_limit.py): every budget made under the charter
-   is re-tested from the budget_long CSVs (the counted tax lines of content/rules/tax_limit_lines.csv, the same book's
-   preceding-year figure) and must match the JSON (amounts, baseline, change, over/within); a General Fund tax revenue
-   line the CSV does not list fails.
-Exits 1 on any failure of checks 1, 2, 3, 4, 6, 7, 8, 9, 10 and the CSV part of 5. Standard library only.
+    is re-tested from the budget_long CSVs (the counted tax lines of content/rules/tax_limit_lines.csv, the same book's
+    preceding-year figure) and must match the JSON (amounts, baseline, change, over/within); a General Fund tax revenue
+    line the CSV does not list fails.
+11. Audited figures (budget.json `audited`, scripts/build_audited.py): every row of the audited report's processed
+    schedule CSVs appears once with the same amounts and page; the schedule's lines add to its printed sources and
+    uses totals (every column, within $5); every spending line is one hand row of mapping/audit_lines.csv and its
+    units are org-chart units; the balance-sheet lines add to Total Fund Balance; every document named exists under
+    the government's sources.
+Exits 1 on any failure of checks 1, 2, 3, 4, 6, 7, 8, 9, 10, 11 and the CSV part of 5. Standard library only.
 Usage: python3 scripts/check_dataset.py [--entity city|county]
   --entity county checks web/data/county/ against data/processed/county/ (scripts/check_county.py).
   --gov <id> --data DIR checks a `build_dataset.py --out DIR` folder (a family check that takes it: check_school.py).
@@ -62,7 +67,9 @@ import build_pages
 import income_rules
 import tax_limit
 import tax_rates
+from build_audited import BALANCE_TOTAL_LINE
 from changes import counts_as_income
+from crosscheck_audit import LINE_SECTIONS, applies, codes_of, load_mapping
 
 ROOT = Path(__file__).resolve().parent.parent
 TOLERANCE = 5
@@ -1040,6 +1047,165 @@ def check_change_notes(budget: dict) -> int:
 FAMILY_CHECKS = {"xposition_rows": "check_county", "pde2028": "check_school"}   # as build_dataset.py FAMILY_BUILDERS
 
 
+def check_audited(budget: dict) -> int:
+    """budget.json `audited` (scripts/build_audited.py), recomputed from the audited report's processed CSVs:
+
+    1. every row of every actuals_acfr_<year>.csv appears once in `audited.lines`, with the same amounts and page;
+    2. per year, the schedule's lines add to its printed sources and uses totals, every column, within $5;
+    3. every spending line is one hand row of mapping/audit_lines.csv (with the same codes) and its units are org units;
+    4. per year, the balance-sheet lines other than the total add to Total Fund Balance;
+    5. every document named is a file under the government's sources.
+
+    A government whose audited reports print a uses page but whose budget.json has no `audited` block fails."""
+    gov = GOV
+    audited = budget.get("audited")
+    print("\nAudited figures (budget.json `audited`):")
+    books = gov.books_of("audited_report")
+    prints_uses = any(s.get("uses_page") for cfg in books.values() for s in cfg.get("schedules") or [])
+    if audited is None:
+        if prints_uses:
+            print("FAIL the audited reports print a uses page but budget.json has no `audited` block")
+            return 1
+        print("ok   no audited figures")
+        return 0
+
+    bad = 0
+
+    def fail(msg: str) -> None:
+        nonlocal bad
+        bad += 1
+        print(f"FAIL {msg}")
+
+    def cell(text: str) -> int | None:
+        text = (text or "").strip()
+        return int(text) if text else None
+
+    def usd(value) -> str:
+        return "blank" if value is None else f"{value:,}"
+
+    fund, years, lines = audited["fund"], audited["years"], audited["lines"]
+    docs = budget["docs"]
+    doc_of: dict = {}
+    for i, name in enumerate(docs):
+        doc_of.setdefault(name, i)
+    by_key = defaultdict(list)
+    for ln in lines:
+        by_key[(ln["year"], ln["section"], ln["row_type"], ln["heading"], ln["line"])].append(ln)
+
+    # 1. Every processed row, once, with the same amounts and page.
+    at = bad
+    rows = 0
+    for year in years:
+        path = processed() / f"actuals_acfr_{year}.csv"
+        if not path.exists():
+            fail(f"{path.name} is missing (the audited report's schedule for {year})")
+            continue
+        with path.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["fund"] != fund:
+                    continue
+                rows += 1
+                key = (year, r["section"], r["row_type"], r["heading"], r["line"])
+                got = by_key.get(key, [])
+                if len(got) != 1:
+                    fail(f"{key}: {len(got)} audited lines for one printed row (one expected)")
+                    continue
+                ln = got[0]
+                want = {"o": cell(r["original"]), "f": cell(r["final"]), "a": cell(r["actual"]),
+                        "var": cell(r["variance"])}
+                have = {k: ln.get(k) for k in want}
+                if have != want:
+                    fail(f"{key}: amounts {have} but the CSV has {want}")
+                if ln["doc"] != doc_of.get(r["source_doc"]) or ln["p"] != int(r["source_page"]):
+                    fail(f"{key}: page {ln['doc']}/{ln['p']} but the CSV says {r['source_doc']} "
+                         f"p{r['source_page']}")
+    if len(lines) != rows:
+        fail(f"{len(lines)} audited lines for {rows} printed rows")
+    if bad == at:
+        print(f"ok   {rows} audited report rows, each once, with its amounts and page")
+
+    # 2. The schedule's lines add to its printed sources and uses totals, every column.
+    at = bad
+    for year in years:
+        for section, parts in (("sources", ("revenue", "transfer_in")), ("uses", LINE_SECTIONS)):
+            totals = [ln for ln in lines if ln["year"] == year and ln["section"] == section
+                      and ln["row_type"] == "total"]
+            if len(totals) != 1:
+                fail(f"{year}: {len(totals)} printed {section} total lines (one expected)")
+                continue
+            for col in ("o", "f", "a", "var"):
+                added = sum(ln[col] for ln in lines if ln["year"] == year and ln["row_type"] == "line"
+                            and ln["section"] in parts and ln[col] is not None)
+                printed = totals[0][col]
+                if printed is None or abs(added - printed) > TOLERANCE:
+                    fail(f"{year} {section} {col}: the lines add to {usd(added)}, the total prints {usd(printed)}")
+    if bad == at:
+        print(f"ok   {len(years)} years: the lines add to the printed sources and uses totals, every column "
+              f"(within ${TOLERANCE})")
+
+    # 3. Every spending line is one hand row, and its codes and units are the org chart's.
+    at = bad
+    line_file = gov.mapping / "audit_lines.csv"
+    ok_file = line_file.exists()
+    if not ok_file:
+        fail("mapping/audit_lines.csv is missing (the audit line to org code crosswalk)")
+    mapping = load_mapping(line_file) if ok_file else {}
+    org = budget["org"]
+    spending = [ln for ln in lines if ln["section"] in LINE_SECTIONS and ln["row_type"] == "line"]
+    for ln in (spending if ok_file else []):
+        key = (ln["heading"], ln["line"])
+        hand = [h for _n, h in mapping.get(key, []) if applies(h, ln["year"])]
+        if len(hand) != 1:
+            fail(f"{ln['year']} {key}: {len(hand)} hand rows in mapping/audit_lines.csv (one expected)")
+            continue
+        codes = codes_of(hand[0])
+        if list(ln.get("codes") or []) != codes:
+            fail(f"{ln['year']} {key}: codes {ln.get('codes')} but the hand file says {codes}")
+        missing = [c for c in codes if c not in org["codes"]]
+        if missing:
+            fail(f"{ln['year']} {key}: org code(s) {', '.join(missing)} have no org unit")
+        units = sorted({org["codes"][c] for c in codes if c in org["codes"]})
+        got = ln.get("units") or []
+        if any(not (isinstance(u, int) and 0 <= u < len(org["units"])) for u in got):
+            fail(f"{ln['year']} {key}: units {got} are not org.units indices")
+        elif got != units:
+            fail(f"{ln['year']} {key}: units {got} but its codes give {units}")
+    if bad == at:
+        print(f"ok   {len(spending)} spending lines, each one hand row with its codes and org units")
+
+    # 4. The balance-sheet lines add to Total Fund Balance, every year.
+    at = bad
+    balance = audited.get("balance") or []
+    by_year = defaultdict(list)
+    for b in balance:
+        by_year[b["year"]].append(b)
+    for year, got in sorted(by_year.items()):
+        totals = [b for b in got if b.get("total")]
+        if len(totals) != 1:
+            fail(f"{year}: {len(totals)} {BALANCE_TOTAL_LINE} rows (one expected)")
+            continue
+        added = sum(b["v"] for b in got if not b.get("total") and b["v"] is not None)
+        if totals[0]["v"] is None or abs(added - totals[0]["v"]) > TOLERANCE:
+            fail(f"{year}: the balance lines add to {usd(added)}, {BALANCE_TOTAL_LINE} prints "
+                 f"{usd(totals[0]['v'])}")
+    if bad == at:
+        print(f"ok   {len(by_year)} years: the balance-sheet lines add to {BALANCE_TOTAL_LINE} (within ${TOLERANCE})")
+
+    # 5. Every document named is in `docs` and is a file under the government's sources.
+    at = bad
+    used = sorted({s["doc"] for s in audited["sources"]} | {ln["doc"] for ln in lines}
+                  | {b["doc"] for b in balance})
+    for d in used:
+        if not (isinstance(d, int) and 0 <= d < len(docs)):
+            fail(f"doc index {d} is outside budget.json `docs`")
+        elif not gov.source_path(docs[d]).exists():
+            fail(f"{docs[d]}: no such file under the government's sources")
+    if bad == at:
+        print(f"ok   {len(used)} documents, each a file under the government's sources")
+
+    return bad
+
+
 def main() -> int:
     import argparse
     import govconfig
@@ -1300,6 +1466,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_spikes(budget)
     failures += check_change_notes(budget)
     failures += check_projection(budget)
+    failures += check_audited(budget)
     failures += tax_limit.check(budget, gov=GOV)
     failures += tax_rates.check()
     failures += build_pages.check(GOV.id)   # a page at every address of this government (scripts/build_pages.py)

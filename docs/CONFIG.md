@@ -18,6 +18,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [audit_lines.csv](#audit_linescsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
@@ -134,6 +135,10 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
+| `display.audited` | group of fields | no | The words the audited section uses: its two labels (the auditor's opinion covers the basic statements, not the budgetary schedule) and the note shown under it. |  |
+| `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
+| `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
+| `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -141,6 +146,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.reserve` | one of: `auto`, `on`, `off` | yes | The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off. | `auto` |
 | `features.staffing` | one of: `auto`, `on`, `off` | yes | Staff sections: budgeted positions from the books' staffing schedules. auto, on or off. | `auto` |
 | `features.actuals` | one of: `auto`, `on`, `off` | yes | Audited actual figures from annual financial reports, shown beside the budget. auto, on or off. | `off` |
+| `features.audited` | one of: `auto`, `on`, `off` | yes | Figures from the annual audit report beside the budget books' Actual, and the audited fund balance. auto, on or off. | `auto` |
 | `features.projections` | one of: `auto`, `on`, `off` | yes | Projection years after the newest budget, from a projections book. auto, on or off. | `auto` |
 | `features.tax_limit` | one of: `auto`, `on`, `off` | yes | A legal tax-revenue limit test (content/rules/tax_limit.yaml). auto, on or off. | `auto` |
 | `features.tax_estimate` | one of: `auto`, `on`, `off` | yes | This government's rates on the property-tax estimate page. auto, on or off. | `auto` |
@@ -317,8 +323,11 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `schedules[].fund` | text | yes | The fund as the site names it. | `Fund Y` |
 | `schedules[].acfr_fund` | text | no | The fund as the report names it. | `Children and Youth Services Fund` |
 | `schedules[].book_funds` | list of text | no | The budget-book funds the schedule covers. | `["Fund H", "Fund R", "Fund EI"]` |
-| `schedules[].page` | whole number | yes | The schedule's PDF page. | `117` |
+| `schedules[].page` | whole number | yes | The schedule's PDF page; the sources page when the schedule is printed on two pages. | `117` |
+| `schedules[].uses_page` | whole number | no | Audited report: PDF page of the second page of a schedule printed on two pages, the expenditures and other financing uses page. `page` is then the revenues and other financing sources page. | `118` |
 | `fund_balance_table_page` | whole number | no | Audited report: PDF page of the fund balance history table. | `127` |
+| `balance_sheet_page` | whole number | no | Audited report: PDF page of the balance sheet of the governmental funds (fund balance lines of the primary fund). | `27` |
+| `fund_statement_page` | whole number | no | Audited report: PDF page of the statement of revenues, expenditures and changes in fund balance of the governmental funds (the primary fund's beginning balance, net change and ending balance). | `29` |
 | `gaap_statement_page` | whole number | no | Audited report: PDF page of the governmental funds statement. | `43` |
 | `budget_to_gaap_note_page` | whole number | no | Audited report: PDF page of the note reconciling budget and GAAP figures. | `116` |
 
@@ -437,6 +446,20 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
+### audit_lines.csv
+
+The crosswalk from the audited budget-to-actual schedule's spending lines to the budget books' org codes: one row per distinct printed (heading, line) on any uses page, with the 7-digit org codes whose book Actual the audit line covers, or blank where the books print no counterpart, and the years that mapping holds for. A code is chosen by name first and then by the arithmetic: the summed book Actual of the codes against the audited figure, year by year (scripts/crosscheck_audit.py). Where the audit splits a line in a later year, a second row carries the split's codes and that year.
+
+Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lancaster-city/mapping/audit_lines.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `heading` | text | column yes, value may be empty | The department heading printed above the line on the schedule's uses page; empty where the line prints with no heading above it (e.g. Transfers out). | `Public safety` |
+| `line` | text | yes | The line's printed words exactly as the schedule prints them, typos included (Bureaur of Health), with a nested sub-heading prefixed as 'Bureau of Streets: Maintenance'. | `Bureau of Police` |
+| `org_codes` | text | column yes, value may be empty | The book org codes whose Actual the audit line covers, ';'-separated, each 7 digits; empty where the books print no counterpart. Summing the codes' book Actual is the line's test. | `1501001` |
+| `years` | text | optional column | The years this row's codes hold for: empty = every year the line is printed; one year (2024); or an inclusive range (2020-2023). Where the audit splits a line in a later year, its earlier row ends before the split and the split row carries that year. | `2020-2023` |
+| `evidence` | text | yes | The arithmetic that chose the codes: the audited figure against the codes' summed book Actual, year by year, and any book line the codes cannot reach. | `1501001 Police Bureau Exp. Audit vs book: 2023 27,834,595 vs 28,431...` |
 
 ### capital_bonds.csv
 

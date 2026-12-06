@@ -24,6 +24,16 @@ one printing "Beginning of year" / "End of year" rows is read through them: thos
 are written (section fund_balance, row_type beginning / ending) and, per column,
 beginning + net change = ending.
 
+A schedule printed on two pages (`uses_page`: the first page's revenue and other
+financing sources, the second page's expenditure and other financing uses) is read as
+one schedule ending in two grand totals (sections sources and uses), its department
+sub-totals printed with no label at all checked to the lines under their heading. Its
+header may be printed on two lines, Original and Final above the actual column's label
+and the variance label. `balance_sheet_page` and `fund_statement_page` add the primary
+fund's balance-sheet lines (from "Fund Balance:" to "Total Fund Balance") and the
+statement's beginning and ending fund balance and net change, and check them against
+each other and against the year before.
+
 The 2023 and 2024 text layers split many amounts ("3 ,398,006", "( 18,962,872)",
 "$ 3 1,019,399"). As in county_rows.py, amounts are rebuilt by position, not by
 splitting on spaces: the pieces of one amount touch (gap under 3 pt) while
@@ -53,10 +63,11 @@ Every check allows the books' $5 rounding. A difference over $5 fails the run
 unless governments/lancaster-county/notes/known_issues.csv lists it (same source_doc, page and label),
 and is still written to the validation file with the note.
 
-Writes, to data/processed/county/:
+Writes, to the government's processed folder (data/processed/county/ for the County):
     actuals_acfr_<year>.csv         the schedule rows (budgetary basis)
     validation_acfr_<year>.csv      every check
-    gaap_fund_balance_acfr.csv      Table 3 balances (GAAP), one row per fund group x year
+    gaap_fund_balance_acfr.csv      Table 3 balances, or the balance sheet's fund balance lines (GAAP), one row
+                                    per fund group x year / line
 """
 
 import argparse
@@ -123,40 +134,64 @@ def amounts_of(words):
 
 # --- budget-vs-actual schedules -----------------------------------------------------------------------
 
+def _word(row, text):
+    """The word of a clustered row with this text, or None."""
+    return next((w for w in row if w["text"] == text), None)
+
+
 def schedule_rows(page):
-    """[(label, {cell: amount})] for every printed row from the column header to the net change line,
-    plus the rows below it (actual column only), and the basis the actual column is printed on."""
+    """[(label, {cell: amount}, label indent)] for every printed row from the column header to the net change line,
+    plus the rows below it (actual column only), and the basis the actual column is printed on.
+
+    The header is one row (Original, Final, the actual column's label and the variance label side by side), or two:
+    Original and Final above, the actual column's label and the variance label under them."""
     words = page.extract_words(x_tolerance=1.5, keep_blank_chars=False)
     rows = _cluster(words)
     header = None
-    for r in rows:
+    for i, r in enumerate(rows):
         texts = [w["text"] for w in r]
-        if "Original" in texts and "Final" in texts and "(Negative)" in texts:
-            find = lambda t: next(w for w in r if w["text"] == t)
-            # The actual column is whatever label sits between Final and (Negative): "Amounts", "(GAAP Basis)".
-            between = [w for w in r if find("Final")["x1"] <= w["x0"] and w["x1"] <= find("(Negative)")["x0"]]
-            if not between:
+        if "Original" not in texts or "Final" not in texts:
+            continue
+        top = r
+        if all(t in texts for t in ("Original", "Final", "(Negative)")):
+            bottom = r
+        else:
+            # A header printed on two lines: the actual column's label and the variance label sit on the row under
+            # Original and Final, a few points down.
+            bottom = next((x for x in rows[i + 1:] if 0 < x[0]["top"] - r[0]["top"] <= 15
+                           and _word(x, "(Negative)") is not None), None)
+            if bottom is None:
                 continue
-            actual = {"x0": min(w["x0"] for w in between), "x1": max(w["x1"] for w in between)}
-            # A printed "(GAAP Basis)" under the actual column names the basis; otherwise it is the budgetary basis.
-            m = re.search(r"\((.+?) basis\)", " ".join(w["text"] for w in between), re.I)
-            header = {"top": r[0]["top"], "label_limit": find("Original")["x0"] - 15,
-                      "basis": f"{m.group(1)} basis" if m else "budgetary",
-                      "centres": [(c, (w["x0"] + w["x1"]) / 2) for c, w in
-                                  zip(CELLS, (find("Original"), find("Final"), actual, find("(Negative)")))]}
-            break
+        first, last, neg = _word(top, "Original"), _word(top, "Final"), _word(bottom, "(Negative)")
+        if not first or not last or not neg:
+            continue
+        # The actual column is whatever label sits between Final and (Negative): "Actual", "(GAAP Basis)".
+        between = [w for w in bottom if last["x1"] <= w["x0"] and w["x1"] <= neg["x0"]]
+        if not between:
+            continue
+        actual = {"x0": min(w["x0"] for w in between), "x1": max(w["x1"] for w in between)}
+        # A printed "(GAAP Basis)" under the actual column names the basis; otherwise it is the budgetary basis.
+        m = re.search(r"\((.+?) basis\)", " ".join(w["text"] for w in between), re.I)
+        header = {"top": max(r[0]["top"], bottom[0]["top"]), "label_limit": first["x0"] - 15,
+                  "basis": f"{m.group(1)} basis" if m else "budgetary",
+                  "centres": [(c, (w["x0"] + w["x1"]) / 2) for c, w in
+                              zip(CELLS, (first, last, actual, neg))]}
+        break
     if header is None:
         raise ValueError(f"p{page.page_number}: no Original / Final / Amounts / (Negative) header row")
     out = []
     for r in rows:
         if r[0]["top"] <= header["top"] + 1:
             continue
-        label = [w for w in r if w["x1"] < header["label_limit"]]
+        # A currency sign printed left of the first amount is part of that amount, not of the label.
+        label = [w for w in r if w["x1"] < header["label_limit"] and w["text"] != "$"]
         nums = [w for w in r if w["x1"] >= header["label_limit"]]
-        if nums and all(not NUM_RE.match(w["text"]) for w in nums):
+        has_text = any(any(c.isalpha() for c in w["text"]) for w in nums)
+        has_digit = any(any(c.isdigit() for c in w["text"]) for w in nums)
+        if nums and has_text and not has_digit:
             # No amount on the row at all: a long heading or a footer line ("See accompanying notes") that runs
             # under the amount columns. It is a label with no cells.
-            out.append((" ".join(w["text"] for w in r).strip(), {}))
+            out.append((" ".join(w["text"] for w in r).strip(), {}, round(r[0]["x0"])))
             continue
         if any(not NUM_RE.match(w["text"]) for w in nums):
             raise ValueError(f"p{page.page_number}: text in the amount columns: {' '.join(w['text'] for w in r)}")
@@ -170,26 +205,33 @@ def schedule_rows(page):
             if col in cells:
                 raise ValueError(f"p{page.page_number}: two amounts in the {col} column: {' '.join(w['text'] for w in r)}")
             cells[col] = v
-        out.append((" ".join(w["text"] for w in label).strip(), cells))
+        out.append((" ".join(w["text"] for w in label).strip(), cells, round(label[0]["x0"]) if label else None))
     return out, header["basis"]
+
+
+def join_wrapped(rows):
+    """A label printed on two lines ("Excess (deficiency) of revenues over (under)" / "expenditures 1,2 ...") carries
+    its amounts on the second; the second starts in lower case, no label does. The joined row keeps the first
+    line's indent, where the label starts."""
+    out = []
+    for label, cells, indent in rows:
+        if cells and label[:1].islower() and out and not out[-1][1]:
+            first = out.pop()
+            out.append((f"{first[0]} {label}", cells, first[2]))
+            continue
+        out.append((label, cells, indent))
+    return out
 
 
 def parse_schedule(page, sched, cfg):
     """Rows of one schedule as CSV dicts, from REVENUES to the net change line."""
     rows, basis = schedule_rows(page)
-    # A label printed on two lines ("Excess (deficiency) of revenues over (under)" / "expenditures 1,2 ...") carries
-    # its amounts on the second; the second starts in lower case, no label does.
-    joined = []
-    for label, cells in rows:
-        if cells and label[:1].islower() and joined and not joined[-1][1]:
-            label = f"{joined.pop()[0]} {label}"
-        joined.append((label, cells))
-    rows = joined
+    rows = join_wrapped(rows)
     out, section, heading, done = [], None, "", False
     title = " ".join(w["text"] for w in page.extract_words()[:40])
     if norm(sched["acfr_fund"]) not in norm(title):
         raise ValueError(f"p{page.page_number}: expected the {sched['acfr_fund']} schedule")
-    for label, cells in rows:
+    for label, cells, _indent in rows:
         low = label.lower()
         if done:
             break
@@ -235,7 +277,7 @@ def parse_schedule(page, sched, cfg):
         raise ValueError(f"p{page.page_number}: no 'Net change in fund balances' row")
     below = []
     started = False
-    for label, cells in rows:
+    for label, cells, _indent in rows:
         if label.lower().startswith("net change in fund balance"):
             started = True
             continue
@@ -339,6 +381,130 @@ def schedule_checks(rows, below, add):
     return {"modified_accrual": mod[0][1]["actual"] if mod else None}
 
 
+# --- a schedule printed on two pages (a sources page and a uses page) ---------------------------------
+
+def _rank(indent, ranks):
+    """A label's indent as a rank, left to right (0 = the page's widest left margin)."""
+    return min(range(len(ranks)), key=lambda k: abs(ranks[k] - indent))
+
+
+def _next_rank(rows, start, ranks):
+    """The indent rank of the next printed line that carries amounts and a label."""
+    for _label, cells, indent in rows[start + 1:]:
+        if cells and indent is not None:
+            return _rank(indent, ranks)
+    return None
+
+
+def parse_split_schedule(pages, sched, cfg):
+    """Rows of a schedule printed on two pages, as CSV dicts.
+
+    The first page holds the revenues and other financing sources (sections revenue, then transfer_in), the second
+    the expenditures and other financing uses (expenditure, then transfer_out); each page ends in a grand total
+    (sections sources, uses). `heading` is the department or income group printed above the line; a sub-heading (a
+    bureau, a nested group) is prefixed into the line; a department's sub-total, printed with no label at all, takes
+    the department's heading as its line. Nothing after a page's grand total is read (the page number sits there)."""
+    out = []
+    for page, first in zip(pages, ("revenue", "expenditure")):
+        rows, basis = schedule_rows(page)
+        rows = join_wrapped(rows)
+        title = " ".join(w["text"] for w in page.extract_words()[:40])
+        if norm(sched["acfr_fund"]) not in norm(title):
+            raise ValueError(f"p{page.page_number}: expected the {sched['acfr_fund']} schedule")
+        # The page's grand total ends the table; the footer and the page number under it are not rows of it.
+        end = next((i for i, (label, _c, _i) in enumerate(rows)
+                    if label.lower().startswith(("total revenues", "total expenditures"))), len(rows) - 1)
+        rows = rows[:end + 1]
+        ranks = sorted({indent for _l, _c, indent in rows if indent is not None})
+        section, heading, heading_rank, sub, sub_rank, done = first, "", None, "", None, False
+        for pos, (label, cells, indent) in enumerate(rows):
+            low = label.lower()
+            rank = _rank(indent, ranks) if indent is not None else None
+            if not cells:
+                if low.startswith("other financing sources"):
+                    section, heading, heading_rank, sub, sub_rank = "transfer_in", "", None, "", None
+                elif low.startswith("other financing uses"):
+                    section, heading, heading_rank, sub, sub_rank = "transfer_out", "", None, "", None
+                elif rank is not None:
+                    child = _next_rank(rows, pos, ranks)
+                    if child is None:
+                        continue      # nothing printed under it: a footer, not a heading
+                    if heading_rank is None or (rank == heading_rank and child <= rank + 1):
+                        heading, heading_rank, sub, sub_rank = label.rstrip(":").strip(), rank, "", None
+                    else:
+                        sub, sub_rank = label.rstrip(":").strip(), rank
+                continue
+            if rank is None:
+                # Amounts and no label at all: a department's own sub-total, printed under its last line.
+                if not heading:
+                    raise ValueError(f"p{page.page_number}: amounts with no label and no heading above them: {label!r}")
+                row_type, sec, line = "subtotal", section, heading
+            elif low.startswith("total revenues"):
+                row_type, sec, line, done = "total", "sources", label, True
+            elif low.startswith("total expenditures"):
+                row_type, sec, line, done = "total", "uses", label, True
+            elif low.startswith("total "):
+                row_type, sec, line = "subtotal", section, label
+            else:
+                row_type, sec = "line", section
+                if rank == 0:
+                    # A line at the page's widest margin stands on its own and ends the heading above it.
+                    heading, heading_rank, sub, sub_rank = "", None, "", None
+                    line = label
+                else:
+                    if sub and sub_rank is not None and rank <= sub_rank:
+                        sub, sub_rank = "", None
+                    line = f"{sub}: {label}" if sub else label
+            out.append({"fiscal_year": cfg["fiscal_year"], "doc_type": "actual", "fund": sched["fund"],
+                        "book_funds": ";".join(sched.get("book_funds", [])), "acfr_fund": sched["acfr_fund"],
+                        "section": sec, "row_type": row_type, "heading": heading if row_type == "line" else "",
+                        "line": line, "basis": basis,
+                        **{c: cells.get(c, "") for c in CELLS},
+                        "source_doc": cfg["source_doc"], "source_page": page.page_number})
+            if done:
+                break
+    if len({r["section"] for r in out if r["row_type"] == "total"}) != 2:
+        raise ValueError(f"p{pages[0].page_number}: the two pages print {sum(r['row_type'] == 'total' for r in out)} "
+                         f"grand totals, not one for the sources and one for the uses")
+    return out
+
+
+def split_schedule_checks(rows, add):
+    """Checks of a schedule printed on two pages: every printed sub-total, and every department sub-total printed
+    with no label, against the lines since its heading; each page's grand total against all of its lines; and every
+    printed variance against the favourable difference from the final budget."""
+    fund = rows[0]["fund"]
+    group, seen = [], None
+    for r in rows:
+        if r["row_type"] == "line":
+            key = (r["section"], r["heading"])
+            if key != seen:
+                group, seen = [], key
+            group.append(r)
+            continue
+        if r["row_type"] == "subtotal":
+            for c in CELLS:
+                add("lines add to sub-total", fund, f"{fund} {r['line']}", c, v(r, c),
+                    sum(v(g, c) for g in group), r["source_page"])
+            group, seen = [], None
+    for section, parts in (("sources", ("revenue", "transfer_in")), ("uses", ("expenditure", "transfer_out"))):
+        found = [r for r in rows if r["section"] == section and r["row_type"] == "total"]
+        if len(found) != 1:
+            add("schedule row", fund, f"{fund}: one {section} total row", "count", 1, len(found), rows[0]["source_page"])
+            continue
+        for c in CELLS:
+            add("lines add to total", fund, f"{fund} {found[0]['line']}", c, v(found[0], c),
+                sum(v(r, c) for r in rows if r["section"] in parts and r["row_type"] == "line"),
+                found[0]["source_page"])
+    for r in rows:
+        if all(r[c] == "" for c in CELLS):
+            continue
+        fav = (v(r, "final") - v(r, "actual") if r["section"] in ("expenditure", "transfer_out", "uses")
+               else v(r, "actual") - v(r, "final"))
+        add("variance = favourable difference from final", fund, f"{fund} {r['line']}", "variance",
+            v(r, "variance"), fav, r["source_page"])
+
+
 # --- tie-outs against the budget books ----------------------------------------------------------------
 
 def book_totals(fy, gov):
@@ -364,6 +530,10 @@ def book_totals(fy, gov):
 def tieouts(rows, cfg, add, gov):
     if not any(s.get("book_funds") for s in cfg["schedules"]):
         return   # a book that names no budget-book funds is not tied out (its budget is not a line-item book)
+    if any(s.get("uses_page") for s in cfg["schedules"]):
+        # A schedule printed on two pages is checked to the book by its own line crosswalk, not by these totals.
+        print("  split schedule: tie-out to the budget books is crosscheck_audit.py's")
+        return
     fy = cfg["fiscal_year"]
     doc, book = book_totals(fy, gov)
     if doc is None:
@@ -456,6 +626,110 @@ def fund_balance_table(page, cfg):
     return out
 
 
+# --- a balance sheet, and the statement of revenues, expenditures and changes in fund balance ------------
+
+FUND_BALANCE_LINE = "Fund Balance"
+FUND_BALANCE_TOTAL = "Total Fund Balance"
+STATEMENT_LINES = {"beginningofyear": "beginning", "netchangeinfundbalance": "net_change", "endofyear": "ending"}
+
+
+def fund_columns(page, gov):
+    """(rows, index of the last header row, column centres, label limit) of a statement printed with one column per
+    fund.
+
+    The header prints the left-most fund's name down two lines (its first word over its second, at the same indent)
+    and one word per column in the line under them; the amounts are right-aligned under those words. The left-most
+    column must be the government's primary fund: it is the fund this reader takes."""
+    rows = _cluster(page.extract_words(x_tolerance=1.5, keep_blank_chars=False))
+    parts = gov.primary_fund.split()
+    for i, r in enumerate(rows[:-1]):
+        if r[0]["text"] != parts[0] or r[0]["x0"] > 300:
+            continue
+        under = rows[i + 1]
+        if len(parts) > 1 and (under[0]["text"] != parts[1] or abs(under[0]["x0"] - r[0]["x0"]) > 12):
+            continue
+        if len(under) < 2:
+            continue      # one word: not a row of column headings
+        return rows, i + 1, [(w["x0"] + w["x1"]) / 2 for w in under], r[0]["x0"] - 15
+    raise ValueError(f"p{page.page_number}: no {gov.primary_fund} column heading")
+
+
+def fund_column_rows(page, gov):
+    """[(label, {column: amount}, indent)] for every printed row, its amounts placed by the column headings."""
+    rows, head, centres, limit = fund_columns(page, gov)
+    out = []
+    for r in rows[head + 1:]:
+        label = [w for w in r if w["x1"] < limit and w["text"] != "$"]
+        nums = [w for w in r if w["x1"] >= limit]
+        has_text = any(any(c.isalpha() for c in w["text"]) for w in nums)
+        has_digit = any(any(c.isdigit() for c in w["text"]) for w in nums)
+        if nums and has_text and not has_digit:
+            nums = []          # a title or a footer line running across the amount columns: no amounts
+        elif any(not NUM_RE.match(w["text"]) for w in nums):
+            raise ValueError(f"p{page.page_number}: text in the amount columns: {' '.join(w['text'] for w in r)}")
+        cells = {}
+        for text, x0, x1 in amounts_of(nums):
+            val = parse_amount(text)
+            if val is None:
+                raise ValueError(f"p{page.page_number}: cannot read amount {text!r}")
+            mid = (x0 + x1) / 2
+            col = min(range(len(centres)), key=lambda k: abs(centres[k] - mid))
+            if abs(centres[col] - mid) > 45:
+                raise ValueError(f"p{page.page_number}: {text!r} sits under no fund column")
+            cells[col] = val
+        out.append((" ".join(w["text"] for w in label).strip(), cells, round(label[0]["x0"]) if label else None))
+    return join_wrapped(out)
+
+
+def balance_sheet_rows(page, cfg, gov):
+    """The primary fund's column of a balance sheet, from "Fund Balance:" to "Total Fund Balance": one row per
+    printed line whose cell is not "-", its sub-heading ("Nonspendable:", "Assigned for:") prefixed into the line."""
+    fund = gov.primary_fund
+    out, inside, at, sub, sub_at = [], False, None, "", None
+    for label, cells, indent in fund_column_rows(page, gov):
+        if not inside:
+            if norm(label) == norm(FUND_BALANCE_LINE):
+                inside, at = True, indent
+            continue
+        if indent is None or indent < at:
+            break                     # past the fund balance block
+        if not label:
+            continue
+        if not cells:
+            sub, sub_at = label.rstrip(":").strip(), indent
+            continue
+        if sub and sub_at is not None and indent <= sub_at:
+            sub, sub_at = "", None
+        total = norm(label).startswith(norm(FUND_BALANCE_TOTAL))
+        line = label if total or not sub else f"{sub}: {label}"
+        if 0 not in cells:
+            raise ValueError(f"p{page.page_number}: {line!r} prints no amount in the {fund} column")
+        if cells[0] == 0:
+            continue                  # printed "-": this fund holds none of it
+        out.append({"fiscal_year": cfg["fiscal_year"], "group": fund, "line": line, "amount": cells[0],
+                    "basis": "modified accrual (GAAP)", "source_doc": cfg["source_doc"], "source_page": page.page_number})
+        if total:
+            break                     # the block ends here; the liabilities + fund balance total sits below it
+    if not any(r["line"] == FUND_BALANCE_TOTAL for r in out):
+        raise ValueError(f"p{page.page_number}: no {FUND_BALANCE_TOTAL} line in the {fund} column")
+    return out
+
+
+def fund_statement_balances(page, gov):
+    """{beginning | net_change | ending: (printed label, amount)} for the primary fund's column of the statement of
+    revenues, expenditures and changes in fund balance."""
+    found = {}
+    for label, cells, _indent in fund_column_rows(page, gov):
+        kind = STATEMENT_LINES.get(norm(label))
+        if kind is None or kind in found or 0 not in cells:
+            continue
+        found[kind] = (label, cells[0])
+    missing = set(STATEMENT_LINES.values()) - set(found)
+    if missing:
+        raise ValueError(f"p{page.page_number}: no {', '.join(sorted(missing))} line in the {gov.primary_fund} column")
+    return found
+
+
 # --- run --------------------------------------------------------------------------------------------------
 
 def known_file(gov):
@@ -476,7 +750,7 @@ def write_csv(path, columns, rows):
         w.writerows(rows)
 
 
-def run(cfg, known, gov):
+def run(cfg, known, gov, state=None):
     pdf_path = gov.source_path(cfg["source_doc"])
     primary = gov.primary_fund
     checks = []
@@ -492,9 +766,16 @@ def run(cfg, known, gov):
 
     rows, gaap = [], []
     gp, t3 = cfg.get("gaap_statement_page"), cfg.get("fund_balance_table_page")
-    gf_mod = gaap_out = None
+    bsp, fsp = cfg.get("balance_sheet_page"), cfg.get("fund_statement_page")
+    gf_mod = gaap_out = stmt = None
     with pdfplumber.open(pdf_path) as pdf:
         for sched in cfg["schedules"]:
+            if sched.get("uses_page"):
+                srows = parse_split_schedule([pdf.pages[sched["page"] - 1], pdf.pages[sched["uses_page"] - 1]],
+                                             sched, cfg)
+                rows.extend(srows)
+                split_schedule_checks(srows, add)
+                continue
             page = pdf.pages[sched["page"] - 1]
             srows, below = parse_schedule(page, sched, cfg)
             rows.extend(srows)
@@ -505,11 +786,36 @@ def run(cfg, known, gov):
             gaap_out = gaap_transfers_out(pdf.pages[gp - 1])
         if t3:
             gaap = fund_balance_table(pdf.pages[t3 - 1], cfg)
+        if bsp:
+            gaap.extend(balance_sheet_rows(pdf.pages[bsp - 1], cfg, gov))
+        if fsp:
+            stmt = fund_statement_balances(pdf.pages[fsp - 1], gov)
     fy = cfg["fiscal_year"]
     if t3:
         gf_t3 = next(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] == "Total general fund")
         add(f"Table 3 vs {primary} schedule", primary, f"{fy} Total general fund (Table 3) vs schedule modified accrual balance",
             "actual", gf_t3, gf_mod, t3)
+    if bsp:
+        bs_total = next(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] == FUND_BALANCE_TOTAL)
+        components = sum(r["amount"] for r in gaap if r["fiscal_year"] == fy and r["line"] != FUND_BALANCE_TOTAL)
+        add("fund balance components add to total", primary, f"{fy} {FUND_BALANCE_TOTAL}", "actual",
+            bs_total, components, bsp)
+        if fsp and stmt:
+            add("fund balance rolls forward", primary,
+                f"{fy} {primary} {stmt['ending'][0]} vs {stmt['beginning'][0]} + {stmt['net_change'][0]}", "actual",
+                stmt["ending"][1], stmt["beginning"][1] + stmt["net_change"][1], fsp)
+            add("statement ending vs balance sheet", primary,
+                f"{fy} {primary} {stmt['ending'][0]} vs balance sheet {FUND_BALANCE_TOTAL}", "actual",
+                stmt["ending"][1], bs_total, fsp)
+            if state is not None and (fy - 1) in state:
+                add("statement beginning vs prior balance sheet", primary,
+                    f"{fy} {primary} {stmt['beginning'][0]} vs {fy - 1} {FUND_BALANCE_TOTAL}", "actual",
+                    stmt["beginning"][1], state[fy - 1], fsp)
+            print(f"  {primary} p{bsp} {FUND_BALANCE_TOTAL} {bs_total:,}; p{fsp} {stmt['beginning'][0]} "
+                  f"{stmt['beginning'][1]:,}, {stmt['net_change'][0]} {stmt['net_change'][1]:,}, "
+                  f"{stmt['ending'][0]} {stmt['ending'][1]:,}")
+        if state is not None:
+            state[fy] = bs_total
     # Transfers are the same on both bases (2025 Notes to RSI): the schedule's actual must equal the statement's.
     if gp:
         sched_out = next(v(r, "actual") for r in rows if r["fund"] == primary and r["line"] == "Transfers out")
@@ -539,8 +845,9 @@ def main(argv=None, gov=None):
     years = args.years or sorted(cfgs)
     unknown_fail = 0
     gaap_all = []
+    state = {}          # last year's balance-sheet total, for the year-on-year roll-forward
     for fy in years:
-        rows, gaap, checks = run(cfgs[fy], known, gov)
+        rows, gaap, checks = run(cfgs[fy], known, gov, state)
         gaap_all.extend(gaap)
         bad = [c for c in checks if not c["passed"]]
         unlogged = [c for c in bad if not c["known_issue"]]
@@ -563,10 +870,18 @@ def main(argv=None, gov=None):
             if k in own and own[k] is not r and own[k]["amount"] != r["amount"]:
                 unknown_fail += 1
                 print(f"  FAIL Table 3 {k}: {own[k]['source_doc']} {own[k]['amount']:,} vs {r['source_doc']} {r['amount']:,}")
-        write_csv(gov.processed / "gaap_fund_balance_acfr.csv", GAAP_COLUMNS,
-                  sorted(own.values(), key=lambda r: (r["fiscal_year"], [g for g, _ in GAAP_LINES].index(r["group"]), r["line"])))
-        print(f"Table 3 fund balances: {len(own)} figures for {sorted({k[0] for k in own})}, "
-              f"each agreeing with every later ACFR that prints its year")
+        if any(c.get("fund_balance_table_page") for c in cfgs.values()):
+            ordered = sorted(own.values(), key=lambda r: (r["fiscal_year"],
+                                                          [g for g, _ in GAAP_LINES].index(r["group"]), r["line"]))
+        else:
+            ordered = list(own.values())     # a balance sheet: the printed order of its lines
+        write_csv(gov.processed / "gaap_fund_balance_acfr.csv", GAAP_COLUMNS, ordered)
+        if any(c.get("fund_balance_table_page") for c in cfgs.values()):
+            print(f"Table 3 fund balances: {len(own)} figures for {sorted({k[0] for k in own})}, "
+                  f"each agreeing with every later ACFR that prints its year")
+        else:
+            print(f"Balance sheet fund balances: {len(own)} figures for {sorted({k[0] for k in own})}, "
+                  f"from each year's own balance sheet")
     if unknown_fail:
         print(f"{unknown_fail} differences not in {govconfig.rel(known_file(gov))}")
     return 1 if unknown_fail else 0
