@@ -1190,6 +1190,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-form { display: flex; flex-wrap: wrap; gap: 20px 16px; align-items: flex-start; }
 .tx-form .tx-field { flex: 1 1 220px; max-width: 320px; }
 .tx-form .tx-field[hidden] { display: none; }
+.tx-form .tx-two-intro { flex: 1 1 100%; margin: 0; }
+.tx-form .tx-two-intro[hidden] { display: none; }
+.tx-deck.tx-same { margin: 16px 0 0; font-size: 17px; line-height: 25px; }
 .tx-input { position: relative; }
 .tx-input span { position: absolute; left: 12px; top: 10px; color: var(--muted); font: 14px/20px var(--font); pointer-events: none; }
 .tx-input input { width: 100%; height: 40px; background: var(--card); color: var(--fg); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 12px 8px 24px; font: 14px/20px var(--font); font-variant-numeric: tabular-nums; }
@@ -1392,6 +1395,8 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-cap { position: absolute; right: 0; top: 13px; white-space: nowrap;
   font: 700 12.5px/1.3 var(--font); color: var(--red); }
 .mv-gapnote { display: none; }
+.mv-split { margin-top: 22px; }
+.mv-split .panel-note { margin: 6px 0 8px; }
 
 .mv-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 26px; }
 .mv-led { display: flex; flex-direction: column; }

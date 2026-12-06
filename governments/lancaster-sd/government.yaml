@@ -41,6 +41,7 @@ display:
   primary_fund: General Fund             # the form is the General Fund budget; must equal the primary row of mapping/funds.csv
   reserve_name: Fund Balance             # safe default: the name of the savings view (fed by the form's Fund Balance Summary page). Reword in review
   income_group_by: source                # What changed lists income by mapping/income_sources.csv's names, not by the form's bare 1000s groups
+  income_split: department               # The Overview's income section also shows income by the form's revenue groups (Local, State, Federal), each linked to its page
 
 # --- Optional pages ---------------------------------------------------------------------------------------------
 # auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
