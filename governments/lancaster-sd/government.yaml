@@ -41,6 +41,7 @@ display:
   primary_fund: General Fund             # the form is the General Fund budget; must equal the primary row of mapping/funds.csv
   reserve_name: Fund Balance             # safe default: the name of the savings view (fed by the form's Fund Balance Summary page). Reword in review
   income_group_by: source                # What changed lists income by mapping/income_sources.csv's names, not by the form's bare 1000s groups
+  income_split: department               # The Overview's income section also shows income by the form's revenue groups (Local, State, Federal), each linked to its page
 
 # --- Optional pages ---------------------------------------------------------------------------------------------
 # auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
@@ -65,6 +66,8 @@ text:
   description: "School District of Lancaster, Pennsylvania budget by function and object, from the district's state budget forms (PDE-2028)."   # what the site shows for this district (search engines and link previews)
   tagline: "This is an independent project, not associated with the School District of Lancaster, Pennsylvania."   # a sentence saying this is an independent project, not associated with the district
   footer: "An independent project that uses the School District of Lancaster's published state budget forms."      # a sentence saying the site is an independent project using the district's published budget forms
+  overview_intro: "The District's budget, read from its published state budget forms. Also here: {others}."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
+  overview_name: the School District       # how the other governments' Overview lines name this one
 
 # --- Org chart --------------------------------------------------------------------------------------------------
 # Departments are the form's functions (1000 Instruction, 2000 Support Services...); the owner decides the map in review.

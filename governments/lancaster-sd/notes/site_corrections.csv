@@ -1,0 +1,4 @@
+date,page,what_was_wrong,what_changed
+2026-12-06,About,"Under Forms in use, the page showed the placeholder text “[calendar_note]” where a sentence about the budget calendar belongs.","The sentence is written and links to the Budget Calendar page. A sentence the page lacks is now left out rather than shown as a placeholder."
+2026-12-06,Overview and other pages,"A hidden link to a Home Rule page, which the School District does not have, led to Page not found.",The link is gone for governments without that page.
+2026-12-06,Your taxes,"With only the property tax value typed in, the total line stayed blank.",The total adds every tax that has its values and says which taxes are not yet included.

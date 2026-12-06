@@ -1,11 +1,11 @@
 # What the Funds and terms page says about this government's figures and its main fund's balance.
 # Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
-# website at display time: {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}}, {{fund}},
-# {{open}} (a link to the fund's page).
+# website at display time: {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}},
+# {{fund}}, {{open}} (a link to the fund's page), {{repository}} (the project's GitHub address, from site.yaml).
 
 balance: >-
   The General Fund's accumulated balance: what it has kept over the years, which is how the County covers a budget gap.
-  It is the General Fund's own savings, so it is tax-funded in the same way. The page shows two measures side by side and
+  It belongs to the General Fund, so it is paid for by taxes in the same way. The page shows two measures side by side and
   never adds them together: **Budget** (the budget resolution's estimate) and **Actual** (the audited balance at
   December 31). {{open}}
 
@@ -13,15 +13,20 @@ not_shown:
   id: adopted
   title: Adopted and Amended
   text: >-
-    The County's books do not label their figures this way, so the site does not either. The {{newest_year}} Budget is the
-    budget the Commissioners adopted{{adopted_text}}, and the site says so beside it.{{adopted_years}}
+    The County's books do not label their figures this way, so the site does not either. A budget the Commissioners have
+    adopted is called Budget, and a year they have only proposed is called Proposed. {{adopted_sentence}} The site says so
+    beside it.{{adopted_years}}
 
 figures:
   - id: budget
     text: >-
-      The County's budget for the year, from its own budget books. The newest year ({{newest_year}}) is the budget the
-      County passed{{adopted_text}}. Earlier years are as the next book prints them. The books do not say whether those
-      are the original or an amended budget, so the site calls them Budget.
+      The County's budget for the year, from its own budget books. {{adopted_sentence}} Other years are as the next book
+      prints them. The books do not say whether those are the original or an amended budget, so the site calls them
+      Budget.
+  - id: proposed
+    text: >-
+      The proposed budget for {{newest_year}}, read from the proposal's summary reports. It has not been adopted, and it
+      prints department totals only, so it has no line items to compare.
   - id: actual
     text: >-
       What the County's audited annual report says it received and spent, shown only for {{actuals_years}}, by fund,
@@ -32,13 +37,22 @@ figures:
     text: >-
       Money coming in from outside the County: taxes, fees and charges for services, fines, grants, state and federal
       payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site
-      leaves it out of income: **money drawn from savings** (the County's budget books list none) and **transfers** from
+      leaves it out of income: **money drawn from the General Fund Balance** (the County's budget books list none) and **transfers** from
       the County's other funds. What the County's funds **charge one another** for services (indirect costs) is income of
       the fund that is paid, and is marked on its lines, but is left out of the All funds total so the same money is not
       counted twice. Spending is shown as printed, including transfers out. Each kept-out line is listed, with the book's
-      own explanation, in `governments/lancaster-county/mapping/income_rules.csv`.
+      own explanation, in
+      <a href="{{repository}}/blob/main/governments/lancaster-county/mapping/income_rules.csv" target="_blank" rel="noopener">the list of kept-out lines</a>.
   - id: calculated
     text: >-
       This site's own sum of the figures it covers, shown where the government prints no total for exactly what you
       are looking at (for example all funds together, or a group of departments). A total it does print is shown as
       printed, with a link to its page. Details are under {{totals_link}} in About the data.
+
+# Words the pages use without explaining each time: their own panel, Other words, after the figure words (`term-<id>`).
+words:
+  - id: mill
+    title: Mill
+    text: >-
+      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value, so a
+      property assessed at $100,000 pays $100 at 1 mill.

@@ -60,7 +60,34 @@
     },
     "text": {
      "type": "string",
-     "description": "The definition. {{newest_year}}, {{adopted_text}} and {{adopted_years}} are filled by the site."
+     "description": "The definition. {{newest_year}}, {{adopted_text}}, {{adopted_sentence}} and {{adopted_years}} are filled by the site."
+    }
+   }
+  },
+  "words": {
+   "type": "array",
+   "description": "Plain-language meanings of words the pages use without explaining each time (a mill, a bureau, a function), shown in their own panel, Other words, after the figure words. Each is linked by term-<id>. Omit it for a government that needs none.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Anchor id (term-<id>)."
+     },
+     "title": {
+      "type": "string",
+      "description": "The word, as the pages print it."
+     },
+     "text": {
+      "type": "string",
+      "description": "The meaning, in a sentence or two."
+     }
     }
    }
   },
@@ -86,7 +113,7 @@
      },
      "text": {
       "type": "string",
-      "description": "The definition. {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}} and {{totals_link}} are filled by the site."
+      "description": "The definition. {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}}, {{totals_link}} and {{repository}} (the project's repository address, from site.yaml) are filled by the site."
      }
     }
    }

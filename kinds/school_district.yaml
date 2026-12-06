@@ -29,11 +29,14 @@ text:                            # sentences that differ by kind (inline Markdow
   figures_note: Every figure on the District pages is one of these.
   years_note: Each year shows the District's budget for that school year.
   department_figure_word: Spending
+  primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
   department_label: Area               # generic default; one area as a label: the list that switches between areas on an area's page, "Area not found"
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
   jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers
   jump_placeholder: Jump to an area or line  # generic default; the Jump to… box's placeholder
   income_sources_note: Sources are the revenue groups the budget form prints.   # generic default; read only when mapping/income_sources.csv has no rows (an unmapped government groups by the printed revenue groups)
+  income_split_title: Local, state and federal income   # generic default; heading of the local / state / federal split under the income bar (read only where government.yaml display.income_split is department)
+  income_split_note: The form's own revenue groups. Select one to see its lines.   # generic default; the sentence under that heading
   form_balance_stamp: Budget estimates of the balance   # generic default; the controls' stamp on the Fund Balance page (web/app.js balStamp)
   form_balance_hint: The {fund}'s balance as each year's {document} estimates it, at the start and at the end of that school year. Each year's form makes its own estimates; where two forms give a balance for the same date, both are shown side by side.   # generic default; the Fund Balance page's note; {fund} is the primary fund's name, {document} vocabulary.reserve_document
   form_revenues_line: Revenues and other financing sources   # generic default; the form's revenue line on the Fund Balance page

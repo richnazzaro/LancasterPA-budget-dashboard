@@ -41,7 +41,8 @@ WEB = ROOT / "web"
 # filtered to the ones a government defines under display.measures (the engine's own list, not a fact about anyone).
 FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
 # government.yaml `text` keys that are one sentence each, carried into the manifest's `text` (schemas/government.schema.json).
-GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source", "proposed_no_detail", "proposed_total_only")
+GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source", "proposed_no_detail", "proposed_total_only",
+                        "overview_intro", "overview_name")
 # The generated data files the website knows how to read besides budget.json (web/app.js loadEntity, loadPositions).
 # A government.yaml without `data_files` loads the ones its build wrote: these, in this order, when they exist.
 DATA_FILES = {"eager": ("changes", "staffing", "fund_balance_gaap"), "lazy": ("positions",)}
@@ -72,6 +73,17 @@ def _funds(gov: govconfig.Gov) -> list[dict]:
             "about": (r.get("long_description") or "").strip() or r["description"],
         })
     return out
+
+
+def _corrections(gov: govconfig.Gov) -> list[dict] | None:
+    """notes/site_corrections.csv (corrections to the site itself), newest first; None when the government keeps no
+    such file. Rows with the same date keep the file's order."""
+    path = gov.notes / "site_corrections.csv"
+    if not path.exists():
+        return None
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
 
 
 def _feature(mode, present: bool) -> bool:
@@ -166,6 +178,8 @@ def _terms(gov: govconfig.Gov) -> dict | None:
     out: dict = {"figures": [term(f) for f in data["figures"]]}
     if data.get("funding"):
         out["funding"] = [term(t) for t in data["funding"]]
+    if data.get("words"):
+        out["words"] = [term(t) for t in data["words"]]
     if data.get("balance"):
         out["balance"] = _inline(markdown_lite.convert(data["balance"]))
     if data.get("not_shown"):
@@ -217,6 +231,8 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         # government.yaml display.income_group_by: "group" (the book's printed revenue groups) or "source"
         # (mapping/income_sources.csv names). app.js re-groups income for other year pairs by the same rule.
         "income_group_by": gov["display"].get("income_group_by", "group"),
+        # government.yaml display.income_split: "department" shows the Overview's income by income-only area
+        "income_split": gov["display"].get("income_split", "none"),
         "data_path": gov["data_path"],
         "pdf_path": gov["pdf_path"],
         "files": list(files.get("eager", [])),
@@ -248,6 +264,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
     ab = govconfig.about(gov.id)
     if ab is not None:
         entry["about"] = ab
+        corrections = _corrections(gov)
+        if corrections is not None:
+            entry["about"] = {**ab, "corrections": corrections}
     return entry
 
 

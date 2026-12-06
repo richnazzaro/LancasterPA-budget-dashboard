@@ -301,6 +301,13 @@
           "description": "How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use.",
           "examples": ["source"]
         },
+        "income_split": {
+          "type": "string",
+          "enum": ["none", "department"],
+          "default": "none",
+          "description": "Whether the Overview's income section also shows income split by the areas that hold only income (department = one row per income-only area, each linked to its page, with its amount and share). Use it where the form groups revenue by who pays it, such as local, state and federal; leave it off where income areas are not a split of all income.",
+          "examples": ["department"]
+        },
         "audited": {
           "type": "object",
           "additionalProperties": false,
@@ -385,6 +392,8 @@
         "tagline": {"type": "string", "description": "The independence statement under the site header.", "examples": ["This is an independent project, not associated with the City of Lancaster."]},
         "footer": {"type": "string", "description": "The sentence in the page footer.", "examples": ["An independent transparency project using the City of Lancaster's published budget books."]},
         "proposed_total_only": {"type": "string", "description": "The subtitle on a department page for a year the reports print only at department level: says the year is a total, not a list of lines.", "examples": ["The proposed report prints this department's total only."]},
+        "overview_intro": {"type": "string", "description": "The line at the top of this government's Overview: what the page is and whose published documents it reads. {others} is replaced by links to the site's other governments, each under its overview_name. Leave out for no line.", "examples": ["The City of Lancaster's budget, read from its published books. Also here: {others}."]},
+        "overview_name": {"type": "string", "description": "How the other governments' Overview lines name this one when they list it (\"Also here: the County and the School District\"); the short name when left out.", "examples": ["the County"]},
         "proposed_no_detail": {"type": "string", "description": "The sentence shown where the newest year's reports print no line items or breakdown (the Revenue and Expense Summary reports): the department pages' Breakdown and Line items sections say this instead. Leave out when the government still publishes a detailed book.", "examples": ["The proposed County Budget does not reveal this information."]},
         "moved_definition": {"type": "string", "description": "The \"Why this matters\" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn).", "examples": ["The {primary} is paid for mostly by taxes. The Water fund is paid for by its own fees."]},
         "data_center_line": {"type": "string", "description": "The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total.", "examples": ["Committed data center revenue"]},

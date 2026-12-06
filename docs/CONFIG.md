@@ -40,6 +40,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pennvest_awards.csv](#pennvest_awardscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
+  - [site_corrections.csv](#site_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
   - [tax_limit_lines.csv](#tax_limit_linescsv)
   - [tax_rates.csv](#tax_ratescsv)
@@ -63,6 +64,9 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 | `tax_estimate.this_year` | whole number | yes | The tax year the page treats as "this year". | `2026` |
 | `tax_estimate.next_year` | whole number | yes | The tax year the page treats as "next year" (the newest budget's year). | `2027` |
 | `tax_estimate.reassessment_year` | whole number | no | The first tax year that uses new assessed values after a countywide reassessment. Rates before and after it apply to different values, so the page pairs each rate with the value from the same year. | `2027` |
+| `tax_estimate.mill_note` | text | no | One plain sentence saying what a mill is, shown after the property tax formula on the tax page (the glossary's Mill entry says the same, in each government's content/terms.yaml). | `A rate of 1 mill is $1 of tax for every $1,000 of assessed value.` |
+| `tax_estimate.two_values_intro` | text | no | One sentence above the assessed-value boxes, shown when a chosen government's rate was reset by the reassessment, saying why there are two boxes. {now} is this year and {year} the reassessment year. | `Two values, because every property was reassessed for {year}: type ...` |
+| `tax_estimate.same_value_prompt` | text | no | What the page says in place of the total when the two assessed values are the same in a reassessment year (the comparison would show the rate change only, not the reader's bill). {year} is the reassessment year. | `Enter the value on your reassessment notice for {year}. With the sa...` |
 | `tax_estimate.lookup` | list | no | Outside websites where a reader can look up their assessed value, one per assessment year. |  |
 | `tax_estimate.lookup[].assessed_year` | whole number | yes | The assessment year this lookup site shows values for. | `2026` |
 | `tax_estimate.lookup[].name` | text | yes | The lookup site's name as the page shows it. | `Property Tax Inquiry` |
@@ -135,6 +139,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
+| `display.income_split` | one of: `none`, `department` | no | Whether the Overview's income section also shows income split by the areas that hold only income (department = one row per income-only area, each linked to its page, with its amount and share). Use it where the form groups revenue by who pays it, such as local, state and federal; leave it off where income areas are not a split of all income. | `department` |
 | `display.audited` | group of fields | no | The words the audited section uses: its two labels (the auditor's opinion covers the basic statements, not the budgetary schedule) and the note shown under it. |  |
 | `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
 | `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
@@ -174,6 +179,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.tagline` | text | yes | The independence statement under the site header. | `This is an independent project, not associated with the City of Lan...` |
 | `text.footer` | text | yes | The sentence in the page footer. | `An independent transparency project using the City of Lancaster's p...` |
 | `text.proposed_total_only` | text | no | The subtitle on a department page for a year the reports print only at department level: says the year is a total, not a list of lines. | `The proposed report prints this department's total only.` |
+| `text.overview_intro` | text | no | The line at the top of this government's Overview: what the page is and whose published documents it reads. {others} is replaced by links to the site's other governments, each under its overview_name. Leave out for no line. | `The City of Lancaster's budget, read from its published books. Also...` |
+| `text.overview_name` | text | no | How the other governments' Overview lines name this one when they list it ("Also here: the County and the School District"); the short name when left out. | `the County` |
 | `text.proposed_no_detail` | text | no | The sentence shown where the newest year's reports print no line items or breakdown (the Revenue and Expense Summary reports): the department pages' Breakdown and Line items sections say this instead. Leave out when the government still publishes a detailed book. | `The proposed County Budget does not reveal this information.` |
 | `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
 | `text.data_center_line` | text | no | The printed name of an adjustment line on the fund balance page that is dedicated revenue set aside for a named purpose (today the City's data center revenue). A page line whose label contains this text (any capitalisation) is the dedicated part of the money drawn from savings. Leave out when the books have no such line: the draw is then shown as one total. | `Committed data center revenue` |
@@ -342,6 +349,9 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `title` | text | yes | The page heading. | `How the City budget is made` |
 | `nav_label` | text | no | The page's name in the header navigation (may be shorter than the heading). | `The Budget Calendar` |
 | `intro` | text | no | Opening paragraph (Markdown). | `Who prepares and approves the budget, and by when.` |
+| `take_part` | group of fields | no | The Overview's "Next:" line links here as well: the panel of this page that says how a resident can take part (speak, send a comment). Leave out when the page has no such panel. |  |
+| `take_part.section` | text | yes | The id of that panel in sections. | `cal-public` |
+| `take_part.label` | text | yes | The link's words. | `How to take part` |
 | `home_rule` | group of fields | no | A second page from the same file, at /&lt;route&gt;/home-rule: the panels marked page: home-rule, under this heading and intro. A government without this block has no Home Rule page and no rail item for it. |  |
 | `home_rule.title` | text | yes | The page heading. | `Home Rule` |
 | `home_rule.nav_label` | text | no | Its name in the header navigation (the heading when absent). | `Home Rule` |
@@ -363,6 +373,9 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].body` | text | yes | What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link). | `Council adopts the budget ordinance.` |
 | `steps[].missed` | text | no | What the rules say happens when the deadline is missed. | `The Mayor's proposed budget becomes the official budget for the year.` |
 | `steps[].missed_label` | text | no | The heading for missed, if not the default. | `If it does not pass` |
+| `steps[].date_source` | group of fields | no | Where the date of this step was posted (a legal notice, an agenda), for the Overview's "Next:" line. Without it the line links the step's `cite` section; with neither it carries no source link. |  |
+| `steps[].date_source.label` | text | yes | The link's words. | `the notice` |
+| `steps[].date_source.url` | text | yes | The notice's address. |  |
 | `steps[].cite` | group of fields | no | The main rule behind the step. |  |
 | `steps[].cite.doc` | text | yes | A document id from documents. | `charter` |
 | `steps[].cite.section` | text | yes | The section number. | `8.05(e)` |
@@ -506,7 +519,7 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
 
-Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-county/notes/change_notes.csv`.
+Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -514,7 +527,7 @@ Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/la
 | `from_year` | year | yes | The earlier year of the pair the note is about. | `2026` |
 | `to_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The later year's figure the note is about; blank means any figure for that year. | `proposed` |
 | `from_figure` | choice: `actual`, `projected`, `proposed`, `revised`, `amended`, `adopted`, `budget`, `projection`, (empty) | optional column | The earlier year's figure the note is about; blank means any figure for that year. | `budget` |
-| `placement` | choice: `home`, `changes`, `tax`, `department`, `bureau`, `fund` | yes | The page the note appears on. | `changes` |
+| `placement` | choice: `home`, `changes`, `tax`, `department`, `bureau`, `fund` | yes | The page the note appears on. A department note also shows under the What changed tiles (home and What changed) wherever the largest increase or cut tile names that department. | `changes` |
 | `target` | text | column yes, value may be empty | What the note is about: a department slug, &lt;department-slug&gt;/&lt;bureau-slug&gt;, a fund name, or blank for home, changes and tax. | `general-government/fiscal-affairs` |
 | `kind` | choice: (empty), `tax`, `spending`, `income`, `general` | optional column | What the note is about, for its label and style; blank means general. | `spending` |
 | `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
@@ -819,6 +832,19 @@ Schema: `schemas/csv/sign_corrections.schema.json`. Today's file(s): `government
 | `line_sum` | whole number | yes | The sum of the section's lines as read. | `1390329` |
 | `gap` | whole number | yes | Printed total minus the sum. | `969` |
 | `evidence` | text | yes | The arithmetic in words. | `Lines of 'Director CPED Exp' sum to 1,390,329, 969 above the printe...` |
+
+### site_corrections.csv
+
+Corrections to the site itself: something a page said or showed that could have misled a reader, and what was changed. Hand-kept, one government per file. About lists the rows under the known problems, newest first. A mistake in a source document goes in known_issues.csv, not here.
+
+Schema: `schemas/csv/site_corrections.schema.json`. Today's file(s): `governments/lancaster-city/notes/site_corrections.csv`, `governments/lancaster-county/notes/site_corrections.csv`, `governments/lancaster-sd/notes/site_corrections.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `date` | date | yes | The day the fix was made (YYYY-MM-DD). | `2026-12-06` |
+| `page` | text | column yes, value may be empty | The page it was on, in a reader's words ("About", "Funds and terms"). May be blank when it affected the whole site. | `About` |
+| `what_was_wrong` | text | yes | What the page said or showed, in plain words, as a reader met it. No page numbers or file names. | `The 2027 Proposed budget was described as adopted on December 24, 2...` |
+| `what_changed` | text | yes | What it says or shows now. | `The adoption date is attached only to the 2026 budget it belongs to.` |
 
 ### staffing_corrections.csv
 

@@ -3,7 +3,7 @@
 layout:
   columns:
     - [sources, reserve, books]
-    - [departments, validation, totals, income, data, contact]
+    - [departments, validation, totals, income, corrections, data, who, contact]
   after: []
 text:
   sources: |
@@ -17,6 +17,8 @@ text:
     <p>Forms in use:</p><ul>{0}{1}</ul>
     <p>Not sure what a word or fund means? See <a href="{2}">Funds and terms</a>.</p>
     {3}
+  calendar_note: |
+    <p>Who prepares and approves the budget, and by when, under the Public School Code and Act 1 of 2006: <a href="{0}">{1}</a>, the district's budget calendar.</p>
   departments: |
     <h2 class="about-h">Areas and functions</h2>
     <p>The form prints its spending function by function — 1100 Regular Programs, 1200 Special Programs and so on — and this site groups the functions into the areas the form's codes mark: {5}. Each line item belongs to one function, and each function to its area, so a year can be read at either level: a line adds up to its function (1100-100 personnel salaries under 1100 Regular Programs), and a function to its area. The revenue codes group the money the same way — 6000 local, 7000 state and 8000 federal sources, then 9000 other financing, which the site does not count as income.</p>
@@ -31,9 +33,19 @@ text:
   income: |
     <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
     <p>Income is money coming in: taxes, state and federal payments, tuition, interest and the like. The form also lists, beside its revenues, money the district <strong>borrows</strong> (extended-term financing and leases) and money <strong>moved between its own funds</strong>. The site leaves both out of income, so an income total is this site's own sum of the revenue lines, labelled calculated, rather than the form's printed total of revenues and other sources. Spending is shown as printed. The gap between income and spending is filled by those other financing lines, and the site's pages say how much borrowed money and how much transfers make it up. <a href="{1}">More on what counts as income</a></p>
+  corrections: |
+    <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>Mistakes in this site itself that could have misled a reader, newest first.</p>
+    {0}
+
   data: |
     <h2 class="about-h">Get the data</h2>
     <p><a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}conflicts.json">conflicts.json</a>, <a href="{0}changes.json">changes.json</a> (what changed in {2}). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+  who: |
+    <h2 class="about-h" id="about-who">Who runs this site</h2>
+    <p>This site is run by Rich Nazzaro, a Lancaster City resident, as an independent, unpaid project. It is not affiliated with or funded by the City of Lancaster, Lancaster County or the School District of Lancaster.</p>
+    <p>The figures are read by scripts from the governments' own published budget documents and checked against the totals those documents print. Every figure links to the page it comes from. Corrections go to <a href="mailto:{0}">{0}</a> and are listed on this page.</p>
+
   contact: |
     <h2 class="about-h">Contact</h2>
     <p>Found an error, or have a question about a figure? Email <a href="mailto:{0}">{0}</a>.</p>

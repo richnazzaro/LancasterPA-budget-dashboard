@@ -211,7 +211,8 @@
     if (x) return { v: x.values[k], calc, x, k, d: x.doc, p: x.page, flag: isFlag(x, k) };
     // A series whose rows are themselves printed totals (a report's department totals, `series(k).rows_printed`):
     // one row is that printed figure, not the site's sum, so it is shown as printed and linked to its page.
-    if (list.length === 1 && series(k) && series(k).rows_printed) {
+    // A group of one line is that line as printed, on its own page: not a sum, so not calculated.
+    if (list.length === 1 && series(k)) {
       const r = list[0];
       return { v: r.v, calc, x: { row: true }, k, d: r.d, p: r.p, flag: false };
     }
@@ -219,12 +220,16 @@
     return { v: calc, calc, x: null, k, d: fp.d, p: fp.p, flag: false };
   }
   const CALC_TAG = '<span class="calc-tag">calculated</span>';
+  /* A figure this site adds up itself (labelled calculated) is printed on no page, so it links to the "calculated" entry
+     on the terms page instead of to one of the pages it adds up; each line it adds up keeps its own page link. */
+  const calcLink = (text) => `<a class="src" href="${termHref('term-calculated')}" title="This site's own sum: what calculated means" aria-label="${esc(text)}: this site's own sum, printed on no page; what calculated means">${text}</a>`;
   const GAP_SIGN = '\u2260'; // ≠
   const gapMark = (t) => `<span class="gap-mark" title="${esc(`The lines this total covers add up to ${money(t.calc)}`)}"><span aria-hidden="true">${GAP_SIGN}</span><span class="sr-only"> (the lines it covers add up to ${money(t.calc)}; see the note)</span></span>`;
-  /* An amount as shown: the link to its page, then the ≠ mark (a flagged printed total) or the calculated label.
+  /* An amount as shown: the link to its page (a calculated figure: to what calculated means), then the ≠ mark (a flagged
+     printed total) or the calculated label.
      `tag: false` when the column or sentence already says the figures are calculated. `notes` collects flagged totals. */
   function fig(t, { text = money(t.v), tag = true, notes = null, what = '' } = {}) {
-    const a = src(text, t.k, t.d, t.p);
+    const a = t.x ? src(text, t.k, t.d, t.p) : t.d == null || !t.k ? text : calcLink(text);
     if (t.x) {
       if (!t.flag) return a;
       if (notes) notes.set(`${D.printed.indexOf(t.x)}|${t.k}`, { t, what });
@@ -1131,9 +1136,16 @@
     const b = rows.sort((a, z) => (dir === 'up' ? (z.to - z.from) - (a.to - a.from) : (a.to - a.from) - (z.to - z.from)))[0];
     const name = `<a href="${esc(deptHash(b.d, { k: 'expense' }))}">${esc(O.departments[b.d].name)}</a>`;
     const word = V('department', 'department').toLowerCase();
-    return [dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`, deltaHTML(b.to - b.from, b.from, mny),
+    const tile = [dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`, deltaHTML(b.to - b.from, b.from, mny),
       `${name} · ${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`];
+    tile.dept = b.d; // the department named, so its owner note can follow the tile (tileNoteItems)
+    return tile;
   }
+  /* An owner note on the department a largest-increase or largest-cut tile names (notes/change_notes.csv, placement
+     department, for the pair in view) is shown with the tiles too, wherever they are drawn (the Overview's What changed
+     panel and the What changed page), so the explanation travels with the figure in every fund that names it. */
+  const tileNoteItems = (c, sc) => (sc?.expense && S.k !== 'revenue'
+    ? ['up', 'down'].map((dir) => largestDeptTile(c, sc, dir)).filter(Boolean).flatMap((t) => deptNoteItems(t.dept)) : []);
   /* The same for the 2027 proposal, whose reports print department totals only. */
   function thinTiles() {
     const t = thinChangeData();
@@ -1724,9 +1736,8 @@
      column (it is not used). */
   const fileLabelSteps = () => (SENT('source_labels', []) || []).map((s) => [
     new RegExp(s.file.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{year}', '(\\d{4})'), 'g'), s.label.replace('{year}', '$1')]);
-  const cleanNote = (t) => fileLabelSteps().reduce((x, [rx, to]) => x.replace(rx, to), t)
-    .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed')
-    .replace(/\s*\bpp?\.?\s*\d+(?:\s*[-–]\s*\d+)?/g, '').replace(/\(\s*\)/g, '').replace(/\s+([,.;)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  const cleanNote = (t) => scrubPages(fileLabelSteps().reduce((x, [rx, to]) => x.replace(rx, to), t)
+    .replace(/Actual revenue ran [^.]*\.\s*/g, '').replace(/adopted budget/gi, 'Budget').replace(/was adopted/g, 'was passed'));
   const noOriginal = (t) => /original/i.test(t);
   const gbHref = (r) => `${CFG.pdf_path}ACFR/${encodeURIComponent(r.doc)}#page=${r.p}`;
   const gbLink = (text, r) => `<a class="src" href="${gbHref(r)}" target="_blank" rel="noopener" title="View in the County's audited report" aria-label="${esc(text)}: open source page in the ${r.year} audited annual report">${text}</a>`;
@@ -1901,11 +1912,14 @@
     for (const kk of [cmpKey, k].filter(Boolean)) {
       for (const r of scoped(kk, { kind: 'revenue', ...(scope || {}) })) {
         const s = name.get(`${r.code}|${r.fund}`) || sourceOf(r), sk = sourceKey(s);
-        const o = g.get(sk) || { name: s, v: 0, cmp: 0, d: r.d, p: r.p, k };
-        if (kk === k) { o.v += r.v; if (r.p < o.p) o.p = r.p; } else o.cmp += r.v;
+        const o = g.get(sk) || { name: s, v: 0, cmp: 0, d: r.d, p: r.p, k, rows: [] };
+        if (kk === k) { o.v += r.v; o.rows.push(r); if (r.p < o.p) o.p = r.p; } else o.cmp += r.v;
         g.set(sk, o);
       }
     }
+    // Each group's figure is a total like any other (totalOf): printed where the book prints one for exactly its
+    // lines, the line itself where it is one, else this site's sum, which links to what calculated means.
+    for (const o of g.values()) if (o.rows.length) { o.t = totalOf(o.rows, k); o.v = o.t.v; }
     return [...g.values()].filter((x) => x.v || x.cmp).sort((a, b) => b.v - a.v || b.cmp - a.cmp);
   }
 
@@ -1962,6 +1976,9 @@
   }
 
   function mvLedger(groups, all, side, total, k, cmpTotal) {
+    // An amount: a total (totalOf) shows as printed or as this site's sum, like everywhere else; a figure handed in
+    // already marked calculated links to what that means; anything else links to its page.
+    const amt = (g, calc) => (g.t ? fig(g.t, { text: money(g.v) }) : calc ? `${calcLink(money(g.v))}${CALC_TAG}` : src(money(g.v), k, g.d, g.p));
     // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
     const tog = (g) => (g.hist != null
       ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
@@ -1971,19 +1988,40 @@
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
         <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
-        <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
+        <span class="mv-v">${amt(g, g.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
     const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
       ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
-        <span class="mv-v">${src(money(g.v), k, g.d, g.p)}${g.calc || folded.calc ? CALC_TAG : ''}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
+        <span class="mv-v">${amt(g, g.calc || folded.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
     return `<ul class="mv-ledger">${rows}${more}</ul>
-      <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${src(money(total.v), k, total.d, total.p)}</span></p>`;
+      <p class="mv-all"><span>All ${esc(side === 'in' ? 'income' : 'spending')}</span><span>${'calc' in total ? fig(total, { text: money(total.v) }) : src(money(total.v), k, total.d, total.p)}</span></p>`;
   }
 
   /* "1 department", "2 departments": the noun a count takes, singular when the count is one. */
   const one = (noun, n) => (n === 1 && /s$/.test(noun) ? noun.replace(/s$/, '') : noun);
+  /* Income split by the areas that hold only income (government.yaml display.income_split: department), e.g. a school
+     form's local / state / federal revenue groups: one row each with its amount (the form's own total where it prints
+     one, else our sum, labelled calculated), its share and its page. Empty where the government does not ask for it. */
+  function incomeSplitHTML(k) {
+    if (CFG.income_split !== 'department' || !series(k)) return '';
+    const list = scoped(k, { kind: 'revenue' });
+    const sel = groupTotals(list, (r) => r.od, k);
+    const cmp = S.c && series(S.c) ? groupTotals(scoped(S.c, { kind: 'revenue' }), (r) => r.od, S.c) : new Map();
+    const ds = [...new Set([...sel.keys(), ...cmp.keys()])].filter((d) => O.departments[d]?.income === true)
+      .sort((a, b) => (sel.get(b)?.v || 0) - (sel.get(a)?.v || 0));
+    if (ds.length < 2) return '';
+    const total = totalOf(list, k).v, notes = new Map();
+    const calc = ds.every((d) => !sel.get(d) || !sel.get(d).x);
+    const body = ds.map((d) => {
+      const t = sel.get(d), c = cmp.get(d)?.v || 0, v = t ? t.v : 0, sh = total > 0 ? (v / total) * 100 : 0;
+      return `<tr><th scope="row"><a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
+    }).join('');
+    return `<div class="mv-split" id="income-split"><h3 class="mv-lh"><b>${esc(SENT('income_split_title', 'Income by area'))}</b></h3>
+      <p class="panel-note">${esc(SENT('income_split_note', ''))}</p>
+      <div class="table-scroll"><table class="table ledger" aria-label="${esc(SENT('income_split_title', 'Income by area'))}"><thead><tr><th scope="col">${esc(V('department'))}</th><th scope="col" class="num">${esc(seriesLabel(k))}${calc ? '<span class="calc-tag calc-head">calculated</span>' : ''}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr></thead><tbody>${body}</tbody></table></div>${gapNotes(notes)}</div>`;
+  }
   function mergedSectionHTML(k, out, outCmp, inc, incCmp, items, inGroups, drawOverride, opts = {}) {
     // A multiple of the tick step, so the last tick is the axis's end: rounding to 10M left the Out bar
     // ending past an unlabelled edge ($87.7M against ticks that stopped at $80M).
@@ -1991,8 +2029,8 @@
     const axTop = Math.max(out.v, inc.v, 2e7);
     const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
     const axMax = Math.ceil(axTop / axStep) * axStep;
-    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id }));
-    const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p }));
+    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id, t: i.sel && 'calc' in i.sel ? i.sel : null }));
+    const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null }));
     const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
     const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, opts.inNoun || 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
@@ -2022,11 +2060,46 @@
           ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
+        ${opts.split || ''}
         <div class="mv-ledgers">
           <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${one(opts.inNoun, inAll.length)}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
           <section class="mv-led" aria-label="Spending">${mvLedgerHead('Spending', `${outAll.length} ${one(spendNoun, outAll.length)}`, 'out')}${mvLedger(outG, outAll, 'out', out, k, outCmp)}</section>
         </div>
       </div>`;
+  }
+
+  /* The Overview's first lines say what the page is and what is next, for a resident who landed on it from a search
+     and does not know this site covers more than one government (reader review 2026-12-06).
+     - overviewIntroHTML: one line above the heading, from government.yaml `text.overview_intro`; `{others}` becomes links to
+       the site's other governments, each under its `overview_name`.
+     - fundNoteHTML: under the fund's name, on the primary fund only, ties its spending to the all-funds total (the same
+       figure the All funds view shows, linked and labelled calculated), from kinds/<kind>.yaml `text.primary_fund_note`.
+     - overviewNextHTML: the soonest dated step of the budget calendar (calNextIndex, the reader's own clock) with its
+       source, linking to the calendar page; nothing when the calendar has no later dated step. */
+  function overviewIntroHTML() {
+    const t = SENT('overview_intro');
+    if (!t) return '';
+    const others = govIds().filter((id) => id !== ENT && GOV(id)).map((id) => `<a href="${esc(ehFor(id))}">${GOV(id).text?.overview_name || esc(GOV(id).short)}</a>`);
+    const html = others.length ? t.replace('{others}', () => andList(others)) : t.replace(/(^|[.!?]\s+)[^.!?]*\{others\}[^.!?]*[.!?]?/, '$1').trim();
+    return html ? `<p class="mv-intro">${html}</p>` : '';
+  }
+  function fundNoteHTML(k, out, notes) {
+    const t = SENT('primary_fund_note');
+    if (!t || !DEFAULT_FUND || S.f !== DEFAULT_FUND) return '';
+    const all = totalOf(rows(k).filter((r) => ofKind(r, 'expense', true)), k);
+    if (!all.v || Math.round(all.v) === Math.round(out.v)) return ''; // one fund holds all of it: there is nothing to tie
+    return `<p class="mv-fundnote">${t.replace('{fund}', () => esc(fn(S.f))).replace('{possessive}', () => esc(CFG.possessive))
+      .replace('{total}', () => fig(all, { notes, what: `${CFG.short} spending, all funds` }))}</p>`;
+  }
+  function overviewNextHTML() {
+    const B = calB();
+    if (!B || !has('budget_calendar')) return '';
+    const at = calNextIndex();
+    if (at < 0) return '';
+    const s = calSteps()[at], ds = s.date_source;
+    const source = ds ? `<a class="src cite" href="${esc(ds.url)}" target="_blank" rel="noopener" aria-label="${esc(s.title)}: open ${esc(ds.label)}">${esc(ds.label)}</a>` : s.cite ? cite(s.cite.section) : '';
+    const part = B.take_part ? ` <a class="mv-next-more" href="${esc(eh(`budget-calendar?s=${B.take_part.section}`))}">${esc(B.take_part.label)}</a>` : '';
+    return `<p class="mv-next"><span class="mv-next-k">Next:</span> <a href="${esc(eh('budget-calendar?s=cal-next'))}">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.${part}</p>`;
   }
 
   function mergedHeaderHTML(k, out, outCmp, inc, incCmp, scope) {
@@ -2065,13 +2138,14 @@
     document.title = pageTitle(`${fundName}: ${seriesLabel(k)}`);
     // The heading is the fund itself: the page shows both sides, so "money in and out" was the page
     // describing its own layout. The year and the comparison sit under it, the stamp beside.
-    return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>
+    return `<header class="page-head mv-head"><h1 id="page-h">${esc(fundName)}</h1>${fundNoteHTML(k, out, notes)}
       <p class="mv-status">${statusHTML()}</p>
       <div class="mv-spread">
         <div class="mv-side"><span class="mv-lbl">Income</span><b class="mv-fig">${fig(inc, { notes, what: `${scope} income` })}</b>${delta(dIn, pIn)}</div>
         <div class="mv-axis" aria-hidden="true"></div>
         <div class="mv-side mv-right"><span class="mv-lbl">Spending</span><b class="mv-fig mv-out">${fig(out, { notes, what: `${scope} spending` })}</b>${delta(dOut, pOut)}</div>
       </div>
+      ${overviewNextHTML()}
       <p class="mv-deck">${deck}</p>
       ${gapNotes(notes)}</header>`;
   }
@@ -2134,11 +2208,14 @@
       bar.querySelectorAll('.mv-lbin').forEach((n) => n.remove());
       const segs = [...bar.querySelectorAll('.mv-seg[data-mvname]')];
       if (segs.length < 2) return;   // one segment is the whole bar (a department's own page): the title says it
-      // Measure with the label's own font, on a canvas: a word that cannot sit on a line stops the fill (whole
-      // words only), and a name may take at most two lines.
+      // Measure with the label's own font (a probe span styled as .mv-lbin: 11.5px wide, 10.5px on a phone), on a canvas: a
+      // word that cannot sit on a line stops the fill (whole words only), and a name may take at most two lines.
       const cs = getComputedStyle(segs[0]);
+      const probe = document.createElement('span'); probe.className = 'mv-lbin'; segs[0].appendChild(probe);
+      const ls = getComputedStyle(probe), lbFont = `${ls.fontWeight} ${parseFloat(ls.fontSize) || 11.5}px ${ls.fontFamily}`;
+      probe.remove();
       const ctx = document.createElement('canvas').getContext('2d');
-      ctx.font = `600 ${parseFloat(cs.fontSize) || 11.5}px ${cs.fontFamily}`;
+      ctx.font = lbFont;
       const fitsText = (text, box) => {
         if (box <= 24) return false;
         let lines = 1, line = '';
@@ -2151,8 +2228,9 @@
         }
         return true;
       };
+      const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); // 20px (0 10px) wide, 12px on a phone
       for (const seg of segs) {
-        const box = seg.clientWidth - 20 - 2;          // the segment's padding (0 10px), less a pixel of slack
+        const box = seg.clientWidth - pad - 2;         // the segment's padding, less a pixel of slack
         const name = seg.dataset.mvname, pct = seg.dataset.mvpct;
         if (!fitsText(name, box)) break;               // segments shrink left to right: nothing later fits either
         const withPct = fitsText(`${name} ${pct}`, box);
@@ -2372,7 +2450,7 @@
       const inc = totalOf(scoped(k, { kind: 'revenue' }), k);
       const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
       if (D.granularity && D.granularity[k] === 'department') {
-        return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
+        return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
@@ -2380,10 +2458,10 @@
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
-      return `${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
+      return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups)}</section>
+      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
       ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
@@ -2498,7 +2576,7 @@
       <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, 'income')}</td><td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(vo(d.rev) - vo(d.exp))}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td><td class="num">${fig(tExp)}</td><td class="num">${dcell(tRev.v - tExp.v)}</td></tr></tfoot>`;
     const chg = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'charge' && r.v);
-    const reNote = chg.length ? `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services; the All funds total leaves out that ${src(mny(sum(chg)), k, firstPage(chg).d, firstPage(chg).p)}, because the paying fund's income already counts it. <a href="${termHref('term-income')}">What counts as income</a></p>` : '';
+    const reNote = chg.length ? `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services; the All funds total leaves out that ${fig(totalOf(chg, k), { text: mny(sum(chg)) })}, because the paying fund's income already counts it. <a href="${termHref('term-income')}">What counts as income</a></p>` : '';
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
     if (fundPie) drawSidePie('pie-fund', pieItems);
   }
@@ -2617,7 +2695,7 @@
       return `<tr${go ? ` data-go="${esc(r.href)}"` : ''}><th scope="row"${go ? ' class="has-hist"' : ''}>${tog}${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${r.cmpHtml}</td>` : ''}<td class="num">${r.selHtml}</td>${S.c ? `<td class="num">${chg(r.sel || 0, r.cmp || 0)}</td>` : ''}${multi ? `<td class="num share-cell hide-sm">${shareCell(sh)}</td>` : ''}</tr>`;
     }).join('');
     const a = o.all;
-    const foot = multi && a ? `<tfoot><tr><th scope="row">All</th>${S.c ? `<td class="num hide-sm">${a.cmpHtml}</td>` : ''}<td class="num">${a.selHtml}</td>${S.c ? `<td class="num">${chg(a.sel || 0, a.cmp || 0)}</td>` : ''}<td class="num hide-sm">${o.selOk && a.sel ? '100%' : ''}</td></tr></tfoot>` : '';
+    const foot = multi && a ? `<tfoot><tr><th scope="row">${esc(a.label || 'All')}</th>${S.c ? `<td class="num hide-sm">${a.cmpHtml}</td>` : ''}<td class="num">${a.selHtml}</td>${S.c ? `<td class="num">${chg(a.sel || 0, a.cmp || 0)}</td>` : ''}<td class="num hide-sm">${o.selOk && a.sel ? '100%' : ''}</td></tr></tfoot>` : '';
     return `${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="${esc(o.aria)}"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table></div>${pie ? `${pie}</div>` : ''}`
       + (!o.selOk ? `<p class="panel-note">The books print no staffing schedule for ${esc(seriesLabel(sk))}, so there is no figure or share to show for it.</p>` : '');
   }
@@ -2635,7 +2713,7 @@
   }
   // A bureau's Salaries and wages by year, unfolded under the salaries table: the same chart and values as a line item's history.
   function salHistoryHTML(name, pts, what = 'Salaries and wages') {
-    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? src(money(p.v), p.t.k, p.t.d, p.t.p) : '—'}</td></tr>`).join('');
+    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? ('calc' in p.t ? fig(p.t, { text: money(p.v) }) : src(money(p.v), p.t.k, p.t.d, p.t.p)) : '—'}</td></tr>`).join('');
     return `<div class="li-hist-body" role="group" aria-label="${esc(what)}, ${esc(name)}">
       <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
       <div class="chart-box short"><canvas role="img" aria-label="${esc(what)}, ${esc(name)}, by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
@@ -2793,10 +2871,14 @@
     const offSel = sch ? off.get(sch)?.n : undefined, offCmp = csch ? off.get(csch)?.n : undefined;
     if (offSel != null || offCmp != null) rows.push({ id: '', label: 'Not placed in a department', name: 'Not placed in a department', sel: offSel ?? null, cmp: offCmp ?? null, selHtml: pcell(offSel, sk, sch), cmpHtml: S.c ? pcell(offCmp, S.c, csch) : '' });
     const tS = total(sch), tC = total(csch);
+    // The All row adds every class the schedules mark; where that includes part-time, the row says so (the Overview's
+    // positions tile counts full-time only). The totals are this site's sums, linked to what calculated means.
+    const hasPT = (k) => !!k && pcols.some((c) => c.k === k && c.b.positions.some((x) => x[1] === 'PT' && x[4] && (!S.f || ST.units[x[0]][0] === S.f)));
+    const tCell = (t, k) => (t ? calcLink(fmtN(t.n)) : noSched(k));
     const table = staffLedger({
       aria: 'Budgeted positions by department', head: 'Department', pieId: 'pie-st-home', fmt: fmtN, selOk: !!sch, cmpOk: !!csch,
       pieCaption: `Share of ${seriesLabel(sk)} positions by department`, rows,
-      all: { sel: tS ? tS.n : null, cmp: tC ? tC.n : null, selHtml: tS ? fmtN(tS.n) : noSched(sk), cmpHtml: S.c ? (tC ? fmtN(tC.n) : noSched(S.c)) : '' },
+      all: { label: hasPT(sch) || hasPT(csch) ? 'All, full- and part-time' : 'All', sel: tS ? tS.n : null, cmp: tC ? tC.n : null, selHtml: tCell(tS, sk), cmpHtml: S.c ? tCell(tC, S.c) : '' },
     });
     const where = S.f ? ` in the ${esc(fn(S.f))}` : '';
     return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
@@ -2850,8 +2932,10 @@
       }
       for (const [s, l] of groups) {
         if (!bySrc.has(s)) bySrc.set(s, new Map());
-        const big = l.slice().sort((a, b) => b.v - a.v); // the page of the largest line
-        bySrc.get(s).set(k, { v: sum(l), k, ...firstPage(big) });
+        // A source's figure: the printed total where the book prints one for exactly its lines, the line itself where it
+        // is one line, else this site's sum (calculated, linked to what that means; each line keeps its page).
+        const t = totalOf(l, k);
+        bySrc.get(s).set(k, { v: t.v, k, d: t.d, p: t.p, t });
       }
     }
     if (!bySrc.size) return '';
@@ -2863,13 +2947,13 @@
     const selTotal = totals.get(sk), cmpTotal = S.c ? totals.get(S.c) : null;
     const shareBase = selTotal ? selTotal.v : names.reduce((t, s) => t + Math.max(0, val(s, sk)), 0);
     const multi = names.length > 1;
-    names.forEach((s, i) => srcPts.set(`i${i}`, { name: label.get(s), money: true, pts: scols.map((k) => { const c = bySrc.get(s).get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? { k, d: c.d, p: c.p } : null }; }) }));
+    names.forEach((s, i) => srcPts.set(`i${i}`, { name: label.get(s), money: true, pts: scols.map((k) => { const c = bySrc.get(s).get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) }));
     const none = '<span class="missing">No figures</span>';
     // Side pie: each source's share of the selected figure, the rows are its key; a slice opens that source's history row.
     const pieItems = names.map((s, i) => ({ label: label.get(s), v: val(s, sk), pick: `i${i}` }));
     const pie = sidePieHTML('pie-src', `Share of ${seriesLabel(sk)} income by source`, pieItems);
     if (pie) homePies.push(['pie-src', pieItems]);
-    const cell = (s, k) => { const c = bySrc.get(s).get(k); return c ? src(money(c.v), k, c.d, c.p) : none; };
+    const cell = (s, k) => { const c = bySrc.get(s).get(k); return c ? fig(c.t, { notes, what: label.get(s) }) : none; };
     const head = `<tr><th scope="col">Source</th>${S.c ? `<th scope="col" class="num hide-sm">${esc(seriesLabel(S.c))}</th>` : ''}<th scope="col" class="num">${esc(seriesLabel(sk))}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr>`;
     const body = names.map((s, i) => {
       const sel = val(s, sk), cmp = S.c ? val(s, S.c) : 0, sh = shareBase > 0 ? (Math.max(0, sel) / shareBase) * 100 : 0;
@@ -3840,15 +3924,16 @@
     if (P && S.k !== 'revenue') {
       const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
       if (T) {
-        const mv = movedPositions(P, cls, S.f);
-        const corrected = (T.at - T.af) + mv.into - mv.out;
+        // Lead with the real change (new positions, cut or none), then what moved between funds with its work, then the
+        // schedule's own count: the gross change (real change plus moves) reads as hiring, which it is not.
+        const mv = movedPositions(P, cls, S.f), real = T.at - T.af;
+        const lead = real > 0 ? `${sgn(real, fmtN)} new ${clsWord('', real !== 1)}` : real < 0 ? `${fmtN(-real)} ${clsWord('', real !== -1)} cut` : `No new ${clsWord('')}`;
         const parts = [];
         if (mv.into) parts.push(`${fmtN(mv.into)} moved in from other funds`);
-        if (mv.out) parts.push(`${fmtN(mv.out)} moved out`);
+        if (mv.out) parts.push(`${fmtN(mv.out)} moved out to other funds`);
         if (mv.between) parts.push(`${fmtN(mv.between)} moved between funds, no change to the total`);
-        parts.push(`${sgn(T.at - T.af, fmtN)} ${mv.into || mv.out ? 'other change' : 'after corrections'}`);
         // The count itself comes first; the link opens the Positions section of What changed at its explanation.
-        tiles.push([cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(corrected), `${fmtN(T.t)} budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule · ${parts.join(' · ')}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`]);
+        tiles.push([cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(real), `${lead}${parts.length ? `; ${parts.join('; ')}` : ''}. Budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule: ${calcLink(fmtN(T.t))} ${CALC_TAG}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`]);
       }
     }
     const rc = parseKey(c.to).y === D.newest_year ? revisionCmp() : null; // the newest year's proposal and its revision
@@ -3972,9 +4057,12 @@
     if (!compact) {
       const T = P.totals[fi == null ? 'all' : String(fi)];
       const pg = (i) => { const ps = rows.map((r) => r[i]).filter((x) => x != null); return ps.length ? Math.min(...ps) : null; };
-      const n = (v, doc, page) => (page != null ? srcDoc(fmtN(v), doc, page) : fmtN(v));
       const lbl = (l) => esc(l.replace(/ budget book's position schedule$/, ' budget book').replace(/ position schedule$/, ''));
       const schedName = (l) => (/ budget book's position schedule$/.test(l) ? lbl(l) : `${lbl(l)} schedule`); // "<year> budget book", "<year> Revised schedule"
+      // A count of more than one office is this site's sum of the schedules (no page prints it); one office's count
+      // links to its schedule page.
+      const offices = new Set(rows.map((r) => r[1])).size;
+      const n = (v, doc, page) => (offices > 1 ? `${calcLink(fmtN(v))} ${CALC_TAG}` : page != null ? srcDoc(fmtN(v), doc, page) : fmtN(v));
       const count = (cls) => { const x = T?.[cls]; return x ? `${n(x.t, P.to_doc, pg(8))} in the ${schedName(P.to_label)}, against ${n(x.f, P.from_doc, pg(7))} in the ${lbl(P.from_label)}` : ''; };
       const main = posClass(P), mv = movedPositions(P, main, fund);
       const moved = [mv.into && `${fmtN(mv.into)} moved in from other funds with their work`, mv.out && `${fmtN(mv.out)} moved out to other funds`].filter(Boolean);
@@ -4113,7 +4201,7 @@
     const k = 'expense', ex = sc.expense, rv = sc.revenue;
     const grp = (kind, test) => ({ f: wcTotal(c.from, kind, S.f, test), t: wcTotal(c.to, kind, S.f, test) });
     const deptRows = (b, kind) => b.by_dept.map(([d]) => ({ label: O.departments[d].name, ...grp(kind, (r) => r.od === d), href: deptHash(d, { k: kind }) }));
-    let html = head + changesFiltersHTML(c) + tilesHTML(c, sc) + changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(c.to) })) + shiftsHTML(c);
+    let html = head + changesFiltersHTML(c) + tilesHTML(c, sc) + changeSummaryHTML([...tileNoteItems(c, sc), ...noteItems('changes', '', { hideTax: taxTileShown(c.to) })]) + shiftsHTML(c);
     let spend = '', income = '';
     if (ex) {
       spend += `<section class="panel" aria-labelledby="wc-cat"><h2 class="total-label" id="wc-cat">Spending by category</h2>${spikeWCNote(c, 'expense')}
@@ -4168,7 +4256,7 @@
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
     const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML(noteItems('home', '', { hideTax: taxTileShown(c.to) }))}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
   }
 
@@ -4186,7 +4274,8 @@
       const fi = fund ? D.funds.indexOf(fund) : null;
       const rs = P.rows.filter((r) => (fi == null || r[0] === fi) && (unitPage ? r[1] === ui : O.units[r[1]].dept === di));
       const pg = (i) => { const ps = rs.map((r) => r[i]).filter((x) => x != null); return ps.length ? Math.min(...ps) : null; };
-      const n = (v, doc, page) => (v && page != null ? srcDoc(fmtN(v), doc, page) : fmtN(v));
+      // A department's count of more than one office is this site's sum of the schedules (no page prints it).
+      const n = (v, doc, page) => (v && new Set(rs.map((r) => r[1])).size > 1 ? `${calcLink(fmtN(v))} ${CALC_TAG}` : v && page != null ? srcDoc(fmtN(v), doc, page) : fmtN(v));
       const fy = parseKey(c.from).y, d = p.t - p.f;
       const cls = p.by_cls || {}, pt = cls.PT && (cls.PT[0] || cls.PT[1]);
       let t = `<strong>Budgeted positions:</strong> ${d ? `${n(p.f, P.from_doc, pg(7))} in the ${fy} schedule, ${n(p.t, P.to_doc, pg(8))} in the ${esc(seriesLabel(c.to))} schedule (${sgn(d, fmtN)})` : `${n(p.t, P.to_doc, pg(8))} in both the ${fy} and the ${esc(seriesLabel(c.to))} schedules`}${pt ? `, including ${fmtN(cls.PT[1])} part-time` : ''}.`;
@@ -4756,10 +4845,12 @@
       const di = dc >= 0 ? dc : byName.has(d.name) ? byName.get(d.name) : O.departments.findIndex((x) => x.letter === (d.code || ' ')[0]);
       const id = di >= 0 ? `d${di}` : `L${(d.code || ' ')[0]}`;
       const o = m.get(id) || { name: di >= 0 ? O.departments[di].name : (d.code || ' ')[0], v: 0, cmp: 0, id: di,
-                               href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
-      o.v += d.spending[1]; o.cmp += d.spending[0]; o.p = Math.min(o.p, d.page);
+                               href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, n: 0 };
+      o.v += d.spending[1]; o.cmp += d.spending[0]; o.p = Math.min(o.p, d.page); o.n += 1;
       m.set(id, o);
     }
+    // One printed row is that row as printed (linked to its page); more than one is this site's sum (calculated).
+    for (const o of m.values()) o.calc = o.n > 1;
     return [...m.values()].sort((a, b) => b.v - a.v);
   }
   // The reports print "Charges to County Agencies" for money charged to other County funds; the site names that
@@ -4769,10 +4860,23 @@
     const t = thinChangeData();
     if (!t) return '';
     const { P, f: gf } = t, doc = gf.doc;
-    const out = { v: gf.spending[1], d: doc, p: gf.spending_page || gf.page, k }, outCmp = { v: gf.spending[0] };
-    const inc = { v: gf.income[1], d: doc, p: gf.income_page || gf.page, k }, incCmp = { v: gf.income[0] };
-    const items = thinSpendingGroups(gf, doc).map((g) => ({ name: g.name, href: g.href, calc: g.calc, hist: g.id, sel: { v: g.v, d: g.d, p: g.p }, cmp: { v: g.cmp } }));
-    const inGroups = gf.categories.revenue.map(([n, v, p]) => ({ name: thinSourceName(n), v: v[1], cmp: v[0], d: doc, p }));
+    // The All funds view draws every fund together, as its headline totals do (calculated sums of the funds' printed
+    // totals, linked to the first page that carries them); a fund's own view draws that fund alone.
+    const fl = S.f ? [gf] : P.funds, sumAt = (g, i) => fl.reduce((a, f) => a + g(f)[i], 0);
+    const out = { v: sumAt((f) => f.spending, 1), d: doc, p: gf.spending_page || gf.page, k }, outCmp = { v: sumAt((f) => f.spending, 0) };
+    const inc = { v: sumAt((f) => f.income, 1), d: doc, p: gf.income_page || gf.page, k }, incCmp = { v: sumAt((f) => f.income, 0) };
+    const groups = new Map();
+    for (const f of fl) for (const g of thinSpendingGroups(f, f.doc)) {
+      const o = groups.get(g.name);
+      if (!o) groups.set(g.name, { ...g }); else { o.v += g.v; o.cmp += g.cmp; }
+    }
+    const items = [...groups.values()].sort((a, b) => b.v - a.v).map((g) => ({ name: g.name, href: g.href, calc: g.calc, hist: g.id, sel: { v: g.v, d: g.d, p: g.p }, cmp: { v: g.cmp } }));
+    const sources = new Map();
+    for (const f of fl) for (const [n, v, p] of f.categories.revenue) {
+      const name = thinSourceName(n), o = sources.get(name);
+      if (!o) sources.set(name, { name, v: v[1], cmp: v[0], d: f.doc, p }); else { o.v += v[1]; o.cmp += v[0]; }
+    }
+    const inGroups = [...sources.values()];
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
       k, out, outCmp, inc, incCmp, items, inGroups, gap > 0 && D.reserve ? { v: gap } : null)}</section>`;
@@ -4863,8 +4967,8 @@
       <td class="num">${src(money(r.v), pk, doc, r.p || 1)}</td>
       <td class="num">${r.v - r.cmp === 0 ? 'No change' : deltaHTML(r.v - r.cmp, r.cmp, mny)}</td></tr>`;
     const anyHist = rows.some((r) => r.withHist);
-    return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources</h2>
-      <p class="panel-note">Income in the ${esc(fn(D.funds[0]))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}</p>
+    return `<section class="panel" id="sec-income-sources" tabindex="-1" aria-labelledby="is-t"><h2 class="panel-title" id="is-t">Income Sources${S.f ? '' : `: ${esc(fn(gf.fund))} only`}</h2>
+      <p class="panel-note">Income in the ${esc(fn(gf.fund))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}${S.f ? '' : ' The other funds\' income is in Income vs. Spending by Fund below; the Income and spending section above adds all the funds together.'}</p>
       <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">${y} Proposed</th><th scope="col" class="num">Change on ${yb}</th></tr></thead>
       <tbody>${rows.map((r) => row(r)).join('')}</tbody>
       <tfoot>${row(all)}</tfoot></table></div></section>`;
@@ -4897,9 +5001,26 @@
   }
 
   /* ---------- about ---------- */
+  /* Notes quote source page numbers; the site does not show page references. Each reference is removed whole, with the
+     words that introduce it ("on", "as on", "see") and any brackets it leaves empty, so the sentence still reads. A
+     reference that opens a sentence ("p133 sits where…") becomes "That page" / "Those pages". */
   function scrubPages(text) {
-    // Notes quote source page numbers; the site does not show page references.
-    return text.replace(/\s*(?:\(|,)?\s*(?:on |from |at )?\b(?:pp?\.?|pages?)\s*\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:and|,)\s*(?:pp?\.?|pages?)?\s*\d+)*\)?/gi, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+    const lone = String.raw`(?:\d{4}\s+)?(?:\b(?:pp\.?|pages)\s*\d+(?:\s*(?:[-–/,]|and|&|or)\s*\d+)*|\b(?:p\.?|page)\s*\d+(?:\s*[-–/]\s*\d+)?)`;
+    const list = String.raw`${lone}(?:\s*(?:,|and|&|or|/)\s*${lone})*`;
+    const has = new RegExp(list, 'i'), strip = new RegExp(String.raw`(?:,?\s*\bas(?: on| in)?\s+|\s*\b(?:on|from|at|in|for)\s+)?${list}`, 'gi');
+    const filler = String.raw`(?:see|also|and|or|as|on|from|at|in|for|the)`;
+    const bare = (t) => !/[A-Za-z0-9]/.test(t.replace(new RegExp(String.raw`\b${filler}\b`, 'gi'), ''));
+    let t = text.replace(/(\s*)\(([^()]*)\)/g, (m, sp, inner) => {
+      if (!has.test(inner)) return m;
+      let s = inner.replace(strip, '');
+      for (let prev = null; prev !== s;) { prev = s; s = s.replace(/^\s*[,;:]\s*/, '').replace(new RegExp(String.raw`(?:^|[\s,;])${filler}\s*$`, 'i'), '').replace(/\s*[,;:]\s*$/, ''); }
+      return bare(s) ? '' : `${sp}(${s.trim()})`;
+    });
+    t = t.replace(new RegExp(String.raw`(^|[.!?:;]\s+)(${list})(?=\s*,?\s*[a-z])`, 'gi'), (m, lead, refs) => {
+      const w = /[-–/,&]|\b(?:and|or)\b|\bpp|\bpages/i.test(refs) ? 'those pages' : 'that page';
+      return lead + (/;/.test(lead) ? w : w.charAt(0).toUpperCase() + w.slice(1));
+    });
+    return t.replace(strip, '').replace(/\(\s*\)/g, '').replace(/,\s*,/g, ',').replace(/\s+([,.;:)])/g, '$1').replace(/\s{2,}/g, ' ').trim();
   }
   /* Group each heading with what follows it, so wide screens can lay the sections out as a grid. */
   function groupAbout() {
@@ -4912,11 +5033,15 @@
     $('generated').textContent = `Data built ${D.generated.slice(0, 10)}.`;
   }
   /* The page's words come from governments/<id>/content/about.yaml (manifest `about.text`); {0}, {1} … are filled from
-     the values passed in order — links and counts built from the data. A missing key shows as [key] on the page. */
+     the values passed in order — links and counts built from the data. A missing key shows nothing (never a placeholder);
+     check_dataset.py fails the build when a section the layout lists, or the calendar note, has no words. */
   const AT = (k, v = []) => {
     const t = (CFG.about && CFG.about.text || {})[k];
-    return t == null ? `[${k}]` : String(t).replace(/\{(\d+)\}/g, (m, i) => (v[+i] != null ? v[+i] : m));
+    return t == null ? '' : String(t).replace(/\{(\d+)\}/g, (m, i) => (v[+i] != null ? v[+i] : m));
   };
+  /* "The 2026 Budget was adopted Dec 24, 2025 (Resolution 79 of 2025).": government.yaml `adopted` names the one year
+     it belongs to; no other year carries it. Empty for a government with none. */
+  const adoptedSentence = () => (CFG.adopted ? `The ${yl(CFG.adopted.year)} Budget was ${esc(CFG.adopted.text)}.` : '');
   /* The government's own words for itself, from its vocabulary (kinds/*.yaml `self_reference` / `self_possessive`:
      "the city" / "the City's" for the City, "the County" / "the County's" for the County). */
   const selfWord = (k, cap) => { const w = V(k); return esc(cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); };
@@ -4951,6 +5076,9 @@
     const tidy = A ? cleanNote : scrubPages;
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
+    // Corrections to the site itself (notes/site_corrections.csv, newest first): what was wrong, then what it says now.
+    const corrections = (CFG.about?.corrections || []).map((c) => `<li><strong>${esc(longDate(c.date))}${c.page ? `, ${esc(c.page)}` : ''}.</strong> ${esc(c.what_was_wrong)} <em>Now:</em> ${esc(c.what_changed)}</li>`).join('');
+    const correctionsHTML = corrections ? `<ul>${corrections}</ul>` : '<p>No corrections yet.</p>';
     // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
     // A government whose departments carry no letter (the School District's areas) shows the plain name.
     const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
@@ -4966,7 +5094,8 @@
         yl(D.newest_year),
         projectionYears().length ? AT('sources_projection', [projectionYears().map(yl).join(' and '), selfPos(), yl(P.after_year), srcDoc(esc(projBook()), P.doc, 1), yl(D.newest_year)]) : '',
         am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : '',
-        ac ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books]),
+        ac && ac.year === D.newest_year ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books,
+        adoptedSentence()]),
       projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.map(yl).join(' and '),
         (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, yl(D.newest_year)]) : ''),
       reserve: () => (D.reserve ? AT('reserve', [resv, prime]) : ''),
@@ -4990,8 +5119,10 @@
       validation: () => AT('validation', [D.conflict_count]),
       merges: () => AT('merges', [selfRef(), merges || '<li>None recorded.</li>']),
       totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
-      income: () => AT('income', [ownFunds(), termHref('term-income')]),
+      income: () => AT('income', [ownFunds(), termHref('term-income'), resv]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
+      corrections: () => AT('corrections', [correctionsHTML]),
+      who: () => (CFG.contact_email ? AT('who', [esc(CFG.contact_email)]) : ''),
       data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
       contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),
     };
@@ -5038,7 +5169,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yr = (m) => (yrsOf(m).length ? rangeText(yrsOf(m)) : '');
     const vars = {
       newest_year: yl(D.newest_year),
-      adopted_text: CFG.adopted ? `, ${esc(CFG.adopted.text)}` : '',
+      adopted_text: CFG.adopted && CFG.adopted.year === D.newest_year ? `, ${esc(CFG.adopted.text)}` : '',
+      adopted_sentence: adoptedSentence(),
+      repository: CFG.repository,
       adopted_years: yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : '',
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
@@ -5048,6 +5181,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
   // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.
   const fundingWords = () => (CFG.terms?.funding || []).map((f) => [f.id, esc(f.title), fill(f.text, {})]);
+  // Words the pages use that are not figure words (a mill, a bureau): content/terms.yaml `words`, in the government's order.
+  const otherWords = () => (CFG.terms?.words || []).map((f) => [f.id, esc(f.title), fill(f.text, { repository: CFG.repository })]);
   function termsPage(q) {
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
@@ -5057,7 +5192,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }).join('');
     const bal = balanceWord();
     const ns = CFG.terms?.not_shown;
-    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted ? ` (${esc(CFG.adopted.text)})` : '', adopted_years: '' })}</dd>` : '';
+    const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted && CFG.adopted.year === D.newest_year ? ` (${esc(CFG.adopted.text)})` : '', adopted_sentence: adoptedSentence(), adopted_years: '' })}</dd>` : '';
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
         <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
@@ -5067,6 +5202,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${figureWords().length || notShown ? `<section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>` : ''}
+      ${otherWords().length ? `<section class="panel" id="terms-words" tabindex="-1" aria-labelledby="tov-t"><h2 class="panel-title" id="tov-t">Other words</h2>
+        <p class="hint" style="margin-top:0">Words the pages use without explaining each time.</p>
+        ${termDl(otherWords())}</section>` : ''}
       ${fundingWords().length ? `<section class="panel" id="terms-funding" tabindex="-1" aria-labelledby="tfund-t"><h2 class="panel-title" id="tfund-t">Types of funding</h2>
         <p class="hint" style="margin-top:0">${SENT('funding_note')}</p>
         ${termDl(fundingWords())}</section>` : ''}
@@ -5132,7 +5270,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const showMonth = s.month && s.month !== prev; if (s.month) prev = s.month;
       const isNext = i === nextAt;
       const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : '', isNext ? 'is-next' : ''].filter(Boolean).join(' ');
-      return `<li class="${cls}">
+      return `<li${isNext ? ' id="cal-next" tabindex="-1"' : ''} class="${cls}">
         <div class="cal-band" aria-hidden="true">${showMonth ? `<span class="cal-month">${s.month}</span>` : ''}</div>
         <div class="cal-in">
         <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${s.deadline ? `<span class="cal-deadline-tag">Deadline</span>` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
@@ -5258,7 +5396,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // same value carries both years, and the change is the rate alone.
   function taxPropNoteHTML(govs) {
     const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
-    const reval = taxRevalGovs(govs), head = '<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.';
+    const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.${mill ? ` ${esc(mill)}` : ''}`;
     if (!reval.length) return `${head} The same assessed value is used for both years: the rate applies to your current assessment, so the change shows only the rate.`;
     const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
     return `${head} This year (${now}) uses your ${now} value; next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
@@ -5275,6 +5413,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const signMoney = (n) => (Math.round(n) === 0 ? money(0) : `${n > 0 ? '+' : MINUS}${money(Math.abs(n))}`);
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
+  // A sentence from site.yaml `tax_estimate` with {now} (this year) and {year} (the reassessment year) filled in.
+  const taxFill = (s) => esc(s || '').replace(/\{now\}/g, esc(String(taxYears().now))).replace(/\{year\}/g, esc(String(BASE.site.tax_estimate?.reassessment_year || taxYears().next)));
 
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -5305,7 +5445,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${taxFindHTML()}
       <section class="panel" id="tx-in" tabindex="-1" aria-labelledby="tx-in-t"><h2 class="panel-title" id="tx-in-t">Your details</h2>
         <form class="tx-form" id="tx-form" novalidate>
-          <div class="field tx-field"><label class="field-label" for="tx-who">Taxes to include</label>
+          <p class="panel-note tx-two-intro" id="tx-two-intro"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}>${taxFill(BASE.site.tax_estimate?.two_values_intro)}</p>          <div class="field tx-field"><label class="field-label" for="tx-who">Taxes to include</label>
             <select id="tx-who">${TAX_WHO().map(([v, l]) => `<option value="${v}"${v === TX.who ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
           ${vals}${inc}
         </form>
@@ -5321,7 +5461,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
-          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the comparison leaves the reassessment out and next year's figure then shows the rate change only — which reads as a cut when your new value is in fact higher.</li>
+          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total, because the comparison would then show the rate change only, not your bill — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
@@ -5382,6 +5522,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const ni = $('tx-notincluded'); if (ni) ni.innerHTML = taxNotIncludedHTML(govs);
       const np = $('tx-note-prop'); if (np) np.innerHTML = taxPropNoteHTML(govs);
       const n2 = $('tx-note-two'); if (n2) n2.hidden = !taxRevalGovs(govs).length;
+      const n3 = $('tx-two-intro'); if (n3) n3.hidden = !taxRevalGovs(govs).length;
       form.querySelectorAll('[data-govs]').forEach((f) => { f.hidden = !f.dataset.govs.split(' ').some((g) => govs.includes(g)); });
       // A lookup button only for a year of value the chosen taxes use.
       document.querySelectorAll('.tx-find-btn').forEach((b) => { b.hidden = !!$(`tx-av-${b.dataset.year}`)?.closest('.tx-field')?.hidden; });
@@ -5413,7 +5554,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
      { col, lines: [{ g, tax, rn, rx, cn, cx, d }], govs: {g: {now, next, ok, set}}, all }. `rx` is null where next year's
      rate is not set yet (the County today); `d` is next − this year where both amounts are known. */
   function taxModel(govs) {
-    const { now, next } = taxYears(), col = taxNextCols(govs)[0], lines = [], G = {};
+    const { now, next } = taxYears(), col = taxNextCols(govs)[0], lines = [], G = {}, reval = taxRevalGovs(govs);
     for (const g of govs) {
       G[g] = { now: 0, next: 0, nowOk: true, nextOk: true, set: true, n: 0 };
       for (const tax of taxKinds(g)) {
@@ -5421,9 +5562,13 @@ ${L.columns.map((keys) => `        <div class="about-col">
         if (!rn) continue;
         const rx = taxNextRate(g, tax, col.figure);
         const cn = taxCell(rn, tax, rn.assessed_year);
-        const cx = rx ? taxCell(rx, tax, taxRow(g, tax, next)?.assessed_year ?? rn.assessed_year) : null;
+        let cx = rx ? taxCell(rx, tax, taxRow(g, tax, next)?.assessed_year ?? rn.assessed_year) : null;
+        // The same value typed for both years of a reassessed rate would compare the old rate with the new one on one
+        // value: that is the rate change alone, not the reader's bill, so no amount is shown for it.
+        const same = !!cx && tax === 'real_estate' && reval.includes(g) && cn.base != null && cx.base === cn.base;
+        if (same) cx = { amt: null, base: cx.base };
         const d = cx && cx.amt != null && cn.amt != null ? cx.amt - cn.amt : null;
-        lines.push({ g, tax, rn, rx, cn, cx, d });
+        lines.push({ g, tax, rn, rx, cn, cx, d, same });
         G[g].n += 1;
         if (cn.amt == null) G[g].nowOk = false; else G[g].now += cn.amt;
         if (!rx) G[g].set = false; else if (cx.amt == null) G[g].nextOk = false; else G[g].next += cx.amt;
@@ -5431,10 +5576,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!G[g].n) delete G[g];
     }
     const gs = Object.keys(G), withNext = gs.filter((g) => G[g].set);
+    // The total adds the taxes whose inputs are both known (property tax alone before an income is typed); `missing`
+    // are the taxes with a next-year rate still waiting for an input, and `same` means no total at all (see above).
+    const done = (L) => L.rx && L.cn.amt != null && L.cx.amt != null;
+    const counted = lines.filter(done), missing = lines.filter((L) => L.rx && !L.same && !done(L));
     const all = { now: gs.reduce((s, g) => s + G[g].now, 0), nowOk: gs.every((g) => G[g].nowOk),
       // The change covers the governments with next year's rates; the others show this year only.
-      from: withNext.reduce((s, g) => s + G[g].now, 0), to: withNext.reduce((s, g) => s + G[g].next, 0),
-      ok: withNext.length > 0 && withNext.every((g) => G[g].nowOk && G[g].nextOk), withNext, unset: gs.filter((g) => !G[g].set) };
+      from: counted.reduce((s, L) => s + L.cn.amt, 0), to: counted.reduce((s, L) => s + L.cx.amt, 0),
+      ok: counted.length > 0 && !lines.some((L) => L.same), same: lines.some((L) => L.same), counted, missing,
+      withNext, unset: gs.filter((g) => !G[g].set) };
     return { now, next, col, lines, G, gs, all };
   }
   const taxLineName = (L, M) => `${M.gs.length > 1 ? `${govShort(L.g)} ` : ''}${TAX_NAME[L.tax].toLowerCase()}`.replace(/^./, (c) => c.toUpperCase());
@@ -5448,17 +5598,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(String(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
       return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), L.cx.amt == null ? '—' : money(L.cx.amt), L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt));
     });
-    let total = '';
-    if (all.withNext.length) {
+    let total = '', samePrompt = '';
+    if (all.same) samePrompt = `<p class="tx-deck tx-same" role="status">${taxFill(BASE.site.tax_estimate?.same_value_prompt)}</p>`;
+    else if (all.withNext.length && all.counted.length) {
       const d = all.ok ? all.to - all.from : null;
       const word = d == null ? 'Total change' : d > 0.5 ? 'Total increase' : d < -0.5 ? 'Total decrease' : 'Total change';
-      const who = all.unset.length ? ` <span class="tx-sum-who">(${esc(all.withNext.map(govShort).join(' and '))} taxes)</span>` : '';
+      // What the total leaves out: governments with no rate yet, and taxes still waiting for a value to apply to.
+      const scope = [];
+      if (all.unset.length) scope.push(`${all.withNext.map(govShort).join(' and ')} taxes`);
+      if (all.ok && all.missing.length) scope.push(`${andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))])} only`);
+      const who = scope.length ? ` <span class="tx-sum-who">(${esc(scope.join(', '))})</span>` : '';
       total = row(`${word}${who}`, all.ok ? money(all.from) : '—', all.ok ? money(all.to) : '—', d == null ? '—' : taxChgHTML(d, all.from), ' tx-sum-total');
     }
     const head = `<p class="tx-sum-head"><span>${esc(String(now))} → ${esc(col.label)}</span></p>`;
     const empty = M.lines.every((L) => L.cn.amt == null) ? '<p class="tx-deck">Type in your values above to see how your taxes change.</p>' : '';
     const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${M.next} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
-    return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${unsetNote}`;
+    const missNote = !all.same && !empty && all.missing.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(all.missing.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(all.missing.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
+    return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
   }
   // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
   function taxTableHTML(M) {
@@ -5489,14 +5645,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <td class="num" data-label="${esc(hNext)}">${set && nextOk ? money(nextV) : '—'}</td>
       <td class="num" data-label="Change">${set && nowOk && nextOk ? `<span class="tx-chgv">${taxChgHTML(nextV - nowV, nowV)}</span>` : '—'}</td></tr>`;
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
-    foot.push(totRow(gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
+    const grandName = gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`;
+    // The grand total adds the taxes whose inputs are known, like the summary above it, and names what is still missing.
+    if (!all.same && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
+    else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
     const rs = BASE.site.tax_estimate?.reassessment_source;
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
-      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${esc(rateText(nx))} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
     }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);
@@ -5868,6 +6027,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
         a.textContent = CFG.text?.capital_nav || 'Capital Plan';
       }
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
+      // An entry this government has no page for stays hidden and carries no address: `hidden` alone leaves a link in the
+      // page for screen readers, crawlers and "find links" tools, and it opens "Page not found" (reader review B2).
+      if (a.closest('li').hidden) a.removeAttribute('href');
     });
     // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
     // `jump_label`, `jump_placeholder`); otherwise index.html's own words stay.
