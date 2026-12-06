@@ -18,6 +18,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [audit_lines.csv](#audit_linescsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
@@ -430,6 +431,20 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
+### audit_lines.csv
+
+The crosswalk from the audited budget-to-actual schedule's spending lines to the budget books' org codes: one row per distinct printed (heading, line) on any uses page, with the 7-digit org codes whose book Actual the audit line covers, or blank where the books print no counterpart, and the years that mapping holds for. A code is chosen by name first and then by the arithmetic: the summed book Actual of the codes against the audited figure, year by year (scripts/crosscheck_audit.py). Where the audit splits a line in a later year, a second row carries the split's codes and that year.
+
+Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lancaster-city/mapping/audit_lines.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `heading` | text | column yes, value may be empty | The department heading printed above the line on the schedule's uses page; empty where the line prints with no heading above it (e.g. Transfers out). | `Public safety` |
+| `line` | text | yes | The line's printed words exactly as the schedule prints them, typos included (Bureaur of Health), with a nested sub-heading prefixed as 'Bureau of Streets: Maintenance'. | `Bureau of Police` |
+| `org_codes` | text | column yes, value may be empty | The book org codes whose Actual the audit line covers, ';'-separated, each 7 digits; empty where the books print no counterpart. Summing the codes' book Actual is the line's test. | `1501001` |
+| `years` | text | optional column | The years this row's codes hold for: empty = every year the line is printed; one year (2024); or an inclusive range (2020-2023). Where the audit splits a line in a later year, its earlier row ends before the split and the split row carries that year. | `2020-2023` |
+| `evidence` | text | yes | The arithmetic that chose the codes: the audited figure against the codes' summed book Actual, year by year, and any book line the codes cannot reach. | `1501001 Police Bureau Exp. Audit vs book: 2023 27,834,595 vs 28,431...` |
 
 ### change_notes.csv
 

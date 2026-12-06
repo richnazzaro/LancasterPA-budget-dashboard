@@ -1,0 +1,40 @@
+year,level,heading,line,org_codes,audited,book,diff,book_doc,book_page
+2024,line,Executive department,Office of the Mayor,1101000,363643,363643,0,2026-Adopted-Budget-2026.pdf,50
+2024,line,Executive department,Office of Neighborhood Engagement: Neighborhood Engagement,1300000,287670,287677,-7,2026-Adopted-Budget-2026.pdf,62
+2024,line,Executive department,Office of Neighborhood Engagement: Tourism and Promotions,1301000,355940,355940,0,2026-Adopted-Budget-2026.pdf,65
+2024,line,Executive department,Office of Neighborhood Engagement: Civic Engagement,1302000,184884,184884,0,2026-Adopted-Budget-2026.pdf,68
+2024,line,Executive department,Office of the City Solicitor,1102000,471297,471297,0,2026-Adopted-Budget-2026.pdf,52
+2024,line,Legislative department,Office of the City Council,1201000,62341,62341,0,2026-Adopted-Budget-2026.pdf,55
+2024,line,Legislative department,Office of the City Clerk,1202000,80390,80390,0,2026-Adopted-Budget-2026.pdf,57
+2024,line,,Office of the City Treasurer/Controller,1403000,17000,17000,0,2026-Adopted-Budget-2026.pdf,60
+2024,line,Administrative services,Office of the Director,1400000,564472,564472,0,2026-Adopted-Budget-2026.pdf,71
+2024,line,Administrative services,Bureau of Accounting,1401000,563635,569913,-6278,2026-Adopted-Budget-2026.pdf,74
+2024,line,Administrative services,Bureau of Procurement and Collections,1402000,150134,150480,-346,2026-Adopted-Budget-2026.pdf,77
+2024,line,Administrative services,Bureau of Human Resources,1405000,893760,893760,0,2026-Adopted-Budget-2026.pdf,84
+2024,line,Administrative services,Bureau of Information Services,1404000,1402312,1402312,0,2026-Adopted-Budget-2026.pdf,81
+2024,line,Administrative services,Community Involvement,1406000,696617,696617,0,2026-Adopted-Budget-2026.pdf,86
+2024,line,Administrative services,Insurance,1407000,912949,912949,0,2026-Adopted-Budget-2026.pdf,88
+2024,line,Administrative services,Fringe benefits,1408000,3743575,3743575,0,2026-Adopted-Budget-2026.pdf,89
+2024,line,Public safety,Bureau of Police,1501001,27928718,28410167,-481449,2026-Adopted-Budget-2026.pdf,91
+2024,line,Public safety,Bureau of Fire,1502001,12973903,13328158,-354255,2026-Adopted-Budget-2026.pdf,103
+2024,line,Community planning and economic development,Office of the Director,1601000,1515781,1515781,0,2026-Adopted-Budget-2026.pdf,111
+2024,line,Community planning and economic development,Building Code Administration,1603000,658274,658274,0,2026-Adopted-Budget-2026.pdf,118
+2024,line,Community planning and economic development,Property Maintenance,1604000,1171571,1171570,1,2026-Adopted-Budget-2026.pdf,122
+2024,line,Community planning and economic development,Bureau of Planning,1602000;1606000,497576,497576,0,2026-Adopted-Budget-2026.pdf,115
+2024,line,Community planning and economic development,Bureau of Health,1605000;1607000,830470,830471,-1,2026-Adopted-Budget-2026.pdf,126
+2024,line,Public works,Office of the Director,1810000,1701622,1701622,0,2026-Adopted-Budget-2026.pdf,131
+2024,line,Public works,Bureau of Engineering,1820000,606519,606519,0,2026-Adopted-Budget-2026.pdf,135
+2024,line,Public works,Bureau of Streets: Administration,1841000,140164,140164,0,2026-Adopted-Budget-2026.pdf,137
+2024,line,Public works,Bureau of Streets: Maintenance,1843000,596322,596322,0,2026-Adopted-Budget-2026.pdf,139
+2024,line,Public works,Bureau of Streets: Traffic,1830000,984421,984421,0,2026-Adopted-Budget-2026.pdf,142
+2024,line,Public works,Bureau of Streets: Motor Vehicles,1850000,405144,405144,0,2026-Adopted-Budget-2026.pdf,145
+2024,line,Public works,Bureau of Parks: Administration,1860000,271598,271598,0,2026-Adopted-Budget-2026.pdf,148
+2024,line,Public works,Bureau of Parks: Buildings,1861000,1629180,1429537,199643,2026-Adopted-Budget-2026.pdf,150
+2024,line,Public works,Bureau of Parks: Parks,1862000,999890,983637,16253,2026-Adopted-Budget-2026.pdf,153
+2024,line,,Transfers out,1409000,7454748,6612123,842625,2026-Adopted-Budget-2026.pdf,90
+2024,fund,General Fund,sources (Original),,71177093,71177043,50,City-of-Lancaster-Adopted-2025-Budget.pdf,37
+2024,fund,General Fund,sources (Final),,71177093,71177043,50,City-of-Lancaster-Adopted-2025-Budget.pdf,37
+2024,fund,General Fund,uses (Original),,73473060,71619131,1853929,City-of-Lancaster-Adopted-2025-Budget.pdf,37
+2024,fund,General Fund,uses (Final),,73473060,71619131,1853929,City-of-Lancaster-Adopted-2025-Budget.pdf,37
+2024,fund,General Fund,sources (Actual),,71854844,71839882,14962,2026-Adopted-Budget-2026.pdf,39
+2024,fund,General Fund,uses (Actual),,71116520,70900334,216186,2026-Adopted-Budget-2026.pdf,39

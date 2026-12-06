@@ -1,0 +1,39 @@
+year,level,heading,line,org_codes,audited,book,diff,book_doc,book_page
+2021,line,Executive department,Office of the Mayor,1101000,273220,273221,-1,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,53
+2021,line,Executive department,Office of Neighborhood Engagement,1103000;1104000,558770,558769,1,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,61
+2021,line,Executive department,Office of the City Solicitor,1102000,282051,282050,1,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,55
+2021,line,Legislative department,Office of the City Council,1201000,64103,64113,-10,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,64
+2021,line,Legislative department,Office of the City Clerk,1202000,76459,76459,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,66
+2021,line,,Office of the City Treasurer/Controller,1403000,17349,17349,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,68
+2021,line,Administrative services,Bureau of Accounting,1400000;1401000,963036,905521,57515,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,73
+2021,line,Administrative services,Bureau of Procurement and Collections,1402000,112002,112002,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,76
+2021,line,Administrative services,Bureau of Human Resources,1405000,494535,494535,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,83
+2021,line,Administrative services,Bureau of Information Services,1404000,824602,824602,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,81
+2021,line,Administrative services,Community Involvement,1406000,681583,681583,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,86
+2021,line,Administrative services,Insurance,1407000,592777,592777,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,87
+2021,line,Administrative services,Fringe benefits,1408000,3453559,3453559,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,88
+2021,line,Public safety,Bureau of Police,1501001,26873576,27471166,-597590,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,90
+2021,line,Public safety,Bureau of Fire,1502001,12917728,13357440,-439712,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,115
+2021,line,Community planning and economic development,Office of the Director,1601000,1538717,1538717,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,129
+2021,line,Community planning and economic development,Building Code Administration,1603000,490985,490985,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,136
+2021,line,Community planning and economic development,Property Maintenance,1604000;1605000,1213044,1213044,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,140
+2021,line,Community planning and economic development,Bureau of Planning,1602000;1606000,491674,491674,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,133
+2021,line,Community planning and economic development,Bureaur of Health,1607000,199017,199017,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,150
+2021,line,Public works,Office of the Director,1810000,1915841,1915841,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,154
+2021,line,Public works,Bureau of Engineering,1820000,761625,761625,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,158
+2021,line,Public works,Bureau of Streets: Administration,1841000,237019,237019,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,160
+2021,line,Public works,Bureau of Streets: Maintenance,1843000,406061,406061,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,162
+2021,line,Public works,Bureau of Streets: Traffic,1830000,994798,994798,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,165
+2021,line,Public works,Bureau of Streets: Motor Vehicles,1850000,312687,312687,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,168
+2021,line,Public works,Bureau of Parks: Administration,1860000,159755,159755,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,172
+2021,line,Public works,Bureau of Parks: Buildings,1861000,1456951,1273525,183426,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,173
+2021,line,Public works,Bureau of Parks: Parks,1862000,806175,800459,5716,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,176
+2021,line,Public works,Bureau of Parks: Trees,1863000,178610,178610,0,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,180
+2021,line,Public works,Bureau of Parks: Central Market building,1864000,116725,112878,3847,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,181
+2021,line,,Transfers out,1409000,4838748,3801812,1036936,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,89
+2021,fund,General Fund,sources (Original),,59575685,59575685,0,2022-City-of-Lancaster-Adopted-Budget-122121.pdf,39
+2021,fund,General Fund,sources (Final),,59575685,59575685,0,2022-City-of-Lancaster-Adopted-Budget-122121.pdf,39
+2021,fund,General Fund,uses (Original),,64561058,64561057,1,2022-City-of-Lancaster-Adopted-Budget-122121.pdf,39
+2021,fund,General Fund,uses (Final),,64561058,64561057,1,2022-City-of-Lancaster-Adopted-Budget-122121.pdf,39
+2021,fund,General Fund,sources (Actual),,65671565,65669447,2118,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
+2021,fund,General Fund,uses (Actual),,64303782,64053653,250129,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
