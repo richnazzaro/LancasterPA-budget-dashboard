@@ -495,7 +495,7 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
   #view .controls { order: -4; top: 0; margin-bottom: 16px; padding: 10px 12px 10px; }
   #view .page-head { order: -3; }
   #view .phone-toc { order: -2; }
-  #view .sec-changes, #view .sec-changes-link, #view .overview { order: -1; }
+  #view .sec-changes, #view #sec-changes, #view .sec-changes-link, #view .overview { order: -1; }
   /* The verdict blocks lead: What it costs you, then What changed beside Totals by Year, then the money in/out
      block -- the order the markup is written in, lifted above the page's other sections. */
   #view .mv-panel { order: -1; }
