@@ -6,9 +6,10 @@ line-item-columns layout family). One row per org code the books print, keyed by
 
     org_code          the code the books print (first part of account_code)
     fund              the fund the code is budgeted under
-    department, unit  the unit the org code belongs to, filled only when the code's four-digit prefix maps to a single
-                      unit among the rows of the hand file (and, for a prefix with no hand row, the drafter's last full
-                      proposal); an ambiguous prefix is left blank and named under "which unit?"
+    department, unit  blank: no document prints the unit an org code belongs to (the books print a department and a
+                      bureau name, which are the organisation's wording, not the person's grouping), so the drafter
+                      names none; for a row it adds, the person fills them, and the `hints` lines say which codes need it
+                      and what the books print. The proposal never reads the hand file or the drafter's own earlier output
     printed_department
                       the department the books print for the code, by year: `<department> (<years>)`; where two books
                       print one year, the newest book's wording wins (the newest is the one with the later budget year)
@@ -121,38 +122,23 @@ def _by_year(per: dict[int, tuple], index: int) -> str:
     return "; ".join(f"{name} ({_ranges(ys)})" for name, ys in ordered)
 
 
-def _prefix_units(gov) -> dict[str, set[tuple]]:
-    """The (department, unit) each org-code prefix maps to, from the hand file's rows; a prefix the hand file does not
-    carry falls back to the drafter's last full proposal (also under data/processed), so re-drafting a deleted hand
-    row still knows its unit."""
-    hand = _rows(gov.path(CLAIMS))
-    proposal = _rows(gov.processed / "derived" / Path(CLAIMS).name)
-    out: dict[str, set[tuple]] = defaultdict(set)
-    for source in (hand, proposal):
-        local: dict[str, set[tuple]] = defaultdict(set)
-        for r in source:
-            unit = (r.get("unit") or "").strip()
-            org = (r.get("org_code") or "").strip()
-            if unit and org:
-                local[org[:PREFIX]].add(((r.get("department") or "").strip(), unit))
-        for prefix, units in local.items():
-            if prefix not in out:                 # the hand file wins for any prefix it carries
-                out[prefix] = units
-    return out
-
-
-def _which_unit(printed: dict[tuple, dict[int, tuple]], units: dict[str, set[tuple]]) -> list[str]:
-    """The org-code prefixes whose unit cannot be decided, as `org code <prefix>xxx: which unit? (… )` lines."""
+def hints(gov) -> list[str]:
+    """Advice for the person, printed by derive.py after the to-do list (never by --check, never part of the proposal):
+    the org-code prefixes with a code the hand file does not map to a unit yet, as `org code <prefix>xxx: which unit? (…)`
+    lines naming what the books print."""
+    printed = _per_year(_books(gov))
+    mapped = {(r.get("org_code") or "").strip(): (r.get("unit") or "").strip()
+              for r in _rows(gov.path(CLAIMS))}
     codes: dict[str, list[tuple]] = defaultdict(list)
-    for (org, _fund) in printed:
-        codes[org[:PREFIX]].append((org, _fund))
+    for (org, fund) in printed:
+        codes[org[:PREFIX]].append((org, fund))
     lines = []
     for prefix in sorted(codes):
-        mapped = units.get(prefix, set())
-        if len(mapped) == 1:
+        open_codes = [(org, fund) for org, fund in sorted(codes[prefix]) if not mapped.get(org)]
+        if not open_codes:
             continue
         shown = []
-        for org, fund in sorted(codes[prefix]):
+        for org, fund in open_codes:
             per = printed[(org, fund)]
             name = _by_year(per, 1) or _by_year(per, 0)
             shown.append(f"{org} print{'s' if len(per) == 1 else ''} {name!r}")
@@ -161,17 +147,11 @@ def _which_unit(printed: dict[tuple, dict[int, tuple]], units: dict[str, set[tup
 
 
 def generate(gov) -> list[dict]:
-    printed = _per_year(_books(gov))
-    units = _prefix_units(gov)
-    for line in _which_unit(printed, units):
-        print(line)
     rows = []
-    for (org, fund), per in sorted(printed.items()):
-        mapped = units.get(org[:PREFIX], set())
-        one = next(iter(mapped)) if len(mapped) == 1 else ("", "")
+    for (org, fund), per in sorted(_per_year(_books(gov)).items()):
         rows.append({
             "org_code": org, "fund": fund,
-            "department": one[0], "unit": one[1],
+            "department": "", "unit": "",
             "printed_department": _by_year(per, 0), "printed_names": _by_year(per, 1),
             "notes": "",
         })
