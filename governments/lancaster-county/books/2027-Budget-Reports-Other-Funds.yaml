@@ -3,7 +3,7 @@
 # checks it against the PDF and sets status: reviewed.
 source_doc: 2027-Budget-Reports-Other-Funds.pdf
 layout_family: variance_rows
-status: draft
+status: reviewed
 folder: Reports
 title: "2027 Budget Reports: Other Funds (Revenue and Expense Summaries)"
 url: https://co.lancasterpa.gov/DocumentCenter/View/23092/2027-Budget-Reports--Other-Funds

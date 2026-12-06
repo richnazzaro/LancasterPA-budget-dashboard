@@ -3,7 +3,7 @@
 # checks it against the PDF and sets status: reviewed.
 source_doc: 2027-Budget-Reports-General-Fund.pdf
 layout_family: variance_rows
-status: draft
+status: reviewed
 folder: Reports
 title: "2027 Budget Reports: General Fund (Revenue and Expense Summaries)"
 budget_year: 2027

@@ -4,7 +4,7 @@
 # never becomes the canonical budget_long tables, and parse_book refuses a family-scope reader.
 source_doc: 2027-31-Adopted-Capital-Budget.pdf
 layout_family: capital_matrix
-status: draft
+status: reviewed
 book_year: 2027
 years: [2027, 2028, 2029, 2030, 2031]
 edition: "Adopted by Council September 30, 2026 (printed on the cover)."
