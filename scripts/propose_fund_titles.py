@@ -97,6 +97,12 @@ def propose(cfg: dict, gov) -> tuple[list[tuple[str, str, str]], list[str]]:
     path = gov.source_path(cfg["source_doc"])
     if not path.exists():
         return [], [f"{cfg['source_doc']}: no PDF at {govconfig.rel(path)}"]
+    return propose_pdf(path, gov)
+
+
+def propose_pdf(path: Path, gov) -> tuple[list[tuple[str, str, str]], list[str]]:
+    """(YAML lines, notes) for the reports in one PDF, with or without a book YAML (`detect` drafts `fund_titles`
+    from it for a new PDF): [(title, fund name, the figures behind the match)]."""
     books = _detailed_books(gov)
     names = _fund_names(gov)
     lines, notes = [], []
