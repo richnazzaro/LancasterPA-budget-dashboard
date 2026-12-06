@@ -5475,8 +5475,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <thead><tr><th scope="col">Fund</th>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}<th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
           <tbody>${P.funds.map(fundRow).join('')}</tbody></table></div>
       </section>
-      ${P.previous ? `<section class="panel" id="sec-cap-funding" tabindex="-1" aria-labelledby="cap-funding-t">
-        <h2 class="panel-title" id="cap-funding-t">Funded, unfunded, and unknown</h2>
+      ${P.previous ? `<section class="panel" id="sec-cap-funded" tabindex="-1" aria-labelledby="cap-funded-t">
+        <h2 class="panel-title" id="cap-funded-t">Funded</h2>
         <div class="panel-note">${T.capital_funding_states || ''}</div>
         ${(() => {
           const prev = P.previous, py = prev.plan.years, pyLabel = `${yl(py[0])}–${yl(py[py.length - 1])}`;
@@ -5489,14 +5489,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
           const changed = (p) => p.total !== p.previous.total;
           const thenCell = (p, v) => capSrc(prev, money(v), { d: 0, p: p.previous.page });
           const nowCell = (p) => capSrc(P, money(p.total), p.print);
-          return `<h3 class="cap-h3">Funded: ${full.length} projects — as the ${pyLabel} plan funded them</h3>
+          return `<p class="cap-fact">${full.length} projects — as the ${pyLabel} plan funded them</p>
           <p class="panel-note">These projects appear in both plans and the ${pyLabel} plan had a source for all of them, ${money(sum(full, (p) => p.previous.funded))} then. The numbers here are this plan's; where the two differ, the change is shown.</p>
           <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects funded in the ${pyLabel} plan">
             <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then, ${pyLabel}</th><th scope="col" class="num">This plan</th></tr></thead>
             <tbody>${full.map((p, m) => proj(p, `f${m}`, `<td>${esc(p.fund)}</td><td class="num">${thenCell(p, p.previous.funded)}</td><td class="num">${nowCell(p)}</td>`, 4)).join('')}</tbody>
           </table></div>
 
-          <h3 class="cap-h3">Unfunded: ${unf.length} projects — as the ${pyLabel} plan left them</h3>
+          </section>
+        <section class="panel" id="sec-cap-unfunded" tabindex="-1" aria-labelledby="cap-unfunded-t">
+        <h2 class="panel-title" id="cap-unfunded-t">Unfunded</h2>
+        <p class="cap-fact">${unf.length} projects — as the ${pyLabel} plan left them</p>
           <p class="panel-note">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects with no funding source in the ${pyLabel} plan">
             <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then</th><th scope="col" class="num">No source then</th><th scope="col" class="num">This plan</th></tr></thead>
@@ -5504,7 +5507,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
           </table></div>
           <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
 
-          <h3 class="cap-h3">Unknown funding: ${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</h3>
+          </section>
+        <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
+        <h2 class="panel-title" id="cap-unknown-t">Unknown funding</h2>
+        <p class="cap-fact">${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</p>
           <div class="panel-note">${T.capital_unknown || ''}</div>
           <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects first listed in this plan, with no funding printed">
             <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th></tr></thead>
