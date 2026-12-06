@@ -1,0 +1,2 @@
+date,page,what_was_wrong,what_changed
+2026-12-06,About,"Some notes under Known problems in the source books read as broken sentences, with stray brackets and missing words, because the page references in them had been cut out badly.","Page references are removed whole, and the notes read as complete sentences."

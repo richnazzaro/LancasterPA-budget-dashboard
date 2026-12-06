@@ -30,15 +30,15 @@ layout:
   columns:
     - [sources]
     - [actuals, context]
-  after: [departments, elected, funds, balance, balance_table, validation, merges, totals, income, known, data, contact]
+  after: [departments, elected, funds, balance, balance_table, validation, merges, totals, income, known, corrections, data, who, contact]
 
 text:
   sources: |
     <h2 class="about-h">Sources</h2>
     <p>The County of Lancaster, Pennsylvania. Every Budget figure comes from {0} published budget books. Each book reports two or three years side by side; this site shows <strong>one Budget figure per year</strong>, from the newest book that prints that year, and labels it simply "Budget."</p>
     <ul>
-      <li><strong>{3}: Budget</strong>{6}.</li>
-      <li><strong>{7}: Budget</strong>, as the next year's book prints them. The books do not say whether these are the original or an amended budget, so the site calls them Budget.</li>
+      <li><strong>{3}: Proposed</strong>, the proposed budget, which has not been adopted. It is read from the proposal's summary reports, which print department totals only.</li>
+      <li><strong>{7}: Budget</strong>, as the next year's book prints them. The books do not say whether these are the original or an amended budget, so the site calls them Budget. {9}</li>
     </ul>
     <p>Books in use:</p><ul>{8}</ul>
     <p>Years appear as soon as the books that report them have been processed.</p>
@@ -97,16 +97,26 @@ text:
 
   income: |
     <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
-    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from savings and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
+    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from the {2} and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
 
   known: |
     <h2 class="about-h">Known problems in the source books</h2>
     <p>These come from errors or differences in {0} documents, not the extraction. A person reviewed each one.</p>
     <details class="values" id="about-issues" tabindex="-1"><summary>Show all {1} notes</summary><ul>{2}</ul></details>
 
+  corrections: |
+    <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>Mistakes in this site itself that could have misled a reader, newest first. Errors in the source documents are under Known problems above.</p>
+    {0}
+
   data: |
     <h2 class="about-h">Get the data</h2>
     <p><a href="{0}budget.json">budget.json</a> (every figure shown here, including the Actual figures), <a href="{0}changes.json">changes.json</a> (what changed in {2}), <a href="{0}conflicts.json">conflicts.json</a> and <a href="{0}fund_balance_gaap.json">fund_balance_gaap.json</a> (audited year-end balances). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+
+  who: |
+    <h2 class="about-h" id="about-who">Who runs this site</h2>
+    <p>This site is run by Rich Nazzaro, a Lancaster City resident, as an independent, unpaid project. It is not affiliated with or funded by the City of Lancaster, Lancaster County or the School District of Lancaster.</p>
+    <p>The figures are read by scripts from the governments' own published budget documents and checked against the totals those documents print. Every figure links to the page it comes from. Corrections go to <a href="mailto:{0}">{0}</a> and are listed on this page.</p>
 
   contact: |
     <h2 class="about-h">Contact</h2>

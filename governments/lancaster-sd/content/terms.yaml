@@ -1,13 +1,13 @@
 # What the Funds and terms page says about this government's figures and its main fund's balance.
 # Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
-# website at display time: {{newest_year}}, {{adopted_text}}, {{actuals_years}}, {{adopted_years}}, {{fund}},
-# {{open}} (a link to the fund's page).
+# website at display time: {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}},
+# {{fund}}, {{open}} (a link to the fund's page), {{repository}} (the project's GitHub address, from site.yaml).
 
 balance: >-
   The General Fund's balance carried from one June 30 to the next: what the district has set aside, less what it has
-  committed or owes. It is the General Fund's own savings, so it is tax-funded in the same way, and a balance below
-  zero is a deficit carried into the year. Each form estimates the balance at the start and at the end of its school
-  year. {{open}}
+  committed or owes. Because it belongs to the General Fund, it is paid for by taxes in the same way, and a balance
+  below zero is a deficit carried into the year. Each form estimates the balance at the start and at the end of its
+  school year. {{open}}
 
 figures:
   - id: budget
@@ -21,11 +21,24 @@ figures:
       Money coming in from outside the district: its local, state and federal revenue — taxes, state and federal
       payments, tuition and interest. The form also lists, beside its revenues, **money the district borrows**
       (extended-term financing and leases) and **money moved between its own funds**; the site leaves both out of
-      income. Each kept-out line is listed, with the form's own explanation, in
-      `governments/lancaster-sd/mapping/income_rules.csv`.
+      income; each kept-out line is listed, with the form's own explanation, in
+      <a href="{{repository}}/blob/main/governments/lancaster-sd/mapping/income_rules.csv" target="_blank" rel="noopener">the list of kept-out lines</a>.
   - id: calculated
     text: >-
       This site's own sum of the figures it covers, shown where the district prints no total for exactly what you are
       looking at (for example an income total that leaves out borrowing and transfers, or an area regrouped from the
       form's functions). A total it does print is shown as printed, with a link to its page. Details are under
       {{totals_link}} in About the data.
+
+# Words the pages use without explaining each time: their own panel, Other words, after the figure words (`term-<id>`).
+words:
+  - id: mill
+    title: Mill
+    text: >-
+      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value, so a
+      property assessed at $100,000 pays $100 at 1 mill.
+  - id: function
+    title: Function
+    text: >-
+      A kind of spending the state budget form lists by number, such as 1100 Regular Programs or 1200 Special Programs.
+      Each line item belongs to one function, and the site groups functions into areas.
