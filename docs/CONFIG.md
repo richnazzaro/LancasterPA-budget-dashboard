@@ -132,6 +132,10 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
+| `display.audited` | group of fields | no | The words the audited section uses: its two labels (the auditor's opinion covers the basic statements, not the budgetary schedule) and the note shown under it. |  |
+| `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
+| `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
+| `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -139,6 +143,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.reserve` | one of: `auto`, `on`, `off` | yes | The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off. | `auto` |
 | `features.staffing` | one of: `auto`, `on`, `off` | yes | Staff sections: budgeted positions from the books' staffing schedules. auto, on or off. | `auto` |
 | `features.actuals` | one of: `auto`, `on`, `off` | yes | Audited actual figures from annual financial reports, shown beside the budget. auto, on or off. | `off` |
+| `features.audited` | one of: `auto`, `on`, `off` | yes | Figures from the annual audit report beside the budget books' Actual, and the audited fund balance. auto, on or off. | `auto` |
 | `features.projections` | one of: `auto`, `on`, `off` | yes | Projection years after the newest budget, from a projections book. auto, on or off. | `auto` |
 | `features.tax_limit` | one of: `auto`, `on`, `off` | yes | A legal tax-revenue limit test (content/rules/tax_limit.yaml). auto, on or off. | `auto` |
 | `features.tax_estimate` | one of: `auto`, `on`, `off` | yes | This government's rates on the property-tax estimate page. auto, on or off. | `auto` |
