@@ -13,6 +13,13 @@ Module protocol: a drafter is scripts/derive_<name>.py exposing
     applies(gov)      True when the drafter covers this government; decided from config or data, never an id
     generate(gov)     list of dicts keyed by COLUMNS; a cell it cannot fill is ""
     OPTIONAL          (optional) columns a person may leave blank: a blank cell there is not listed under "fill manually"
+    hand_only(row)    (optional) True for a hand row the drafter never produces by design (a person's own row, outside what
+                      the documents prove); such a row is not listed under "not produced"
+    agrees(col, hand, draft)
+                      (optional) True when a non-blank hand cell and the drafted cell say the same thing in the hand file's
+                      own wording (a person's note added after the drafted text); such a pair is not listed under "differs"
+    hints(gov)        (optional) lines of advice printed after the to-do list; never printed by --check, and never part of
+                      the proposal
 A drafter reads only data/processed/** and config (never a PDF), so CI can run it. Several drafters may claim the same
 file for different governments; at most one may apply to a given government (an error otherwise).
 
@@ -27,7 +34,10 @@ Every run (except --check) writes <processed_dir>/derived/<name>.csv (rows sorte
   filled           blank hand cells --write filled from the documents
   differs          a hand cell that is not blank and not what the documents say: keep or update (never changed)
   not produced     hand rows whose key the drafter no longer produces
-Hand rows of a government the drafter does not apply to are not listed. --check regenerates in memory and exits 1 when
+Hand rows of a government the drafter does not apply to are not listed. A drafter's proposal depends on data/processed and
+config only, never on the hand file it fills (so an ordinary hand edit cannot make --check fail), and drafters restore
+rows and cells by key, in key order, not in the order the hand file had. --write keeps the hand file's line terminator and
+every untouched row's bytes: it appends rows at the end and rewrites only the rows it fills. --check regenerates in memory and exits 1 when
 a committed derived/ file is stale or missing for a government a drafter applies to; a hand-vs-draft difference never
 fails it. Needs PyYAML (requirements-build.txt).
 """
@@ -89,9 +99,9 @@ def draft(mod, gov) -> list[dict]:
     return rows
 
 
-def render(columns, rows) -> str:
+def render(columns, rows, eol: str = "\n") -> str:
     buf = io.StringIO(newline="")
-    w = csv.DictWriter(buf, fieldnames=list(columns), lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=list(columns), lineterminator=eol)
     w.writeheader()
     w.writerows(rows)
     return buf.getvalue()
@@ -122,6 +132,8 @@ def plan(mod, gov, rows: list[dict], hand: list[dict]) -> dict:
     draft_by = {key_of(mod, r): r for r in rows}
     p = {"added": [], "fill": [], "filled": [], "differs": [], "gone": [], "file": file}
     optional = set(getattr(mod, "OPTIONAL", ()))
+    hand_only = getattr(mod, "hand_only", lambda row: False)
+    agrees = getattr(mod, "agrees", lambda col, hand, draft: False)
     for k, d in draft_by.items():
         h = hand_by.get(k)
         if h is None:
@@ -134,9 +146,9 @@ def plan(mod, gov, rows: list[dict], hand: list[dict]) -> dict:
             hv, dv = h[c].strip(), d[c].strip()
             if not hv and dv:
                 p["filled"].append((k, c))
-            elif hv and dv and hv != dv:
+            elif hv and dv and hv != dv and not agrees(c, hv, dv):
                 p["differs"].append((k, c, h[c], d[c]))
-    p["gone"] = [k for k in hand_by if k not in draft_by]
+    p["gone"] = [k for k, h in hand_by.items() if k not in draft_by and not hand_only(h)]
     return p
 
 
@@ -157,8 +169,33 @@ def todo_text(name: str, gov, p: dict, written: bool) -> str:
     return "\n".join(out) + "\n"
 
 
+def records(text: str) -> list[tuple[int, int, list[str]]]:
+    """The CSV records of `text` (read with newline=""), each as (start, end, cells): the character span of its raw
+    bytes, line terminator included. A blank line is skipped, as csv.DictReader skips it."""
+    f = io.StringIO(text, newline="")
+    reader = csv.reader(f)
+    out = []
+    start = 0
+    while True:
+        try:
+            cells = next(reader)
+        except StopIteration:
+            return out
+        end = f.tell()
+        if cells:
+            out.append((start, end, cells))
+        start = end
+
+
+def terminator(text: str) -> str:
+    """The line terminator the file uses (its first one), LF when it has none."""
+    i = text.find("\n")
+    return "\r\n" if i > 0 and text[i - 1] == "\r" else "\n"
+
+
 def write_hand(mod, gov, rows: list[dict], hand: list[dict], p: dict) -> None:
-    """Append the missing rows and fill blank cells; a non-blank hand cell is never touched."""
+    """Append the missing rows and fill blank cells; a non-blank hand cell is never touched. The file keeps its line
+    terminator and its untouched rows' bytes: only a row that gets a filled cell is re-rendered, in place."""
     path = gov.path(mod.CLAIMS)
     by = {key_of(mod, r): r for r in rows}
     new = [by[k] for k in p["added"]]
@@ -166,20 +203,32 @@ def write_hand(mod, gov, rows: list[dict], hand: list[dict], p: dict) -> None:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(render(mod.COLUMNS, new), encoding="utf-8", newline="")
-    elif fills:
-        for r in hand:
-            k = key_of(mod, r)
-            for c in mod.COLUMNS:
-                if (k, c) in fills:
-                    r[c] = by[k][c]
-        path.write_text(render(mod.COLUMNS, hand + new), encoding="utf-8", newline="")
-    elif new:
-        text = path.read_text(encoding="utf-8")
-        tail = "" if text.endswith("\n") or not text else "\n"
-        body = render(mod.COLUMNS, new).split("\n", 1)[1]              # the rows without a second header
-        path.write_text(text + tail + body, encoding="utf-8", newline="")
-    else:
         return
+    if not fills and not new:
+        return
+    with path.open(encoding="utf-8", newline="") as f:           # the raw text: a BOM and every terminator kept
+        text = f.read()
+    eol = terminator(text)
+    recs = records(text)[1:]                                      # without the header
+    if len(recs) != len(hand):
+        raise ConfigError(f"{rel(path)}: read {len(recs)} records but {len(hand)} rows")
+    out, at = [], 0
+    for (start, end, _cells), r in zip(recs, hand):
+        k = key_of(mod, r)
+        if not any((k, c) in fills for c in mod.COLUMNS):
+            continue
+        filled = {c: (by[k][c] if (k, c) in fills else r[c]) for c in mod.COLUMNS}
+        raw = text[start:end]
+        tail = raw[len(raw.rstrip("\r\n")):]
+        out += [text[at:start], render(mod.COLUMNS, [filled], eol).split(eol, 1)[1].removesuffix(eol) + tail]
+        at = end
+    out.append(text[at:])
+    body = "".join(out)
+    if new:
+        if body and not body.endswith(("\n", "\r")):
+            body += eol
+        body += render(mod.COLUMNS, new, eol).split(eol, 1)[1]    # the rows without a second header
+    path.write_text(body, encoding="utf-8", newline="")
     back = read_hand(path, mod)
     if len(back) != len(hand) + len(new):
         raise ConfigError(f"{rel(path)}: expected {len(hand) + len(new)} rows after writing, read back {len(back)}")
@@ -219,6 +268,8 @@ def run(args) -> int:
             derived_path(gov, name, "todo.txt").write_text(todo, encoding="utf-8", newline="")
             print(f"{gov.id}: {name}: wrote {rel(out)} ({len(rows)} rows)")
             print(todo, end="")
+            for line in getattr(mod, "hints", lambda g: [])(gov):
+                print(line)
     if stale:
         print("\n".join(stale))
         print(f"derive --check: {len(stale)} derived file(s) stale")

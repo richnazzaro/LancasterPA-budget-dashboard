@@ -1,6 +1,8 @@
 """Drafter for mapping/units.csv of a government whose budget books print line-item columns (scripts/derive.py protocol).
 
-Source: `mapping/org_structure.csv`, the hand file that maps each budget org code to a unit. Every (department, unit)
+Source: `mapping/org_structure.csv`, the hand file that maps each budget org code to a unit. It is a different file from
+the one this drafter claims, so it is an input like config: this drafter reads mapping/org_structure.csv; after editing
+it, run derive.py (budget.py --all does), or --check reports units.csv's derived file as stale. Every (department, unit)
 that file names is a unit the budget prints; if `mapping/units.csv` lacks it, this drafter adds the row.
 
     department, unit  the unit the org codes belong to, from org_structure.csv; and one department row (unit blank,
@@ -10,7 +12,8 @@ that file names is a unit the budget prints; if `mapping/units.csv` lacks it, th
                       which descriptions it shows and its old link slugs are a person's choice (listed by name)
     notes             blank: the evidence a person writes
 
-Reads data/processed and config only.
+The proposal never reads mapping/units.csv (the file it claims) or any derived/ file, so a hand edit to units.csv cannot
+make --check fail. Reads data/processed, config and mapping/org_structure.csv.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ KEY = ("department", "unit")
 COLUMNS = ["department", "unit", "kind", "division", "chart_page", "descriptions", "aliases", "notes"]
 OPTIONAL = ("aliases", "notes")               # old link slugs and the evidence are a person's to leave blank
 FAMILY = "lineitem_columns"                   # the layout family whose output carries org-coded line items
-ORG = "mapping/org_structure.csv"             # the org-code map that names the units this file groups
+ORG = "mapping/org_structure.csv"             # the org-code map that names the units this file groups (not claimed here)
 
 
 def applies(gov) -> bool:
@@ -39,17 +42,14 @@ def _rows(path: Path) -> list[dict]:
 
 
 def _named_units(gov) -> list[tuple]:
-    """Every (department, unit) the org-code map names, in first-seen order; the drafter's last full proposal fills
-    in any pair the hand file no longer carries, so re-drafting a deleted hand row still knows what to add."""
+    """Every (department, unit) the org-code map names, in first-seen order."""
     pairs: dict[tuple, None] = {}
-    for source in (_rows(gov.path(ORG)),
-                   _rows(gov.processed / "derived" / Path(ORG).name)):
-        for r in source:
-            pair = ((r.get("department") or "").strip(), (r.get("unit") or "").strip())
-            if pair[0]:
-                pairs.setdefault((pair[0], ""), None)        # the department's own row
-            if pair[0] and pair[1]:
-                pairs.setdefault(pair, None)
+    for r in _rows(gov.path(ORG)):
+        pair = ((r.get("department") or "").strip(), (r.get("unit") or "").strip())
+        if pair[0]:
+            pairs.setdefault((pair[0], ""), None)            # the department's own row
+        if pair[0] and pair[1]:
+            pairs.setdefault(pair, None)
     return list(pairs)
 
 

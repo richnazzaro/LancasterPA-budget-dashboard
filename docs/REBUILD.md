@@ -126,26 +126,30 @@ Every file a person edits, in three groups. The columns, row counts and what eac
 - `governments/<id>/books/*.yaml`: each book's layout, columns, page ranges, staffing field order and code maps, and each County ACFR and resolution's addresses and pages.
 - `governments/lancaster-city/notes/known_issues.csv`, `line_notes.csv`, `policy_notes.csv`, `ocr_corrections.csv`, `staffing_corrections.csv`: reviewed errors, notes and proven value fixes.
 - `governments/lancaster-city/mapping/income_rules.csv`, `income_sources.csv`, `tax_rates.csv`, `governments/lancaster-city/content/rules/tax_limit_lines.csv`: which lines are not income, the income source names, the rates, and which lines count toward the 6% limit.
+- `governments/<id>/mapping/funds.csv` (all three governments): the funds, their roles and order.
+- `governments/lancaster-county/mapping/income_rules.csv` and `governments/lancaster-sd/mapping/income_rules.csv`: which lines are not income.
 - `governments/lancaster-county/notes/known_issues.csv`, `context_facts.csv`, `change_notes.csv`, and `governments/lancaster-county/content/elected_offices.csv`.
-- `governments/lancaster-sd/notes/policy_notes.csv`.
+- `governments/lancaster-sd/notes/policy_notes.csv` and `governments/lancaster-sd/notes/known_issues.csv`.
+- `kinds/school_district/pde2028_units.csv` and `pde2028_income_sources.csv`: the state form's codes and names, the source tables `derive_units_pde2028.py` and `derive_income_sources_pde2028.py` draft from.
+- The config YAMLs: `site.yaml`, `kinds/*.yaml`, `governments/<id>/government.yaml` and `governments/<id>/content/*.yaml` (`validate_config.py` checks them against `schemas/`).
 
-**Hand-kept, drafted by a script** (`scripts/derive_<name>.py`, run by `scripts/derive.py`). A drafter appends the rows whose key the file lacks and fills blank cells. It never overwrites a cell a person wrote. The last column names the cells a person fills or checks:
+**Hand-kept, drafted by a script** (`scripts/derive_<name>.py`, run by `scripts/derive.py`). A drafter appends the rows whose key the file lacks and fills blank cells. It never overwrites a cell a person wrote, and its proposal never reads the hand file it fills. It restores cells by key, in key order (not in the order of the bytes the file had): appended rows go at the end, the file keeps its line terminator (five files are CRLF) and every untouched row's bytes. The last column names the cells a person fills or checks:
 
 | File | Drafter | Left to a person |
 |---|---|---|
-| City `mapping/units.csv` | `derive_units_lineitem.py` | `kind`, `division`, `chart_page`, `descriptions`, `aliases`, `notes` |
-| City `mapping/org_structure.csv` | `derive_org_structure.py` | `department` and `unit` where the to-do list says "which unit?", `notes` |
+| City `mapping/units.csv` | `derive_units_lineitem.py` | `kind`, `division`, `chart_page`, `descriptions`, `aliases`, `notes`. It reads `mapping/org_structure.csv`: after editing that file, run `derive.py` (`budget.py --all` does) |
+| City `mapping/org_structure.csv` | `derive_org_structure.py` | `department` and `unit` of every row (the to-do list says "which unit?" for codes not mapped yet; the books print the codes and names, not the unit), `notes` |
 | City `notes/sign_corrections.csv` | `derive_sign_corrections.py` | none: each proposal is proven by a printed total |
-| County `mapping/departments.csv` | `derive_departments.py` | `group`, `book_section`, `section_page`, `descriptions` |
+| County `mapping/departments.csv` | `derive_departments.py` | `group`, `book_section`, `section_page`, `descriptions`, and `department_page` for 2 rows (A2400, A2413: only the 2024 and 2025 books print them) |
 | County `mapping/account_changes.csv` | `derive_account_changes.py` | none: hand rows and hand wording win |
 | County `mapping/tax_rates.csv` | `derive_tax_rates.py` | `account` (optional) |
 | County `content/org_descriptions.csv` | `derive_org_descriptions.py` | which departments show text (the `descriptions` column of `departments.csv`); `parent` (optional) |
-| County `notes/ocr_corrections.csv` | `derive_ocr_corrections.py` | the image-read rows (the drafter proposes none); check each drafted row against the page image |
+| County `notes/ocr_corrections.csv` | `derive_ocr_corrections.py` | the 93 image-read rows (the drafter proposes none and does not list them); check each drafted row against the page image |
 | School `mapping/units.csv` | `derive_units_pde2028.py` | `division`, `chart_page`, `descriptions`, `aliases`: blank by design, the form prints none |
 | School `mapping/income_sources.csv` | `derive_income_sources_pde2028.py` | none: `fund` blank means every fund |
-| School `mapping/debt.csv` | `derive_debt.py` | none: the evidence quotes the printed line |
+| School `mapping/debt.csv` | `derive_debt.py` | the 24 `total` and short-term names the form does not print |
 | School `mapping/actuals.csv` | `derive_actuals.py` | `evidence` on every row it adds |
-| School `mapping/tax_rates.csv` | `derive_tax_rates_pde2028.py` | `account`: blank by design |
+| School `mapping/tax_rates.csv` | `derive_tax_rates_pde2028.py` | `account`: blank by design; the 2027 row's `assessed_year` and its RETR evidence |
 
 **Generated** (never edited by hand):
 
