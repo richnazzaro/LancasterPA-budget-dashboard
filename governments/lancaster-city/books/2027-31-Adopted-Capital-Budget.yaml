@@ -1,0 +1,37 @@
+# 2027-31-Adopted-Capital-Budget.yaml — one City PDF: the adopted five-year capital plan.
+# Schema: schemas/book.schema.json. Read by scripts/extract_capital.py (layout_family capital_matrix) as a family:
+# `budget.py read` → `detect` → `review`, then `budget.py --gov lancaster-city --all`. Not `parse`: a capital plan
+# never becomes the canonical budget_long tables, and parse_book refuses a family-scope reader.
+source_doc: 2027-31-Adopted-Capital-Budget.pdf
+layout_family: capital_matrix
+status: draft
+book_year: 2027
+years: [2027, 2028, 2029, 2030, 2031]
+edition: "Adopted by Council September 30, 2026 (printed on the cover)."
+layout: "One table on pp2-6. Four funds in page order: General Fund (three department blocks: Parks, Public Works
+  Admin, Streets), then Sewer, Stormwater, Water. Each block closes with a printed 'Total <label>' row; the plan
+  closes with 'Total 2027-2031 Capital Budget'. Amounts are right-aligned and the title column cuts long titles."
+amount_columns:            # documentation and a cross-check for the reader; the page header prints the years itself
+  - {fiscal_year: 2027, doc_type: adopted, header: "^FY2027 Cost$"}
+  - {fiscal_year: 2028, doc_type: adopted, header: "^FY2028 Cost$"}
+  - {fiscal_year: 2029, doc_type: adopted, header: "^FY2029 Cost$"}
+  - {fiscal_year: 2030, doc_type: adopted, header: "^FY2030 Cost$"}
+  - {fiscal_year: 2031, doc_type: adopted, header: "^FY2031 Cost$"}
+  - {fiscal_year: null, doc_type: adopted, header: "^Total Cost$"}
+capital:
+  plan_title: Adopted 2027 – 2031 Capital Budget
+  adopted_on: "2026-09-30"
+  # The labels the row column prints. They are only stripped off a title the column runs into; the closing total
+  # decides the fund and department, so a missing label cannot misplace a row (25 rows print none).
+  row_labels: [PARKS, PW ADMIN, STREETS, SEWER, STORMWATER M, WATER]
+  # Printed "Total <label>" -> where the rows above it belong. A null department is a fund block; the label with no
+  # fund is the plan total. An unmapped label stops the run and names itself.
+  sections:
+    Parks: {fund: General Fund, department: Parks}
+    Public Works Admin: {fund: General Fund, department: Public Works Admin}
+    Streets: {fund: General Fund, department: Streets}
+    General Fund: {fund: General Fund, department: null}
+    Sewer: {fund: Sewer Fund, department: null}
+    Stormwater: {fund: Stormwater Management Fund, department: null}
+    Water: {fund: Water Fund, department: null}
+    2027-2031 Capital Budget: {fund: null, department: null}

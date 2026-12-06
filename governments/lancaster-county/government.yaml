@@ -57,6 +57,7 @@ features:
   elected_units: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
   staffing: "off"                          # scripts/build_county.py: "No staffing.json: the County books print no positions"
   actuals: auto                          # data/processed/county/actuals_acfr_*.csv
+  audited: "off"                         # the County's audited figures are `actuals` (fund level), not the City's bureau schedule
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # mapping/tax_rates.csv has County rows
@@ -64,6 +65,7 @@ features:
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
   unit_descriptions: auto                 # content/org_descriptions.csv: the budget book's department descriptions, one row per department
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (the County has no mapping/income_sources.csv)
+  capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
 
 text:
   switch_label: County

@@ -68,7 +68,9 @@ import income_rules
 import tax_limit
 import income_sources
 
+from build_audited import build_audited
 from changes import build_changes, build_positions, change_notes
+import build_capital
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -332,6 +334,10 @@ def build(processed: Path, out: Path, gov=None) -> dict:
                 dept["income"] = True
     # An address that moves leaves its old one behind in a stub page (scripts/build_pages.py); the org knows which.
     redirects = org.pop("redirects", None)
+    # The audited report's schedule and fund balance, beside the books' Actual (scripts/build_audited.py); None
+    # unless the government's audited reports print a two-page schedule. The same `docs` interner is used, before
+    # it is written out.
+    audited = build_audited(gov, processed, docs, org)
     budget = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "newest_year": newest,
@@ -369,10 +375,15 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     }
     if redirects:
         budget["redirects"] = redirects
+    if audited:
+        budget["audited"] = audited
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "staffing.json", staffing(processed, designated, newest))
+    # The capital plan (scripts/build_capital.py): its own file, read only by the capital page. A government with no
+    # capital book writes nothing here and its pages stay as they were.
+    build_capital.write(processed, gov, out)
     # "What changed" for the newest year (scripts/changes.py): comparisons, fund shifts, positions, policy notes.
     changes = build_changes(budget, processed, designated, newest, aliases, gov)
     write_json(out / "changes.json", changes)

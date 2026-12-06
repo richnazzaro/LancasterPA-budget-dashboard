@@ -339,6 +339,7 @@
     if (parts[0] === 'changes') r = { name: 'changes' };
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
+    else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
     else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
@@ -1228,6 +1229,15 @@
     // A printed column whose own lines do not add up: the printed lines stay; the note gives the gap (no box).
     const resGap = e.note ? `<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> ${esc(e.note)} The lines are shown as printed. ${knownLink()}</p>` : '';
     const entries = resSorted();
+    // The audit report's balance sheet, where the government's audit covers a year (budget.json `audited`): one column
+    // beside the book's year-end balance, a quiet note where the two differ, and the balance's components below.
+    const au = auA(), balLab = au ? au.labels.balance_label : '', cols = au ? 6 : 4;
+    // The audited balance's own change from the year before, side by side with the book's change and never mixed with it:
+    // only where the audit prints both year-ends.
+    const auChg = (x) => {
+      const cur = x.measure === 'actual' ? auBalTotal(x.year) : null, prev = cur ? auBalTotal(x.year - 1) : null;
+      return cur && prev ? chgHTML({ d: cur.v - prev.v, p: pctOf(cur.v - prev.v, prev.v) }) : '—';
+    };
     const colorsLegend = [
       entries.some((x) => x.measure === 'actual') && `<li><i class="sw"></i>Actual</li>`,
       entries.some((x) => x.measure === 'projected') && `<li><i class="sw hatched" style="--c:${SEL}"></i>Projected</li>`,
@@ -1235,14 +1245,24 @@
       entries.some((x) => x.measure === 'revised') && `<li><i class="sw hatched" style="--c:${PALETTE[1]}"></i>Revised</li>`,
     ].filter(Boolean).join('');
     const yrRows = entries.map((x) => {
-      const xc = resChange(x), xe = resEnd(x);
-      const noteRow = x.alt ? `<tr class="res-note-row"><td colspan="4"><div class="res-note-text"><span class="res-flag">Two balances printed.</span> ${resAltNote(x)}</div></td></tr>` : '';
-      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td></tr>${noteRow}`;
+      const xc = resChange(x), xe = resEnd(x), ab = au ? auBalTotal(x.year) : null;
+      const figLab = x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure];
+      const d = ab ? Math.round(xe.v - ab.v) : 0;
+      const notes = [
+        x.alt ? `<div class="res-note-text"><span class="res-flag">Two balances printed.</span> ${resAltNote(x)}</div>` : '',
+        ab && Math.abs(d) > 5 ? `<div class="res-note-text"><span class="res-flag">${esc(balLab)}.</span> The ${esc(balLab.toLowerCase())} balance sheet puts the 12/31/${x.year} balance at ${srcDoc(money(ab.v), ab.doc, ab.p)}, ${money(Math.abs(d))} ${d > 0 ? 'below' : 'above'} the ${srcDoc(money(xe.v), x.doc, xe.p)} the ${resBookYear(x)} ${esc(bookWord())} printed as ${esc(figLab)}.</div>` : '',
+      ].filter(Boolean).join('');
+      const noteRow = notes ? `<tr class="res-note-row"><td colspan="${cols}">${notes}</td></tr>` : '';
+      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td><td class="num">${auChg(x)}</td>` : ''}</tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
     const detail = e.lines.length > 1
       ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="panel-note" style="margin:0 0 12px">For actual years the city's budget book prints only the closing balance.</p><div class="table-scroll"><table class="table"><tbody><tr><td>${esc(resLineLabel(end, e))}</td><td class="num">${srcDoc(money(end.v), e.doc, end.p)}</td></tr></tbody></table></div>`;
+    // An Actual year the audit covers: the balance sheet's own components, then its total (printed, so no `calculated`).
+    const auBal = au && e.measure === 'actual' ? au.balance.filter((b) => b.year === e.year).sort((a, b) => (a.total ? 1 : 0) - (b.total ? 1 : 0)) : [];
+    const auBalHTML = auBal.length ? `<h3 class="wc-h3">${esc(balLab)} ${esc(au.fund)} balance at 12/31/${e.year}</h3>
+      <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${auBal.map((b) => `<tr><td>${esc(b.line)}</td><td class="num">${srcDoc(money(b.v), b.doc, b.p)}</td></tr>`).join('')}</tbody></table></div>` : '';
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(resLabel(e))}</h1>
         <p class="big-total"><span class="big-label">Year-end balance</span> ${srcDoc(money(end.v), e.doc, end.p)}</p>
         ${ch && ch.p != null ? `<p class="deck"><span class="${ch.d < 0 ? 'down' : ch.d > 0 ? 'up' : 'flat'}">${ch.d < 0 ? 'Down' : ch.d > 0 ? 'Up' : 'No change'} ${mny(Math.abs(ch.d))} (${fmtPct(Math.abs(ch.p))})</span> from ${esc(ch.from)}.</p>` : ''}
@@ -1252,9 +1272,9 @@
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Year-End Balance, ${entries[0].year}–${entries[entries.length - 1].year}</h2>
         <ul class="trend-legend" aria-hidden="true">${colorsLegend}</ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="Year-end ${pfName()} balance by year: ${esc(entries.map((x) => `${yl(x.year)} ${LABEL[x.measure]} ${money(resEnd(x).v)}`).join(', '))}. The table below has the values."></canvas></div>${annot}</section>
-      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}</section>
+      <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}${auBalHTML}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Year-End Balance by Year</h2><div class="table-scroll"><table class="table tight">
-        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
+        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th>${au ? `<th scope="col" class="num">${esc(balLab)}</th><th scope="col" class="num">${esc(balLab)} change</th>` : ''}</tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   function drawReserve() {
     if (!has('reserve_curve')) { if (formRes()) drawFormBalance(); else drawCountyBalance(); return; }
@@ -1726,6 +1746,95 @@
     }
     return out.join('');
   };
+
+  /* ---------- The audit report's own figures (budget.json `audited`) ----------
+     The auditor's Budgetary Comparison Schedule prints the primary fund's spending by bureau and its income by source
+     with the original budget, the final budget and the year's actual; the balance sheet gives the fund's year-end
+     balance. The site's own Actual column is the budget book's and is unaudited, so where the two differ both figures
+     are shown and the difference is marked, never explained (the plan's D3). Nothing here joins a trend series, the
+     Budget year control, Compare with, Totals by Year, the headline or What changed: these are closed years printed
+     once by the auditor. Every figure is linked to its PDF page; a sum of the site's own rows carries `calculated`. */
+  const auA = () => (has('audited') ? D.audited || null : null);
+  const auLab = () => auA().labels.schedule_label;
+  const auJoin = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '');
+  // The budget book's Actual for one audit line: its org codes' non-revenue rows of that year's Actual series.
+  function auBook(year, line) {
+    const k = key(year, 'actual'), codes = line.codes || [];
+    if (!codes.length || !series(k)) return null;
+    const list = rows(k).filter((r) => !isRevenue(r) && codes.includes(r.code.split('-')[0]));
+    return list.length ? totalOf(list, k) : null;
+  }
+  // A marked difference between the book's Actual and the audit report's, in either direction (no cause stated).
+  const auGapMark = (book, a) => {
+    const d = Math.round(book - a);
+    if (Math.abs(d) <= 5) return '';
+    const t = `The budget book's Actual is ${money(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than the ${auLab().toLowerCase()}`;
+    return ` <span class="gap-mark" title="${esc(t)}"><span aria-hidden="true">${GAP_SIGN}</span><span class="sr-only"> (${esc(t)})</span></span>`;
+  };
+  const auBookCell = (year, line) => { const t = auBook(year, line); return t ? fig(t) + auGapMark(t.v, line.a) : '—'; };
+  // An audit balance-sheet row's total for a year, or null where the audit does not cover that year.
+  const auBalTotal = (year) => { const A = auA(); return A ? A.balance.find((b) => b.year === year && b.total) || null : null; };
+  const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
+  // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
+  const auVar = (r) => deltaHTML(r.var, r.f);
+
+  function auditedHTML() {
+    const A = auA();
+    if (!A || !isPrim(S.f)) return '';
+    const lab = auLab(), yrs = A.years.slice().sort((a, b) => a - b);
+    if (!A.years.includes(S.y)) {
+      const links = yrs.map((y) => `<a href="${esc(homeHash({ y, m: 'actual' }))}">${esc(yl(y))}</a>`);
+      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p></section>`;
+    }
+    const y = S.y, rowsY = A.lines.filter((r) => r.year === y);
+    const spend = rowsY.filter((r) => r.section === 'expenditure' || r.section === 'transfer_out');
+    const income = rowsY.filter((r) => r.section === 'revenue' || r.section === 'transfer_in');
+    const uses = auVal(y, 'uses'), sources = auVal(y, 'sources');
+    const span = (r, what) => esc(r[what]);
+    // The schedule's own department subtotals stay bold as their department's row; the lines under them are plain.
+    const spendRow = (r) => (r.row_type === 'subtotal'
+      ? `<tr><td><strong>${esc(r.line)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">—</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(r.line)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${auBookCell(y, r)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+    const incomeRow = (r) => (r.row_type === 'subtotal'
+      ? `<tr><td><strong>${esc(r.line)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(r.line)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+    const foot = (t, book) => `<tfoot><tr><td>${esc(t.line)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${auVar(t)}</td></tr></tfoot>`;
+    const over = spend.filter((r) => r.row_type === 'line' && r.var < 0)
+      .map((r) => `${span(r, 'line')} (${srcDoc(money(-r.var), r.doc, r.p)} over)`);
+    const overHTML = over.length ? `<p class="panel-note">Spent more than the final budget in ${esc(yl(y))}: ${auJoin(over)}.</p>` : '';
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}</h2>
+      <p class="panel-note">The ${esc(lab)} columns come from the auditor's budgetary comparison schedule for ${esc(y)}, printed with the original budget, the final budget and the year's actual. The budget book's own Actual column is unaudited: where the two differ, both figures are shown, the difference is marked, and the site does not say why.</p>
+      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
+      <h3 class="wc-h3">Spending</h3>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}`)}">
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
+        <tbody>${spend.map(spendRow).join('')}</tbody>${uses ? foot(uses, true) : ''}</table></div>
+      ${overHTML}
+      <h3 class="wc-h3">Income</h3>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}`)}">
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
+        <tbody>${income.map(incomeRow).join('')}</tbody>${sources ? foot(sources, false) : ''}</table></div></section>`;
+  }
+
+  /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
+     Actual is built the same way as on the home section; a line the audit groups across units says so. */
+  function auditedUnitHTML(ui) {
+    const A = auA();
+    if (!A || (S.f && S.f !== A.fund)) return '';
+    const lab = auLab(), mine = A.lines.filter((l) => (l.units || []).includes(ui));
+    if (!mine.length) return '';
+    const years = [...new Set(mine.map((l) => l.year))].sort((a, b) => b - a);
+    const body = years.map((y) => mine.filter((l) => l.year === y).map((l) =>
+      `<tr><td>${esc(yl(y))}</td><td>${esc(l.line)}</td><td class="num">${srcDoc(money(l.o), l.doc, l.p)}</td><td class="num">${srcDoc(money(l.f), l.doc, l.p)}</td><td class="num">${auBookCell(y, l)}</td><td class="num">${srcDoc(money(l.a), l.doc, l.p)}</td><td class="num">${auVar(l)}</td></tr>`).join('')).join('');
+    const others = [...new Map(mine.filter((l) => (l.units || []).length > 1).map((l) => [l.line, l])).values()]
+      .map((l) => `<p class="panel-note">${esc(l.line)} in the ${esc(lab)} also covers ${auJoin(l.units.filter((u) => u !== ui).map((u) => esc(unitLabel(u, 'expense'))))}.</p>`).join('');
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-u-t"><h2 class="panel-title" id="aud-u-t">${esc(lab)}, by year</h2>
+      <p class="panel-note">Original and final budget, the audit report's actual and the budget book's own Actual for this line, as the auditor printed it. The book's Actual is unaudited and marked where it differs.</p>
+      <div class="table-scroll"><table class="table" aria-label="${esc(`${lab}, by year`)}">
+        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under</th></tr></thead>
+        <tbody>${body}</tbody></table></div>${others}</section>`;
+  }
+
   function actualsHTML() {
     if (!has('actuals') || !D.actuals) return '';
     const A = D.actuals, bk = (y) => key(y, 'budget');
@@ -2278,7 +2387,7 @@
       ${departmentsPanelHTML(k)}
       ${yearEndHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${auditedHTML()}${contextHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -2289,7 +2398,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${actualsHTML()}${contextHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${actualsHTML()}${auditedHTML()}${contextHTML()}</div>`;
   }
 
 
@@ -2814,7 +2923,7 @@
   }
 
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
-  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null }) {
+  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null, audit = '' }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     bothPage = !!both;
     // An old link's ?k= chose the side; now it chooses the line table's chip, so the link lands on the same rows.
@@ -2888,6 +2997,7 @@
       ? [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], ['sec-compare', 'Over time']].filter(Boolean)
       : [hasFlow && ['sec-flow', 'Income and spending'], hasChanges && ['sec-changes', 'What changed'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
+    html += audit;
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${flow}${changes}${compare}${bureauList}${staff}`;
     html += thin
@@ -3382,7 +3492,7 @@
       items: [], inGroups: [],
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;
-    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both });
+    const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both, audit: auditedUnitHTML(ui) });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
 
@@ -4280,7 +4390,7 @@
   }
 
   /* ---------- render / events ---------- */
-  async function onRoute(scroll = true) {
+  async function onRoute(scroll = true) { // true: a new page (top, or a `?s=` section); false: a redraw in place; null: the first paint (honour `?s=`, leave a reload's scroll alone)
     if (!D) return;
     drawnAt = selfHref();
     const { r, q, ent } = parseHash();
@@ -4313,6 +4423,7 @@
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
+    else if (route.name === 'capital') page = await capitalPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -4328,7 +4439,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -4342,7 +4453,9 @@
       wcLink.setAttribute('href', changesHash(S.y === D.newest_year ? {} : { y: D.newest_year, m: nm, c: defaultCompare(D.newest_year, nm) }));
     }
     const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar' || route.name === 'home-rule') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
-    if (scroll && jumpTo) {
+    // A `?s=` deep link opens at its section — on a new page (scroll) and on the first paint (scroll === null, from
+    // boot), so a shared or bookmarked link lands where it points. A redraw passes false and leaves the reader put.
+    if (jumpTo && scroll !== false) {
       jumpTo.scrollIntoView();
       jumpTo.focus({ preventScroll: true });
     } else if (scroll) {
@@ -4930,8 +5043,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
     };
-    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(LABEL[f.id] || f.id), fill(f.text, vars)]);
+    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, vars)]);
   }
+  // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
+  // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.
+  const fundingWords = () => (CFG.terms?.funding || []).map((f) => [f.id, esc(f.title), fill(f.text, {})]);
   function termsPage(q) {
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
@@ -4951,6 +5067,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${figureWords().length || notShown ? `<section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>` : ''}
+      ${fundingWords().length ? `<section class="panel" id="terms-funding" tabindex="-1" aria-labelledby="tfund-t"><h2 class="panel-title" id="tfund-t">Types of funding</h2>
+        <p class="hint" style="margin-top:0">${SENT('funding_note')}</p>
+        ${termDl(fundingWords())}</section>` : ''}
       <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="${ehFor(o, 'terms')}">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };
   }
@@ -5398,6 +5517,228 @@ ${L.columns.map((keys) => `        <div class="about-col">
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
      rules require — a charter's budget contents, a tax limit, a capital program). Both share this page shell, the
      citation filling and the documents; the second page exists only where calendar.yaml has a `home_rule` block. */
+  /* ---------- The capital plan (/<route>/capital) ----------
+     A capital plan is a second table shape, not an operating measure: projects, one cost column per plan year and
+     printed section totals, with no Proposed/Actual series and no Compare with. The page reads capital.json
+     (scripts/build_capital.py), which is fetched once and kept; a government whose build wrote none has no page. Every
+     amount links to the page of the plan that prints it, from the plan's own document list (P.docs), never from the
+     operating book list. */
+  let CAP;                                     // undefined: not fetched; null: none; else capital.json
+  const capSrc = (P, text, ref) => {
+    const rel = P.docs[ref.d] || '';
+    const href = `${CFG.pdf_path}${rel.split('/').map(encodeURIComponent).join('/')}#page=${ref.p}`;
+    return `<a class="src" href="${href}" target="_blank" rel="noopener" title="View in the capital plan" aria-label="${esc(text)}: open the capital plan, page ${ref.p}">${text}</a>`;
+  };
+  async function capitalPage() {
+    const T = CFG.text || {};
+    if (CAP === undefined) {
+      CAP = await fetch(`${CFG.data_path}capital.json`, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    const P = CAP;
+    if (!P) {
+      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Capital Plan</h1></header>
+        <p class="lede-sm">${T.capital_missing || `This site has no capital plan for ${esc(CFG.label)} yet.`}</p>` };
+    }
+    const years = P.plan.years, first = years[0], last = years[years.length - 1];
+    const q = new URLSearchParams(location.search);
+    const fund = P.funds.find((f) => f.name === q.get('cf')) || P.funds[0];
+    const rows = P.projects.filter((p) => !fund || p.fund === fund.name);
+    const deptOf = (p) => p.department || '';
+    const byDept = rows.some((p) => deptOf(p));
+    const total = P.plan.total != null ? capSrc(P, money(P.plan.total), P.plan.source) : '';
+    document.title = pageTitle('Capital Plan');
+    const zero = (p) => p.amounts.every((a) => !a.v);
+    const yearCell = (a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`;
+    const proj = (p, i, cells = '', cols = 2) => {
+      const yearsHTML = `<table class="cap-years-t" aria-label="${esc(p.title)}, ${yl(first)} to ${yl(last)}">
+        <thead><tr>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}</tr></thead>
+        <tbody><tr>${p.amounts.map(yearCell).join('')}</tr></tbody></table>`;
+      const name = p.truncated
+        ? `${esc(p.title)}<span class="cap-cut" title="The printed title is cut by the column"> …</span>`
+        : esc(p.title);
+      /* What the plans say about this project, when the plan itself says nothing else. No status: the City
+         publishes none, so the row says so rather than guessing from a year. */
+      const paid = p.amounts.map((a, k) => (a.v ? k : -1)).filter((k) => k >= 0);
+      const facts = [];
+      if (paid.length) facts.push(`Money first in ${yl(years[paid[0]])}${paid.length > 1 ? `, over ${paid.length} years to ${yl(years[paid[paid.length - 1]])}` : ''}.`);
+      if (P.previous && p.previous) {
+        const diff = p.total - p.previous.total;
+        facts.push(`In the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan at ${money(p.previous.total)}, ${diff === 0 ? 'unchanged' : `${diff > 0 ? 'up' : 'down'} ${money(Math.abs(diff))}`} now.`);
+      } else if (P.previous) {
+        facts.push(`Not matched by title to the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan.`); /* titles change between plans; say what was done, not what is true */
+      }
+      facts.push('The City does not publish project status.');
+      return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">no amount in the five years shown</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
+        ${cells || `<td class="num">${capSrc(P, money(p.total), p.print)}</td>`}</tr>
+        <tr class="li-hist cap-years" id="cap-y-${i}" hidden><td colspan="${cols}">${yearsHTML}<p class="cap-facts">${facts.join(' ')}</p></td></tr>`;
+    };
+    let body = '', lastDept = null, i = 0;
+    for (const p of rows) {
+      if (byDept && deptOf(p) !== lastDept) {
+        lastDept = deptOf(p);
+        body += `<tr class="cap-dept"><th colspan="2" scope="colgroup">${esc(lastDept || fund.name)}</th></tr>`;
+      }
+      body += proj(p, i++);
+    }
+    const fundRow = (f) => {
+      const cells = f.years.map((a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`).join('');
+      return `<tr><th scope="row">${esc(f.name)}${f.paid_by ? `<span class="cap-paid">${esc(f.paid_by)}</span>` : ''}<span class="cap-n">${f.projects} projects</span></th>${cells}<td class="num">${capSrc(P, money(f.total), f.years[0])}</td></tr>`;
+    };
+    const options = P.funds.map((f) => `<option value="${esc(f.name)}"${fund && f.name === fund.name ? ' selected' : ''}>${esc(f.name)}</option>`).join('');
+    const html = `
+      <header class="page-head"><h1 id="page-h" tabindex="-1">Capital Plan</h1></header>
+      <div class="lede-sm">${T.capital_lede || ''}</div>
+      <p class="cap-fact">${T.capital_adopted ? `${T.capital_adopted} ` : ''}<strong>${total}</strong> over ${yl(first)}–${yl(last)}${P.plan.adopted_on ? `, adopted ${esc(P.plan.adopted_on)}` : ''}.</p>
+      <section class="panel" id="sec-cap-years" tabindex="-1" aria-labelledby="cap-years-t">
+        <h2 class="panel-title" id="cap-years-t">The plan by year and by fund</h2>
+        <div class="panel-note">${T.capital_years || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Capital Plan by fund and year">
+          <thead><tr><th scope="col">Fund</th>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}<th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
+          <tbody>${P.funds.map(fundRow).join('')}</tbody></table></div>
+      </section>
+      ${P.previous ? `<section class="panel" id="sec-cap-funded" tabindex="-1" aria-labelledby="cap-funded-t">
+        <h2 class="panel-title" id="cap-funded-t">Funded</h2>
+        <div class="panel-note">${T.capital_funding_states || ''}</div>
+        ${(() => {
+          const prev = P.previous, py = prev.plan.years, pyLabel = `${yl(py[0])}–${yl(py[py.length - 1])}`;
+          const ref = (p) => ({ d: 0, p: p.print.p });
+          const known = P.projects.filter((p) => p.previous);
+          const full = known.filter((p) => p.previous.unfunded === 0);
+          const unf = known.filter((p) => p.previous.unfunded > 0).sort((a, b) => b.previous.unfunded - a.previous.unfunded);
+          const fresh = P.projects.filter((p) => !p.previous);
+          const sum = (list, get) => list.reduce((t, p) => t + get(p), 0);
+          const changed = (p) => p.total !== p.previous.total;
+          const thenCell = (p, v) => capSrc(prev, money(v), { d: 0, p: p.previous.page });
+          const nowCell = (p) => capSrc(P, money(p.total), p.print);
+          return `<p class="cap-fact">${full.length} projects — as the ${pyLabel} plan funded them</p>
+          <p class="panel-note">These projects appear in both plans and the ${pyLabel} plan had a source for all of them, ${money(sum(full, (p) => p.previous.funded))} then. The numbers here are this plan's; where the two differ, the change is shown.</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects funded in the ${pyLabel} plan">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then, ${pyLabel}</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${full.map((p, m) => proj(p, `f${m}`, `<td>${esc(p.fund)}</td><td class="num">${thenCell(p, p.previous.funded)}</td><td class="num">${nowCell(p)}</td>`, 4)).join('')}</tbody>
+          </table></div>
+
+          </section>
+        <section class="panel" id="sec-cap-unfunded" tabindex="-1" aria-labelledby="cap-unfunded-t">
+        <h2 class="panel-title" id="cap-unfunded-t">Unfunded</h2>
+        <p class="cap-fact">${unf.length} projects — as the ${pyLabel} plan left them</p>
+          <p class="panel-note">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects with no funding source in the ${pyLabel} plan">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">Funded then</th><th scope="col" class="num">No source then</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${unf.map((p, m) => proj(p, `u${m}`, `<td>${esc(p.fund)}</td><td class="num">${p.previous.funded ? thenCell(p, p.previous.funded) : '<span class="cap-zero">–</span>'}</td><td class="num">${thenCell(p, p.previous.unfunded)}</td><td class="num">${nowCell(p)}</td>`, 5)).join('')}</tbody>
+          </table></div>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
+
+          </section>
+        <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
+        <h2 class="panel-title" id="cap-unknown-t">Unknown funding</h2>
+        <p class="cap-fact">${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</p>
+          <div class="panel-note">${T.capital_unknown || ''}</div>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects first listed in this plan, with no funding printed">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th></tr></thead>
+            <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>`, 3)).join('')}</tbody>
+          </table></div>
+          <p class="draw-note">${T.capital_record || ''}</p>`;
+        })()}
+      </section>` : ''}
+      ${P.financing && P.financing.length ? `<section class="panel" id="sec-cap-paid" tabindex="-1" aria-labelledby="cap-paid-t">
+        <h2 class="panel-title" id="cap-paid-t">How it is paid for</h2>
+        <div class="panel-note">${T.capital_financing || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}${f.note ? `<span class="cap-paid-note">${esc(f.note)}</span>` : ''}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
+        </table></div>
+        ${P.bonds && P.bonds.length ? `<h3 class="wc-h3">The bond issues behind it</h3>
+        <div class="panel-note">${T.capital_bonds || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-bonds" aria-label="The bond issues behind the capital plan">
+          <thead><tr><th scope="col">Issue</th><th scope="col" class="num">Principal</th><th scope="col" class="num">In this plan</th><th scope="col">Adopted</th><th scope="col">Interest rate</th><th scope="col">Matures</th></tr></thead>
+          <tbody>${P.bonds.map((b) => {
+            const note = [b.ordinance ? `Ordinance ${b.ordinance}` : '', b.purpose, b.notes].filter(Boolean).join('. ').replace(/\.+$/, '');
+            return `<tr>
+              <th scope="row">${esc(b.series)} Bond${note ? `<span class="cap-paid-note">${esc(note)}.</span>` : ''}</th>
+              <td class="num"><a class="src" href="${esc(b.url)}" target="_blank" rel="noopener" title="Read the public notice of sale" aria-label="${esc(b.series)} bond, principal ${esc(money(b.principal))}: open the public notice of sale">${b.principal_note ? `${esc(b.principal_note)} ` : ''}${money(b.principal)}</a></td>
+              <td class="num">${b.plan_v != null ? capSrc(P, money(b.plan_v), b) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.decided_on ? longDate(b.decided_on) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.interest_range ? esc(b.interest_range) : '<span class="cap-zero">–</span>'}${b.yield_range ? `<span class="cap-paid-note">yield ${esc(b.yield_range)}</span>` : ''}</td>
+              <td>${b.maturities ? esc(b.maturities) : '<span class="cap-zero">–</span>'}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>` : ''}
+        ${P.pennvest && P.pennvest.length ? `<h3 class="wc-h3">What PENNVEST has awarded</h3>
+        <div class="panel-note">${T.capital_awards || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-awards" aria-label="What PENNVEST has awarded the City">
+          <thead><tr><th scope="col">Awarded</th><th scope="col">Project</th><th scope="col" class="num">Loan</th><th scope="col" class="num">Principal forgiveness</th><th scope="col">Fund</th></tr></thead>
+          <tbody>${P.pennvest.map((a) => `<tr>
+              <th scope="row"><a class="src" href="${esc(a.url)}" target="_blank" rel="noopener" title="Read the award at its source" aria-label="Award of ${esc(money(a.loan + a.forgiveness))} voted ${esc(longDate(a.awarded_on))}: open the source">${esc(longDate(a.awarded_on))}</a></th>
+              <td>${esc(a.project)}${a.kind === 'increase' ? ' <span class="cap-tag">increase</span>' : ''}${a.note ? `<span class="cap-paid-note">${esc(a.note)}</span>` : ''}</td>
+              <td class="num">${a.loan ? money(a.loan) : '<span class="cap-zero">–</span>'}</td>
+              <td class="num">${a.forgiveness ? money(a.forgiveness) : '<span class="cap-zero">–</span>'}</td>
+              <td>${esc(a.fund)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row" colspan="2">Awards to date</th><td class="num">${money(P.pennvest.reduce((s, a) => s + a.loan, 0))} ${CALC_TAG}</td><td class="num">${money(P.pennvest.reduce((s, a) => s + a.forgiveness, 0))} ${CALC_TAG}</td><td></td></tr></tfoot>
+        </table></div>` : ''}
+      </section>` : ''}
+      ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
+        <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>
+        <div class="panel-note">${T.capital_previous || ''}</div>
+        <p class="cap-fact">${(() => {
+          const both = P.projects.filter((p) => p.previous);
+          const sum = both.reduce((t, p) => t + p.total, 0);
+          return `${both.length} of this plan's ${P.projects.length} projects (${sum ? money(sum) : '$0'} of ${money(P.plan.total)}) are also in that plan, ${both.filter((p) => p.total !== p.previous.total).length} of them at a different amount.`;
+        })()}</p>
+        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="The plan before this one, by fund">
+          <thead><tr><th scope="col">Fund</th><th scope="col" class="num">${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan</th><th scope="col" class="num">This plan</th><th scope="col" class="num">Difference</th></tr></thead>
+          <tbody>${P.previous.funds.map((f) => {
+            const now = P.funds.find((x) => x.name === f.name);
+            const diff = now ? now.total - f.total : null;
+            return `<tr><th scope="row">${esc(f.name)}<span class="cap-n">${f.projects} projects</span></th>
+              <td class="num">${capSrc(P.previous, money(f.total), { d: f.years[0].d, p: f.years[0].p })}</td>
+              <td class="num">${now ? capSrc(P, money(now.total), now.years[0]) : '–'}</td>
+              <td class="num">${diff == null ? '–' : (diff > 0 ? '+' : '') + money(diff)}</td></tr>`;
+          }).join('')}</tbody>
+          <tfoot><tr><th scope="row">All funds</th>
+            <td class="num">${capSrc(P.previous, money(P.previous.plan.total), P.previous.plan.source)}</td>
+            <td class="num">${total}</td>
+            <td class="num">${P.plan.total != null && P.previous.plan.total != null ? (P.plan.total - P.previous.plan.total > 0 ? '+' : '') + money(P.plan.total - P.previous.plan.total) : '–'}</td></tr></tfoot>
+        </table></div>
+        <p class="draw-note">That plan printed how each project was paid for: ${money(P.previous.funding.funded)} funded and ${money(P.previous.funding.unfunded)} with no source identified, across ${P.previous.projects.length} projects. This plan prints no funding per project.</p>
+        <details class="values"><summary>Show the ${P.previous.projects.length} projects, and what that plan funded</summary>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects in the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan, with what it funded">
+            <thead><tr><th scope="col">Project</th><th scope="col" class="num">Total</th><th scope="col" class="num">Funded</th><th scope="col" class="num">No source</th></tr></thead>
+            <tbody>${P.previous.projects.map((p) => {
+              const ref = { d: 0, p: p.page };
+              return `<tr><th scope="row">${esc(p.title)}<span class="cap-n">${esc(p.fund)}</span></th>
+                <td class="num">${capSrc(P.previous, money(p.total), ref)}</td>
+                <td class="num">${capSrc(P.previous, money(p.funded), ref)}</td>
+                <td class="num">${p.unfunded ? capSrc(P.previous, money(p.unfunded), ref) : '–'}</td></tr>`;
+            }).join('')}</tbody>
+          </table></div>
+        </details>
+      </section>` : ''}
+      <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
+        <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>
+        ${T.capital_limits || ''}
+      </section>`;
+    return {
+      html,
+      after: () => {
+        const table = $('view');
+        if (table) table.addEventListener('click', (e) => {
+          const b = e.target.closest('.cap-toggle');
+          if (!b) return;
+          const row = $(b.getAttribute('aria-controls'));
+          const open = b.getAttribute('aria-expanded') === 'true';
+          table.querySelectorAll('.cap-toggle[aria-expanded="true"]').forEach((x) => {
+            x.setAttribute('aria-expanded', 'false');
+            const r = $(x.getAttribute('aria-controls'));
+            if (r) r.hidden = true;
+          });
+          b.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (row) row.hidden = open;
+        });
+      },
+    };
+  }
+
   function calendarPage(route = { name: 'calendar' }) {
     const B = calB();
     const H = B && route.name === 'home-rule' ? B.home_rule : null;
@@ -5510,7 +5851,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     $('footer-text').textContent = CFG.footer;
     if (CFG.tagline) $('tagline').textContent = CFG.tagline;
     if (CFG.contact_email) $('footer-contact').innerHTML = `Questions or corrections: <a href="mailto:${esc(CFG.contact_email)}">${esc(CFG.contact_email)}</a>`;
-    const nav = { home: eh(''), changes: eh('changes'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance') };
+    const nav = { home: eh(''), changes: eh('changes'), capital: eh('capital'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
@@ -5522,6 +5863,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
         a.textContent = CFG.calendar?.home_rule?.nav_label || '';
       }
       if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
+      if (a.dataset.nav === 'capital') { // only a government whose build wrote capital.json (manifest features.capital)
+        a.closest('li').hidden = !has('capital');
+        a.textContent = CFG.text?.capital_nav || 'Capital Plan';
+      }
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
     // The Jump to… box names the government's own levels where its words give a sentence (kinds/<kind>.yaml text
@@ -5540,7 +5885,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       a.setAttribute('href', ehFor(id, tail));
@@ -5586,7 +5931,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     wire();
     initJump();
     $('site-footer').hidden = false; // shown only once there is something to show; About appears on its own page
-    onRoute(false);
+    onRoute(null); // the first paint: a `?s=` deep link jumps to its section, and nothing else moves the reader
   }
   boot();
 })();

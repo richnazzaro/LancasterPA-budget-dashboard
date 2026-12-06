@@ -18,6 +18,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [audit_lines.csv](#audit_linescsv)
+  - [capital_bonds.csv](#capital_bondscsv)
+  - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
@@ -34,6 +37,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [org_units_2027.csv](#org_units_2027csv)
   - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
   - [pde2028_units.csv](#pde2028_unitscsv)
+  - [pennvest_awards.csv](#pennvest_awardscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -131,6 +135,10 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.reserve_name` | text | no | The name of the savings/fund balance view, listed last in every Fund list. | `Reserve Fund` |
 | `display.fund_names` | map of name → text | no | Longer names for funds whose printed name is a code (printed name -&gt; name shown). | `{"Fund B": "Liquid Fuels (Fund B)"}` |
 | `display.income_group_by` | one of: `group`, `source` | no | How the What changed page groups income. group = the printed revenue groups, each row a subtotal the book itself prints (the default, and what keeps a printed number on the page); source = the names mapping/income_sources.csv gives each revenue line, for a government whose printed groups are bare 1000s codes with nothing a reader can use. | `source` |
+| `display.audited` | group of fields | no | The words the audited section uses: its two labels (the auditor's opinion covers the basic statements, not the budgetary schedule) and the note shown under it. |  |
+| `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
+| `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
+| `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -138,6 +146,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.reserve` | one of: `auto`, `on`, `off` | yes | The savings / fund balance view (City Reserve Fund, County General Fund Balance). auto, on or off. | `auto` |
 | `features.staffing` | one of: `auto`, `on`, `off` | yes | Staff sections: budgeted positions from the books' staffing schedules. auto, on or off. | `auto` |
 | `features.actuals` | one of: `auto`, `on`, `off` | yes | Audited actual figures from annual financial reports, shown beside the budget. auto, on or off. | `off` |
+| `features.audited` | one of: `auto`, `on`, `off` | yes | Figures from the annual audit report beside the budget books' Actual, and the audited fund balance. auto, on or off. | `auto` |
 | `features.projections` | one of: `auto`, `on`, `off` | yes | Projection years after the newest budget, from a projections book. auto, on or off. | `auto` |
 | `features.tax_limit` | one of: `auto`, `on`, `off` | yes | A legal tax-revenue limit test (content/rules/tax_limit.yaml). auto, on or off. | `auto` |
 | `features.tax_estimate` | one of: `auto`, `on`, `off` | yes | This government's rates on the property-tax estimate page. auto, on or off. | `auto` |
@@ -145,6 +154,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.context_facts` | one of: `auto`, `on`, `off` | yes | Context figures from outside the budget tables (tax rate history, ratings, grants), each with its source page. auto, on or off. | `off` |
 | `features.unit_descriptions` | one of: `auto`, `on`, `off` | yes | Descriptions of departments and units from the government's own documents. auto, on or off. | `auto` |
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
+| `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -226,7 +236,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
 | `source_doc` | text | yes | The PDF's file name, exactly as saved in the government's sources folder. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf` |
-| `layout_family` | one of: `lineitem_columns`, `projection_book`, `xposition_rows`, `pde2028`, `audited_report`, `budget_resolution`, `variance_rows` | yes | Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows). lineitem_columns books choose how pages are read with `reading`. | `lineitem_columns` |
+| `layout_family` | one of: `lineitem_columns`, `projection_book`, `xposition_rows`, `pde2028`, `audited_report`, `budget_resolution`, `variance_rows`, `capital_matrix` | yes | Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows); capital_matrix = a capital improvement plan (one row per project, one amount column per plan year, printed section totals). lineitem_columns books choose how pages are read with `reading`. | `lineitem_columns` |
 | `folder` | text | no | The subfolder of the government's sources folder that holds the PDF (and of its published PDF address), when it is not the sources folder itself. One folder name, no slashes. | `ACFR` |
 | `status` | one of: `draft`, `reviewed` | yes | draft = written or guessed by a script and not yet checked by a person; the parse step refuses it. reviewed = a person has checked every column, page range and mapping against the PDF. Not in today's config/*.json files. | `reviewed` |
 | `source` | one of: `text`, `ocr` | no | text = the PDF has a text layer; ocr = scanned pages, read by OCR. | `text` |
@@ -242,6 +252,12 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `book_year` | whole number | no | The budget year of the book (County books, pde2028 forms). A July-June year is stored as the year it ends in: a 2026-2027 form has book_year 2027. | `2026` |
 | `fiscal_year` | whole number | no | The year an audited report covers. | `2025` |
 | `years` | list of whole number | no | Every year the book prints figures for. | `[2025, 2026]` |
+| `capital` | group of fields | no | capital_matrix: how a capital-plan row is placed. The printed 'Total &lt;label&gt;' rows end the blocks, so every project between two totals belongs to the section its closing total names. Nothing about a government, fund or department is in the code. |  |
+| `capital.plan_title` | text | no | The plan's title as printed on the cover or the first table page. | `Adopted 2027 - 2031 Capital Budget` |
+| `capital.adopted_on` | text | no | The date the plan was adopted, as printed. | `2026-09-30` |
+| `capital.doc_type` | one of: `adopted`, `plan` | no | What the document is: an adopted plan, or a plan the government published without an adoption date (the page shows the difference). | `adopted` |
+| `capital.sections` | group of fields | yes | The printed label after 'Total ' -&gt; the fund and department its block's rows belong to. A label naming the plan (no fund) is the grand total. |  |
+| `capital.row_labels` | list of text | no | The labels the row column prints (a department or a fund, depending on the plan). Used only to strip a label the row text runs into; the closing section total decides the fund and department, so a row that prints no label is placed correctly. | `["PARKS", "PW ADMIN", "STREETS"]` |
 | `entity` | text | no | The government's name as recorded for the book (today's County files). | `County of Lancaster, PA` |
 | `title` | text | no | The document's title as printed. | `Resolution No. 79 of 2025: the County of Lancaster's 2026 budget` |
 | `document_note` | text | no | A note about the document, for people (for example how its columns are labelled). | `Text-layer book. Budget column is headed '2022 PROPOSED'; kept as d...` |
@@ -307,8 +323,11 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `schedules[].fund` | text | yes | The fund as the site names it. | `Fund Y` |
 | `schedules[].acfr_fund` | text | no | The fund as the report names it. | `Children and Youth Services Fund` |
 | `schedules[].book_funds` | list of text | no | The budget-book funds the schedule covers. | `["Fund H", "Fund R", "Fund EI"]` |
-| `schedules[].page` | whole number | yes | The schedule's PDF page. | `117` |
+| `schedules[].page` | whole number | yes | The schedule's PDF page; the sources page when the schedule is printed on two pages. | `117` |
+| `schedules[].uses_page` | whole number | no | Audited report: PDF page of the second page of a schedule printed on two pages, the expenditures and other financing uses page. `page` is then the revenues and other financing sources page. | `118` |
 | `fund_balance_table_page` | whole number | no | Audited report: PDF page of the fund balance history table. | `127` |
+| `balance_sheet_page` | whole number | no | Audited report: PDF page of the balance sheet of the governmental funds (fund balance lines of the primary fund). | `27` |
+| `fund_statement_page` | whole number | no | Audited report: PDF page of the statement of revenues, expenditures and changes in fund balance of the governmental funds (the primary fund's beginning balance, net change and ending balance). | `29` |
 | `gaap_statement_page` | whole number | no | Audited report: PDF page of the governmental funds statement. | `43` |
 | `budget_to_gaap_note_page` | whole number | no | Audited report: PDF page of the note reconciling budget and GAAP figures. | `116` |
 
@@ -427,6 +446,61 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
+### audit_lines.csv
+
+The crosswalk from the audited budget-to-actual schedule's spending lines to the budget books' org codes: one row per distinct printed (heading, line) on any uses page, with the 7-digit org codes whose book Actual the audit line covers, or blank where the books print no counterpart, and the years that mapping holds for. A code is chosen by name first and then by the arithmetic: the summed book Actual of the codes against the audited figure, year by year (scripts/crosscheck_audit.py). Where the audit splits a line in a later year, a second row carries the split's codes and that year.
+
+Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lancaster-city/mapping/audit_lines.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `heading` | text | column yes, value may be empty | The department heading printed above the line on the schedule's uses page; empty where the line prints with no heading above it (e.g. Transfers out). | `Public safety` |
+| `line` | text | yes | The line's printed words exactly as the schedule prints them, typos included (Bureaur of Health), with a nested sub-heading prefixed as 'Bureau of Streets: Maintenance'. | `Bureau of Police` |
+| `org_codes` | text | column yes, value may be empty | The book org codes whose Actual the audit line covers, ';'-separated, each 7 digits; empty where the books print no counterpart. Summing the codes' book Actual is the line's test. | `1501001` |
+| `years` | text | optional column | The years this row's codes hold for: empty = every year the line is printed; one year (2024); or an inclusive range (2020-2023). Where the audit splits a line in a later year, its earlier row ends before the split and the split row carries that year. | `2020-2023` |
+| `evidence` | text | yes | The arithmetic that chose the codes: the audited figure against the codes' summed book Actual, year by year, and any book line the codes cannot reach. | `1501001 Police Bureau Exp. Audit vs book: 2023 27,834,595 vs 28,431...` |
+
+### capital_bonds.csv
+
+The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.
+
+Schema: `schemas/csv/capital_bonds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_bonds.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `series` | text | yes | The year the series is named by (its name on this site: "2025" is the 2025 Bond). | `2025` |
+| `plan_label` | text | optional column | The category this series is printed under in capital_financing.csv, where the plan's own presentation has one. Empty when no category names it. | `2025 Bond` |
+| `principal` | number | column yes, value may be empty | The principal the notice advertises, in dollars. | `41095000` |
+| `principal_note` | text | optional column | Words the notice puts before the principal ("up to"); empty when the notice states it outright. | `up to` |
+| `decided_on` | text | optional column | The date the governing body adopted the ordinance authorizing the issue, YYYY-MM-DD. Empty when the notice does not print it. | `2025-03-25` |
+| `ordinance` | text | optional column | The ordinance's number as the notice prints it. Empty when the notice does not print it. | `20-2022` |
+| `interest_range` | text | optional column | The interest rates the notice advertises, as it words them. Empty when the notice prints none. | `2.00–5.00%` |
+| `yield_range` | text | optional column | The yields the notice advertises, where it prints them (a reoffering yield, which is not the coupon). | `1.98–3.90%` |
+| `maturities` | text | optional column | The years the issue matures in, as the notice prints them. Empty when it prints none. | `2026–2055` |
+| `purpose` | text | yes | What the notice says the money is for. | `Water, parks, streets and traffic signals, and stormwater projects ...` |
+| `notes` | text | optional column | What the notice says that the page's columns cannot: insurance, bond counsel, the underwriter, why one issue's yields sit below another's. | `Insured by BAM, which is why its yields sit below the 2022 issue's.` |
+| `bond_counsel` | text | optional column | The bond counsel the notice names. Kept as the notice's record; the page does not print it. | `Barley Snyder LLP` |
+| `underwriter` | text | optional column | The underwriter the notice names. Kept as the notice's record; the page does not print it. | `Citigroup Global Markets Inc.` |
+| `notice_url` | text | yes | The address of the published notice (the source of every figure on the row). | `https://lancasteronline.com/publicnotices/notice-notice-is-hereby-g...` |
+| `notice_published_on` | text | column yes, value may be empty | The date the notice was published, YYYY-MM-DD. | `2025-03-28` |
+
+### capital_financing.csv
+
+How a government's capital plan is paid for, printed at plan level by a document other than the plan itself (the City's CIP presentation, slide 8). One row per printed category, kept by hand because the chart is an image, with its page. The plan itself prints no funding, so this file is the only per-category answer and is never claimed for a single project.
+
+Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_financing.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `label` | text | yes | The category as the slide prints it. | `PENNVEST` |
+| `amount` | number | column yes, value may be empty | The printed dollar amount. | `243938254` |
+| `share` | number | column yes, value may be empty | The share of the plan the slide prints beside the amount, in whole percent. | `44` |
+| `source_doc` | text | yes | The document that prints the figure (a file in the government's sources folder). | `2027-2031-Capital-Budget-Presentation.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page that prints it. | `8` |
+| `basis` | choice: `printed`, `calculated` | yes | printed = the slide prints it; calculated = added up from printed rows (say what in `note`). | `printed` |
+| `term` | text | optional column | The id of this source's definition in content/terms.yaml `funding` (bond, grant, pennvest): the page links the name to it. Empty when the terms page defines nothing for this source. | `pennvest` |
+| `note` | text | optional column | Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts). | `The slide's categories add to $550,009,044, $104,000 more than the ...` |
 
 ### change_notes.csv
 
@@ -688,6 +762,23 @@ Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school_
 | `descriptions` | text | column yes, value may be empty | Description ids (from the descriptions file) for this unit; [n-m] picks paragraphs. | `p1-executive-department[1-2]` |
 | `aliases` | text | column yes, value may be empty | Other ids that mean the same unit. | `city-controller-treasurer` |
 | `notes` | text | column yes, value may be empty | Notes for people. | `The Mayor's department. Chart p1 shows Chief of Staff, Office of th...` |
+
+### pennvest_awards.csv
+
+What PENNVEST has awarded a government, one row per board action, typed from the Authority's own award release or board minutes with the address it came from. Kept by hand because an award is announced in a press release or a board minute, never on a page of the capital plan; the capital page lists them beside the bond issues, where the two kinds of committed money belong together. An award is a commitment already voted on, so it is never added to the plan's own funding categories (capital_financing.csv), which are what the plan expects to draw.
+
+Schema: `schemas/csv/pennvest_awards.schema.json`. Today's file(s): `governments/lancaster-city/mapping/pennvest_awards.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `awarded_on` | text | column yes, value may be empty | The date of the PENNVEST board meeting that made the award, YYYY-MM-DD. | `2026-01-21` |
+| `project` | text | yes | The project as the award describes it. | `Wastewater treatment plant: south train screens and the chlorinatio...` |
+| `kind` | choice: `award`, `increase` | yes | award = a new award; increase = more money added to an award the board already made. | `increase` |
+| `loan` | number | column yes, value may be empty | The loan principal the award approves, in dollars. Zero when the award is principal forgiveness only. | `49293000` |
+| `principal_forgiveness` | number | optional column | The part of the award PENNVEST's release calls a grant, which for federal revolving-fund money is principal forgiveness rather than a payment. Empty when the award has none. | `953206` |
+| `fund` | choice: `DWSRF`, `CWSRF`, `IIJA`, `state` | yes | The money behind the award: DWSRF = federal Drinking Water State Revolving Fund, CWSRF = federal Clean Water State Revolving Fund, IIJA = the 2021 Infrastructure Investment and Jobs Act, state = state funds only. PENNVEST's releases mark the first three with one, two or three asterisks. | `DWSRF` |
+| `note` | text | optional column | What the reader must know beside the row (an increase on an earlier award, a share paid by another party). | `An increase to the January 2026 award, approved at the board's July...` |
+| `source_url` | text | yes | The address of the release or board minutes that carries the award. Every figure on the row traces to it. | `https://www.pa.gov/agencies/pennvest/pennvest-newsroom/historic-sin...` |
 
 ### policy_notes.csv
 

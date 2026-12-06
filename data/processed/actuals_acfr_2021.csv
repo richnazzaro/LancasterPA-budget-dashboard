@@ -1,0 +1,62 @@
+fiscal_year,doc_type,fund,book_funds,acfr_fund,section,row_type,heading,line,basis,original,final,actual,variance,source_doc,source_page
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,"Real estate taxes, net of discount",budgetary,30300000,30300000,30814168,514168,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Real estate transfer tax,budgetary,1300000,1300000,1916420,616420,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,"Penalties, interest, and costs on delinquent real estate taxes",budgetary,101000,101000,145332,44332,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Earned income tax,budgetary,6500000,6500000,7117825,617825,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Taxes,Local services tax,budgetary,1550000,1550000,1565610,15610,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,subtotal,,Total taxes,budgetary,39751000,39751000,41559355,1808355,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Grants,budgetary,11000,11000,20278,9278,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,PA state reimbursement,budgetary,25000,25000,106383,81383,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Pension state aid,budgetary,3005000,3005000,2778838,-226162,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Public utility realty tax,budgetary,35000,35000,38678,3678,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,Intergovernmental revenues,Alcohol beverage tax,budgetary,31000,31000,1000,-30000,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,subtotal,,Total intergovernmental revenues,budgetary,3107000,3107000,2945177,-161823,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,,Licenses and permits,budgetary,2455000,2455000,2452688,-2312,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,,Fines and forfeitures,budgetary,2010000,2010000,1971756,-38244,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,,Rents and charges for services,budgetary,1003500,1003500,1399896,396396,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,,Investment income,budgetary,500,500,107239,106739,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,revenue,line,,Miscellaneous,budgetary,2557633,2557633,2659715,102082,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,transfer_in,line,,Interfund reimbursements,budgetary,4181052,4181052,3912087,-268965,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,transfer_in,line,,Sale of general capital assets,budgetary,510000,510000,578985,68985,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,transfer_in,line,,Transfers in,budgetary,4000000,4000000,8084667,4084667,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,transfer_in,subtotal,,Total other financing sources,budgetary,8691052,8691052,12575739,3884687,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,sources,total,,Total revenues and other financing sources,budgetary,59575685,59575685,65671565,6095880,COL-Financial-Statements-2021.pdf,172
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of the Mayor,budgetary,288701,288701,273220,15481,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of Neighborhood Engagement,budgetary,603772,603772,558770,45002,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Executive department,Office of the City Solicitor,budgetary,308700,308700,282051,26649,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Executive department,budgetary,1201173,1201173,1114041,87132,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Legislative department,Office of the City Council,budgetary,69700,69700,64103,5597,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Legislative department,Office of the City Clerk,budgetary,85167,85167,76459,8708,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Legislative department,budgetary,154867,154867,140562,14305,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,,Office of the City Treasurer/Controller,budgetary,17000,17000,17349,-349,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Accounting,budgetary,983298,983298,963036,20262,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Procurement and Collections,budgetary,99986,99986,112002,-12016,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Human Resources,budgetary,492759,492759,494535,-1776,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Bureau of Information Services,budgetary,744415,744415,824602,-80187,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Community Involvement,budgetary,659306,659306,681583,-22277,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Insurance,budgetary,647900,647900,592777,55123,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Administrative services,Fringe benefits,budgetary,3060000,3060000,3453559,-393559,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Administrative services,budgetary,6687664,6687664,7122094,-434430,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public safety,Bureau of Police,budgetary,26643612,26643612,26873576,-229964,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public safety,Bureau of Fire,budgetary,11847089,11847089,12917728,-1070639,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Public safety,budgetary,38490701,38490701,39791304,-1300603,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Office of the Director,budgetary,1656862,1656862,1538717,118145,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Building Code Administration,budgetary,513407,513407,490985,22422,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Property Maintenance,budgetary,1394848,1394848,1213044,181804,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Bureau of Planning,budgetary,585174,585174,491674,93500,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Community planning and economic development,Bureaur of Health,budgetary,286438,286438,199017,87421,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Community planning and economic development,budgetary,4436729,4436729,3933437,503292,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Office of the Director,budgetary,1412890,1412890,1915841,-502951,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Engineering,budgetary,736437,736437,761625,-25188,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Administration,budgetary,243710,243710,237019,6691,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Maintenance,budgetary,640580,640580,406061,234519,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Traffic,budgetary,1061708,1061708,994798,66910,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Streets: Motor Vehicles,budgetary,314987,314987,312687,2300,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Administration,budgetary,158350,158350,159755,-1405,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Buildings,budgetary,1307297,1307297,1456951,-149654,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Parks,budgetary,934117,934117,806175,127942,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Trees,budgetary,219810,219810,178610,41200,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,line,Public works,Bureau of Parks: Central Market building,budgetary,130735,130735,116725,14010,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,expenditure,subtotal,,Public works,budgetary,7160621,7160621,7346247,-185626,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,transfer_out,line,,Transfers out,budgetary,6412303,6412303,4838748,1573555,COL-Financial-Statements-2021.pdf,173
+2021,actual,General Fund,General Fund,General Fund,uses,total,,Total expenditures and other financing uses,budgetary,64561058,64561058,64303782,257276,COL-Financial-Statements-2021.pdf,173

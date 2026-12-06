@@ -52,8 +52,8 @@
     },
     "layout_family": {
       "type": "string",
-      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution", "variance_rows"],
-      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows). lineitem_columns books choose how pages are read with `reading`.",
+      "enum": ["lineitem_columns", "projection_book", "xposition_rows", "pde2028", "audited_report", "budget_resolution", "variance_rows", "capital_matrix"],
+      "description": "Which extractor reads the book. lineitem_columns = line items in printed year columns (City books); projection_book = multi-year projections; xposition_rows = County books, amounts rebuilt from their position on the page; pde2028 = Pennsylvania school district General Fund Budget form; audited_report = annual financial report schedules; budget_resolution = an adopting budget resolution; variance_rows = per-fund Revenue and Expense Summary reports (two budget years, variance and % change, department and object account rows); capital_matrix = a capital improvement plan (one row per project, one amount column per plan year, printed section totals). lineitem_columns books choose how pages are read with `reading`.",
       "examples": ["lineitem_columns"]
     },
     "folder": {
@@ -103,6 +103,41 @@
     "book_year": {"$ref": "#/$defs/year", "description": "The budget year of the book (County books, pde2028 forms). A July-June year is stored as the year it ends in: a 2026-2027 form has book_year 2027.", "examples": [2026]},
     "fiscal_year": {"$ref": "#/$defs/year", "description": "The year an audited report covers.", "examples": [2025]},
     "years": {"type": "array", "items": {"$ref": "#/$defs/year"}, "description": "Every year the book prints figures for.", "examples": [[2025, 2026]]},
+    "capital": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {"^_": {"description": "A comment for people reading the file; ignored by the scripts."}},
+      "required": ["sections"],
+      "description": "capital_matrix: how a capital-plan row is placed. The printed 'Total <label>' rows end the blocks, so every project between two totals belongs to the section its closing total names. Nothing about a government, fund or department is in the code.",
+      "properties": {
+        "plan_title": {"type": "string", "description": "The plan's title as printed on the cover or the first table page.", "examples": ["Adopted 2027 - 2031 Capital Budget"]},
+        "adopted_on": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date the plan was adopted, as printed.", "examples": ["2026-09-30"]},
+        "doc_type": {"type": "string", "enum": ["adopted", "plan"], "description": "What the document is: an adopted plan, or a plan the government published without an adoption date (the page shows the difference).", "examples": ["adopted"]},
+        "sections": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^_": {"description": "A comment."},
+            ".+": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fund"],
+              "properties": {
+                "fund": {"type": ["string", "null"], "description": "The site's fund name for the rows this section closes; null for a printed fund or plan total with no rows of its own."},
+                "department": {"type": ["string", "null"], "description": "The department those rows belong to, where the plan groups projects by one; null when the plan prints none."}
+              }
+            }
+          },
+          "description": "The printed label after 'Total ' -> the fund and department its block's rows belong to. A label naming the plan (no fund) is the grand total."
+        },
+        "row_labels": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "The labels the row column prints (a department or a fund, depending on the plan). Used only to strip a label the row text runs into; the closing section total decides the fund and department, so a row that prints no label is placed correctly.",
+          "examples": [["PARKS", "PW ADMIN", "STREETS"]]
+        }
+      }
+    },
     "entity": {"type": "string", "description": "The government's name as recorded for the book (today's County files).", "examples": ["County of Lancaster, PA"]},
     "title": {"type": "string", "description": "The document's title as printed.", "examples": ["Resolution No. 79 of 2025: the County of Lancaster's 2026 budget"]},
     "document_note": {"type": "string", "description": "A note about the document, for people (for example how its columns are labelled).", "examples": ["Text-layer book. Budget column is headed '2022 PROPOSED'; kept as doc_type 'proposed'."]},
@@ -288,11 +323,14 @@
           "fund": {"type": "string", "description": "The fund as the site names it.", "examples": ["Fund Y"]},
           "acfr_fund": {"type": "string", "description": "The fund as the report names it.", "examples": ["Children and Youth Services Fund"]},
           "book_funds": {"type": "array", "items": {"type": "string"}, "description": "The budget-book funds the schedule covers.", "examples": [["Fund H", "Fund R", "Fund EI"]]},
-          "page": {"$ref": "#/$defs/page", "description": "The schedule's PDF page.", "examples": [117]}
+          "page": {"$ref": "#/$defs/page", "description": "The schedule's PDF page; the sources page when the schedule is printed on two pages.", "examples": [117]},
+          "uses_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the second page of a schedule printed on two pages, the expenditures and other financing uses page. `page` is then the revenues and other financing sources page.", "examples": [118]}
         }
       }
     },
     "fund_balance_table_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the fund balance history table.", "examples": [127]},
+    "balance_sheet_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the balance sheet of the governmental funds (fund balance lines of the primary fund).", "examples": [27]},
+    "fund_statement_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the statement of revenues, expenditures and changes in fund balance of the governmental funds (the primary fund's beginning balance, net change and ending balance).", "examples": [29]},
     "gaap_statement_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the governmental funds statement.", "examples": [43]},
     "budget_to_gaap_note_page": {"$ref": "#/$defs/page", "description": "Audited report: PDF page of the note reconciling budget and GAAP figures.", "examples": [116]}
   }

@@ -1,0 +1,39 @@
+year,level,heading,line,org_codes,audited,book,diff,book_doc,book_page
+2022,line,Executive department,Office of the Mayor,1101000,477213,476273,940,2024-Adopted-Budget.pdf,50
+2022,line,Executive department,Office of Neighborhood Engagement,1103000;1104000,864384,864384,0,2024-Adopted-Budget.pdf,66
+2022,line,Executive department,Office of the City Solicitor,1102000,337620,380678,-43058,2024-Adopted-Budget.pdf,52
+2022,line,Legislative department,Office of the City Council,1201000,65065,65065,0,2024-Adopted-Budget.pdf,55
+2022,line,Legislative department,Office of the City Clerk,1202000,79341,79341,0,2024-Adopted-Budget.pdf,57
+2022,line,,Office of the City Treasurer/Controller,1403000,17360,17360,0,2024-Adopted-Budget.pdf,59
+2022,line,Administrative services,Bureau of Accounting,1400000;1401000,1205091,1145627,59464,2024-Adopted-Budget.pdf,74
+2022,line,Administrative services,Bureau of Procurement and Collections,1402000,105085,105085,0,2024-Adopted-Budget.pdf,80
+2022,line,Administrative services,Bureau of Human Resources,1405000,654430,654430,0,2024-Adopted-Budget.pdf,86
+2022,line,Administrative services,Bureau of Information Services,1404000,1194609,1194609,0,2024-Adopted-Budget.pdf,83
+2022,line,Administrative services,Community Involvement,1406000,697179,697179,0,2024-Adopted-Budget.pdf,89
+2022,line,Administrative services,Insurance,1407000,688081,688081,0,2024-Adopted-Budget.pdf,90
+2022,line,Administrative services,Fringe benefits,1408000,2788954,2788954,0,2024-Adopted-Budget.pdf,91
+2022,line,Public safety,Bureau of Police,1501001,27575093,28167629,-592536,2024-Adopted-Budget.pdf,93
+2022,line,Public safety,Bureau of Fire,1502001,13471427,13910970,-439543,2024-Adopted-Budget.pdf,111
+2022,line,Community planning and economic development,Office of the Director,1601000,1541614,1541614,0,2024-Adopted-Budget.pdf,121
+2022,line,Community planning and economic development,Building Code Administration,1603000,562888,562888,0,2024-Adopted-Budget.pdf,129
+2022,line,Community planning and economic development,Property Maintenance,1604000;1605000,1413312,1413112,200,2024-Adopted-Budget.pdf,132
+2022,line,Community planning and economic development,Bureau of Planning,1602000;1606000,519427,469948,49479,2024-Adopted-Budget.pdf,125
+2022,line,Community planning and economic development,Bureaur of Health,1607000,274519,274519,0,2024-Adopted-Budget.pdf,138
+2022,line,Public works,Office of the Director,1810000,1666825,1666825,0,2024-Adopted-Budget.pdf,141
+2022,line,Public works,Bureau of Engineering,1820000,484129,484129,0,2024-Adopted-Budget.pdf,145
+2022,line,Public works,Bureau of Streets: Administration,1841000,188410,188410,0,2024-Adopted-Budget.pdf,147
+2022,line,Public works,Bureau of Streets: Maintenance,1843000,502922,502922,0,2024-Adopted-Budget.pdf,149
+2022,line,Public works,Bureau of Streets: Traffic,1830000,811560,810744,816,2024-Adopted-Budget.pdf,151
+2022,line,Public works,Bureau of Streets: Motor Vehicles,1850000,409870,409870,0,2024-Adopted-Budget.pdf,155
+2022,line,Public works,Bureau of Parks: Administration,1860000,201012,201012,0,2024-Adopted-Budget.pdf,159
+2022,line,Public works,Bureau of Parks: Buildings,1861000,1506128,1692965,-186837,2024-Adopted-Budget.pdf,160
+2022,line,Public works,Bureau of Parks: Parks,1862000,917379,910336,7043,2024-Adopted-Budget.pdf,163
+2022,line,Public works,Bureau of Parks: Trees,1863000,13262,0,13262,2024-Adopted-Budget.pdf,
+2022,line,Public works,Bureau of Parks: Central Market building,1864000,131529,0,131529,2024-Adopted-Budget.pdf,
+2022,line,,Transfers out,1409000,10389675,3730487,6659188,2024-Adopted-Budget.pdf,92
+2022,fund,General Fund,sources (Original),,62928209,64849209,-1921000,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
+2022,fund,General Fund,sources (Final),,62928209,64849209,-1921000,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
+2022,fund,General Fund,uses (Original),,66976980,67044983,-68003,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
+2022,fund,General Fund,uses (Final),,66976980,67044983,-68003,2023-City-of-Lancaster-ADOPTED-Budget-122022.pdf,42
+2022,fund,General Fund,sources (Actual),,66707494,66606095,101399,2024-Adopted-Budget.pdf,39
+2022,fund,General Fund,uses (Actual),,71755393,66095446,5659947,2024-Adopted-Budget.pdf,39

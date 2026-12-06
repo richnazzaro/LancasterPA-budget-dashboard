@@ -48,6 +48,7 @@ features:
   reserve: auto                          # the form's Fund Balance Summary page feeds balance.csv; shown once the parse step writes it
   staffing: "off"                        # the form prints no staffing schedule
   actuals: "off"                         # audited reports are not part of the first pass
+  audited: "off"                         # the District's audited figures show on its Fund Balance page
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)
   tax_estimate: auto                     # mapping/tax_rates.csv has the millage each form prints (2021-22 to 2026-27)

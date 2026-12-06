@@ -13,6 +13,33 @@
    "type": "string",
    "description": "What the main fund's balance is, shown after the fund table. {{open}} is a link to the fund's page."
   },
+  "funding": {
+   "type": "array",
+   "description": "The ways a project on the capital page is paid for (a bond, a grant, a state loan), shown in their own panel under the figure words. The capital page links each one to its anchor here (term-<id>). Omit it for a government whose capital page names none.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Anchor id, used in links from the capital page (term-<id>)."
+     },
+     "title": {
+      "type": "string",
+      "description": "The term's heading, in the government's own spelling (PENNVEST, not Pennvest)."
+     },
+     "text": {
+      "type": "string",
+      "description": "The definition."
+     }
+    }
+   }
+  },
   "not_shown": {
    "type": "object",
    "additionalProperties": false,
@@ -52,6 +79,10 @@
      "id": {
       "type": "string",
       "description": "The figure's id (a `display.measures` key, plus income and calculated)."
+     },
+     "title": {
+      "type": "string",
+      "description": "The heading, where the id is not the word the page should print (income shows as \"Income\", calculated as its tag). Omitted for a figure the site's own label already names."
      },
      "text": {
       "type": "string",

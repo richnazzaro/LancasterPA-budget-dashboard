@@ -1,0 +1,19 @@
+# COL-Financial-Statements-2024.yaml — one City audited report: where its General Fund schedule and balance are.
+# Schema: schemas/book.schema.json. Read by scripts/extract_county_acfr.py (layout_family audited_report).
+source_doc: COL-Financial-Statements-2024.pdf
+layout_family: audited_report
+status: draft
+title: City of Lancaster, Pennsylvania, Financial Statements and Required Supplementary Information, year ended December 31, 2024
+fiscal_year: 2024
+url: https://www.cityoflancasterpa.gov/wp-content/uploads/2025/12/COL-Financial-Statements-2024.pdf
+downloaded: '2026-12-05'
+pdf_pages: 184
+page_note: All pages are PDF page numbers (the printed page number is lower).
+schedules:
+- fund: General Fund
+  acfr_fund: General Fund
+  book_funds: [General Fund]
+  page: 174          # the revenues and other financing sources page
+  uses_page: 175     # the expenditures and other financing uses page
+balance_sheet_page: 27   # Balance Sheet - Governmental Funds
+fund_statement_page: 29  # Statement of Revenues, Expenditures, and Changes in Fund Balance - Governmental Funds

@@ -16,6 +16,7 @@ figures:
       Department of Education (PDE-2028). Each form prints one year, July 1 to June 30, and the site shows the figure
       that form reports. It is the district's plan for the year, not what it went on to spend.
   - id: income
+    title: Income
     text: >-
       Money coming in from outside the district: its local, state and federal revenue — taxes, state and federal
       payments, tuition and interest. The form also lists, beside its revenues, **money the district borrows**

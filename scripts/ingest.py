@@ -351,6 +351,13 @@ def _pde2028(pdf, cfg, gov):
     return extract_pde2028.run(pdf, gov.processed, gov=gov, cfg=cfg)
 
 
+def _capital_books(gov, pdfs):
+    """Capital improvement plans: one table per PDF, read as a family. Their rows never become the canonical
+    budget tables (a capital plan has no account codes and no operating figure), so `parse` does not handle them."""
+    import extract_capital
+    return extract_capital.run(gov, pdfs)
+
+
 READERS = {
     ("lineitem_columns", "word_boxes"): Reader("book", lambda pdf, cfg, gov: extract_layout.run(pdf, None, gov.processed, gov=gov)),
     ("lineitem_columns", "char_rows"): Reader("book", lambda pdf, cfg, gov: extract_budget.run(pdf, gov.processed, gov=gov, cfg=cfg)),
@@ -360,10 +367,12 @@ READERS = {
     ("budget_resolution", None): Reader("family", _resolutions),
     ("variance_rows", None): Reader("family", _summaries),
     ("audited_report", None): Reader("family", _audited_reports),
+    ("capital_matrix", None): Reader("family", _capital_books),
 }
 # The order the "family" readers run in after the per-book readers: resolutions and audited reports are checked
-# against the budget books' output, and the summary reports against the resolutions', so they come after them.
-FAMILY_ORDER = ["xposition_rows", "budget_resolution", "variance_rows", "audited_report"]
+# against the budget books' output, and the summary reports against the resolutions', so they come after them. A
+# capital plan depends on no other family, so it runs last.
+FAMILY_ORDER = ["xposition_rows", "budget_resolution", "variance_rows", "audited_report", "capital_matrix"]
 
 
 def reader_key(cfg):
@@ -463,7 +472,8 @@ def context_facts(gov, pdfs):
 # After the per-book readers: the family readers and the context-facts check, in this order. The resolutions are
 # checked against the budget books' output, the summary reports against the resolutions', context facts cite the
 # resolutions and books, and the audited reports are tied out to the books.
-AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance_rows", "audited_report"]
+AFTER_BOOKS = ["xposition_rows", "budget_resolution", "context_facts", "variance_rows", "audited_report",
+               "capital_matrix"]
 # A family that runs whenever another one does (the resolutions are re-checked against fresh budget books).
 RUNS_WITH = {"xposition_rows": ["budget_resolution"]}
 
