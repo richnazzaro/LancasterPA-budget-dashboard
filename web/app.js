@@ -5428,7 +5428,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
     const P = CAP;
     if (!P) {
-      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Capital plan</h1></header>
+      return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">Capital Plan</h1></header>
         <p class="lede-sm">${T.capital_missing || `This site has no capital plan for ${esc(CFG.label)} yet.`}</p>` };
     }
     const years = P.plan.years, first = years[0], last = years[years.length - 1];
@@ -5438,7 +5438,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const deptOf = (p) => p.department || '';
     const byDept = rows.some((p) => deptOf(p));
     const total = P.plan.total != null ? capSrc(P, money(P.plan.total), P.plan.source) : '';
-    document.title = pageTitle(`${CFG.label} capital plan`);
+    document.title = pageTitle('Capital Plan');
     const zero = (p) => p.amounts.every((a) => !a.v);
     const yearCell = (a) => `<td class="num">${a.v ? capSrc(P, money(a.v), a) : '<span class="cap-zero">–</span>'}</td>`;
     const proj = (p, i, cells = '', cols = 2) => {
@@ -5478,13 +5478,13 @@ ${L.columns.map((keys) => `        <div class="about-col">
     };
     const options = P.funds.map((f) => `<option value="${esc(f.name)}"${fund && f.name === fund.name ? ' selected' : ''}>${esc(f.name)}</option>`).join('');
     const html = `
-      <header class="page-head"><h1 id="page-h" tabindex="-1">Capital plan</h1></header>
+      <header class="page-head"><h1 id="page-h" tabindex="-1">Capital Plan</h1></header>
       <div class="lede-sm">${T.capital_lede || ''}</div>
       <p class="cap-fact">${T.capital_adopted ? `${T.capital_adopted} ` : ''}<strong>${total}</strong> over ${yl(first)}–${yl(last)}${P.plan.adopted_on ? `, adopted ${esc(P.plan.adopted_on)}` : ''}.</p>
       <section class="panel" id="sec-cap-years" tabindex="-1" aria-labelledby="cap-years-t">
         <h2 class="panel-title" id="cap-years-t">The plan by year and by fund</h2>
         <div class="panel-note">${T.capital_years || ''}</div>
-        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Capital plan by fund and year">
+        <div class="table-scroll"><table class="table ledger cap-summary" aria-label="Capital Plan by fund and year">
           <thead><tr><th scope="col">Fund</th>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}<th scope="col" class="num">${yl(first)}–${yl(last)}</th></tr></thead>
           <tbody>${P.funds.map(fundRow).join('')}</tbody></table></div>
       </section>
@@ -5756,7 +5756,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (a.dataset.nav === 'balance') a.closest('li').hidden = !CFG.fund_balance_page; // a government whose forms print a Fund Balance and a debt schedule has the page
       if (a.dataset.nav === 'capital') { // only a government whose build wrote capital.json (manifest features.capital)
         a.closest('li').hidden = !has('capital');
-        a.textContent = CFG.text?.capital_nav || 'Capital plan';
+        a.textContent = CFG.text?.capital_nav || 'Capital Plan';
       }
       if (a.dataset.nav === 'tax') a.closest('li').hidden = !TAXR?.rates?.length || !has('tax_estimate'); // What would you pay? needs web/data/tax_rates.json and the government's tax_estimate feature
     });
