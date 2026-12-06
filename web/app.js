@@ -5179,6 +5179,7 @@
       income: () => AT('income', [ownFunds(), termHref('term-income'), resv]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
       corrections: () => AT('corrections', [correctionsHTML]),
+      limits: () => AT('limits'),
       who: () => (CFG.contact_email ? AT('who', [esc(CFG.contact_email)]) : ''),
       data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
       contact: () => (CFG.contact_email ? AT('contact', [esc(CFG.contact_email)]) : ''),

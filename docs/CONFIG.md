@@ -540,7 +540,7 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 
 A hand-written note about one pair of budget figures, shown on one page and aimed at one department, bureau, fund or the page itself.
 
-Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`.
+Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/lancaster-city/notes/change_notes.csv`, `governments/lancaster-county/notes/change_notes.csv`, `governments/lancaster-sd/notes/change_notes.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
