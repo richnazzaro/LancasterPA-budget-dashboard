@@ -21,9 +21,23 @@ A City book is a line-item book: every line has a 7–8 digit org code and a 6-d
 
 - **Proposed and Revised** for the newest year (2027), from the newest book's columns.
 - **Projected** for the prior year (2026), from the revision the book prints.
-- **Actual** for past years, from the book printed two years later. This is a book Actual, not an audited figure; `features.actuals` is off because the City's ACFR actuals are not wired yet.
+- **Actual** for past years, from the book printed two years later. This is the book's Actual, not an audited figure. The annual audit report's General Fund schedule is shown beside it, never in its place (`features.audited`; see "The audit report" below).
 - **Projection** for years after the newest, from the projections book; never a selectable year.
 - **Adopted** and **Amended** are selectable when a book prints those columns.
+
+## The audit report
+
+The City's annual financial statements (`COL-Financial-Statements-<year>.pdf` in `governments/lancaster-city/sources/`) are read for three things: the General Fund's Budgetary Comparison Schedule (two pages: sources, then uses), the General Fund column of the governmental funds balance sheet, and the same column of the governmental funds statement of revenues, expenditures and changes in fund balance. The reader is `scripts/extract_county_acfr.py` (layout family `audited_report`).
+
+To add a year:
+
+1. Put the PDF in `governments/lancaster-city/sources/`.
+2. Copy the newest `governments/lancaster-city/books/COL-Financial-Statements-<year>.yaml` and change `source_doc`, `title`, `fiscal_year`, `url`, `downloaded`, `pdf_pages` and the four page numbers (`page` = sources page, `uses_page`, `balance_sheet_page`, `fund_statement_page`; PDF page numbers).
+3. `python scripts/budget.py --gov lancaster-city --all`: every check must pass.
+4. `python scripts/crosscheck_audit.py --gov lancaster-city`: any bureau line it reports as unmapped needs a row in `mapping/audit_lines.csv` (the book org codes the line covers, and the arithmetic in `evidence`).
+5. `python scripts/build_dataset.py --all` and `python scripts/check_dataset.py --all`.
+
+The schedule is Required Supplementary Information: the auditor applies limited procedures and gives no opinion on it, so the site labels it "Audit report". The balance-sheet figures are covered by the opinion and are labelled "Audited". Both labels and the notes are `display.audited` in `government.yaml`.
 
 ## Run the pipeline
 

@@ -1230,7 +1230,13 @@
     const entries = resSorted();
     // The audit report's balance sheet, where the government's audit covers a year (budget.json `audited`): one column
     // beside the book's year-end balance, a quiet note where the two differ, and the balance's components below.
-    const au = auA(), balLab = au ? au.labels.balance_label : '', cols = au ? 5 : 4;
+    const au = auA(), balLab = au ? au.labels.balance_label : '', cols = au ? 6 : 4;
+    // The audited balance's own change from the year before, side by side with the book's change and never mixed with it:
+    // only where the audit prints both year-ends.
+    const auChg = (x) => {
+      const cur = x.measure === 'actual' ? auBalTotal(x.year) : null, prev = cur ? auBalTotal(x.year - 1) : null;
+      return cur && prev ? chgHTML({ d: cur.v - prev.v, p: pctOf(cur.v - prev.v, prev.v) }) : '—';
+    };
     const colorsLegend = [
       entries.some((x) => x.measure === 'actual') && `<li><i class="sw"></i>Actual</li>`,
       entries.some((x) => x.measure === 'projected') && `<li><i class="sw hatched" style="--c:${SEL}"></i>Projected</li>`,
@@ -1246,7 +1252,7 @@
         ab && Math.abs(d) > 5 ? `<div class="res-note-text"><span class="res-flag">${esc(balLab)}.</span> The ${esc(balLab.toLowerCase())} balance sheet puts the 12/31/${x.year} balance at ${srcDoc(money(ab.v), ab.doc, ab.p)}, ${money(Math.abs(d))} ${d > 0 ? 'below' : 'above'} the ${srcDoc(money(xe.v), x.doc, xe.p)} the ${resBookYear(x)} ${esc(bookWord())} printed as ${esc(figLab)}.</div>` : '',
       ].filter(Boolean).join('');
       const noteRow = notes ? `<tr class="res-note-row"><td colspan="${cols}">${notes}</td></tr>` : '';
-      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td>` : ''}<td class="num">${chgHTML(xc)}</td></tr>${noteRow}`;
+      return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td><td class="num">${auChg(x)}</td>` : ''}</tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
     const detail = e.lines.length > 1
@@ -1267,7 +1273,7 @@
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="Year-end ${pfName()} balance by year: ${esc(entries.map((x) => `${yl(x.year)} ${LABEL[x.measure]} ${money(resEnd(x).v)}`).join(', '))}. The table below has the values."></canvas></div>${annot}</section>
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${esc(resLabel(e))}: How the Balance Changes</h2>${detail}${reserveTie(e)}${auBalHTML}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Year-End Balance by Year</h2><div class="table-scroll"><table class="table tight">
-        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th>${au ? `<th scope="col" class="num">${esc(balLab)}</th>` : ''}<th scope="col" class="num">Change</th></tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
+        <thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Year-end balance</th><th scope="col" class="num">Change</th>${au ? `<th scope="col" class="num">${esc(balLab)}</th><th scope="col" class="num">${esc(balLab)} change</th>` : ''}</tr></thead><tbody>${yrRows}</tbody></table></div></section>`;
   }
   function drawReserve() {
     if (!has('reserve_curve')) { if (formRes()) drawFormBalance(); else drawCountyBalance(); return; }
