@@ -4,7 +4,10 @@ status: reviewed
 _review_notes:
 - the form covers the year ending 06/30/2023 (its Fund Balance Summary and Schedule of Indebtedness print 06/30/2022 and 06/30/2023), so it is stored as book_year 2023
 - downloaded from PDE's GFB data page (docs/SCHOOL_DISTRICT.md "Finding the budget PDFs"); printed 2022-05-19
-- the 2022-23 filing carries the form twice (pages 7-35 and 37-65); this book reads the first copy
+- 'the 2022-23 filing carries the form twice, each printing opening with its validations sheet (pages 6-35, printed
+  2022-05-19, and 36-65, printed 2022-06-30); this book reads the first. The two print the same figures on every page
+  this book reads; they differ only on the RETR page (p11 vs p41, homestead exclusion $25,594.90 vs $25,619.23 and
+  10,528 vs 10,518 homestead/farmstead properties), which nothing reads'
 source_doc: 2022-23 gfb lancaster sd.pdf
 layout_family: pde2028
 kind: budget
@@ -35,7 +38,12 @@ _form:
   kind: school_district
   printings:
   - pages:
-    - - 4
-      - 33
+    - - 6
+      - 35
     printed: '2022-05-19'
     placed: true
+  - pages:
+    - - 36
+      - 65
+    printed: '2022-06-30'
+    placed: false
