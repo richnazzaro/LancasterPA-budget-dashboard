@@ -61,8 +61,10 @@ python scripts/extract_org_descriptions.py
 | `notes/line_notes.csv` | a sourced note about one line in one year |
 | `notes/staffing_corrections.csv` | staffing rows the book prints badly |
 | `content/rules/tax_limit.yaml`, `content/rules/tax_limit_lines.csv` | which General Fund lines count as tax revenue for the charter limit |
-| `content/org_descriptions.csv` | one description per department/bureau (265 rows; from the descriptions PDF) |
+| `content/org_descriptions.csv` | one description per department/bureau (39 rows; from the descriptions PDF) |
 | `content/calendar.yaml` | the charter and capital steps on the budget calendar |
+
+The drafters fill some of these from the books' line items on every `python scripts/budget.py --gov lancaster-city --all`: `mapping/org_structure.csv` (each org code's fund and printed names), `mapping/units.csv` (each unit the org structure names), and `notes/sign_corrections.csv` (each minus sign the printed totals prove). The to-do list names every org code it could not place, and every unit you still have to set. The names, kinds, divisions and the income rules are yours; `mapping/tax_rates.csv` and `notes/policy_notes.csv` are typed by hand.
 
 Positions are read from the book's staffing schedules; there is no hand-kept positions file. Staffing, projections, the 6% test, income sources, unit descriptions, the reserve curve and the calendar are all `auto` features in `government.yaml`, so they switch on from the data and the files above.
 

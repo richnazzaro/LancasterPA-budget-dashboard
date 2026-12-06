@@ -52,6 +52,11 @@ def explanations(members, column, gap):
 def candidates(doc):
     v = pd.read_csv(OUT_DIR / f"validation_{doc}.csv")
     li = pd.read_csv(OUT_DIR / f"line_items_{doc}.csv", dtype={"account_code": str})
+    return candidates_from(v, li)
+
+
+def candidates_from(v, li):
+    """The rule above on a validation table and a line-items table already in memory."""
     flips, ambiguous = [], []
     for _, r in v[(v.level == "section") & ~v.passed].iterrows():
         members = li[li.bureau == r.label]

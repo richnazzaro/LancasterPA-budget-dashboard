@@ -1,0 +1,34 @@
+department,unit,kind,division,chart_page,descriptions,aliases,notes
+Debt & Other Financing,,whole-department,,,,,"Form function 5100 (p17): debt service and other financing uses. One function, so no units under it; the row names the function in unit."
+Debt & Other Financing,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,Form function 5100 (p17).
+Facilities Acquisition,,department,,,,,Form functions 4000-4999: capital outlay. Printed by the 2021-22 and 2022-23 forms only (not in 2025-26 or 2026-27).
+Facilities Acquisition,"4000 Facilities Acquisition, Construction and Improvement Services",bureau,,,,,Form function 4000 (2021-22 and 2022-23 forms).
+Federal revenue,,department,,,,,"Form's 8000 Revenue from Federal Sources (p6-7): Title grants, Medicaid and the bond interest subsidy."
+Federal revenue,8000 Revenue from Federal Sources,whole-department,,,,,Form's revenue group 8000 (p6-7).
+Instruction,,department,,,,,"Form functions 1000-1999 (expenditure detail p14-15): regular and special education, vocational, other instructional programs, pre-kindergarten."
+Instruction,1100 Regular Programs - Elementary / Secondary,bureau,,,,,Form function 1100 (p14).
+Instruction,1200 Special Programs - Elementary / Secondary,bureau,,,,,Form function 1200 (p14).
+Instruction,1300 Vocational Education,bureau,,,,,Form function 1300 (p14).
+Instruction,1400 Other Instructional Programs - Elementary / Secondary,bureau,,,,,Form function 1400 (p14).
+Instruction,1500 Nonpublic School Programs,bureau,,,,,Form function 1500 (printed by the 2023-24 form and earlier; not printed in 2025-26 or 2026-27).
+Instruction,1700 Higher Education Programs for Secondary Students,bureau,,,,,Form function 1700 (p14).
+Instruction,1800 Pre-Kindergarten,bureau,,,,,Form function 1800 (p14-15).
+Local revenue,,department,,,,,"Form's 6000 Revenue from Local Sources (p6): taxes, investment earnings and other local money."
+Local revenue,6000 Revenue from Local Sources,whole-department,,,,,Form's revenue group 6000 (p6).
+Noninstructional Services,,department,,,,,Form functions 3000-3999 (p16-17): student activities and community services.
+Noninstructional Services,3200 Student Activities,bureau,,,,,Form function 3200 (p16-17).
+Noninstructional Services,3300 Community Services,bureau,,,,,Form function 3300 (p17).
+Other financing,,department,,,,,"Form's 9000 Other Financing Sources (p7): borrowing and transfers in. Transfers are not income (income_rules.csv); borrowing shows as ""Borrowed money"" in the Income Sources panel."
+Other financing,9000 Other Financing Sources,whole-department,,,,,Form's revenue group 9000 (p7).
+State revenue,,department,,,,,"Form's 7000 Revenue from State Sources (p6): basic and special education funding, pensions, transportation and the rest."
+State revenue,7000 Revenue from State Sources,whole-department,,,,,Form's revenue group 7000 (p6).
+Support Services,,department,,,,,"Form functions 2000-2999 (p15-16): student and instructional staff services, administration, health, business, plant, transportation, central services."
+Support Services,2100 Support Services - Students,bureau,,,,,Form function 2100 (p15).
+Support Services,2200 Support Services - Instructional Staff,bureau,,,,,Form function 2200 (p15).
+Support Services,2300 Support Services - Administration,bureau,,,,,Form function 2300 (p15).
+Support Services,2400 Support Services - Pupil Health,bureau,,,,,Form function 2400 (p15).
+Support Services,2500 Support Services - Business,bureau,,,,,Form function 2500 (p15-16).
+Support Services,2600 Operation and Maintenance of Plant Services,bureau,,,,,Form function 2600 (p16).
+Support Services,2700 Student Transportation Services,bureau,,,,,Form function 2700 (p16).
+Support Services,2800 Support Services - Central,bureau,,,,,Form function 2800 (p16).
+Support Services,2900 Other Support Services,bureau,,,,,Form function 2900 (p16).

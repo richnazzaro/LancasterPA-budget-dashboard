@@ -11,6 +11,12 @@ years: [2025, 2026]
 edition: 'Presented for adoption: cover letter dated December 3, 2025; adoption vote scheduled for December 24, 2025 (p2).'
 layout: "Line items from the 'Department Account' reports: General Fund revenue pp9-11, expenditure pp12-28; Other Funds
   pp114-123. Department pages pp32-147 are checked line by line."
+pages:
+  # The executive-summary page of each department (scripts/extract_org_descriptions.py): a single page, or a
+  # [first, last] pair for one summary that runs over two pages. The page after each is the department's account table.
+  descriptions: [31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 72, 74, 76, 78, 80, 83, 85,
+    [88, 89], 94, 96, 98, 101, 103, 107, 125, 127, 129, 131, 134, 137, 139, 142, 144, 146]
+
 department_pages:
   # The department pages fold the Facilities Management costs charged to a human-services fund into that fund's
   # department (the Other Funds detail and by-department reports list them under A3100 Facilities Management). The

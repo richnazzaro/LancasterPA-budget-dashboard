@@ -410,9 +410,9 @@ details.values summary:hover { color: var(--fg); }
 
 /* Controls: a compact bar naming the view in force, folded by default at every width, and pinned to the top of the main
    column while the page scrolls (never over the contents rail). Tapping it opens the fields: the status stamp, then one
-   group named "View" (Budget year, Compare with, Fund, the Spending / Income tabs) and last "What do these mean?". It
+   group named "View" (Budget year, Compare with, Fund; no Spending / Income switch) and last "What do these mean?". It
    folds again on a scroll, on Escape, or as soon as a choice is made in it (app.js `foldControls()`). The bar is opaque
-   paper; once pinned (.is-stuck, set in app.js) a 1px ink rule runs under it. --pin-h (app.js) is the pinned height;
+   paper in a 1px border frame; pinned (.is-stuck, set in app.js) it firms to --border-strong. --pin-h is the pinned height;
    html's scroll-padding-top keeps jumps and focus below it. */
 /* The scrollbar's gutter is always reserved: the rail is the same width on a long page as on a short one, so the
    wordmark cannot re-wrap when a page's length changes, and a browser with classic scrollbars is measured the same
@@ -629,7 +629,7 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 
 /* ---------------------------------------------------------------------------------------------------------
    Home overview: Totals by Year and the "What changed" summary side by side at the top of the page.
-   Controls: collapsible behind a summary line on phones only; always open on wider screens.
+   Controls: a compact summary bar at every width (see Controls above).
    --------------------------------------------------------------------------------------------------------- */
 .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; margin: 0 0 32px; }
 .overview > .panel { margin: 0; }

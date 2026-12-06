@@ -36,6 +36,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from county_ocr_corrections import proposals_for, write_proposals  # noqa: E402
 from county_rows import (DEPT_CODE_RE, Primary, amount, ocr_bounds, ocr_lines,  # noqa: E402
                          ocr_words, open_pdf, page_kind, read_page, read_words,
                          split_label)
@@ -75,12 +76,14 @@ def row_keys(rows):
 class Corrections:
     """Cell and label fixes for misread OCR, from the government's notes/ocr_corrections.csv.
 
-    Each row names a page, the row's label as read (row_keys), a column
-    ("label", "budget_<year>", "variance" or "percent"), the text as read
-    (ocr_text) and the corrected value, with the evidence; the columns are
-    those of the city's ocr_corrections.csv. A fix whose row or value as
-    read is not found is reported as a failed check, so a re-OCR that reads
-    differently cannot slip by.
+    A fix is found by its page, its row (the row's label as the reader builds
+    it, row_keys) and its column ("label", "budget_<year>", "variance" or
+    "percent"), never by the text OCR saw: ocr_text is evidence only, so a
+    Tesseract that reads the cell differently still gets the same fix. The
+    columns are those of the city's ocr_corrections.csv. A fix whose row is
+    not found on its page is reported as a failed check, so a re-OCR that
+    reads the label differently cannot slip by. (A "label" fix names the row
+    by the label as read, which is the text it corrects.)
     """
 
     FIELDS = {"variance": 2, "percent": 3}
@@ -106,26 +109,21 @@ class Corrections:
                 continue
             r = hit[0]
             if c["column"] == "label":
-                if " ".join(t for t, _ in r["label_words"]) != c["ocr_text"]:
-                    self.stale.append((page_no, f"correction {c['row_label']} label: read differently"))
-                    continue
                 # keep the words' positions: re-split the corrected text over the old x0s
                 xs = [x for _, x in r["label_words"]]
+                read = " ".join(t for t, _ in r["label_words"])
                 new = c["corrected_value"].split(" ")
                 r["label_words"] = [(t, xs[min(j, len(xs) - 1)]) for j, t in enumerate(new)]
-                r.setdefault("as_read", []).append(f"label={c['ocr_text']}")
+                r.setdefault("as_read", []).append(f"label={read}")
             else:
                 field = c["column"]
                 if field.startswith("budget_"):
                     j = years.index(int(field[7:]))
                 else:
                     j = self.FIELDS[field]
-                if r["cells"][j] != c["ocr_text"]:
-                    self.stale.append((page_no, f"correction {c['row_label']} {field}: "
-                                                f"read {r['cells'][j]!r}, not {c['ocr_text']!r}"))
-                    continue
-                r["cells"][j] = c["corrected_value"]
-                r.setdefault("as_read", []).append(f"{field}={c['ocr_text']}")
+                if r["cells"][j] != c["corrected_value"]:
+                    r.setdefault("as_read", []).append(f"{field}={r['cells'][j]}")
+                    r["cells"][j] = c["corrected_value"]
             self.used.add(i)
         return rows
 
@@ -146,6 +144,8 @@ class Book:
         self.dept_pages = []     # department page lines and totals (newer books only)
         self.groups = {}         # 2-digit account group -> printed name ("61" -> "Taxes")
         self.variance = []       # (page, label, y1, y2, printed variance)
+        self.proposals = []      # OCR fixes the printed arithmetic singles out (county_ocr_corrections), rows as read
+        self.proposals_unresolved = 0
         self.unparsed = []
 
     # --- reading -------------------------------------------------------------
@@ -197,6 +197,10 @@ class Book:
                 self.unparsed.append((page_no, "no column header"))
                 prev_kind = kind
                 continue
+            if self.cfg.get("ocr"):
+                found, unresolved = proposals_for(self.doc, page_no, rows, row_keys(rows), b["years"])
+                self.proposals += found
+                self.proposals_unresolved += unresolved
             rows = self.corrections.apply(page_no, rows, b["years"])
             bounds = b
             if self.years is None:
@@ -598,6 +602,8 @@ def run(pdf, gov, quiet=False):
                 source_doc=book.doc, source_page=r.source_page))
     pd.DataFrame(long_rows, columns=LONG_COLUMNS).to_csv(out_dir / f"budget_long_{pdf.stem}.csv", index=False)
     checks.to_csv(out_dir / f"validation_{pdf.stem}.csv", index=False)
+    if cfg.get("ocr"):
+        write_proposals(out_dir / f"ocr_proposals_{pdf.stem}.csv", book.proposals)
 
     failed = checks[~checks.passed]
     unreviewed = failed[failed.acknowledged == ""]
@@ -610,6 +616,9 @@ def run(pdf, gov, quiet=False):
         print(f"  {sec:12s} {side:8s} {y1}: {g[f'budget_{y1}'].sum():>14,.0f}   {y2}: {g[f'budget_{y2}'].sum():>14,.0f}")
     print(f"  checks: {len(checks)}  passed {int(checks.passed.sum())}  "
           f"failed {len(failed)} (reviewed {len(failed) - len(unreviewed)}, unreviewed {len(unreviewed)})")
+    if cfg.get("ocr"):
+        print(f"  OCR proposals: {len(book.proposals)} rows the printed arithmetic singles out; "
+              f"{book.proposals_unresolved} other rows off that % change cannot settle")
     for _, f in unreviewed.head(40).iterrows():
         print(f"    FAIL p{f.source_page} {f.check}: {f.label} [{f.column}] printed {f['printed']:,} parsed {f['parsed']:,} diff {f['diff']:,}")
     if len(unreviewed) > 40:

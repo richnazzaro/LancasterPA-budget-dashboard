@@ -25,12 +25,27 @@ their level-1 parent.
 
 Needs pdfplumber (requirements.txt). Run by hand when the city publishes a new edition:
     python scripts/extract_org_descriptions.py
+
+Second page shape, "summary pages" (a budget book that opens each department with an executive-summary page: a
+title block, a metadata block whose first line names the department, then sections under centred headings). Which pages hold one is the book YAML's `pages.descriptions` (a list of pages; a [first, last] pair is
+one summary that runs over several pages). `run(pdf, cfg, gov)` reads them and writes
+<processed_dir>/org_descriptions_<book stem>.csv, one row per department heading:
+    source_doc, page, end_page, heading, text
+where `heading` is the department line as printed (wrapped lines joined; a line that ends in ")" closes one
+department of a list, so a page for several departments gives several rows with the same text) and `text` is the
+first section under the metadata block (its mission statement, or its summary when the page prints no mission).
+Nothing in this shape names a label: title lines are the lines most summaries repeat, a section heading is a
+line centred on the page, and a metadata label is a word ending in ":". scripts/derive_org_descriptions.py drafts the hand file from
+the CSV. `ingest.py` runs it with the book's other readers (budget.py --gov <id> --all).
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import re
+import statistics
+import sys
+from collections import Counter
 from pathlib import Path
 
 import pdfplumber
@@ -217,6 +232,159 @@ def extract(pdf_path: Path) -> list[dict]:
     return entries
 
 
+SENTENCE_END = ".:)!?\"'”’"
+
+
+def summary_pages(cfg: dict) -> list[tuple[int, int]]:
+    """The book YAML's pages.descriptions as (first, last) pairs: a single page or a [first, last] pair each."""
+    out = []
+    for item in (cfg.get("pages") or {}).get("descriptions", []):
+        first, last = (item, item) if isinstance(item, int) else (item[0], item[1])
+        out.append((first, last))
+    return out
+
+
+def _lines(page, pno: int) -> list[dict]:
+    """The page's text lines in reading order: {page, top, x0, x1, text}. Words that share a baseline (within 3 pt)
+    are one line, so a bullet glyph set a point lower joins its text."""
+    words = page.extract_words(keep_blank_chars=False)
+    rows: list[dict] = []
+    for w in sorted(words, key=lambda w: (round(w["bottom"]), w["x0"])):
+        for r in rows:
+            if abs(r["bottom"] - w["bottom"]) < 3:
+                r["words"].append(w)
+                break
+        else:
+            rows.append({"bottom": w["bottom"], "words": [w]})
+    out = []
+    for r in sorted(rows, key=lambda r: r["bottom"]):
+        ws = sorted(r["words"], key=lambda w: w["x0"])
+        out.append({"page": pno, "top": min(w["top"] for w in ws), "x0": ws[0]["x0"], "x1": max(w["x1"] for w in ws),
+                    "mid": page.width / 2, "text": " ".join(w["text"] for w in ws)})
+    return out
+
+
+CENTRED = 15      # pt: a section heading is centred on the page, within this
+LABEL_WORDS = 4   # a metadata label is a word ending in ":" among a line's first words
+
+
+def _is_heading(ln: dict) -> bool:
+    """Centred on the page, narrower than three fifths of it (a full-width paragraph line is centred too), and words
+    only (a wrapped list of departments can sit centred by chance, but it carries codes and amounts)."""
+    return (abs((ln["x0"] + ln["x1"]) / 2 - ln["mid"]) <= CENTRED and ln["x1"] - ln["x0"] < 0.6 * ln["mid"] * 2
+            and re.fullmatch(r"[^\W\d_]+(?:[ /&-]+[^\W\d_]+)*", ln["text"]) is not None)
+
+
+def _label_end(ln: dict) -> int:
+    """The number of words up to and including a label (a word ending in ":" among the first few); 0 for none."""
+    for i, w in enumerate(ln["text"].split()[:LABEL_WORDS]):
+        if w.endswith(":"):
+            return i + 1
+    return 0
+
+
+def _starts_label(ln: dict, starters: set[str]) -> bool:
+    """A metadata line: it has a label, or opens with a word that opens the second line of most summaries."""
+    return bool(_label_end(ln)) or ln["text"].split()[0] in starters
+
+
+def _entries(lines: list[dict], starters: set[str]) -> list[str]:
+    """The department line(s) of a summary: the first line, less its label when it has one, plus the lines that follow
+    it until the next label. A line that closes with ")" ends one department, so a list prints as several; a line that
+    does not is wrapped, and joins the next."""
+    first = lines[0]
+    parts = [" ".join(first["text"].split()[_label_end(first):])]
+    for ln in lines[1:]:
+        if _starts_label(ln, starters):
+            break
+        parts.append(ln["text"])
+    out: list[str] = []
+    for p in parts:
+        if out and not out[-1].endswith(")"):
+            out[-1] = join(out[-1], p)
+        else:
+            out.append(p)
+    return out
+
+
+def _section(lines: list[dict], pitch: float) -> str:
+    """The text of the first section under the metadata block: the lines between the first and the second centred
+    heading. Paragraphs split at a gap of more than 1.5 line pitches (or at a bullet); at a page break the paragraph
+    goes on unless the page ended on a sentence."""
+    heads = [i for i, ln in enumerate(lines) if _is_heading(ln)]
+    if not heads:
+        return ""
+    end = heads[1] if len(heads) > 1 else len(lines)
+    body = lines[heads[0] + 1:end]
+    paras: list[str] = []
+    buf, last = "", None
+    for ln in body:
+        t = ln["text"]
+        if last is None:
+            new = True
+        elif ln["page"] != last["page"]:
+            new = bool(re.search("[" + re.escape(SENTENCE_END) + "]$", buf))
+        else:
+            new = ln["top"] - last["top"] > 1.5 * pitch
+        if t.startswith("•"):
+            new = True
+        if new and buf:
+            paras.append(buf)
+            buf = ""
+        buf = join(buf, t)
+        last = ln
+    if buf:
+        paras.append(buf)
+    return "\n\n".join(re.sub(r"^•\s*", "• ", p) for p in paras)
+
+
+def extract_summaries(pdf_path: Path, spans: list[tuple[int, int]]) -> list[dict]:
+    """One row per department heading of the summary pages `spans` (see the module docstring)."""
+    with pdfplumber.open(pdf_path) as pdf:
+        raw = [[ln for pno in range(a, b + 1) for ln in _lines(pdf.pages[pno - 1], pno)] for a, b in spans]
+    # the title block: the lines at the top of a summary that most summaries repeat word for word
+    seen = Counter(t for lines in raw for t in {ln["text"] for ln in lines[:2]})
+    furniture = {t for t, n in seen.items() if n * 2 >= len(raw)}
+    docs = []
+    for lines in raw:
+        k = 0
+        while k < len(lines) and lines[k]["text"] in furniture:
+            k += 1
+        docs.append(lines[k:])
+    second = Counter(lines[1]["text"].split()[0] for lines in docs if len(lines) > 1)
+    starters = {w for w, n in second.items() if n * 2 >= len(docs)}
+    gaps = [b["top"] - a["top"] for lines in docs for a, b in zip(lines, lines[1:]) if a["page"] == b["page"]]
+    pitch = statistics.median(g for g in gaps if 5 < g < 20)
+    rows = []
+    for (first, last), lines in zip(spans, docs):
+        if not lines:
+            continue
+        text = _section(lines, pitch)
+        for heading in _entries(lines, starters):
+            rows.append({"source_doc": pdf_path.name, "page": first, "end_page": last, "heading": heading, "text": text})
+    return rows
+
+
+SUMMARY_COLUMNS = ["source_doc", "page", "end_page", "heading", "text"]
+
+
+def run(pdf, cfg, gov) -> int:
+    """Read a book's summary pages (pages.descriptions) into <processed_dir>/org_descriptions_<book stem>.csv."""
+    pdf = Path(pdf)
+    rows = extract_summaries(pdf, summary_pages(cfg))
+    out = gov.processed / f"org_descriptions_{pdf.stem}.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=SUMMARY_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    empty = [r for r in rows if not r["text"].strip()]
+    for r in empty:
+        print(f"{pdf.name} p{r['page']}: no text read for {r['heading']!r}")
+    print(f"{pdf.name}: {len(rows)} description rows from {len(summary_pages(cfg))} summaries -> {out}")
+    return 1 if empty else 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--gov", help="government id (default: site.yaml default_government)")
@@ -226,6 +394,9 @@ def main() -> None:
     import govconfig
     gov = govconfig.resolve_government(args.gov)
     doc = args.doc or default_pdf(gov)
+    cfg = govconfig.book_config(gov.id, doc.name) or {}
+    if summary_pages(cfg):                       # a budget book with executive-summary pages: the book's reader
+        sys.exit(run(doc, cfg, gov))
     args.out = args.out or default_out(gov)
     entries = extract(doc)
     with args.out.open("w", newline="", encoding="utf-8") as f:

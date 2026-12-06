@@ -58,7 +58,7 @@ When the City publishes a new budget book, every year moves forward: the new yea
 
 **Overview.** The home page opens on the **General Fund**, the fund paid for mostly by taxes. At the top are the year's income and spending with one sentence that says how each changed and by how much, and how much is drawn from the reserve fund to balance the budget. Below it: a short "What changed" summary with a tile for each tax change (the change in the rate, with its arrow, and the rate before and after), a chart of totals by year, every department with its share, income broken down by source, and income against spending for each fund.
 
-**Changing what you see.** Every page has the same controls above the figures: on a phone they start as a one-line bar showing just the selected view (tap to open the fields, scroll to close them); on wider screens they are always open, under a stamp that names the figure in view (such as "2027: Revised proposal, not adopted"):
+**Changing what you see.** Every page has the same controls above the figures: a one-line bar showing just the selected view, on a phone and on a wide screen alike. Tap **Change view** to open the fields; choosing something, scrolling or pressing Escape folds them again. Opened, the bar starts with a stamp that names the figure in view (such as "2027: Revised proposal, not adopted"), then:
 
 - **Budget year,** the year and figure to show, such as "2027 Revised", "2027 Proposed", "2026 Projected", "2026 Amended" or "2025 Actual";
 - **Compare with,** any other year and figure from the same list, or no comparison;

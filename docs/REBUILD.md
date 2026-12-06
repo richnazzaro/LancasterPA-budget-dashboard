@@ -4,7 +4,7 @@ One ordered path from a fresh copy of the repository to the published site, for 
 
 Commands run from the repository root on macOS (Linux works the same way with its own package manager). After step 2, every `python` below is the project's Python 3.12, from the activated `.venv`.
 
-**Testing:** the same gate the publish workflow runs was last executed end to end on 2026-12-03 (build/check for every government in `site.yaml`, the three of them in one `--all` run, `0 series mismatches`). The last full fresh-clone rebuild test was 2026-11-22; the paths below follow the current layout.
+**Testing:** a fresh clone was rebuilt from the PDFs on 2026-12-04 (the H1 test). Every publish-workflow gate exited 0, and `check_dataset.py --all` ended `0 series mismatches` for the three governments. That run found two faults, both fixed since: the County's extraction (`budget.py --gov lancaster-county --all`) exited 1 on eight 2027 summary-total checks (the resolution check now runs once per year, one total per fund and side), and `fund_balance_crossbook.csv` was written without a header when no pair matched. On 2026-12-05 the County extraction was re-run with an empty OCR cache: exit 0, every County 2024 check passed, and its outputs were byte-identical to the committed files. The paths below follow the current layout.
 
 ## 1. What you need
 
@@ -113,34 +113,49 @@ python scripts/budget.py --gov lancaster-county --all     # the old name, python
 - **`extract_county_resolutions.py`** (also run by `budget.py --gov lancaster-county --all`; on its own, `python scripts/extract_county_resolutions.py`) reads every printed figure of each budget resolution in `governments/lancaster-county/sources/Resolutions/` (General Fund, Other Funds and Total columns: receipts, fund balance available, expenditures, fund balance remaining, the tax rate and assessed value, and footnotes; the 2027 proposed resolution is read the same way, and one resolution book per budget year means the adopted one replaces it) into `data/processed/county/resolutions_county.csv`, and its 245 checks into `validation_resolutions_county.csv`: lines add to printed totals in every column, General Fund + Other Funds = Total, start + receipts − expenditures = remaining, the planned draw = expenditures − receipts, the General Fund totals match every book's printed Grand Totals for the year, and the 2025 book's reprint of Res 83 matches figure for figure. The text layer splits amounts (`$ 1 42,786,672`), so amounts are rebuilt by position, as in `county_rows.py`. It runs after the books because it reads their validation files.
 - **`extract_variance.py`** (also run by `budget.py --gov lancaster-county --all`; on its own, `python scripts/extract_variance.py`) reads the Revenue and Expense Summary reports (`layout_family: variance_rows`, the 2027 PDFs printed from OpenBook). Each fund prints four reports: revenue and expense by department account (A1111, B1117, …) and revenue and expense by object account (6100 Taxes, 6111 Real Estate, …), each with the two budget years, their variance and the % change. Rows go to `data/processed/county/summaries_county.csv` (department, group and account levels, tagged in `level`; each account row carries the `category` its code's group names, the same grouping the books use) and the checks to `validation_summaries_county.csv`: department rows, object groups and each group's children add to the printed Grand Total; the variance and % change columns agree with the two amounts; and the budget-year totals agree with the resolution. Each fund's older-year totals against the books printing that year are written to `crosscheck_<year>_<book>_vs_<report>.csv` and reported, not failed (a newer book may restate the year; the site shows the newest book printing it). It runs after the resolutions and books because it reads their output. The reports print no department × account pairing: an account belongs to its fund, not to a department.
 - **The 2024 book is a scanned photocopy.** It is read by OCR with the settings in the `ocr` block of `governments/lancaster-county/books/County-2024-Budget-Book.yaml` (400 DPI, with the page cleaned first), and p111 and p112, which are bound in the wrong order, are put right by its `page_order`. The first OCR run takes a few minutes and is cached in `data/ocr_cache/` (not committed).
-- **OCR corrections.** `governments/lancaster-county/notes/ocr_corrections.csv` (177 rows) fixes amounts the OCR misread, each keeping the text OCR saw, the corrected value and the evidence (84 are proven by the row's printed variance and % change, 93 were read from the page image). A correction is keyed by the row as OCR read it, so a different Tesseract version can leave some rows stale; the check then fails with "ocr correction" and names the rows. To propose fixes for a new scan, run `python scripts/county_ocr_corrections.py "governments/lancaster-county/sources/County-2024-Budget-Book.pdf"` and review every row against the page image before copying it in.
+- **OCR corrections.** `governments/lancaster-county/notes/ocr_corrections.csv` (177 rows) fixes amounts the OCR misread, each with the corrected value and the evidence, and with the text OCR saw kept as evidence (84 are proven by the row's printed variance and % change, 93 were read from the page image). A correction is found by its page, its row label and its column, never by the OCR text, so a different Tesseract version that reads a cell differently still gets the fix. A row whose label a new Tesseract reads differently is not found; the check then fails with "ocr correction" and names the row. To propose fixes for a new scan, run `python scripts/county_ocr_corrections.py "governments/lancaster-county/sources/County-2024-Budget-Book.pdf"` and review every row against the page image before keeping it (the drafter appends the proven ones to `ocr_corrections.csv` on the next `budget.py --all`).
 - **`verify_county_context.py`** (also run by `budget.py --gov lancaster-county --all`; on its own, `python scripts/verify_county_context.py`) reads the page each row of `governments/lancaster-county/notes/context_facts.csv` cites and confirms the figure is printed there, and on the presentation slide named in `also_in`; it writes `data/processed/county/validation_context_county.csv` (64 checks). It needs the packages in `requirements.txt`. The facts file is kept by hand: to add or change a fact, edit the CSV, cite the primary page (resolution, budget book or audited report; the presentation only for a fact nothing else prints), then run this script and the build and check commands.
 - **`extract_county_acfr.py`** reads the budget-versus-actual schedules (General Fund, Children & Youth, Behavioral Health and Developmental Services, Domestic Relations, Aging, Drug & Alcohol, Liquid Fuels) and the GAAP fund balances from each audited report named in `governments/lancaster-county/books/County-ACFR-<year>.yaml`, into `data/processed/county/actuals_acfr_<year>.csv`, `validation_acfr_<year>.csv` and `gaap_fund_balance_acfr.csv`. It runs 677 checks (lines add to printed totals, variances foot, balances roll forward, and each report agrees with the others). It needs the packages in `requirements.txt`.
 
-### Hand-maintained files
+### Files a person keeps
 
-These are reviewed by a person and committed; the scripts read them but never write them:
+Every file a person edits, in three groups. The columns, row counts and what each changes on the site are in [REFERENCE.md §6](REFERENCE.md#6-hand-kept-data-files-data). Scripts read these files; the only ones that write into a hand file are the drafters, and only when `budget.py --gov <id> --all` (or `derive.py --write`) runs.
 
-| File | What it holds |
-|---|---|
-| `governments/<id>/books/*.yaml` | each book's layout, columns, page ranges, staffing field order and code maps |
-| `governments/lancaster-city/notes/known_issues.csv` | reviewed errors in the city's books (shown on the site) |
-| `governments/lancaster-city/notes/sign_corrections.csv`, `governments/lancaster-city/notes/ocr_corrections.csv`, `governments/lancaster-city/notes/staffing_corrections.csv` | proven value fixes, each keeping the printed value and the evidence |
-| `governments/lancaster-city/mapping/units.csv`, `governments/lancaster-city/mapping/org_structure.csv` | departments and bureaus from the 2027 org chart, and which org code belongs to which |
-| `governments/lancaster-city/notes/policy_notes.csv` | tax-rate facts that are not in the budget tables, each with its source |
-| `governments/lancaster-city/content/rules/tax_limit_lines.csv` | which General Fund lines count as tax revenue for the Home Rule 6% limit (§ 8.08), with `governments/lancaster-city/content/rules/tax_limit.yaml` (first charter year, limit, columns tested). If `check_dataset.py` reports "a General Fund tax revenue line not in governments/lancaster-city/content/rules/tax_limit_lines.csv", decide whether it is a tax the City levies and add a row |
-| `governments/lancaster-city/notes/line_notes.csv` | what a budget book says about one line in one year, shown beside the generated "stands out" note |
-| `governments/lancaster-city/mapping/income_rules.csv` | revenue lines that are not income (draws from savings, transfers from the government's own funds), charges between its funds, and reviewed look-alikes, City and County. If `check_dataset.py` reports a line that "looks like a draw, transfer or charge but has no rule", read the book's note for that line and add a row |
-| `governments/lancaster-city/mapping/income_sources.csv` | the source each income account is shown under in the Income Sources panel (taxes one by one, grants and reimbursements), City only. `scripts/income_sources.py` validates it and `build_dataset.py` writes `budget.json` `income_sources`; no check to run, rebuild and look at the Income view |
-| `governments/lancaster-county/books/*.yaml` (budget books, `County-ACFR-*`, `County-Resolution-*`) | each County book's layout and OCR settings; each audited report's source addresses and schedule pages; each budget resolution's address and reprints |
-| `governments/lancaster-county/notes/known_issues.csv` | reviewed errors and differences in the County's books and audited reports (shown on the County About page), each with a `kind`: `rounding`, `source_error` or `basis_difference` |
-| `governments/lancaster-county/notes/context_facts.csv` | the County's context facts (tax rate and history, assessed value, bond rating, staffing, Capital Improvement Fund, agency grants), each with the primary document and page that print it and the presentation slide that repeats it; checked by `scripts/verify_county_context.py` and `check_county.py` |
-| `governments/lancaster-county/notes/ocr_corrections.csv` | proven value fixes for the scanned 2024 book |
-| `governments/lancaster-county/mapping/account_changes.csv` | accounts the County folded together between books (7112 and 7114 into 7113; 7216 into 7215), so What changed compares them as one line |
-| `governments/lancaster-county/mapping/departments.csv` | each County department code with its name, its group letter and group name (kept as the code prefix and for the book's own sections, not shown as a heading), book section and pages |
-| `governments/lancaster-county/content/elected_offices.csv` | departments headed by an elected official (and the two that serve elected judges), each with the page that says so |
+**Hand-kept, typed by a person** (decisions and prose; no script writes them):
 
-Their columns, row counts and what each changes on the site are in [REFERENCE.md](REFERENCE.md#6-hand-kept-data-files-data).
+- `governments/<id>/books/*.yaml`: each book's layout, columns, page ranges, staffing field order and code maps, and each County ACFR and resolution's addresses and pages.
+- `governments/lancaster-city/notes/known_issues.csv`, `line_notes.csv`, `policy_notes.csv`, `ocr_corrections.csv`, `staffing_corrections.csv`: reviewed errors, notes and proven value fixes.
+- `governments/lancaster-city/mapping/income_rules.csv`, `income_sources.csv`, `tax_rates.csv`, `governments/lancaster-city/content/rules/tax_limit_lines.csv`: which lines are not income, the income source names, the rates, and which lines count toward the 6% limit.
+- `governments/<id>/mapping/funds.csv` (all three governments): the funds, their roles and order.
+- `governments/lancaster-county/mapping/income_rules.csv` and `governments/lancaster-sd/mapping/income_rules.csv`: which lines are not income.
+- `governments/lancaster-county/notes/known_issues.csv`, `context_facts.csv`, `change_notes.csv`, and `governments/lancaster-county/content/elected_offices.csv`.
+- `governments/lancaster-sd/notes/policy_notes.csv` and `governments/lancaster-sd/notes/known_issues.csv`.
+- `kinds/school_district/pde2028_units.csv` and `pde2028_income_sources.csv`: the state form's codes and names, the source tables `derive_units_pde2028.py` and `derive_income_sources_pde2028.py` draft from.
+- The config YAMLs: `site.yaml`, `kinds/*.yaml`, `governments/<id>/government.yaml` and `governments/<id>/content/*.yaml` (`validate_config.py` checks them against `schemas/`).
+
+**Hand-kept, drafted by a script** (`scripts/derive_<name>.py`, run by `scripts/derive.py`). A drafter appends the rows whose key the file lacks and fills blank cells. It never overwrites a cell a person wrote, and its proposal never reads the hand file it fills. It restores cells by key, in key order (not in the order of the bytes the file had): appended rows go at the end, the file keeps its line terminator (five files are CRLF) and every untouched row's bytes. The last column names the cells a person fills or checks:
+
+| File | Drafter | Left to a person |
+|---|---|---|
+| City `mapping/units.csv` | `derive_units_lineitem.py` | `kind`, `division`, `chart_page`, `descriptions`, `aliases`, `notes`. It reads `mapping/org_structure.csv`: after editing that file, run `derive.py` (`budget.py --all` does) |
+| City `mapping/org_structure.csv` | `derive_org_structure.py` | `department` and `unit` of every row (the to-do list says "which unit?" for codes not mapped yet; the books print the codes and names, not the unit), `notes` |
+| City `notes/sign_corrections.csv` | `derive_sign_corrections.py` | none: each proposal is proven by a printed total |
+| County `mapping/departments.csv` | `derive_departments.py` | `group`, `book_section`, `section_page`, `descriptions`, and `department_page` for 2 rows (A2400, A2413: only the 2024 and 2025 books print them) |
+| County `mapping/account_changes.csv` | `derive_account_changes.py` | none: hand rows and hand wording win |
+| County `mapping/tax_rates.csv` | `derive_tax_rates.py` | `account` (optional) |
+| County `content/org_descriptions.csv` | `derive_org_descriptions.py` | which departments show text (the `descriptions` column of `departments.csv`); `parent` (optional) |
+| County `notes/ocr_corrections.csv` | `derive_ocr_corrections.py` | the 93 image-read rows (the drafter proposes none and does not list them); check each drafted row against the page image |
+| School `mapping/units.csv` | `derive_units_pde2028.py` | `division`, `chart_page`, `descriptions`, `aliases`: blank by design, the form prints none |
+| School `mapping/income_sources.csv` | `derive_income_sources_pde2028.py` | none: `fund` blank means every fund |
+| School `mapping/debt.csv` | `derive_debt.py` | the 24 `total` and short-term names the form does not print |
+| School `mapping/actuals.csv` | `derive_actuals.py` | `evidence` on every row it adds |
+| School `mapping/tax_rates.csv` | `derive_tax_rates_pde2028.py` | `account`: blank by design; the 2027 row's `assessed_year` and its RETR evidence |
+
+**Generated** (never edited by hand):
+
+- `data/processed/derived/*.csv`, `data/processed/county/derived/*.csv` and `data/processed/lancaster-sd/derived/*.csv`: each drafter's full proposal, committed. `derive.py` rewrites them on every run except `--check`. The matching `<name>.todo.txt` lists are git-ignored.
+- `governments/lancaster-city/content/org_descriptions.csv`: written by `scripts/extract_org_descriptions.py --gov lancaster-city` from the descriptions PDF; run it again when that PDF changes. Hand edits are lost.
+- The other `data/processed/**` CSVs and `web/` output: written by the readers and the build (see the sections above).
 
 ### When a check fails
 
@@ -183,9 +198,14 @@ git diff --stat
 
 On a clean rebuild of an unchanged repository, every file in `data/processed/`, `data/processed/county/` and `data/processed/lancaster-sd/` comes out identical, except that the City's `validation_*.csv` files may differ in float noise in their staffing rows (`1.5300000000000002` against `1.53`, or a gap of `1.7763568394002505e-15` against `0.0`); the checks are unaffected. In `web/data/` and `web/data/county/`, `budget.json` differs only in its `"generated"` timestamp, and `changes.json` may list some keys in a different order with identical content — but these are build output and are not committed, so they never show in `git status`. To throw away any `data/processed/` differences: `git checkout -- data/processed/`.
 
+Two kinds of file are not written by `budget.py --all`, so a rebuild that starts from an empty `data/processed/` does not bring them back:
+
+- `data/processed/detect_replay.json` (committed; restore it with `git checkout` or regenerate it by hand) is a report written only by `python scripts/detect_replay.py` (run it after changing the detection code; nothing reads it). Its first line is the time it ran, so a rerun always differs.
+- `governments/lancaster-city/data/*.csv` and `governments/lancaster-sd/data/*.csv` (balance, income, spending, staffing) are written by `budget.py parse`, one book at a time, and read only by `budget.py preview`. They are local working copies, git-ignored and not committed: the site build and the checks do not use them, and a full rebuild does not write them.
+
 ### The School District's data
 
-The district's 30 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*` and `validation_*`, one of each per form) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [SCHOOL_DISTRICT.md](SCHOOL_DISTRICT.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
+The district's 47 processed CSVs (`data/processed/lancaster-sd/`: six each of `budget_long_*`, `fund_balance_*`, `fund_balance_checks_*`, `line_items_*`, `validation_*`, `debt_*` and `tax_rates_*`, one of each per form; two each of `actuals_acfr_*` and `validation_acfr_*`, one per audited report; and `fund_balance_crossbook.csv`, which has only its header because no form's ending balance has the same date as the next form's beginning balance) are committed like the City's and the County's, and `scripts/build_school.py` turns them into `web/data/lancaster-sd/`. The extract → review → parse path that produced them, the hand-kept mapping and notes files, and the tax rates are described step by step in [kinds/school.md](kinds/school.md); `check_school.py` (run by `check_dataset.py --gov lancaster-sd`) recomputes every figure it writes.
 
 ## 6. Preview locally
 
@@ -195,7 +215,7 @@ python -m http.server 8765 --directory web
 
 On a fresh clone this serves nothing useful until you run step 5: `web/data/`, `web/city/`, `web/county/`, `web/school/` and `web/404.html` are generated at build time and are not committed, so build first (`python scripts/build_dataset.py --all`, about 2 seconds).
 
-Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/`, so the PDF links work for both entities. The City is at `#/` and the County at `#/county/`; the City / County tabs at the top of the left rail switch between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
+Open http://localhost:8765. The site has to be served (opening `web/index.html` from disk does not work, because the browser blocks it from loading the data files). `web/pdfs` is a link to `governments/lancaster-city/sources/`, which holds a `county` link to `governments/lancaster-county/sources/` and a `lancaster-sd` link to `governments/lancaster-sd/sources/`, so the PDF links work for all three governments. Each government has its own address: http://localhost:8765/city/, /county/ and /school/ (old `#/` links redirect); the City / County / School switch in the header moves between them. After editing `web/` files, reload with Cmd-Shift-R to skip the browser cache.
 
 ## 7. Publish
 

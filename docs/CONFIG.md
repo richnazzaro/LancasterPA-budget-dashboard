@@ -33,6 +33,8 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [org_descriptions.csv](#org_descriptionscsv)
   - [org_structure_2027.csv](#org_structure_2027csv)
   - [org_units_2027.csv](#org_units_2027csv)
+  - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
+  - [pde2028_units.csv](#pde2028_unitscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -627,9 +629,9 @@ Schema: `schemas/csv/ocr_corrections.schema.json`. Today's file(s): `governments
 |---|---|---|---|---|
 | `source_doc` | file name | yes | The scanned PDF. | `2026-Adopted-Budget-2026.pdf` |
 | `source_page` | page number | yes | The PDF page. | `48` |
-| `row_label` | text | yes | The row: its account code (City) or printed label (County). | `1000004-415100` |
+| `row_label` | text | yes | The row: its account code (City) or the printed label as the reader builds it (County; the label as the reader builds it from the page, copied from its output and never typed). | `1000004-415100` |
 | `column` | column name | yes | The cell's column: a figure and year such as proposed_2026 or budget_2024, or account_name / label / variance. | `actual_ytd_2025` |
-| `ocr_text` | text | column yes, value may be empty | What the OCR read (may be empty when it read nothing). | `T7,A17` |
+| `ocr_text` | text | column yes, value may be empty | What the OCR read (may be empty when it read nothing). Evidence only: the reader finds a correction by source_page, row_label and column, never by this text, so a different OCR engine still applies it. | `T7,A17` |
 | `corrected_value` | text | column yes, value may be empty | The value on the page image. | `77,417` |
 | `evidence` | text | yes | How the correction is proven (totals, other books, the image). | `Read from the page image (Anti-Auto Theft grant, RECEIVED YTD). Wit...` |
 
@@ -669,6 +671,36 @@ Schema: `schemas/csv/org_structure.schema.json`. Today's file(s): `governments/l
 The units on the newest City org chart: departments and the bureaus under them, with chart pages and links to their descriptions.
 
 Schema: `schemas/csv/org_units.schema.json`. Today's file(s): `governments/lancaster-city/mapping/units.csv`, `governments/lancaster-sd/mapping/units.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `department` | text | yes | The department. | `Executive` |
+| `unit` | text | column yes, value may be empty | The bureau or office; empty on a department's own row. | `Office of the Mayor` |
+| `kind` | choice: `department`, `bureau`, `whole-department`, `department-wide` | yes | department = the department itself; bureau = a unit under it; whole-department = a department with no separate units; department-wide = lines that belong to the department, not one bureau. | `department` |
+| `division` | text | column yes, value may be empty | The division the bureau belongs to, where the chart prints one. | `Public Right of Way` |
+| `chart_page` | page number | column yes, value may be empty | The org chart PDF page. | `1` |
+| `descriptions` | text | column yes, value may be empty | Description ids (from the descriptions file) for this unit; [n-m] picks paragraphs. | `p1-executive-department[1-2]` |
+| `aliases` | text | column yes, value may be empty | Other ids that mean the same unit. | `city-controller-treasurer` |
+| `notes` | text | column yes, value may be empty | Notes for people. | `The Mayor's department. Chart p1 shows Chief of Staff, Office of th...` |
+
+### pde2028_income_sources.csv
+
+The kind's default income sources for a School District's PDE-2028 form: each revenue code and the source name it is shown under. A government's own mapping/income_sources.csv adds to or overrides these rows.
+
+Schema: `schemas/csv/pde2028_income_sources.schema.json`. Today's file(s): `kinds/school_district/pde2028_income_sources.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `code` | code | yes | The revenue line's object code. | `400000` |
+| `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund. |  |
+| `source` | text | yes | The income source name shown on the site. | `Real estate tax` |
+| `evidence` | text | yes | Where the book prints the line, quoting its exact name. | `Line "City Real Estate Taxes" in Tax Revenue.` |
+
+### pde2028_units.csv
+
+The kind's default units for a School District's PDE-2028 form: each form function as a department or bureau, with the form page and a note naming it. A government's own mapping/units.csv adds to or overrides these rows.
+
+Schema: `schemas/csv/pde2028_units.schema.json`. Today's file(s): `kinds/school_district/pde2028_units.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|

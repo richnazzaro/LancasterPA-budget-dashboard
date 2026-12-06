@@ -13,7 +13,14 @@ Loaded by `budget.py detect`. For one PDF it:
      read by x-position (its FAMILY_SIGNATURES entry has `line_items`) gets the keys that family's reviewed books carry
      instead: entity, book_year, years, pages and, when scanned, ocr (`draft_report_book`); steps 3 and 5 do not apply.
      A uniform form (its entry has `form`, e.g. pde2028) gets the entity and title the form prints, book_year, years,
-     its one column (year + figure) and the page of each section (`draft_form_book`); steps 3 and 5 do not apply;
+     its one column (year + figure) and the page of each section (`draft_form_book`); steps 3 and 5 do not apply.
+     A book of per-fund reports (its entry has `reports`, e.g. variance_rows) gets folder, title, book year, years, the
+     report pages and `fund_titles` (printed fund title -> the fund the site uses, joined by propose_fund_titles
+     against the totals already processed); a one-page resolution (its entry has `resolution`) gets folder, the
+     resolution number, budget year, title, page and, for a proposal, edition (`draft_variance_book`,
+     `draft_resolution_book`). Neither prints a url, so neither draft has one; steps 3 and 5 do not apply.
+     A book printed from a spreadsheet gets `reading: char_rows` and `amount_columns` (detect_columns._reading); a
+     book with one column layout gets its columns under `line_items.columns`, as the reviewed books write them;
   5. appends each account code that the government's mapping files cannot place to review/review_queue.csv, as a
      status: review row (mapping CSVs keep their headers).
 
@@ -227,11 +234,11 @@ def _page_list(pages):
 # --------------------------------------------------------------------------
 
 def _layouts(result):
-    """detect_columns' layouts in the shape infer_config writes (header regex, fiscal_year, doc_type)."""
+    """detect_columns' layouts in the shape infer_config writes (header regex, fiscal_year, figure)."""
     out = []
     for lay in result["layouts"]:
         out.append({"name": lay["name"], "pages_seen": lay["pages_seen"], "example_page": lay["example_page"],
-                    "columns": [{"header": c["header"], "fiscal_year": c["fiscal_year"], "doc_type": c["figure"]}
+                    "columns": [{"header": c["header"], "fiscal_year": c["fiscal_year"], "figure": c["figure"]}
                                 for c in lay["columns"]],
                     "header_last_line": lay["header_last_line"]})
     return out
@@ -267,7 +274,7 @@ def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=())
     notes = list(result["notes"])
     layouts = _layouts(result)
     main = layouts[0]
-    col_years = [c["fiscal_year"] for c in main["columns"] if c["doc_type"] == "proposed"]
+    col_years = [c["fiscal_year"] for c in main["columns"] if c["figure"] == "proposed"]
     col_budget = max(col_years, default=max(c["fiscal_year"] for c in main["columns"]))
     by = cover["budget_year"] or col_budget
     if cover["budget_year"] and cover["budget_year"] != col_budget:
@@ -302,7 +309,7 @@ def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=())
     cfg = {
         "status": "draft",
         "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the PDF's column headers, cover and "
-                       f"account codes. REVIEW BEFORE TRUSTING: check each column's fiscal_year/doc_type against the "
+                       f"account codes. REVIEW BEFORE TRUSTING: check each column's fiscal_year/figure against the "
                        f"printed header, the staffing row order, the entity, kind and budget year against the cover, "
                        f"and the fund/department maps (copied from {template['source_doc']}). Set status: reviewed "
                        f"once checked."),
@@ -316,12 +323,27 @@ def draft_book(pdf_path, source, gov, result, cover, pattern, unplaced, rows=())
     if cover["title"]:
         cfg["title"] = cover["title"]
     cfg.update({
-        "reading": "word_boxes",
+        "reading": result.get("reading") or "word_boxes",
         "source": source,
         "budget_year": by,
-        "line_items": {"layouts": layouts, "total_prefix": "^TOTAL\\b\\s*[-_]?\\s*",
-                       "inherit_header": bool(result["inherit_header"])},
-        "staffing": {"columns": [{"fiscal_year": by, "doc_type": "proposed"}], "row": row},
+    })
+    columns = main["columns"]
+    if cfg["reading"] == "char_rows":
+        # a spreadsheet print is read by drawing order with one list of amount columns, not by layouts of headers
+        notes.append("reading char_rows: amount_columns are the first layout's columns, in printed order; note_fonts "
+                     "(the fonts of the explanatory notes) and any staffing column beyond the first are not drafted")
+        cfg["amount_columns"] = [{"fiscal_year": c["fiscal_year"], "figure": c["figure"]} for c in columns]
+        if len(layouts) > 1:
+            notes.append(f"{len(layouts)} layouts were found; amount_columns holds the first: check the others")
+    elif len(layouts) == 1:
+        # one layout: the columns sit directly under line_items (the layouts list is for several)
+        cfg["line_items"] = {"columns": columns, "header_last_line": main["header_last_line"],
+                             "total_prefix": "^TOTAL\\b\\s*[-_]?\\s*", "inherit_header": bool(result["inherit_header"])}
+    else:
+        cfg["line_items"] = {"layouts": layouts, "total_prefix": "^TOTAL\\b\\s*[-_]?\\s*",
+                             "inherit_header": bool(result["inherit_header"])}
+    cfg.update({
+        "staffing": {"columns": [{"fiscal_year": by, "figure": "proposed"}], "row": row},
         "funds": template.get("funds", {}),
         "general_fund_departments": template.get("general_fund_departments", {}),
         "general_fund_department_overrides": template.get("general_fund_department_overrides", {}),
@@ -427,6 +449,114 @@ def draft_form_book(pdf_path, source, result):
     return cfg
 
 
+def _folder_of(pdf_path, gov):
+    """The subfolder of the government's sources folder that holds the PDF (a book YAML's `folder`), or None when
+    the PDF is in the sources folder itself or not under it at all (the inbox: where it ends up is not known yet)."""
+    try:
+        parts = Path(pdf_path).resolve().relative_to(gov.sources.resolve()).parts
+    except ValueError:
+        return None
+    return parts[0] if len(parts) == 2 else None
+
+
+def _folder_note(pdf_path, gov, cfg, notes):
+    folder = _folder_of(pdf_path, gov)
+    if folder:
+        cfg["folder"] = folder
+    elif not Path(pdf_path).resolve().is_relative_to(gov.sources.resolve()):
+        notes.append("the PDF is not in the government's sources folder yet; folder (its subfolder there) not set")
+
+
+def draft_variance_book(pdf_path, gov, result):
+    """The book YAML (status: draft) for a variance_rows PDF (its signature has `reports`): folder, title, the
+    budget year and the two years the reports print, the pages that hold the reports, and `fund_titles` (each
+    printed fund title -> the fund name the site uses), joined by `propose_fund_titles` against the government's
+    already-processed per-fund totals for the older year. Left out, each with a note: `url` (not in the PDF), a title
+    the PDF does not let us build, a fund title the join cannot place."""
+    notes = list(result["notes"])
+    spec = dc.FAMILY_SIGNATURES[result["layout_family"]]["reports"]
+    rep = result["reports"]
+    cfg = {
+        "status": "draft",
+        "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the report headings and the cover "
+                       f"page. REVIEW BEFORE TRUSTING: check the title, the years, the pages and each fund title's "
+                       f"fund against the PDF; add url. Set status: reviewed once checked."),
+        "_review_notes": notes,
+        "source_doc": Path(pdf_path).name,
+        "layout_family": result["layout_family"],
+    }
+    _folder_note(pdf_path, gov, cfg, notes)
+    if rep["cover"]:
+        name = re.sub(r"[-_]+", " ", Path(pdf_path).stem).strip()
+        cfg["title"] = spec["title"].format(name=name, cover=rep["cover"])
+        notes.append(f"title is the file name and the cover's heading line ({rep['cover']!r}); reword if you want")
+    else:
+        notes.append("no cover heading line above the first fund title; title not set")
+    years = result["years"]
+    if years:
+        by = rep["period"][1] if rep["period"] else max(years)
+        cfg["budget_year"] = by
+        cfg["years"] = sorted(years)
+    else:
+        notes.append("no report heading printed two years; budget_year and years not set")
+    if result["pages"].get("line_items"):
+        cfg["pages"] = {"line_items": result["pages"]["line_items"]}
+    titles = []
+    for r in rep["reports"]:
+        if r["fund"] not in titles:
+            titles.append(r["fund"])
+    if titles:
+        import propose_fund_titles
+        try:
+            lines, why = propose_fund_titles.propose_pdf(Path(pdf_path), gov)
+        except (ValueError, OSError) as e:            # a page the report reader cannot place (extract_variance)
+            lines, why = [], [f"the report reader stopped: {e}"]
+        notes.extend(f"fund_titles: {w}" for w in why)
+        said = {t: fund for t, fund, _figures in lines}
+        if said:
+            cfg["fund_titles"] = {t: said[t] for t in titles if t in said}
+            notes.extend(f"fund_titles: {t} -> {fund}: {figures}" for t, fund, figures in lines)
+        left = [t for t in titles if t not in said]
+        if left:
+            notes.append(f"fund_titles: no fund placed for {left}; add them by hand")
+    notes.append("url is not printed in the PDF; add it")
+    return cfg
+
+
+def draft_resolution_book(pdf_path, gov, result):
+    """The book YAML (status: draft) for a budget_resolution PDF (its signature has `resolution`): folder, the
+    resolution's number, budget year, title and page, and `edition` for a proposal (a page that says until when it is
+    on record). Left out, each with a note: `url`, `saved_from` and `copies` (not printed on the page)."""
+    notes = list(result["notes"])
+    spec = dc.FAMILY_SIGNATURES[result["layout_family"]]["resolution"]
+    res = result["resolution"]
+    cfg = {
+        "status": "draft",
+        "_generated": (f"Written by scripts/detect_cover.py on {date.today()} from the resolution page. REVIEW BEFORE "
+                       f"TRUSTING: check the number, the budget year, the edition and the page against the PDF; add "
+                       f"url (and saved_from, copies). Set status: reviewed once checked."),
+        "_review_notes": notes,
+        "source_doc": Path(pdf_path).name,
+        "layout_family": result["layout_family"],
+    }
+    _folder_note(pdf_path, gov, cfg, notes)
+    if res["adoption"]:
+        cfg["edition"] = spec["edition"].format(date=res["adoption"])
+    if res["label"]:
+        cfg["resolution"] = res["label"]
+    if res["year"]:
+        cfg["budget_year"] = res["year"]
+    if res["label"] and res["year"]:
+        stage = spec["stage"] if res["adoption"] else ""
+        cfg["title"] = spec["title"].format(label=res["label"], entity=gov.get("short_name") or gov.name,
+                                            stage=stage, year=res["year"])
+    if res["page"]:
+        cfg["page"] = res["page"]
+    notes.append("url, saved_from and copies (reprints of this page in other documents) are not printed on the "
+                 "page; add them by hand")
+    return cfg
+
+
 def append_queue(queue_path, source_doc, unplaced, pattern_note):
     """Append one status: review row per unplaced code not already listed for this document. Returns rows added."""
     queue_path = Path(queue_path)
@@ -504,6 +634,32 @@ def _run_form_book(pdf_path, source, gov, result, out_dir):
             "queue_rows_added": 0, "notes": cfg["_review_notes"]}
 
 
+def _run_reports_book(pdf_path, gov, result, out_dir):
+    """A variance_rows PDF: the draft carries the reports' pages, years and funds (no account-code pattern, no
+    review-queue row: its codes are the County's own report codes, read by the family's reader)."""
+    if not result["pages"].get("line_items"):
+        return {"book": None, "reason": "no report pages found; no draft written", "notes": result["notes"]}
+    cfg = draft_variance_book(pdf_path, gov, result)
+    return _summary(pdf_path, gov, cfg, out_dir, result)
+
+
+def _run_resolution_book(pdf_path, gov, result, out_dir):
+    """A budget_resolution PDF: one page, three columns of receipts and spending; the draft carries the page's
+    number, year and edition."""
+    if not result["resolution"] or not result["resolution"]["page"]:
+        return {"book": None, "reason": "no resolution page found; no draft written", "notes": result["notes"]}
+    cfg = draft_resolution_book(pdf_path, gov, result)
+    return _summary(pdf_path, gov, cfg, out_dir, result)
+
+
+def _summary(pdf_path, gov, cfg, out_dir, result):
+    out_path, check = _write_draft(pdf_path, gov, cfg, out_dir)
+    return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": "budget",
+            "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg.get("budget_year"),
+            "layouts": 0, "account_codes": None, "unplaced": 0, "queue": None, "queue_rows_added": 0,
+            "notes": cfg["_review_notes"]}
+
+
 def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
     """Detect one PDF: writes the draft book and the queue rows, returns a summary dict (for budget.py detect)."""
     pdf_path = Path(pdf_path)
@@ -512,6 +668,10 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
         import ingest
         source = "text" if ingest.text_share(pdf_path)[0] >= ingest.TEXT_BOOK_SHARE else "ocr"
     result = dc.detect_columns(pdf_path, source, gov)
+    if result["reports"]:
+        return _run_reports_book(pdf_path, gov, result, out_dir)
+    if result["resolution"]:
+        return _run_resolution_book(pdf_path, gov, result, out_dir)
     if dc.FAMILY_SIGNATURES.get(result["layout_family"] or "", {}).get("line_items"):
         return _run_report_book(pdf_path, source, gov, result, out_dir)
     if dc.FAMILY_SIGNATURES.get(result["layout_family"] or "", {}).get("form"):
@@ -534,7 +694,7 @@ def run(pdf_path, gov=None, source=None, out_dir=None, queue=None):
                          "general_fund_departments prefix")
     return {"book": out_path, "problems": check, "layout_family": cfg["layout_family"], "kind": cfg["kind"],
             "entity": cfg.get("entity"), "title": cfg.get("title"), "budget_year": cfg["budget_year"],
-            "layouts": len(cfg["line_items"]["layouts"]), "account_codes": pattern, "unplaced": len(unplaced),
+            "layouts": len(result["layouts"]), "account_codes": pattern, "unplaced": len(unplaced),
             "queue": queue_path, "queue_rows_added": added, "notes": cfg["_review_notes"]}
 
 

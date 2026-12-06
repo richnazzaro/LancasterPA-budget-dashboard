@@ -331,7 +331,9 @@ def crossbook(out=OUT_DIR):
                              "book_b": g.source_doc, "scenario_b": g.scenario,
                              "label_b": g.label, "basis_b": g.basis, "amount_b": g.amount,
                              "gap_b_minus_a": g.amount - e.amount})
-    df = pd.DataFrame(rows)
+    # the columns are named even when no pair of books matches, so the file always has its header
+    df = pd.DataFrame(rows, columns=["as_of_date", "book_a", "scenario_a", "label_a", "basis_a", "amount_a",
+                                     "book_b", "scenario_b", "label_b", "basis_b", "amount_b", "gap_b_minus_a"])
     df.to_csv(Path(out) / "fund_balance_crossbook.csv", index=False)
     return df
 

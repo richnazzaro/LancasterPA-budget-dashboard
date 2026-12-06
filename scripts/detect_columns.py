@@ -1,8 +1,9 @@
 """Detect B: what each printed column of a budget book means (year + figure), and which layout family reads it.
 
 Loaded by `budget.py detect`. Lifted from ingest.py (Phase 4, P4-2): `_header_signature`, `_column_meaning`,
-`_staffing_row` and `infer_config` behave exactly as they did there (`infer_config` here and `ingest.infer_config`
-return the same config for the same book). On top of that, `detect_columns()` returns a structured result a person can review:
+`_staffing_row` and `infer_config` behave as they did there, except that a column's figure is written as `figure` (the
+schema's name; the old `doc_type` is still read), so `ingest.infer_config` differs from `infer_config` here by that key
+only. On top of that, `detect_columns()` returns a structured result a person can review:
 
   family     the layout family whose signature the pages match (None when none or several do: reported, not guessed)
   layouts    each distinct column header block: columns {header, fiscal_year, figure}, `header_last_line`, pages
@@ -31,7 +32,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import govconfig
@@ -211,15 +212,15 @@ def _build_layouts(sigs, pages_of):
                 header = r"^(?:[A-Z]+ )?YTD (\d{1,2}/\d{1,2}/\d{4})$"
             else:
                 header = "^" + re.escape(text) + "$"
-            columns.append({"header": header, "fiscal_year": y, "doc_type": kind})
+            columns.append({"header": header, "fiscal_year": y, "figure": kind})
         pages = pages_of[(texts, last_line)]
-        if any(c["doc_type"] is None or c["fiscal_year"] is None for c in columns):
+        if any(c["figure"] is None or c["fiscal_year"] is None for c in columns):
             # Cover pages, "2024 BUDGET" titles, garbled headers: not a table
             # layout we understand. Listed so a person can check them.
             notes.append(f"header {' | '.join(texts)!r} on page(s) {pages[:8]} not "
                          f"understood; ignored. If those pages hold line items, add a layout.")
             for pos, (text, c) in enumerate(zip(texts, columns)):
-                if c["doc_type"] is None or c["fiscal_year"] is None:
+                if c["figure"] is None or c["fiscal_year"] is None:
                     why = ("no year" if c["fiscal_year"] is None else "no figure kind")
                     unplaced.append({"what": "column", "text": text, "position": pos,
                                      "header_block": " | ".join(texts), "reason": why,
@@ -240,7 +241,7 @@ def _build_layouts(sigs, pages_of):
         layouts.append(merged[key])
         seen = {}
         for pos, (text, c) in enumerate(zip(texts, columns)):
-            pair = (c["fiscal_year"], c["doc_type"])
+            pair = (c["fiscal_year"], c["figure"])
             if pair in seen:
                 unplaced.append({"what": "column", "text": text, "position": pos,
                                  "header_block": " | ".join(texts),
@@ -262,7 +263,7 @@ def infer_config(pdf_path, source, gov):
 
     main = layouts[0]
     budget_year = max((c["fiscal_year"] for c in main["columns"]
-                       if c["doc_type"] == "proposed"),
+                       if c["figure"] == "proposed"),
                       default=max(c["fiscal_year"] for c in main["columns"]))
     template = _newest_layout_config(gov)
     if template is None:
@@ -275,7 +276,7 @@ def infer_config(pdf_path, source, gov):
         "status": "draft",
         "_generated": (f"Inferred by scripts/ingest.py on {date.today()} from the column "
                        f"headers. REVIEW BEFORE TRUSTING: check each column's fiscal_year/"
-                       f"doc_type against the printed header, the staffing row order, and "
+                       f"figure against the printed header, the staffing row order, and "
                        f"the fund/department maps (copied from {template['source_doc']}). "
                        f"Delete this key once reviewed."),
         "_review_notes": notes,
@@ -286,7 +287,7 @@ def infer_config(pdf_path, source, gov):
         "budget_year": budget_year,
         "line_items": {"layouts": layouts, "total_prefix": "^TOTAL\\b\\s*[-_]?\\s*",
                        "inherit_header": len(layouts) > 1},
-        "staffing": {"columns": [{"fiscal_year": budget_year, "doc_type": "proposed"}],
+        "staffing": {"columns": [{"fiscal_year": budget_year, "figure": "proposed"}],
                      "row": row or ["title", "count", "salary"]},
         "funds": template["funds"],
         "general_fund_departments": template["general_fund_departments"],
@@ -333,13 +334,34 @@ FAMILY_SIGNATURES = {
         "min_pages": 2},
     "budget_resolution": {
         "page": r"^\s*TOTAL\s+\d{4}\s+RECEIPTS\b",
-        "min_pages": 1, "max_doc_pages": 3},
+        "min_pages": 1, "max_doc_pages": 3,
+        # What a resolution page prints that its book YAML repeats (`_resolution_page`); matched on the page's text
+        # with whitespace collapsed (a sentence wraps across lines). `{...}` are the named groups of the patterns.
+        "resolution": {
+            "number": r"\bRESOLUTION\s+NO\.?\s*(?P<number>\d+)\s+OF\s+(?P<year>\d{4})\b",   # the page's first line
+            "label": "Resolution No. {number} of {year}",          # how the book YAML writes the number
+            "year": r"\bTOTAL\s+(?P<year>\d{4})\s+RECEIPTS\b",     # the budget year: the receipts row's year
+            # a proposal: the page says when it is on record until, and what the book YAML's `edition` says of it
+            "inspection": r"\bplaced\s+on\s+record\s+for\s+public\s+inspection\s+until\s+the\s+final\s+adoption\s+"
+                          r"date\s+of\s+(?:[A-Za-z]+,\s+)?(?P<date>[A-Za-z]+\s+\d{1,2},\s+\d{4})",
+            "date_format": "%B %d, %Y",
+            "edition": "Proposed: on record for public inspection until adoption on {date}.",
+            "title": "{label}: the {entity}'s {stage}{year} budget",
+            "stage": "proposed ",                                  # the title's {stage} for a proposal, else empty
+        }},
     # A fund's Revenue and Expense Summary report (OpenBook print pages): the header line prints the two budget years,
     # their variance and the % change, with no label column (unlike `xposition_rows`, whose header starts with the
     # printed label column, "Department" or "Account"). Rows are department accounts or object accounts.
     "variance_rows": {
         "page": r"^\d{4}\s+Budget\s+\d{4}\s+Budget\s+Variance\s+% Change\s*$",
-        "min_pages": 2},
+        "min_pages": 2,
+        # What the reports print (`_variance_reports`): a heading above each report, "<fund title>- <year>/<year>
+        # Budgeted <side>", and on a report's first page a cover block (a heading line, the fund title, the period).
+        "reports": {
+            "heading": r"^(?P<fund>.+?)-\s*(?P<y0>\d{4})/(?P<y1>\d{4})\s+Budgeted\s+(?P<side>Revenues|Expenses)$",
+            "period": r"\b[A-Za-z]+\s+\d{1,2},\s+(?P<y0>\d{4})\s+to\s+[A-Za-z]+\s+\d{1,2},\s*(?P<y1>\d{4})\b",
+            "title": "{name} ({cover})",     # {name}: the PDF's file name as words; {cover}: the cover's heading line
+        }},
     # A capital improvement plan: one table of projects, one cost column per plan year and a total (the header is
     # repeated on some pages only; the reader reuses the geometry it reads once). Its rows are projects, not accounts,
     # and its printed totals are sections, so scripts/extract_capital.py reads it as a family.
@@ -366,7 +388,7 @@ FAMILY_SIGNATURES = {
                 "balance": r"^Fund\s+Balance\s+Summary\b",
             },
             "copy_start": "revenue_summary",   # a printing of the form starts its money pages here; a file may hold two
-            "printed": r"^Printed\s+(\d{1,2})/(\d{1,2})/(\d{4})\b",   # the print stamp: the latest printing is read
+            "printed": r"^Printed\s+(\d{1,2})/(\d{1,2})/(\d{4})\b",   # the print stamp: listed for every printing; the first is read
             "entity": r"^LEA\s*:\s*\d+\s+(?P<name>\S.*?)\s*$",        # the district as the form names it
             "kind": "school_district",
             "figure": "budget",                # the form's one amount column: the budget year
@@ -573,8 +595,8 @@ def _form_pages(page_texts, form):
     """The pages of a uniform form, by role, from the section name each page prints after the form's title.
 
     A file can hold the form more than once (a printing for public inspection and the final one): each printing
-    starts its money pages at the `copy_start` role. The printing with the latest print stamp is placed; every other
-    one is listed in the notes, with whether its money pages read the same.
+    starts its money pages at the `copy_start` role. The FIRST printing is placed (the one the repo's reader reads);
+    every other one is listed in the notes, with its print stamp and whether its money pages read the same.
 
     Returns {pages, years, layout, title, entity, start, end, copies, notes}: `pages` {role: page ranges}, `years`
     the stored year (the ending year of the printed `<start>-<end>`, or the start year when the form says so), and
@@ -607,6 +629,17 @@ def _form_pages(page_texts, form):
             copies.append([p])
         else:
             copies[-1].append(p)
+
+    def start_stamp(copy):
+        return next((info[q]["printed"] for q in copy if info[q]["role"] == form["copy_start"]), None)
+
+    # A printing opens with pages before its money pages (the state's validations sheet): a page with no section role
+    # at the end of one printing that carries the NEXT printing's stamp, not its own, belongs to the next printing.
+    for k in range(1, len(copies)):
+        new, old = start_stamp(copies[k]), start_stamp(copies[k - 1])
+        while (len(copies[k - 1]) > 1 and new and new != old and info[copies[k - 1][-1]]["role"] is None
+               and info[copies[k - 1][-1]]["printed"] == new):
+            copies[k].insert(0, copies[k - 1].pop())
     out = {"pages": {}, "years": None, "layout": None, "title": None, "entity": None, "start": None, "end": None,
            "copies": [], "notes": notes}
     if not copies:
@@ -619,7 +652,7 @@ def _form_pages(page_texts, form):
     def stamp(copy):
         return max((info[p]["printed"] for p in copy if info[p]["role"] and info[p]["printed"]), default=(0, 0, 0))
 
-    chosen = max(range(len(copies)), key=lambda i: (stamp(copies[i]), i))
+    chosen = 0               # the first printing: what the repo's reader takes (a later one is listed in the notes)
     pick = role_pages(copies[chosen])
     for role, pages in pick.items():
         if pages:
@@ -638,8 +671,9 @@ def _form_pages(page_texts, form):
                         for a, b in zip(rp[r], pick[r]))]
         differ = [r for r in roles if r not in same and (rp[r] or pick[r])]
         notes.append(f"the form is printed more than once: pages {page_ranges(copy)} are another printing "
-                     f"(stamp {out['copies'][-1]['printed']}); the latest printing, pages "
-                     f"{page_ranges(copies[chosen])}, is placed. Its money pages read the same for "
+                     f"(stamp {out['copies'][-1]['printed']}); the first printing, pages "
+                     f"{page_ranges(copies[chosen])}, is placed (the one the reader reads; stamp "
+                     f"{out['copies'][chosen]['printed']}). The other printing's money pages read the same as it for "
                      f"{', '.join(same) or 'no section'}"
                      + (f"; DIFFERENT for {', '.join(differ)}: choose the printing to read" if differ else ""))
     first = info[min(p for ps in pick.values() for p in ps)] if any(pick.values()) else info[copies[chosen][0]]
@@ -666,6 +700,89 @@ def _form_pages(page_texts, form):
                          "header_last_line": "", "pages_seen": len(placed), "example_page": placed[0],
                          "pages": page_ranges(placed), "continuation_pages": []}
     return out
+
+
+REPORT_PAGE_ROWS = 6            # a report's cover block (heading, fund title, period) is among a page's first lines
+
+
+def _variance_reports(page_texts, sig):
+    """The reports of a variance_rows PDF: where they are, which two years they print and which funds they cover.
+
+    A report starts with the heading its signature's `reports.heading` describes (\"<fund title>- <y0>/<y1> Budgeted
+    <side>\"); every page of a report, headed or continued, repeats the column header line (`sig['page']`). The
+    first report page also prints a cover block: a heading line, the fund title and the period the reports cover.
+
+    Returns {pages, reports [{fund, side, page, years}], years, period, cover, notes}: `pages` the page numbers of the
+    reports, `years` the pair most headings print, `period` the (start year, end year) of the printed period, and
+    `cover` the cover's heading line (the line above the first fund title), or None."""
+    spec = sig["reports"]
+    heading, period_rx = re.compile(spec["heading"], re.I), re.compile(spec["period"])
+    header_rx = re.compile(sig["page"], re.M | re.I)
+    pages, reports, notes = [], [], []
+    cover = period = None
+    for p in sorted(page_texts):
+        text = page_texts[p]
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines() if ln.strip()]
+        if not header_rx.search(text):
+            continue
+        pages.append(p)
+        for i, ln in enumerate(lines):
+            m = heading.match(ln)
+            if not m:
+                continue
+            fund = m["fund"].strip()
+            reports.append({"fund": fund, "side": m["side"], "page": p, "years": (int(m["y0"]), int(m["y1"]))})
+            if cover is None:
+                near = lines[max(0, i - REPORT_PAGE_ROWS):i]
+                if fund in near and near.index(fund) >= 1:
+                    cover = near[near.index(fund) - 1]
+            if period is None and (found := period_rx.search(" ".join(lines[max(0, i - REPORT_PAGE_ROWS):i]))):
+                period = (int(found["y0"]), int(found["y1"]))
+    pairs = Counter(r["years"] for r in reports)
+    years = list(pairs.most_common(1)[0][0]) if pairs else None
+    if len(pairs) > 1:
+        notes.append(f"the report headings print more than one year pair: {sorted(pairs)}; {years} is the most common")
+    if not reports:
+        notes.append("no page prints a report heading (\"<fund title>- <year>/<year> Budgeted <side>\"); funds and "
+                     "years not placed")
+    elif period is None:
+        notes.append("no page prints the period the reports cover; the budget year is the newest heading year")
+    elif years and period[1] != max(years):
+        notes.append(f"the period ends in {period[1]} but the headings' newest year is {max(years)}; check the year")
+    return {"pages": pages, "reports": reports, "years": years, "period": period, "cover": cover, "notes": notes}
+
+
+def _resolution_page(page_texts, sig):
+    """The page of a budget_resolution PDF that holds the figures, and what that page prints of the book YAML's keys.
+
+    Returns {page, number, year, label, adoption, notes}: `label` the resolution's number as the book YAML writes it,
+    `year` the budget year (the receipts row's), `adoption` the ISO date a proposal is on record until (None when the
+    page prints none: an adopted resolution), each None when not printed."""
+    spec = sig["resolution"]
+    page_rx = re.compile(sig["page"], re.M | re.I)
+    found = [p for p in sorted(page_texts) if page_rx.search(page_texts[p])]
+    out = {"page": None, "number": None, "year": None, "label": None, "adoption": None, "notes": []}
+    if len(found) != 1:
+        out["notes"].append(f"{len(found)} pages print the receipts row (pages {found[:8]}); page not placed")
+        return out
+    out["page"] = found[0]
+    flat = re.sub(r"\s+", " ", page_texts[found[0]])
+    if m := re.search(spec["number"], flat, re.I):
+        out["number"] = int(m["number"])
+        out["label"] = spec["label"].format(**m.groupdict())
+    else:
+        out["notes"].append("no resolution number on the page; resolution and title not set")
+    if m := re.search(spec["year"], flat, re.I):
+        out["year"] = int(m["year"])
+    else:
+        out["notes"].append("no receipts row names a year; budget_year not set")
+    if m := re.search(spec["inspection"], flat, re.I):
+        try:
+            out["adoption"] = datetime.strptime(m["date"], spec["date_format"]).date().isoformat()
+        except ValueError:
+            out["notes"].append(f"the adoption date {m['date']!r} does not read as {spec['date_format']}; edition not set")
+    return out
+
 
 
 COLUMN_FAMILIES = {LINEITEM_FAMILY} | {f for f, s in FAMILY_SIGNATURES.items() if "form" in s}
@@ -705,6 +822,40 @@ def _with_continuations(marked, page_texts, taken):
     return out
 
 
+READING_MIN_PAGES = 2           # pages where drawing order finds a coded row the word boxes lose: a spreadsheet print
+
+
+def _coded(text):
+    """A line-item row: an org code and an object code, then more."""
+    words = text.split()
+    return len(words) > 2 and bool(RE_ORG.match(words[0])) and bool(RE_OBJ.match(words[1]))
+
+
+def _reading(pdf_path, source, pages):
+    """How the line-item pages are read -> ('word_boxes' | 'char_rows', the pages that decided it).
+
+    A book printed from a spreadsheet draws one cell at a time, so a long title that overflows into the next column
+    interleaves with it when the words are sorted by position: the word-box reading loses that row's code or amounts.
+    Rebuilding the rows from the characters in drawing order (`extract_budget.rows_from_chars`) keeps them. A book is
+    `char_rows` when, on at least READING_MIN_PAGES of its line-item pages, the drawing-order reading finds more coded
+    rows than the word boxes do. A scanned book has no characters: word boxes."""
+    if source != "text":
+        return "word_boxes", []
+    import pdfplumber
+    import extract_budget
+    gains = []
+    with pdfplumber.open(pdf_path) as pdf:
+        for n in sorted(pages):
+            page = pdf.pages[n - 1]
+            boxes = sum(_coded(ln.text) for ln in load_text_page_lines(page))
+            drawn = sum(_coded(text) for _top, text in extract_budget.page_lines(page)[0])
+            if drawn > boxes:
+                gains.append(n)
+                if len(gains) >= READING_MIN_PAGES:
+                    break
+    return ("char_rows" if len(gains) >= READING_MIN_PAGES else "word_boxes"), gains
+
+
 def _plain_header(header):
     """The header regex as people write it in a book YAML: '^2025\\ ACTUAL$' -> '^2025 ACTUAL$' (same match)."""
     return header.replace("\\ ", " ")
@@ -741,7 +892,7 @@ def detect_columns(pdf_path, source="text", gov=None):
         out_layouts.append({
             "name": lay["name"],
             "columns": [{"text": text, "header": _plain_header(c["header"]), "fiscal_year": c["fiscal_year"],
-                         "figure": c["doc_type"]} for text, c in zip(layout_texts[lay["name"]], lay["columns"])],
+                         "figure": c["figure"]} for text, c in zip(layout_texts[lay["name"]], lay["columns"])],
             "header_last_line": lay["header_last_line"],
             "pages_seen": len(pages), "example_page": pages[0], "pages": page_ranges(pages),
             "continuation_pages": page_ranges(cont)})
@@ -775,9 +926,26 @@ def detect_columns(pdf_path, source="text", gov=None):
     elif family == "capital_matrix":
         notes.append("capital_matrix: one project table; its reader (scripts/extract_capital.py) reads the printed "
                      "amount columns and the section totals from each page, so no column placement is reported here")
-    elif family and family != LINEITEM_FAMILY:
+    elif family and family != LINEITEM_FAMILY and not {"reports", "resolution"} & set(FAMILY_SIGNATURES[family]):
         notes.append(f"{family}: this module places the printed columns of lineitem_columns books only; "
                      f"the columns of a {family} book are not read here")
+    reading, reading_pages = "word_boxes", []
+    if family == LINEITEM_FAMILY and line_pages:
+        reading, reading_pages = _reading(pdf_path, source, line_pages)
+        if reading == "char_rows":
+            notes.append(f"reading char_rows: on pages {reading_pages} the characters in drawing order give coded rows "
+                         f"the word boxes lose (a book printed from a spreadsheet, long titles overflow); check "
+                         f"note_fonts and the staffing columns, which are not drafted")
+    sig = FAMILY_SIGNATURES.get(family or "", {})
+    reports = resolution = None
+    if "reports" in sig:
+        # a family of per-fund reports: the pages, the two years and the funds come from what the reports print
+        reports = _variance_reports(page_texts, sig)
+        line_pages, years = reports["pages"], reports["years"]
+        notes.extend(reports["notes"])
+    elif "resolution" in sig:
+        resolution = _resolution_page(page_texts, sig)
+        notes.extend(resolution["notes"])
     staff_row = list(staff_rows.most_common(1)[0][0]) if staff_rows else None
     if staffing_pages and staff_row is None:
         notes.append("staffing pages found but no staffing header could be read; staffing.row not placed")
@@ -794,7 +962,7 @@ def detect_columns(pdf_path, source="text", gov=None):
         "inherit_header": bool(continued) and any(p in line_pages for p in continued), "family_evidence": evidence,
         "layouts": out_layouts, "pages": pages, "years": years,
         "staffing": {"row": staff_row, "pages": page_ranges(staffing_pages)} if staffing_pages else None,
-        "unplaced": unplaced, "notes": notes,
+        "unplaced": unplaced, "notes": notes, "reading": reading, "reports": reports, "resolution": resolution,
         "form": ({k: form_result[k] for k in ("title", "entity", "start", "end", "copies")}
                  | {"kind": (form or {}).get("kind")} if form_result else None),
     }

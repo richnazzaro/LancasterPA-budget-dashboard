@@ -448,7 +448,7 @@
      "comparing" and the chosen fund "selected" (in words, in bold and with a rule, not by colour alone). It closes with
      the toggle, with Escape (focus returns to the toggle) and when focus leaves the controls. */
   let explainOpen = false;
-  let controlsOpen = false; // phones only: the compact bar is the default; tapping it opens the fields
+  let controlsOpen = false; // every width: the compact bar is the default; tapping it opens the fields
   let controlsOpenedAt = 0, controlsIgnoreUntil = 0;
   function explainHTML({ shown = [], comparing = [], funds = [] } = {}) {
     const item = (title, text, tags) => `<div class="explain-item${tags.length ? ' is-on' : ''}"><dt>${title}${tags.map((t) => ` <span class="explain-tag">${t}</span>`).join('')}</dt><dd>${text}</dd></div>`;
@@ -471,7 +471,7 @@
   const mOf = (k) => (k ? parseKey(k).m : null);
 
   /* One controls component for every page (home with any fund, the Reserve Fund, department and bureau pages, What changed),
-     always open on wide screens. On phones it starts as a compact bar naming only the current selections; tapping it opens
+     a compact bar at every width, naming only the current selections; tapping it opens
      the fields, and scrolling closes them again. The bar stays pinned at the top of the main column while the page scrolls
      (.controls in styles.css; pinControls measures it). */
   function controlsSummary(fields) {
@@ -4142,6 +4142,10 @@
      2027 proposal). The City's panel shape, from the figures that are printed: the lede (this page's total against the
      year before, summed from the department rows), then whatever can be said — the hand-written notes — then the note
      that the report prints totals only, and the link to What changed. No bars, positions or line changes exist. */
+  /* The department a report row belongs to, by its org code (the way the page header resolves it), never by the code's
+     first letter: with no group above the departments (`org.flat`) a letter is shared by many departments. -1 when the
+     code is not in the org tree. */
+  const thinRowDept = (d) => { const u = O.codes[d.code]; return u == null ? -1 : O.units[u].dept; };
   function thinDeptChangesHTML(di, ui = null) {
     const nt = deptNoteItems(di, ui), t = thinChangeData(), P = t && t.P;
     let lede = '', found = false;
@@ -4149,8 +4153,8 @@
       const f = t.f, doc = f.doc, word = S.k === 'revenue' ? 'takes in' : 'spends';
       const cols = S.k === 'revenue' ? 'income' : 'spending';
       const slug = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      const letter = O.departments[di].letter, u = ui == null ? null : O.units[ui];
-      const rows2 = (f.depts || []).filter((d) => (ui == null ? (d.code || ' ')[0] === letter
+      const u = ui == null ? null : O.units[ui];
+      const rows2 = (f.depts || []).filter((d) => (ui == null ? thinRowDept(d) === di
         : (slug(d.name) === u.slug || d.name === (u.printed || u.name))) && (d[cols][0] || d[cols][1]));
       found = rows2.length > 0;
       if (found) {
@@ -4637,7 +4641,8 @@
     for (const d of gf.depts) {
       // The report names the department it prints a total for: with no group above the departments (County, `org.flat`)
       // that name is a department on the site; otherwise the code's letter names the group it belongs to.
-      const di = byName.has(d.name) ? byName.get(d.name) : O.departments.findIndex((x) => x.letter === (d.code || ' ')[0]);
+      const dc = thinRowDept(d);
+      const di = dc >= 0 ? dc : byName.has(d.name) ? byName.get(d.name) : O.departments.findIndex((x) => x.letter === (d.code || ' ')[0]);
       const id = di >= 0 ? `d${di}` : `L${(d.code || ' ')[0]}`;
       const o = m.get(id) || { name: di >= 0 ? O.departments[di].name : (d.code || ' ')[0], v: 0, cmp: 0, id: di,
                                href: di >= 0 ? deptHash(di) : null, d: doc, p: d.page, calc: true };
@@ -5761,7 +5766,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     // only hides the page's links.
     const TE = BASE.site.tax_estimate;
     if (TE?.rates) TAXR = await fetch(rootPath(TE.rates), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    // The controls used to fold behind "Change view" and remembered that as `controlsOpen`; they are always open now.
+    // An older build remembered the fold as `controlsOpen` in storage; the bar now always starts folded, so drop the key.
     try { localStorage.removeItem('controlsOpen'); } catch (e) { /* no storage */ }
     // The bare address (/) opens the government the visitor last chose (saved by its route); any /<route>/... address
     // says which one it means.

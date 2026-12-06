@@ -5,7 +5,7 @@ id: lancaster-county                     # PLAN.md decision D6
 name: County of Lancaster, Pennsylvania
 short_name: County of Lancaster
 kind: county
-route: county                            # PLAN.md decision D6 (/county/...); today #/county/...
+route: county                            # every County page lives under /county/... (old #/county/... links redirect)
 
 fiscal_year:
   start_month: 1                         # calendar year: governments/lancaster-county/books/County-ACFR-*.yaml titles "for the year ended December 31"
@@ -59,11 +59,11 @@ features:
   actuals: auto                          # data/processed/county/actuals_acfr_*.csv
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
-  tax_estimate: auto                     # data/tax_rates.csv has County rows
+  tax_estimate: auto                     # mapping/tax_rates.csv has County rows
   budget_calendar: auto                   # governments/lancaster-county/content/calendar.yaml: "How the County budget is made"
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
-  unit_descriptions: auto                 # no County description text today (governments/lancaster-county/mapping/departments.csv has names and pages only)
-  income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (data/income_sources.csv has no County rows)
+  unit_descriptions: auto                 # content/org_descriptions.csv: the budget book's department descriptions, one row per department
+  income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (the County has no mapping/income_sources.csv)
   capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
 
 text:

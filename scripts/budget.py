@@ -712,7 +712,10 @@ def run_books(argv, prog: str = "budget.py") -> int:
         reports = [ingest.ingest(p, gov) for p in book_pdfs]
         fund_balance.crossbook(gov.processed)
         status = ingest.report_books(reports, gov, args)
-    return max(status, _run_families(gov, by_family))
+    status = max(status, _run_families(gov, by_family))
+    if args.all:                                   # the drafters' to-do list is the last thing on screen
+        status = max(status, ingest.draft_hand_files(gov))
+    return status
 
 
 def main(argv=None) -> int:

@@ -1,0 +1,13 @@
+tax,year,label,rate,unit,assessed_year,account,source,evidence
+earned_income,2022,2021-22,0.5,%,2022,,2021-22 gfb lancaster sd.pdf#page=12,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 4.3%"""
+earned_income,2023,2022-23,0.5,%,2023,,2022-23 gfb lancaster sd.pdf#page=14,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 4.8%"""
+earned_income,2024,2023-24,0.5,%,2024,,2023-24 gfb lancaster sd.pdf#page=12,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 5.9%"""
+earned_income,2025,2024-25,0.5,%,2025,,2024-25 gfb lancaster sd.pdf#page=12,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 7.4%"""
+earned_income,2026,2025-26,0.5,%,2026,,25-26 budget.pdf#page=12,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 5.6%"""
+earned_income,2027,2026-27,0.5,%,2027,,2026-27 gfb lancaster sd.pdf#page=12,"""6151 Current Act 511 Earned Income Taxes 0.500% 0.500% 0.00% Yes 4.9%"""
+real_estate,2022,2021-22,22.6731,mills,2022,,2021-22 gfb lancaster sd.pdf#page=12,"""6111 Current Real Estate Taxes"" ""Lancaster 22.2832 22.6731 1.75% Yes 4.3%"""
+real_estate,2023,2022-23,23.3531,mills,2023,,2022-23 gfb lancaster sd.pdf#page=14,"""6111 Current Real Estate Taxes"" ""Lancaster 22.6731 23.3531 3.00% Yes 4.8%"""
+real_estate,2024,2023-24,24.0186,mills,2024,,2023-24 gfb lancaster sd.pdf#page=12,"""6111 Current Real Estate Taxes"" ""Lancaster 23.3531 24.0186 2.85% Yes 5.9%"""
+real_estate,2025,2024-25,24.4389,mills,2025,,2024-25 gfb lancaster sd.pdf#page=12,"""6111 Current Real Estate Taxes"" ""Lancaster 24.0186 24.4389 1.75% Yes 7.4%"""
+real_estate,2026,2025-26,25.4775,mills,2026,,25-26 budget.pdf#page=12,"""6111 Current Real Estate Taxes"" ""Lancaster 24.4389 25.4775 4.25% Yes 5.6%"""
+real_estate,2027,2026-27,26.6749,mills,2027,,2026-27 gfb lancaster sd.pdf#page=12,"""6111 Current Real Estate Taxes"" ""Lancaster 25.4775 26.6749 4.70% Yes 4.9%"""
