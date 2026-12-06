@@ -4281,7 +4281,7 @@
   }
 
   /* ---------- render / events ---------- */
-  async function onRoute(scroll = true) {
+  async function onRoute(scroll = true) { // true: a new page (top, or a `?s=` section); false: a redraw in place; null: the first paint (honour `?s=`, leave a reload's scroll alone)
     if (!D) return;
     drawnAt = selfHref();
     const { r, q, ent } = parseHash();
@@ -4344,7 +4344,9 @@
       wcLink.setAttribute('href', changesHash(S.y === D.newest_year ? {} : { y: D.newest_year, m: nm, c: defaultCompare(D.newest_year, nm) }));
     }
     const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar' || route.name === 'home-rule') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
-    if (scroll && jumpTo) {
+    // A `?s=` deep link opens at its section — on a new page (scroll) and on the first paint (scroll === null, from
+    // boot), so a shared or bookmarked link lands where it points. A redraw passes false and leaves the reader put.
+    if (jumpTo && scroll !== false) {
       jumpTo.scrollIntoView();
       jumpTo.focus({ preventScroll: true });
     } else if (scroll) {
@@ -5808,7 +5810,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     wire();
     initJump();
     $('site-footer').hidden = false; // shown only once there is something to show; About appears on its own page
-    onRoute(false);
+    onRoute(null); // the first paint: a `?s=` deep link jumps to its section, and nothing else moves the reader
   }
   boot();
 })();
