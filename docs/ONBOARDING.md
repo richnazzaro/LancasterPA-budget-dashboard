@@ -389,7 +389,7 @@ The 2026 book's real run printed **1,720 line items**; the 2025 book 1,794 and t
 | Where | What |
 |---|---|
 | `data/processed/<id>/` | canonical CSVs: `budget_long_*.csv`, `line_items_*.csv`, `validation_*.csv`, `fund_balance_*.csv` and `fund_balance_checks_*.csv` where the book prints a balance |
-| `governments/<id>/data/` | `income.csv`, `spending.csv`, `staffing.csv`, `balance.csv` (per-book rows, as printed) |
+| `governments/<id>/data/` | `income.csv`, `spending.csv`, `staffing.csv`, `balance.csv` (per-book rows, as printed; local working copies for `budget.py preview`, git-ignored, not used by the site) |
 | `review/<pdf-name>/checks.csv` | one row per check: `printed`, `computed`, `max_abs_diff`, `passed`, `acknowledged` |
 | `sources/` | the PDF; `parse` moves it out of `inbox/` for a City or School book, and for a County document you move it before the family run |
 
@@ -481,11 +481,11 @@ Check the new year on the summary, Income, What changed and the Reserve/Fund Bal
 
 ### A10. Commit and publish
 
-Commit the PDF (now in `sources/`), the book YAML, `data/processed/<id>/`, `governments/<id>/data/` and the review page:
+Commit the PDF (now in `sources/`), the book YAML, `data/processed/<id>/` and the review page (`governments/<id>/data/` is git-ignored):
 
 ```bash
 git add governments/<id>/sources governments/<id>/books governments/<id>/mapping governments/<id>/notes \
-        governments/<id>/data governments/<id>/review data/processed/<id>
+        governments/<id>/review data/processed/<id>
 git commit -m "Budget year <year>: <government>"
 git push
 ```
@@ -742,7 +742,7 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `governments/<id>/content/*.yaml` | no | reviewer | About, terms, calendar text |
 | `governments/<id>/inbox/`, `sources/` | no | reviewer | PDFs before and after a successful parse |
 | `governments/<id>/review/<pdf-name>/` | yes | `read`/`detect`/`review`/`parse` | review page, headings and checks (committed); page text and words (generated, not committed — run `scripts/regen_review.py`) |
-| `governments/<id>/data/*.csv` | yes | `parse` | per-book rows as printed |
+| `governments/<id>/data/*.csv` | yes | `parse` | per-book rows as printed; git-ignored, read only by `budget.py preview` |
 | `data/processed/<id>/*.csv` | yes | `parse`/family run | canonical CSVs the build reads |
 | `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data (not committed; rebuilt at build time) |
 | `web/data/manifest.json` | yes | `manifest.py` | the only file the site reads (not committed) |

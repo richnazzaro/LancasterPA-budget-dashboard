@@ -20,3 +20,6 @@ web/city/
 web/county/
 web/school/
 web/404.html
+
+# Local working output of `budget.py parse` (read only by `budget.py preview`); the build does not use it
+governments/*/data/

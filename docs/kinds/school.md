@@ -430,7 +430,7 @@ Step 9 is the mapping. Five of its files are drafted by `python scripts/budget.p
 
 These are your decisions, written into three files in `governments/<id>/mapping/`. They use the files `parse` wrote in step 7, so write them once every year's form has parsed. The School District build (section 3) applies them; a file that is missing or has only its header row means "no decisions yet" (every function is its own department, every revenue line counts as income, income is grouped by the printed groups).
 
-The parsed data keeps the form's own grammar. Each spending line's `department` is the printed function, its `category` the printed object, and its `account_code` is function-object. A line from `governments/lancaster-sd/data/spending.csv`:
+The parsed data keeps the form's own grammar (the `governments/<id>/data/*.csv` files `parse` writes are local working copies, git-ignored and not committed; the site reads `data/processed/`). Each spending line's `department` is the printed function, its `category` the printed object, and its `account_code` is function-object. A line from `governments/lancaster-sd/data/spending.csv`:
 
 ```
 fiscal_year,figure,fund,department,unit,account_code,account_name,category,amount,source_doc,source_page
