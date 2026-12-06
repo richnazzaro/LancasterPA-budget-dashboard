@@ -68,6 +68,14 @@
         "printed"
       ]
     },
+    "term": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The id of this source's definition in content/terms.yaml `funding` (bond, grant, pennvest): the page links the name to it. Empty when the terms page defines nothing for this source.",
+      "examples": [
+        "pennvest"
+      ]
+    },
     "note": {
       "type": "string",
       "x-type": "text",

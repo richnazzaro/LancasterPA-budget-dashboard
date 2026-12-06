@@ -4932,8 +4932,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
     };
-    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(LABEL[f.id] || f.id), fill(f.text, vars)]);
+    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, vars)]);
   }
+  // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
+  // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.
+  const fundingWords = () => (CFG.terms?.funding || []).map((f) => [f.id, esc(f.title), fill(f.text, {})]);
   function termsPage(q) {
     document.title = pageTitle('Funds and terms');
     const fundRows = D.funds.map((f, i) => {
@@ -4953,6 +4956,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${figureWords().length || notShown ? `<section class="panel" id="terms-figures" tabindex="-1" aria-labelledby="tw-t"><h2 class="panel-title" id="tw-t">Figure words</h2>
         <p class="hint" style="margin-top:0">${SENT('figures_note')} The figure in view is named in the stamp above the controls.</p>
         ${termDl(figureWords())}<dl class="terms-dl">${notShown}</dl></section>` : ''}
+      ${fundingWords().length ? `<section class="panel" id="terms-funding" tabindex="-1" aria-labelledby="tfund-t"><h2 class="panel-title" id="tfund-t">Types of funding</h2>
+        <p class="hint" style="margin-top:0">${SENT('funding_note')}</p>
+        ${termDl(fundingWords())}</section>` : ''}
       <p class="hint">${govIds().filter((o) => o !== ENT).map((o) => `Looking for the ${esc(GOV(o).label)}? <a href="${ehFor(o, 'terms')}">See the ${esc(GOV(o).short)} funds and terms</a>. `).join('')}Sources and how the figures are checked: <a href="${eh('about')}">About the data</a>.</p>`;
     return { html };
   }
@@ -5529,9 +5535,24 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <div class="panel-note">${T.capital_financing || ''}</div>
         <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
           <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
-          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${esc(f.label)}${f.note ? `<span class="cap-paid-note">${esc(f.note)}</span>` : ''}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>`).join('')}</tbody>
+          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}${f.note ? `<span class="cap-paid-note">${esc(f.note)}</span>` : ''}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>`).join('')}</tbody>
           <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
         </table></div>
+        ${P.bonds && P.bonds.length ? `<h3 class="wc-h3">The bond issues behind it</h3>
+        <div class="panel-note">${T.capital_bonds || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-bonds" aria-label="The bond issues behind the capital plan">
+          <thead><tr><th scope="col">Issue</th><th scope="col" class="num">Principal</th><th scope="col" class="num">In this plan</th><th scope="col">Adopted</th><th scope="col">Interest rate</th><th scope="col">Matures</th></tr></thead>
+          <tbody>${P.bonds.map((b) => {
+            const note = [b.ordinance ? `Ordinance ${b.ordinance}` : '', b.purpose, b.notes].filter(Boolean).join('. ').replace(/\.+$/, '');
+            return `<tr>
+              <th scope="row">${esc(b.series)} Bond${note ? `<span class="cap-paid-note">${esc(note)}.</span>` : ''}</th>
+              <td class="num"><a class="src" href="${esc(b.url)}" target="_blank" rel="noopener" title="Read the public notice of sale" aria-label="${esc(b.series)} bond, principal ${esc(money(b.principal))}: open the public notice of sale">${b.principal_note ? `${esc(b.principal_note)} ` : ''}${money(b.principal)}</a></td>
+              <td class="num">${b.plan_v != null ? capSrc(P, money(b.plan_v), b) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.decided_on ? longDate(b.decided_on) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.interest_range ? esc(b.interest_range) : '<span class="cap-zero">–</span>'}${b.yield_range ? `<span class="cap-paid-note">yield ${esc(b.yield_range)}</span>` : ''}</td>
+              <td>${b.maturities ? esc(b.maturities) : '<span class="cap-zero">–</span>'}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>` : ''}
       </section>` : ''}
       ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
         <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>

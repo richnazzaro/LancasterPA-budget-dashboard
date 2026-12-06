@@ -27,6 +27,7 @@ text:                            # sentences that differ by kind (inline Markdow
   units_title: "Spending by Bureau"          # {name}: the heading of a department's unit list
   units_note: "Bureaus as on the city's 2027 org chart. Select one to see its line items."
   figures_note: Every figure you can pick on the City pages is one of these.
+  funding_note: The kinds of money a capital plan draws on. Each differs in who decides, who is repaid and over how long.
   years_note: "Each year shows one kind of figure: actual, projected or proposed{projections}."
   department_figure_word: Budget
 figure_labels:                   # web/app.js LABEL

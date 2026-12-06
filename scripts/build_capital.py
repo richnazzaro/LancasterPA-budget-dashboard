@@ -2,7 +2,9 @@
 
 Reads what the capital reader wrote (`data/processed/capital_projects_<doc>.csv` and `capital_totals_<doc>.csv`) for
 every book whose YAML names `layout_family: capital_matrix`, takes the newest plan, and writes one JSON the site's
-capital page reads. A government with no capital book writes nothing, and its pages render exactly as before.
+capital page reads. A government with no capital book writes nothing, and its pages render exactly as before. The plan's
+own funding, and the bond issues behind it, come from two hand-kept tables (`mapping/capital_financing.csv`,
+`mapping/capital_bonds.csv`) that carry the page of the document that prints them.
 
 The printed totals are carried, not recomputed: fund and department figures are the rows the book printed, and a project
 line's total is its printed five-year total. `scripts/check_dataset.py` recomputes both against the CSV.
@@ -136,9 +138,37 @@ def build(processed: Path, gov) -> dict | None:
                 docs.append(r["source_doc"])
             financing.append({"label": r["label"], "v": float(r["amount"] or 0),
                               "share": int(r["share"] or 0), "basis": r.get("basis") or "printed",
+                              "term": (r.get("term") or "").strip() or None,
                               "note": (r.get("note") or "").strip(),
                               "d": docs.index(r["source_doc"]), "p": int(r["source_page"])})
     plan_total = next((r for r in total_rows if r["level"] == "plan"), None)
+    # The bond issues behind the plan (mapping/capital_bonds.csv, typed from the published notices with their
+    # addresses): what each series borrowed, and the financing category its slice of THIS plan is printed under. An
+    # issue is not a plan — it pays for projects across several plans and years — so `plan_v` is that slice of it, never
+    # the principal, and the page says so.
+    bonds = []
+    fin_by_label = {f["label"]: f for f in financing}
+    for r in _rows(gov.mapping / "capital_bonds.csv"):
+        lbl = (r.get("plan_label") or "").strip()
+        cut = fin_by_label.get(lbl)
+        bonds.append({
+            "series": r["series"],
+            "principal": float(r["principal"] or 0),
+            "principal_note": (r.get("principal_note") or "").strip(),
+            "decided_on": (r.get("decided_on") or "").strip() or None,
+            "ordinance": (r.get("ordinance") or "").strip() or None,
+            "interest_range": (r.get("interest_range") or "").strip() or None,
+            "yield_range": (r.get("yield_range") or "").strip() or None,
+            "maturities": (r.get("maturities") or "").strip() or None,
+            "purpose": (r.get("purpose") or "").strip(),
+            "notes": (r.get("notes") or "").strip(),
+            "url": (r.get("notice_url") or "").strip(),
+            "published_on": (r.get("notice_published_on") or "").strip() or None,
+            "plan_label": cut["label"] if cut else None,
+            "plan_v": cut["v"] if cut else None,
+            "d": cut["d"] if cut else None,
+            "p": cut["p"] if cut else None,
+        })
     out = {
         "plan": {
             "title": (cfg.get("capital") or {}).get("plan_title") or cfg.get("title") or doc,
@@ -155,6 +185,7 @@ def build(processed: Path, gov) -> dict | None:
         "projects": projects,
         "balances": None,
         "financing": financing or None,
+        "bonds": bonds or None,
         "previous": previous_plan(processed, gov, doc),
         "notes": [],
     }

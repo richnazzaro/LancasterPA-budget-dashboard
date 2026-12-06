@@ -1142,6 +1142,31 @@ def check_capital(gov) -> int:
                     print(f"FAIL capital {level} {b['name']} {a['y']}: json {a['v']:,.0f} vs csv "
                           f"{row.get(a['y'], 0):,.0f}")
                     failures += 1
+    # The bond issues behind the plan: every row's principal against the notice's table, and the slice it says this plan
+    # spends against the financing row it names (a label that matches nothing shows no slice on the page, silently).
+    bond_rows = list(csv.DictReader((gov.mapping / "capital_bonds.csv").open(newline="", encoding="utf-8"))) \
+        if (gov.mapping / "capital_bonds.csv").exists() else []
+    fin_labels = {f["label"]: f["v"] for f in (plan.get("financing") or [])}
+    shown_bonds = plan.get("bonds") or []
+    if len(shown_bonds) != len(bond_rows):
+        print(f"FAIL capital bonds: {len(shown_bonds)} in the JSON, {len(bond_rows)} in capital_bonds.csv")
+        failures += 1
+    for b, r in zip(shown_bonds, bond_rows):
+        if abs(b["principal"] - float(r["principal"] or 0)) > 0.005:
+            print(f"FAIL capital bond {b['series']}: json principal {b['principal']:,.0f} vs csv "
+                  f"{float(r['principal'] or 0):,.0f}")
+            failures += 1
+        label = (r.get("plan_label") or "").strip()
+        if label and label not in fin_labels:
+            print(f"FAIL capital bond {b['series']}: plan_label {label!r} matches no financing row")
+            failures += 1
+        elif label and abs((b.get("plan_v") or 0) - fin_labels[label]) > 0.005:
+            print(f"FAIL capital bond {b['series']}: slice {b.get('plan_v'):,.0f} vs financing {label!r} "
+                  f"{fin_labels[label]:,.0f}")
+            failures += 1
+        if not b.get("url") or not b.get("published_on"):
+            print(f"FAIL capital bond {b['series']}: no notice address or publication date")
+            failures += 1
     doc = plan["docs"][0] if plan.get("docs") else None
     if doc:
         import pdfplumber

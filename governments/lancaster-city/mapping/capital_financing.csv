@@ -1,13 +1,13 @@
-label,amount,share,source_doc,source_page,basis,note
-2018 Bond,543000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-2022 Bond,7426400,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-2025 Bond,24939025,5,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-2028 Bond,37849600,7,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Committed Grants 1,28948894,5,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Committed Grants 2,1975000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Committed Grants 3,3000000,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-PENNVEST,243938254,44,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Potential Grants,7716500,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Sewer Escrow,233000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Sewer Partner Funds,78770053,14,2027-2031-Capital-Budget-Presentation.pdf,8,printed,
-Unfunded,114669318,21,2027-2031-Capital-Budget-Presentation.pdf,8,printed,"The slide's categories add to $550,009,044, $104,000 more than the plan's adopted $549,905,044."
+label,amount,share,source_doc,source_page,basis,term,note
+2018 Bond,543000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,bond,
+2022 Bond,7426400,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,bond,
+2025 Bond,24939025,5,2027-2031-Capital-Budget-Presentation.pdf,8,printed,bond,
+2028 Bond,37849600,7,2027-2031-Capital-Budget-Presentation.pdf,8,printed,bond,
+Committed Grants 1,28948894,5,2027-2031-Capital-Budget-Presentation.pdf,8,printed,grant,
+Committed Grants 2,1975000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,grant,
+Committed Grants 3,3000000,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,grant,
+PENNVEST,243938254,44,2027-2031-Capital-Budget-Presentation.pdf,8,printed,pennvest,
+Potential Grants,7716500,1,2027-2031-Capital-Budget-Presentation.pdf,8,printed,grant,
+Sewer Escrow,233000,0,2027-2031-Capital-Budget-Presentation.pdf,8,printed,,
+Sewer Partner Funds,78770053,14,2027-2031-Capital-Budget-Presentation.pdf,8,printed,,
+Unfunded,114669318,21,2027-2031-Capital-Budget-Presentation.pdf,8,printed,,"The slide's categories add to $550,009,044, $104,000 more than the plan's adopted $549,905,044."

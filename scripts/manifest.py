@@ -155,7 +155,16 @@ def _terms(gov: govconfig.Gov) -> dict | None:
     if not path.exists():
         return None
     data = govconfig.read_yaml(path)
-    out: dict = {"figures": [{"id": f["id"], "text": _inline(markdown_lite.convert(f["text"]))} for f in data["figures"]]}
+
+    def term(t: dict) -> dict:
+        out = {"id": t["id"], "text": _inline(markdown_lite.convert(t["text"]))}
+        if t.get("title"):
+            out["title"] = t["title"]
+        return out
+
+    out: dict = {"figures": [term(f) for f in data["figures"]]}
+    if data.get("funding"):
+        out["funding"] = [term(t) for t in data["funding"]]
     if data.get("balance"):
         out["balance"] = _inline(markdown_lite.convert(data["balance"]))
     if data.get("not_shown"):

@@ -28,6 +28,7 @@ figures:
       revenue source and function. Actual and Budget are counted differently, so they are shown side by side and never
       combined.
   - id: income
+    title: Income
     text: >-
       Money coming in from outside the County: taxes, fees and charges for services, fines, grants, state and federal
       payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site

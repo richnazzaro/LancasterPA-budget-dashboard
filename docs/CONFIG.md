@@ -18,6 +18,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
@@ -436,6 +437,30 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
 
+### capital_bonds.csv
+
+The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.
+
+Schema: `schemas/csv/capital_bonds.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_bonds.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `series` | text | yes | The year the series is named by (its name on this site: "2025" is the 2025 Bond). | `2025` |
+| `plan_label` | text | optional column | The category this series is printed under in capital_financing.csv, where the plan's own presentation has one. Empty when no category names it. | `2025 Bond` |
+| `principal` | number | column yes, value may be empty | The principal the notice advertises, in dollars. | `41095000` |
+| `principal_note` | text | optional column | Words the notice puts before the principal ("up to"); empty when the notice states it outright. | `up to` |
+| `decided_on` | text | optional column | The date the governing body adopted the ordinance authorizing the issue, YYYY-MM-DD. Empty when the notice does not print it. | `2025-03-25` |
+| `ordinance` | text | optional column | The ordinance's number as the notice prints it. Empty when the notice does not print it. | `20-2022` |
+| `interest_range` | text | optional column | The interest rates the notice advertises, as it words them. Empty when the notice prints none. | `2.00–5.00%` |
+| `yield_range` | text | optional column | The yields the notice advertises, where it prints them (a reoffering yield, which is not the coupon). | `1.98–3.90%` |
+| `maturities` | text | optional column | The years the issue matures in, as the notice prints them. Empty when it prints none. | `2026–2055` |
+| `purpose` | text | yes | What the notice says the money is for. | `Water, parks, streets and traffic signals, and stormwater projects ...` |
+| `notes` | text | optional column | What the notice says that the page's columns cannot: insurance, bond counsel, the underwriter, why one issue's yields sit below another's. | `Insured by BAM, which is why its yields sit below the 2022 issue's.` |
+| `bond_counsel` | text | optional column | The bond counsel the notice names. Kept as the notice's record; the page does not print it. | `Barley Snyder LLP` |
+| `underwriter` | text | optional column | The underwriter the notice names. Kept as the notice's record; the page does not print it. | `Citigroup Global Markets Inc.` |
+| `notice_url` | text | yes | The address of the published notice (the source of every figure on the row). | `https://lancasteronline.com/publicnotices/notice-notice-is-hereby-g...` |
+| `notice_published_on` | text | column yes, value may be empty | The date the notice was published, YYYY-MM-DD. | `2025-03-28` |
+
 ### capital_financing.csv
 
 How a government's capital plan is paid for, printed at plan level by a document other than the plan itself (the City's CIP presentation, slide 8). One row per printed category, kept by hand because the chart is an image, with its page. The plan itself prints no funding, so this file is the only per-category answer and is never claimed for a single project.
@@ -450,6 +475,7 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 | `source_doc` | text | yes | The document that prints the figure (a file in the government's sources folder). | `2027-2031-Capital-Budget-Presentation.pdf` |
 | `source_page` | number | column yes, value may be empty | The PDF page that prints it. | `8` |
 | `basis` | choice: `printed`, `calculated` | yes | printed = the slide prints it; calculated = added up from printed rows (say what in `note`). | `printed` |
+| `term` | text | optional column | The id of this source's definition in content/terms.yaml `funding` (bond, grant, pennvest): the page links the name to it. Empty when the terms page defines nothing for this source. | `pennvest` |
 | `note` | text | optional column | Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts). | `The slide's categories add to $550,009,044, $104,000 more than the ...` |
 
 ### change_notes.csv

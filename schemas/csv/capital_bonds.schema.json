@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_bonds.schema.json",
+  "title": "capital_bonds.csv",
+  "description": "The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "series",
+    "principal",
+    "purpose",
+    "notice_url",
+    "notice_published_on"
+  ],
+  "properties": {
+    "series": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The year the series is named by (its name on this site: \"2025\" is the 2025 Bond).",
+      "examples": [
+        "2025"
+      ]
+    },
+    "plan_label": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The category this series is printed under in capital_financing.csv, where the plan's own presentation has one. Empty when no category names it.",
+      "examples": [
+        "2025 Bond"
+      ]
+    },
+    "principal": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The principal the notice advertises, in dollars.",
+      "examples": [
+        41095000
+      ]
+    },
+    "principal_note": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Words the notice puts before the principal (\"up to\"); empty when the notice states it outright.",
+      "examples": [
+        "up to"
+      ]
+    },
+    "decided_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the governing body adopted the ordinance authorizing the issue, YYYY-MM-DD. Empty when the notice does not print it.",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": [
+        "2025-03-25"
+      ]
+    },
+    "ordinance": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The ordinance's number as the notice prints it. Empty when the notice does not print it.",
+      "examples": [
+        "20-2022"
+      ]
+    },
+    "interest_range": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The interest rates the notice advertises, as it words them. Empty when the notice prints none.",
+      "examples": [
+        "2.00–5.00%"
+      ]
+    },
+    "yield_range": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The yields the notice advertises, where it prints them (a reoffering yield, which is not the coupon).",
+      "examples": [
+        "1.98–3.90%"
+      ]
+    },
+    "maturities": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The years the issue matures in, as the notice prints them. Empty when it prints none.",
+      "examples": [
+        "2026–2055"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "What the notice says the money is for.",
+      "examples": [
+        "Water, parks, streets and traffic signals, and stormwater projects listed on the ordinance's Exhibit A"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What the notice says that the page's columns cannot: insurance, bond counsel, the underwriter, why one issue's yields sit below another's.",
+      "examples": [
+        "Insured by BAM, which is why its yields sit below the 2022 issue's."
+      ]
+    },
+    "bond_counsel": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The bond counsel the notice names. Kept as the notice's record; the page does not print it.",
+      "examples": [
+        "Barley Snyder LLP"
+      ]
+    },
+    "underwriter": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The underwriter the notice names. Kept as the notice's record; the page does not print it.",
+      "examples": [
+        "Citigroup Global Markets Inc."
+      ]
+    },
+    "notice_url": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The address of the published notice (the source of every figure on the row).",
+      "examples": [
+        "https://lancasteronline.com/publicnotices/notice-notice-is-hereby-given-that-the-city-council-of-the-city-of-lancaster-council/article_4215dc8d-f891-5770-8e17-0f6ea274d979.html"
+      ]
+    },
+    "notice_published_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the notice was published, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": [
+        "2025-03-28"
+      ]
+    }
+  }
+}
