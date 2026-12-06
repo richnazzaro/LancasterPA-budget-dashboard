@@ -5499,6 +5499,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
         <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>
         <div class="panel-note">${T.capital_previous || ''}</div>
+        <p class="cap-fact">${(() => {
+          const both = P.projects.filter((p) => p.previous);
+          const sum = both.reduce((t, p) => t + p.total, 0);
+          return `${both.length} of this plan's ${P.projects.length} projects (${sum ? money(sum) : '$0'} of ${money(P.plan.total)}) are also in that plan, ${both.filter((p) => p.total !== p.previous.total).length} of them at a different amount.`;
+        })()}</p>
         <div class="table-scroll"><table class="table ledger cap-summary" aria-label="The plan before this one, by fund">
           <thead><tr><th scope="col">Fund</th><th scope="col" class="num">${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan</th><th scope="col" class="num">This plan</th><th scope="col" class="num">Difference</th></tr></thead>
           <tbody>${P.previous.funds.map((f) => {

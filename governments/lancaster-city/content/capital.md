@@ -11,7 +11,7 @@ Every project the adopted 2027&ndash;2031 plan lists, in the order it prints the
 The plan itself prints no funding: this breakdown is at plan level only, from the City's 6 July 2026 capital presentation, slide 8. Its categories add to $550,009,044, which is $104,000 more than the plan's adopted $549,905,044, so the two do not tie to the dollar. The presentation's next slide re-cuts the same money and would double-count if its lines were added.
 
 <!-- block: capital_previous -->
-The City's first five-year plan, a year earlier: 144 projects worth $301.5 million over 2026&ndash;2030. Its years overlap this plan's, so the two can be read side by side, but they are different documents, not a revision of one another. It is also the last City capital plan that printed how each project was paid for.
+These are two vintages of one program, not two programs. The same projects appear in both plans at different amounts, and the years overlap from 2027 to 2030: 2026 is only in the earlier plan, 2031 only in this one. Never add the two totals.
 
 <!-- block: capital_funding_states -->
 The two plans do not print the same things, so these are not the same kind of list. The 2026&ndash;2030 plan printed, for every project, how much was funded and which source paid it. The 2027&ndash;2031 plan prints costs only.
