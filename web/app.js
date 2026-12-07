@@ -469,7 +469,7 @@
      the toggle, with Escape (focus returns to the toggle) and when focus leaves the controls. */
   let explainOpen = false;
   let controlsOpen = false; // every width: the compact bar is the default; tapping it opens the fields
-  let controlsOpenedAt = 0, controlsIgnoreUntil = 0;
+  let controlsOpenedAt = 0, controlsIgnoreUntil = 0, drawnRoute = '';
   function explainHTML({ shown = [], comparing = [], funds = [] } = {}) {
     const item = (title, text, tags) => `<div class="explain-item${tags.length ? ' is-on' : ''}"><dt>${title}${tags.map((t) => ` <span class="explain-tag">${t}</span>`).join('')}</dt><dd>${text}</dd></div>`;
     const ids = CFG.explain_figures.concat('calculated').filter((id) => id !== 'projection' || projectionYears().length);
@@ -3518,6 +3518,14 @@
     const dept = O.departments[di];
     // A department made only of income lines (org `income: true`) opens on Income, one with only spending lines on Spending.
     if (!kindDept(dept)) return { redirect: deptHash(di, { k: S.k === 'revenue' ? 'expense' : 'revenue' }) };
+    // An address with no `f=` (an old link, a bookmark, the department picker) opens on the fund this department spends
+    // most from, not the government's default fund where it may have no lines at all.
+    if (!new URLSearchParams(location.search).has('f') && S.f && !scoped(key(S.y, S.m), { dept: di, any: true }).length) {
+      const tot = new Map();
+      for (const r of rows(key(S.y, S.m))) if (r.od === di) tot.set(r.fund, (tot.get(r.fund) || 0) + (isRevenue(r) ? 0 : r.v));
+      const best = [...tot.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (best && D.funds[best[0]] !== S.f) return { redirect: deptHash(di, { f: D.funds[best[0]] }) };
+    }
     const k = key(S.y, S.m), name = dept.name;
     const selRows = scoped(k, { dept: di }), cmpRows = S.c ? scoped(S.c, { dept: di }) : [];
     const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => (i === di || kindDept(d) ? `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>` : '')).join('')}</select>`;
@@ -4536,6 +4544,9 @@
     route = r;
     if (scroll) { aboutOpen = false; explainOpen = false; controlsOpen = false; const ls = $('view-status'); if (ls) ls.textContent = ''; } // a new page: the last control announcement no longer applies
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
+    // /fund-balance only exists for a government whose forms print the page (manifest `fund_balance_page`): elsewhere an old
+    // link or bookmark opens that government's reserve view, where the balance is shown.
+    if (route.name === 'balance' && !CFG.fund_balance_page) { navigate(homeHash(D.reserve ? { f: D.reserve.name } : { f: DEFAULT_FUND }), true); return; }
     if (route.name !== 'home' && route.name !== 'balance' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
     // A year its reports print only at department level: the report prints the year before beside it and nothing else at
@@ -4548,7 +4559,11 @@
     // balance is not drawn twice (the Overview keeps the Fund Balance and debt by year panel).
     if (route.name === 'home' && CFG.fund_balance_page && D.reserve && S.f === D.reserve.name) { navigate(eh(`fund-balance?${query()}`), true); return; }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
-    T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (q.get('q') || '') : ''; T.shown = PAGE_SIZE;
+    // A redraw in place (a control changed) keeps what the reader typed in the line-items search; a new page starts from `?q=`.
+    const keepQ = scroll === false && !q.has('q') && (route.name === 'dept' || route.name === 'bureau') && drawnRoute === route.name + ':' + (route.dept || '') + '/' + (route.bureau || '');
+    T.sort = 'sel'; T.dir = -1; T.q = route.name === 'dept' || route.name === 'bureau' ? (keepQ ? T.q : q.get('q') || '') : ''; T.shown = PAGE_SIZE;
+    drawnRoute = route.name + ':' + (route.dept || '') + '/' + (route.bureau || '');
+    if (controlsOpen) { controlsOpenedAt = window.scrollY; controlsIgnoreUntil = Date.now() + 300; } // a redraw resizes the page: that is not the reader scrolling the open bar away
     destroyCharts();
     bothPage = false;
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
@@ -4577,7 +4592,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : 'home'; // the Fund balance page has no rail entry: it marks Overview, as the reserve view does // the reserve view (a fund view on the Overview) marks Overview
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -4655,14 +4670,8 @@
     if (window.scrollY !== y) window.scrollTo(0, y);
     requestAnimationFrame(restore);
   }
-  /* The compact fields fold away once a choice is made in them. The page above shows the result, and on a phone
-     (or the merged home page) the open panel would otherwise sit over it until the reader taps the bar again.
-     Only ever acts where the compact bar is the default: `controlsOpen` is true only there. */
-  function foldControls(from) {
-    if (!controlsOpen || !from || !from.closest('#controls-body')) return;
-    setControls(false);
-    $('controls-compact')?.focus({ preventScroll: true });
-  }
+  /* A choice made in the open fields leaves them open: the reader often changes two (Budget year, then Compare
+     with), and the bar closes only by the bar's own button, Escape, or scrolling away from where it was opened. */
   function setExplain(open, focusToggle = false) {
     explainOpen = open;
     const t = $('explain-toggle'), p = $('explain'); if (!t || !p) return;
@@ -4710,7 +4719,6 @@
       if (!sel) return;
       if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
       else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
-      foldControls(sel);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -4728,7 +4736,7 @@
       const pt = e.target.closest('[data-pane-tab]');
       if (pt) { setPane(pt.dataset.paneTab); return; }
       const tab = e.target.closest('[data-tab]');
-      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); foldControls(tab); return; }
+      if (tab) { onFilter(tab.dataset.tab, tab.dataset.v); return; }
       const card = e.target.closest('[data-go]');
       if (card && !e.target.closest('a, button')) navigate(card.dataset.go);
     });
@@ -6168,7 +6176,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
-      a.setAttribute('href', ehFor(id, tail));
+      // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's
+      // reserve view (its Fund list entry), as that government's own address for the page would send the reader.
+      const toReserve = tail === 'fund-balance' && !GOV(id).fund_balance_page && GOV(id).reserve_name;
+      a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
