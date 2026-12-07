@@ -1870,6 +1870,11 @@
   const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
   // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
   const auVar = (r) => deltaHTML(r.var, r.f);
+  // A line the auditor printed differently from the book (or differently from itself) is marked here; the
+  // explanation and the evidence are on About, which the note under the table points to.
+  const auFlag = (r) => (r.flags && r.flags.length
+    ? ` <span class="known-mark" title="${esc(r.flags.map((f) => D.known_issues[f.known_issue]?.note || 'a known issue in the source').join('; '))}">⚠</span>`
+    : '');
 
   // The statement the fund in view is read from: the City's audit prints the primary fund only, while the County's
   // prints one per fund and can report several of the site's funds together (its Funds H, R and EI).
@@ -1901,15 +1906,24 @@
     const uses = rowsY.find((r) => r.section === 'uses') || tot('expenditure'), useTr = tot('transfer');
     const sources = rowsY.find((r) => r.section === 'sources') || tot('revenue');
     const withBook = rowsY.some((r) => (r.codes || []).length); // the City's audit beside the books' own Actual
+    // Each table starts a new group of headings.
+    let auHeading = null;
     const span = (r, what) => esc(r[what]);
-    const label = (r) => (r.heading ? `${r.heading} — ${r.line}` : r.line);
+    // The heading names the department or fund the statement prints above its lines. It is the same word on
+    // every line of a group, so it goes once, at the first line of the group, not on all of them.
+    const label = (r) => {
+      if (!r.heading) return r.line;
+      if (r.heading === auHeading) return r.line;
+      auHeading = r.heading;
+      return `${r.heading} — ${r.line}`;
+    };
     // The schedule's own department subtotals stay bold as their department's row; the lines under them are plain.
     const spendRow = (r) => (r.row_type === 'subtotal'
-      ? `<tr><td><strong>${esc(label(r))}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
-      : `<tr><td>${esc(label(r))}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? `<td class="num">${auBookCell(y, r)}</td>` : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+      ? `<tr><td><strong>${esc(label(r))}${auFlag(r)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(label(r))}${auFlag(r)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? `<td class="num">${auBookCell(y, r)}</td>` : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
     const incomeRow = (r) => (r.row_type === 'subtotal'
-      ? `<tr><td><strong>${esc(label(r))}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
-      : `<tr><td>${esc(label(r))}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+      ? `<tr><td><strong>${esc(label(r))}${auFlag(r)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(label(r))}${auFlag(r)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
     // A printed total row: the schedule's own "Total revenues" / "Total expenditures" / transfers, and the net lines
     // a statement prints after them (the County's do; the City's audit instead prints labeled sources and uses totals).
     const foot = (t, book) => `<tr><td>${esc(t.line)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book && withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${t.var == null ? '—' : auVar(t)}</td></tr>`;
@@ -1917,21 +1931,25 @@
       .map((r) => `${span(r, 'line')} (${srcDoc(money(-r.var), r.doc, r.p)} over)`);
     const overHTML = over.length ? `<p class="panel-note">Spent more than the final budget in ${esc(yl(y))}: ${auJoin(over)}.</p>` : '';
     const fundTag = sch.fund !== A.fund ? `: ${esc(fn(sch.fund))}` : '';
+    const knownCount = rowsY.filter((r) => r.flags && r.flags.length).length;
     const bookNote = withBook
       ? 'The budget book\'s own Actual column is unaudited: where the two differ, both figures are shown, the difference is marked, and the site does not say why.'
       : `${esc(V('self_possessive', 'its').replace(/^./, (c) => c.toUpperCase()))} budget books print no actual column, so no book figure stands beside these.`;
-    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
-      <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}</p>
-      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
-      <h3 class="wc-h3">Spending</h3>
+    const spendHTML = `<h3 class="wc-h3">Spending</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
         <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
-        <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>
-      ${overHTML}
-      <h3 class="wc-h3">Income</h3>
+        <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>`;
+    auHeading = null; // Income starts its own groups of headings
+    const incomeHTML = `<h3 class="wc-h3">Income</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
         <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
-        <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div></section>`;
+        <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div>`;
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
+      <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}${knownCount ? ' ⚠ marks a line whose printed figure is the subject of a known issue in the source; the explanation and its page are on About.' : ''}</p>
+      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
+      ${spendHTML}
+      ${overHTML}
+      ${incomeHTML}</section>`;
   }
 
   /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's

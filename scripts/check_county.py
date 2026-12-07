@@ -1006,6 +1006,23 @@ def check_audited_funds(budget: dict) -> int:
             if abs((ex["a"] or 0) + tr - (net["a"] or 0)) > TOLERANCE:
                 bad += 1
                 print(f"FAIL {y} {f}: net change {net['a']:,} is not the excess {ex['a']:,} plus transfers {tr:,}")
+    # The printed variance is actual - final (revenue, transfers, the net lines) or final - actual (expenditure). A line
+    # that does not follow it must carry a known_issues row (`flags`); nothing is excused by a tolerance.
+    nvar = nflag = 0
+    for ln in A["lines"]:
+        if ln["f"] is None or ln["a"] is None:
+            continue
+        want_var = ln["f"] - ln["a"] if ln["section"] == "expenditure" else ln["a"] - ln["f"]
+        nvar += 1
+        if ln["var"] == want_var:
+            continue
+        if ln.get("flags"):
+            nflag += 1
+        else:
+            bad += 1
+            shown = "blank" if ln["var"] is None else f"{ln['var']:,}"
+            print(f"FAIL {ln['year']} {ln['fund']} {ln['line']!r}: prints variance {shown}, final and actual give "
+                  f"{want_var:,}, and no known_issues row explains it")
     for f in A["funds"]:  # every fund's statement is there, every year the audit covers
         for y in A["years"]:
             if (y, f["fund"]) not in by:
@@ -1021,7 +1038,8 @@ def check_audited_funds(budget: dict) -> int:
             bad += 1
             print(f"FAIL {y}: unassigned {u['v']:,} is above the audited total {t['v']:,}")
     print(f"{'ok  ' if not bad else 'FAIL'} {len(A['funds'])} fund statements over {', '.join(map(str, A['years']))}: "
-          f"{nmatch} figures match the CSVs, each statement foots, and every audited balance is present")
+          f"{nmatch} figures match the CSVs, each statement foots, {nvar} variances follow the sign rule ({nflag} do not, each in known_issues), "
+          f"and every audited balance is present")
     return bad
 
 
