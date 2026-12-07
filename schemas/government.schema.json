@@ -423,7 +423,7 @@
       "description": "Reader-facing text about this government used around the site.",
       "properties": {
         "switch_label": {"type": "string", "description": "The government's label in the City / County / School switch.", "examples": ["City"]},
-        "title_suffix": {"type": "string", "description": "Added to the site title in the browser tab when this government is shown. Leave out for none.", "examples": [": County"]},
+        "title_suffix": {"type": "string", "description": "Added to the site title where the government is named beside it (the wordmark). Leave out for none.", "examples": [": County"]},
         "possessive": {"type": "string", "description": "The name in possessive form for running text.", "examples": ["the City of Lancaster's"]},
         "description": {"type": "string", "description": "One sentence describing what the site shows for this government (used as the page description for search engines and link previews).", "examples": ["City of Lancaster, PA budget by department, bureau and line item, from the city's published budget books."]},
         "tagline": {"type": "string", "description": "The independence statement under the site header.", "examples": ["This is an independent project, not associated with the City of Lancaster."]},

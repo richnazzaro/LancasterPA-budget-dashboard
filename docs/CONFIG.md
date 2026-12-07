@@ -181,7 +181,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | group of fields | yes | Reader-facing text about this government used around the site. |  |
 | `text.switch_label` | text | yes | The government's label in the City / County / School switch. | `City` |
-| `text.title_suffix` | text | no | Added to the site title in the browser tab when this government is shown. Leave out for none. | `: County` |
+| `text.title_suffix` | text | no | Added to the site title where the government is named beside it (the wordmark). Leave out for none. | `: County` |
 | `text.possessive` | text | yes | The name in possessive form for running text. | `the City of Lancaster's` |
 | `text.description` | text | yes | One sentence describing what the site shows for this government (used as the page description for search engines and link previews). | `City of Lancaster, PA budget by department, bureau and line item, f...` |
 | `text.tagline` | text | yes | The independence statement under the site header. | `This is an independent project, not associated with the City of Lan...` |
