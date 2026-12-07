@@ -996,6 +996,7 @@ a.src { white-space: nowrap; }
 .calc-head, td .calc-tag, .bar-label .calc-tag { display: block; }
 .calc-head::before, .calc-head::after, td .calc-tag::before, td .calc-tag::after, .bar-label .calc-tag::before, .bar-label .calc-tag::after { content: none; }
 .gap-mark { font-family: var(--font); font-weight: 700; color: var(--red); margin-left: .15em; cursor: help; }
+.known-mark { font-weight: 700; color: var(--red); margin-left: .25em; cursor: help; }
 .big-total .gap-mark { font-size: .5em; vertical-align: .5em; }
 .gap-note { margin: 8px 0 14px; font-size: 14px; line-height: 20px; color: var(--muted); text-align: left; text-wrap: pretty; }
 .gap-note > .gap-mark:first-child { margin: 0 .2em 0 0; }

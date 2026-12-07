@@ -1842,6 +1842,11 @@
   const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
   // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
   const auVar = (r) => deltaHTML(r.var, r.f);
+  // A line the auditor printed differently from the book (or differently from itself) is marked here; the
+  // explanation and the evidence are on About, which the note under the table points to.
+  const auFlag = (r) => (r.flags && r.flags.length
+    ? ` <span class="known-mark" title="${esc(r.flags.map((f) => D.known_issues[f.known_issue]?.note || 'a known issue in the source').join('; '))}">⚠</span>`
+    : '');
 
   // The statement the fund in view is read from: the City's audit prints the primary fund only, while the County's
   // prints one per fund and can report several of the site's funds together (its Funds H, R and EI).
@@ -1873,15 +1878,24 @@
     const uses = rowsY.find((r) => r.section === 'uses') || tot('expenditure'), useTr = tot('transfer');
     const sources = rowsY.find((r) => r.section === 'sources') || tot('revenue');
     const withBook = rowsY.some((r) => (r.codes || []).length); // the City's audit beside the books' own Actual
+    // Each table starts a new group of headings.
+    let auHeading = null;
     const span = (r, what) => esc(r[what]);
-    const label = (r) => (r.heading ? `${r.heading} — ${r.line}` : r.line);
+    // The heading names the department or fund the statement prints above its lines. It is the same word on
+    // every line of a group, so it goes once, at the first line of the group, not on all of them.
+    const label = (r) => {
+      if (!r.heading) return r.line;
+      if (r.heading === auHeading) return r.line;
+      auHeading = r.heading;
+      return `${r.heading} — ${r.line}`;
+    };
     // The schedule's own department subtotals stay bold as their department's row; the lines under them are plain.
     const spendRow = (r) => (r.row_type === 'subtotal'
-      ? `<tr><td><strong>${esc(label(r))}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
-      : `<tr><td>${esc(label(r))}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? `<td class="num">${auBookCell(y, r)}</td>` : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+      ? `<tr><td><strong>${esc(label(r))}${auFlag(r)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(label(r))}${auFlag(r)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td>${withBook ? `<td class="num">${auBookCell(y, r)}</td>` : ''}<td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
     const incomeRow = (r) => (r.row_type === 'subtotal'
-      ? `<tr><td><strong>${esc(label(r))}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
-      : `<tr><td>${esc(label(r))}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
+      ? `<tr><td><strong>${esc(label(r))}${auFlag(r)}</strong></td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`
+      : `<tr><td>${esc(label(r))}${auFlag(r)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
     // A printed total row: the schedule's own "Total revenues" / "Total expenditures" / transfers, and the net lines
     // a statement prints after them (the County's do; the City's audit instead prints labeled sources and uses totals).
     const foot = (t, book) => `<tr><td>${esc(t.line)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book && withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${t.var == null ? '—' : auVar(t)}</td></tr>`;
@@ -1889,21 +1903,25 @@
       .map((r) => `${span(r, 'line')} (${srcDoc(money(-r.var), r.doc, r.p)} over)`);
     const overHTML = over.length ? `<p class="panel-note">Spent more than the final budget in ${esc(yl(y))}: ${auJoin(over)}.</p>` : '';
     const fundTag = sch.fund !== A.fund ? `: ${esc(fn(sch.fund))}` : '';
+    const knownCount = rowsY.filter((r) => r.flags && r.flags.length).length;
     const bookNote = withBook
       ? 'The budget book\'s own Actual column is unaudited: where the two differ, both figures are shown, the difference is marked, and the site does not say why.'
       : `${esc(V('self_possessive', 'its').replace(/^./, (c) => c.toUpperCase()))} budget books print no actual column, so no book figure stands beside these.`;
-    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
-      <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}</p>
-      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
-      <h3 class="wc-h3">Spending</h3>
+    const spendHTML = `<h3 class="wc-h3">Spending</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
         <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
-        <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>
-      ${overHTML}
-      <h3 class="wc-h3">Income</h3>
+        <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>`;
+    auHeading = null; // Income starts its own groups of headings
+    const incomeHTML = `<h3 class="wc-h3">Income</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
         <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
-        <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div></section>`;
+        <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div>`;
+    return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
+      <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}${knownCount ? ' ⚠ marks a line whose printed figure is the subject of a known issue in the source; the explanation and its page are on About.' : ''}</p>
+      <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
+      ${spendHTML}
+      ${overHTML}
+      ${incomeHTML}</section>`;
   }
 
   /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
@@ -5441,6 +5459,30 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
   // A sentence from site.yaml `tax_estimate` with {now} (this year) and {year} (the reassessment year) filled in.
   const taxFill = (s) => esc(s || '').replace(/\{now\}/g, esc(String(taxYears().now))).replace(/\{year\}/g, esc(String(BASE.site.tax_estimate?.reassessment_year || taxYears().next)));
+  /* What a rate change means at different incomes: this year's earned income rate against next year's, applied to round
+   * incomes. This site's arithmetic (rate × income), not a figure any document prints, so the note says so; a government
+   * whose rate does not change gets no table. */
+  const TAX_INCOMES = [20000, 40000, 60000, 80000, 100000];
+  function taxByIncomeHTML(govs) {
+    const { now } = taxYears(), col = taxNextCols()[0], changing = [];
+    for (const g of govs) {
+      const rn = taxRow(g, 'earned_income', now), rx = taxNextRate(g, 'earned_income', col.figure);
+      if (rn && rx && Math.abs(rx.rate - rn.rate) > 1e-9) changing.push([g, rn, rx]);
+    }
+    if (!changing.length) return { on: false, html: '' };
+    const tables = changing.map(([g, rn, rx]) => {
+      const rows = TAX_INCOMES.map((inc) => {
+        const tax = (inc * rx.rate) / 100, d = (inc * (rx.rate - rn.rate)) / 100;
+        return `<tr><th scope="row" class="num">${money(inc)}</th><td class="num" data-label="Tax a year">${money(tax)}</td><td class="num" data-label="Increase a year">${signMoney(d)}</td></tr>`;
+      }).join('');
+      const name = changing.length > 1 ? `<h3 class="cal-h3">${esc(govShort(g))}</h3>` : '';
+      return `${name}<div class="table-scroll"><table class="table tx-byinc-table"><caption class="sr-only">The ${esc(govShort(g))} earned income tax rate change at different incomes</caption>
+        <thead><tr><th scope="col">Earned income</th><th scope="col" class="num">Tax a year (${esc(rateText({ rate: rx.rate, unit: rn.unit }))})</th><th scope="col" class="num">Increase a year</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>`;
+    }).join('');
+    const rates = changing.map(([g, rn, rx]) => `${esc(govShort(g))} ${rateText(rn)} → ${rateText({ rate: rx.rate, unit: rn.unit })}`).join('; ');
+    return { on: true, html: `${tables}<p class="draw-note">This is this site's arithmetic — the rate change applied to each income, not a figure a document prints — and it counts earned income only. The rates: ${esc(rates)}.</p>` };
+  }
 
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -5484,6 +5526,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>
         <div id="tx-result"></div>
       </section>
+      ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">What the earned income rate change means</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
@@ -5566,6 +5609,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       });
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
+      const bi = taxByIncomeHTML(govs);
+      if ($('tx-byinc')) $('tx-byinc').hidden = !bi.on;
+      if ($('tx-byinc-body')) $('tx-byinc-body').innerHTML = bi.html;
     };
     form.addEventListener('input', sync);
     form.addEventListener('change', sync);
@@ -5690,6 +5736,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
       notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      // The levy the source prints for both rolls (tax_rates.csv `levied` and `prior_levied`): revenue-neutral in dollars.
+      if (nx?.levied && nx?.prior_levied) {
+        const gap = Math.abs(nx.levied - nx.prior_levied);
+        notes.push(`<strong>Revenue-neutral in dollars:</strong> ${rateText(nx)} on the ${R || next} roll levies ${money(nx.levied)}, ${gap ? `within ${money(gap)} of` : 'the same as'} the ${money(nx.prior_levied)} that ${rateText(cn)} levied on the ${now} roll. Both are the tax levied, before the share that goes uncollected.`);
+      }
     }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);

@@ -584,17 +584,40 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
             "funds": funds, "sources": sources, "figures": figures, "book": book}
 
 
-def build_audited(processed: Path, docs) -> dict | None:
+def build_audited(processed: Path, docs, known: list) -> dict | None:
     """The audit report's own figures (budget.json `audited`): every fund whose ACFR prints a budget-to-actual
     statement, with the original budget, the final budget, the year's actual and the printed variance, plus the
     General Fund balance from the audited statements. The same block the City builds in scripts/build_audited.py;
-    the County's statements print functions rather than bureaus, so no line carries org codes."""
+    the County's statements print functions rather than bureaus, so no line carries org codes.
+
+    A line with a known issue (notes/known_issues.csv, same document and page) carries `flags` like build_actuals():
+    the issue's label names the line as "<fund> <line>" or "<year> <fund> <line>" (then more words); a source_error
+    that names the original expenditure ("<year> <fund> original expenditure ...") belongs to the Total expenditures
+    row. A basis_difference compares two sources and marks no line as wrong, so it is not flagged."""
     configs = GOV.books_by("audited_report", "fiscal_year")
     years = [y for y in sorted(configs) if (processed / f"actuals_acfr_{y}.csv").exists()]
     labels = (GOV.get("display") or {}).get("audited")
     if not years or not labels:
         return None
     amt = lambda t: int(t) if (t or "").strip() else None
+    flag_of = defaultdict(list)
+    for i, k in enumerate(known):
+        flag_of[(k["source_doc"], int(k["source_page"] or 0))].append(i)
+
+    def flags_of(y, r, doc_file):
+        names = [f"{y} {r['fund']} {r['line']}", f"{r['fund']} {r['line']}"]
+        if r["section"] == "expenditure" and r["row_type"] == "total":
+            names.append(f"{y} {r['fund']} original expenditure")
+        out = []
+        for i in flag_of.get((doc_file, int(r["source_page"])), []):
+            label = known[i]["label"]
+            hit = any(label == n or label.startswith(n + " ") for n in names[:2])
+            if not hit and known[i].get("kind") == "source_error":
+                hit = len(names) > 2 and (label == names[2] or label.startswith(names[2] + " "))
+            if hit:
+                out.append({"known_issue": i, "kind": known[i].get("kind", "")})
+        return out
+
     sources, lines, funds = [], [], {}
     for y in years:
         cfg = configs[y]
@@ -608,9 +631,13 @@ def build_audited(processed: Path, docs) -> dict | None:
         for r in read_csv(processed / f"actuals_acfr_{y}.csv"):
             if r["fund"] not in funds or not any(s["fund"] == r["fund"] for s in schedules):
                 continue
-            lines.append({"year": y, "fund": r["fund"], "section": r["section"], "row_type": r["row_type"],
-                          "heading": r["heading"], "line": r["line"], "o": amt(r["original"]), "f": amt(r["final"]),
-                          "a": amt(r["actual"]), "var": amt(r["variance"]), "doc": doc, "p": int(r["source_page"])})
+            ln = {"year": y, "fund": r["fund"], "section": r["section"], "row_type": r["row_type"],
+                  "heading": r["heading"], "line": r["line"], "o": amt(r["original"]), "f": amt(r["final"]),
+                  "a": amt(r["actual"]), "var": amt(r["variance"]), "doc": doc, "p": int(r["source_page"])}
+            fl = flags_of(y, r, cfg["source_doc"])
+            if fl:
+                ln["flags"] = fl
+            lines.append(ln)
     if not lines:
         return None
     balance = []
@@ -1001,7 +1028,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         **({"redirects": redirects} if redirects else {}),
         "actuals": actuals,
         "actuals_note": ACTUALS_NOTE if actuals else [],
-        **({"audited": build_audited(processed, docs)} if GOV["features"].get("audited") != "off" else {}),
+        **({"audited": build_audited(processed, docs, known)} if GOV["features"].get("audited") != "off" else {}),
     }
     changes = {
         "year": newest,
