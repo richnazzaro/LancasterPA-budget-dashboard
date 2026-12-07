@@ -1234,10 +1234,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 
 /* What would you pay? (#/tax): How your taxes change (a ledger: one line per tax, then the total) and This year and
    next year (a compact table). Ink with the site's ▲/▼ marks for changes; existing tokens only. */
-.tx-form { display: flex; flex-wrap: wrap; gap: 20px 16px; align-items: flex-start; }
-.tx-form .tx-field { flex: 1 1 220px; max-width: 320px; }
+/* A grid, not a wrap of flex items: the intro paragraph is capped at 70ch by the reading-measure rule, and a
+   percentage flex-basis (`flex: 1 1 100%`) is clamped by max-width, so the fields wrapped up beside the intro
+   instead of starting below it. A spanning grid item sits on its own row whatever the cap makes its width. */
+.tx-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 16px; align-items: start; }
+.tx-form .tx-field { max-width: 320px; }
 .tx-form .tx-field[hidden] { display: none; }
-.tx-form .tx-two-intro { flex: 1 1 100%; margin: 0; }
+.tx-form .tx-two-intro { grid-column: 1 / -1; margin: 0; }
 .tx-form .tx-two-intro[hidden] { display: none; }
 .tx-deck.tx-same { margin: 16px 0 0; font-size: 17px; line-height: 25px; }
 .tx-input { position: relative; }
@@ -1298,7 +1301,8 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tax-link, .tax-link-p a { color: var(--link); font-weight: 600; }
 .tax-link-p { margin: 8px 0 0; font-size: 15px; }
 @media (max-width: 767px) {
-  .tx-form .tx-field { max-width: none; flex-basis: 100%; }
+  .tx-form { grid-template-columns: minmax(0, 1fr); }
+  .tx-form .tx-field { max-width: none; }
   .tx-find-field, .tx-find-field:first-child { flex: 1 1 100%; }
   .tx-find-or { margin: 0; }
   .tx-text { height: 44px; }

@@ -320,7 +320,7 @@ City, County and School alike; in the header as "Your taxes" (`data-nav="tax"`).
 | `taxByIncomeHTML()` | `function taxByIncomeHTML` | panel "Earned income tax change", after This year and next year: one table per chosen government whose earned income rate changes, round incomes $20,000–$100,000 with the tax a year at next year's rate and the increase; note "This is this site's arithmetic … it counts earned income only", with the rates. Hidden when no chosen government's rate changes; rebuilt in `sync()`. | The rates come from `taxRow()` and `taxNextRate()`; `TAX_INCOMES` is the income scale. Calculation, not a printed figure, so the note says so. |
 | `rateHTML()` | `function rateHTML` | linked rate; "(calculated)"; "(not in the budget book)" | How a rate is shown under an amount. |
 
-CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles.css`: `.tx-find*` for Find your assessed values, `.tx-sum*` for How your taxes change (on phones the amounts drop under the name), `.tx-table` for the compact table (on phones each tax stacks into labelled rows).
+CSS: the `.tx-*` and `.tax-link` rules under `/* What would you pay?` in `styles.css`: `.tx-find*` for Find your assessed values, `.tx-sum*` for How your taxes change (on phones the amounts drop under the name), `.tx-table` for the compact table (on phones each tax stacks into labelled rows). `.tx-form` is a grid so the 70ch-capped two-values intro spans a row of its own (a percentage flex basis is clamped by the cap and the fields wrap up beside it); its `.tx-field`s sit in equal columns up to 320px, full width under 768px.
 
 ### The capital plan (`/<route>/capital`)
 
