@@ -46,6 +46,16 @@ typography:
     fontSize: "52px"
     fontWeight: 700
     lineHeight: "56px"
+  section:
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "23px"
+    fontWeight: 600
+    lineHeight: 1.24
+  wordmark:
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.1
   title:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "22px"
@@ -162,12 +172,14 @@ A restrained money palette: near-white paper, green-black ink, one green, one re
 ### Hierarchy
 - **Display** (700, 56px, 1.04, -0.01em): page headline. Steps to 44px under 1024px and 32px on phones.
 - **Deck** (600, 26px, 32px, ink; 26px on phones too; full column width): the home sentence saying what changed, with the direction arrow in ink, set directly under the total.
-- **Figure** (700, 44px, 48px, banknote green): the home total, directly under the title behind a 13px uppercase muted label, with the deck beneath it; 36px on phones. Department pages use a 52px serif name and a 28px total. The What changed lead figure is 52px (40px on home).
+- **Figure** (700, 44px, 48px, banknote green): the home total and the reserve or fund-balance figure (`.big-total`), directly under the title behind a 13px uppercase muted label, with the deck beneath it; 36px on phones. Department pages use a 52px serif name and a 28px total. The What changed lead figure is 52px (40px on home).
+- **Section heading** (600, 23px, 1.24, serif, set as written): the h2 that opens each ruled section, the one the contents rail lists, on every page (owner rule 2026-11-28 on the Overview, every page from 2026-12-06): a rail jump visibly arrives at a heading.
+- **Wordmark** (700, 24px serif; 21px in the rail).
 - **Title** (600, 22px, 30px): list-row names such as department and bureau.
 - **Stat** (700, 30-36px serif): tile and compare values.
 - **Body** (400, 16px, 1.5): prose, full column width.
-- **Table** (400, 14px, 20px; 13px on phones): rows, with right-aligned tabular numbers; headers 600 with a 2px ink rule. Ledger department names are 18px/26px serif 600.
-- **Label** (600, 14px, 0.16em, uppercase, ink): section labels at the head of each ruled section; the rail outline heading is 12px, 0.14em, muted.
+- **Table** (400, 14px, 20px; 13px on phones): rows, with right-aligned tabular numbers; headers 600 with a 2px ink rule. Ledger department names are 18px/26px serif 600, in the Overview's Income and Spending lists too (no underline until hover: the row is the target).
+- **Label** (600, 14px, 0.16em, uppercase, ink): labels inside a section (a sub-table, a What changed tile head), never the section's own heading; the rail outline heading is 12px, 0.14em, muted.
 
 ### Named Rules
 **The Serif Figures Rule.** Headline numbers are serif and bold; table numbers are sans, tabular, right-aligned.
@@ -187,7 +199,7 @@ Flat. Depth comes from rules and position, not shadow: a 3px double ink rule ope
 
 ### Named Rules
 **The No-Box Rule.** Sections, lists, tiles and notes are never framed cards with shadow or rounded corners. Group with a rule, not a container.
-**The No-Repeat Rule.** A summary may not restate what the reader has just read: the income total lives in the deck, not in a tile; a note carried by the tax tile is left out of the list below; a tile's figure is not repeated as a bullet. Each fact appears once, where it is most useful.
+**The No-Repeat Rule.** A summary may not restate what the reader has just read (a department page prints its totals and their change once in the head and once in the deck; the What changed opening sentence and the Compare totals are left out there): the income total lives in the deck, not in a tile; a note carried by the tax tile is left out of the list below; a tile's figure is not repeated as a bullet. Each fact appears once, where it is most useful.
 
 ## Shapes
 

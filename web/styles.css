@@ -160,7 +160,7 @@ main:focus { outline: none; }
 .page-head { text-align: left; margin: 0 0 40px; padding: 0; }
 .page-head h1 { margin: 0 0 16px; font-family: var(--serif); font-size: 56px; line-height: 1.04; font-weight: 700; letter-spacing: -.01em; }
 .page-head h1:focus { outline: none; }
-.big-total { margin: 0 0 8px; font-family: var(--serif); font-size: 72px; line-height: 1; font-weight: 700; color: var(--sel-ink); overflow-wrap: anywhere; }
+.big-total { margin: 0 0 8px; font-family: var(--serif); font-size: 44px; line-height: 48px; font-weight: 700; color: var(--sel-ink); overflow-wrap: anywhere; }
 .status { display: inline-block; margin: 8px 0 0; padding: 2px 10px; border: 1px solid var(--fg); border-radius: 2px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--fg); }
 .status.not-adopted { color: var(--fg); border-color: var(--fg); }
 
@@ -309,14 +309,12 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 
 @media (max-width: 1023px) {
   .page-head h1 { font-size: 44px; line-height: 48px; }
-  .big-total { font-size: 56px; }
   .dept-name { font-size: 42px; line-height: 46px; }
 }
 @media (max-width: 767px) {
   .page { padding-top: 32px; }
   .page-head { margin-bottom: 32px; }
   .page-head h1 { font-size: 32px; line-height: 38px; }
-  .big-total { font-size: 40px; line-height: 44px; }
   .card { padding: 18px 0; }
   .card :is(h2, h3) { font-size: 19px; line-height: 26px; flex-direction: column; align-items: flex-start; }
   .share { font-size: 13px; }
@@ -1480,7 +1478,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-nm { font-size: 15px; line-height: 1.35; text-wrap: pretty; min-width: 0; overflow-wrap: break-word; }
 /* The whole row is the target — the whole 66px row, not a 21px text run inside it. The amount keeps its own
    source link by sitting above the row's overlay, so nothing is covered. */
-.mv-nm a { color: var(--fg); }
+.mv-nm a { color: var(--fg); font: 600 18px/26px var(--serif); text-decoration: none; } /* the house ledger name (DESIGN.md Table): the row is the target, so no underline until hover */
+.mv-nm a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) { .mv-nm a { font-size: 16px; line-height: 22px; } } /* beside the amount and change on a phone row */
 .mv-nm a::after { content: ""; position: absolute; inset: 0; }
 .mv-nm a:hover { color: var(--sel); }
 /* The link's box is the name; the target is the row. Ring the row, or a keyboard reader sees an outline round
@@ -1532,12 +1532,18 @@ body.mv-home .mv-status { margin: 12px 0 0; }
 /* The verdict and the What changed block's opening paragraph are one sentence, written once: it is the page's
    deck now, so the block below does not print it again. */
 body.mv-home .wc-lede-sm { display: none; }
+/* A department or bureau page with the same deck under its figures: the What changed block does not repeat it. */
+#view:has(.mv-head .mv-deck) .wc-lede-sm { display: none; }
 body.mv-home .mv-status .status { font-size: 11px; }
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
    a 14px capital label, so the jump visibly arrives somewhere. */
-body.mv-home #view .panel-title { font-family: var(--serif); font-size: 23px; line-height: 1.24; font-weight: 600;
+#view .panel-title, #view section.panel > h2 { font-family: var(--serif); font-size: 23px; line-height: 1.24; font-weight: 600;
   letter-spacing: -0.005em; text-transform: none; margin: 0 0 12px; }
+/* Every page, not only the Overview (critique 2026-12-06: department, What changed, Capital and Fund Balance pages set
+   their rail sections as 14px capitals, a second heading system). A section's own h2 is what the rail lists (renderRail),
+   so that heading is the serif one whatever its class; the capitals stay for labels inside a section (a nested
+   .total-label, the What changed tile heads). */
 
 /* One ink ramp, largest share darkest (lightest in a dark theme): the bar is a composition, and the two
    bars are two halves of one account, so the ink ranks them rather than the hue. The tints mix toward a
