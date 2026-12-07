@@ -1792,6 +1792,34 @@
     }
     return s;
   }
+  // What the gap between income and spending is made of, in the site's own terms. A chart's income bar counts money
+  // coming in only, but its spending bar counts every expense line, so transfers in and charges between the
+  // government's own funds show up in spending and not in income: in an all-funds view they make the gap look
+  // larger than it is (the money is counted once, in the paying fund, and once as a cost in the receiving one).
+  // Their total is part of the gap, and the rest is what actually has to come from somewhere else. A single fund
+  // counts its own transfers as income, so its gap needs no part for them (the chart's All funds view is the case).
+  function gapCover(k, gap) {
+    if (!(gap > 0.5) || !D.not_income) return { internal: 0, rest: gap };
+    const gf = D.funds.indexOf(S.f), allFunds = gf < 0;
+    let internal = 0;
+    for (const r of rows(k)) {
+      if (!isRevenue(r)) continue;
+      if (gf >= 0 && r.fund !== gf) continue;
+      const c = nonIncome(r.ai);
+      if (c === 'transfer' || (allFunds && c === 'charge')) internal += r.v;
+    }
+    if (internal < 0.5) return { internal: 0, rest: gap };
+    return { internal, rest: Math.max(0, gap - internal) };
+  }
+  /* The sentence for the gap: the part that is money moved between the government's own funds (not income here) and
+     the part that has to come from somewhere else. */
+  function gapCoverText(internal, rest, k) {
+    if (internal < 0.5) return 'not covered by income';
+    if (rest <= 0.5) return `${mny(internal)} moved between the government's own funds (transfers and charges between them, not income here), which covers the gap`;
+    return andList([
+      `${mny(internal)} moved between the government's own funds (transfers and charges between them, not income here)`,
+      mny(rest) + (countyGapCover(k) ? ` paid from the ${esc(reserveFund())}` : ' not covered by income')]);
+  }
   // ", spending $9.0M more than it expects to collect, covered from the General Fund's balance". The arithmetic, the
   // resolution and the audited balance are on the General Fund Balance page, which the deck links to.
   const countyGap = (k) => { const g = countyGapParts(k); return g ? `, spending ${mny(g.gap)} more than it expects to collect${countyGapCover(k) ? `, covered from the ${pfName()}'s balance` : ''}` : ''; };
@@ -2078,10 +2106,16 @@
       fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
       fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
     const finDraw = fin && fin.other < gap - 0.5 ? `${mny(gap - fin.other)} from the ${esc(reserveFund())}` : '';
-    const gapWhy = draw ? `paid from the ${esc(reserveFund())}` : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
+    // A cross-basis gap: transfers in and charges between the government's own funds are in the spending bar and
+    // not in the income bar, so they are part of the gap but are not money that has to come from the reserve.
+    const gapCoverInfo = gapCover(k, gap);
+    const cover = gapCoverText(gapCoverInfo.internal, gapCoverInfo.rest, k);
+    const gapWhy = gapCoverInfo.internal > 0.5 && gapCoverInfo.internal / gap > 0.1
+      ? cover
+      : draw ? `paid from the ${esc(reserveFund())}` : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
     const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
-      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${draw ? `paid from the ${esc(reserveFund())}, not income` : fin ? 'covered by borrowing and transfers in, which this site does not count as income' : 'not covered by income'}.`}</p>
+      <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${gapWhy}.`}</p>
       <div class="mv-flow">
         <div class="mv-ticks" aria-hidden="true"><span></span><span class="mv-scale">${ticks.join('')}</span><span></span></div>
         <div class="mv-bars">
