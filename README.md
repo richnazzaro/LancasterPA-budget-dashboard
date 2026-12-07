@@ -41,6 +41,8 @@ When the City publishes a new budget book, every year moves forward: the new yea
 
 **The audit report, 2020–2024.** Each year the City's audited financial statements print, for the General Fund, the original budget, the final budget and what was actually spent and received, by bureau and by income source. The site shows them beside the budget book's own Actual (which is not audited) and marks where the two differ, and lists the bureaus that spent more than their final budget. The auditor gives no opinion on that schedule; the General Fund's year-end balance, which the opinion does cover, is on the Reserve Fund page as **Audited**.
 
+**What the City owes.** The Overview also shows the City's borrowing at each year-end, 2020–2024: the bonds and notes payable from the notes to its audited financial statements, with business-type debt (water, sewer and stormwater, repaid from rates) kept apart from governmental debt (repaid from taxes), and the audit's other long-term liabilities named in a sentence, never added to the borrowing. The County's Overview does the same for 2023–2025 under **What the County owes**.
+
 ### County of Lancaster
 
 - **Budget, 2023–2026,** from the County's budget books for 2024, 2025 and 2026. Each book also reprints the year before. The 2026 budget was adopted on December 24, 2025 (Resolution 79 of 2025). The County's books print budgets only, so every County figure is labelled **Budget**.

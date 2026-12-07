@@ -42,7 +42,7 @@ WEB = ROOT / "web"
 FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
 # government.yaml `text` keys that are one sentence each, carried into the manifest's `text` (schemas/government.schema.json).
 GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source", "proposed_no_detail", "proposed_total_only",
-                        "overview_intro", "overview_name")
+                        "overview_intro", "overview_name", "owes_rates_note")
 # The generated data files the website knows how to read besides budget.json (web/app.js loadEntity, loadPositions).
 # A government.yaml without `data_files` loads the ones its build wrote: these, in this order, when they exist.
 DATA_FILES = {"eager": ("changes", "staffing", "fund_balance_gaap"), "lazy": ("positions",)}

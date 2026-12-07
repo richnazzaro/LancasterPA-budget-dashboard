@@ -317,6 +317,8 @@ def main(extra_failures: int = 0) -> int:
     # Hand-kept change notes (notes/change_notes.csv): the same check the City runs, so both governments print it.
     from check_dataset import check_change_notes
     failures += check_change_notes(budget)
+    from check_debt import check_audited_debt
+    failures += check_audited_debt(budget, budget["docs"])
 
     print(f"\n{failures} series mismatches")
     return 1 if failures else 0

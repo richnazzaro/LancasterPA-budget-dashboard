@@ -29,6 +29,15 @@ text:                            # sentences that differ by kind (inline Markdow
   years_note: Each year shows the County's budget.
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
+  owes_title: What the County owes   # the Overview's debt panel and its contents-rail entry (web/app.js owesHTML); keep it short; a kind without it has no panel
+  owes_note: "Borrowing at each year-end: the bonds and notes payable in the notes to the County's audited financial statements, which the auditor's opinion covers. Each amount adds the report's bond and note lines and opens the page that prints them."
+  owes_chart_caption: "{group}: borrowing at year-end"   # {group}: the activities group the report prints
+  owes_total: "Borrowing at {date}, the groups added together: {amount}."
+  owes_date_head: Year-end
+  owes_total_head: Total borrowing
+  owes_other: "At {date} the report lists another {amount} of long-term liabilities besides borrowing and bond premium (such as pension and OPEB liabilities, accrued leave and leases). They are not borrowing, and this page never adds them to it."
+  audited_debt_title: "Long-term liabilities at {date}"   # the audit section's table (web/app.js auditedDebtNewest)
+  audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints, with its balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group; amounts printed in parentheses are negative here."
   jump_label: Jump to a department or line item   # the Jump to… box, read by screen readers (web/app.js applyChrome)
   jump_placeholder: Jump to a department or line  # the box's placeholder; the County has no bureau level
   tax_rate_label: "{year} Budget"                   # mapping/tax_rates.csv label drafted for an adopted resolution's rate (scripts/derive_tax_rates.py)

@@ -181,6 +181,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.footer` | text | yes | The sentence in the page footer. | `An independent transparency project using the City of Lancaster's p...` |
 | `text.proposed_total_only` | text | no | The subtitle on a department page for a year the reports print only at department level: says the year is a total, not a list of lines. | `The proposed report prints this department's total only.` |
 | `text.overview_intro` | text | no | The line at the top of this government's Overview: what the page is and whose published documents it reads. {others} is replaced by links to the site's other governments, each under its overview_name. Leave out for no line. | `The City of Lancaster's budget, read from its published books. Also...` |
+| `text.owes_rates_note` | text | no | A sentence under the Overview's debt panel (kinds/&lt;kind&gt;.yaml text.owes_title) saying what repays each group of debt, e.g. which is paid from fees and which from taxes. Leave out when the report prints one group. | `Business-type debt is repaid from the rates those services charge; ...` |
 | `text.overview_name` | text | no | How the other governments' Overview lines name this one when they list it ("Also here: the County and the School District"); the short name when left out. | `the County` |
 | `text.proposed_no_detail` | text | no | The sentence shown where the newest year's reports print no line items or breakdown (the Revenue and Expense Summary reports): the department pages' Breakdown and Line items sections say this instead. Leave out when the government still publishes a detailed book. | `The proposed County Budget does not reveal this information.` |
 | `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
@@ -479,7 +480,7 @@ Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lan
 
 An audited report's note on long-term debt, kept by hand: one row per printed line per column, so the checker re-adds each line's beginning + additions - reductions = ending and the lines to the printed total, rather than trusting the figures.
 
-Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/audited_debt.csv`.
+Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/lancaster-city/mapping/audited_debt.csv`, `governments/lancaster-county/mapping/audited_debt.csv`, `governments/lancaster-sd/mapping/audited_debt.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -487,6 +488,7 @@ Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/la
 | `fund` | text | yes | The activities group the note's table names. | `Governmental activities` |
 | `line` | text | column yes, value may be empty | A key for one printed line, lower case, the same key in every column: the page groups a line's four figures by it. | `general_obligation_debt` |
 | `kind` | choice: `line`, `total` | yes | line = one liability the note prints; total = the note's printed total of those lines, which the checker re-adds. | `line` |
+| `class` | choice: (empty), `borrowing`, `premium`, `other` | optional column | What the line is, so the Overview can show borrowing apart from the rest. borrowing = bonds, notes, direct borrowings and loans; premium = the unamortized premium or discount on them; other = every other long-term liability the note prints (compensated absences, leases, workers' compensation, pension, OPEB, subscriptions, contracts). Blank on a total row, and allowed blank anywhere (the line is then counted in none of the three). | `borrowing` |
 | `name` | text | yes | The line's name as printed. | `General Obligation Debt` |
 | `form_code` | code | optional column | The budget form's liability code this line corresponds to (so the page can show the form's own figure for the same date beside it), or blank where the form prints no counterpart (a premium or discount). | `0510` |
 | `column` | choice: `beginning`, `additions`, `reductions`, `ending` | yes | beginning = the prior year-end balance; additions = debt issued in the year; reductions = principal retired and amounts written off; ending = the year-end balance, the sum the checker tests. | `ending` |

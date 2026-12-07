@@ -69,6 +69,7 @@ import tax_limit
 import tax_rates
 from build_audited import BALANCE_TOTAL_LINE
 from changes import counts_as_income
+from check_debt import check_audited_debt
 from crosscheck_audit import LINE_SECTIONS, applies, codes_of, load_mapping
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1511,6 +1512,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_change_notes(budget)
     failures += check_projection(budget)
     failures += check_audited(budget)
+    failures += check_audited_debt(budget, budget["docs"])
     failures += tax_limit.check(budget, gov=GOV)
     failures += tax_rates.check()
     failures += build_pages.check(GOV.id)   # a page at every address of this government (scripts/build_pages.py)

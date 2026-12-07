@@ -673,6 +673,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 .ye-charts figcaption { font-size: 14px; font-weight: 600; color: var(--fg); margin: 0 0 8px; }
 .ye-charts .chart-box.short { height: 200px; }
 .ye-charts .trend-axis { margin-top: 4px; }
+#sec-owes .ye-charts + p { margin-top: 14px; }   /* the sentence under What the City owes' charts clears the last axis note */
 
 /* ---------------------------------------------------------------------------------------------------------
    Department and bureau pages: breadcrumbs, in-page links, one Compare panel.

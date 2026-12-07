@@ -1557,6 +1557,28 @@
       ${against.length ? `<p class="draw-note">Each audited year-end beside the budget forms' forecasts for the same 30 June — audit first, then the forms' figures: ${against.join('; ')}. The audit is what the year left; the forms are estimates made before it closed. Both are shown, never added together and never used to correct one another.</p>` : ''}</section>`;
   }
 
+  /* The audit section's copy of the same note, with no budget form beside it (a government whose forms print no debt
+     schedule: `auditedDebt(null)`): the newest year-end's every printed line, in its own group (activities) with the
+     four columns the report prints, the printed total last. Words come from kinds/<kind>.yaml `text.audited_debt_*`;
+     a government without them (the School District, whose page shows the comparison) shows nothing here. */
+  function auditedDebtNewest(rows) {
+    const title = SENT('audited_debt_title');
+    if (!title) return '';
+    const asOf = rows.map((r) => r.as_of).sort().pop(), at = rows.filter((r) => r.as_of === asOf);
+    const funds = [...new Set(at.map((r) => r.fund))], COLS = ['beginning', 'additions', 'reductions', 'ending'];
+    const one = (f, ln, c) => at.find((r) => r.fund === f && r.line === ln && r.column === c) || null;
+    const cell = (r) => (r ? srcDoc(money(r.v), r.doc, r.p) : '—');
+    const group = (f) => `<tbody><tr><th scope="rowgroup" colspan="5">${esc(f)}</th></tr>${[...new Set(at.filter((r) => r.fund === f).map((r) => r.line))].map((ln) => {
+      const end = one(f, ln, 'ending'), tot = end && end.kind === 'total';
+      const wrap = (x) => (tot ? `<strong>${x}</strong>` : x);
+      return `<tr><th scope="row">${wrap(esc(end.name))}</th>${COLS.map((c) => `<td class="num">${wrap(cell(one(f, ln, c)))}</td>`).join('')}</tr>`;
+    }).join('')}</tbody>`;
+    const heading = title.replace('{date}', () => longDate(asOf));
+    return `<h3 class="wc-h3">${esc(heading)}</h3>
+      <p class="panel-note">${SENT('audited_debt_note')}</p>
+      <div class="table-scroll"><table class="table tight" aria-label="${esc(heading)}"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Beginning balance</th><th scope="col" class="num">Additions</th><th scope="col" class="num">Reductions</th><th scope="col" class="num">${esc(longDate(asOf))}</th></tr></thead>${funds.map(group).join('')}</table></div>`;
+  }
+
   /* The audit's own long-term debt note (budget.json `audited_debt`, mapping/audited_debt.csv): the general-obligation
      debt the auditor reports at a year-end, how it moved over the year, and the form's line for the same date. It is a
      wider measure than the form's fund block, so its figures sit beside the form's and are never added to them; where
@@ -1565,6 +1587,7 @@
   function auditedDebt(form) {
     const A = D.audited_debt, rows = (A && A.rows) || [];
     if (!rows.length) return '';
+    if (!form) return auditedDebtNewest(rows);
     const COLS = [['beginning', 'Beginning balance'], ['additions', 'Additions'], ['reductions', 'Reductions']];
     return [...new Set(rows.map((r) => r.as_of))].sort().reverse().map((asOf) => {
       const at = rows.filter((r) => r.as_of === asOf), keys = [...new Set(at.map((r) => r.line))];
@@ -1900,7 +1923,7 @@
     const lab = auLab(), yrs = A.years.slice().sort((a, b) => a - b);
     if (!A.years.includes(S.y)) {
       const links = yrs.map((y) => `<a href="${esc(homeHash({ y, m: 'actual' }))}">${esc(yl(y))}</a>`);
-      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p></section>`;
+      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p>${auditedDebt(null)}</section>`;
     }
     const y = S.y, rowsY = A.lines.filter((r) => r.year === y && (!r.fund || r.fund === sch.fund));
     const isOut = (r) => r.section === 'transfer_out' || (r.section === 'transfer' && /\bout\b/i.test(r.line));
@@ -1956,7 +1979,7 @@
       <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
       ${spendHTML}
       ${overHTML}
-      ${incomeHTML}</section>`;
+      ${incomeHTML}${auditedDebt(null)}</section>`;
   }
 
   /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
@@ -2490,6 +2513,81 @@
     draw('yend-debt', 'yend-debt-axis', 'Total indebtedness', 'w', CMP, 1.5, 3.5);
   }
 
+  /* ---------- What the government owes (budget.json `audited_debt`, mapping/audited_debt.csv) ----------
+     The borrowing the audit's note on long-term liabilities prints at each year-end: the lines whose `class` is
+     borrowing (bonds, notes, loans), summed per activities group (`fund`), one small line chart per group on its own
+     dollar scale (a group of $78M beside one of $311M would flatten to a ribbon on a shared axis), the total in the
+     values table and one sentence. Premium and the other liabilities are never added to the borrowing: the newest
+     year's other liabilities are one separate sentence (the printed total less borrowing and premium). The panel's
+     words come from kinds/<kind>.yaml `text.owes_*` (and the government's `text.owes_rates_note`); a government
+     without `owes_title` has no panel (the School District's debt has its own panel and page). Each amount opens
+     the page of the audited report that prints its lines. */
+  let owesPts = null; // {funds, pts: [{d, per: [{v, doc, p}|null], total}]} the charts draw
+  const owesAmount = (x) => (x ? srcDoc(money(x.v), x.doc, x.p) : '—');
+  function owesData() {
+    const rows = ((D.audited_debt || {}).rows || []).filter((r) => r.column === 'ending');
+    if (!rows.length || !SENT('owes_title')) return null;
+    const bor = rows.filter((r) => r.class === 'borrowing');
+    if (!bor.length) return null;
+    const funds = [...new Set(bor.map((r) => r.fund))], dates = [...new Set(bor.map((r) => r.as_of))].sort();
+    // A sum has one page to open only where every line it adds sits on that page.
+    const place = (list) => (list.length && list.every((r) => r.doc === list[0].doc && r.p === list[0].p) ? { doc: list[0].doc, p: list[0].p } : { doc: null, p: null });
+    const sumOf = (list) => (list.length ? { v: sum(list), ...place(list) } : null);
+    const pts = dates.map((d) => {
+      const at = bor.filter((r) => r.as_of === d);
+      return { d, per: funds.map((f) => sumOf(at.filter((r) => r.fund === f))), total: sumOf(at) };
+    });
+    const last = dates[dates.length - 1], all = rows.filter((r) => r.as_of === last);
+    const totals = all.filter((r) => r.kind === 'total'), prem = all.filter((r) => r.class === 'premium');
+    const other = totals.length ? { v: sum(totals) - sum(all.filter((r) => r.class === 'borrowing')) - sum(prem), ...place(totals) } : null;
+    return { funds, pts, last, other };
+  }
+  function owesHTML() {
+    const O = owesData();
+    owesPts = O;
+    if (!O) return '';
+    const many = O.funds.length > 1, newest = O.pts[O.pts.length - 1];
+    const calcHead = (label) => `${esc(label)}<span class="calc-tag calc-head">calculated</span>`;
+    const rowsHTML = O.pts.map((p) => `<tr><th scope="row">${esc(longDate(p.d))}</th>${p.per.map((x) => `<td class="num">${owesAmount(x)}</td>`).join('')}${many ? `<td class="num">${owesAmount(p.total)}</td>` : ''}</tr>`).join('');
+    const say = (t, vars) => Object.entries(vars).reduce((h, [k, v]) => h.replace(`{${k}}`, () => v), t);
+    const charts = O.funds.map((f, i) => `<figure><figcaption>${esc(say(SENT('owes_chart_caption', '{group}'), { group: f }))}</figcaption>
+          <div class="chart-box short"><canvas id="owes-c${i}" role="img" aria-label="${esc(`${f}, borrowing at each year-end, ${longDate(O.pts[0].d)} to ${longDate(newest.d)}. ${O.pts.map((p) => `${longDate(p.d)}: ${p.per[i] ? money(p.per[i].v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
+          <p class="trend-axis" id="owes-a${i}"></p></figure>`).join('');
+    const totalLine = many && SENT('owes_total') ? `<p class="panel-note">${say(SENT('owes_total'), { date: esc(longDate(newest.d)), amount: owesAmount(newest.total) })}</p>` : '';
+    const otherLine = O.other && SENT('owes_other') ? `<p class="draw-note">${say(SENT('owes_other'), { date: esc(longDate(O.last)), amount: owesAmount(O.other) })}</p>` : '';
+    return `<section class="panel" id="sec-owes" tabindex="-1" aria-labelledby="owes-t">
+      <h2 class="panel-title" id="owes-t">${esc(SENT('owes_title'))}</h2>
+      <p class="panel-note">${SENT('owes_note')}</p>${totalLine}
+      <div class="ye-charts">${charts}</div>
+      ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}</section>`;
+  }
+  function drawOwes() {
+    if (!window.Chart || !owesPts) return;
+    const th = chartTheme(), O = owesPts;
+    O.funds.forEach((f, i) => {
+      const cv = $(`owes-c${i}`);
+      if (!cv) return;
+      const color = i ? CMP : SEL, width = i ? 1.5 : 2, radius = i ? 3.5 : 4, label = f;
+      let tickFmt = null, tickSource = null;
+      const tickText = (n, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(n); };
+      const ch = new Chart(cv, { type: 'line',
+        data: { labels: O.pts.map((p) => p.d.slice(0, 4)),
+          datasets: [{ label, data: O.pts.map((p) => (p.per[i] ? p.per[i].v : null)), borderColor: color, backgroundColor: color,
+            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+          plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: {
+            title: (c) => longDate(O.pts[c[0].dataIndex].d),
+            label: (c) => `${label}: ${money(c.raw)}`,
+          } } },
+          scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
+            y: { ticks: { color: th.tick, callback: (n, j, ticks) => tickText(n, ticks) }, grid: { color: (c) => (c.tick && c.tick.value === 0 ? INK : th.grid) } } } } });
+      charts.push(ch);
+      const axisEl = $(`owes-a${i}`), min = ch.scales.y.min;
+      if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${short(min)}, not zero.` : '';
+    });
+  }
+
 
   /* Income vs. Spending by Fund: one row per fund. A government with a single fund in the year gets nothing here —
      its two rows (the fund and All funds) would be the same figures twice. Where the books print each fund's own
@@ -2547,7 +2645,7 @@
         <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
-        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}</div>`;
+        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
@@ -2556,7 +2654,7 @@
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${yearEndHTML()}
+      ${yearEndHTML()}${owesHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}</div>`;
     }
@@ -4600,7 +4698,7 @@
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };

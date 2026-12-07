@@ -35,6 +35,13 @@
       "enum": ["line", "total"],
       "examples": ["line"]
     },
+    "class": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "What the line is, so the Overview can show borrowing apart from the rest. borrowing = bonds, notes, direct borrowings and loans; premium = the unamortized premium or discount on them; other = every other long-term liability the note prints (compensated absences, leases, workers' compensation, pension, OPEB, subscriptions, contracts). Blank on a total row, and allowed blank anywhere (the line is then counted in none of the three).",
+      "enum": ["", "borrowing", "premium", "other"],
+      "examples": ["borrowing"]
+    },
     "name": {
       "type": "string",
       "x-type": "text",
