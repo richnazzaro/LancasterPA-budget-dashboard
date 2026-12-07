@@ -1571,12 +1571,18 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 
 @media (max-width: 900px) {
   /* Income and spending stay side by side, split by a hairline: stacked they took 194px of a phone's first screen and
-     pushed the deck below it (critique 2026-12-06). The calculated tag drops under its figure so a figure keeps its line. */
-  .mv-spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
-  .mv-side.mv-right { text-align: left; border-left: 1px solid var(--border); padding-left: 16px; }
-  .mv-side { container-type: inline-size; }
-  .mv-fig { font-size: min(36px, 14.5cqi); } /* a twelve-digit County figure fits its half */
+     pushed the deck below it (critique 2026-12-06). Where a half is narrow the calculated tag drops under its figure so
+     the figure keeps its line. */
+  .mv-spread { container-type: inline-size; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0; align-items: start; }
+  /* Each side's label, figure and change share rows with the other side's, so a calculated tag under one figure moves
+     both change lines down together instead of setting them at two heights. */
+  /* No containment on a side (it cancels the subgrid), and equal padding so both halves are the same width either side
+     of the hairline. */
+  .mv-side { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-right: 16px; }
+  .mv-side.mv-right { text-align: left; border-left: 1px solid var(--border); padding: 0 0 0 16px; }
+  .mv-fig { font-size: min(36px, 6.6cqi); } /* the pair's width: a twelve-digit County figure fits its half */
   .mv-fig .calc-tag { display: block; margin-top: 6px; vertical-align: 0; }
+  @container (min-width: 670px) { .mv-fig .calc-tag { display: inline; margin-top: 0; vertical-align: 8px; } } /* room beside it */
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
