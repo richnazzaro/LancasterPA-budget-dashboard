@@ -5533,8 +5533,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
         return `<tr><th scope="row" class="num">${money(inc)}</th><td class="num" data-label="Tax a year">${money(tax)}</td><td class="num" data-label="Increase a year">${signMoney(d)}</td></tr>`;
       }).join('');
       const name = changing.length > 1 ? `<h3 class="cal-h3">${esc(govShort(g))}</h3>` : '';
-      return `${name}<div class="table-scroll"><table class="table tx-byinc-table"><caption class="sr-only">The ${esc(govShort(g))} earned income tax rate change at different incomes</caption>
-        <thead><tr><th scope="col">Earned income</th><th scope="col" class="num">Tax a year (${esc(rateText({ rate: rx.rate, unit: rn.unit }))})</th><th scope="col" class="num">Increase a year</th></tr></thead>
+      return `${name}<div class="table-scroll"><table class="table"><caption class="sr-only">The ${esc(govShort(g))} earned income tax rate change at different incomes</caption>
+        <thead><tr><th scope="col" class="num">Earned income</th><th scope="col" class="num">Tax a year (${esc(rateText({ rate: rx.rate, unit: rn.unit }))})</th><th scope="col" class="num">Increase a year</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
     }).join('');
     const rates = changing.map(([g, rn, rx]) => `${esc(govShort(g))} ${rateText(rn)} → ${rateText({ rate: rx.rate, unit: rn.unit })}`).join('; ');
@@ -5583,7 +5583,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>
         <div id="tx-result"></div>
       </section>
-      ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">What the earned income rate change means</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
+      ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">Earned income tax change</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
