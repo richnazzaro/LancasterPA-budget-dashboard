@@ -82,9 +82,9 @@
   const T = { sort: 'sel', dir: -1, q: '', shown: PAGE_SIZE, kind: 'all' };
 
   const $ = (id) => document.getElementById(id);
-  /* The document title names the entity first, then the page — and stops there. The site's name was the third
-     part and pushed every title past a browser tab's width, so the page name was the part that got cut. */
-  const pageTitle = (t) => `${CFG.short} · ${t}`;
+  /* The document title leads with the page and ends with the entity: narrow tabs cut the tail, and the page is what
+     tells two of this site's tabs apart (three governments share one site). The site's name is not part of it. */
+  const pageTitle = (t) => `${t} · ${CFG.short}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const MINUS = '\u2212'; // one minus sign everywhere (not the hyphen)
   const money = (n) => (Math.round(n) < 0 ? `${MINUS}$` : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');

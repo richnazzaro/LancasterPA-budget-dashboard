@@ -93,7 +93,7 @@ The page shell. `app.js` replaces the wordmark, tagline, description, footer and
 
 | What | Search for | Current value | Notes |
 |---|---|---|---|
-| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster, PA Budget Dashboard` | Stamped from `site.yaml` `title` by `scripts/build_pages.py`, in this file and every page copy. After load, `pageTitle()` in `app.js` sets "<entity short_name> · <page>", with no site name, so the page name survives a narrow tab. |
+| Browser tab title (before load) | `<title>` ([L6](../web/index.html#L6)) | `Lancaster, PA Budget Dashboard` | Stamped from `site.yaml` `title` by `scripts/build_pages.py`, in this file and every page copy. After load, `pageTitle()` in `app.js` sets "<page> · <entity short_name>", with no site name, so the page name survives a narrow tab. |
 | Page description (search engines, link previews) | `meta name="description"` ([L7](../web/index.html#L7)) | "County and City of Lancaster budget information, straight from their published materials." | Stamped from `site.yaml` `description` by `scripts/build_pages.py`. After load, replaced by the entity's `description`. |
 | Light/dark support | `meta name="color-scheme"` ([L43](../web/index.html#L43)) | `light dark` | Kept in step with the theme toggle by the inline script below it and `applyTheme()`. |
 | Saved-theme script | `localStorage.getItem('theme')` ([L48](../web/index.html#L48)) | key `theme`, values `light` / `dark` | Applies the visitor's choice before the first paint. |
@@ -372,7 +372,7 @@ Each row names the function that writes the text; search for it in `web/app.js`.
 | What you see | Where |
 |---|---|
 | Running head above the heading ("City of Lancaster, Pennsylvania") | `addEyebrow()` ([L5018](../web/app.js#L5018)); the name is `name` in `governments/<id>/government.yaml` (`short_name` stays the bare "City of Lancaster" for tab titles and footnotes) |
-| Browser tab titles ("City of Lancaster · Overview") | `pageTitle` ([L86](../web/app.js#L86)) |
+| Browser tab titles ("Overview · City of Lancaster") | `pageTitle` ([L86](../web/app.js#L86)) |
 | Wordmark, tagline, footer, contact line ("Questions or corrections: …"), nav links | `applyChrome()` ([L6526](../web/app.js#L6526)) |
 | City / County / School tab links (each opens the same kind of page in another government) | `renderSwitch()` ([L6572](../web/app.js#L6572)) |
 | Addresses: reading the path (`/<route>/<page>`, the query `?y=&m=&c=&f=&k=`), building every internal link, moving to a page in place (`history.pushState`; Back and Forward via `popstate`), following the site's own links without reloading, and moving an old `#/…` address to its path at start-up | `parseHash()` ([L347](../web/app.js#L347)), `ehFor` ([L62](../web/app.js#L62)) and `eh` ([L63](../web/app.js#L63)) (the one link builder: `/<route>/<path>`), `navigate()` ([L399](../web/app.js#L399)), `isAppPath` ([L407](../web/app.js#L407)), `oldHashPath()` ([L410](../web/app.js#L410)), the click and `popstate` listeners in `wire()` ([L5086](../web/app.js#L5086)), `boot()` ([L6584](../web/app.js#L6584)); data and PDF paths from the site's root: `rootPath` ([L65](../web/app.js#L65)); the page files at each address: `scripts/build_pages.py` |
