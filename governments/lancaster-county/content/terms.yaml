@@ -25,8 +25,9 @@ figures:
       Budget.
   - id: proposed
     text: >-
-      The proposed budget for {{newest_year}}, read from the proposal's summary reports. It has not been adopted, and it
-      prints department totals only, so it has no line items to compare.
+      The proposed budget for {{newest_year}}: the {{newest_year}} Budget column of the County's {{newest_year}} Budget Book,
+      which prints every department's account lines, so it has line items to compare like any other year. It has not been
+      adopted: it stays a proposal until the adopted budget resolution replaces Resolution 78 of 2026.
   - id: actual
     text: >-
       What the County's audited annual report says it received and spent, shown only for {{actuals_years}}, by fund,

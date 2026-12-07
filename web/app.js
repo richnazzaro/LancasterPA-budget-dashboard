@@ -5140,6 +5140,8 @@
       const supplies = b.figures ? `supplies ${b.figures.map((y) => `${yl(y)} Budget`).join(' and ')}` : (f.length ? 'supplies ' + f.join(', ') : 'no figures under the selection rule');
       return `<li><a href="${pdf(b.doc)}" target="_blank" rel="noopener">${esc(nameOf[b.doc])}</a> (<a href="${pdf(b.doc)}" download>download PDF</a>): ${supplies}.</li>`;
     }).join('');
+    // The newest year's own book, for a sentence that names that year's book (the County's "2027 budget book prints these departments").
+    const newestBook = D.books.find((b) => b.used && b.year === D.newest_year), newestBookHref = newestBook ? pdf(newestBook.doc) : (O.chart_doc ? pdf(O.chart_doc) : '');
     const projBookLi = P ? (() => {
       const href = `${CFG.pdf_path}${encodeURIComponent(D.docs[P.doc])}`;
       return `<li><a href="${href}" target="_blank" rel="noopener">${esc(P.years.join('–'))} Budget Projections</a> (<a href="${href}" download>download PDF</a>): supplies ${P.years.map((y) => `${yl(y)} projection`).join(', ')}.</li>`;
@@ -5184,7 +5186,7 @@
         return AT('context', [yl(D.context.year), pdf(`Resolutions/${ctxRes?.file || ''}`), esc(ctxRes?.resolution || 'the budget resolution'),
           yl(A.years[A.years.length - 1]), selfPos(), selfPos(true), pdf(PR.file), esc(PR.url)]);
       },
-      departments: () => AT('departments', [selfPos(), O.chart_doc ? pdf(O.chart_doc) : '', yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true)]),
+      departments: () => AT('departments', [selfPos(), O.chart_doc ? pdf(O.chart_doc) : '', yl(D.newest_year), O.desc_doc ? pdf(O.desc_doc) : '', esc(CFG.org_as_of || ''), groups, selfRef(true), newestBookHref]),
       elected: () => (O.elected_chart ? AT('elected', [selfRef(), esc(V('governing_body')), selfPos(true), pdfHref(O.elected_chart.d, O.elected_chart.p),
         yl(D.context?.year || D.newest_year), O.elected_chart.p, pdfHref(O.elected_list.d, O.elected_list.p)]) : ''),
       funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),
