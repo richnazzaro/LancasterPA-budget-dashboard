@@ -566,6 +566,50 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
             "funds": funds, "sources": sources, "figures": figures, "book": book}
 
 
+def build_audited(processed: Path, docs) -> dict | None:
+    """The audit report's own figures (budget.json `audited`): every fund whose ACFR prints a budget-to-actual
+    statement, with the original budget, the final budget, the year's actual and the printed variance, plus the
+    General Fund balance from the audited statements. The same block the City builds in scripts/build_audited.py;
+    the County's statements print functions rather than bureaus, so no line carries org codes."""
+    configs = GOV.books_by("audited_report", "fiscal_year")
+    years = [y for y in sorted(configs) if (processed / f"actuals_acfr_{y}.csv").exists()]
+    labels = (GOV.get("display") or {}).get("audited")
+    if not years or not labels:
+        return None
+    amt = lambda t: int(t) if (t or "").strip() else None
+    sources, lines, funds = [], [], {}
+    for y in years:
+        cfg = configs[y]
+        doc = docs(cfg["source_doc"])
+        schedules = [s for s in cfg.get("schedules") or [] if s.get("fund")]
+        sources.append({"year": y, "doc": doc, "file": cfg["source_doc"], "path": source_path(cfg["source_doc"]),
+                        "url": cfg.get("url"), "title": cfg.get("title")})
+        for s in schedules:  # the newest book's names win
+            funds[s["fund"]] = {"fund": s["fund"], "acfr_fund": s.get("acfr_fund") or s["fund"],
+                                "book_funds": s.get("book_funds") or [s["fund"]], "p": s.get("page")}
+        for r in read_csv(processed / f"actuals_acfr_{y}.csv"):
+            if r["fund"] not in funds or not any(s["fund"] == r["fund"] for s in schedules):
+                continue
+            lines.append({"year": y, "fund": r["fund"], "section": r["section"], "row_type": r["row_type"],
+                          "heading": r["heading"], "line": r["line"], "o": amt(r["original"]), "f": amt(r["final"]),
+                          "a": amt(r["actual"]), "var": amt(r["variance"]), "doc": doc, "p": int(r["source_page"])})
+    if not lines:
+        return None
+    balance = []
+    bpath = processed / "gaap_fund_balance_acfr.csv"
+    if bpath.exists():
+        for r in read_csv(bpath):
+            if r["group"] != PRIMARY:
+                continue
+            balance.append({"year": int(r["fiscal_year"]), "line": r["line"], "v": amt(r["amount"]),
+                            "doc": docs(r["source_doc"]), "p": int(r["source_page"]),
+                            "total": r["line"].strip().lower().startswith("total general fund")})
+    return {"fund": PRIMARY, "basis": "budgetary", "years": years,
+            "labels": {"schedule_label": labels["schedule_label"], "balance_label": labels["balance_label"]},
+            "note": list(labels["note"]), "sources": sources, "funds": list(funds.values()),
+            "lines": lines, "balance": balance}
+
+
 def build_gaap_fund_balance(processed: Path) -> dict | None:
     path = processed / "gaap_fund_balance_acfr.csv"
     if not path.exists():
@@ -939,6 +983,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         **({"redirects": redirects} if redirects else {}),
         "actuals": actuals,
         "actuals_note": ACTUALS_NOTE if actuals else [],
+        **({"audited": build_audited(processed, docs)} if GOV["features"].get("audited") != "off" else {}),
     }
     changes = {
         "year": newest,

@@ -44,9 +44,8 @@ When the City publishes a new budget book, every year moves forward: the new yea
 ### County of Lancaster
 
 - **Budget, 2023–2026,** from the County's budget books for 2024, 2025 and 2026. Each book also reprints the year before. The 2026 budget was adopted on December 24, 2025 (Resolution 79 of 2025). The County's books print budgets only, so every County figure is labelled **Budget**.
-- **Actual, 2023–2025,** from the County's audited annual financial reports. These show what each fund really took in and spent, but only as fund totals, General Fund income by source and spending by function, not line by line.
+- **Actual, 2023–2025,** from the County's audited annual financial reports: each fund that gets an appropriation has a budget-to-actual statement, printed with the original budget, the final budget and the year's actual. The fund's page shows it under **Budget, Actual and Audit report** for the years the audit covers; the auditor gives no opinion on these statements, and the fund balances (the General Fund's among them) come from the audited statements the opinion does cover.
 - **General Fund Balance,** from the budget resolution adopted with each year's budget (2024, 2025 and 2026), next to the audited balance at the end of each year.
-- **The 2026 Budget in Context** (tax rate, assessed value, bond rating, staffing count, capital projects and agency grants) comes from the resolutions, budget books and audited reports. Only the staffing count rests on the County's 2026 budget presentation alone, and the page says so.
 
 ### School District of Lancaster
 

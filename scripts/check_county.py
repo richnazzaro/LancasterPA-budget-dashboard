@@ -925,6 +925,89 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
         gbad += "basis" not in g or "GAAP" not in g.get("basis", "") or any("fund_balance" in k for k in a)
         print(f"{'ok  ' if not gbad else 'FAIL'} fund_balance_gaap.json: {len(h)} GAAP fund balances equal the CSV and add up; kept out of the budgetary actuals")
     bad += gbad
+
+    bad += check_audited_funds(budget)
+    return bad
+
+
+def check_audited_funds(budget: dict) -> int:
+    """The audit report by fund (budget.json `audited`, built by scripts/build_county.py): every fund whose ACFR prints
+    a budget-to-actual statement is there, every figure matches the processed CSV, and each statement's lines add to
+    the totals it prints (revenues, expenditures, excess + transfers = net change)."""
+    print("\nAudit report by fund (budget.json `audited`):")
+    A = budget.get("audited")
+    if A is None:
+        print("ok   no audit report section")
+        return 0
+    bad = 0
+    docs, files = budget["docs"], {s["file"] for s in A["sources"]}
+    sched = {f["fund"] for f in A["funds"]}
+    want, have = {}, {}
+    for y in A["years"]:
+        path = PROCESSED / f"actuals_acfr_{y}.csv"
+        if not path.exists():
+            bad += 1
+            print(f"FAIL {path.name} is missing (the audit's statement for {y})")
+            continue
+        for r in read(path):
+            if r["fund"] not in sched:
+                continue
+            num = lambda t: int(t) if (t or "").strip() else None
+            want[(y, r["fund"], r["section"], r["row_type"], r["heading"], r["line"])] = (
+                num(r["original"]), num(r["final"]), num(r["actual"]), num(r["variance"]), int(r["source_page"]))
+    for ln in A["lines"]:
+        k = (ln["year"], ln["fund"], ln["section"], ln["row_type"], ln["heading"], ln["line"])
+        have[k] = (ln["o"], ln["f"], ln["a"], ln["var"], ln["p"])
+        if docs[ln["doc"]] not in files:
+            bad += 1
+            print(f"FAIL {k[0]} {k[1]} {k[5]!r}: document {docs[ln['doc']]} is not an audited report in use")
+    nmatch = 0
+    for k in sorted(set(want) | set(have)):
+        if want.get(k) is None:
+            bad += 1
+            print(f"FAIL {k[0]} {k[1]}: line {k[5]!r} is shown but the CSV does not print it")
+        elif have.get(k) is None:
+            bad += 1
+            print(f"FAIL {k[0]} {k[1]}: line {k[5]!r} is printed but not shown")
+        elif want[k] != have[k]:
+            bad += 1
+            print(f"FAIL {k[0]} {k[1]} {k[5]!r}: shown {have[k][2]}, CSV prints {want[k][2]} on p{want[k][4]}")
+        else:
+            nmatch += 1
+    by = defaultdict(list)
+    for ln in A["lines"]:
+        by[(ln["year"], ln["fund"])].append(ln)
+    for (y, f), rows in sorted(by.items()):
+        tot = lambda sec: next((r for r in rows if r["section"] == sec and r["row_type"] == "total"), None)
+        lines = lambda sec: sum(r["a"] or 0 for r in rows if r["section"] == sec and r["row_type"] == "line")
+        for sec, what in (("revenue", "Total revenues"), ("expenditure", "Total expenditures")):
+            t = tot(sec)
+            if t and abs(lines(sec) - (t["a"] or 0)) > TOLERANCE:
+                bad += 1
+                print(f"FAIL {y} {f}: {what} {t['a']:,}, the lines add to {lines(sec):,}")
+        ex = next((r for r in rows if r["section"] == "net_change" and r["row_type"] == "excess"), None)
+        net = next((r for r in rows if r["section"] == "net_change" and r["row_type"] == "net_change"), None)
+        if ex and net:
+            tr = sum(r["a"] or 0 for r in rows if r["section"] == "transfer" and r["row_type"] == "line")
+            if abs((ex["a"] or 0) + tr - (net["a"] or 0)) > TOLERANCE:
+                bad += 1
+                print(f"FAIL {y} {f}: net change {net['a']:,} is not the excess {ex['a']:,} plus transfers {tr:,}")
+    for f in A["funds"]:  # every fund's statement is there, every year the audit covers
+        for y in A["years"]:
+            if (y, f["fund"]) not in by:
+                bad += 1
+                print(f"FAIL {y} {f['fund']}: no statement lines")
+    for y in A["years"]:
+        t = next((b for b in A["balance"] if b["year"] == y and b["total"]), None)
+        u = next((b for b in A["balance"] if b["year"] == y and not b["total"]), None)
+        if not t:
+            bad += 1
+            print(f"FAIL {y}: no audited {PRIMARY} balance")
+        elif u and u["v"] > t["v"]:
+            bad += 1
+            print(f"FAIL {y}: unassigned {u['v']:,} is above the audited total {t['v']:,}")
+    print(f"{'ok  ' if not bad else 'FAIL'} {len(A['funds'])} fund statements over {', '.join(map(str, A['years']))}: "
+          f"{nmatch} figures match the CSVs, each statement foots, and every audited balance is present")
     return bad
 
 

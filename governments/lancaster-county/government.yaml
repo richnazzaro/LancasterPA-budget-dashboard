@@ -49,6 +49,15 @@ display:
     Fund R: Developmental Services (Fund R)
     Fund Y: Children & Youth (Fund Y)
     Fund H+R+EI: Behavioral Health, Developmental Services & Early Intervention (Funds H, R, EI)
+  audited:                               # the audit report's section (budget.json `audited`, schemas/government.schema.json)
+    schedule_label: Audit report         # the ACFR's budget-to-actual statements: required supplementary information
+    balance_label: Audited               # the fund balance from the audited statements, which the opinion covers
+    note:
+      - "These figures come from the County's Annual Comprehensive Financial Report: each fund that gets an appropriation has a budget-to-actual statement, printed with the original budget, the final budget and the year's actual."
+      - "The statements are Required Supplementary Information and are on the County's budgetary basis; the auditor applies limited procedures to them and expresses no opinion. The fund balance comes from the audited statements, which the opinion covers."
+      - "The County's budget books print no actual column, so no book figure stands beside these; every figure is as the audit prints it."
+      - "Behavioral Health, Developmental Services and Early Intervention are one fund in the audit, so the pages for Funds H, R and EI show that one statement."
+      - "The audit prints spending by function, not by department, so no department page shows these figures."
 
 features:
   reserve: auto
@@ -56,8 +65,8 @@ features:
   reserve_curve: auto
   elected_units: auto                          # General Fund Balance from the budget resolutions and ACFRs (scripts/build_county.py build_fund_balance)
   staffing: "off"                          # scripts/build_county.py: "No staffing.json: the County books print no positions"
-  actuals: auto                          # data/processed/county/actuals_acfr_*.csv
-  audited: "off"                         # the County's audited figures are `actuals` (fund level), not the City's bureau schedule
+  actuals: auto                          # data/processed/county/actuals_acfr_*.csv (the About page and the checks; the home's Budget and Actual section is gone)
+  audited: auto                          # the same ACFR statements, one per fund, shown as the City's Audit report section
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # mapping/tax_rates.csv has County rows
