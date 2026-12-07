@@ -6045,6 +6045,21 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (window.Chart) Chart.defaults.color = MUTED;
     if (redraw) onRoute(false);
   }
+  /* Phones fold the jump search behind #search-toggle (styles.css shows the button below 768px only). Opening it puts the
+     cursor in the field; Escape in an empty field, or the button again, folds it and returns focus to the button. */
+  function initSearchToggle() {
+    const btn = $('search-toggle'), box = $('jump-search'), input = $('jump-input');
+    if (!btn || !box || !input) return;
+    const set = (open) => { box.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      if (open) input.focus(); else btn.focus();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !input.value && getComputedStyle(btn).display !== 'none') { set(false); btn.focus(); }
+    });
+  }
   function initThemeToggle() {
     $('theme-toggle')?.addEventListener('click', () => {
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -6126,6 +6141,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const ji = $('jump-input'), jl = document.querySelector('label[for="jump-input"]');
     if (ji) { ji.dataset.ph = ji.dataset.ph || ji.placeholder; ji.placeholder = SENT('jump_placeholder') || ji.dataset.ph; }
     if (jl) { jl.dataset.t = jl.dataset.t || jl.textContent; jl.textContent = SENT('jump_label') || jl.dataset.t; }
+    const st = $('search-toggle'); // the phone's search button is named after the field it opens
+    if (st && jl) { st.setAttribute('aria-label', jl.textContent); st.setAttribute('title', jl.textContent); }
     jumpIndexReset();
   }
   const jumpIndexReset = () => { jumpIndex = null; const i = $('jump-input'); if (i) i.value = ''; };
@@ -6180,6 +6197,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     // Light/dark follows the device; redraw the charts in the new colors when it changes.
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
     initThemeToggle();
+    initSearchToggle();
     wire();
     initJump();
     $('site-footer').hidden = false; // shown only once there is something to show; About appears on its own page

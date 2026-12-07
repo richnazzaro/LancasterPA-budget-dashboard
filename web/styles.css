@@ -138,6 +138,19 @@ main:focus { outline: none; }
   :root:not([data-theme="light"]) .theme-toggle .ico-to-light { display: inline; }
 }
 @media (max-width: 767px) { .theme-toggle .theme-label { display: none; } .theme-toggle { padding: 8px 0; width: 44px; } }
+/* Phones: the jump search folds behind a button beside the theme toggle (it took 52px of the first screen above the
+   page's own heading); the button opens it in place, under the sections. Wider screens show the field and no button. */
+.search-toggle { display: none; }
+.search-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 767px) {
+  /* The deck is the verdict, so on a phone it follows the figures directly (DESIGN.md's first viewport); the NEXT line
+     moves under it rather than pushing it below the first screen. */
+  .mv-head { display: flex; flex-direction: column; }
+  .mv-head > .mv-next { order: 1; }
+  .search-toggle { display: inline-flex; padding: 8px 0; width: 44px; }
+  .search-toggle[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
+  .jump-search:not(.is-open) { display: none; }
+}
 .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border: 0; }
 .btn-primary:hover { filter: brightness(1.1); }
 
@@ -163,6 +176,7 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .entity-switch a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .entity-switch a:hover:not([aria-current="page"]) { background: var(--hover); }
 @media (max-width: 767px) { .entity-switch { height: 46px; } .entity-switch a { min-width: 44px; justify-content: center; padding: 0 22px; } }
+@media (max-width: 380px) { .entity-switch { display: flex; width: 100%; } .entity-switch a { flex: 1 1 0; padding: 0 8px; } } /* room for both header buttons */
 
 /* Department cards (home) */
 .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--fg); }
@@ -798,6 +812,17 @@ a.src { white-space: nowrap; }
    fold. The sections still wrap (no hidden entry), each link keeps its 44px target; what goes is the padding around them. */
 @media (max-width: 767px) {
   .header-row { padding-top: 12px; padding-bottom: 12px; gap: 8px 12px; }
+  /* The wordmark and the disclaimer take the full width; the City / County / School switch shares its row with the search
+     and theme buttons. Without the grid the two buttons narrowed the whole brand column and wrapped the wordmark at 375px. */
+  .header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 4px;
+    grid-template-areas: "word word" "switch actions" "tag tag" "nav nav"; }
+  .brand { display: contents; }
+  .wordmark { grid-area: word; }
+  .entity-switch { grid-area: switch; justify-self: start; }
+  .tagline { grid-area: tag; }
+  .site-header nav { grid-area: nav; }
+  .jump-search { grid-column: 1 / -1; } /* its own row only while it is open */
+  .header-actions { grid-area: actions; }
   .entity-switch { margin: 0; }
   .site-nav li { padding: 0; }
   .site-nav { padding-top: 0; }
@@ -1545,8 +1570,13 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 }
 
 @media (max-width: 900px) {
-  .mv-spread { grid-template-columns: 1fr; gap: 0; }
-  .mv-side.mv-right { text-align: left; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+  /* Income and spending stay side by side, split by a hairline: stacked they took 194px of a phone's first screen and
+     pushed the deck below it (critique 2026-12-06). The calculated tag drops under its figure so a figure keeps its line. */
+  .mv-spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+  .mv-side.mv-right { text-align: left; border-left: 1px solid var(--border); padding-left: 16px; }
+  .mv-side { container-type: inline-size; }
+  .mv-fig { font-size: min(36px, 14.5cqi); } /* a twelve-digit County figure fits its half */
+  .mv-fig .calc-tag { display: block; margin-top: 6px; vertical-align: 0; }
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
