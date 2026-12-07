@@ -7,7 +7,6 @@
 #
 #   sources          where the Budget figures come from, and the books in use
 #   actuals          the audited actual figures and the reports in use
-#   context          the "Budget in Context" facts, only when the county publishes them
 #   departments      how lines are grouped, from the budget book
 #   elected          the elected offices, only when the book marks them
 #   funds            the fund letters and their names
@@ -29,7 +28,7 @@
 layout:
   columns:
     - [sources]
-    - [actuals, context]
+    - [actuals]
   after: [departments, elected, funds, balance, balance_table, validation, merges, totals, income, known, corrections, data, who, contact]
 
 text:
@@ -46,14 +45,9 @@ text:
   actuals: |
     <p>Not sure what a word or fund means? See <a href="{0}">Funds and terms</a>.</p>
     <h2 class="about-h">Actual figures</h2>
-    <p>Actual figures for {1} to {2} come from {3} audited annual reports, in the budget-versus-actual schedules.</p>
+    <p>Actual figures for {1} to {2} come from {3} audited annual reports, in the budget-versus-actual statements. Each fund that gets an appropriation has one, printed with the original budget, the final budget and the year's actual; the fund's page shows it under <strong>Budget, Actual and Audit report</strong> for the years the audit covers.</p>
     <ul>{4}</ul>
     <p>Audited reports in use:</p><ul>{5}</ul>
-
-  context: |
-    <h2 class="about-h">Context facts</h2>
-    <p>The “{0} Budget in Context” section on the overview shows the tax rate and its history, the taxable assessed value, the bond rating, the Capital Improvement Fund and the agency grants. Each figure links to the page that prints it in <a href="{1}" target="_blank" rel="noopener">{2}</a>, the {0} budget book or the {3} audited annual report. They are shown as printed; a figure that {4} presentation gave differently from those documents would not be shown.</p>
-    <p>{5} <a href="{6}" target="_blank" rel="noopener">{0} budget presentation</a> (<a href="{6}" download>download PDF</a>; <a href="{7}" target="_blank" rel="noopener">County page</a>) repeats these figures and is the only source for the number of funded staffing positions. A slide deck is not a primary document, so the site uses none of its other figures: its fund balances, revenue and spending are budget-basis or proposed figures that differ from the adopted resolution and the audit.</p>
 
   departments: |
     <h2 class="about-h">Departments and funds</h2>
