@@ -413,15 +413,30 @@ ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding i
 
 def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set) -> list:
     """Every total each book prints, for the columns shown: department totals (level "section"), General Fund /
-    Other Funds grand totals ("rollup"), and the by-account report's account rows ("account") and account-group
-    totals ("account_group"). The printed figure is the displayed total for that grouping and year."""
+    Other Funds grand totals ("rollup"), each special fund's own revenue and expense Grand Total from its summary
+    page (level "fund"), and the by-account report's account rows ("account") and account-group totals
+    ("account_group"). The printed figure is the displayed total for that grouping and year."""
     out = []
     for book in live:
         path = processed / f"validation_{book['stem']}.csv"
         if not path.exists():
             continue
-        items = {}
+        items, funds = {}, {}
         for r in read_csv(path):
+            # A special fund's summary page prints that fund's own revenue and expense Grand Total (the amount its
+            # department blocks add up to). The primary fund's totals are the rollups above, so it has no entry here.
+            fm = re.fullmatch(r"(.+) (revenue|expense)", r["label"]) if r["check"] == "blocks add up to the fund's summary" else None
+            fcol = re.fullmatch(r"(\d{4})", r["column"])
+            amt = parse_amount(r["printed"])
+            if fm and fcol and amt is not None and fm.group(1) != PRIMARY:
+                key = f"{int(fcol.group(1))}|{MEASURE}"
+                if fig_book.get(int(fcol.group(1))) is book and key in shown:
+                    item = funds.setdefault(r["label"], {
+                        "level": "fund", "label": r["label"], "page": int(r["source_page"]), "doc": docs(book["doc"]),
+                        "values": {}, "passed": True, "fund": fm.group(1), "kind": fm.group(2)})
+                    item["page"] = min(item["page"], int(r["source_page"]))  # the fund's summary page, not a repeat
+                    item["values"][key] = amt
+                    item["passed"] &= r["passed"] == "True"
             level = {"department total": "section", "grand total vs departments": "rollup"}.get(r["check"])
             am = ACCOUNT_RE.fullmatch(r["label"]) if r["check"] == "by-account report" else None
             if am:
@@ -455,12 +470,15 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
                 elif lm.group(1) == PRIMARY:
                     item["fund"] = PRIMARY
         out.extend(items.values())
+        out.extend(funds.values())
     return out
 
 
 def members(item: dict, r: dict) -> bool:
     """Whether a budget_long row is one of the lines a printed total adds up."""
     side = "revenue" if r["side"] == "revenue" else "expense"
+    if item.get("level") == "fund":  # a fund's summary Grand Total covers every line of that fund, both sections
+        return side == item["kind"] and r["fund"] == item["fund"]
     if side != item.get("kind") or r["section"] != item.get("group"):
         return False
     if "department" in item:
