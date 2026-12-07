@@ -321,6 +321,8 @@ def main(extra_failures: int = 0) -> int:
     failures += check_audited_debt(budget, budget["docs"])
     from check_population import check_population
     failures += check_population(budget, budget["docs"], GOV)
+    from check_pensions import check_pensions
+    failures += check_pensions(budget, budget["docs"])
 
     print(f"\n{failures} series mismatches")
     return 1 if failures else 0

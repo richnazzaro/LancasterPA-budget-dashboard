@@ -39,6 +39,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
   - [pde2028_units.csv](#pde2028_unitscsv)
   - [pennvest_awards.csv](#pennvest_awardscsv)
+  - [pensions.csv](#pensionscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [population.csv](#populationcsv)
   - [sign_corrections.csv](#sign_correctionscsv)
@@ -148,6 +149,9 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
 | `debt_service` | group of fields | no | The budget lines that pay debt, so the Overview's debt panel can say what the newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML). A code matches a budget line whose account code equals it, or whose object code — the part after the last dash — equals it: an object code (924000) picks that object in every fund, a full account code (A1114-7951) picks one line. Leave out for a government with no such lines or no debt panel. |  |
 | `debt_service.codes` | list of text | yes | The object codes or account codes of the debt-payment lines, as the budget books print them. | `["924000", "926000"]` |
+| `pension_contribution` | group of fields | no | The budget lines that pay into the government's pension plans, so the Overview's Pensions panel can say what the newest budget year sets aside (web/app.js pensionCostHTML). A code matches a budget line whose account code equals it, or whose object code (the part after the last dash) equals it, as in debt_service. Leave out for a government with no such line. |  |
+| `pension_contribution.codes` | list of text | yes | The object codes or account codes of the expense lines that pay the contribution, as the budget book prints them. | `["623000"]` |
+| `pension_contribution.aid_codes` | list of text | no | The codes of the revenue lines that bring in the state's aid for pensions, when the budget has them; the panel names their total beside the contribution. | `["407100"]` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -818,6 +822,23 @@ Schema: `schemas/csv/pennvest_awards.schema.json`. Today's file(s): `governments
 | `fund` | choice: `DWSRF`, `CWSRF`, `IIJA`, `state` | yes | The money behind the award: DWSRF = federal Drinking Water State Revolving Fund, CWSRF = federal Clean Water State Revolving Fund, IIJA = the 2021 Infrastructure Investment and Jobs Act, state = state funds only. PENNVEST's releases mark the first three with one, two or three asterisks. | `DWSRF` |
 | `note` | text | optional column | What the reader must know beside the row (an increase on an earlier award, a share paid by another party). | `An increase to the January 2026 award, approved at the board's July...` |
 | `source_url` | text | yes | The address of the release or board minutes that carries the award. Every figure on the row traces to it. | `https://www.pa.gov/agencies/pennvest/pennvest-newsroom/historic-sin...` |
+
+### pensions.csv
+
+The government's pension plans from its audited report, kept by hand: one row per plan, measurement date and measure, each printed on the cited page. The Overview's Pensions panel draws the funded percentage and the net pension liability from it (scripts/build_pensions.py; web/app.js pensionsHTML). A plan's total pension liability less its fiduciary net position equals its net pension liability exactly, which scripts/check_pensions.py re-adds. It is not a budget figure and is never added to one.
+
+Schema: `schemas/csv/pensions.schema.json`. Today's file(s): `governments/lancaster-city/mapping/pensions.csv`, `governments/lancaster-county/mapping/pensions.csv`, `governments/lancaster-sd/mapping/pensions.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `plan` | text | yes | The plan's name as the report prints it. The same name in every row of one plan. | `Police Pension Plan` |
+| `as_of` | text | column yes, value may be empty | The plan's measurement date, YYYY-MM-DD: the date its liability and assets are measured at, which is the year-end of the schedule's column. | `2024-12-31` |
+| `measure` | choice: `total_pension_liability`, `fiduciary_net_position`, `net_pension_liability`, `funded_pct`, `employer_contribution`, `covered_payroll`, `proportionate_share_npl`, `proportion_pct` | yes | total_pension_liability, fiduciary_net_position (the plan's assets), net_pension_liability (the first less the second; negative is a surplus), funded_pct (fiduciary net position as a percentage of the total pension liability, as printed), employer_contribution, covered_payroll, proportionate_share_npl (a school district's share of a statewide plan's net pension liability), proportion_pct (that share as a percentage of the plan). | `net_pension_liability` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars (a percentage measure in percent), with the printed sign (a figure printed in parentheses is negative). | `60700682` |
+| `basis` | choice: `note`, `rsi` | yes | note = from the notes to the audited financial statements; rsi = from the report's required supplementary information, a schedule the auditor does not audit. | `rsi` |
+| `source_doc` | text | column yes, value may be empty | The audited report's file name, as in books/. | `COL-Financial-Statements-2024.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report that prints the figure. | `156` |
+| `evidence` | text | yes | The printed schedule, row and column the figure comes from. | `Schedule of changes in the Police Pension Plan's net pension liabil...` |
 
 ### policy_notes.csv
 

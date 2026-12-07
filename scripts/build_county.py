@@ -78,6 +78,7 @@ from pathlib import Path
 from build_dataset import Interner, parse_amount, read_csv, write_json
 from build_debt import build_audited_debt
 from build_population import build_population
+from build_pensions import build_pensions
 from changes import compare, change_notes
 import govconfig
 import income_rules
@@ -1024,6 +1025,8 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "audited_debt": build_audited_debt(GOV, docs),
         # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
         "population": build_population(GOV, docs),
+        # The pension plans from the audit (mapping/pensions.csv; scripts/build_pensions.py); null when none.
+        "pensions": build_pensions(GOV, docs),
         "missing_bureaus": {},
         "reserve": reserve,
         "proposed": proposed,

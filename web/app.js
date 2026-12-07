@@ -2594,19 +2594,19 @@
      it, so an object code picks every fund's line and a full account code picks one. The total and each fund's share
      are this site's sums, labelled calculated; a share whose lines all print on one page opens that page, and a sum
      printed on no single page links to what "calculated" means. Words: kinds/<kind>.yaml `text.owes_payments*`. */
-  function owesPaymentsHTML() {
-    const codes = (CFG.debt_service || {}).codes || [], tpl = SENT('owes_payments');
-    if (!codes.length || !tpl) return '';
+  /* The newest budget year's lines for a list of codes (a government.yaml `debt_service` or `pension_contribution`
+     key): the lines, per fund, and the sums with their links. `side` is 'expense', 'revenue' or null for either. */
+  function budgetLines(codes, side = null) {
+    if (!codes.length) return null;
     const y = D.newest_year, k = key(y, defaultMeasure(y));
-    if (!series(k)) return '';
-    const hit = rows(k).filter((r) => codes.includes(r.code) || codes.includes(r.code.split('-').pop()));
-    if (!hit.length) return '';
-    const say = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), t);
+    if (!series(k)) return null;
+    const hit = rows(k).filter((r) => (side == null || isRevenue(r) === (side === 'revenue')) && (codes.includes(r.code) || codes.includes(r.code.split('-').pop())));
+    if (!hit.length) return null;
     const gf = D.funds.indexOf(primFund());
     const parts = [...new Set(hit.map((r) => r.fund))].map((fi) => ({ fi, list: hit.filter((r) => r.fund === fi) }))
       .map((p) => ({ ...p, v: sum(p.list) })).filter((p) => p.v > 0)
       .sort((a, b) => (a.fi === gf ? -1 : b.fi === gf ? 1 : b.v - a.v));
-    if (!parts.length) return '';
+    if (!parts.length) return null;
     const total = parts.reduce((t, p) => t + p.v, 0);
     const amount = (v, list) => {
       const one = list.every((r) => r.d === list[0].d && r.p === list[0].p);
@@ -2614,23 +2614,172 @@
     };
     const everyPage = hit.every((r) => r.d === hit[0].d && r.p === hit[0].p);
     const whole = everyPage ? srcDoc(money(total), hit[0].d, hit[0].p) : calcLink(money(total));
+    return { y, hit, parts, total, amount, whole };
+  }
+  function owesPaymentsHTML() {
+    const tpl = SENT('owes_payments');
+    const L = tpl ? budgetLines((CFG.debt_service || {}).codes || []) : null;
+    if (!L) return '';
+    const say = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), t);
     // The badge follows the sentence, never sits between the figures: inline mid-clause it reads as a broken word.
     const told = (s) => `${s} ${CALC_TAG}`;
     const one = SENT('owes_payments_one_fund');
-    if (parts.length === 1 && one) {
-      return `<p class="panel-note">${told(say(one, { year: esc(yl(y)), amount: whole,
-        fund: esc(fn(D.funds[parts[0].fi])) }))}</p>`;
+    if (L.parts.length === 1 && one) {
+      return `<p class="panel-note">${told(say(one, { year: esc(yl(L.y)), amount: L.whole,
+        fund: esc(fn(D.funds[L.parts[0].fi])) }))}</p>`;
     }
-    const split = andList(parts.map((p) => `${esc(fn(D.funds[p.fi]))} ${amount(p.v, p.list)}`));
-    return `<p class="panel-note">${told(say(tpl, { year: esc(yl(y)), amount: whole, split }))}</p>`;
+    const split = andList(L.parts.map((p) => `${esc(fn(D.funds[p.fi]))} ${L.amount(p.v, p.list)}`));
+    return `<p class="panel-note">${told(say(tpl, { year: esc(yl(L.y)), amount: L.whole, split }))}</p>`;
+  }
+
+  /* ---------- Pensions (budget.json `pensions`, mapping/pensions.csv) ----------
+     The Overview's panel on the government's pension plans, from the audited report: a plan's funded percentage over the
+     years the report prints (a line chart with a 100% reference line), a table of each plan's total liability, assets,
+     net liability and funded percentage, and a sentence per plan for the newest year. A figure from the notes to the
+     audited statements wins over the same figure from the supplementary schedule (the schedule is not audited); each
+     row says which it is. A government whose rows carry a proportionate share (a school district in a statewide plan)
+     gets the District's share of the plan's net liability over the years instead. Under it, the newest budget year's
+     pension-contribution lines (government.yaml `pension_contribution`: codes, and aid_codes for the state's aid). Words:
+     kinds/<kind>.yaml `text.pension_*`; a kind without `pension_title`, or a government with no pensions.csv, has no panel. */
+  let penPts = null; // {labels, sets: [{label, color, data}], kind: 'pct'|'money'} the chart draws
+  const penRows = () => (D.pensions || {}).rows || [];
+  function penSeries() {
+    const out = new Map();
+    for (const r of penRows()) {
+      if (!out.has(r.plan)) out.set(r.plan, new Map());
+      const byDate = out.get(r.plan);
+      if (!byDate.has(r.as_of)) byDate.set(r.as_of, {});
+      const f = byDate.get(r.as_of), cur = f[r.measure];
+      if (!cur || (r.basis === 'note' && cur.basis !== 'note')) f[r.measure] = r;
+    }
+    return [...out].map(([plan, m]) => ({ plan, pts: [...m].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, f]) => ({ d, f })) }));
+  }
+  const penSay = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), t);
+  const penBasis = (r) => (r ? SENT(r.basis === 'note' ? 'pension_basis_note' : 'pension_basis_rsi') : '');
+  const penCell = (r, text) => (r ? srcDoc(text == null ? money(r.v) : text, r.doc, r.p) : '—');
+  function pensionCostHTML() {
+    const cfg = CFG.pension_contribution || {}, tpl = SENT('pension_cost');
+    const L = tpl ? budgetLines(cfg.codes || [], 'expense') : null;
+    if (!L) return '';
+    const one = SENT('pension_cost_one_fund');
+    let h = L.parts.length === 1 && one ? penSay(one, { year: esc(yl(L.y)), amount: L.whole, fund: esc(fn(D.funds[L.parts[0].fi])) })
+      : penSay(tpl, { year: esc(yl(L.y)), amount: L.whole, split: andList(L.parts.map((p) => `${esc(fn(D.funds[p.fi]))} ${L.amount(p.v, p.list)}`)) });
+    const aid = SENT('pension_cost_aid') ? budgetLines(cfg.aid_codes || [], 'revenue') : null;
+    if (aid) h += ` ${penSay(SENT('pension_cost_aid'), { amount: aid.whole })}`;
+    return `<p class="panel-note">${h} ${CALC_TAG}</p>`;
+  }
+  function pensionsHTML() {
+    penPts = null;
+    const title = SENT('pension_title');
+    if (!title || !penRows().length) return '';
+    return penRows().some((r) => r.measure === 'proportionate_share_npl') ? pensionShareHTML(title) : pensionPlansHTML(title);
+  }
+  const penLegend = (items) => `<ul class="trend-legend" aria-hidden="true">${items.join('')}</ul>`;
+  function pensionPlansHTML(title) {
+    const plans = penSeries().map((s) => ({ ...s, pts: s.pts.filter((q) => q.f.net_pension_liability || q.f.total_pension_liability) }))
+      .filter((s) => s.pts.length);
+    if (!plans.length) return '';
+    const labels = [...new Set(plans.flatMap((s) => s.pts.filter((q) => q.f.funded_pct).map((q) => q.d.slice(0, 4))))].sort();
+    penPts = { kind: 'pct', labels, sets: plans.map((s, i) => ({ label: s.plan, color: PALETTE[i % PALETTE.length],
+      data: labels.map((y) => { const q = s.pts.find((x) => x.d.slice(0, 4) === y); return q && q.f.funded_pct ? q.f.funded_pct.v : null; }) })) };
+    const surplus = SENT('pension_surplus', 'surplus');
+    const netCell = (r) => (r && r.v < 0 ? `${penCell(r)} <span class="nb">(${esc(surplus)})</span>` : penCell(r));
+    const tables = plans.map((s) => {
+      // Where every year of a plan comes from the same place, the table says so once; otherwise each row does.
+      const basisOf = (q) => penBasis(q.f.net_pension_liability || q.f.total_pension_liability);
+      const sameBasis = new Set(s.pts.map(basisOf)).size === 1;
+      const body = s.pts.slice().reverse().map((q) => {
+        const f = q.f, basis = sameBasis ? '' : basisOf(q);
+        return `<tr><th scope="row">${esc(longDate(q.d))}${basis ? `<span class="tx-sub">${esc(basis)}</span>` : ''}</th>
+          <td class="num">${penCell(f.total_pension_liability)}</td><td class="num">${penCell(f.fiduciary_net_position)}</td>
+          <td class="num">${netCell(f.net_pension_liability)}</td><td class="num">${penCell(f.funded_pct, f.funded_pct ? fmtPct(f.funded_pct.v) : '')}</td></tr>`;
+      }).join('');
+      return `<details class="values"><summary>${esc(penSay(SENT('pension_values', 'Show values: {plan}'), { plan: s.plan }))}</summary>${sameBasis && basisOf(s.pts[0]) ? `<p class="panel-note">${esc(basisOf(s.pts[0]))}.</p>` : ''}<div class="table-scroll"><table class="table tight" aria-label="${esc(s.plan)}"><thead><tr>
+        <th scope="col">${esc(SENT('pension_head_date', 'Measured at'))}</th><th scope="col" class="num">${esc(SENT('pension_head_total', 'Total liability'))}</th>
+        <th scope="col" class="num">${esc(SENT('pension_head_assets', 'Plan assets'))}</th><th scope="col" class="num">${esc(SENT('pension_head_net', 'Net liability'))}</th>
+        <th scope="col" class="num">${esc(SENT('pension_head_funded', 'Funded'))}</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+    }).join('');
+    const newest = plans.map((s) => {
+      const q = s.pts[s.pts.length - 1], f = q.f, net = f.net_pension_liability;
+      if (!net) return '';
+      const tpl = SENT(net.v < 0 ? 'pension_newest_surplus' : 'pension_newest');
+      const basis = penBasis(net);
+      return `<p class="panel-note">${penSay(tpl, { plan: esc(s.plan), date: esc(longDate(q.d)), net: penCell(net, money(Math.abs(net.v))),
+        funded: f.funded_pct ? penCell(f.funded_pct, fmtPct(f.funded_pct.v)) : '—' })}${basis ? ` ${esc(basis)}.` : ''}</p>`;
+    }).join('');
+    const first = labels[0], last = labels[labels.length - 1];
+    const alt = `${title}: funded percentage of ${plans.map((s) => s.plan).join(', ')}, ${first} to ${last}. ${plans.map((s, i) => `${s.plan}: ${labels.map((y, j) => (penPts.sets[i].data[j] == null ? null : `${y} ${fmtPct(penPts.sets[i].data[j])}`)).filter(Boolean).join(', ')}`).join('. ')}. The values are in the tables below.`;
+    return `<section class="panel" id="sec-pensions" aria-labelledby="pension-t">
+      <h2 class="panel-title" id="pension-t">${esc(title)}</h2>
+      <p class="panel-note">${SENT('pension_note')}</p>
+      <div class="ye-charts"><figure><figcaption>${esc(SENT('pension_chart_caption'))}</figcaption>
+        ${penLegend([...plans.map((s, i) => `<li><i class="dot" style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(s.plan)}</li>`),
+          `<li><i class="ln dashed" style="border-top-color:${MUTED}"></i>${esc(SENT('pension_reference', '100% funded'))}</li>`])}
+        <div class="chart-box short"><canvas id="pen-c" role="img" aria-label="${esc(alt)}"></canvas></div>
+        <p class="trend-axis" id="pen-a"></p></figure></div>
+      ${newest}${pensionCostHTML()}${tables}</section>`;
+  }
+  function pensionShareHTML(title) {
+    const by = new Map();
+    for (const r of penRows()) { if (!by.has(r.as_of)) by.set(r.as_of, {}); by.get(r.as_of)[r.measure] = r; }
+    const dates = [...by.keys()].sort(), shared = dates.filter((d) => by.get(d).proportionate_share_npl);
+    if (!shared.length) return '';
+    penPts = { kind: 'money', labels: shared.map((d) => d.slice(0, 4)),
+      sets: [{ label: SENT('pension_chart_label', 'Share of net pension liability'), color: SEL, data: shared.map((d) => by.get(d).proportionate_share_npl.v) }] };
+    const basisOf = (d) => penBasis(by.get(d).proportionate_share_npl || by.get(d).employer_contribution);
+    const sameBasis = new Set(dates.map(basisOf)).size === 1;
+    const body = dates.slice().reverse().map((d) => {
+      const f = by.get(d), basis = sameBasis ? '' : basisOf(d);
+      return `<tr><th scope="row">${esc(longDate(d))}${basis ? `<span class="tx-sub">${esc(basis)}</span>` : ''}</th>
+        <td class="num">${penCell(f.proportion_pct, f.proportion_pct ? `${f.proportion_pct.v}%` : '')}</td><td class="num">${penCell(f.proportionate_share_npl)}</td>
+        <td class="num">${penCell(f.funded_pct, f.funded_pct ? fmtPct(f.funded_pct.v) : '')}</td><td class="num">${penCell(f.employer_contribution)}</td></tr>`;
+    }).join('');
+    const nd = shared[shared.length - 1], nf = by.get(nd);
+    const plan = esc((D.pensions.plans || [''])[0]);
+    const newest = SENT('pension_newest_share') ? `<p class="panel-note">${penSay(SENT('pension_newest_share'), { plan, date: esc(longDate(nd)),
+      net: penCell(nf.proportionate_share_npl), share: nf.proportion_pct ? penCell(nf.proportion_pct, `${nf.proportion_pct.v}%`) : '—',
+      funded: nf.funded_pct ? penCell(nf.funded_pct, fmtPct(nf.funded_pct.v)) : '—' })} ${esc(penBasis(nf.proportionate_share_npl))}.</p>` : '';
+    const alt = `${title}: the District's share of the plan's net pension liability, ${penPts.labels[0]} to ${penPts.labels[penPts.labels.length - 1]}. ${shared.map((d) => `${d.slice(0, 4)}: ${money(by.get(d).proportionate_share_npl.v)}`).join('; ')}. The values are in the table below.`;
+    return `<section class="panel" id="sec-pensions" aria-labelledby="pension-t">
+      <h2 class="panel-title" id="pension-t">${esc(title)}</h2>
+      <p class="panel-note">${SENT('pension_note')}</p>
+      <div class="ye-charts"><figure><figcaption>${esc(SENT('pension_chart_caption'))}</figcaption>
+        <div class="chart-box short"><canvas id="pen-c" role="img" aria-label="${esc(alt)}"></canvas></div>
+        <p class="trend-axis" id="pen-a"></p></figure></div>
+      ${newest}${SENT('pension_plan_note') ? `<p class="panel-note">${SENT('pension_plan_note')}</p>` : ''}${pensionCostHTML()}
+      <details class="values"><summary>${esc(SENT('pension_values_share', 'Show values'))}</summary>${sameBasis && basisOf(dates[0]) ? `<p class="panel-note">${esc(basisOf(dates[0]))}.</p>` : ''}<div class="table-scroll"><table class="table tight" aria-label="${esc(title)}"><thead><tr>
+        <th scope="col">${esc(SENT('pension_head_date', 'Measured at'))}</th><th scope="col" class="num">${esc(SENT('pension_head_proportion', "District's share of the plan"))}</th>
+        <th scope="col" class="num">${esc(SENT('pension_head_share', 'Share of net liability'))}</th><th scope="col" class="num">${esc(SENT('pension_head_plan_funded', 'Whole plan funded'))}</th>
+        <th scope="col" class="num">${esc(SENT('pension_head_contribution', 'Contribution'))}</th></tr></thead><tbody>${body}</tbody></table></div></details></section>`;
+  }
+  function drawPensions() {
+    const cv = $('pen-c');
+    if (!window.Chart || !penPts || !cv) return;
+    const th = chartTheme(), P = penPts, pct = P.kind === 'pct', n = P.sets.length;
+    let tickFmt = null, tickSource = null;
+    const tickText = (v, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(v); };
+    const datasets = P.sets.map((x) => ({ label: x.label, data: x.data, borderColor: x.color, backgroundColor: x.color, borderWidth: 2, tension: 0,
+      spanGaps: true, pointRadius: 3.5, pointHoverRadius: 5.5, pointHitRadius: 8 }));
+    if (pct) datasets.push({ label: SENT('pension_reference', '100% funded'), data: P.labels.map(() => 100), borderColor: MUTED, backgroundColor: MUTED,
+      borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0, tension: 0 });
+    const ch = new Chart(cv, { type: 'line', data: { labels: P.labels, datasets },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, filter: (c) => c.datasetIndex < n, callbacks: {
+          label: (c) => `${c.dataset.label}: ${pct ? fmtPct(c.raw) : money(c.raw)}` } } },
+        scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
+          y: { ticks: { color: th.tick, callback: (v, j, ticks) => (pct ? `${+v.toFixed(1)}%` : tickText(v, ticks)) },
+            grid: { color: (c) => (c.tick && c.tick.value === (pct ? 100 : 0) ? INK : th.grid) } } } } });
+    charts.push(ch);
+    const axisEl = $('pen-a'), min = ch.scales.y.min;
+    if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${pct ? `${+min.toFixed(1)}%` : short(min)}, not zero.` : '';
   }
 
   /* ---------- Per resident (budget.json `population`, mapping/population.csv) ----------
      The Overview's small table beside the headline: the newest budget year's spending from the primary fund and from
-     every fund together, its income to the primary fund, and borrowing at the audit's newest year-end (the District:
-     the total indebtedness its Fund Balance page shows for that year), each divided by the population of the year the
-     figure is for. The population is the largest year at or before it, an estimate before a census count; a row says
-     so when the two years differ. A per-resident amount is this site's own division: it is labelled calculated and
+     every fund together, its income to the primary fund, and borrowing at the audit's newest year-end (one row for
+     each activities group the report prints), each divided by the population of the year the
+     figure is for. The population is the largest year at or before it, an estimate before a census count; a budget
+     row says so when the two years differ, and a borrowing row always names its audit year. A per-resident amount is this site's own division: it is labelled calculated and
      links to what calculated means. No tax is divided here. Words: kinds/<kind>.yaml `text.per_resident_*`; a kind
      without `per_resident_title`, or a government with no population.csv, has no panel. */
   const popRows = () => (D.population || {}).rows || [];
@@ -2647,21 +2796,23 @@
       ? srcDoc(fig, r.doc, r.p)
       : `<a class="src" href="${esc(r.url)}" target="_blank" rel="noopener" title="Open the source" aria-label="${esc(`${fig} people: open the source of the population`)}">${fig}</a>`;
   }
-  /* The borrowing the panel divides. Where the government's own schedule prints a total indebtedness for the newest
-     year (a form's Schedule of Indebtedness, the figure its Fund Balance page shows for that year), that printed total
-     is used as printed. Otherwise the audit's newest year-end is used: every row whose class is borrowing, the
-     activities groups added, which is this site's sum. */
+  /* The borrowing the panel divides: the audit's newest year-end, every row whose class is borrowing, one figure per
+     activities group the report prints (a City's water, sewer and stormwater debt is repaid from rates and is shown
+     apart from the debt repaid from taxes; a government with one group has one figure). Each group's figure is this
+     site's sum of its lines. The names are content: kinds/<kind>.yaml `text.per_resident_borrowing` for a lone group,
+     `text.per_resident_borrowing_<group>` (the group's name in lower case, other characters as _) for each of several. */
   function popBorrowing() {
-    const printed = ((D.debt || {}).rows || []).filter((r) => r.kind === 'total_indebtedness'
-      && r.as_of.slice(0, 4) === String(D.newest_year)).sort((a, b) => b.doc - a.doc)[0];
-    if (printed) return { v: printed.v, year: D.newest_year, d: printed.doc, p: printed.p, printed: true };
     const A = (D.audited_debt || {}).rows || [];
     const bor = A.filter((r) => r.column === 'ending' && r.class === 'borrowing');
-    if (!bor.length) return null;
-    const asOf = [...new Set(bor.map((r) => r.as_of))].sort().pop();
-    const list = bor.filter((r) => r.as_of === asOf);
-    const one = list.every((r) => r.doc === list[0].doc && r.p === list[0].p) ? { d: list[0].doc, p: list[0].p } : {};
-    return { v: sum(list), year: +asOf.slice(0, 4), ...one };
+    if (!bor.length) return [];
+    const asOf = [...new Set(bor.map((r) => r.as_of))].sort().pop(), at = bor.filter((r) => r.as_of === asOf);
+    const groups = [...new Set(at.map((r) => r.fund))];
+    return groups.map((g) => {
+      const list = at.filter((r) => r.fund === g);
+      const one = list.every((r) => r.doc === list[0].doc && r.p === list[0].p) ? { d: list[0].doc, p: list[0].p } : {};
+      const named = SENT(`per_resident_borrowing_${g.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`);
+      return { name: groups.length > 1 && named ? named : SENT('per_resident_borrowing'), v: sum(list), year: +asOf.slice(0, 4), ...one };
+    });
   }
   function perResidentHTML() {
     const title = SENT('per_resident_title');
@@ -2673,7 +2824,6 @@
     const spend = (fi) => totalOf(rows(k).filter((r) => !isRevenue(r) && (fi == null || r.fund === fi)), k);
     const income = (fi) => totalOf(rows(k).filter((r) => isIncome(r) && (fi == null || r.fund === fi)), k);
     const gfSpend = gf >= 0 ? spend(gf) : null, allSpend = spend(null), gfInc = gf >= 0 ? income(gf) : null;
-    const bor = popBorrowing();
     const fund = esc(fn(primFund()));
     const items = [];
     if (gfSpend && gfSpend.v) items.push({ name: SENT('per_resident_spend_primary').replace('{fund}', () => fund), t: gfSpend, year: y, budget: true });
@@ -2682,14 +2832,13 @@
       items.push({ name: SENT('per_resident_spend_all'), t: allSpend, year: y, budget: true });
     }
     if (gfInc && gfInc.v) items.push({ name: SENT('per_resident_income_primary').replace('{fund}', () => fund), t: gfInc, year: y, budget: true });
-    if (bor && bor.v) items.push({ name: SENT('per_resident_borrowing'), year: bor.year,
-      t: { v: bor.v, x: bor.printed ? { row: true } : null, d: bor.d, p: bor.p, k }, budget: false });
+    popBorrowing().filter((b) => b.v).forEach((b) => items.push({ name: b.name, year: b.year, t: { v: b.v, x: null, d: b.d, p: b.p, k }, budget: false }));
     const live = items.map((i) => ({ ...i, pop: popFor(i.year) })).filter((i) => i.pop);
     if (!live.length) return '';
     const say = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), t);
     const body = live.map((i) => {
       const p = i.pop, calc = Math.round(i.t.v / p.population);
-      const when = p.year === i.year ? ''
+      const when = p.year === i.year && i.budget ? ''
         : say(SENT(i.budget ? 'per_resident_divide_budget' : 'per_resident_divide_year'),
           { year: i.budget ? yl(i.year) : String(i.year), population: p.year });
       return `<tr><th scope="row">${i.name}${when ? `<span class="tx-sub">${esc(when)}</span>` : ''}</th>
@@ -2762,7 +2911,7 @@
         <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${perResidentHTML()}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
-        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}</div>`;
+        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
@@ -2771,7 +2920,7 @@
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${yearEndHTML()}${owesHTML()}
+      ${yearEndHTML()}${owesHTML()}${pensionsHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}</div>`;
     }
@@ -4815,7 +4964,7 @@
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };

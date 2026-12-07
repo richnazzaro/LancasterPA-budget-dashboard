@@ -44,6 +44,7 @@ import govconfig
 import income_rules
 from check_debt import check_audited_debt
 from check_population import check_population
+from check_pensions import check_pensions
 
 FAMILY = "pde2028"
 MEASURE = "budget"
@@ -285,6 +286,7 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     failures += check_debt(budget, docs)
     failures += check_audited_debt(budget, docs)
     failures += check_population(budget, docs, gov)
+    failures += check_pensions(budget, docs)
     failures += check_actuals(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------

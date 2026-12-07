@@ -352,6 +352,28 @@
         }
       }
     },
+    "pension_contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codes"],
+      "description": "The budget lines that pay into the government's pension plans, so the Overview's Pensions panel can say what the newest budget year sets aside (web/app.js pensionCostHTML). A code matches a budget line whose account code equals it, or whose object code (the part after the last dash) equals it, as in debt_service. Leave out for a government with no such line.",
+      "properties": {
+        "codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$"},
+          "description": "The object codes or account codes of the expense lines that pay the contribution, as the budget book prints them.",
+          "examples": [["623000"]]
+        },
+        "aid_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$"},
+          "description": "The codes of the revenue lines that bring in the state's aid for pensions, when the budget has them; the panel names their total beside the contribution.",
+          "examples": [["407100"]]
+        }
+      }
+    },
     "features": {
       "type": "object",
       "additionalProperties": false,

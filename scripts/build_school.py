@@ -63,6 +63,7 @@ from pathlib import Path
 from build_dataset import Interner, parse_amount, read_csv, write_json
 from build_debt import build_audited_debt
 from build_population import build_population
+from build_pensions import build_pensions
 from changes import change_notes, compare, policy_notes
 import govconfig
 import income_rules
@@ -519,6 +520,7 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
     audited_debt = build_audited_debt(gov, docs)
     population = build_population(gov, docs)
     actuals = build_actuals(gov, docs)
+    pensions = build_pensions(gov, docs)   # after every other reader, so a document only it cites is appended and no other index moves
     # Two forms, one 30 June: a balance and a debt total each form estimates are disagreements the site shows side by
     # side (reserve `same_date`, the debt table's note under it). Listed here so the About page's count is the whole set,
     # each entry carrying both documents and their pages; the newer form's figure is the one the site shows.
@@ -576,6 +578,8 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "audited_debt": audited_debt,
         # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
         "population": population,
+        # The pension plans from the audit (mapping/pensions.csv; scripts/build_pensions.py); null when none.
+        "pensions": pensions,
         "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),

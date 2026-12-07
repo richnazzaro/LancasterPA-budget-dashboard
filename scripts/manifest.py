@@ -260,6 +260,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
     # newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML).
     if gov.get("debt_service"):
         entry["debt_service"] = gov["debt_service"]
+    # government.yaml `pension_contribution`: the budget lines that pay into the pension plans (web/app.js pensionCostHTML).
+    if gov.get("pension_contribution"):
+        entry["pension_contribution"] = gov["pension_contribution"]
     if text.get("adopted"):
         entry["adopted"] = text["adopted"]
     cal = _calendar(gov)
