@@ -1222,6 +1222,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-find-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
 .tx-find-btn[hidden] { display: none; }
 .tx-find-msg { margin: 8px 0 0; min-height: 20px; font-size: 14px; color: var(--muted); }
+/* A box whose text is not an amount: the message under it in ink (red is kept for shortfalls), and a heavier border. */
+.field-error { margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--fg); }
+.tx-input input[aria-invalid="true"] { border-width: 2px; padding-left: 23px; }
 .tx-find-how { margin: 4px 0 0; max-width: 70ch; }
 
 .tx-deck { margin: 0 0 16px; max-width: 62ch; font-family: var(--serif); font-size: 20px; line-height: 28px; font-weight: 600; }

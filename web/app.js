@@ -330,6 +330,17 @@
   function defaultCompare(y, m) {
     return [key(y - 1, m), ...ORDER.map((x) => key(y - 1, x))].find((k) => series(k)) || '';
   }
+  /* What Compare with offers for a figure (owner, 2026-12-06): the comparisons that read the right way round, newest
+     first. The year's other figures (a proposal against its revision, a budget against what was spent), every figure
+     of the year before, and the latest Actual before the year (what the "Compare with … instead" switch offers against
+     a year-end estimate). Never a later year, which turns the verdict upside down ("down on 2026" for a 2025 figure),
+     and no longer spans: those are the multi-year charts' job. The figure itself is listed; callers disable or drop it. */
+  function compareKeys(to) {
+    const { y } = parseKey(to), all = figureKeys();
+    const lastActual = all.find((k) => parseKey(k).m === 'actual' && parseKey(k).y < y);
+    return all.filter((k) => parseKey(k).y === y || parseKey(k).y === y - 1 || k === lastActual);
+  }
+  const compareOk = (to, c) => !!c && c !== to && compareKeys(to).includes(c);
 
   /* ---------- routing ---------- */
   function parseHash() {
@@ -363,7 +374,8 @@
     S.m = ms.includes(qm) ? qm : defaultMeasure(S.y);
     let c = (q.get('c') || '').replace('-', '|');
     if (!D.series[c] && /\|(adopted|amended)$/.test(c)) { const y = parseKey(c).y; c = key(y, figuresFor(y).find((m) => m === 'adopted' || m === 'amended') || parseKey(c).m); }
-    S.c = q.has('c') ? (series(c) && c !== key(S.y, S.m) ? c : '') : defaultCompare(S.y, S.m);
+    // An address naming a comparison Compare with no longer offers (a later year, a span of years) opens the usual one.
+    S.c = q.get('c') === 'none' ? '' : q.has('c') && compareOk(key(S.y, S.m), c) ? c : defaultCompare(S.y, S.m);
     S.k = q.get('k') === 'revenue' ? 'revenue' : 'expense';
     S.f = q.get('f') === 'all' ? '' : (D.funds.includes(q.get('f')) || extraFundViews().includes(q.get('f'))) ? q.get('f') : DEFAULT_FUND; // opens on the default fund unless f=all
   }
@@ -520,9 +532,10 @@
     }
     const k = key(S.y, S.m), all = figureKeys();
     const thinYear = !!(D.granularity && D.granularity[k] === 'department');
-    // Compare with lists the same figures; the one shown as Budget year stays listed but cannot be picked. On a year its
-    // reports print only at department level, the report prints one prior year and no other, so only that one is offered.
-    const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : all;
+    // Compare with lists the comparisons compareKeys() allows; the one shown as Budget year stays listed but cannot be
+    // picked. On a year its reports print only at department level, the report prints one prior year and no other, so
+    // only that one is offered.
+    const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : compareKeys(k);
     const cmp = figureOptions(cmpKeys, S.c, { none: true, off: k, offWhy: 'the budget year shown' });
     // Home offers every fund plus "All funds" and the Reserve Fund. A department page offers only the funds it has lines in
     // (and the current choice, so the control never disagrees with the page).
@@ -562,14 +575,11 @@
     announceTimer = setTimeout(() => { el.textContent = viewSentence(); }, 100); // emptied first, so the same sentence is read again
   }
 
-  /* The comparison on screen survives a figure change. A reader comparing 2027 with 2026 who switches to 2026
-     is still studying that pair, so the two swap places; the default takes over only when there was no
-     comparison, or when the pair would collapse to one figure. */
+  /* The comparison on screen survives a figure change while Compare with still offers it for the new figure (2027
+     Revised to 2027 Proposed keeps 2026 Projected); otherwise the year before takes over, never a swap that would put
+     a later year in Compare with. */
   function keepCompare(nk) {
-    const was = key(S.y, S.m);
-    if (!S.c) return defaultCompare(...parseKeyOnce(nk));
-    if (S.c !== nk) return S.c;
-    return was !== nk ? was : defaultCompare(...parseKeyOnce(nk));
+    return compareOk(nk, S.c) ? S.c : defaultCompare(...parseKeyOnce(nk));
   }
   const parseKeyOnce = (k) => { const p = parseKey(k); return [p.y, p.m]; };
 
@@ -3677,7 +3687,7 @@
     }
     const to = key(S.y, S.m);
     if (!D.series[to]) return null;
-    const from = S.c && S.c !== to && D.series[S.c] ? S.c : wcDefaultFrom(to);
+    const from = compareOk(to, S.c) ? S.c : wcDefaultFrom(to);
     if (!from) return null;
     const id = `${to}~${from}`;
     if (CH.comparisons[id]) return { id, ...CH.comparisons[id] };
@@ -3719,7 +3729,7 @@
   }
   function wcDefaultFrom(to) {
     const { y, m } = parseKey(to);
-    return defaultCompare(y, m) || figureKeys().filter((k) => k !== to).sort((a, b) => Math.abs(parseKey(a).y - y) - Math.abs(parseKey(b).y - y))[0] || '';
+    return defaultCompare(y, m) || compareKeys(to).find((k) => k !== to) || '';
   }
 
   /* buildComparison(toKey, fromKey): scripts/changes.py compare() in the browser, with the same shape as a changes.json
@@ -4233,7 +4243,7 @@
   function changesFiltersHTML(c) {
     const all = figureKeys(), cty = has('changes_any_pair') ? null : Object.keys(CH.comparisons); // every pair, or only the pairs the data holds
     const toList = cty ? all.filter((k) => cty.some((x) => x.startsWith(`${k}~`))) : all;
-    const fromList = cty ? all.filter((k) => cty.includes(`${c.to}~${k}`)) : all.filter((x) => x !== c.to);
+    const fromList = cty ? all.filter((k) => cty.includes(`${c.to}~${k}`)) : compareKeys(c.to).filter((x) => x !== c.to);
     const present = new Set(Object.keys(c.scopes).filter((x) => x !== 'all').map((f) => D.funds.indexOf(f)));
     const funds = fundOptions(present, null);
     const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${yl(D.newest_year)} only.` : '')
@@ -5423,7 +5433,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (r.href) return `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${esc(t)}: open the source">${esc(t)}</a>`;
     return `${esc(t)} (not in the budget book)`;
   }
-  const taxNum = (s) => { const t = String(s ?? '').replace(/[^0-9.]/g, ''); return t ? Number(t) : null; };
+  /* A dollar amount as a reader types it: "60000", "60,000", "$60,000.50", "60k", "1.2m". null for an empty box or
+     for anything else ("60k abc"), which taxBad() reports under the field instead of reading part of it as a number. */
+  function taxParse(s) {
+    const t = String(s ?? '').trim().toLowerCase().replace(/^\$\s*/, '');
+    if (!t) return { n: null, bad: false };
+    const m = /^(\d{1,3}(?:,\d{3})+|\d+)?(\.\d+)?\s*([km])?$/.exec(t);
+    if (!m || (!m[1] && !m[2])) return { n: null, bad: true };
+    const n = Number((m[1] || '0').replace(/,/g, '') + (m[2] || '')) * (m[3] === 'k' ? 1e3 : m[3] === 'm' ? 1e6 : 1);
+    return { n, bad: false };
+  }
+  const taxNum = (s) => taxParse(s).n;
   const taxGovs = () => ((TAX_WHO().find((w) => w[0] === TX.who) || TAX_WHO()[0]) || [])[2] || [];
   // What the estimator leaves out, worded for the combination chosen: first the governments on the site with tax rates
   // that are not in it (the School's, on a City-only page), then what no budget document supplies at all.
@@ -5494,7 +5514,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const R = BASE.site.tax_estimate?.reassessment_year;
     const fld = (id, label, note, value, govs) => `<div class="field tx-field" data-govs="${govs.join(' ')}"><label class="field-label" for="${id}">${label}</label>
       <div class="tx-input"><span aria-hidden="true">$</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}" aria-describedby="${id}-note"></div>
-      <p class="field-note" id="${id}-note">${note}</p></div>`;
+      <p class="field-note" id="${id}-note">${note}</p><p class="field-error" id="${id}-err" hidden></p></div>`;
     const vals = taxValueYears().map(([y, govs]) => fld(`tx-av-${y}`, `Assessed value, ${y}`,
       R && y >= R ? 'The value on your reassessment notice, not your current bill.' : `The value on your ${y} tax bill.`, TX.av[y] || '', govs)).join('');
     // Every government that sets an earned income rate this year shares one income field: the reader types it once and
@@ -5593,14 +5613,22 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (notIncluded) notIncluded.innerHTML = taxNotIncludedHTML(govs);
       const eitNote = $('tx-note-eit');
       if (eitNote) eitNote.hidden = !govs.some((g) => taxRow(g, 'earned_income', taxYears().now));
+      // A box whose text is not an amount says so under itself and counts as empty, so the estimate never uses a guess.
+      form.querySelectorAll('.tx-input input').forEach((el) => {
+        const bad = taxParse(el.value).bad, err = $(`${el.id}-err`);
+        if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+        el.setAttribute('aria-describedby', bad ? `${el.id}-err ${el.id}-note` : `${el.id}-note`);
+        if (err) { err.hidden = !bad; err.textContent = bad ? 'Type a dollar amount, such as 185000, 185,000 or 185k.' : ''; }
+      });
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
     };
     form.addEventListener('input', sync);
     form.addEventListener('change', sync);
     form.addEventListener('submit', (e) => e.preventDefault());
-    // Commas once the reader leaves a field, so a long number reads back as typed.
-    form.querySelectorAll('.tx-input input').forEach((el) => el.addEventListener('blur', () => { const n = taxNum(el.value); el.value = n == null ? '' : n.toLocaleString('en-US', { maximumFractionDigits: 2 }); sync(); }));
+    // Commas once the reader leaves a field, so a long number reads back as typed; text that is not an amount is left as
+    // typed, with its error under it.
+    form.querySelectorAll('.tx-input input').forEach((el) => el.addEventListener('blur', () => { const { n, bad } = taxParse(el.value); if (!bad) el.value = n == null ? '' : n.toLocaleString('en-US', { maximumFractionDigits: 2 }); sync(); }));
     sync();
   }
   // One tax in one year: the amount (null when an input is missing) and what it is applied to.

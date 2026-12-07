@@ -63,7 +63,7 @@ When the City publishes a new budget book, every year moves forward: the new yea
 **Changing what you see.** Every page has the same controls above the figures: a one-line bar showing just the selected view, on a phone and on a wide screen alike. Tap **Change view** to open the fields; choosing something, scrolling or pressing Escape folds them again. Opened, the bar starts with a stamp that names the figure in view (such as "2027: Revised proposal, not adopted"), then:
 
 - **Budget year,** the year and figure to show, such as "2027 Revised", "2027 Proposed", "2026 Projected", "2026 Amended" or "2025 Actual";
-- **Compare with,** any other year and figure from the same list, or no comparison;
+- **Compare with,** the year's other figures, the year before, or the latest Actual (never a later year: the charts show the longer run), or no comparison;
 - **Fund,** one fund, all funds together, or the savings balance (Reserve Fund or General Fund Balance).
 
 There is no Spending / Income switch: each page shows one view, with income and spending together where it has both (income under "Income and spending" and "How it's paid for"), and the side it has where it has only one.
@@ -78,7 +78,7 @@ They work with a keyboard (Tab moves between them) and with screen readers, whic
 
 **Line items.** Search by name or account number, sort by any column, click a line's name to see that line across the years (with a link to the book page for each figure), and press **Export this view (CSV)** to download every matching line with its source page.
 
-**What changed** (in the header) compares any two budgets: pick one in Budget year and any other in Compare with. It opens on the newest budget against the year before, and shows the change in spending and income, the largest line-item changes, money and staff **moved into or out of the General Fund** (the City's fees-paid funds and the tax-paid General Fund are kept apart, so every move between them is called out), budgeted positions (for any two budgets that have a position schedule, 2022 on), and what the revised proposal changed (moves between funds and the revision are shown for the newest budget's usual comparisons). Where one line is far above the years either side of it, the page names it and says what the change would be without it.
+**What changed** (in the header) compares two budgets: pick one in Budget year and what to set it against in Compare with. It opens on the newest budget against the year before, and shows the change in spending and income, the largest line-item changes, money and staff **moved into or out of the General Fund** (the City's fees-paid funds and the tax-paid General Fund are kept apart, so every move between them is called out), budgeted positions (for any two budgets that have a position schedule, 2022 on), and what the revised proposal changed (moves between funds and the revision are shown for the newest budget's usual comparisons). Where one line is far above the years either side of it, the page names it and says what the change would be without it.
 
 **What counts as income.** Income means money coming in: taxes, fees, fines, grants, state and federal payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site leaves it out of income:
 
