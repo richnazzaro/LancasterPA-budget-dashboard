@@ -35,7 +35,7 @@ tax_estimate:
       label: City, County and School
       governments: [lancaster-city, lancaster-county, lancaster-sd]
   default:                                       # the combination a government's tax page opens on
-    lancaster-city: both
+    lancaster-city: all                          # every City property also pays the School District's tax
     lancaster-county: county
     lancaster-sd: school
   lookup:

@@ -138,6 +138,19 @@ main:focus { outline: none; }
   :root:not([data-theme="light"]) .theme-toggle .ico-to-light { display: inline; }
 }
 @media (max-width: 767px) { .theme-toggle .theme-label { display: none; } .theme-toggle { padding: 8px 0; width: 44px; } }
+/* Phones: the jump search folds behind a button beside the theme toggle (it took 52px of the first screen above the
+   page's own heading); the button opens it in place, under the sections. Wider screens show the field and no button. */
+.search-toggle { display: none; }
+.search-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 767px) {
+  /* The deck is the verdict, so on a phone it follows the figures directly (DESIGN.md's first viewport); the NEXT line
+     moves under it rather than pushing it below the first screen. */
+  .mv-head { display: flex; flex-direction: column; }
+  .mv-head > .mv-next { order: 1; }
+  .search-toggle { display: inline-flex; padding: 8px 0; width: 44px; }
+  .search-toggle[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
+  .jump-search:not(.is-open) { display: none; }
+}
 .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border: 0; }
 .btn-primary:hover { filter: brightness(1.1); }
 
@@ -163,6 +176,7 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .entity-switch a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .entity-switch a:hover:not([aria-current="page"]) { background: var(--hover); }
 @media (max-width: 767px) { .entity-switch { height: 46px; } .entity-switch a { min-width: 44px; justify-content: center; padding: 0 22px; } }
+@media (max-width: 380px) { .entity-switch { display: flex; width: 100%; } .entity-switch a { flex: 1 1 0; padding: 0 8px; } } /* room for both header buttons */
 
 /* Department cards (home) */
 .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--fg); }
@@ -799,6 +813,17 @@ a.src { white-space: nowrap; }
    fold. The sections still wrap (no hidden entry), each link keeps its 44px target; what goes is the padding around them. */
 @media (max-width: 767px) {
   .header-row { padding-top: 12px; padding-bottom: 12px; gap: 8px 12px; }
+  /* The wordmark and the disclaimer take the full width; the City / County / School switch shares its row with the search
+     and theme buttons. Without the grid the two buttons narrowed the whole brand column and wrapped the wordmark at 375px. */
+  .header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 4px;
+    grid-template-areas: "word word" "switch actions" "tag tag" "nav nav"; }
+  .brand { display: contents; }
+  .wordmark { grid-area: word; }
+  .entity-switch { grid-area: switch; justify-self: start; }
+  .tagline { grid-area: tag; }
+  .site-header nav { grid-area: nav; }
+  .jump-search { grid-column: 1 / -1; } /* its own row only while it is open */
+  .header-actions { grid-area: actions; }
   .entity-switch { margin: 0; }
   .site-nav li { padding: 0; }
   .site-nav { padding-top: 0; }
@@ -1223,6 +1248,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-find-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
 .tx-find-btn[hidden] { display: none; }
 .tx-find-msg { margin: 8px 0 0; min-height: 20px; font-size: 14px; color: var(--muted); }
+/* A box whose text is not an amount: the message under it in ink (red is kept for shortfalls), and a heavier border. */
+.field-error { margin: 6px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--fg); }
+.tx-input input[aria-invalid="true"] { border-width: 2px; padding-left: 23px; }
 .tx-find-how { margin: 4px 0 0; max-width: 70ch; }
 
 .tx-deck { margin: 0 0 16px; max-width: 62ch; font-family: var(--serif); font-size: 20px; line-height: 28px; font-weight: 600; }
@@ -1543,8 +1571,19 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 }
 
 @media (max-width: 900px) {
-  .mv-spread { grid-template-columns: 1fr; gap: 0; }
-  .mv-side.mv-right { text-align: left; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+  /* Income and spending stay side by side, split by a hairline: stacked they took 194px of a phone's first screen and
+     pushed the deck below it (critique 2026-12-06). Where a half is narrow the calculated tag drops under its figure so
+     the figure keeps its line. */
+  .mv-spread { container-type: inline-size; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0; align-items: start; }
+  /* Each side's label, figure and change share rows with the other side's, so a calculated tag under one figure moves
+     both change lines down together instead of setting them at two heights. */
+  /* No containment on a side (it cancels the subgrid), and equal padding so both halves are the same width either side
+     of the hairline. */
+  .mv-side { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-right: 16px; }
+  .mv-side.mv-right { text-align: left; border-left: 1px solid var(--border); padding: 0 0 0 16px; }
+  .mv-fig { font-size: min(36px, 6.6cqi); } /* the pair's width: a twelve-digit County figure fits its half */
+  .mv-fig .calc-tag { display: block; margin-top: 6px; vertical-align: 0; }
+  @container (min-width: 670px) { .mv-fig .calc-tag { display: inline; margin-top: 0; vertical-align: 8px; } } /* room beside it */
   .mv-axis { display: none; }
   .mv-ledgers { grid-template-columns: 1fr; }
   .mv-led + .mv-led { margin-top: 30px; }
