@@ -919,3 +919,5 @@ Schema: `schemas/csv/tax_rates.schema.json`. Today's file(s): `governments/lanca
 | `account` | account code | column yes, value may be empty | The budget line the tax is booked to (org-object), if any. | `1000001-400000` |
 | `source` | text | yes | Where the rate is published (a web address, a PDF link, or a plain note). | `https://co.lancaster.pa.us/DocumentCenter/View/19105/2026-County-Mu...` |
 | `evidence` | text | yes | The exact wording or table row that gives the rate. | `County millage table, 2026: "331-339 Lancaster City 3.201 12.640000...` |
+| `levied` | number | optional column | real_estate only, optional: the total this rate raises on that year's assessed roll as the source prints it, so a revenue-neutral reset can be checked. | `34358123` |
+| `prior_levied` | number | optional column | real_estate only, optional: the total the year before's rate raised, printed in the same table as `levied`. | `34357815` |

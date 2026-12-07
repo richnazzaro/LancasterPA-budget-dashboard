@@ -5441,6 +5441,30 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
   // A sentence from site.yaml `tax_estimate` with {now} (this year) and {year} (the reassessment year) filled in.
   const taxFill = (s) => esc(s || '').replace(/\{now\}/g, esc(String(taxYears().now))).replace(/\{year\}/g, esc(String(BASE.site.tax_estimate?.reassessment_year || taxYears().next)));
+  /* What a rate change means at different incomes: this year's earned income rate against next year's, applied to round
+   * incomes. This site's arithmetic (rate × income), not a figure any document prints, so the note says so; a government
+   * whose rate does not change gets no table. */
+  const TAX_INCOMES = [20000, 40000, 60000, 80000, 100000];
+  function taxByIncomeHTML(govs) {
+    const { now } = taxYears(), col = taxNextCols()[0], changing = [];
+    for (const g of govs) {
+      const rn = taxRow(g, 'earned_income', now), rx = taxNextRate(g, 'earned_income', col.figure);
+      if (rn && rx && Math.abs(rx.rate - rn.rate) > 1e-9) changing.push([g, rn, rx]);
+    }
+    if (!changing.length) return { on: false, html: '' };
+    const tables = changing.map(([g, rn, rx]) => {
+      const rows = TAX_INCOMES.map((inc) => {
+        const tax = (inc * rx.rate) / 100, d = (inc * (rx.rate - rn.rate)) / 100;
+        return `<tr><th scope="row" class="num">${money(inc)}</th><td class="num" data-label="Tax a year">${money(tax)}</td><td class="num" data-label="Increase a year">${signMoney(d)}</td></tr>`;
+      }).join('');
+      const name = changing.length > 1 ? `<h3 class="cal-h3">${esc(govShort(g))}</h3>` : '';
+      return `${name}<div class="table-scroll"><table class="table tx-byinc-table"><caption class="sr-only">The ${esc(govShort(g))} earned income tax rate change at different incomes</caption>
+        <thead><tr><th scope="col">Earned income</th><th scope="col" class="num">Tax a year (${esc(rateText({ rate: rx.rate, unit: rn.unit }))})</th><th scope="col" class="num">Increase a year</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>`;
+    }).join('');
+    const rates = changing.map(([g, rn, rx]) => `${esc(govShort(g))} ${rateText(rn)} → ${rateText({ rate: rx.rate, unit: rn.unit })}`).join('; ');
+    return { on: true, html: `${tables}<p class="draw-note">This is this site's arithmetic — the rate change applied to each income, not a figure a document prints — and it counts earned income only. The rates: ${esc(rates)}.</p>` };
+  }
 
   function taxPage() {
     document.title = pageTitle('What would you pay?');
@@ -5484,6 +5508,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>
         <div id="tx-result"></div>
       </section>
+      ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">What the earned income rate change means</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
@@ -5566,6 +5591,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       });
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
+      const bi = taxByIncomeHTML(govs);
+      if ($('tx-byinc')) $('tx-byinc').hidden = !bi.on;
+      if ($('tx-byinc-body')) $('tx-byinc-body').innerHTML = bi.html;
     };
     form.addEventListener('input', sync);
     form.addEventListener('change', sync);
@@ -5690,6 +5718,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
       notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      // The levy the source prints for both rolls (tax_rates.csv `levied` and `prior_levied`): revenue-neutral in dollars.
+      if (nx?.levied && nx?.prior_levied) {
+        const gap = Math.abs(nx.levied - nx.prior_levied);
+        notes.push(`<strong>Revenue-neutral in dollars:</strong> ${rateText(nx)} on the ${R || next} roll levies ${money(nx.levied)}, ${gap ? `within ${money(gap)} of` : 'the same as'} the ${money(nx.prior_levied)} that ${rateText(cn)} levied on the ${now} roll. Both are the tax levied, before the share that goes uncollected.`);
+      }
     }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
     if (calc) notes.push(`The ${esc(calc.label)} ${TAX_NAME[calc.tax].toLowerCase()} rate is calculated: ${calc.change_pct > 0 ? '+' : ''}${calc.change_pct}% on the rate before, as the ${esc(govShort(calcL.g))}'s budget described. The budget book does not print it.`);

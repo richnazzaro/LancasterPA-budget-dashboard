@@ -13,6 +13,9 @@ file, one row per (government, tax, year), each with its source:
     source         <pdf name>#page=N (a PDF under web/pdfs/), an https:// address, or "user-provided; ..." (shown as
                    not printed in the budget book)
     evidence       the words the source prints, for review
+    levied, prior_levied  real_estate only, optional: the total the rate raises on that year's roll, and the total the
+                   year before's rate raised, when the same source prints both (the City's revenue-neutral table).
+                   The tax page checks the reset against them; a government that prints neither shows neither.
 
 Each row is the rate in force for that year, before any change the year's budget makes: this year's rates (2026), and
 for next year the City's property tax rate reset after the reassessment (5.71 mills on the new values). What the newest
@@ -188,11 +191,18 @@ def build(rows: list[dict] | None = None, policy: list[dict] | None = None) -> d
     for r in with_carried(rows, policy):
         href, doc = _source(r["source"])
         steps = [{k: v for k, v in st.items() if k != "rate_from"} for st in steps_for(r, policy)]
-        rates.append({"gov": r["government"], "tax": r["tax"], "year": int(r["year"]), "label": r["label"],
-                      "rate": float(r["rate"]), "unit": r["unit"],
-                      "assessed_year": int(r["assessed_year"]) if r["assessed_year"] else None,
-                      "account": r["account"] or None, "href": href, "doc": doc,
-                      "user_provided": href is None, "carried": bool(r.get("carried")), "steps": steps})
+        entry = {"gov": r["government"], "tax": r["tax"], "year": int(r["year"]), "label": r["label"],
+                 "rate": float(r["rate"]), "unit": r["unit"],
+                 "assessed_year": int(r["assessed_year"]) if r["assessed_year"] else None,
+                 "account": r["account"] or None, "href": href, "doc": doc,
+                 "user_provided": href is None, "carried": bool(r.get("carried")), "steps": steps}
+        # A levy the source prints beside the rate (real_estate only): the rate's total on that year's roll, and the
+        # year before's, so the tax page can check a revenue-neutral reset against both. Optional.
+        for k in ("levied", "prior_levied"):
+            v = (r.get(k) or "").strip()
+            if v:
+                entry[k] = int(v)
+        rates.append(entry)
     rates.sort(key=lambda x: (x["gov"], x["tax"], x["year"]))
     return {"rates": rates}
 
