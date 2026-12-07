@@ -239,8 +239,15 @@ def build_org(gov, lines: list[dict]) -> dict:
     listed = sorted(set(unit_rows) - set(keys))
     for k in listed:
         print(f"note: mapping/units.csv lists {k!r}, which no shown line prints", file=sys.stderr)
+    # `aliases` (units.csv, semicolon-separated): old department addresses of a function that used to be its own
+    # department, kept working by a redirect stub (scripts/build_pages.py) to the department that now holds it.
+    redirects = []
+    for k, row in sorted(unit_rows.items()):
+        for old in [a.strip() for a in row.get("aliases", "").split(";") if a.strip()]:
+            if k in keys and row["department"].strip() in dept_index:
+                redirects.append({"from": f"department/{old}", "to": f"department/{slug(row['department'].strip())}"})
     return {"chart_doc": None, "desc_doc": None, "departments": departments, "units": units,
-            "codes": dict(sorted(codes.items())), "unmapped": unmapped}
+            "codes": dict(sorted(codes.items())), "unmapped": unmapped, **({"redirects": redirects} if redirects else {})}
 
 
 def account_tuple(r: dict, org: dict, funds, depts, bureaus, cats) -> tuple:
@@ -588,6 +595,8 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "org": org,
         "actuals_note": [],
     }
+    if org.get("redirects"):   # old department addresses (units.csv `aliases`); build_pages.py writes the stubs
+        budget["redirects"] = org.pop("redirects")
     changes = {
         "year": newest,
         "default": next(iter(comparisons), None),

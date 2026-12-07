@@ -46,6 +46,16 @@ typography:
     fontSize: "52px"
     fontWeight: 700
     lineHeight: "56px"
+  section:
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "23px"
+    fontWeight: 600
+    lineHeight: 1.24
+  wordmark:
+    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.1
   title:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
     fontSize: "22px"
@@ -114,7 +124,7 @@ components:
 
 The site is the city's budget book, set properly: open sections divided by rules rather than boxes, a contents rail on the left, running section labels, and figures set in a serif the way a ledger prints them. Color is money color: paper, ink, banknote green for the figure you are reading, ledger red only for shortfalls. Nothing floats; nothing is carded.
 
-Density is that of a reference book: hairline-ruled rows, tabular figures, text running the full width of the reading column (the user chose full-width text over a 70ch cap on 2026-11-20; the reading column itself is capped by the page layout). Voice is plain and sober. On the home page the total sits under the title, and a serif deck sentence directly beneath it says what changed (the user's choice, 2026-11-21): the year and figure, the total, the change against the comparison, then what pays for the gap or draw ("It's paid for by drawing $4.7M from savings…"). A year whose reports print totals only (the County's 2027 proposal) gets the same sentence from its totals, so both governments open the same way; then the charts and tables. The Reserve Fund page uses the same order.
+Density is that of a reference book: hairline-ruled rows, tabular figures, text capped at about 70 characters a line (the user's choice on 2026-12-07, reversing the full-column text chosen on 2026-11-20: at 1440px a note ran 140–160 characters and the eye lost its place). Voice is plain and sober. On the home page the total sits under the title, and a serif deck sentence directly beneath it says what changed (the user's choice, 2026-11-21): the year and figure, the total, the change against the comparison, then what pays for the gap or draw ("It's paid for by drawing $4.7M from savings…"). A year whose reports print totals only (the County's 2027 proposal) gets the same sentence from its totals, so both governments open the same way; then the charts and tables. The Reserve Fund page uses the same order.
 
 The previous look (blue and amber boxed cards matched to another site) is retired; none of its rules carry over.
 
@@ -162,16 +172,20 @@ A restrained money palette: near-white paper, green-black ink, one green, one re
 ### Hierarchy
 - **Display** (700, 56px, 1.04, -0.01em): page headline. Steps to 44px under 1024px and 32px on phones.
 - **Deck** (600, 26px, 32px, ink; 26px on phones too; full column width): the home sentence saying what changed, with the direction arrow in ink, set directly under the total.
-- **Figure** (700, 44px, 48px, banknote green): the home total, directly under the title behind a 13px uppercase muted label, with the deck beneath it; 36px on phones. Department pages use a 52px serif name and a 28px total. The What changed lead figure is 52px (40px on home).
+- **Figure** (700, 44px, 48px, banknote green): the home total and the reserve or fund-balance figure (`.big-total`), directly under the title behind a 13px uppercase muted label, with the deck beneath it; 36px on phones. Department pages use a 52px serif name and a 28px total. The What changed lead figure is 52px (40px on home).
+- **Section heading** (600, 23px, 1.24, serif, set as written): the h2 that opens each ruled section, the one the contents rail lists, on every page (owner rule 2026-11-28 on the Overview, every page from 2026-12-06): a rail jump visibly arrives at a heading.
+- **Wordmark** (700, 24px serif; 21px in the rail).
 - **Title** (600, 22px, 30px): list-row names such as department and bureau.
 - **Stat** (700, 30-36px serif): tile and compare values.
-- **Body** (400, 16px, 1.5): prose, full column width.
-- **Table** (400, 14px, 20px; 13px on phones): rows, with right-aligned tabular numbers; headers 600 with a 2px ink rule. Ledger department names are 18px/26px serif 600.
-- **Label** (600, 14px, 0.16em, uppercase, ink): section labels at the head of each ruled section; the rail outline heading is 12px, 0.14em, muted.
+- **Body** (400, 16px, 1.5): prose, capped at 70ch.
+- **Table** (400, 14px, 20px; 13px on phones): rows, with right-aligned tabular numbers; headers 600 with a 2px ink rule. Ledger department names are 18px/26px serif 600, in the Overview's Income and Spending lists too (no underline until hover: the row is the target).
+- **Label** (600, 14px, 0.16em, uppercase, ink): labels inside a section (a sub-table, a What changed tile head), never the section's own heading; the rail outline heading is 12px, 0.14em, muted.
 
 ### Named Rules
 **The Serif Figures Rule.** Headline numbers are serif and bold; table numbers are sans, tabular, right-aligned.
-**The Balanced Headline Rule.** Headings wrap balanced, paragraphs wrap pretty, and amounts never split across lines. The What changed sentences (`.wc-lede`, `.wc-lede-sm`) are paragraphs, not headings: they wrap pretty and fill the full column, on the home page and on every department and bureau page alike.
+**The Balanced Headline Rule.** Headings wrap balanced, paragraphs wrap pretty, and amounts never split across lines. The What changed sentences (`.wc-lede`, `.wc-lede-sm`) are paragraphs, not headings: they wrap pretty and stop at the reading measure, on the home page and on every department and bureau page alike.
+
+**The Reading Measure Rule.** Prose stops at 70ch (owner, 2026-12-07): a note, a lede, a hint, a definition or a list of facts holds the measure even where the tables and charts beside and under it run the full column. Anything with its own narrower or wider measure keeps it — the 62ch short lede, the 74ch deck sentence. Layout rows never take the cap: a row whose label sits left and whose amount sits at the right edge (the "All spending" line, the tax table's heading row) stays full width. The selector lists prose classes explicitly; a new block of prose is added to it rather than inheriting the cap by accident.
 
 ## Layout
 
@@ -187,7 +201,7 @@ Flat. Depth comes from rules and position, not shadow: a 3px double ink rule ope
 
 ### Named Rules
 **The No-Box Rule.** Sections, lists, tiles and notes are never framed cards with shadow or rounded corners. Group with a rule, not a container.
-**The No-Repeat Rule.** A summary may not restate what the reader has just read: the income total lives in the deck, not in a tile; a note carried by the tax tile is left out of the list below; a tile's figure is not repeated as a bullet. Each fact appears once, where it is most useful.
+**The No-Repeat Rule.** A summary may not restate what the reader has just read (a department page prints its totals and their change once in the head and once in the deck; the What changed opening sentence and the Compare totals are left out there): the income total lives in the deck, not in a tile; a note carried by the tax tile is left out of the list below; a tile's figure is not repeated as a bullet. Each fact appears once, where it is most useful.
 
 ## Shapes
 
