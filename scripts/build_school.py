@@ -61,6 +61,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
+from build_debt import build_audited_debt
+from build_population import build_population
+from build_pensions import build_pensions
 from changes import change_notes, compare, policy_notes
 import govconfig
 import income_rules
@@ -371,24 +374,6 @@ def build_debt(gov, docs) -> dict | None:
                      for r in rows]}
 
 
-def build_audited_debt(gov, docs) -> dict | None:
-    """mapping/audited_debt.csv: an audited report's long-term debt note, kept by hand.
-
-    One row per printed line per column (beginning, additions, reductions, ending), so the page can put the audit's
-    year-end figure beside the forms' and check_school.py can re-add each line's change to its printed ending. The
-    note covers the government's whole general-obligation debt, which is a wider measure than a form's fund block."""
-    path = gov.mapping / "audited_debt.csv"
-    if not path.exists():
-        return None
-    rows = read_csv(path)
-    if not rows:
-        return None
-    out = [{"as_of": r["as_of"], "fund": r["fund"], "line": r["line"], "kind": r["kind"], "name": r["name"],
-            "form_code": r.get("form_code", ""), "column": r["column"], "v": int(parse_amount(r["amount"])),
-            "doc": docs(r["source_doc"]), "p": int(r["source_page"])} for r in rows]
-    return {"rows": out, "dates": sorted({r["as_of"] for r in out})}
-
-
 def build_reserve(gov, processed: Path, live: list, docs, known: list) -> dict | None:
     """The Fund Balance Summary of every live book (see the module docstring)."""
     start = gov["fiscal_year"]["start_month"]
@@ -533,7 +518,9 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
     reserve = build_reserve(gov, processed, live, docs, known)
     debt = build_debt(gov, docs)
     audited_debt = build_audited_debt(gov, docs)
+    population = build_population(gov, docs)
     actuals = build_actuals(gov, docs)
+    pensions = build_pensions(gov, docs)   # after every other reader, so a document only it cites is appended and no other index moves
     # Two forms, one 30 June: a balance and a debt total each form estimates are disagreements the site shows side by
     # side (reserve `same_date`, the debt table's note under it). Listed here so the About page's count is the whole set,
     # each entry carrying both documents and their pages; the newer form's figure is the one the site shows.
@@ -589,6 +576,10 @@ def build(processed: Path | None = None, out: Path | None = None, gov=None) -> d
         "reserve": reserve,
         "debt": debt,
         "audited_debt": audited_debt,
+        # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
+        "population": population,
+        # The pension plans from the audit (mapping/pensions.csv; scripts/build_pensions.py); null when none.
+        "pensions": pensions,
         "actuals": actuals,
         "context": None,
         "conflict_count": len(conflicts),

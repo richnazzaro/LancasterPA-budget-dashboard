@@ -30,6 +30,28 @@ text:                            # sentences that differ by kind (inline Markdow
   years_note: Each year shows the District's budget for that school year.
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
+  per_resident_title: Per resident   # the Overview's per-resident panel and its contents-rail entry (web/app.js perResidentHTML); <= 34 characters; a kind without it has no panel
+  per_resident_note: "Each figure divided by the population the U.S. Census Bureau estimates for the district — everyone who lives in it, not the students it enrolls. No tax is divided by it: the site shows spending, income and debt per resident, not what a resident pays."
+  per_resident_spend_primary: "Spending from the {fund}"
+  per_resident_income_primary: "Income to the {fund}"
+  per_resident_borrowing: "Borrowing at the audit's year-end"   # the audit's note on long-term liabilities (mapping/audited_debt.csv), as for the City and County
+  per_resident_population: "{year} Census school-district estimate"   # the population's own label, beside its figure, linked to its source
+  per_resident_divide_budget: "{year} budget ÷ {population} population"   # shown in a row whose figure is a budget year and whose population is an earlier year's
+  per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
+  pension_title: Pensions (PSERS)   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
+  pension_note: "The District does not run its own pension plan. It pays into the Public School Employees' Retirement System (PSERS), the statewide teachers' plan, and carries its share of the plan's net pension liability: what the plan owes its members beyond what it holds. The report's supplementary schedules, where these figures come from, are not audited."
+  pension_basis_rsi: "From the audit report's supplementary schedule, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)
+  pension_basis_note: "From the notes to the audited statements"
+  pension_chart_caption: "The District's share of the plan's net pension liability, at each measurement date"
+  pension_chart_label: "District's share of net pension liability"
+  pension_newest_share: "At {date} the District's share of the {plan} net pension liability was {net}, {share} of the whole plan, and the plan was {funded} funded."   # web/app.js pensionShareHTML
+  pension_plan_note: "The funded percentage is the whole statewide plan's, not the District's own: it covers every school employer in the state."
+  pension_values_share: "Show values"
+  pension_head_date: "Measured at"
+  pension_head_proportion: "District's share of the plan"
+  pension_head_share: "Share of net liability"
+  pension_head_plan_funded: "Whole plan funded"
+  pension_head_contribution: "Required contribution"   # the report's "Contractually required contribution" for the fiscal year ended on that date
   department_label: Area               # generic default; one area as a label: the list that switches between areas on an area's page, "Area not found"
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
   jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers

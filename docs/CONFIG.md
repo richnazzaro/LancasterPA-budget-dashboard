@@ -39,7 +39,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pde2028_income_sources.csv](#pde2028_income_sourcescsv)
   - [pde2028_units.csv](#pde2028_unitscsv)
   - [pennvest_awards.csv](#pennvest_awardscsv)
+  - [pensions.csv](#pensionscsv)
   - [policy_notes.csv](#policy_notescsv)
+  - [population.csv](#populationcsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [site_corrections.csv](#site_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -145,6 +147,11 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
 | `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
 | `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
+| `debt_service` | group of fields | no | The budget lines that pay debt, so the Overview's debt panel can say what the newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML). A code matches a budget line whose account code equals it, or whose object code — the part after the last dash — equals it: an object code (924000) picks that object in every fund, a full account code (A1114-7951) picks one line. Leave out for a government with no such lines or no debt panel. |  |
+| `debt_service.codes` | list of text | yes | The object codes or account codes of the debt-payment lines, as the budget books print them. | `["924000", "926000"]` |
+| `pension_contribution` | group of fields | no | The budget lines that pay into the government's pension plans, so the Overview's Pensions panel can say what the newest budget year sets aside (web/app.js pensionCostHTML). A code matches a budget line whose account code equals it, or whose object code (the part after the last dash) equals it, as in debt_service. Leave out for a government with no such line. |  |
+| `pension_contribution.codes` | list of text | yes | The object codes or account codes of the expense lines that pay the contribution, as the budget book prints them. | `["623000"]` |
+| `pension_contribution.aid_codes` | list of text | no | The codes of the revenue lines that bring in the state's aid for pensions, when the budget has them; the panel names their total beside the contribution. | `["407100"]` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -181,6 +188,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.footer` | text | yes | The sentence in the page footer. | `An independent transparency project using the City of Lancaster's p...` |
 | `text.proposed_total_only` | text | no | The subtitle on a department page for a year the reports print only at department level: says the year is a total, not a list of lines. | `The proposed report prints this department's total only.` |
 | `text.overview_intro` | text | no | The line at the top of this government's Overview: what the page is and whose published documents it reads. {others} is replaced by links to the site's other governments, each under its overview_name. Leave out for no line. | `The City of Lancaster's budget, read from its published books. Also...` |
+| `text.owes_rates_note` | text | no | A sentence under the Overview's debt panel (kinds/&lt;kind&gt;.yaml text.owes_title) saying what repays each group of debt, e.g. which is paid from fees and which from taxes. Leave out when the report prints one group. | `Business-type debt is repaid from the rates those services charge; ...` |
 | `text.overview_name` | text | no | How the other governments' Overview lines name this one when they list it ("Also here: the County and the School District"); the short name when left out. | `the County` |
 | `text.proposed_no_detail` | text | no | The sentence shown where the newest year's reports print no line items or breakdown (the Revenue and Expense Summary reports): the department pages' Breakdown and Line items sections say this instead. Leave out when the government still publishes a detailed book. | `The proposed County Budget does not reveal this information.` |
 | `text.moved_definition` | text | no | The "Why this matters" paragraph under a fund's moved-work lists on the What changed page: what the primary fund is paid for with, and what moving work between funds means for who pays. Inline Markdown; {primary} is replaced by the primary fund's shown name. Leave out when the government's books show no work moving between funds (nothing is drawn). | `The {primary} is paid for mostly by taxes. The Water fund is paid f...` |
@@ -479,7 +487,7 @@ Schema: `schemas/csv/audit_lines.schema.json`. Today's file(s): `governments/lan
 
 An audited report's note on long-term debt, kept by hand: one row per printed line per column, so the checker re-adds each line's beginning + additions - reductions = ending and the lines to the printed total, rather than trusting the figures.
 
-Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/lancaster-sd/mapping/audited_debt.csv`.
+Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/lancaster-city/mapping/audited_debt.csv`, `governments/lancaster-county/mapping/audited_debt.csv`, `governments/lancaster-sd/mapping/audited_debt.csv`.
 
 | Field | Type | Required | Meaning | Example |
 |---|---|---|---|---|
@@ -487,6 +495,7 @@ Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/la
 | `fund` | text | yes | The activities group the note's table names. | `Governmental activities` |
 | `line` | text | column yes, value may be empty | A key for one printed line, lower case, the same key in every column: the page groups a line's four figures by it. | `general_obligation_debt` |
 | `kind` | choice: `line`, `total` | yes | line = one liability the note prints; total = the note's printed total of those lines, which the checker re-adds. | `line` |
+| `class` | choice: (empty), `borrowing`, `premium`, `other` | optional column | What the line is, so the Overview can show borrowing apart from the rest. borrowing = bonds, notes, direct borrowings and loans; premium = the unamortized premium or discount on them; other = every other long-term liability the note prints (compensated absences, leases, workers' compensation, pension, OPEB, subscriptions, contracts). Blank on a total row, and allowed blank anywhere (the line is then counted in none of the three). | `borrowing` |
 | `name` | text | yes | The line's name as printed. | `General Obligation Debt` |
 | `form_code` | code | optional column | The budget form's liability code this line corresponds to (so the page can show the form's own figure for the same date beside it), or blank where the form prints no counterpart (a premium or discount). | `0510` |
 | `column` | choice: `beginning`, `additions`, `reductions`, `ending` | yes | beginning = the prior year-end balance; additions = debt issued in the year; reductions = principal retired and amounts written off; ending = the year-end balance, the sum the checker tests. | `ending` |
@@ -814,6 +823,23 @@ Schema: `schemas/csv/pennvest_awards.schema.json`. Today's file(s): `governments
 | `note` | text | optional column | What the reader must know beside the row (an increase on an earlier award, a share paid by another party). | `An increase to the January 2026 award, approved at the board's July...` |
 | `source_url` | text | yes | The address of the release or board minutes that carries the award. Every figure on the row traces to it. | `https://www.pa.gov/agencies/pennvest/pennvest-newsroom/historic-sin...` |
 
+### pensions.csv
+
+The government's pension plans from its audited report, kept by hand: one row per plan, measurement date and measure, each printed on the cited page. The Overview's Pensions panel draws the funded percentage and the net pension liability from it (scripts/build_pensions.py; web/app.js pensionsHTML). A plan's total pension liability less its fiduciary net position equals its net pension liability exactly, which scripts/check_pensions.py re-adds. It is not a budget figure and is never added to one.
+
+Schema: `schemas/csv/pensions.schema.json`. Today's file(s): `governments/lancaster-city/mapping/pensions.csv`, `governments/lancaster-county/mapping/pensions.csv`, `governments/lancaster-sd/mapping/pensions.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `plan` | text | yes | The plan's name as the report prints it. The same name in every row of one plan. | `Police Pension Plan` |
+| `as_of` | text | column yes, value may be empty | The plan's measurement date, YYYY-MM-DD: the date its liability and assets are measured at, which is the year-end of the schedule's column. | `2024-12-31` |
+| `measure` | choice: `total_pension_liability`, `fiduciary_net_position`, `net_pension_liability`, `funded_pct`, `employer_contribution`, `covered_payroll`, `proportionate_share_npl`, `proportion_pct` | yes | total_pension_liability, fiduciary_net_position (the plan's assets), net_pension_liability (the first less the second; negative is a surplus), funded_pct (fiduciary net position as a percentage of the total pension liability, as printed), employer_contribution, covered_payroll, proportionate_share_npl (a school district's share of a statewide plan's net pension liability), proportion_pct (that share as a percentage of the plan). | `net_pension_liability` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars (a percentage measure in percent), with the printed sign (a figure printed in parentheses is negative). | `60700682` |
+| `basis` | choice: `note`, `rsi` | yes | note = from the notes to the audited financial statements; rsi = from the report's required supplementary information, a schedule the auditor does not audit. | `rsi` |
+| `source_doc` | text | column yes, value may be empty | The audited report's file name, as in books/. | `COL-Financial-Statements-2024.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report that prints the figure. | `156` |
+| `evidence` | text | yes | The printed schedule, row and column the figure comes from. | `Schedule of changes in the Police Pension Plan's net pension liabil...` |
+
 ### policy_notes.csv
 
 Tax-rate and policy facts the budget tables do not print (for example a tax rate change), each with its source.
@@ -832,6 +858,24 @@ Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/la
 | `rate_to` | number | column yes, value may be empty | The new rate. | `1.20` |
 | `unit` | choice: `%`, `mills`, (empty) | column yes, value may be empty | The rate's unit (% or mills). | `%` |
 | `change_pct` | number | column yes, value may be empty | The change in percent, where the source states one. | `5` |
+
+### population.csv
+
+The government's resident population, one row per year and kind of count, kept by hand from the source that prints it: the Census Bureau's annual estimates for a city or a school district, or the figure a county's own audit report reprints. The Overview divides a spending, income or borrowing figure by the population of the year the figure is for (scripts/build_population.py; web/app.js perResidentHTML). It is not a budget figure and is never added to one.
+
+Schema: `schemas/csv/population.schema.json`. Today's file(s): `governments/lancaster-city/mapping/population.csv`, `governments/lancaster-county/mapping/population.csv`, `governments/lancaster-sd/mapping/population.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | yes | The year the population is for. | `2025` |
+| `as_of` | text | optional column | The date the count is as of, YYYY-MM-DD, where the source prints one (a Census estimate's July 1 date, the census's April 1 date). Left blank where it does not: the County's audit report reprints a calendar-year figure with no date, and a school district's Census file prints none. | `2025-07-01` |
+| `population` | number | column yes, value may be empty | The resident population, in people, as printed. | `58366` |
+| `kind` | choice: `estimate`, `census` | yes | estimate = an estimate the Census Bureau (or the audit report reprinting it) gives for the year; census = the decennial census count itself. Where both exist for a year the site divides by the estimate. | `estimate` |
+| `vintage` | text | yes | Which release the figure comes from, so a later release can replace it: the Census vintage year, the SAIPE file tag, or the report and table that reprints it. | `Vintage 2025` |
+| `source_doc` | text | column yes, value may be empty | The document in the repository that prints the figure (as in books/), or blank when the figure comes from an outside page. A row has a source_doc and a source_page, or a source_url, never neither. | `County-ACFR-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of source_doc that prints the figure; blank when the row cites a source_url. | `140` |
+| `source_url` | text | column yes, value may be empty | The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository. | `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/ci...` |
+| `evidence` | text | yes | Where on that page or in that file the figure sits: the row and column label as printed. | `Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as...` |
 
 ### sign_corrections.csv
 

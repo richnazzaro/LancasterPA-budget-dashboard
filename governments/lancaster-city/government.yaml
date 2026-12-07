@@ -102,6 +102,13 @@ features:
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
   capital: auto                          # web/data/capital.json from books/2027-31-Adopted-Capital-Budget.yaml (scripts/build_capital.py): the /city/capital page
 
+debt_service:                            # the budget lines that pay debt (web/app.js owesPaymentsHTML, kinds/city.yaml text.owes_payments*)
+  codes: ["924000", "926000"]            # 924000 Debt Service - Interest and 926000 Debt Service - Principal, object codes: every fund's lines
+
+pension_contribution:                    # the budget lines that pay into the pension plans (web/app.js pensionCostHTML, kinds/city.yaml text.pension_cost*)
+  codes: ["623000"]                      # 623000 Pension Contribution, an object code: every fund's lines (Revised 2027: 10,815,118)
+  aid_codes: ["407100"]                  # 407100 Pension State Fund, revenue in the same funds: the state's pension aid (the audit prints it as "Pension state aid", COL-Financial-Statements-2024 p174)
+
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"
 
@@ -113,6 +120,7 @@ text:
   overview_intro: "The City's budget, read from its published budget books. Also here: {others}."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
   overview_name: the City                  # how the other governments' Overview lines name this one
   footer: An independent transparency project using the City of Lancaster's published budget books.
+  owes_rates_note: "Business-type debt (water, sewer and stormwater) is repaid from the rates those services charge; governmental debt is repaid from taxes and general revenue."   # under What the City owes (web/app.js owesHTML)
   # The Fund Balance Projection page prints a dedicated-revenue adjustment inside the draw on the primary fund (web/app.js drawParts).
   data_center_line: Committed data center revenue
   data_center_source: dedicated data center revenue

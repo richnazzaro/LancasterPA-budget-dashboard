@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/population.schema.json",
+  "title": "population.csv",
+  "description": "The government's resident population, one row per year and kind of count, kept by hand from the source that prints it: the Census Bureau's annual estimates for a city or a school district, or the figure a county's own audit report reprints. The Overview divides a spending, income or borrowing figure by the population of the year the figure is for (scripts/build_population.py; web/app.js perResidentHTML). It is not a budget figure and is never added to one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "population", "kind", "vintage", "source_doc", "source_page", "source_url", "evidence"],
+  "properties": {
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The year the population is for.",
+      "pattern": "^(19|20|21)\\d\\d$",
+      "minLength": 1,
+      "examples": ["2025"]
+    },
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the count is as of, YYYY-MM-DD, where the source prints one (a Census estimate's July 1 date, the census's April 1 date). Left blank where it does not: the County's audit report reprints a calendar-year figure with no date, and a school district's Census file prints none.",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2025-07-01"]
+    },
+    "population": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The resident population, in people, as printed.",
+      "pattern": "^[1-9]\\d*$",
+      "examples": ["58366"]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "estimate = an estimate the Census Bureau (or the audit report reprinting it) gives for the year; census = the decennial census count itself. Where both exist for a year the site divides by the estimate.",
+      "enum": ["estimate", "census"],
+      "examples": ["estimate"]
+    },
+    "vintage": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Which release the figure comes from, so a later release can replace it: the Census vintage year, the SAIPE file tag, or the report and table that reprints it.",
+      "minLength": 1,
+      "examples": ["Vintage 2025"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The document in the repository that prints the figure (as in books/), or blank when the figure comes from an outside page. A row has a source_doc and a source_page, or a source_url, never neither.",
+      "pattern": "^$|.+\\.pdf$",
+      "examples": ["County-ACFR-2025.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of source_doc that prints the figure; blank when the row cites a source_url.",
+      "pattern": "^$|^\\d+$",
+      "examples": ["140"]
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository.",
+      "pattern": "^$|^https?://",
+      "examples": ["https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-POP-42.xlsx"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Where on that page or in that file the figure sits: the row and column label as printed.",
+      "minLength": 1,
+      "examples": ["Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as of July 1) 2025'"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"source_url": {"maxLength": 0}}},
+      "then": {"properties": {"source_doc": {"minLength": 1}, "source_page": {"pattern": "^\\d+$"}}}
+    },
+    {
+      "if": {"properties": {"source_url": {"minLength": 1}}},
+      "then": {"properties": {"source_doc": {"maxLength": 0}, "source_page": {"maxLength": 0}}}
+    }
+  ]
+}

@@ -69,6 +69,9 @@ import tax_limit
 import income_sources
 
 from build_audited import build_audited
+from build_debt import build_audited_debt
+from build_population import build_population
+from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
 from org_structure import build_org
@@ -363,6 +366,12 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "known_issues": known_issues,
         # Hand-kept notes about one pair of figures, by page and target (notes/change_notes.csv).
         "change_notes": change_notes(docs.items, gov),
+        # The audit's note on long-term liabilities (mapping/audited_debt.csv; scripts/build_debt.py); null when none.
+        "audited_debt": build_audited_debt(gov, docs),
+        # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
+        "population": build_population(gov, docs),
+        # The pension plans from the audit (mapping/pensions.csv; scripts/build_pensions.py); null when none.
+        "pensions": build_pensions(gov, docs),
         # Bureaus a book omits entirely (reviewed known-issue notes), keyed by source book.
         "missing_bureaus": missing_bureaus(known_issues, books),
         "reserve": reserve_fund(processed, designated, newest, docs, gov),

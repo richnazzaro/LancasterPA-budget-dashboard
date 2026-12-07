@@ -42,6 +42,9 @@ from pathlib import Path
 
 import govconfig
 import income_rules
+from check_debt import check_audited_debt
+from check_population import check_population
+from check_pensions import check_pensions
 
 FAMILY = "pde2028"
 MEASURE = "budget"
@@ -282,6 +285,8 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     failures += check_reserve(gov, budget, live, want_book)
     failures += check_debt(budget, docs)
     failures += check_audited_debt(budget, docs)
+    failures += check_population(budget, docs, gov)
+    failures += check_pensions(budget, docs)
     failures += check_actuals(budget, docs)
 
     # ---- 6. changes ----------------------------------------------------------------------------------------
@@ -576,45 +581,6 @@ def check_debt(budget, docs) -> int:
         else:
             bad += 1
             print(f"FAIL {as_of}: a printed short-term or TOTAL INDEBTEDNESS row is missing")
-    return bad
-
-
-def check_audited_debt(budget, docs) -> int:
-    """mapping/audited_debt.csv (budget.json `audited_debt`): each printed line's beginning + additions - reductions =
-    its printed ending, and the printed lines add to the note's printed total, for every date."""
-    A = budget.get("audited_debt") or {}
-    print("\nAudited long-term debt note (mapping/audited_debt.csv):")
-    if not A.get("rows"):
-        print("   no rows: the government keeps no audited_debt.csv")
-        return 0
-    bad = 0
-    groups = defaultdict(lambda: defaultdict(dict))
-    for r in A["rows"]:
-        groups[(r["as_of"], r["fund"])][r["line"]][r["column"]] = r
-    for (as_of, fund), lines in sorted(groups.items()):
-        total_key = next((k for k, L in lines.items() if next(iter(L.values()))["kind"] == "total"), None)
-        total = lines.get(total_key) if total_key else None
-        for key, L in sorted(lines.items()):
-            if not all(c in L for c in ("beginning", "additions", "reductions", "ending")):
-                bad += 1
-                print(f"FAIL {as_of} {fund} {key}: a printed column is missing")
-                continue
-            want = L["beginning"]["v"] + L["additions"]["v"] - L["reductions"]["v"]
-            ok = abs(L["ending"]["v"] - want) <= 0.5
-            bad += not ok
-            print(f"{mark(ok)} {as_of} {fund} {key}: beginning {L['beginning']['v']:,} + additions "
-                  f"{L['additions']['v']:,} - reductions {L['reductions']['v']:,} = {want:,}, printed ending "
-                  f"{L['ending']['v']:,}")
-        if total is None:
-            bad += 1
-            print(f"FAIL {as_of} {fund}: no printed total row")
-            continue
-        for c in ("beginning", "additions", "reductions", "ending"):
-            want = sum(L[c]["v"] for k, L in lines.items() if k != total_key and c in L)
-            ok = abs(total[c]["v"] - want) <= 0.5
-            bad += not ok
-            print(f"{mark(ok)} {as_of} {fund} {c}: lines add to {want:,}, printed total {total[c]['v']:,}")
-        print(f"     {as_of} {fund}: {docs[total['ending']['doc']]}")
     return bad
 
 

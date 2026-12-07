@@ -42,7 +42,7 @@ WEB = ROOT / "web"
 FIGURE_ORDER = ["budget", "actual", "projected", "proposed", "revised", "amended", "adopted", "projection"]
 # government.yaml `text` keys that are one sentence each, carried into the manifest's `text` (schemas/government.schema.json).
 GOVERNMENT_SENTENCES = ("moved_definition", "data_center_line", "data_center_source", "proposed_no_detail", "proposed_total_only",
-                        "overview_intro", "overview_name")
+                        "overview_intro", "overview_name", "owes_rates_note")
 # The generated data files the website knows how to read besides budget.json (web/app.js loadEntity, loadPositions).
 # A government.yaml without `data_files` loads the ones its build wrote: these, in this order, when they exist.
 DATA_FILES = {"eager": ("changes", "staffing", "fund_balance_gaap"), "lazy": ("positions",)}
@@ -256,6 +256,13 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         entry["fund_balance_page"] = True
     if text.get("title_suffix"):
         entry["title_suffix"] = text["title_suffix"]
+    # government.yaml `debt_service`: the budget lines that pay debt, so the Overview's debt panel can say what the
+    # newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML).
+    if gov.get("debt_service"):
+        entry["debt_service"] = gov["debt_service"]
+    # government.yaml `pension_contribution`: the budget lines that pay into the pension plans (web/app.js pensionCostHTML).
+    if gov.get("pension_contribution"):
+        entry["pension_contribution"] = gov["pension_contribution"]
     if text.get("adopted"):
         entry["adopted"] = text["adopted"]
     cal = _calendar(gov)

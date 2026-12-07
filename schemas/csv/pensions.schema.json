@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/pensions.schema.json",
+  "title": "pensions.csv",
+  "description": "The government's pension plans from its audited report, kept by hand: one row per plan, measurement date and measure, each printed on the cited page. The Overview's Pensions panel draws the funded percentage and the net pension liability from it (scripts/build_pensions.py; web/app.js pensionsHTML). A plan's total pension liability less its fiduciary net position equals its net pension liability exactly, which scripts/check_pensions.py re-adds. It is not a budget figure and is never added to one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan", "as_of", "measure", "amount", "basis", "source_doc", "source_page", "evidence"],
+  "properties": {
+    "plan": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The plan's name as the report prints it. The same name in every row of one plan.",
+      "minLength": 1,
+      "examples": ["Police Pension Plan"]
+    },
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The plan's measurement date, YYYY-MM-DD: the date its liability and assets are measured at, which is the year-end of the schedule's column.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2024-12-31"]
+    },
+    "measure": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "total_pension_liability, fiduciary_net_position (the plan's assets), net_pension_liability (the first less the second; negative is a surplus), funded_pct (fiduciary net position as a percentage of the total pension liability, as printed), employer_contribution, covered_payroll, proportionate_share_npl (a school district's share of a statewide plan's net pension liability), proportion_pct (that share as a percentage of the plan).",
+      "enum": ["total_pension_liability", "fiduciary_net_position", "net_pension_liability", "funded_pct", "employer_contribution", "covered_payroll", "proportionate_share_npl", "proportion_pct"],
+      "examples": ["net_pension_liability"]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed amount, in dollars (a percentage measure in percent), with the printed sign (a figure printed in parentheses is negative).",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "examples": ["60700682"]
+    },
+    "basis": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "note = from the notes to the audited financial statements; rsi = from the report's required supplementary information, a schedule the auditor does not audit.",
+      "enum": ["note", "rsi"],
+      "examples": ["rsi"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The audited report's file name, as in books/.",
+      "pattern": ".+\\.pdf$",
+      "examples": ["COL-Financial-Statements-2024.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of the report that prints the figure.",
+      "pattern": "^\\d+$",
+      "examples": ["156"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The printed schedule, row and column the figure comes from.",
+      "minLength": 1,
+      "examples": ["Schedule of changes in the Police Pension Plan's net pension liability; row 'Total Pension Liability - Ending (a)'; 2024 column"]
+    }
+  }
+}

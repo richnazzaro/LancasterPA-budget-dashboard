@@ -31,6 +31,41 @@ text:                            # sentences that differ by kind (inline Markdow
   years_note: "Each year shows one kind of figure: actual, projected or proposed{projections}."
   department_figure_word: Budget
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
+  owes_title: What the City owes   # the Overview's debt panel and its contents-rail entry (web/app.js owesHTML); keep it short; a kind without it has no panel
+  owes_note: "Borrowing at each year-end: the bonds and notes payable in the notes to the City's audited financial statements, which the auditor's opinion covers. Each amount adds the report's bond and note lines and opens the page that prints them."
+  owes_chart_caption: "{group}: borrowing at year-end"   # {group}: the activities group the report prints
+  owes_total: "Borrowing at {date}, the groups added together: {amount}."
+  owes_date_head: Year-end
+  owes_total_head: Total borrowing
+  owes_other: "At {date} the report lists another {amount} of long-term liabilities besides borrowing and bond premium (such as accrued leave, leases and workers' compensation). They are not borrowing, and this page never adds them to it."
+  owes_payments: "The {year} budget pays {amount} of principal and interest on this debt: {split}."   # web/app.js owesPaymentsHTML: the newest budget year's debt-payment lines (government.yaml debt_service); {split} names each fund's own share
+  owes_payments_one_fund: "The {year} budget pays {amount} of principal and interest on this debt, all from the {fund}."   # the same sentence where one fund carries every debt-payment line
+  pension_title: Pension plans   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
+  pension_note: "The City's pension plans, from its audited financial statements. A plan is funded to the extent its investments cover what it owes its members: at 100% it holds as much as it owes, below that the City owes the difference (the net pension liability), above it the plan holds a surplus. Each year's figures are labelled with where the report prints them; the supplementary schedules are not audited."
+  pension_basis_rsi: "From the audit report's supplementary schedule, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)
+  pension_basis_note: "From the notes to the audited statements"   # a row's label where the figure is from the notes (basis note)
+  pension_chart_caption: "Funded percentage at each measurement date"
+  pension_reference: "100% funded"   # the reference line's name in the legend
+  pension_surplus: surplus   # the word beside a net liability below zero (the plan holds more than it owes)
+  pension_values: "Show values: {plan}"   # the summary of each plan's table
+  pension_newest: "{plan}: at {date}, the plan owed {net} more than it held, and was {funded} funded."   # web/app.js pensionPlansHTML: one sentence per plan, newest measurement date
+  pension_newest_surplus: "{plan}: at {date}, the plan held {net} more than it owed, and was {funded} funded."   # the same where the net liability is below zero
+  pension_cost: "The {year} budget pays {amount} into the City's pension plans, on its “Pension Contribution” lines: {split}."   # web/app.js pensionCostHTML: the newest budget year's lines (government.yaml pension_contribution.codes)
+  pension_cost_one_fund: "The {year} budget pays {amount} into the City's pension plans, on its “Pension Contribution” lines, all from the {fund}."
+  pension_cost_aid: "The same budget counts {amount} of state pension aid as income (the “Pension State Fund” lines; the audit report calls this income “Pension state aid”)."   # government.yaml pension_contribution.aid_codes
+  per_resident_title: Per resident   # the Overview's per-resident panel and its contents-rail entry (web/app.js perResidentHTML); <= 34 characters; a kind without it has no panel
+  per_resident_note: "Each figure divided by the population the U.S. Census Bureau estimates for the City on July 1 of the latest year its estimates cover. No tax is divided by it: the site shows spending, income and borrowing per resident, not what a resident pays. Borrowing is shown in two rows: what is repaid from taxes, and what is repaid from the rates the City's utilities charge."
+  per_resident_spend_primary: "Spending from the {fund}"
+  per_resident_spend_all: "Spending, all funds"
+  per_resident_income_primary: "Income to the {fund}"
+  per_resident_borrowing: "Borrowing at the audit's year-end"   # a government with one activities group
+  per_resident_borrowing_governmental_activities: "Borrowing repaid from taxes"   # web/app.js popBorrowing: one row per activities group, keyed by the group's name in lower case
+  per_resident_borrowing_business_type_activities: "Borrowing repaid from utility rates"   # business-type activities; the government's own utilities are named in its owes_rates_note
+  per_resident_population: "{year} Census estimate"   # the population's own label, beside its figure, linked to its source
+  per_resident_divide_budget: "{year} budget ÷ {population} population"   # shown in a row whose figure is a budget year and whose population is an earlier year's
+  per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
+  audited_debt_title: "Long-term liabilities at {date}"   # the audit section's table (web/app.js auditedDebtNewest)
+  audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints, with its balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group; amounts printed in parentheses are negative here."
 figure_labels:                   # web/app.js LABEL
   actual: Actual
   projected: Projected
