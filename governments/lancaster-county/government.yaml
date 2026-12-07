@@ -76,6 +76,9 @@ features:
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (the County has no mapping/income_sources.csv)
   capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
 
+debt_service:                            # the budget lines that pay debt (web/app.js owesPaymentsHTML, kinds/county.yaml text.owes_payments*)
+  codes: ["A1114-7951", "A1114-7953"]    # General Fund, Fiscal Affairs: 7951 Interest Expense (renamed "Interest" in the 2027 book) and 7953 Bond Redemption
+
 text:
   switch_label: County
   title_suffix: ": County"

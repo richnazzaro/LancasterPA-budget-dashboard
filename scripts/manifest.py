@@ -256,6 +256,10 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         entry["fund_balance_page"] = True
     if text.get("title_suffix"):
         entry["title_suffix"] = text["title_suffix"]
+    # government.yaml `debt_service`: the budget lines that pay debt, so the Overview's debt panel can say what the
+    # newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML).
+    if gov.get("debt_service"):
+        entry["debt_service"] = gov["debt_service"]
     if text.get("adopted"):
         entry["adopted"] = text["adopted"]
     cal = _calendar(gov)

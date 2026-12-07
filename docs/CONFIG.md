@@ -40,6 +40,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pde2028_units.csv](#pde2028_unitscsv)
   - [pennvest_awards.csv](#pennvest_awardscsv)
   - [policy_notes.csv](#policy_notescsv)
+  - [population.csv](#populationcsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [site_corrections.csv](#site_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -145,6 +146,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `display.audited.schedule_label` | text | yes | What the schedule's figures are called (the Budgetary Comparison Schedule, required supplementary information). | `Audit report` |
 | `display.audited.balance_label` | text | yes | What the fund balance from the audited balance sheet is called (the part the auditor's opinion covers). | `Audited` |
 | `display.audited.note` | list of text | yes | Plain notes shown under the audited figures, one paragraph each: where they come from, what the auditor says about the schedule, and how they differ from the books' Actual. Leave out for none. | `["These figures come from the government's annual financial stateme...` |
+| `debt_service` | group of fields | no | The budget lines that pay debt, so the Overview's debt panel can say what the newest budget year sets aside for principal and interest (web/app.js owesPaymentsHTML). A code matches a budget line whose account code equals it, or whose object code — the part after the last dash — equals it: an object code (924000) picks that object in every fund, a full account code (A1114-7951) picks one line. Leave out for a government with no such lines or no debt panel. |  |
+| `debt_service.codes` | list of text | yes | The object codes or account codes of the debt-payment lines, as the budget books print them. | `["924000", "926000"]` |
 | `features` | group of fields | yes | Optional pages and sections. Each is auto, on or off. |  |
 | `features.changes_any_pair` | one of: `auto`, `on`, `off` | no | The What changed page offers every pair of figures the site has. auto = shown when the government's changes data holds more than one comparison; otherwise the page offers only the pairs it holds. | `auto` |
 | `features.reserve_curve` | one of: `auto`, `on`, `off` | no | The reserve page drawn as a projection curve (year-end balance by figure). auto = shown when the reserve data carries proposed, revised or projected figures; otherwise the page shows budget-and-actual balances. | `auto` |
@@ -834,6 +837,24 @@ Schema: `schemas/csv/policy_notes.schema.json`. Today's file(s): `governments/la
 | `rate_to` | number | column yes, value may be empty | The new rate. | `1.20` |
 | `unit` | choice: `%`, `mills`, (empty) | column yes, value may be empty | The rate's unit (% or mills). | `%` |
 | `change_pct` | number | column yes, value may be empty | The change in percent, where the source states one. | `5` |
+
+### population.csv
+
+The government's resident population, one row per year and kind of count, kept by hand from the source that prints it: the Census Bureau's annual estimates for a city or a school district, or the figure a county's own audit report reprints. The Overview divides a spending, income or borrowing figure by the population of the year the figure is for (scripts/build_population.py; web/app.js perResidentHTML). It is not a budget figure and is never added to one.
+
+Schema: `schemas/csv/population.schema.json`. Today's file(s): `governments/lancaster-city/mapping/population.csv`, `governments/lancaster-county/mapping/population.csv`, `governments/lancaster-sd/mapping/population.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | yes | The year the population is for. | `2025` |
+| `as_of` | text | optional column | The date the count is as of, YYYY-MM-DD, where the source prints one (a Census estimate's July 1 date, the census's April 1 date). Left blank where it does not: the County's audit report reprints a calendar-year figure with no date, and a school district's Census file prints none. | `2025-07-01` |
+| `population` | number | column yes, value may be empty | The resident population, in people, as printed. | `58366` |
+| `kind` | choice: `estimate`, `census` | yes | estimate = an estimate the Census Bureau (or the audit report reprinting it) gives for the year; census = the decennial census count itself. Where both exist for a year the site divides by the estimate. | `estimate` |
+| `vintage` | text | yes | Which release the figure comes from, so a later release can replace it: the Census vintage year, the SAIPE file tag, or the report and table that reprints it. | `Vintage 2025` |
+| `source_doc` | text | column yes, value may be empty | The document in the repository that prints the figure (as in books/), or blank when the figure comes from an outside page. A row has a source_doc and a source_page, or a source_url, never neither. | `County-ACFR-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of source_doc that prints the figure; blank when the row cites a source_url. | `140` |
+| `source_url` | text | column yes, value may be empty | The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository. | `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/ci...` |
+| `evidence` | text | yes | Where on that page or in that file the figure sits: the row and column label as printed. | `Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as...` |
 
 ### sign_corrections.csv
 

@@ -102,6 +102,9 @@ features:
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
   capital: auto                          # web/data/capital.json from books/2027-31-Adopted-Capital-Budget.yaml (scripts/build_capital.py): the /city/capital page
 
+debt_service:                            # the budget lines that pay debt (web/app.js owesPaymentsHTML, kinds/city.yaml text.owes_payments*)
+  codes: ["924000", "926000"]            # 924000 Debt Service - Interest and 926000 Debt Service - Principal, object codes: every fund's lines
+
 vocabulary:
   governing_body: City Council           # web/app.js figure words: "The budget City Council passed"
 

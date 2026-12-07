@@ -38,6 +38,17 @@ text:                            # sentences that differ by kind (inline Markdow
   owes_date_head: Year-end
   owes_total_head: Total borrowing
   owes_other: "At {date} the report lists another {amount} of long-term liabilities besides borrowing and bond premium (such as accrued leave, leases and workers' compensation). They are not borrowing, and this page never adds them to it."
+  owes_payments: "The {year} budget pays {amount} of principal and interest on this debt: {split}."   # web/app.js owesPaymentsHTML: the newest budget year's debt-payment lines (government.yaml debt_service); {split} names each fund's own share
+  owes_payments_one_fund: "The {year} budget pays {amount} of principal and interest on this debt, all from the {fund}."   # the same sentence where one fund carries every debt-payment line
+  per_resident_title: Per resident   # the Overview's per-resident panel and its contents-rail entry (web/app.js perResidentHTML); <= 34 characters; a kind without it has no panel
+  per_resident_note: "Each figure divided by the population the U.S. Census Bureau estimates for the City on July 1 of the latest year its estimates cover. No tax is divided by it: the site shows spending, income and borrowing per resident, not what a resident pays."
+  per_resident_spend_primary: "Spending from the {fund}"
+  per_resident_spend_all: "Spending, all funds"
+  per_resident_income_primary: "Income to the {fund}"
+  per_resident_borrowing: "Borrowing at the audit's year-end"
+  per_resident_population: "{year} Census estimate"   # the population's own label, beside its figure, linked to its source
+  per_resident_divide_budget: "{year} budget ÷ {population} population"   # shown in a row whose figure is a budget year and whose population is an earlier year's
+  per_resident_divide_year: "{year} ÷ {population} population"   # the same for a dated figure (the audit's year-end)
   audited_debt_title: "Long-term liabilities at {date}"   # the audit section's table (web/app.js auditedDebtNewest)
   audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints, with its balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group; amounts printed in parentheses are negative here."
 figure_labels:                   # web/app.js LABEL

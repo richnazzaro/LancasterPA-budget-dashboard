@@ -30,6 +30,14 @@ text:                            # sentences that differ by kind (inline Markdow
   years_note: Each year shows the District's budget for that school year.
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
+  per_resident_title: Per resident   # the Overview's per-resident panel and its contents-rail entry (web/app.js perResidentHTML); <= 34 characters; a kind without it has no panel
+  per_resident_note: "Each figure divided by the population the U.S. Census Bureau estimates for the district — everyone who lives in it, not the students it enrolls. No tax is divided by it: the site shows spending, income and debt per resident, not what a resident pays."
+  per_resident_spend_primary: "Spending from the {fund}"
+  per_resident_income_primary: "Income to the {fund}"
+  per_resident_borrowing: "Total indebtedness on 30 June"   # the form's own Schedule of Indebtedness, the figure the Fund Balance page shows
+  per_resident_population: "{year} Census school-district estimate"   # the population's own label, beside its figure, linked to its source
+  per_resident_divide_budget: "{year} budget ÷ {population} population"   # shown in a row whose figure is a budget year and whose population is an earlier year's
+  per_resident_divide_year: "{year} ÷ {population} population"   # the same for a dated figure (the form's 30 June)
   department_label: Area               # generic default; one area as a label: the list that switches between areas on an area's page, "Area not found"
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
   jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers

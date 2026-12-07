@@ -77,6 +77,7 @@ from pathlib import Path
 
 from build_dataset import Interner, parse_amount, read_csv, write_json
 from build_debt import build_audited_debt
+from build_population import build_population
 from changes import compare, change_notes
 import govconfig
 import income_rules
@@ -1021,6 +1022,8 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "change_notes": change_notes(docs.items, GOV),
         # The audit's note on long-term liabilities (mapping/audited_debt.csv; scripts/build_debt.py); null when none.
         "audited_debt": build_audited_debt(GOV, docs),
+        # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
+        "population": build_population(GOV, docs),
         "missing_bureaus": {},
         "reserve": reserve,
         "proposed": proposed,
