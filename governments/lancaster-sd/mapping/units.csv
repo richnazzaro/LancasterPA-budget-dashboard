@@ -20,8 +20,9 @@ Support Services,2900 Other Support Services,bureau,,,,,Form function 2900 (p16)
 Noninstructional Services,,department,,,,,"Form functions 3000-3999 (p16-17): student activities and community services."
 Noninstructional Services,3200 Student Activities,bureau,,,,,Form function 3200 (p16-17).
 Noninstructional Services,3300 Community Services,bureau,,,,,Form function 3300 (p17).
-Debt & Other Financing,,whole-department,,,,,"Form function 5100 (p17): debt service and other financing uses. One function, so no units under it; the row names the function in unit."
-Debt & Other Financing,5100 Debt Service / Other Expenditures and Financing Uses,whole-department,,,,,Form function 5100 (p17).
+Debt & Other Financing,,department,,,,,"Form's 5000 group (p17): debt service and other financing uses, and interfund transfers out."
+Debt & Other Financing,5100 Debt Service / Other Expenditures and Financing Uses,bureau,,,,,Form function 5100 (p17).
+Debt & Other Financing,5200 Interfund Transfers - Out,bureau,,,,5200-interfund-transfers-out,Form function 5200 (p17); printed by the 2024-25 form.
 Local revenue,,department,,,,,"Form's 6000 Revenue from Local Sources (p6): taxes, investment earnings and other local money."
 Local revenue,6000 Revenue from Local Sources,whole-department,,,,,Form's revenue group 6000 (p6).
 State revenue,,department,,,,,"Form's 7000 Revenue from State Sources (p6): basic and special education funding, pensions, transportation and the rest."
