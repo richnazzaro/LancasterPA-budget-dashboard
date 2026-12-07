@@ -87,7 +87,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const MINUS = '\u2212'; // one minus sign everywhere (not the hyphen)
   const money = (n) => (Math.round(n) < 0 ? `${MINUS}$` : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
-  const fmtPct = (p, signed = false) => `${p < 0 ? MINUS : signed && p > 0 ? '+' : ''}${Math.abs(p).toFixed(1)}%`;
+  // The sign follows the rounded figure, so a change under 0.05% prints 0.0%, never −0.0% or +0.0%.
+  const fmtPct = (p, signed = false) => { const r = Math.round(p * 10) / 10; return `${r < 0 ? MINUS : signed && r > 0 ? '+' : ''}${Math.abs(r).toFixed(1)}%`; };
   const short = (n) => {
     const a = Math.abs(n), sg = n < 0 ? MINUS : '';
     return a >= 1e9 ? `${sg}$${(a / 1e9).toFixed(1)}B` : a >= 1e6 ? `${sg}$${(a / 1e6).toFixed(0)}M` : a >= 1e3 ? `${sg}$${(a / 1e3).toFixed(0)}K` : `${sg}$${a}`;
@@ -1152,8 +1153,14 @@
     const b = rows.sort((a, z) => (dir === 'up' ? (z.to - z.from) - (a.to - a.from) : (a.to - a.from) - (z.to - z.from)))[0];
     const name = `<a href="${esc(deptHash(b.d, { k: 'expense' }))}">${esc(O.departments[b.d].name)}</a>`;
     const word = V('department', 'department').toLowerCase();
-    const tile = [dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`, deltaHTML(b.to - b.from, b.from, mny),
-      `${name} · ${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`];
+    const head = dir === 'up' ? `Largest ${word} increase` : `Largest ${word} cut`;
+    const span = `${esc(seriesLabel(c.from))} ${fig(b.f, { what: wcWhat('expense') })} → ${esc(seriesLabel(c.to))} ${fig(b.t, { what: wcWhat('expense') })}`;
+    // Under half a percent, the largest move is not news: printing "−$22K (−0.0%)" at display size read as a cut that
+    // did not happen (critique 2026-12-06). The tile says no area moved that much and names the one that moved most.
+    const small = b.from && Math.abs(b.to - b.from) / Math.abs(b.from) < 0.005;
+    const tile = small
+      ? [head, '<span class="flat">Under 0.5%</span>', `No ${word} ${dir === 'up' ? 'rose' : 'fell'} by more than 0.5%. The most: ${name}, ${mny(Math.abs(b.to - b.from))} · ${span}`]
+      : [head, deltaHTML(b.to - b.from, b.from, mny), `${name} · ${span}`];
     tile.dept = b.d; // the department named, so its owner note can follow the tile (tileNoteItems)
     return tile;
   }
@@ -3129,7 +3136,9 @@
     if (cats.length && !thin) {
       const vsLabel = S.c ? 'This year vs. comparison' : 'By category';
       const tabBtn = (id, label) => `<button type="button" role="tab" id="cmp-tab-${id}" aria-selected="${cmpTab === id}" aria-controls="cmp-pane-${id}" tabindex="${cmpTab === id ? 0 : -1}" data-pane-tab="${id}">${label}</button>`;
-      const stats = `<dl class="cmp-stats">${S.c ? `<div><dt>${esc(seriesLabel(S.c))}</dt><dd>${cmpLink}</dd></div>` : ''}<div><dt>${esc(seriesLabel(k))}</dt><dd>${totalLink}</dd></div>${S.c ? `<div><dt>Change</dt><dd>${chg(total, cmpTotal)}</dd></div>` : ''}</dl>`;
+      // With both sides in the header (each figure with its change, then the deck) the two totals and the change are
+      // already on screen, so the pane opens on the category bars (critique 2026-12-06: the total was printed four times).
+      const stats = both ? '' : `<dl class="cmp-stats">${S.c ? `<div><dt>${esc(seriesLabel(S.c))}</dt><dd>${cmpLink}</dd></div>` : ''}<div><dt>${esc(seriesLabel(k))}</dt><dd>${totalLink}</dd></div>${S.c ? `<div><dt>Change</dt><dd>${chg(total, cmpTotal)}</dd></div>` : ''}</dl>`;
       const table = `<details class="values"><summary>Show as a table</summary><div class="table-scroll"><table class="table tight">
         <thead><tr><th scope="col">Category</th>${S.c ? `<th scope="col" class="num">${esc(seriesLabel(S.c))}<span class="calc-tag calc-head">calculated</span></th>` : ''}<th scope="col" class="num">${esc(seriesLabel(k))}<span class="calc-tag calc-head">calculated</span></th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}</tr></thead>
         <tbody>${cats.map((g) => `<tr><td>${esc(g.label)}</td>${S.c ? `<td class="num">${src(money(g.cmpTotal), S.c, g.cd, g.cp)}</td>` : ''}<td class="num">${src(money(g.total), k, g.d, g.p)}</td>${S.c ? `<td class="num">${chg(g.total, g.cmpTotal)}</td>` : ''}</tr>`).join('')}</tbody></table></div></details>`;
@@ -4007,8 +4016,12 @@
         if (mv.into) parts.push(`${fmtN(mv.into)} moved in from other funds`);
         if (mv.out) parts.push(`${fmtN(mv.out)} moved out to other funds`);
         if (mv.between) parts.push(`${fmtN(mv.between)} moved between funds, no change to the total`);
-        // The count itself comes first; the link opens the Positions section of What changed at its explanation.
-        tiles.push([cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(real), `${lead}${parts.length ? `; ${parts.join('; ')}` : ''}. Budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule: ${calcLink(fmtN(T.t))} ${CALC_TAG}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`]);
+        // The count itself comes first; the link opens the Positions section of What changed at its explanation. Where the
+        // tile counts full-time positions and Staff counts every position, the note gives both, so the two counts on the
+        // page are seen to be one schedule (critique 2026-12-06: 445.65 here against 476.65 under Staff).
+        const pt = cls === 'FT' && ST ? P.totals[tk]?.PT : null;
+        const withPt = pt && pt.t ? `; with ${fmtN(pt.t)} part-time, ${fmtN(T.t + pt.t)}, the count under Staff` : '';
+        tiles.push([cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(real), `${lead}${parts.length ? `; ${parts.join('; ')}` : ''}. Budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule${withPt ? ', full-time' : ''}: ${calcLink(fmtN(T.t))} ${CALC_TAG}${withPt}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`]);
       }
     }
     const rc = parseKey(c.to).y === D.newest_year ? revisionCmp() : null; // the newest year's proposal and its revision
