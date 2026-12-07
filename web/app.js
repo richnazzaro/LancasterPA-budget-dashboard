@@ -2462,12 +2462,15 @@
 
 
   /* Income vs. Spending by Fund: one row per fund. A government with a single fund in the year gets nothing here —
-     its two rows (the fund and All funds) would be the same figures twice. */
-  const fundFlowPanelHTML = (k) => (new Set(rows(k).map((r) => r.fund)).size > 1
-    ? `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
-        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`
-    : '');
+     its two rows (the fund and All funds) would be the same figures twice. Where the books print each fund's own
+     total the panel is "Revenue and spending by fund" and the column is that printed revenue (see fundPrintedBasis). */
+  const fundFlowPanelHTML = (k) => {
+    if (new Set(rows(k).map((r) => r.fund)).size <= 1) return '';
+    const printed = fundPrintedBasis(k), head = printed ? 'Revenue' : 'Income';
+    return `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">${printed ? 'Revenue and spending by fund' : 'Income vs. Spending by Fund'}: ${esc(seriesLabel(k))}</h2>
+        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="${head} and spending by fund"></canvas></div>
+        <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`;
+  };
 
   function homeView() {
     if (isReserve()) return reserveView();
@@ -2600,21 +2603,42 @@
         scales: { x: { ticks: { color: th.tick }, grid: { display: false } }, y: { min: 0, max: 4, ticks: { color: th.tick, callback: (n) => n.toFixed(1) }, grid: { color: th.grid }, title: { display: true, text: 'Mills', color: th.tick } } } } }));
   }
 
+  /* Whether the books print every fund's own revenue total (budget.json `printed`: the primary fund's rollup, each
+     special fund's level "fund" Grand Total). Those totals include what a fund receives from the government's other
+     funds, so the fund table then shows the book's revenue as printed rather than the site's narrower income sum:
+     every fund reads as its own summary page prints it, the column foots, and the All funds difference is the draw on
+     the reserve. A year whose books print no per-fund total keeps the income basis. */
+  const fundPrintedBasis = (k) => {
+    const byFund = [...new Set(rows(k).filter((r) => isRevenue(r)).map((r) => r.fund))];
+    let fundTotal = false;
+    const every = byFund.every((fi) => {
+      const list = rows(k).filter((r) => r.fund === fi && isRevenue(r));
+      const x = list.length ? printedFor(list, k) : null;
+      if (x && x.level === 'fund') fundTotal = true;
+      return !!x;
+    });
+    return every && fundTotal && byFund.length > 1;
+  };
+
   function revExpAfter() {
     if (!$('re-chart') || !$('re-table')) return; // a single-fund government has no by-fund panel
     const k = key(S.y, S.m);
     const all = rows(k);
+    const gross = fundPrintedBasis(k);
     const data = [...new Set(all.map((r) => r.fund))].map((fi) => {
-      const fr = all.filter((r) => r.fund === fi), rl = fr.filter((r) => isIncome(r)), el = fr.filter((r) => !isRevenue(r));
-      return { raw: D.funds[fi], fund: fn(D.funds[fi]), rev: rl.length ? totalOf(rl, k) : null, exp: el.length ? totalOf(el, k) : null };
+      const fr = all.filter((r) => r.fund === fi), inc = fr.filter((r) => isIncome(r)), el = fr.filter((r) => !isRevenue(r));
+      const grossRows = fr.filter((r) => isRevenue(r));
+      const rev = gross && grossRows.length ? totalOf(grossRows, k) : (inc.length ? totalOf(inc, k) : null);
+      return { raw: D.funds[fi], fund: fn(D.funds[fi]), rev, exp: el.length ? totalOf(el, k) : null };
     }).sort((a, b) => (b.exp?.v || 0) - (a.exp?.v || 0));
     const vo = (t) => (t ? t.v : 0);
     const th = chartTheme();
+    const revHead = gross ? 'Revenue' : 'Income';
     if (window.Chart) {
       charts.push(new Chart($('re-chart'), {
         type: 'bar',
         data: { labels: data.map((d) => d.fund.replace(/ Fund$/, '')), datasets: [
-          { label: 'Income', data: data.map((d) => vo(d.rev)), backgroundColor: SEL, borderRadius: 0 },
+          { label: revHead, data: data.map((d) => vo(d.rev)), backgroundColor: SEL, borderRadius: 0 },
           { label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[1], borderRadius: 0 }] },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
@@ -2626,17 +2650,28 @@
     const notes = new Map();
     const cell = (d, t, kind) => (t ? fig(t, { notes, what: `${d.fund} ${kind}` }) : '—');
     const dcell = (n) => { const r = Math.round(n); return `<span class="${r > 0 ? 'up' : r < 0 ? 'down neg' : 'flat'}">${money(n)}</span>`; };
-    const allRev = all.filter((r) => isIncome(r, true)), allExp = all.filter((r) => !isRevenue(r));
+    // The footer adds the column it stands under: on the printed basis, every line the funds receive (transfers between
+    // them included); on the income basis, only income, which leaves out charges between the government's own funds.
+    const allRev = gross ? all.filter((r) => isRevenue(r)) : all.filter((r) => isIncome(r, true)), allExp = all.filter((r) => !isRevenue(r));
     const tRev = totalOf(allRev, k), tExp = totalOf(allExp, k);
-    // Pie beside the fund table: each fund's share of the spending (or income, on the Income tab) of all the funds listed.
+    // Pie beside the fund table: each fund's share of the spending (or revenue, on the Income tab) of all the funds listed.
     const pieItems = data.map((d) => ({ label: d.fund, v: vo(S.k === 'revenue' ? d.rev : d.exp), href: homeHash({ f: d.raw }) }));
-    const fundPie = sidePieHTML('pie-fund', `Share of ${seriesLabel(k)} ${S.k === 'revenue' ? 'income' : 'spending'} by fund`, pieItems);
+    const fundPie = sidePieHTML('pie-fund', `Share of ${seriesLabel(k)} ${S.k === 'revenue' ? (gross ? 'revenue' : 'income') : 'spending'} by fund`, pieItems);
     if (fundPie) $('re-wrap').insertAdjacentHTML('beforeend', fundPie);
-    $('re-table').innerHTML = `<thead><tr><th scope="col">Fund</th><th scope="col" class="num">Income</th><th scope="col" class="num">Spending</th><th scope="col" class="num">Income minus spending</th></tr></thead>
-      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, 'income')}</td><td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(vo(d.rev) - vo(d.exp))}</td></tr>`).join('')}</tbody>
+    $('re-table').innerHTML = `<thead><tr><th scope="col">Fund</th><th scope="col" class="num">${revHead}</th><th scope="col" class="num">Spending</th><th scope="col" class="num">${revHead} minus spending</th></tr></thead>
+      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td><td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(vo(d.rev) - vo(d.exp))}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td><td class="num">${fig(tExp)}</td><td class="num">${dcell(tRev.v - tExp.v)}</td></tr></tfoot>`;
+    const tr = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'transfer' && r.v);
     const chg = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'charge' && r.v);
-    const reNote = chg.length ? `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services; the All funds total leaves out that ${fig(totalOf(chg, k), { text: mny(sum(chg)) })}, because the paying fund's income already counts it. <a href="${termHref('term-income')}">What counts as income</a></p>` : '';
+    let reNote = '';
+    if (gross && tr.length) {
+      const byFund = new Map();
+      tr.forEach((r) => byFund.set(r.fund, (byFund.get(r.fund) || 0) + r.v));
+      const [bf, bv] = [...byFund].sort((a, b) => b[1] - a[1])[0];
+      reNote = `<p class="panel-note" style="margin-top:12px">Each fund is shown as its own summary page prints it. A fund's revenue includes money moved to it from ${ownFunds()} other funds — ${fig(totalOf(tr, k), { text: mny(sum(tr)) })} across these funds, ${money(bv)} of it for ${esc(fn(D.funds[bf]))} — which is a transfer, not income, and is left out of the income figures above. The All funds row adds the funds up, so such a transfer is counted once as the paying fund's spending and once as the receiving fund's revenue; its difference is what the budget takes out of the ${esc(reserveFund())}. <a href="${termHref('term-income')}">What counts as income</a></p>`;
+    } else if (chg.length) {
+      reNote = `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services; the All funds total leaves out that ${fig(totalOf(chg, k), { text: mny(sum(chg)) })}, because the paying fund's income already counts it. <a href="${termHref('term-income')}">What counts as income</a></p>`;
+    }
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
     if (fundPie) drawSidePie('pie-fund', pieItems);
   }

@@ -704,12 +704,24 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
         if key not in budget["series"]:
             continue
         stem = doc[:-4]
+        fund_rows = {}
         for r in read(PROCESSED / f"validation_{stem}.csv"):
-            if r["column"] != f"budget_{fy}" or not r["printed"].strip():
+            if not r["printed"].strip():
+                continue
+            # A special fund's summary page prints that fund's own Grand Total (the primary fund's is the rollup).
+            fm = re.fullmatch(r"(.+) (revenue|expense)", r["label"]) if r["check"] == "blocks add up to the fund's summary" else None
+            fcol = re.fullmatch(r"(\d{4})", r["column"])
+            if fm and fcol and int(fcol.group(1)) == fy and fm.group(1) != PRIMARY:
+                page, prev = int(r["source_page"]), fund_rows.get(r["label"])
+                fund_rows[r["label"]] = (min(page, prev[0]) if prev else page, amt(r["printed"]))
+                continue
+            if r["column"] != f"budget_{fy}":
                 continue
             if r["check"] in ("department total", "grand total vs departments") or \
                     (r["check"] == "by-account report" and acct_re.fullmatch(r["label"])):
                 want[(doc, int(r["source_page"]), r["label"], key)] = amt(r["printed"])
+        for label, (page, value) in fund_rows.items():
+            want[(doc, page, label, key)] = value
     got = {}
     for p in budget["printed"]:
         if p.get("level") == "proposed":
@@ -727,6 +739,8 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
 
     def member(p, r):
         side = "revenue" if r["side"] == "revenue" else "expense"
+        if p.get("level") == "fund":  # a fund's summary Grand Total covers every line of that fund
+            return side == p.get("kind") and r["fund"] == p.get("fund")
         if side != p.get("kind") or r["section"] != p.get("group"):
             return False
         if "department" in p:
