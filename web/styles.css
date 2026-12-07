@@ -466,6 +466,14 @@ html { scroll-padding-top: var(--pin-h, 0px); scrollbar-gutter: stable; }
 .explain { position: absolute; top: 100%; left: 0; right: 0; max-height: min(60vh, calc(100vh - var(--pin-h, 0px) - 16px)); overflow: auto; overscroll-behavior: contain; padding: 4px 0 8px; background: var(--bg); border-top: 1px solid var(--fg); border-bottom: 3px double var(--fg); color: var(--fg); font-size: 14px; line-height: 20px; }
 .explain[hidden] { display: none; }
 .explain-h { margin: 14px 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--fg); }
+/* Prose stops at 70 characters a line (owner, 2026-12-07, restoring the cap dropped on 2026-11-20): notes, ledes,
+   hints, definitions and the lists of facts, in the main column and the About notes. Tables, charts, figures, the deck
+   and the layout rows (a label with its amount at the right edge) keep their own widths. Any element's own max-width
+   still wins over this: 62ch for the short lede, 74ch for the deck sentence. */
+main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .define p, .tie-note, .res-annot,
+  .res-note-text, .terms-dl, .wc-facts, .wc-facts-line, .wc-benefits, .wc-policy, .wc-policies, .wc-policy ul, .wc-traj,
+  .wc-shifts, li.wc-shift, li:not([class])):not(.mv-all, .tx-sum-head) {
+  max-width: 70ch; }
 .explain-intro { margin: 0 0 10px; max-width: 72ch; color: var(--muted); }
 .explain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 32px; margin: 0; }
 .explain-item { padding: 8px 0 10px 12px; border-top: 1px solid var(--border); border-left: 3px solid transparent; }
@@ -1374,10 +1382,10 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   margin-top: 15px; text-wrap: pretty; }
 /* The Overview's own orientation (reader review): one line above the heading saying what the page is, a line under the
    fund's name tying it to the all-funds total, and the next date in the budget calendar under the two totals. */
-.mv-intro { margin: 0 0 14px; max-width: 120ch; font: 400 14px/20px var(--font); color: var(--muted); text-wrap: pretty; }
-.mv-fundnote { margin: -4px 0 0; max-width: 90ch; font: 400 15px/22px var(--font); color: var(--muted); text-wrap: pretty; }
+.mv-intro { margin: 0 0 14px; max-width: 70ch; font: 400 14px/20px var(--font); color: var(--muted); text-wrap: pretty; }
+.mv-fundnote { margin: -4px 0 0; max-width: 70ch; font: 400 15px/22px var(--font); color: var(--muted); text-wrap: pretty; }
 .mv-fundnote a.src, .mv-next a.src { white-space: normal; }
-.mv-next { margin: 16px 0 0; max-width: 100ch; font: 500 15px/22px var(--font); text-wrap: pretty; }
+.mv-next { margin: 16px 0 0; max-width: 70ch; font: 500 15px/22px var(--font); text-wrap: pretty; }
 .mv-next .cites { white-space: nowrap; }
 .mv-next-k { margin-right: 2px; font: 700 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .mv-next-more { white-space: nowrap; }
