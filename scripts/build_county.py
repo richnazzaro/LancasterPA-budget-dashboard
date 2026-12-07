@@ -413,15 +413,30 @@ ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding i
 
 def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set) -> list:
     """Every total each book prints, for the columns shown: department totals (level "section"), General Fund /
-    Other Funds grand totals ("rollup"), and the by-account report's account rows ("account") and account-group
-    totals ("account_group"). The printed figure is the displayed total for that grouping and year."""
+    Other Funds grand totals ("rollup"), each special fund's own revenue and expense Grand Total from its summary
+    page (level "fund"), and the by-account report's account rows ("account") and account-group totals
+    ("account_group"). The printed figure is the displayed total for that grouping and year."""
     out = []
     for book in live:
         path = processed / f"validation_{book['stem']}.csv"
         if not path.exists():
             continue
-        items = {}
+        items, funds = {}, {}
         for r in read_csv(path):
+            # A special fund's summary page prints that fund's own revenue and expense Grand Total (the amount its
+            # department blocks add up to). The primary fund's totals are the rollups above, so it has no entry here.
+            fm = re.fullmatch(r"(.+) (revenue|expense)", r["label"]) if r["check"] == "blocks add up to the fund's summary" else None
+            fcol = re.fullmatch(r"(\d{4})", r["column"])
+            amt = parse_amount(r["printed"])
+            if fm and fcol and amt is not None and fm.group(1) != PRIMARY:
+                key = f"{int(fcol.group(1))}|{MEASURE}"
+                if fig_book.get(int(fcol.group(1))) is book and key in shown:
+                    item = funds.setdefault(r["label"], {
+                        "level": "fund", "label": r["label"], "page": int(r["source_page"]), "doc": docs(book["doc"]),
+                        "values": {}, "passed": True, "fund": fm.group(1), "kind": fm.group(2)})
+                    item["page"] = min(item["page"], int(r["source_page"]))  # the fund's summary page, not a repeat
+                    item["values"][key] = amt
+                    item["passed"] &= r["passed"] == "True"
             level = {"department total": "section", "grand total vs departments": "rollup"}.get(r["check"])
             am = ACCOUNT_RE.fullmatch(r["label"]) if r["check"] == "by-account report" else None
             if am:
@@ -455,12 +470,15 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
                 elif lm.group(1) == PRIMARY:
                     item["fund"] = PRIMARY
         out.extend(items.values())
+        out.extend(funds.values())
     return out
 
 
 def members(item: dict, r: dict) -> bool:
     """Whether a budget_long row is one of the lines a printed total adds up."""
     side = "revenue" if r["side"] == "revenue" else "expense"
+    if item.get("level") == "fund":  # a fund's summary Grand Total covers every line of that fund, both sections
+        return side == item["kind"] and r["fund"] == item["fund"]
     if side != item.get("kind") or r["section"] != item.get("group"):
         return False
     if "department" in item:
@@ -564,6 +582,50 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
             "levels": ["fund_total", "transfer", "revenue_source", "function"],
             "sign": "as printed: transfers out and deficits are negative",
             "funds": funds, "sources": sources, "figures": figures, "book": book}
+
+
+def build_audited(processed: Path, docs) -> dict | None:
+    """The audit report's own figures (budget.json `audited`): every fund whose ACFR prints a budget-to-actual
+    statement, with the original budget, the final budget, the year's actual and the printed variance, plus the
+    General Fund balance from the audited statements. The same block the City builds in scripts/build_audited.py;
+    the County's statements print functions rather than bureaus, so no line carries org codes."""
+    configs = GOV.books_by("audited_report", "fiscal_year")
+    years = [y for y in sorted(configs) if (processed / f"actuals_acfr_{y}.csv").exists()]
+    labels = (GOV.get("display") or {}).get("audited")
+    if not years or not labels:
+        return None
+    amt = lambda t: int(t) if (t or "").strip() else None
+    sources, lines, funds = [], [], {}
+    for y in years:
+        cfg = configs[y]
+        doc = docs(cfg["source_doc"])
+        schedules = [s for s in cfg.get("schedules") or [] if s.get("fund")]
+        sources.append({"year": y, "doc": doc, "file": cfg["source_doc"], "path": source_path(cfg["source_doc"]),
+                        "url": cfg.get("url"), "title": cfg.get("title")})
+        for s in schedules:  # the newest book's names win
+            funds[s["fund"]] = {"fund": s["fund"], "acfr_fund": s.get("acfr_fund") or s["fund"],
+                                "book_funds": s.get("book_funds") or [s["fund"]], "p": s.get("page")}
+        for r in read_csv(processed / f"actuals_acfr_{y}.csv"):
+            if r["fund"] not in funds or not any(s["fund"] == r["fund"] for s in schedules):
+                continue
+            lines.append({"year": y, "fund": r["fund"], "section": r["section"], "row_type": r["row_type"],
+                          "heading": r["heading"], "line": r["line"], "o": amt(r["original"]), "f": amt(r["final"]),
+                          "a": amt(r["actual"]), "var": amt(r["variance"]), "doc": doc, "p": int(r["source_page"])})
+    if not lines:
+        return None
+    balance = []
+    bpath = processed / "gaap_fund_balance_acfr.csv"
+    if bpath.exists():
+        for r in read_csv(bpath):
+            if r["group"] != PRIMARY:
+                continue
+            balance.append({"year": int(r["fiscal_year"]), "line": r["line"], "v": amt(r["amount"]),
+                            "doc": docs(r["source_doc"]), "p": int(r["source_page"]),
+                            "total": r["line"].strip().lower().startswith("total general fund")})
+    return {"fund": PRIMARY, "basis": "budgetary", "years": years,
+            "labels": {"schedule_label": labels["schedule_label"], "balance_label": labels["balance_label"]},
+            "note": list(labels["note"]), "sources": sources, "funds": list(funds.values()),
+            "lines": lines, "balance": balance}
 
 
 def build_gaap_fund_balance(processed: Path) -> dict | None:
@@ -939,6 +1001,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         **({"redirects": redirects} if redirects else {}),
         "actuals": actuals,
         "actuals_note": ACTUALS_NOTE if actuals else [],
+        **({"audited": build_audited(processed, docs)} if GOV["features"].get("audited") != "off" else {}),
     }
     changes = {
         "year": newest,
