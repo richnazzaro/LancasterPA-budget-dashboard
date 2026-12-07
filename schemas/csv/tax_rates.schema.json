@@ -105,6 +105,24 @@
       "examples": [
         "County millage table, 2026: \"331-339 Lancaster City 3.201 12.640000 25.4776 41.3186\""
       ]
+    },
+    "levied": {
+      "type": "string",
+      "x-type": "number",
+      "description": "real_estate only, optional: the total this rate raises on that year's assessed roll as the source prints it, so a revenue-neutral reset can be checked.",
+      "pattern": "^$|^\\d+$",
+      "examples": [
+        "34358123"
+      ]
+    },
+    "prior_levied": {
+      "type": "string",
+      "x-type": "number",
+      "description": "real_estate only, optional: the total the year before's rate raised, printed in the same table as `levied`.",
+      "pattern": "^$|^\\d+$",
+      "examples": [
+        "34357815"
+      ]
     }
   }
 }
