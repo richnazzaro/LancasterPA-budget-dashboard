@@ -4425,7 +4425,7 @@
       ? fm === 'projected' ? Object.keys(D.series).filter((k) => kindOf(k) === 'actual' && parseKey(k).y < ty).sort((a, b) => parseKey(b).y - parseKey(a).y)[0]
       : fm === 'actual' ? [key(ty - 1, 'projected')].find((k) => D.series[k]) : null
       : Object.keys(CH.comparisons).filter((x) => x.startsWith(`${c.to}~`) && x !== c.id && crossYear(CH.comparisons[x])).map((x) => x.split('~')[1]).find((k) => kindOf(k) === (fm === 'projected' ? 'actual' : 'projected'));
-    const sw = altK && altK !== c.to && altK !== c.from ? ` <a class="wc-switch" href="${esc(changesHash({ c: altK }))}">Compare with ${esc(seriesLabel(altK))} instead</a>` : '';
+    const sw = altK && altK !== c.to && altK !== c.from ? ` <a class="wc-switch" href="${esc(currentHash()({ c: altK }))}">Compare with ${esc(seriesLabel(altK))} instead</a>` : '';
     return `<p class="wc-badge"><span class="wc-badge-tag">Comparing ${tw} with ${fw}</span>${sw}</p>`;
   }
 
