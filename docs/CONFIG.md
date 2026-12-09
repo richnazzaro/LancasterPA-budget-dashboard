@@ -27,6 +27,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [debt.csv](#debtcsv)
   - [mapping/departments.csv](#mappingdepartmentscsv)
   - [content/elected_offices.csv](#contentelected_officescsv)
+  - [fund_net_position.csv](#fund_net_positioncsv)
   - [funds.csv](#fundscsv)
   - [income_rules.csv](#income_rulescsv)
   - [income_sources.csv](#income_sourcescsv)
@@ -639,6 +640,26 @@ Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments
 | `source_page` | page number | yes | The page. | `10` |
 | `also_in` | text | column yes, value may be empty | Other places: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-ACFR-2025.pdf#17;County-2026-Budget-Presentation.pdf#3` |
 | `note` | text | yes | The evidence, for people. | `Report p.10: "three county commissioners are elected every four yea...` |
+
+### fund_net_position.csv
+
+The net position an audited statement prints for each enterprise (utility) fund at a year-end, kept by hand: one row per printed line per printed column, so the checker re-adds the lines to the printed total and the fund columns to the printed Total column rather than trusting the figures. The fund table's note quotes it for a fund that takes its gap out of its own balance.
+
+Schema: `schemas/csv/fund_net_position.schema.json`. Today's file(s): `governments/lancaster-city/mapping/fund_net_position.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `as_of` | text | column yes, value may be empty | The date the statement's balances are at, YYYY-MM-DD (the end of the audit's fiscal year). | `2024-12-31` |
+| `column` | text | yes | The statement's column heading as printed. The column headed Total is the statement's own total of the fund columns, which the checker re-adds. | `Water Fund` |
+| `funds` | text | column yes, value may be empty | The site's fund name(s) the column covers, as in mapping/funds.csv, separated by ';' where the statement combines several funds in one column. Blank on the Total column. | `Solid Waste & Recycling Fund;Stormwater Management Fund` |
+| `also_includes` | text | column yes, value may be empty | Any fund the column also combines that the site does not show, worded to sit in a sentence (with its article) and named as the statement names it, so the page can say the figure is not only the site's funds; blank when the column is exactly the funds listed. | `the City of Lancaster Office of Promotion (LOOP)` |
+| `line` | text | column yes, value may be empty | A key for one printed line of the Net Position section, lower case, the same key in every column and year. | `unrestricted` |
+| `kind` | choice: `line`, `total` | yes | line = one part of net position the statement prints; total = the statement's printed Total Net Position, which the checker re-adds. | `line` |
+| `name` | text | yes | The line's name as printed. | `Unrestricted` |
+| `amount` | number | column yes, value may be empty | The printed amount, in dollars, with the printed sign (a figure printed in parentheses is negative, a dash is 0). | `-5456153` |
+| `source_doc` | text | yes | The audited report's file name, as in sources/. | `COL-Financial-Statements-2024.pdf` |
+| `source_page` | number | column yes, value may be empty | The page of the report's PDF that prints the line. | `32` |
+| `evidence` | text | yes | The printed statement, section, line and column the row comes from, and for a combined column where the report says what it combines. | `Balance Sheet, Proprietary Funds, Dec 31 2024: Net Position, Unrest...` |
 
 ### funds.csv
 

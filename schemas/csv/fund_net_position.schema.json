@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/fund_net_position.schema.json",
+  "title": "fund_net_position.csv",
+  "description": "The net position an audited statement prints for each enterprise (utility) fund at a year-end, kept by hand: one row per printed line per printed column, so the checker re-adds the lines to the printed total and the fund columns to the printed Total column rather than trusting the figures. The fund table's note quotes it for a fund that takes its gap out of its own balance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "column", "funds", "also_includes", "line", "kind", "name", "amount", "source_doc", "source_page", "evidence"],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the statement's balances are at, YYYY-MM-DD (the end of the audit's fiscal year).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2024-12-31"]
+    },
+    "column": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The statement's column heading as printed. The column headed Total is the statement's own total of the fund columns, which the checker re-adds.",
+      "minLength": 1,
+      "examples": ["Water Fund"]
+    },
+    "funds": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The site's fund name(s) the column covers, as in mapping/funds.csv, separated by ';' where the statement combines several funds in one column. Blank on the Total column.",
+      "examples": ["Solid Waste & Recycling Fund;Stormwater Management Fund"]
+    },
+    "also_includes": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Any fund the column also combines that the site does not show, worded to sit in a sentence (with its article) and named as the statement names it, so the page can say the figure is not only the site's funds; blank when the column is exactly the funds listed.",
+      "examples": ["the City of Lancaster Office of Promotion (LOOP)"]
+    },
+    "line": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A key for one printed line of the Net Position section, lower case, the same key in every column and year.",
+      "pattern": "^[a-z0-9_]+$",
+      "examples": ["unrestricted"]
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "line = one part of net position the statement prints; total = the statement's printed Total Net Position, which the checker re-adds.",
+      "enum": ["line", "total"],
+      "examples": ["line"]
+    },
+    "name": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The line's name as printed.",
+      "minLength": 1,
+      "examples": ["Unrestricted"]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed amount, in dollars, with the printed sign (a figure printed in parentheses is negative, a dash is 0).",
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "examples": ["-5456153"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The audited report's file name, as in sources/.",
+      "minLength": 1,
+      "examples": ["COL-Financial-Statements-2024.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The page of the report's PDF that prints the line.",
+      "pattern": "^\\d+$",
+      "examples": ["32"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The printed statement, section, line and column the row comes from, and for a combined column where the report says what it combines.",
+      "minLength": 1,
+      "examples": ["Balance Sheet, Proprietary Funds, Dec 31 2024: Net Position, Unrestricted, Water Fund column"]
+    }
+  }
+}

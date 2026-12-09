@@ -42,6 +42,7 @@ GOVERNMENT_CSV = {
     "mapping/tax_rates.csv": "tax_rates",
     "mapping/debt.csv": "debt",
     "mapping/audited_debt.csv": "audited_debt",
+    "mapping/fund_net_position.csv": "fund_net_position",
     "mapping/population.csv": "population",
     "mapping/pensions.csv": "pensions",
     "mapping/capital_financing.csv": "capital_financing",
