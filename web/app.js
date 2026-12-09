@@ -277,8 +277,9 @@
   /* Income is money coming in: taxes, fees, grants, interest. The books also list as revenue money drawn from savings
      ("draw"), money moved in from the government's own funds ("transfer") and money borrowed ("borrowing": bond and note
      proceeds, leases, extended-term financing); none is income anywhere on the site. Charges to its own funds for services
-     ("charge": indirect costs, Treasury and IT allocations) are income of the fund that receives them, labelled, but not
-     of All funds, where the paying fund's income already counts that money.
+     ("charge": indirect costs, Treasury and IT allocations) are income of the fund that receives them, labelled, and are
+     left out of All funds income, where the paying fund's revenue already covers that money. They stay in the fund table's
+     All funds row, which adds that column up: the same money is in the paying funds' spending, so the two cancel there.
      budget.json `not_income`, from data/income_rules.csv. Spending is every expense line, as printed. */
   const nonIncome = (ai) => (D.not_income && D.not_income[ai]) || '';
   const incomeAcct = (ai, allFunds = false) => { const c = nonIncome(ai); return c !== 'draw' && c !== 'transfer' && c !== 'borrowing' && !(allFunds && c === 'charge'); };
@@ -2994,8 +2995,9 @@
     const cell = (d, t, kind) => (t ? fig(t, { notes, what: `${d.fund} ${kind}` }) : '—');
     const dcell = (n) => { const r = Math.round(n); return `<span class="${r > 0 ? 'up' : r < 0 ? 'down neg' : 'flat'}">${money(n)}</span>`; };
     // The footer adds the column it stands under: on the printed basis, every line the funds receive (transfers between
-    // them included); on the income basis, only income, which leaves out charges between the government's own funds.
-    const allRev = gross ? all.filter((r) => isRevenue(r)) : all.filter((r) => isIncome(r, true)), allExp = all.filter((r) => !isRevenue(r));
+    // them included); on the income basis, each fund's income as the rows above count it, charges between funds kept — the
+    // paying funds' spending carries the same money, so it cancels and the footer's difference is what the funds draw.
+    const allRev = gross ? all.filter((r) => isRevenue(r)) : all.filter((r) => isIncome(r)), allExp = all.filter((r) => !isRevenue(r));
     const tRev = totalOf(allRev, k), tExp = totalOf(allExp, k);
     // Pie beside the fund table: each fund's share of the spending (or revenue, on the Income tab) of all the funds listed.
     const pieItems = data.map((d) => ({ label: d.fund, v: vo(S.k === 'revenue' ? d.rev : d.exp), href: homeHash({ f: d.raw }) }));
@@ -3013,7 +3015,7 @@
       const [bf, bv] = [...byFund].sort((a, b) => b[1] - a[1])[0];
       reNote = `<p class="panel-note" style="margin-top:12px">Each fund is shown as its own summary page prints it. A fund's revenue includes money moved to it from ${ownFunds()} other funds — ${fig(totalOf(tr, k), { text: mny(sum(tr)) })} across these funds, ${money(bv)} of it for ${esc(fn(D.funds[bf]))} — which is a transfer, not income, and is left out of the income figures above. The All funds row adds the funds up, so such a transfer is counted once as the paying fund's spending and once as the receiving fund's revenue; its difference is what the budget takes out of the ${esc(reserveFund())}. <a href="${termHref('term-income')}">What counts as income</a></p>`;
     } else if (chg.length) {
-      reNote = `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services; the All funds total leaves out that ${fig(totalOf(chg, k), { text: mny(sum(chg)) })}, because the paying fund's income already counts it. <a href="${termHref('term-income')}">What counts as income</a></p>`;
+      reNote = `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services — ${fig(totalOf(chg, k), { text: mny(sum(chg)) })} in all. That money is also in the paying funds' spending, so it cancels: the All funds row adds the funds up, and its difference is what the funds take from their own balances.${S.f ? '' : ' The income figure at the top of the page leaves those charges out.'} <a href="${termHref('term-income')}">What counts as income</a></p>`;
     }
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
     if (fundPie) drawSidePie('pie-fund', pieItems);
