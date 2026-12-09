@@ -1918,13 +1918,15 @@
       || (!S.f || isPrim(S.f) ? list.find((s) => s.fund === A.fund) : null);
   }
 
+  // The long-term liabilities table sits inside What the City owes wherever that panel is on the page (the merged Overview).
+  const debtHere = () => (mergedHome() && owesData() ? '' : auditedDebt(null));
   function auditedHTML() {
     const A = auA(), sch = auSched();
     if (!A || !sch) return '';
     const lab = auLab(), yrs = A.years.slice().sort((a, b) => a - b);
     if (!A.years.includes(S.y)) {
       const links = yrs.map((y) => `<a href="${esc(homeHash({ y, m: 'actual' }))}">${esc(yl(y))}</a>`);
-      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p>${auditedDebt(null)}</section>`;
+      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p>${debtHere()}</section>`;
     }
     const y = S.y, rowsY = A.lines.filter((r) => r.year === y && (!r.fund || r.fund === sch.fund));
     const isOut = (r) => r.section === 'transfer_out' || (r.section === 'transfer' && /\bout\b/i.test(r.line));
@@ -1980,7 +1982,7 @@
       <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
       ${spendHTML}
       ${overHTML}
-      ${incomeHTML}${auditedDebt(null)}</section>`;
+      ${incomeHTML}${debtHere()}</section>`;
   }
 
   /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
@@ -2543,7 +2545,8 @@
     const other = totals.length ? { v: sum(totals) - sum(all.filter((r) => r.class === 'borrowing')) - sum(prem), ...place(totals) } : null;
     return { funds, pts, last, other };
   }
-  function owesHTML() {
+  // withDebt: the audit's Long-term liabilities table closes this panel, where the audit panel (auditedHTML) would have printed it.
+  function owesHTML(withDebt = false) {
     const O = owesData();
     owesPts = O;
     if (!O) return '';
@@ -2561,7 +2564,7 @@
       <p class="panel-note">${SENT('owes_note')}</p>${totalLine}
       <div class="ye-charts">${charts}</div>
       ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}</section>`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}${withDebt && auA() && auSched() ? auditedDebt(null) : ''}</section>`;
   }
   function drawOwes() {
     if (!window.Chart || !owesPts) return;
@@ -2923,7 +2926,7 @@
       ${departmentsPanelHTML(k)}
       ${homeStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
+      ${yearEndHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}

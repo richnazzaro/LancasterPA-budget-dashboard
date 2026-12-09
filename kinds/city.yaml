@@ -64,7 +64,7 @@ text:                            # sentences that differ by kind (inline Markdow
   per_resident_population: "{year} Census estimate"   # the population's own label, beside its figure, linked to its source
   per_resident_divide_budget: "{year} budget ÷ {population} population"   # shown in a row whose figure is a budget year and whose population is an earlier year's
   per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
-  audited_debt_title: "Long-term liabilities at {date}"   # the audit section's table (web/app.js auditedDebtNewest)
+  audited_debt_title: "Long-term liabilities at {date}"   # the table that closes What the City owes / What the County owes, or the audit section's where there is no such panel (web/app.js auditedDebtNewest)
   audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints, with its balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group; amounts printed in parentheses are negative here."
 figure_labels:                   # web/app.js LABEL
   actual: Actual
