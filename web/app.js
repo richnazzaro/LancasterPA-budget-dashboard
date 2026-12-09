@@ -2909,21 +2909,21 @@
       const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
       if (D.granularity && D.granularity[k] === 'department') {
         return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-        <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}
+        <div class="home-flow">${filtersHTML()}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
-        ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
+        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${departmentsPanelHTML(k)}
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
       return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-      <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
+      <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${yearEndHTML()}${owesHTML()}${pensionsHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}${perResidentHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}
+      ${yearEndHTML()}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
