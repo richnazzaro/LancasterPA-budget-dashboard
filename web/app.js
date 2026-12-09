@@ -2969,11 +2969,30 @@
     const k = key(S.y, S.m);
     const all = rows(k);
     const gross = fundPrintedBasis(k);
+    /* What pays a fund's gap, for the cell that shows it. On the income basis a fund's difference is money its budget
+       counts and its income does not: a draw the book prints as a revenue line, a transfer the book prints, borrowing,
+       or — where the book prints no line at all — the fund's own balance, read off the difference itself. On the printed
+       basis the difference is the book's own revenue minus spending, and the note names the reserve for it. */
+    const excSum = (fi, cls) => {
+      const l = all.filter((r) => r.fund === fi && isRevenue(r) && nonIncome(r.ai) === cls && r.v);
+      return l.length ? sum(l) : 0;
+    };
+    const paidFrom = (fi, gap) => {
+      if (gross || gap >= 0) return '';
+      const draw = excSum(fi, 'draw'), tr = excSum(fi, 'transfer'), br = excSum(fi, 'borrowing');
+      const parts = [];
+      if (draw) parts.push(fi === D.funds.indexOf(primFund()) ? `the ${reserveFund()}` : 'its own balance');
+      if (tr) parts.push('a transfer from another fund');
+      if (br) parts.push('borrowing');
+      if (!parts.length) return 'its own balance';
+      return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+    };
     const data = [...new Set(all.map((r) => r.fund))].map((fi) => {
       const fr = all.filter((r) => r.fund === fi), inc = fr.filter((r) => isIncome(r)), el = fr.filter((r) => !isRevenue(r));
       const grossRows = fr.filter((r) => isRevenue(r));
       const rev = gross && grossRows.length ? totalOf(grossRows, k) : (inc.length ? totalOf(inc, k) : null);
-      return { raw: D.funds[fi], fund: fn(D.funds[fi]), rev, exp: el.length ? totalOf(el, k) : null };
+      const exp = el.length ? totalOf(el, k) : null;
+      return { raw: D.funds[fi], fund: fn(D.funds[fi]), rev, exp, paid: paidFrom(fi, (rev ? rev.v : 0) - (exp ? exp.v : 0)) };
     }).sort((a, b) => (b.exp?.v || 0) - (a.exp?.v || 0));
     const vo = (t) => (t ? t.v : 0);
     const th = chartTheme();
@@ -2993,19 +3012,39 @@
     }
     const notes = new Map();
     const cell = (d, t, kind) => (t ? fig(t, { notes, what: `${d.fund} ${kind}` }) : '—');
-    const dcell = (n) => { const r = Math.round(n); return `<span class="${r > 0 ? 'up' : r < 0 ? 'down neg' : 'flat'}">${money(n)}</span>`; };
+    const dcell = (n, sub) => { const r = Math.round(n); return `<span class="${r > 0 ? 'up' : r < 0 ? 'down neg' : 'flat'}">${money(n)}</span>${sub ? `<span class="sub">${sub}</span>` : ''}`; };
     // The footer adds the column it stands under: on the printed basis, every line the funds receive (transfers between
     // them included); on the income basis, each fund's income as the rows above count it, charges between funds kept — the
     // paying funds' spending carries the same money, so it cancels and the footer's difference is what the funds draw.
     const allRev = gross ? all.filter((r) => isRevenue(r)) : all.filter((r) => isIncome(r)), allExp = all.filter((r) => !isRevenue(r));
     const tRev = totalOf(allRev, k), tExp = totalOf(allExp, k);
+    /* The All funds gap, split the way the rows above split it: what the primary fund draws from the reserve, what moves
+       between the funds as a transfer, borrowing, and the rest — which no page prints and comes out of each fund's own
+       balance. Each part is the site's own sum of lines the funds print, so each carries the calculated link. */
+    const gapAll = tRev.v - tExp.v;
+    const pfi = D.funds.indexOf(primFund());
+    const sumCls = (cls, fi) => all
+      .filter((r) => isRevenue(r) && nonIncome(r.ai) === cls && r.v && (fi == null || r.fund === fi))
+      .reduce((t, r) => t + r.v, 0);
+    const gapParts = (() => {
+      if (gross || gapAll >= 0) return [];
+      const res = sumCls('draw', pfi), trV = sumCls('transfer'), brV = sumCls('borrowing');
+      const rest = Math.abs(gapAll) - res - trV - brV;
+      const out = [];
+      if (res > 0.5) out.push({ v: res, of: `from the ${reserveFund()}` });
+      if (trV > 0.5) out.push({ v: trV, of: 'of transfers' });
+      if (brV > 0.5) out.push({ v: brV, of: 'of borrowing' });
+      if (rest > 0.5) out.push({ v: rest, of: "from the funds' own balances" });
+      return out;
+    })();
+    const paidAll = gapParts.map((p) => `${calcLink(mny(p.v))} ${esc(p.of)}`).join('<br>');
     // Pie beside the fund table: each fund's share of the spending (or revenue, on the Income tab) of all the funds listed.
     const pieItems = data.map((d) => ({ label: d.fund, v: vo(S.k === 'revenue' ? d.rev : d.exp), href: homeHash({ f: d.raw }) }));
     const fundPie = sidePieHTML('pie-fund', `Share of ${seriesLabel(k)} ${S.k === 'revenue' ? (gross ? 'revenue' : 'income') : 'spending'} by fund`, pieItems);
     if (fundPie) $('re-wrap').insertAdjacentHTML('beforeend', fundPie);
     $('re-table').innerHTML = `<thead><tr><th scope="col">Fund</th><th scope="col" class="num">${revHead}</th><th scope="col" class="num">Spending</th><th scope="col" class="num">${revHead} minus spending</th></tr></thead>
-      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td><td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(vo(d.rev) - vo(d.exp))}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td><td class="num">${fig(tExp)}</td><td class="num">${dcell(tRev.v - tExp.v)}</td></tr></tfoot>`;
+      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td><td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(vo(d.rev) - vo(d.exp), esc(d.paid))}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td><td class="num">${fig(tExp)}</td><td class="num">${dcell(gapAll, paidAll)}</td></tr></tfoot>`;
     const tr = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'transfer' && r.v);
     const chg = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'charge' && r.v);
     let reNote = '';
@@ -3014,8 +3053,26 @@
       tr.forEach((r) => byFund.set(r.fund, (byFund.get(r.fund) || 0) + r.v));
       const [bf, bv] = [...byFund].sort((a, b) => b[1] - a[1])[0];
       reNote = `<p class="panel-note" style="margin-top:12px">Each fund is shown as its own summary page prints it. A fund's revenue includes money moved to it from ${ownFunds()} other funds — ${fig(totalOf(tr, k), { text: mny(sum(tr)) })} across these funds, ${money(bv)} of it for ${esc(fn(D.funds[bf]))} — which is a transfer, not income, and is left out of the income figures above. The All funds row adds the funds up, so such a transfer is counted once as the paying fund's spending and once as the receiving fund's revenue; its difference is what the budget takes out of the ${esc(reserveFund())}. <a href="${termHref('term-income')}">What counts as income</a></p>`;
-    } else if (chg.length) {
-      reNote = `<p class="panel-note" style="margin-top:12px">Each fund's income includes what it charges ${ownFunds()} other funds for services — ${fig(totalOf(chg, k), { text: mny(sum(chg)) })} in all. That money is also in the paying funds' spending, so it cancels: the All funds row adds the funds up, and its difference is what the funds take from their own balances.${S.f ? '' : ' The income figure at the top of the page leaves those charges out.'} <a href="${termHref('term-income')}">What counts as income</a></p>`;
+    } else {
+      const base = chg.length
+        ? `Each fund's income includes what it charges ${ownFunds()} other funds for services — ${fig(totalOf(chg, k), { text: mny(sum(chg)) })} in all. That money is also in the paying funds' spending, so it cancels: the All funds row adds the funds up, and its difference is what the funds take from their own balances.${S.f ? '' : ' The income figure at the top of the page leaves those charges out.'}`
+        : 'The All funds row adds the funds up, and its difference is what the funds take from their own balances.';
+      /* Where each gap's money comes from: a draw and a transfer are lines the book prints; a fund's own balance is not. */
+      const dr = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'draw' && r.v);
+      const pay = [];
+      if (dr.length) {
+        const same = dr.every((r) => r.p === dr[0].p);
+        const dv = same ? src(money(sum(dr)), k, D.series[k].doc, dr[0].p) : calcLink(money(sum(dr)));
+        pay.push(`The ${pfName()} pays its gap out of the ${esc(reserveFund())} — the book prints that draw as a revenue line, ${esc(D.accounts[dr[0].ai][1])}, ${dv}${same && dr.length > 1 ? ` across ${dr.length} lines on that page` : ''}.`);
+      }
+      if (data.some((d) => /own balance/.test(d.paid || ''))) {
+        pay.push('A fund whose budget prints no such line takes the difference out of its own balance; the audited statements of net position report those balances, and this site does not carry them yet.');
+      }
+      if (gapParts.length) {
+        const list = gapParts.map((p) => `${mny(p.v)} ${p.of}`);
+        pay.push(`Across the funds that is ${list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0]}.`);
+      }
+      reNote = `<p class="panel-note" style="margin-top:12px">${base}${pay.length ? ' ' + pay.join(' ') : ''} <a href="${termHref('term-income')}">What counts as income</a></p>`;
     }
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
     if (fundPie) drawSidePie('pie-fund', pieItems);

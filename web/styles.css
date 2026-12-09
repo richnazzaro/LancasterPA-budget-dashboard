@@ -279,6 +279,7 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .table tbody tr:hover { background: var(--hover); }
 .table tfoot td { font-weight: 600; border-bottom: 0; }
 .table .sub { display: block; font-size: 13px; color: var(--muted); }
+.table .num .sub { white-space: normal; max-width: 36ch; margin-left: auto; } /* a note under an amount breaks at its own <br> and still wraps inside a cap, so it cannot squeeze the amount columns */
 .table .code { color: var(--muted); font-size: 13px; white-space: nowrap; }
 /* Changes: arrows and signs carry the direction; color stays neutral, since more or less spending is not good or bad by itself. */
 .up, .down { color: var(--fg); font-weight: 600; }
@@ -335,6 +336,7 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
   .table.tight { font-size: 11px; }
   .table.tight th, .table.tight td { padding: 8px 4px; }
   .table .num { white-space: normal; }
+  .table .num .sub { display: none; } /* a source line under the amount has no room in a 70px column; the panel note names both sources instead */
   #sec-audited td.num { white-space: nowrap; }  /* an amount never splits mid-number; the table scrolls instead */
   .table td.num span.src, .table td.num a.src { white-space: nowrap; }
   .filters { gap: 12px; }
