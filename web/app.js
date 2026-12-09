@@ -1919,13 +1919,15 @@
       || (!S.f || isPrim(S.f) ? list.find((s) => s.fund === A.fund) : null);
   }
 
+  // The long-term liabilities table sits inside What the City owes wherever that panel is on the page (the merged Overview).
+  const debtHere = () => (mergedHome() && owesData() ? '' : auditedDebt(null));
   function auditedHTML() {
     const A = auA(), sch = auSched();
     if (!A || !sch) return '';
     const lab = auLab(), yrs = A.years.slice().sort((a, b) => a - b);
     if (!A.years.includes(S.y)) {
       const links = yrs.map((y) => `<a href="${esc(homeHash({ y, m: 'actual' }))}">${esc(yl(y))}</a>`);
-      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p>${auditedDebt(null)}</section>`;
+      return `<section class="panel" id="sec-audited"><p class="panel-note">${esc(lab)} figures exist for ${auJoin(links)}.</p>${debtHere()}</section>`;
     }
     const y = S.y, rowsY = A.lines.filter((r) => r.year === y && (!r.fund || r.fund === sch.fund));
     const isOut = (r) => r.section === 'transfer_out' || (r.section === 'transfer' && /\bout\b/i.test(r.line));
@@ -1981,7 +1983,7 @@
       <details class="values"><summary>About these figures</summary><ul>${(A.note || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>
       ${spendHTML}
       ${overHTML}
-      ${incomeHTML}${auditedDebt(null)}</section>`;
+      ${incomeHTML}${debtHere()}</section>`;
   }
 
   /* On a bureau's page: what the audit report prints for that unit, every year it covers, newest first. The book's
@@ -2544,7 +2546,8 @@
     const other = totals.length ? { v: sum(totals) - sum(all.filter((r) => r.class === 'borrowing')) - sum(prem), ...place(totals) } : null;
     return { funds, pts, last, other };
   }
-  function owesHTML() {
+  // withDebt: the audit's Long-term liabilities table closes this panel, where the audit panel (auditedHTML) would have printed it.
+  function owesHTML(withDebt = false) {
     const O = owesData();
     owesPts = O;
     if (!O) return '';
@@ -2562,7 +2565,7 @@
       <p class="panel-note">${SENT('owes_note')}</p>${totalLine}
       <div class="ye-charts">${charts}</div>
       ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}</section>`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}${withDebt && auA() && auSched() ? auditedDebt(null) : ''}</section>`;
   }
   function drawOwes() {
     if (!window.Chart || !owesPts) return;
@@ -2910,32 +2913,32 @@
       const incCmp = S.c && series(S.c) ? totalOf(scoped(S.c, { kind: 'revenue' }), S.c) : null;
       if (D.granularity && D.granularity[k] === 'department') {
         return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-        <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${perResidentHTML()}
+        <div class="home-flow">${filtersHTML()}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
-        ${thinFlowHTML(k)}${departmentsPanelHTML(k)}
-        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}</div>`;
+        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${departmentsPanelHTML(k)}
+        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
       return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
-      <div class="home-flow">${filtersHTML()}${mergedCostsHTML(k)}${perResidentHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
+      <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${yearEndHTML()}${owesHTML()}${pensionsHTML()}
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}
+      ${yearEndHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
         ${deck || `${heroDelta(k, total, cmp)}${S.k === 'revenue' ? '' : drawNote(k)}`}${countyGapNote(k, !!deck)}${hl}${tl}</header>
-      <div class="home-flow">${filtersHTML()}${perResidentHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
+      <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${homeStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}${perResidentHTML()}</div>`;
   }
 
 
@@ -3613,18 +3616,18 @@
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], ['sec-compare', 'Over time']].filter(Boolean)
-      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], staff && ['sec-staff', 'Staff'], ['sec-lines', 'Line items'], audit && ['sec-audited', 'Audit report']].filter(Boolean);
     html += jumpNav(nav);
-    html += audit;
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     // What changed before Income and spending, the order the Overview uses (verdict, then what moved, then the shape).
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${staff}`;
-    html += thin
+    const categories = thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
-    html += thin
+    const lines = thin
       ? notRevealed('sec-lines', 'Line Items')
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
+    // Page order: what changed, the flow, Compare, the bureaus, the breakdown, Staff, the line items, and the audit report last.
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${categories}${staff}${lines}${audit}`;
     html += '</div>';
     return { html, cats };
   }
@@ -4163,7 +4166,9 @@
     if (!from) return null;
     const id = `${to}~${from}`;
     if (CH.comparisons[id]) return { id, ...CH.comparisons[id] };
-    return { id, ...buildComparison(to, from), ...pairPositions(to, from) };
+    const c = { id, ...buildComparison(to, from), ...pairPositions(to, from) };
+    c.summary = cmpSummary(c);
+    return c;
   }
 
   /* Positions for a pair changes.json doesn't hold: positions.json (scripts/changes.py build_positions) has the same
@@ -4180,7 +4185,7 @@
       ENTCACHE[ent].POS = p;
       if (ENT !== ent) return;
       POS = p;
-      if (route.name !== 'changes' || !$('view').querySelector('section[aria-busy="true"]')) return; // only a page waiting for it
+      if (!$('view').querySelector(route.name === 'changes' ? 'section[aria-busy="true"]' : route.name === 'dept' || route.name === 'bureau' ? 'section[data-pos-wait]' : 'none')) return; // only a page waiting for it
       const want = parseHash().q.get('s'), missing = want && !$(want);
       onRoute(false);
       if (missing && $(want)) { $(want).scrollIntoView(); $(want).focus({ preventScroll: true }); } // e.g. "How this is counted" opened from a link
@@ -4300,6 +4305,77 @@
     const c = { to, from, same_kind: pt.m === pf.m || pt.y === pf.y, lines, scopes };
     cmpCache.set(id, c);
     return c;
+  }
+
+  /* cmpSummary(c): scripts/changes.py summaries() in the browser, for a comparison built here (changes.json's own carry
+     `summary`). Same shape: summary[scope].d|u[<index>] = { net, drivers | cat_drivers, opp, cat_opp, pos, shifts } with
+     line indexes into c.lines, scopes "all" plus each fund (bureaus only under "all"). The positions part reads c.positions,
+     which arrives after positions.json loads, so the result is cached per comparison and per whether positions are in. */
+  const SUM_SHARE = 0.15, SUM_COVER = 0.5; // changes.py DRIVER_SHARE, DRIVER_COVER
+  const sumCache = new Map();
+  function cmpSummary(c) {
+    const ck = `${ENT}:${c.id}${c.positions ? ':p' : ''}`;
+    if (sumCache.has(ck)) return sumCache.get(ck);
+    const P = c.positions, revCat = D.categories.indexOf('Revenue'), gf = D.funds[0] || '';
+    const infos = c.lines.map((ln) => { const a = D.accounts[ln[0]]; return { f: a[2], u: O.codes[a[0].split('-')[0]], cat: a[5] }; });
+    const delta = (i) => (c.lines[i][4] || 0) - (c.lines[i][1] || 0);
+    const sumD = (l) => l.reduce((t, i) => t + delta(i), 0);
+    const topOf = (l) => l.reduce((b, i) => (Math.abs(delta(i)) > Math.abs(delta(b)) ? i : b), l[0]);
+    const catRow = (cat, dv, l) => { const ln = c.lines[topOf(l)]; return ln[5] != null ? [cat, clean2(dv), ln[5], ln[6]] : [cat, clean2(dv), ln[2], ln[3]]; };
+    const crossY = parseKey(c.from).y !== parseKey(c.to).y;
+    const out = {};
+    for (const scope of ['all', ...Object.keys(c.scopes).filter((x) => x !== 'all')]) {
+      const fi = scope === 'all' ? null : D.funds.indexOf(scope);
+      const groups = O.departments.map((_, g) => ['d', g]);
+      if (scope === 'all') O.units.forEach((_, g) => groups.push(['u', g]));
+      const block = { d: {}, u: {} };
+      for (const [kind, g] of groups) {
+        const inGroup = (u) => u != null && (kind === 'd' ? O.units[u].dept === g : u === g);
+        const inFund = (f) => fi == null || f === fi;
+        const idx = infos.map((x, i) => i).filter((i) => infos[i].cat !== revCat && inFund(infos[i].f) && inGroup(infos[i].u));
+        const net = clean2(sumD(idx)), r = { net };
+        if (net) {
+          const sign = net > 0 ? 1 : -1;
+          const ranked = idx.filter((i) => delta(i) * sign > 0).sort((x, y) => -delta(x) * sign - -delta(y) * sign);
+          r.drivers = ranked.slice(0, 3).filter((i, n) => n === 0 || Math.abs(delta(i)) >= SUM_SHARE * Math.abs(net));
+          r.opp = idx.filter((i) => delta(i) * sign < 0).sort((x, y) => delta(x) * sign - delta(y) * sign).slice(0, 2);
+          if (sumD(r.drivers) * sign < SUM_COVER * Math.abs(net)) {
+            const byCat = new Map();
+            for (const i of idx) { const k = infos[i].cat; if (!byCat.has(k)) byCat.set(k, []); byCat.get(k).push(i); }
+            const cs = [...byCat].map(([k, l]) => [k, sumD(l), l]);
+            r.cat_drivers = [...cs].sort((x, y) => -x[1] * sign - -y[1] * sign).slice(0, 3)
+              .filter((x, n) => x[1] * sign > 0 && (n === 0 || Math.abs(x[1]) >= SUM_SHARE * Math.abs(net))).map(([k, dv, l]) => catRow(k, dv, l));
+            r.cat_opp = [...cs].sort((x, y) => x[1] * sign - y[1] * sign).filter((x) => x[1] * sign < 0).slice(0, 2).map(([k, dv, l]) => catRow(k, dv, l));
+            delete r.drivers;
+          }
+        }
+        if (P) {
+          const rows = P.rows.filter((x) => (fi == null || x[0] === fi) && inGroup(x[1]));
+          if (rows.length) {
+            const tot = (i, cls = null) => clean2(rows.filter((x) => cls == null || x[2] === cls).reduce((t, x) => t + x[i], 0));
+            const pos = { f: tot(3), t: tot(4), af: tot(5), at: tot(6), by_cls: {} };
+            for (const cls of P.classes) if (rows.some((x) => x[2] === cls)) pos.by_cls[cls] = [tot(3, cls), tot(4, cls)];
+            let mi = 0, mo = 0, miss = 0;
+            for (const a of P.artifacts) {
+              if (a.kind === 'moved') {
+                const n = Object.values(a.n).reduce((t, x) => t + x, 0);
+                const destIn = inGroup(a.unit) && (fi == null || D.funds[fi] === a.fund), srcIn = inGroup(a.from_unit) && (fi == null || D.funds[fi] === a.from_fund);
+                if (destIn && !srcIn) mi += n; else if (srcIn && !destIn) mo += n;
+              } else if (a.kind === 'missing_schedule' && inGroup(a.unit) && (fi == null || D.funds[fi] === a.fund)) miss += a.side === 'from' ? a.n_other : -a.n_other;
+            }
+            r.pos = { ...pos, moved_in: clean2(mi), moved_out: clean2(mo), missing: clean2(miss) };
+          }
+        }
+        if (crossY && CH.shifts) {
+          const sh = CH.shifts.map((x, j) => j).filter((j) => { const x = CH.shifts[j]; return (x.from_fund === gf || x.to_fund === gf) && (fi == null || [x.from_fund, x.to_fund].includes(D.funds[fi])) && (inGroup(x.from.unit) || (x.to && inGroup(x.to.unit))); });
+          if (sh.length) r.shifts = sh;
+        }
+        if (Object.keys(r).length > 1 || net) block[kind][String(g)] = r;
+      }
+      out[scope] = block;
+    }
+    sumCache.set(ck, out);
+    return out;
   }
   const revisionCmp = () => (CH ? CH.comparisons[`${D.newest_year}|revised~${D.newest_year}|proposed`] || null : null);
   const kindOf = (k) => parseKey(k).m;
@@ -4447,7 +4523,7 @@
       ? fm === 'projected' ? Object.keys(D.series).filter((k) => kindOf(k) === 'actual' && parseKey(k).y < ty).sort((a, b) => parseKey(b).y - parseKey(a).y)[0]
       : fm === 'actual' ? [key(ty - 1, 'projected')].find((k) => D.series[k]) : null
       : Object.keys(CH.comparisons).filter((x) => x.startsWith(`${c.to}~`) && x !== c.id && crossYear(CH.comparisons[x])).map((x) => x.split('~')[1]).find((k) => kindOf(k) === (fm === 'projected' ? 'actual' : 'projected'));
-    const sw = altK && altK !== c.to && altK !== c.from ? ` <a class="wc-switch" href="${esc(changesHash({ c: altK }))}">Compare with ${esc(seriesLabel(altK))} instead</a>` : '';
+    const sw = altK && altK !== c.to && altK !== c.from ? ` <a class="wc-switch" href="${esc(currentHash()({ c: altK }))}">Compare with ${esc(seriesLabel(altK))} instead</a>` : '';
     return `<p class="wc-badge"><span class="wc-badge-tag">Comparing ${tw} with ${fw}</span>${sw}</p>`;
   }
 
@@ -4862,7 +4938,7 @@
     }
     if (s.shifts?.length) {
       const gf = DEFAULT_FUND || D.funds[0];
-      const sh = s.shifts.map((j) => CH.shifts[j]);
+      const sh = s.shifts.map((j) => CH.shifts[j]).filter((x) => c.from in x.from.values && c.to in x.from.values); // a built pair has no figures for them
       const into = sh.filter((x) => x.to_fund === gf), out = sh.filter((x) => x.from_fund === gf);
       // The amount where it is now (in the newer budget); where the new fund shows no separate lines for it, the amount it had before.
       const amt = (x, side) => {
@@ -4874,7 +4950,7 @@
       const t = [];
       if (into.length) t.push(`<strong>Moved into the ${esc(gf)}:</strong> ${listWords(byFund(into, 'from_fund', 'to', 'from'))}`);
       if (out.length) t.push(`<strong>Moved out of the ${esc(gf)}:</strong> ${listWords(byFund(out, 'to_fund', 'from', 'to'))}`);
-      items.push(`${t.join('. ')}.`);
+      if (t.length) items.push(`${t.join('. ')}.`);
     }
     return (items.length || extra.length) ? `<ul class="wc-sum">${items.map((x) => `<li>${x}</li>`).join('')}${extra.join('')}</ul>` : '';
   }
@@ -4949,16 +5025,19 @@
   /* Compact "What changed" on a department or bureau page: headline, bureaus, positions, largest lines, shifts.
      A bureau page (ui given) covers all of the bureau's funds, like the rest of that page. */
   function deptChangesHTML(di, ui = null) {
-    const link = (txt) => `<a class="btn btn-outline wc-more" href="${esc(changesHash({ y: D.newest_year }))}">${txt}</a>`;
-    if (!CH || S.y !== D.newest_year) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${yl(D.newest_year)} →`)}</p>`;
+    // Any-pair governments build the comparison for the year in view; the rest only hold the newest year's.
+    const anyPair = has('changes_any_pair'), yr = anyPair ? S.y : D.newest_year;
+    const link = (txt) => `<a class="btn btn-outline wc-more" href="${esc(changesHash(anyPair ? { y: S.y, m: S.m, c: S.c } : { y: D.newest_year }))}">${txt}</a>`;
+    if (!CH || (!anyPair && S.y !== D.newest_year)) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${yl(D.newest_year)} →`)}</p>`;
     const c = changeCmp();
     if (!c) return '';
+    if (c.posLoading) loadPositions(); // a pair changes.json doesn't hold: fetch positions.json, then this page is drawn again
     const unitPage = ui != null, fund = unitPage ? '' : S.f;
     const sc = c.scopes[unitPage ? 'all' : scopeName()], b = sc?.[S.k];
-    const has = unitPage ? b?.by_unit.find((r) => r[0] === ui) : b?.by_dept.find((r) => r[0] === di);
+    const hasRow = unitPage ? b?.by_unit.find((r) => r[0] === ui) : b?.by_dept.find((r) => r[0] === di);
     // The same lines (and so the same total) as the page's own header.
     const inScope = (r) => (unitPage ? r.unit === ui : r.od === di);
-    const dr = has && [null, wcTotal(c.from, S.k, fund, inScope), wcTotal(c.to, S.k, fund, inScope)];
+    const dr = hasRow && [null, wcTotal(c.from, S.k, fund, inScope), wcTotal(c.to, S.k, fund, inScope)];
     if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${V('self_reference', 'this government')} →`)}</p>`;
     const name = unitPage ? unitLabel(ui) : O.departments[di].name, word = S.k === 'revenue' ? 'takes in' : 'spends';
     const d = vOf(dr[2]) - vOf(dr[1]), p = vOf(dr[1]) ? Math.abs(d / vOf(dr[1])) * 100 : null;
@@ -4970,7 +5049,7 @@
     const pos = S.k === 'expense' ? positionsHTML(c, { dept: di, unit: ui, compact: true, fund }) : '';
     const nt = deptNoteItems(di, ui);
     const summary = S.k === 'expense' ? deptSummaryHTML(c, di, ui, fund, nt) : changeSummaryHTML(nt);
-    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${yl(D.newest_year)}</h2>
+    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"${c.posLoading ? ' data-pos-wait="1"' : ''}><h2 class="panel-title" id="wc-d">What changed in ${yl(yr)}</h2>
       <p class="wc-lede-sm">${lede}</p>${badgeHTML(c)}${summary}
       ${units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by ${V('unit').toLowerCase()}</summary>${divBars(units, c, 'wc-du', { title: V('unit') })}</details>` : ''}
       ${pos ? `<details class="values wc-lines-d"><summary>Positions</summary>${pos}</details>` : ''}
