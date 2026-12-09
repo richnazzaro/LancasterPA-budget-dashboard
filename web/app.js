@@ -4068,7 +4068,9 @@
     if (!from) return null;
     const id = `${to}~${from}`;
     if (CH.comparisons[id]) return { id, ...CH.comparisons[id] };
-    return { id, ...buildComparison(to, from), ...pairPositions(to, from) };
+    const c = { id, ...buildComparison(to, from), ...pairPositions(to, from) };
+    c.summary = cmpSummary(c);
+    return c;
   }
 
   /* Positions for a pair changes.json doesn't hold: positions.json (scripts/changes.py build_positions) has the same
@@ -4205,6 +4207,77 @@
     const c = { to, from, same_kind: pt.m === pf.m || pt.y === pf.y, lines, scopes };
     cmpCache.set(id, c);
     return c;
+  }
+
+  /* cmpSummary(c): scripts/changes.py summaries() in the browser, for a comparison built here (changes.json's own carry
+     `summary`). Same shape: summary[scope].d|u[<index>] = { net, drivers | cat_drivers, opp, cat_opp, pos, shifts } with
+     line indexes into c.lines, scopes "all" plus each fund (bureaus only under "all"). The positions part reads c.positions,
+     which arrives after positions.json loads, so the result is cached per comparison and per whether positions are in. */
+  const SUM_SHARE = 0.15, SUM_COVER = 0.5; // changes.py DRIVER_SHARE, DRIVER_COVER
+  const sumCache = new Map();
+  function cmpSummary(c) {
+    const ck = `${ENT}:${c.id}${c.positions ? ':p' : ''}`;
+    if (sumCache.has(ck)) return sumCache.get(ck);
+    const P = c.positions, revCat = D.categories.indexOf('Revenue'), gf = D.funds[0] || '';
+    const infos = c.lines.map((ln) => { const a = D.accounts[ln[0]]; return { f: a[2], u: O.codes[a[0].split('-')[0]], cat: a[5] }; });
+    const delta = (i) => (c.lines[i][4] || 0) - (c.lines[i][1] || 0);
+    const sumD = (l) => l.reduce((t, i) => t + delta(i), 0);
+    const topOf = (l) => l.reduce((b, i) => (Math.abs(delta(i)) > Math.abs(delta(b)) ? i : b), l[0]);
+    const catRow = (cat, dv, l) => { const ln = c.lines[topOf(l)]; return ln[5] != null ? [cat, clean2(dv), ln[5], ln[6]] : [cat, clean2(dv), ln[2], ln[3]]; };
+    const crossY = parseKey(c.from).y !== parseKey(c.to).y;
+    const out = {};
+    for (const scope of ['all', ...Object.keys(c.scopes).filter((x) => x !== 'all')]) {
+      const fi = scope === 'all' ? null : D.funds.indexOf(scope);
+      const groups = O.departments.map((_, g) => ['d', g]);
+      if (scope === 'all') O.units.forEach((_, g) => groups.push(['u', g]));
+      const block = { d: {}, u: {} };
+      for (const [kind, g] of groups) {
+        const inGroup = (u) => u != null && (kind === 'd' ? O.units[u].dept === g : u === g);
+        const inFund = (f) => fi == null || f === fi;
+        const idx = infos.map((x, i) => i).filter((i) => infos[i].cat !== revCat && inFund(infos[i].f) && inGroup(infos[i].u));
+        const net = clean2(sumD(idx)), r = { net };
+        if (net) {
+          const sign = net > 0 ? 1 : -1;
+          const ranked = idx.filter((i) => delta(i) * sign > 0).sort((x, y) => -delta(x) * sign - -delta(y) * sign);
+          r.drivers = ranked.slice(0, 3).filter((i, n) => n === 0 || Math.abs(delta(i)) >= SUM_SHARE * Math.abs(net));
+          r.opp = idx.filter((i) => delta(i) * sign < 0).sort((x, y) => delta(x) * sign - delta(y) * sign).slice(0, 2);
+          if (sumD(r.drivers) * sign < SUM_COVER * Math.abs(net)) {
+            const byCat = new Map();
+            for (const i of idx) { const k = infos[i].cat; if (!byCat.has(k)) byCat.set(k, []); byCat.get(k).push(i); }
+            const cs = [...byCat].map(([k, l]) => [k, sumD(l), l]);
+            r.cat_drivers = [...cs].sort((x, y) => -x[1] * sign - -y[1] * sign).slice(0, 3)
+              .filter((x, n) => x[1] * sign > 0 && (n === 0 || Math.abs(x[1]) >= SUM_SHARE * Math.abs(net))).map(([k, dv, l]) => catRow(k, dv, l));
+            r.cat_opp = [...cs].sort((x, y) => x[1] * sign - y[1] * sign).filter((x) => x[1] * sign < 0).slice(0, 2).map(([k, dv, l]) => catRow(k, dv, l));
+            delete r.drivers;
+          }
+        }
+        if (P) {
+          const rows = P.rows.filter((x) => (fi == null || x[0] === fi) && inGroup(x[1]));
+          if (rows.length) {
+            const tot = (i, cls = null) => clean2(rows.filter((x) => cls == null || x[2] === cls).reduce((t, x) => t + x[i], 0));
+            const pos = { f: tot(3), t: tot(4), af: tot(5), at: tot(6), by_cls: {} };
+            for (const cls of P.classes) if (rows.some((x) => x[2] === cls)) pos.by_cls[cls] = [tot(3, cls), tot(4, cls)];
+            let mi = 0, mo = 0, miss = 0;
+            for (const a of P.artifacts) {
+              if (a.kind === 'moved') {
+                const n = Object.values(a.n).reduce((t, x) => t + x, 0);
+                const destIn = inGroup(a.unit) && (fi == null || D.funds[fi] === a.fund), srcIn = inGroup(a.from_unit) && (fi == null || D.funds[fi] === a.from_fund);
+                if (destIn && !srcIn) mi += n; else if (srcIn && !destIn) mo += n;
+              } else if (a.kind === 'missing_schedule' && inGroup(a.unit) && (fi == null || D.funds[fi] === a.fund)) miss += a.side === 'from' ? a.n_other : -a.n_other;
+            }
+            r.pos = { ...pos, moved_in: clean2(mi), moved_out: clean2(mo), missing: clean2(miss) };
+          }
+        }
+        if (crossY && CH.shifts) {
+          const sh = CH.shifts.map((x, j) => j).filter((j) => { const x = CH.shifts[j]; return (x.from_fund === gf || x.to_fund === gf) && (fi == null || [x.from_fund, x.to_fund].includes(D.funds[fi])) && (inGroup(x.from.unit) || (x.to && inGroup(x.to.unit))); });
+          if (sh.length) r.shifts = sh;
+        }
+        if (Object.keys(r).length > 1 || net) block[kind][String(g)] = r;
+      }
+      out[scope] = block;
+    }
+    sumCache.set(ck, out);
+    return out;
   }
   const revisionCmp = () => (CH ? CH.comparisons[`${D.newest_year}|revised~${D.newest_year}|proposed`] || null : null);
   const kindOf = (k) => parseKey(k).m;
@@ -4767,7 +4840,7 @@
     }
     if (s.shifts?.length) {
       const gf = DEFAULT_FUND || D.funds[0];
-      const sh = s.shifts.map((j) => CH.shifts[j]);
+      const sh = s.shifts.map((j) => CH.shifts[j]).filter((x) => c.from in x.from.values && c.to in x.from.values); // a built pair has no figures for them
       const into = sh.filter((x) => x.to_fund === gf), out = sh.filter((x) => x.from_fund === gf);
       // The amount where it is now (in the newer budget); where the new fund shows no separate lines for it, the amount it had before.
       const amt = (x, side) => {
@@ -4779,7 +4852,7 @@
       const t = [];
       if (into.length) t.push(`<strong>Moved into the ${esc(gf)}:</strong> ${listWords(byFund(into, 'from_fund', 'to', 'from'))}`);
       if (out.length) t.push(`<strong>Moved out of the ${esc(gf)}:</strong> ${listWords(byFund(out, 'to_fund', 'from', 'to'))}`);
-      items.push(`${t.join('. ')}.`);
+      if (t.length) items.push(`${t.join('. ')}.`);
     }
     return (items.length || extra.length) ? `<ul class="wc-sum">${items.map((x) => `<li>${x}</li>`).join('')}${extra.join('')}</ul>` : '';
   }
