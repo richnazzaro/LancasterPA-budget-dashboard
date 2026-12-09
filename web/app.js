@@ -3519,12 +3519,11 @@
     const hasFlow = !!(both && both.items && both.items.length);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], ['sec-compare', 'Over time']].filter(Boolean)
-      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
+      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], audit && ['sec-audited', 'Audit report'], hasBureaus && ['sec-bureaus', V('unit_plural')], staff && ['sec-staff', 'Staff'], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], ['sec-lines', 'Line items']].filter(Boolean);
     html += jumpNav(nav);
-    html += audit;
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     // What changed before Income and spending, the order the Overview uses (verdict, then what moved, then the shape).
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${staff}`;
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${audit}${bureauList}${staff}`;
     html += thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
       : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
@@ -4086,7 +4085,7 @@
       ENTCACHE[ent].POS = p;
       if (ENT !== ent) return;
       POS = p;
-      if (route.name !== 'changes' || !$('view').querySelector('section[aria-busy="true"]')) return; // only a page waiting for it
+      if (!$('view').querySelector(route.name === 'changes' ? 'section[aria-busy="true"]' : route.name === 'dept' || route.name === 'bureau' ? 'section[data-pos-wait]' : 'none')) return; // only a page waiting for it
       const want = parseHash().q.get('s'), missing = want && !$(want);
       onRoute(false);
       if (missing && $(want)) { $(want).scrollIntoView(); $(want).focus({ preventScroll: true }); } // e.g. "How this is counted" opened from a link
@@ -4855,16 +4854,19 @@
   /* Compact "What changed" on a department or bureau page: headline, bureaus, positions, largest lines, shifts.
      A bureau page (ui given) covers all of the bureau's funds, like the rest of that page. */
   function deptChangesHTML(di, ui = null) {
-    const link = (txt) => `<a class="btn btn-outline wc-more" href="${esc(changesHash({ y: D.newest_year }))}">${txt}</a>`;
-    if (!CH || S.y !== D.newest_year) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${yl(D.newest_year)} →`)}</p>`;
+    // Any-pair governments build the comparison for the year in view; the rest only hold the newest year's.
+    const anyPair = has('changes_any_pair'), yr = anyPair ? S.y : D.newest_year;
+    const link = (txt) => `<a class="btn btn-outline wc-more" href="${esc(changesHash(anyPair ? { y: S.y, m: S.m, c: S.c } : { y: D.newest_year }))}">${txt}</a>`;
+    if (!CH || (!anyPair && S.y !== D.newest_year)) return `<p class="wc-deptlink sec-changes-link">${link(`What changed in ${yl(D.newest_year)} →`)}</p>`;
     const c = changeCmp();
     if (!c) return '';
+    if (c.posLoading) loadPositions(); // a pair changes.json doesn't hold: fetch positions.json, then this page is drawn again
     const unitPage = ui != null, fund = unitPage ? '' : S.f;
     const sc = c.scopes[unitPage ? 'all' : scopeName()], b = sc?.[S.k];
-    const has = unitPage ? b?.by_unit.find((r) => r[0] === ui) : b?.by_dept.find((r) => r[0] === di);
+    const hasRow = unitPage ? b?.by_unit.find((r) => r[0] === ui) : b?.by_dept.find((r) => r[0] === di);
     // The same lines (and so the same total) as the page's own header.
     const inScope = (r) => (unitPage ? r.unit === ui : r.od === di);
-    const dr = has && [null, wcTotal(c.from, S.k, fund, inScope), wcTotal(c.to, S.k, fund, inScope)];
+    const dr = hasRow && [null, wcTotal(c.from, S.k, fund, inScope), wcTotal(c.to, S.k, fund, inScope)];
     if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${V('self_reference', 'this government')} →`)}</p>`;
     const name = unitPage ? unitLabel(ui) : O.departments[di].name, word = S.k === 'revenue' ? 'takes in' : 'spends';
     const d = vOf(dr[2]) - vOf(dr[1]), p = vOf(dr[1]) ? Math.abs(d / vOf(dr[1])) * 100 : null;
@@ -4876,7 +4878,7 @@
     const pos = S.k === 'expense' ? positionsHTML(c, { dept: di, unit: ui, compact: true, fund }) : '';
     const nt = deptNoteItems(di, ui);
     const summary = S.k === 'expense' ? deptSummaryHTML(c, di, ui, fund, nt) : changeSummaryHTML(nt);
-    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"><h2 class="panel-title" id="wc-d">What changed in ${yl(D.newest_year)}</h2>
+    return `<section class="panel wc-dept" id="sec-changes" tabindex="-1" aria-labelledby="wc-d"${c.posLoading ? ' data-pos-wait="1"' : ''}><h2 class="panel-title" id="wc-d">What changed in ${yl(yr)}</h2>
       <p class="wc-lede-sm">${lede}</p>${badgeHTML(c)}${summary}
       ${units.length > 1 ? `<details class="values wc-lines-d"><summary>Change by ${V('unit').toLowerCase()}</summary>${divBars(units, c, 'wc-du', { title: V('unit') })}</details>` : ''}
       ${pos ? `<details class="values wc-lines-d"><summary>Positions</summary>${pos}</details>` : ''}
