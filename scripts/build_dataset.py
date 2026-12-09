@@ -70,6 +70,7 @@ import income_sources
 
 from build_audited import build_audited
 from build_debt import build_audited_debt
+from build_net_position import build_fund_net_position
 from build_population import build_population
 from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
@@ -368,6 +369,8 @@ def build(processed: Path, out: Path, gov=None) -> dict:
         "change_notes": change_notes(docs.items, gov),
         # The audit's note on long-term liabilities (mapping/audited_debt.csv; scripts/build_debt.py); null when none.
         "audited_debt": build_audited_debt(gov, docs),
+        # The utility funds' audited net position (mapping/fund_net_position.csv; scripts/build_net_position.py); null when none.
+        "fund_net_position": build_fund_net_position(gov, docs),
         # The resident population by year and kind (mapping/population.csv; scripts/build_population.py); null when none.
         "population": build_population(gov, docs),
         # The pension plans from the audit (mapping/pensions.csv; scripts/build_pensions.py); null when none.

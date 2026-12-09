@@ -266,7 +266,7 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .total-value { margin: 0; font-family: var(--serif); font-size: 36px; line-height: 42px; font-weight: 700; overflow-wrap: anywhere; }
 
 /* Tables */
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; } /* relative: an absolutely positioned child (an .sr-only label in a cell) is placed against this box and clipped by it; otherwise it sits against <body> and widens the page (City Overview at 375px: 396px) */
 .table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
 .table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 .table th { font-weight: 600; white-space: nowrap; }

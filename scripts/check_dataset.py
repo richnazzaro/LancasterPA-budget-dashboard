@@ -70,6 +70,7 @@ import tax_rates
 from build_audited import BALANCE_TOTAL_LINE
 from changes import counts_as_income
 from check_debt import check_audited_debt
+from check_net_position import check_net_position
 from check_population import check_population
 from check_pensions import check_pensions
 from crosscheck_audit import LINE_SECTIONS, applies, codes_of, load_mapping
@@ -1515,6 +1516,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_projection(budget)
     failures += check_audited(budget)
     failures += check_audited_debt(budget, budget["docs"])
+    failures += check_net_position(budget, budget["docs"])
     failures += check_population(budget, budget["docs"], GOV)
     failures += check_pensions(budget, budget["docs"])
     failures += tax_limit.check(budget, gov=GOV)

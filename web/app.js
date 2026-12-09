@@ -1771,6 +1771,17 @@
   }
   // What covers the gap: the year's budget resolution, shown on the General Fund Balance page (null when none is printed).
   const countyGapCover = (k) => { const rb = D.reserve && cbFind(parseKey(k).y, 'budget'); return rb && cbLine(rb, 'ending') ? rb : null; };
+  /* How much of a year's gap the primary fund takes from the reserve: the draw lines the book prints as revenue (the
+     City's Fund Balance Reserve) or, where the book prints none, the shortfall the year's budget resolution budgets for
+     the primary fund (the County's receipts minus expenditures). 0 when the primary fund budgets a surplus: then none
+     of the gap is the reserve's, and the rest comes out of the other funds' own balances. */
+  const reserveGapPart = (k) => {
+    const pfi = D.funds.indexOf(primFund());
+    const dr = pfi >= 0 ? reserveDraw(k, pfi) : null;
+    if (dr) return dr.v;
+    const rb = countyGapCover(k), s = rb && cbLine(rb, 'surplus');
+    return s && s.v < 0 ? -s.v : 0;
+  };
   const countyGapLink = (k) => { const rb = countyGapCover(k); return rb ? ` <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name, y: rb.year }))}">See the ${esc(D.reserve.name)}</a>.` : ''; };
   /* A form that prints "other financing sources" beside its revenues (the PDE-2028 form): the site's income leaves out
      borrowing and transfers, so the gap between income and spending is filled by lines the form keeps out of revenue.
@@ -1848,9 +1859,14 @@
   function gapCoverText(internal, rest, k) {
     if (internal < 0.5) return 'not covered by income';
     if (rest <= 0.5) return `${mny(internal)} moved between the government's own funds (transfers and charges between them, not income here), which covers the gap`;
-    return andList([
-      `${mny(internal)} moved between the government's own funds (transfers and charges between them, not income here)`,
-      mny(rest) + (countyGapCover(k) ? ` paid from the ${esc(reserveFund())}` : ' not covered by income')]);
+    const parts = [`${mny(internal)} moved between the government's own funds (transfers and charges between them, not income here)`];
+    if (!countyGapCover(k)) return andList([...parts, `${mny(rest)} not covered by income`]);
+    // Only the primary fund's own shortfall is paid from the reserve (its resolution says how much); with all funds in
+    // view the rest of the gap is the other funds', out of their own balances, and with another fund in view all of it.
+    const res = !S.f || isPrim(S.f) ? Math.min(rest, reserveGapPart(k)) : 0, own = rest - res;
+    if (res > 0.5) parts.push(`${mny(res)} paid from the ${esc(reserveFund())}`);
+    if (own > 5) parts.push(`${mny(own)} from ${S.f ? "the fund's own balance" : res > 0.5 ? "the other funds' own balances" : "the funds' own balances"}`);
+    return andList(parts);
   }
   // ", spending $9.0M more than it expects to collect, covered from the General Fund's balance". The arithmetic, the
   // resolution and the audited balance are on the General Fund Balance page, which the deck links to.
@@ -2154,6 +2170,9 @@
     // A form whose gap is filled by other financing sources (borrowing, transfers in) says so, rather than leaving the
     // reader with "not covered by income" when the form does cover it - just not with income.
     const fin = gap > 0 && !draw ? formFinancing(k) : null;
+    // Where the book prints no draw line, the primary fund's own view still names the reserve for the shortfall its
+    // budget resolution budgets (reserveGapPart), as the fund table does.
+    const resv = gap > 0 && !draw && S.f && isPrim(S.f) ? Math.min(gap, reserveGapPart(k)) : 0;
     const finHow = fin ? andList([fin.borrowing > 0.5 ? `${mny(fin.borrowing)} borrowed` : '',
       fin.intrafund > 0.5 ? `${mny(fin.intrafund)} intrafund transfers` : '',
       fin.enterprise > 0.5 ? `${mny(fin.enterprise)} from enterprise funds` : ''].filter(Boolean)) : '';
@@ -2164,7 +2183,9 @@
     const cover = gapCoverText(gapCoverInfo.internal, gapCoverInfo.rest, k);
     const gapWhy = gapCoverInfo.internal > 0.5 && gapCoverInfo.internal / gap > 0.1
       ? cover
-      : draw ? `paid from the ${esc(reserveFund())}` : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
+      : draw ? `paid from the ${esc(reserveFund())}`
+        : resv > 0.5 ? (gap - resv > 5 ? `${mny(resv)} paid from the ${esc(reserveFund())} and ${mny(gap - resv)} not covered by income` : `paid from the ${esc(reserveFund())}`)
+          : finHow ? `not covered by income — ${andList([finHow, finDraw].filter(Boolean))}` : 'not covered by income';
     const cap = `${'\u2212'}${money(gap)} ${opts.gapText || gapWhy}`;
     return `<h2 class="panel-title" id="flow-t">Income and spending</h2>
       <p class="panel-note mv-note">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${gapWhy}.`}</p>
@@ -2967,6 +2988,30 @@
     return every && fundTotal && byFund.length > 1;
   };
 
+  /* The note's sentence on a fund's own balance. A fund whose budget prints no draw or borrowing line for its gap takes it
+     out of its own balance; for the utility funds the audited proprietary funds statement prints that balance as net
+     position (budget.json `fund_net_position`, mapping/fund_net_position.csv). Quoted at the last audited year-end
+     before the budget year begins, per printed column (a column can combine several funds, and in some years funds the
+     site does not show), each amount linked to its page. Without such a year-end the sentence says so. */
+  function ownBalanceNote(k, fundNames) {
+    const lead = 'A fund whose budget prints no draw or borrowing line for its gap takes the difference out of its own balance';
+    const N = D.fund_net_position;
+    if (!N || !N.rows.length) return `${lead}; the audited statements report those balances, and this site does not carry them yet.`;
+    const cutoff = `${parseKey(k).y - 1}-12-31`;
+    const date = N.dates.filter((d) => d <= cutoff).pop();
+    if (!date) return `${lead}; the audited statements report those balances, and the earliest this site carries is at ${longDate(N.dates[0])}.`;
+    const at = N.rows.filter((r) => r.as_of === date && r.funds.some((f) => fundNames.includes(f)));
+    const cols = [...new Set(at.map((r) => r.column))];
+    if (!cols.length) return `${lead}.`;
+    const npFig = (r) => src(money(r.v), k, r.doc, r.p);
+    const parts = cols.map((c) => {
+      const L = at.filter((r) => r.column === c), tot = L.find((r) => r.kind === 'total'), unr = L.find((r) => r.line === 'unrestricted');
+      const who = L[0].funds.length > 1 ? `the ${andList(L[0].funds.map((f) => esc(fn(f)).replace(/ Fund$/, '')))} funds, which the statement combines${L[0].also ? ` with a fund this site does not show, ${esc(L[0].also)}` : ''},` : `the ${esc(fn(L[0].funds[0]))}`;
+      return `${who} ${tot ? npFig(tot) : '—'}${unr ? `, of it ${npFig(unr)} unrestricted` : ''}`;
+    });
+    return `${lead}. The audited statements report each utility fund's net position at ${longDate(date)}: ${parts.join('; ')}. The unrestricted part is what is left after the statement's “net investment in capital assets” and its restricted amounts.`;
+  }
+
   function revExpAfter() {
     if (!$('re-chart') || !$('re-table')) return; // a single-fund government has no by-fund panel
     const k = key(S.y, S.m);
@@ -2988,6 +3033,7 @@
       if (gross || Math.round(gap) >= 0) return '';
       const parts = [];
       if (sumCls('draw', fi)) parts.push(fi === pfi ? `the ${reserveFund()}` : 'its own balance');
+      else if (fi === pfi && reserveGapPart(k) > 0.5) parts.push(`the ${reserveFund()}`);
       if (sumCls('borrowing', fi)) parts.push('borrowing');
       if (!parts.length) return 'its own balance';
       return andList(parts);
@@ -3041,13 +3087,14 @@
        is the site's own sum of lines the funds print, so each carries the calculated link. */
     const gapParts = (() => {
       if (gross || Math.round(gapAll) >= 0) return [];
-      const res = sumCls('draw', pfi), brV = sumCls('borrowing');
+      const res = reserveGapPart(k), brV = sumCls('borrowing');
       const rest = Math.abs(gapAll) - res - brV;
       const out = [];
       if (res > 0.5) out.push({ v: res, of: `from the ${reserveFund()}` });
       if (brV > 0.5) out.push({ v: brV, of: 'of borrowing' });
-      if (rest > 0.5) out.push({ v: rest, of: "from the funds' own balances" });
-      else if (rest < -0.5 && out.length) out.push({ v: -rest, of: "added to the other funds' own balances", less: true });
+      // $5: the summed lines and a printed draw or resolution figure can differ by a few dollars of rounding.
+      if (rest > 5) out.push({ v: rest, of: res > 0.5 ? "from the other funds' own balances" : "from the funds' own balances" });
+      else if (rest < -5 && out.length) out.push({ v: -rest, of: "added to the other funds' own balances", less: true });
       return out;
     })();
     const partText = (p, linked) => `${p.less ? 'less ' : ''}${linked ? calcLink(mny(p.v)) : mny(p.v)} ${linked ? esc(p.of) : p.of}`;
@@ -3088,9 +3135,12 @@
         const dv = same ? src(money(sum(dr)), k, dr[0].d, dr[0].p) : calcLink(money(sum(dr)));
         pay.push(`The ${pfName()} pays its gap out of the ${esc(reserveFund())} — the book prints that draw as a revenue line, ${esc(D.accounts[dr[0].ai][1])}, ${dv}${same && dr.length > 1 ? ` across ${dr.length} lines on that page` : ''}.`);
       }
-      if (data.some((d) => /own balance/.test(d.paid || ''))) {
-        pay.push('A fund whose budget prints no draw or borrowing line for its gap takes the difference out of its own balance; the audited statements of net position report those balances, and this site does not carry them yet.');
+      const rbk = !dr.length && countyGapCover(k), rbs = rbk && cbLine(rbk, 'surplus');
+      if (rbs && rbs.v < -0.5) {
+        pay.push(`The ${pfName()} pays its gap out of the ${esc(reserveFund())}: ${esc(cbRes(rbk))} budgets its receipts minus expenditures at ${money(rbs.v)}.${countyGapLink(k)}`);
       }
+      const own = data.filter((d) => /own balance/.test(d.paid || ''));
+      if (own.length) pay.push(ownBalanceNote(k, own.map((d) => d.raw)));
       if (gapParts.length) {
         const list = gapParts.map((p) => partText(p, false));
         pay.push(`Across the funds that is ${list.length > 1 ? `${list.slice(0, -1).join(', ')}${list[list.length - 1].startsWith('less ') ? ', ' : ' and '}${list[list.length - 1]}` : list[0]}.`);
