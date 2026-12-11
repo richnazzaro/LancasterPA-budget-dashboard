@@ -249,6 +249,26 @@
        "url": {"type": "string", "pattern": "^https://", "description": "The notice's address."}
       }
      },
+     "done": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "text", "source"],
+      "description": "The step has happened for one year's cycle: in that calendar year the step is tagged Done with this sentence and its source, and the Overview's \"Next:\" line skips it. Other years are not affected.",
+      "properties": {
+       "year": {"type": "integer", "minimum": 1900, "maximum": 2100, "description": "The calendar year in which the step happened.", "examples": [2026]},
+       "text": {"type": "string", "description": "What happened, in one sentence.", "examples": ["City Council adopted the 2027 budget on December 8, 2026."]},
+       "source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url"],
+        "description": "Where it is posted.",
+        "properties": {
+         "label": {"type": "string", "description": "The link's words.", "examples": ["the City's budget page"]},
+         "url": {"type": "string", "pattern": "^https://", "description": "Its address."}
+        }
+       }
+      }
+     },
      "cite": {
       "type": "object",
       "additionalProperties": false,

@@ -1153,6 +1153,8 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-when .cal-deadline-tag { display: block; width: fit-content; margin: 0 0 4px; }
 .cal-deadline-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-deadline); color: var(--cal-deadline-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cal-next-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* A step that has happened this cycle (calendar.yaml `done`): an outlined tag in the text colour, no fill. */
+.cal-done-tag { display: inline-block; margin-right: 4px; padding: 1px 5px; border: 1px solid currentColor; font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; }
 /* The step the calendar reaches next, by the reader's clock: a ruled box with a filled header, so it is the
    first thing the eye finds in a long list. Ink, not the Deadline green, so the two never blur together. */
 .cal-step.is-next .cal-in { border: 2px solid var(--cal-next); background: var(--cal-next-tint); padding: 0 20px 18px; }
@@ -1166,8 +1168,8 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-title { margin: 8px 0 6px; font-family: var(--serif); font-size: 20px; line-height: 26px; font-weight: 700; text-wrap: balance; }
 .cal-who { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px; }
 .cal-who-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--fg); font: 600 12px/18px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--fg); }
-.cal-body, .cal-missed { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: break-word; }
-.cal-missed { display: block; margin-top: 8px; }
+.cal-body, .cal-missed, .cal-done { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: break-word; }
+.cal-missed, .cal-done { display: block; margin-top: 8px; }
 .cal-body a:not(.src) { white-space: nowrap; }
 .cites { color: var(--muted); font-size: 14px; }
 a.src.cite { border-bottom: 1px dotted var(--border-strong); }

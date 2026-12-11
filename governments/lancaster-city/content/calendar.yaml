@@ -212,6 +212,12 @@ steps:
   who:
   - Council
   - Public
+  done:
+    year: 2026
+    text: City Council adopted the 2027 budget at this meeting. The City has not yet posted the adopted budget book, so this site shows the 2027 Revised figures until it does.
+    source:
+      label: the City's budget page
+      url: https://www.cityoflancasterpa.gov/budget-documents/
   body: '<a class="src" href="https://lancasteronline.com/publicnotices/notice-of-availability-of-budget-and-action-on-ordinances-by-the-city-of-lancaster-notice/article_1f8005cf-320c-5f56-b780-21793db26645.html" target="_blank" rel="noopener">The notice</a> of November 30, 2026 set the budget and tax ordinances for their second reading and vote at the regular Council meeting in the Nelson M. Polite Sr. Council Chambers. Full copies could be read at the City Clerk''s office and at the Lancaster County Law Library, and the notice said how to ask for an accommodation to attend or take part [[7.04(a)]].'
 - month: Dec
   deadline: true
@@ -223,6 +229,12 @@ steps:
   title: Council adopts the budget
   who:
   - Council
+  done:
+    year: 2026
+    text: City Council adopted the 2027 budget on December 8, 2026, ahead of this deadline.
+    source:
+      label: the City's budget page
+      url: https://www.cityoflancasterpa.gov/budget-documents/
   body: Council adopts the budget ordinance [[8.05(e)]] and every budget-related tax ordinance [[8.05(h)]].
   missed: The Mayor's proposed budget becomes the official budget for the year [[8.05(e)]].
 - month: Dec

@@ -460,6 +460,28 @@
             "text": {"type": "string", "description": "The wording, starting with \"adopted\".", "examples": ["adopted Dec 24, 2025 (Resolution 79 of 2025)"]}
           }
         },
+        "adoption": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["year", "measure", "status", "note", "source"],
+          "description": "A proposal the governing body has adopted before the adopted budget book is published: the site keeps showing the proposal's figures and says, in the status stamp and the figure's definition, that it was adopted and the final figures are pending. Remove it once the adopted book is read.",
+          "properties": {
+            "year": {"type": "integer", "minimum": 1900, "maximum": 2100, "description": "The budget year adopted.", "examples": [2027]},
+            "measure": {"type": "string", "description": "The figure the site shows for it (a key of display.measures).", "examples": ["revised"]},
+            "status": {"type": "string", "description": "The status stamp's words for that figure, in place of the measure's own status.", "examples": ["Revised budget, adopted Dec 8, 2026; final figures pending"]},
+            "note": {"type": "string", "description": "One or two sentences added to the figure's definition (Funds and terms, the controls' explainer).", "examples": ["City Council adopted the 2027 budget on December 8, 2026."]},
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "url"],
+              "description": "Where the adoption is posted.",
+              "properties": {
+                "label": {"type": "string", "description": "The link's words.", "examples": ["the City's budget page"]},
+                "url": {"type": "string", "pattern": "^https://", "description": "Its address."}
+              }
+            }
+          }
+        },
         "budget_calendar_links": {
           "type": "object",
           "additionalProperties": false,

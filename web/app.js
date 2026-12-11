@@ -420,13 +420,18 @@
   const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
+  /* A proposal the governing body has adopted before its adopted book is out (government.yaml `text.adoption`): the
+     figure is still the proposal's, so the measure stays; only its status and definition say it was adopted. */
+  const adoptionOf = (y, m) => { const a = CFG.adoption; return a && a.year === y && a.measure === m ? a : null; };
+  const adoptionSource = (a) => `<a class="src" href="${esc(a.source.url)}" target="_blank" rel="noopener">${esc(a.source.label)}</a>`;
   function statusHTML() {
     // A year whose book prints the proposal while its adopting resolution is still on record says so even though the
     // figure it shows is the Budget one (budget.json `proposed.proposal`, from the resolution's edition).
     const proposal = !!(D.proposed && D.proposed.proposal && D.proposed.year === S.y && S.m === 'budget');
-    const draft = proposal || S.m === 'proposed' || S.m === 'revised';
+    const adoption = adoptionOf(S.y, S.m);
+    const draft = !adoption && (proposal || S.m === 'proposed' || S.m === 'revised');
     const ad = CFG.adopted && CFG.adopted.year === S.y && S.m === 'budget' ? `, ${CFG.adopted.text}` : ''; // the County's newest budget cites its resolution
-    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${proposal ? STATUS.proposed : STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
+    return `<a class="status${draft ? ' not-adopted' : ''}" href="${termHref(`term-${S.m}`)}" title="What this means">${yl(S.y)}: ${adoption ? esc(adoption.status) : proposal ? STATUS.proposed : STATUS[S.m]}${ad}<span class="sr-only"> (what this means)</span></a>`;
   }
 
   // A link to the reviewed notes on the source books. Only where the government has notes: a link to a section the
@@ -530,7 +535,8 @@
     if (isReserve() && !has('reserve_curve')) return controlsWrap(cbFiltersHTML(), `<a class="status" href="${termHref('term-balance')}" title="What this means">${yl(S.y)}: ${balStamp()}<span class="sr-only"> (what this means)</span></a>`, explainHTML({ shown: formRes() ? ['budget'] : ['budget', 'actual'], funds: allFunds() }));
     if (isReserve()) {
       const e = resCur();
-      const stamp = e ? `<a class="status${e.measure === 'proposed' || e.measure === 'revised' ? ' not-adopted' : ''}" href="${termHref('term-balance')}" title="What this means">${yl(e.year)}: ${esc(RES_STATUS[e.measure])}<span class="sr-only"> (what this means)</span></a>` : '';
+      const ea = e && adoptionOf(e.year, e.measure);
+      const stamp = e ? `<a class="status${!ea && (e.measure === 'proposed' || e.measure === 'revised') ? ' not-adopted' : ''}" href="${termHref('term-balance')}" title="What this means">${yl(e.year)}: ${esc(ea ? ea.status : RES_STATUS[e.measure])}<span class="sr-only"> (what this means)</span></a>` : '';
       return controlsWrap(reserveFiltersHTML(), stamp, explainHTML({ shown: e ? [e.measure] : [], funds: allFunds() }));
     }
     const k = key(S.y, S.m), all = figureKeys();
@@ -4561,11 +4567,11 @@
 
   /* Two different kinds of figure in different years (e.g. a proposal against actual spending): say so, and offer the
      other usual comparison where the site has one (a year-end estimate ↔ the latest actual before the Budget year). */
-  const figureWhat = (m) => ({ proposed: 'a proposal', revised: 'a proposal', projected: 'a year-end estimate', amended: 'an amended budget', adopted: 'an adopted budget', budget: 'a budget', projection: 'a projection' }[m]
+  const figureWhat = (m, y) => (y != null && adoptionOf(y, m) ? 'an adopted budget' : null) || ({ proposed: 'a proposal', revised: 'a proposal', projected: 'a year-end estimate', amended: 'an amended budget', adopted: 'an adopted budget', budget: 'a budget', projection: 'a projection' }[m]
     || (m === 'actual' ? (isReserve() ? 'an actual year-end balance' : S.k === 'revenue' ? 'actual income' : 'actual spending') : LABEL[m].toLowerCase()));
   function badgeHTML(c) {
     if (c.same_kind) return '';
-    const fm = kindOf(c.from), tw = has('changes_any_pair') ? figureWhat(kindOf(c.to)) : 'a proposal', fw = figureWhat(fm), ty = parseKey(c.to).y;
+    const fm = kindOf(c.from), ty = parseKey(c.to).y, tw = has('changes_any_pair') ? figureWhat(kindOf(c.to), ty) : 'a proposal', fw = figureWhat(fm, parseKey(c.from).y);
     if (tw === fw) return '';
     // Where every pair is listed (changes_any_pair) the alternative comes from the years the site has; otherwise
     // from the pairs the government's changes data holds.
@@ -5773,7 +5779,7 @@
         projectionYears().length ? AT('sources_projection', [projectionYears().map(yl).join(' and '), selfPos(), yl(P.after_year), srcDoc(esc(projBook()), P.doc, 1), yl(D.newest_year)]) : '',
         am.length || ad.length ? AT('sources_budget_figure', [am.length ? ` (${rangeText(am)})` : '', ad.length ? ` (${rangeText(ad)})` : '']) : '',
         ac && ac.year === D.newest_year ? `, ${esc(ac.text)}` : '', years().filter((y) => y < D.newest_year).sort((a, b) => a - b).map(yl).join(', '), books,
-        adoptedSentence()]),
+        adoptedSentence(), CFG.adoption ? ` ${esc(CFG.adoption.note)} (${adoptionSource(CFG.adoption)})` : '']),
       projections: () => (P ? AT('projections', [srcDoc(esc(projBook()), P.doc, 1), prime, P.years.map(yl).join(' and '),
         (P.assumptions[0] || {}).p ? srcDoc('assumptions', P.doc, P.assumptions[0].p) : 'assumptions', prime, selfRef(true), resv, yl(D.newest_year)]) : ''),
       reserve: () => (D.reserve ? AT('reserve', [resv, prime]) : ''),
@@ -5855,7 +5861,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
     };
-    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, vars)]);
+    const ado = CFG.adoption ? ` ${esc(CFG.adoption.note)} (${adoptionSource(CFG.adoption)})` : '';
+    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, vars) + (CFG.adoption && f.id === CFG.adoption.measure ? ado : '')]);
   }
   // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
   // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.
@@ -5937,6 +5944,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         key = y * 10000 + m * 100 + d;
         if (key < today) key += 10000; // this year's date has passed: the next one is a year on
       }
+      if (s.done && Math.floor(key / 10000) === s.done.year) return; // that cycle's step has happened (calendar.yaml `done`)
       if (key < best) { best = key; at = i; }
     });
     return at;
@@ -5948,14 +5956,16 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const items = calSteps().map((s, i) => {
       const showMonth = s.month && s.month !== prev; if (s.month) prev = s.month;
       const isNext = i === nextAt;
-      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : '', isNext ? 'is-next' : ''].filter(Boolean).join(' ');
+      const done = s.done && s.done.year === new Date().getFullYear() ? s.done : null; // shown in its own year only
+      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : '', isNext ? 'is-next' : '', done ? 'is-done' : ''].filter(Boolean).join(' ');
       return `<li${isNext ? ' id="cal-next" tabindex="-1"' : ''} class="${cls}">
         <div class="cal-band" aria-hidden="true">${showMonth ? `<span class="cal-month">${s.month}</span>` : ''}</div>
         <div class="cal-in">
-        <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${s.deadline ? `<span class="cal-deadline-tag">Deadline</span>` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
+        <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${done ? '<span class="cal-done-tag">Done</span>' : ''}${s.deadline ? `<span class="cal-deadline-tag">Deadline</span>` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
         <h3 class="cal-title">${esc(s.title)}</h3>
         <p class="cal-who"><span class="sr-only">Who acts: </span>${s.who.map(WHO_TAG).join(' ')}</p>
         <p class="cal-body">${s.body}</p>
+        ${done ? `<p class="cal-done"><strong>Done:</strong> ${done.text} (<a class="src" href="${esc(done.source.url)}" target="_blank" rel="noopener">${esc(done.source.label)}</a>)</p>` : ''}
         ${s.missed ? `<p class="cal-missed"><strong>${esc(s.missed_label || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}
         </div>
       </li>`;

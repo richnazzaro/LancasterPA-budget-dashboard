@@ -265,6 +265,9 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         entry["pension_contribution"] = gov["pension_contribution"]
     if text.get("adopted"):
         entry["adopted"] = text["adopted"]
+    # government.yaml `text.adoption`: a proposal adopted before its adopted book is out (web/app.js adoptionOf).
+    if text.get("adoption"):
+        entry["adoption"] = text["adoption"]
     cal = _calendar(gov)
     if cal is not None:
         entry["calendar"] = cal

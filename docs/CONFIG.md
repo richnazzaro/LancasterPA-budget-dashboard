@@ -202,6 +202,14 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.adopted` | group of fields | no | How the newest budget was adopted, quoted in the figure explanations. |  |
 | `text.adopted.year` | whole number | yes | The budget year this describes. | `2026` |
 | `text.adopted.text` | text | yes | The wording, starting with "adopted". | `adopted Dec 24, 2025 (Resolution 79 of 2025)` |
+| `text.adoption` | group of fields | no | A proposal the governing body has adopted before the adopted budget book is published: the site keeps showing the proposal's figures and says, in the status stamp and the figure's definition, that it was adopted and the final figures are pending. Remove it once the adopted book is read. |  |
+| `text.adoption.year` | whole number | yes | The budget year adopted. | `2027` |
+| `text.adoption.measure` | text | yes | The figure the site shows for it (a key of display.measures). | `revised` |
+| `text.adoption.status` | text | yes | The status stamp's words for that figure, in place of the measure's own status. | `Revised budget, adopted Dec 8, 2026; final figures pending` |
+| `text.adoption.note` | text | yes | One or two sentences added to the figure's definition (Funds and terms, the controls' explainer). | `City Council adopted the 2027 budget on December 8, 2026.` |
+| `text.adoption.source` | group of fields | yes | Where the adoption is posted. |  |
+| `text.adoption.source.label` | text | yes | The link's words. | `the City's budget page` |
+| `text.adoption.source.url` | text | yes | Its address. |  |
 | `text.budget_calendar_links` | group of fields | no | Documents linked from the budget calendar page. |  |
 | `text.budget_calendar_links.charter_title` | text | no | Title of the document that sets the budget process. | `Home Rule Charter` |
 | `text.budget_calendar_links.charter_url` | text | no | Its public address. | `https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopte...` |
@@ -386,6 +394,12 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].date_source` | group of fields | no | Where the date of this step was posted (a legal notice, an agenda), for the Overview's "Next:" line. Without it the line links the step's `cite` section; with neither it carries no source link. |  |
 | `steps[].date_source.label` | text | yes | The link's words. | `the notice` |
 | `steps[].date_source.url` | text | yes | The notice's address. |  |
+| `steps[].done` | group of fields | no | The step has happened for one year's cycle: in that calendar year the step is tagged Done with this sentence and its source, and the Overview's "Next:" line skips it. Other years are not affected. |  |
+| `steps[].done.year` | whole number | yes | The calendar year in which the step happened. | `2026` |
+| `steps[].done.text` | text | yes | What happened, in one sentence. | `City Council adopted the 2027 budget on December 8, 2026.` |
+| `steps[].done.source` | group of fields | yes | Where it is posted. |  |
+| `steps[].done.source.label` | text | yes | The link's words. | `the City's budget page` |
+| `steps[].done.source.url` | text | yes | Its address. |  |
 | `steps[].cite` | group of fields | no | The main rule behind the step. |  |
 | `steps[].cite.doc` | text | yes | A document id from documents. | `charter` |
 | `steps[].cite.section` | text | yes | The section number. | `8.05(e)` |

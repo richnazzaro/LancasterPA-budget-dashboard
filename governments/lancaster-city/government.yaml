@@ -119,6 +119,16 @@ text:
   tagline: This is an independent project, not associated with the City of Lancaster, Pennsylvania.
   overview_intro: "The City's budget, read from its published budget books. Also here: {others}."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
   overview_name: the City                  # how the other governments' Overview lines name this one
+  # The 2027 budget was adopted before the City posted its adopted book (web/app.js adoptionOf): remove this block
+  # once books/<adopted book>.yaml is read and 2027 shows the adopted figures.
+  adoption:
+    year: 2027
+    measure: revised
+    status: Revised budget, adopted Dec 8, 2026; final figures pending
+    note: City Council adopted the 2027 budget on December 8, 2026. The City has not yet posted the adopted budget book, so this site shows the 2027 Revised figures until it does.
+    source:
+      label: the City's budget page
+      url: https://www.cityoflancasterpa.gov/budget-documents/
   footer: An independent transparency project using the City of Lancaster's published budget books.
   owes_rates_note: "Business-type debt (water, sewer and stormwater) is repaid from the rates those services charge; governmental debt is repaid from taxes and general revenue."   # under What the City owes (web/app.js owesHTML)
   # The Fund Balance Projection page prints a dedicated-revenue adjustment inside the draw on the primary fund (web/app.js drawParts).
