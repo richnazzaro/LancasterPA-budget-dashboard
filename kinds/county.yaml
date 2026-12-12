@@ -21,6 +21,7 @@ vocabulary:
   unit_plural: Departments
   levels: [Department, Department, Line item]   # the drill-down levels, widest first (JT() in web/app.js); the County has no bureau level
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Departments
   departments_note: The County's departments are the ones its budget book prints in its Revenue and Expense Summary. Select one to see its line items, or the arrow beside it to see it year by year.
   units_title: "Spending by Department"      # the heading of a department's unit list

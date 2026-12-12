@@ -22,6 +22,7 @@ vocabulary:
   unit_plural: Bureaus
   levels: [Department, Bureau, Line item]   # the drill-down levels, widest first (JT() in web/app.js)
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Departments
   departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.
   units_title: "Spending by Bureau"          # {name}: the heading of a department's unit list
