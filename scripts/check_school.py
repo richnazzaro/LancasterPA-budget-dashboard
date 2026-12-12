@@ -525,6 +525,14 @@ def check_actuals(budget, docs) -> int:
     for (year, fund), cols in sorted(groups.items()):
         for col, L in sorted(cols.items()):
             v = L.get
+            # Every line the net change is built from must be printed in the data (and so on the page, which draws
+            # each of them): a missing row would leave the rest not adding to the printed net change.
+            gone = [ln for ln in ("revenues", "expenditures", "transfers_in", "transfers_out", "debt_issued", "net_change")
+                    if ln not in L]
+            if gone:
+                bad += 1
+                print(f"FAIL {year} {fund} {col}: no printed row for {', '.join(gone)}")
+                continue
             # The statement prints one Beginning of year for both columns; a column without its own row uses it.
             beg = L.get("beginning_balance") or cols.get("budget", {}).get("beginning_balance")
             net = (v("revenues")["v"] - v("expenditures")["v"] + v("transfers_in")["v"] + v("transfers_out")["v"]

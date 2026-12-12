@@ -31,6 +31,8 @@ def build_pensions(gov, docs) -> dict | None:
         out.append({"plan": r["plan"].strip(), "as_of": r["as_of"].strip(), "measure": r["measure"].strip(),
                     "v": int(amount) if amount == int(amount) else amount, "basis": r["basis"].strip(),
                     "doc": docs(r["source_doc"].strip()), "p": int(r["source_page"])})
+        if out[-1]["measure"].endswith("_pct"):   # a percentage is shown with the digits the report prints
+            out[-1]["txt"] = r["amount"].strip()
     plans = []
     for r in out:
         if r["plan"] not in plans:
