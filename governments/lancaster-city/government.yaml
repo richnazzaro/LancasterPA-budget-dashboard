@@ -117,7 +117,7 @@ text:
   possessive: the City of Lancaster's
   description: City of Lancaster, Pennsylvania budget by department, bureau and line item, from the city's published budget books.
   tagline: This is an independent project, not associated with the City of Lancaster, Pennsylvania.
-  overview_intro: "The City's budget, read from its published budget books. This site covers the City, the County and the School District: pick yours: {others}. Run independently by <a href=\"/city/about#about-who\">Rich Nazzaro, a Lancaster City resident</a>."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
+  overview_intro: "The City's budget, read from its published budget books. This site also covers {others}. Run independently by <a href=\"/city/about#about-who\">Rich Nazzaro, a Lancaster City resident</a>."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
   overview_name: the City                  # how the other governments' Overview lines name this one
   # The 2027 budget was adopted before the City posted its adopted book (web/app.js adoptionOf): remove this block
   # once books/<adopted book>.yaml is read and 2027 shows the adopted figures.
