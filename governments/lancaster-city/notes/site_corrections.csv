@@ -17,3 +17,4 @@ date,page,what_was_wrong,what_changed
 2026-12-11,Department and bureau pages,A bureau address that matches nothing silently opened the department.,"The page says Bureau not found, as a missing department does."
 2026-12-11,Bureau pages,"A bureau page for an Actual year said ""In the 2025 Actual budget"", though an Actual is not a budget.","It reads ""In 2025, … spent"" (or ""expects to spend"" for a projected year)."
 2026-12-11,Side column outline,A sideways scrollbar of a few pixels could show inside the side column.,The links no longer reach past the column's edge.
+2026-12-11,"Overview, Pensions","Pension funded percentages were rounded to one decimal (the report prints 91.96%; the page showed 92.0%), not as the report prints them.","The percentages show the digits the report prints, such as 91.96%."

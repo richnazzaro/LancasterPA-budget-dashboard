@@ -1597,9 +1597,9 @@
   function actualsBlock() {
     const A = D.actuals, rows = (A && A.rows) || [];
     if (!rows.length) return '';
-    const LAB = { revenues: 'Revenues', expenditures: 'Expenditures', transfers_out: 'Transfers out',
+    const LAB = { revenues: 'Revenues', expenditures: 'Expenditures', transfers_in: 'Transfers in', transfers_out: 'Transfers out',
       debt_issued: 'Debt issued', net_change: 'Net change in fund balance', ending_balance: 'Fund balance at year end' };
-    const order = ['revenues', 'expenditures', 'transfers_out', 'debt_issued', 'net_change', 'ending_balance'];
+    const order = ['revenues', 'expenditures', 'transfers_in', 'transfers_out', 'debt_issued', 'net_change', 'ending_balance'];
     const cell = (r) => (r ? srcDoc(money(r.v), r.doc, r.p) : '—');
     const body = (A.years || []).map((yr) => order.map((line, i) => {
       const b = rows.find((r) => r.year === yr && r.column === 'budget' && r.line === line);
@@ -2066,7 +2066,7 @@
       : `<tr><td>${esc(label(r))}${auFlag(r)}</td><td class="num">${srcDoc(money(r.o), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.f), r.doc, r.p)}</td><td class="num">${srcDoc(money(r.a), r.doc, r.p)}</td><td class="num">${auVar(r)}</td></tr>`);
     // A printed total row: the schedule's own "Total revenues" / "Total expenditures" / transfers, and the net lines
     // a statement prints after them (the County's do; the City's audit instead prints labeled sources and uses totals).
-    const foot = (t, book) => `<tr><td>${esc(t.line)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book && withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${t.var == null ? '—' : auVar(t)}</td></tr>`;
+    const foot = (t, book) => `<tr><td>${esc(t.line)}${auFlag(t)}</td><td class="num">${srcDoc(money(t.o), t.doc, t.p)}</td><td class="num">${srcDoc(money(t.f), t.doc, t.p)}</td>${book && withBook ? '<td class="num">—</td>' : ''}<td class="num">${srcDoc(money(t.a), t.doc, t.p)}</td><td class="num">${t.var == null ? '—' : auVar(t)}</td></tr>`;
     const over = spend.filter((r) => r.row_type === 'line' && r.var < 0)
       .map((r) => `${span(r, 'line')} (${srcDoc(money(-r.var), r.doc, r.p)} over)`);
     const overHTML = over.length ? `<p class="panel-note">Spent more than the final budget in ${esc(yl(y))}: ${auJoin(over)}.</p>` : '';
@@ -2776,6 +2776,8 @@
   }
   const penSay = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), t);
   const penBasis = (r) => (r ? SENT(r.basis === 'note' ? 'pension_basis_note' : 'pension_basis_rsi') : '');
+  // A printed percentage is shown with the digits the report prints (the row's `txt`), never rounded to one decimal.
+  const penPct = (r) => (r ? `${r.txt != null ? r.txt : r.v}%` : '');
   const penCell = (r, text) => (r ? srcDoc(text == null ? money(r.v) : text, r.doc, r.p) : '—');
   function pensionCostHTML() {
     const cfg = CFG.pension_contribution || {}, tpl = SENT('pension_cost');
@@ -2801,7 +2803,8 @@
     if (!plans.length) return '';
     const labels = [...new Set(plans.flatMap((s) => s.pts.filter((q) => q.f.funded_pct).map((q) => q.d.slice(0, 4))))].sort();
     penPts = { kind: 'pct', labels, sets: plans.map((s, i) => ({ label: s.plan, color: PALETTE[i % PALETTE.length],
-      data: labels.map((y) => { const q = s.pts.find((x) => x.d.slice(0, 4) === y); return q && q.f.funded_pct ? q.f.funded_pct.v : null; }) })) };
+      data: labels.map((y) => { const q = s.pts.find((x) => x.d.slice(0, 4) === y); return q && q.f.funded_pct ? q.f.funded_pct.v : null; }),
+      txt: labels.map((y) => { const q = s.pts.find((x) => x.d.slice(0, 4) === y); return q && q.f.funded_pct ? penPct(q.f.funded_pct) : null; }) })) };
     const surplus = SENT('pension_surplus', 'surplus');
     const netCell = (r) => (r && r.v < 0 ? `${penCell(r)} <span class="nb">(${esc(surplus)})</span>` : penCell(r));
     const tables = plans.map((s) => {
@@ -2812,7 +2815,7 @@
         const f = q.f, basis = sameBasis ? '' : basisOf(q);
         return `<tr><th scope="row">${esc(longDate(q.d))}${basis ? `<span class="tx-sub">${esc(basis)}</span>` : ''}</th>
           <td class="num">${penCell(f.total_pension_liability)}</td><td class="num">${penCell(f.fiduciary_net_position)}</td>
-          <td class="num">${netCell(f.net_pension_liability)}</td><td class="num">${penCell(f.funded_pct, f.funded_pct ? fmtPct(f.funded_pct.v) : '')}</td></tr>`;
+          <td class="num">${netCell(f.net_pension_liability)}</td><td class="num">${penCell(f.funded_pct, penPct(f.funded_pct))}</td></tr>`;
       }).join('');
       return `<details class="values"><summary>${esc(penSay(SENT('pension_values', 'Show values: {plan}'), { plan: s.plan }))}</summary>${sameBasis && basisOf(s.pts[0]) ? `<p class="panel-note">${esc(basisOf(s.pts[0]))}.</p>` : ''}<div class="table-scroll"><table class="table tight" aria-label="${esc(s.plan)}"><thead><tr>
         <th scope="col">${esc(SENT('pension_head_date', 'Measured at'))}</th><th scope="col" class="num">${esc(SENT('pension_head_total', 'Total liability'))}</th>
@@ -2825,10 +2828,10 @@
       const tpl = SENT(net.v < 0 ? 'pension_newest_surplus' : 'pension_newest');
       const basis = penBasis(net);
       return `<p class="panel-note">${penSay(tpl, { plan: esc(s.plan), date: esc(longDate(q.d)), net: penCell(net, money(Math.abs(net.v))),
-        funded: f.funded_pct ? penCell(f.funded_pct, fmtPct(f.funded_pct.v)) : '—' })}${basis ? ` ${esc(basis)}.` : ''}</p>`;
+        funded: f.funded_pct ? penCell(f.funded_pct, penPct(f.funded_pct)) : '—' })}${basis ? ` ${esc(basis)}.` : ''}</p>`;
     }).join('');
     const first = labels[0], last = labels[labels.length - 1];
-    const alt = `${title}: funded percentage of ${plans.map((s) => s.plan).join(', ')}, ${first} to ${last}. ${plans.map((s, i) => `${s.plan}: ${labels.map((y, j) => (penPts.sets[i].data[j] == null ? null : `${y} ${fmtPct(penPts.sets[i].data[j])}`)).filter(Boolean).join(', ')}`).join('. ')}. The values are in the tables below.`;
+    const alt = `${title}: funded percentage of ${plans.map((s) => s.plan).join(', ')}, ${first} to ${last}. ${plans.map((s, i) => `${s.plan}: ${labels.map((y, j) => (penPts.sets[i].data[j] == null ? null : `${y} ${penPts.sets[i].txt[j]}`)).filter(Boolean).join(', ')}`).join('. ')}. The values are in the tables below.`;
     return `<section class="panel" id="sec-pensions" aria-labelledby="pension-t">
       <h2 class="panel-title" id="pension-t">${esc(title)}</h2>
       <p class="panel-note">${SENT('pension_note')}</p>
@@ -2851,14 +2854,14 @@
     const body = dates.slice().reverse().map((d) => {
       const f = by.get(d), basis = sameBasis ? '' : basisOf(d);
       return `<tr><th scope="row">${esc(longDate(d))}${basis ? `<span class="tx-sub">${esc(basis)}</span>` : ''}</th>
-        <td class="num">${penCell(f.proportion_pct, f.proportion_pct ? `${f.proportion_pct.v}%` : '')}</td><td class="num">${penCell(f.proportionate_share_npl)}</td>
-        <td class="num">${penCell(f.funded_pct, f.funded_pct ? fmtPct(f.funded_pct.v) : '')}</td><td class="num">${penCell(f.employer_contribution)}</td></tr>`;
+        <td class="num">${penCell(f.proportion_pct, f.proportion_pct ? penPct(f.proportion_pct) : '')}</td><td class="num">${penCell(f.proportionate_share_npl)}</td>
+        <td class="num">${penCell(f.funded_pct, penPct(f.funded_pct))}</td><td class="num">${penCell(f.employer_contribution)}</td></tr>`;
     }).join('');
     const nd = shared[shared.length - 1], nf = by.get(nd);
     const plan = esc((D.pensions.plans || [''])[0]);
     const newest = SENT('pension_newest_share') ? `<p class="panel-note">${penSay(SENT('pension_newest_share'), { plan, date: esc(longDate(nd)),
-      net: penCell(nf.proportionate_share_npl), share: nf.proportion_pct ? penCell(nf.proportion_pct, `${nf.proportion_pct.v}%`) : '—',
-      funded: nf.funded_pct ? penCell(nf.funded_pct, fmtPct(nf.funded_pct.v)) : '—' })} ${esc(penBasis(nf.proportionate_share_npl))}.</p>` : '';
+      net: penCell(nf.proportionate_share_npl), share: nf.proportion_pct ? penCell(nf.proportion_pct, penPct(nf.proportion_pct)) : '—',
+      funded: nf.funded_pct ? penCell(nf.funded_pct, penPct(nf.funded_pct)) : '—' })} ${esc(penBasis(nf.proportionate_share_npl))}.</p>` : '';
     const alt = `${title}: the District's share of the plan's net pension liability, ${penPts.labels[0]} to ${penPts.labels[penPts.labels.length - 1]}. ${shared.map((d) => `${d.slice(0, 4)}: ${money(by.get(d).proportionate_share_npl.v)}`).join('; ')}. The values are in the table below.`;
     return `<section class="panel" id="sec-pensions" aria-labelledby="pension-t">
       <h2 class="panel-title" id="pension-t">${esc(title)}</h2>
@@ -2885,7 +2888,7 @@
     const ch = new Chart(cv, { type: 'line', data: { labels: P.labels, datasets },
       options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
         plugins: { legend: { display: false }, tooltip: { ...th.tip, filter: (c) => c.datasetIndex < n, callbacks: {
-          label: (c) => `${c.dataset.label}: ${pct ? fmtPct(c.raw) : money(c.raw)}` } } },
+          label: (c) => `${c.dataset.label}: ${pct ? (P.sets[c.datasetIndex].txt[c.dataIndex]) : money(c.raw)}` } } },
         scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
           y: { ticks: { color: th.tick, callback: (v, j, ticks) => (pct ? `${+v.toFixed(1)}%` : tickText(v, ticks)) },
             grid: { color: (c) => (c.tick && c.tick.value === (pct ? 100 : 0) ? INK : th.grid) } } } } });
@@ -4166,6 +4169,19 @@
       .map((u) => ({ name: unitLabel(u), href: unitHash(u), sel: a.get(u), cmp: b.get(u) }))
       .sort((x, y) => (y.sel?.v || 0) - (x.sel?.v || 0) || (y.cmp?.v || 0) - (x.cmp?.v || 0));
   }
+  /* An income page whose every line the income rules keep out of income (the School District's "Other financing":
+     borrowing and transfers between its own funds): say what the form prints and why the page counts none of it,
+     instead of $0 and "no lines". Words: kinds/<kind>.yaml `text.income_excluded`; null where it has none. */
+  function excludedIncomeText(di, k) {
+    const tpl = SENT('income_excluded');
+    if (!tpl || S.k !== 'revenue') return null;
+    const held = scoped(k, { dept: di, any: true }).filter((r) => isRevenue(r) && nonIncome(r.ai));
+    if (!held.length) return null;
+    const byAcct = new Map();
+    for (const r of held) { const o = byAcct.get(r.ai) || { name: D.accounts[r.ai][1], v: 0, d: r.d, p: r.p }; o.v += r.v; byAcct.set(r.ai, o); }
+    const parts = [...byAcct.values()].filter((o) => o.v).map((o) => `${esc(o.name)} ${srcDoc(money(o.v), o.d, o.p)}`);
+    return penSay(tpl, { year: esc(seriesLabel(k)), amount: fig(totalOf(held, k)), lines: andList(parts) });
+  }
   function deptPage() {
     const di = findDept(route.dept);
     if (di < 0) return notFound(SENT('department_label', 'Department'));
@@ -4235,7 +4251,7 @@
     // The header counts the lines the table lists: when the page shows both sides the table holds every line of the department.
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ')
-      : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
+      : excludedIncomeText(di, k) || `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }

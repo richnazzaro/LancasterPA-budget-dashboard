@@ -36,6 +36,9 @@ def check_pensions(budget, docs) -> int:
             if r[field] not in known:
                 bad += 1
                 print(f"FAIL {name}: {field} {r[field]!r} is not one of {', '.join(sorted(known))}")
+        if r["measure"].endswith("_pct") and (r.get("txt") is None or abs(float(r["txt"]) - r["v"]) > 1e-9):
+            bad += 1
+            print(f"FAIL {name}: a percentage must carry the digits as printed (txt {r.get('txt')!r}, value {r['v']})")
         key = (r["plan"], r["as_of"], r["measure"], r["basis"])
         if key in seen:
             bad += 1
