@@ -6220,6 +6220,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const last = steps.reduce((m, s) => (!m || ['proposed', 'revised'].indexOf(s.figure) > ['proposed', 'revised'].indexOf(m.figure) ? s : m), null);
     return [last ? { figure: last.figure, label: last.label } : { figure: null, label: String(next) }];
   }
+  /* The tax page's two year headings, as the government shows a year (`yl`): under a July–June year the columns read
+     "2025–26" and "2026–27", like every other page and the rates themselves. A column that carries a figure word (the
+     City's "2027 Revised") keeps it after the shown year. */
+  const taxColHead = (y, col = null) => (col?.figure ? yl(y) + col.label.slice(String(y).length) : yl(y));
   // The rate a tax has next year under one column: its step for that figure, else the year's own rate, else none.
   function taxNextRate(gov, tax, figure) {
     const r = taxRow(gov, tax, taxYears().next);
@@ -6387,7 +6391,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
           <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total, because the comparison would then show the rate change only, not your bill — which reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
-          <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${next} shows this year only.</li>
+          <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${esc(yl(next))} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
         </ul>
       </section>`;
@@ -6537,7 +6541,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     : `<span class="${d > 0.5 ? 'up' : d < -0.5 ? 'down' : ''}">${signMoney(d)}</span>${base ? `<span class="tx-pct">${signPct(d, base)}</span>` : ''}`);
   // How your taxes change: one line per tax (this year → next year, and the change), then the total.
   function taxSummaryHTML(M) {
-    const { now, col, all } = M;
+    const { now, next, col, all } = M;
     const row = (name, from, to, chg, cls = '') => `<li class="tx-sum-row${cls}"><span class="tx-sum-name">${name}</span><span class="tx-sum-span">${from} → ${to}</span><span class="tx-sum-chg">${chg}</span></li>`;
     const T = BASE.site.tax_estimate || {}, R = T.reassessment_year;
     const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
@@ -6546,7 +6550,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const items = M.lines.map((L) => {
       const name = esc(taxLineName(L, M));
       if (typed && L.needs.length && needsText(L)) return `<li class="tx-sum-row tx-sum-unset"><span class="tx-sum-name">${name}:</span><span class="tx-sum-span">${needsText(L)}</span><span class="tx-sum-chg"></span></li>`;
-      if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(String(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
+      if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(taxColHead(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
       return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), L.cx.amt == null ? '—' : money(L.cx.amt), L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt));
     });
     let total = '', samePrompt = '';
@@ -6568,9 +6572,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const who = scope.length ? ` <span class="tx-sum-who">(${esc(scope.join(', '))})</span>` : '';
       total = row(`${word}${who}`, all.ok ? money(all.from) : '—', all.ok ? money(all.to) : '—', d == null ? '—' : taxChgHTML(d, all.from), ' tx-sum-total');
     }
-    const head = `<p class="tx-sum-head"><span>${esc(String(now))} → ${esc(col.label)}</span></p>`;
+    const head = `<p class="tx-sum-head"><span>${esc(taxColHead(now))} → ${esc(taxColHead(next, col))}</span></p>`;
     const empty = M.lines.every((L) => L.cn.amt == null) ? '<p class="tx-deck">Type in your values above to see how your taxes change.</p>' : '';
-    const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${M.next} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
+    const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${taxColHead(M.next)} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
     const miss = all.needsValue ? all.missing.filter((L) => !L.needs.length) : all.missing;  // a property line waiting for a value says so on its own line
     const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
     return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
@@ -6578,7 +6582,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
   function taxTableHTML(M) {
     const { now, next, col, G, gs, all } = M, R = BASE.site.tax_estimate?.reassessment_year;
-    const hNow = String(now), hNext = col.label;
+    const hNow = taxColHead(now), hNext = taxColHead(next, col);
     const onText = (L) => {
       if (L.tax === 'earned_income') return L.cn.base == null ? 'On your income' : `On ${money(L.cn.base)} income`;
       const a = L.cn.base, b = L.cx?.base;
