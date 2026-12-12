@@ -22,6 +22,7 @@ vocabulary:
   division_suffix: ""            # generic default; confirm from the district's own documents (empty: the book prints a division name as it is)
   levels: [Area, Function, Line item]   # generic default; the drill-down levels, widest first (JT() in web/app.js: the Jump to… list)
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Spending by Area   # generic default; the heading of the areas list (web/app.js homeView)
   departments_note: Spending as the state budget form groups it, by area. Select an area to see its functions, or the arrow beside it to see it year by year.
   units_title: Spending by Function          # generic default; the heading of an area's function list

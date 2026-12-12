@@ -732,7 +732,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 .jump-search { position: relative; flex: 1 1 280px; max-width: 420px; margin-left: auto; }
 .jump-search input { width: 100%; height: 40px; background: var(--card); color: var(--fg); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 12px; font: 14px/20px var(--font); }
 .jump-search input::placeholder { color: var(--muted); }
-#jump-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow-y: auto; background: var(--card); border: 1px solid var(--fg); border-radius: 0; }
+#jump-list { position: fixed; z-index: 20; left: 0; width: 360px; max-width: calc(100vw - 16px); top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow-y: auto; box-sizing: border-box; background: var(--card); border: 1px solid var(--fg); border-radius: 0; }
 #jump-list[hidden] { display: none; }
 #jump-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 2px 8px; padding: 8px 10px; border-radius: 0; cursor: pointer; min-height: 44px; align-items: center; }
 #jump-list li[aria-selected="true"] { background: var(--hover); outline: 1px solid var(--sel); }
@@ -808,7 +808,7 @@ a.src { white-space: nowrap; }
 .site-nav a:hover { color: var(--sel-ink); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--sel); }
 .site-nav li { list-style: none; padding: 2px 0; }
-@media (max-width: 1099px) {
+@media (max-width: 1099.98px) {
   .header-row { flex-wrap: wrap; }
   .brand { flex: 1 1 0; min-width: 0; }
   .header-actions { order: 2; }
@@ -851,9 +851,12 @@ a.src { white-space: nowrap; }
   .wordmark { font-size: 21px; line-height: 1.08; }
   .site-nav { flex-direction: column; gap: 0; overflow: visible; padding: 2px 0 0; border-top: 1px solid var(--fg); }
   .site-nav li { border-bottom: 1px solid var(--border); padding: 2px 0; }
-  .site-nav a { display: flex; min-height: 44px; border-bottom: 0; border-left: 3px solid transparent; padding-left: 12px; margin-left: -3px; }
+  .site-nav a { display: flex; min-height: 44px; border-bottom: 0; border-left: 3px solid transparent; padding-left: 12px; margin-left: -3px; width: 100%; box-sizing: border-box; } /* width keeps the -3px shift from pushing the link 3px past the rail's right edge (a sideways scrollbar under classic scrollbars) */
   .site-nav a[aria-current="page"] { border-left-color: var(--sel); color: var(--sel-ink); }
-  .jump-search { max-width: none; margin: 0; flex: none; }
+  /* The search sits under the name and the switch, above the sections, so its results open under the field with the whole
+     height of the window to fall into (at the foot of the rail they had 100px). */
+  .brand { order: -2; }
+  .jump-search { order: -1; max-width: none; margin: 0; flex: none; }
   .header-actions { margin-top: auto; flex-wrap: wrap; }
   main.page { grid-column: 2; grid-row: 1; max-width: 1360px; width: 100%; margin: 0; padding: 48px 64px 64px; }
   .site-footer { grid-column: 2; grid-row: 2; margin-top: 0; }
@@ -925,13 +928,13 @@ a.src { white-space: nowrap; }
 /* Contents rail: the page's own outline under the page you are on */
 .rail-sub { margin: 0; padding: 0 0 6px 15px; list-style: none; border-left: 1px solid var(--border); margin-left: 4px; }
 .rail-sub li { list-style: none; border: 0; padding: 0; }
-.rail-sub a { display: flex; min-height: 36px; align-items: center; font-weight: 500; font-size: 14px; color: var(--fg); text-decoration: none; padding: 2px 0 2px 8px; border-left: 3px solid transparent; margin-left: -3px; border-bottom: 0; }
+.rail-sub a { display: flex; min-height: 36px; align-items: center; font-weight: 500; font-size: 14px; color: var(--fg); text-decoration: none; padding: 2px 0 2px 8px; border-left: 3px solid transparent; margin-left: -3px; border-bottom: 0; width: 100%; box-sizing: border-box; }
 .rail-sub a:hover { text-decoration: underline; }
 .rail-sub a[aria-current="page"] { border-left-color: var(--sel); font-weight: 700; }
 .rail-sub a[aria-current="location"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .rail-h { display: block; margin: 8px 0 2px 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .rail-sections ul { list-style: none; margin: 0; padding: 0; }
-@media (max-width: 1099px) { .rail-sub { display: none; } }
+@media (max-width: 1099.98px) { .rail-sub { display: none; } }
 @media (min-width: 1100px) { .jump { display: none; } }
 
 /* Phones: text links and the brand get a 44px target */

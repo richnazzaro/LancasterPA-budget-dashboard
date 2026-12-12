@@ -11,3 +11,7 @@ date,page,what_was_wrong,what_changed
 2026-12-11,"Overview, What changed (2026–27)","The largest cut tile said ""Under 0.5%"" while the note under it named a $5.1M (57.3%) cut in one function.",The tile names that function and its cut.
 2026-12-11,"Overview, Spending by area","Support Services' change read −$22K (−0.0%), a signed zero.",A change under 0.05% prints as (0.0%) with no sign.
 2026-12-11,"What changed, summary sentence","The property tax rates were rounded to three decimals (25.477 to 26.675 mills), unlike the form.","The rates are printed as the form prints them, to four decimals."
+2026-12-11,What changed,"An address for an earlier year (for example ?y=2025) showed 2026–27 with no word about it, and an earlier year's Overview linked to it as if it were that year.",The page says it covers 2026–27 only; the earlier year's Overview says so in place of the link.
+2026-12-11,Jump to…,"The list of results was a narrow strip at the bottom of the side column, one word per line.","The results open under the search field, wide enough to read."
+2026-12-11,Your taxes,"The side column listed ""Earned income tax change"" as the current section while that section was hidden.",A hidden section is not listed and never marked current.
+2026-12-11,Fund balance,"The page had no ""On this page"" outline in the side column.","The outline is there, as on the other pages."

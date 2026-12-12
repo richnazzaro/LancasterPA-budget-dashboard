@@ -1327,7 +1327,7 @@
     if (e.alt) {
       const alts = e.alt.map((a) => `${money(a.v)} (${a.sc} column)`).join(' and ');
       const which = e.sc === 'revised' ? ", the city's corrected unaudited balance, " : ' ';
-      notices.push(`The city's ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure${which}is shown.`);
+      notices.push(`${selfPos(true)} ${resBookYear(e)} budget book prints two different 12/31/${e.year} balances: ${alts} and ${money(end.v)} (${e.sc} column). The ${e.sc} figure${which}is shown.`);
     }
     // A printed column whose own lines do not add up: the printed lines stay; the note gives the gap (no box).
     const resGap = e.note ? `<p class="gap-note"><span class="gap-mark" aria-hidden="true">${GAP_SIGN}</span> ${esc(e.note)} The lines are shown as printed. ${knownLink()}</p>` : '';
@@ -3872,10 +3872,18 @@
       const c = S.c ? (force ? sumOf : ft)(rows.filter((e) => e.cmp).map((e) => e.cmp), S.c) : null;
       return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td>${mixed ? '<td class="hide-sm"></td>' : ''}<td class="hide-sm"></td>${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
     };
+    // "All income" is income by the page's own rule (isIncome): transfers in and the other revenue-book lines that are not
+    // income get their own rows, so the footer agrees with the income figure in the page header.
+    const allFundsIn = D.funds.indexOf(S.f) < 0;
+    const incRows = (revs) => {
+      const isInc = (e) => isIncome(e.sel || e.cmp, allFundsIn);
+      const tr = revs.filter((e) => !isInc(e) && nonIncome((e.sel || e.cmp).ai) === 'transfer'), other = revs.filter((e) => !isInc(e) && !tr.includes(e));
+      return rowOf('All income', revs.filter(isInc), false) + (tr.length ? rowOf('Transfers in (not income)', tr, true) : '') + (other.length ? rowOf('Other money in (not income)', other, true) : '');
+    };
     const footRows = mixed
       ? (T.kind === 'all'
-        ? rowOf('All spending', list.filter((e) => kindOf(e) === 'expense'), false) + rowOf('All income', list.filter((e) => kindOf(e) === 'revenue'), false)
-        : rowOf(T.kind === 'revenue' ? 'All income' : 'All spending', list, false))
+        ? rowOf('All spending', list.filter((e) => kindOf(e) === 'expense'), false) + incRows(list.filter((e) => kindOf(e) === 'revenue'))
+        : T.kind === 'revenue' ? incRows(list) : rowOf('All spending', list, false))
       : rowOf('Total', list, !!q);
     const left = list.length - T.shown;
     lastList = list;
@@ -4122,8 +4130,9 @@
   }
   function aboutHTML(question, entries, extra = '') {
     if (!entries.length && !extra) return '';
+    const asOf = CFG.org_as_of ? ` ${esc(CFG.org_as_of)}` : ''; // a government with no dated org chart says no year
     const body = entries.map((e) => `<div class="org-entry">${e.h ? `<h2 class="org-h">${esc(e.h)}</h2>` : ''}${descBody(e.t)}
-        <a class="org-src" href="${esc(descHref(e.p))}" target="_blank" rel="noopener" aria-label="${esc(e.h || question.replace(/\?$/, ''))}: open in the city's ${CFG.org_as_of} organization descriptions (PDF)" title="Open in the city's ${CFG.org_as_of} organization descriptions">Source document ↗</a></div>`).join('');
+        <a class="org-src" href="${esc(descHref(e.p))}" target="_blank" rel="noopener" aria-label="${esc(e.h || question.replace(/\?$/, ''))}: open in ${selfPos()}${asOf} organization descriptions (PDF)" title="Open in ${selfPos()}${asOf} organization descriptions">Source document ↗</a></div>`).join('');
     return `<details class="org-about"${aboutOpen ? ' open' : ''}><summary>${esc(question)}</summary><div class="org-about-body">${extra}${body}</div></details>`;
   }
   /* Old bureau links named a fund and a printed budget group ("general-fund--accounting-expense").
@@ -4183,9 +4192,6 @@
     // A one-level government (County) has no bureau list at all: its departments are the report's own, so the header
     // says nothing about units rather than "No bureaus". A department of income lines has no children either.
     const count = O.flat || dept.income ? '' : !dept.bureaus ? `No ${UW}s` : nBureaus ? `${nBureaus} ${UW}${nBureaus === 1 ? '' : 's'}` : '';
-    const subtitle = selRows.length
-      ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ')
-      : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
     // Bureau list: only for departments that have bureaus on the org chart. Several budget groups can make up one
     // bureau; budget groups that are not a bureau form one "department-wide" card, listed last.
     let bureauList = '', bureauPie = [], bureauPieHTML = '';
@@ -4226,6 +4232,10 @@
       byUnit: thin,
       allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
+    // The header counts the lines the table lists: when the page shows both sides the table holds every line of the department.
+    const subtitle = selRows.length
+      ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ')
+      : `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
@@ -4243,7 +4253,7 @@
       // Old link, renamed department or a unit that moved: go to the unit if it has a page, else its department.
       const lu = legacyUnit(route.bureau);
       if (lu >= 0) return { redirect: O.departments[O.units[lu].dept].bureaus ? unitHash(lu) : deptHash(O.units[lu].dept) };
-      return di >= 0 ? { redirect: deptHash(di) } : notFound('Bureau');
+      return notFound(V('unit', 'Bureau')); // a bureau that does not exist says so, as a bad department does
     }
     const unit = O.units[ui];
     if (!O.departments[di].bureaus) return { redirect: deptHash(di) }; // no bureau pages for departments without bureaus
@@ -4259,11 +4269,10 @@
     const scope = { unit: ui };
     const funds = [...new Set([...selRows, ...cmpRows].map((r) => r.fund))].map((f) => esc(fn(D.funds[f])));
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
-    const sub = [esc(O.departments[di].name), unit.division ? `${esc(unit.division)}${esc(V('division_suffix'))}` : '', ...funds, lineCountText(selRows, cmpRows)].filter(Boolean).join(' · ');
     let about;
     if (unit.kind === 'department-wide') {
       const groupsShown = [...new Set([...selRows, ...cmpRows].map((r) => bureauName(r.bureau)))].sort();
-      about = aboutHTML('What is this?', [], `<p>These budget lines are not a bureau on the city's ${CFG.org_as_of} org chart. They are budget groups the ${esc(O.departments[di].name)} department manages${groupsShown.length ? `, printed in the budget book as: ${esc(groupsShown.join('; '))}` : ''}.</p>`);
+      about = aboutHTML('What is this?', [], `<p>These budget lines are not a bureau on ${selfPos()}${CFG.org_as_of ? ` ${esc(CFG.org_as_of)}` : ''} org chart. They are budget groups the ${esc(O.departments[di].name)} department manages${groupsShown.length ? `, printed in the budget book as: ${esc(groupsShown.join('; '))}` : ''}.</p>`);
     } else {
       const q = /^Bureau\b/.test(unit.name) ? 'What does this bureau do?' : /^Office\b/.test(unit.name) ? 'What does this office do?' : `What does ${unit.name} do?`;
       about = aboutHTML(q, unit.desc);
@@ -4280,6 +4289,7 @@
       items: [], inGroups: [],
       allSel: scoped(k, { unit: ui, any: true }), allCmp: S.c ? scoped(S.c, { unit: ui, any: true }) : [],
     } : null;
+    const sub = [esc(O.departments[di].name), unit.division ? `${esc(unit.division)}${esc(V('division_suffix'))}` : '', ...funds, lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ');
     const v = entityView({ title: name, subtitle: thin ? SENT('proposed_total_only', 'The proposed report prints this department total only.') : sub, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: O.departments[di].name, href: deptHash(di) }, { label: name }], changes: thin ? thinDeptChangesHTML(di, ui) : deptChangesHTML(di, ui), scope, about: electedLineHTML(unit) + about, both, audit: auditedUnitHTML(ui) });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
   }
@@ -4969,13 +4979,22 @@
 
   /* What changed compares any two budgets: Budget year lists every year and figure the site has (as the main view does),
      and Compare with every other one. The County lists only the comparisons its changes.json holds, for its newest year. */
+  /* The years What changed can draw: every year a government that builds any pair has, otherwise the years of the comparisons
+     its changes.json holds (the County's and the School District's: the newest year only). One line, from the kind's words
+     (`changes_years_note`, with {years}), says so wherever a year outside them was asked for. */
+  const changeYears = () => (has('changes_any_pair') ? years() : [...new Set(Object.keys(CH?.comparisons || {}).map((id) => parseKey(id.split('~')[0]).y))]).sort((a, b) => a - b);
+  const changeYearsNote = () => {
+    const ys = changeYears();
+    return SENT('changes_years_note', 'What changed covers {years} only.').replace('{years}', ys.length > 2 ? rangeText(ys) : listWords(ys.map(yl)));
+  };
+  let wcYearFell = false; // the address asked for a year What changed cannot draw: the page says which years it can
   function changesFiltersHTML(c) {
     const all = figureKeys(), cty = has('changes_any_pair') ? null : Object.keys(CH.comparisons); // every pair, or only the pairs the data holds
     const toList = cty ? all.filter((k) => cty.some((x) => x.startsWith(`${k}~`))) : all;
     const fromList = cty ? all.filter((k) => cty.includes(`${c.to}~${k}`)) : compareKeys(c.to).filter((x) => x !== c.to);
     const present = new Set(Object.keys(c.scopes).filter((x) => x !== 'all').map((f) => D.funds.indexOf(f)));
     const funds = fundOptions(present, null);
-    const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? `What changed covers ${yl(D.newest_year)} only.` : '')
+    const fields = selField('f-y', 'ym', 'Budget year', figureOptions(toList, c.to), cty ? changeYearsNote() : '')
       + selField('f-c', 'c', 'Compare with', figureOptions(fromList, c.from))
       + selField('f-f', 'f', 'Fund', funds);
     return controlsWrap(fields, statusHTML(), explainHTML({ shown: [mOf(c.to)], comparing: [mOf(c.from)], funds: fundChoices(present, null).map(([v]) => v) }));
@@ -5057,7 +5076,7 @@
     const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
       <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
-      <p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p></section>`;
+      ${other && !changeYears().includes(S.y) ? `<p class="wc-note">${esc(changeYearsNote())}</p>` : `<p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p>`}</section>`;
   }
 
   /* The short summary under a department's or bureau's headline, from changes.json `summary` (scripts/changes.py
@@ -5218,7 +5237,11 @@
     if (!dr) return `<p class="wc-deptlink sec-changes-link">${link(`What changed across ${V('self_reference', 'this government')} →`)}</p>`;
     const name = unitPage ? unitLabel(ui) : O.departments[di].name, word = S.k === 'revenue' ? 'takes in' : 'spends';
     const d = vOf(dr[2]) - vOf(dr[1]), p = vOf(dr[1]) ? Math.abs(d / vOf(dr[1])) * 100 : null;
-    const lede = `In the ${esc(bud(c.to))}, ${esc(name)} ${word} ${dr[2] ? fig(dr[2], { text: mny(dr[2].v) }) : money(0)}${fund ? ` from the ${esc(fund)}` : ''}, ${d === 0 ? 'the same as' : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than`} ${labelIsBudget(c.from) ? `the ${esc(bud(c.from))}` : esc(seriesLabel(c.from))}.`;
+    // An Actual or Projected figure is not a budget: "In 2025, … spent", "In 2026, … expects to spend"; the fund reads as its own
+    // name ("from the General Fund", "from Children & Youth (Fund Y)").
+    const tm = parseKey(c.to).m, verb = tm === 'actual' ? (S.k === 'revenue' ? 'took in' : 'spent') : tm === 'projected' ? (S.k === 'revenue' ? 'expects to take in' : 'expects to spend') : word;
+    const inWhat = tm === 'actual' || tm === 'projected' ? esc(yl(parseKey(c.to).y)) : `the ${esc(bud(c.to))}`;
+    const lede = `In ${inWhat}, ${esc(name)} ${verb} ${dr[2] ? fig(dr[2], { text: mny(dr[2].v) }) : money(0)}${fund ? ` from ${/\bfund$/i.test(fn(fund)) ? 'the ' : ''}${esc(fn(fund))}` : ''}, ${d === 0 ? 'the same as' : `${mny(Math.abs(d))}${p == null ? '' : ` (${p.toFixed(1)}%)`} ${d > 0 ? 'more' : 'less'} than`} ${labelIsBudget(c.from) ? `the ${esc(bud(c.from))}` : esc(seriesLabel(c.from))}.`;
     const units = unitPage ? [] : b.by_unit.filter((r) => O.units[r[0]].dept === di).map(([u]) => ({ label: unitLabel(u), f: wcTotal(c.from, S.k, fund, (r) => r.unit === u), t: wcTotal(c.to, S.k, fund, (r) => r.unit === u), href: O.departments[di].bureaus ? unitHash(u) : null }));
     const fi = fund ? D.funds.indexOf(fund) : null;
     const mine = c.lines.map((ln, i) => i).filter((i) => { const ln = c.lines[i], a = acctOf(ln); return O.units[unitOfLine(ln)].dept === di && (!unitPage || unitOfLine(ln) === ui) && (fi == null || a[2] === fi) && acctKindOk(ln[0], S.k, fi == null); })
@@ -5238,11 +5261,12 @@
   /* ---------- contents rail: where you are, and the sections of this page ---------- */
   let railScroll = null;
   function renderRail(here, onUnit) {
-    document.querySelectorAll('#site-nav .rail-sub, #view .phone-toc').forEach((n) => n.remove());
+    document.querySelectorAll('#site-nav .rail-host, #site-nav .rail-sub, #view .phone-toc').forEach((n) => n.remove());
     if (railScroll) { window.removeEventListener('scroll', railScroll); railScroll = null; }
     // The outline hangs under the page you are on, never under another page.
-    const host = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
-    if (!host) return;
+    // A page with no entry of its own in the header (the School District's Fund balance: the owner has not decided on one) gets
+    // its outline as a closing entry of the list, with no link of its own.
+    const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
       const t = h?.textContent.trim().replace(/:.*$/, '').replace(/^.* (Budget|Spending|Revenue|Income) Breakdown$/i, '$1 breakdown');
@@ -5258,22 +5282,28 @@
       if (cur) trail.push(`<li><a href="${esc(selfHref())}" aria-current="page">${esc(cur)}</a></li>`);
     }
     if (!trail.length && !secs.length) return;
-    const list = secs.map((x) => `<li><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('');
+    // A section that is hidden (the Tax page's Earned income tax change, until a rate gives it something to say) is no entry in
+    // the outline and is never "current"; the entry is kept, hidden, so it comes back when the section does.
+    const li = (x) => `<li${x.el.hidden ? ' hidden' : ''}><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`;
+    const list = secs.map(li).join('');
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
     ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
-    host.appendChild(ul);
+    if (navHost) navHost.appendChild(ul);
+    else { const li = document.createElement('li'); li.className = 'rail-host'; li.appendChild(ul); $('site-nav').appendChild(li); }
     // Phones have no rail: the same outline sits under the page heading, closed.
     if (list) {
       const pageHead = document.querySelector('#view .page-head, #view header');
       const d = document.createElement('details'); d.className = 'phone-toc';
-      d.innerHTML = `<summary>On this page</summary><ul>${secs.map((x) => `<li><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`).join('')}</ul>`;
+      d.innerHTML = `<summary>On this page</summary><ul>${secs.map(li).join('')}</ul>`;
       pageHead?.insertAdjacentElement('afterend', d);
     }
     if (secs.length) {
       // Current section: the last one whose top has passed about a third of the way down the window.
       railScroll = () => {
         let cur = null;
-        for (const x of secs) if (x.el.getBoundingClientRect().top <= window.innerHeight * 0.35) cur = x;
+        for (const x of secs) if (!x.el.hidden && x.el.getBoundingClientRect().top <= window.innerHeight * 0.35) cur = x;
+        // Follow the sections that show now: one that hid or came back since the page was drawn.
+        document.querySelectorAll('#site-nav .rail-sub [data-scroll], #view .phone-toc [data-scroll]').forEach((a) => { const x = secs.find((y) => y.id === a.dataset.scroll); if (x) a.closest('li').hidden = x.el.hidden; });
         ul.querySelectorAll('[data-scroll]').forEach((a) => { if (cur && a.dataset.scroll === cur.id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
       };
       window.addEventListener('scroll', railScroll, { passive: true });
@@ -5290,11 +5320,13 @@
     route = r;
     if (scroll) { aboutOpen = false; explainOpen = false; controlsOpen = false; const ls = $('view-status'); if (ls) ls.textContent = ''; } // a new page: the last control announcement no longer applies
     if (q.get('c') === 'none') { applyQuery(q); S.c = ''; } else applyQuery(q);
+    const askedY = q.get('y');
     // /fund-balance only exists for a government whose forms print the page (manifest `fund_balance_page`): elsewhere an old
     // link or bookmark opens that government's reserve view, where the balance is shown.
     if (route.name === 'balance' && !CFG.fund_balance_page) { navigate(homeHash(D.reserve ? { f: D.reserve.name } : { f: DEFAULT_FUND }), true); return; }
     if (route.name !== 'home' && route.name !== 'balance' && (route.name !== 'changes' || !has('changes_any_pair')) && isReserve()) S.f = DEFAULT_FUND; // the reserve has no departments or bureaus
     if (route.name === 'changes' && !has('changes_any_pair') && S.y !== D.newest_year) { S.y = D.newest_year; S.m = defaultMeasure(S.y); S.c = defaultCompare(S.y, S.m); } // only the pairs the data holds are shown
+    wcYearFell = route.name === 'changes' && askedY != null && +askedY !== S.y; // any year What changed cannot draw opens the newest, and says so
     // A year its reports print only at department level: the report prints the year before beside it and nothing else at
     // that level, so Compare with is that year or none -- never a year the reports do not print.
     if (D.granularity && D.granularity[key(S.y, S.m)] === 'department') {
@@ -5327,6 +5359,7 @@
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
     if (page.redirect) { navigate(page.redirect, true); return; }
+    if (wcYearFell && page.html) page.html = page.html.replace('</header>', `</header><p class="hint wc-yearnote" role="status">${esc(changeYearsNote())}</p>`);
     if (route.name === 'about') document.title = pageTitle('About the data');
     else if (route.name === 'missing') document.title = pageTitle('Page not found');
     $('view').innerHTML = page.html;
@@ -5566,6 +5599,20 @@
     if (!input || !list) return;
     let items = [], active = -1;
     const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+    // The results sit directly under the field, at least 360px wide (or the field's width, if wider) so a name is not one
+    // word per line in the narrow rail, and no taller than the room left in the window; the list scrolls inside that.
+    // It is fixed to the window, because the rail clips anything that overflows it. When the field sits so low that less
+    // than 220px is left under it (the bottom of the rail), the list opens above the field instead, in the larger room.
+    const place = () => {
+      if (list.hidden) return;
+      const r = input.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8;
+      const width = Math.min(Math.max(360, r.width), vw - 2 * pad), left = Math.max(pad, Math.min(r.left, vw - pad - width));
+      const below = vh - r.bottom - 4 - pad, above = r.top - 4 - pad, up = below < 220 && above > below;
+      Object.assign(list.style, { position: 'fixed', left: `${left}px`, width: `${width}px`, right: 'auto', maxHeight: `${Math.max(120, up ? above : below)}px`,
+        top: up ? 'auto' : `${r.bottom + 4}px`, bottom: up ? `${vh - r.top + 4}px` : 'auto' });
+    };
+    window.addEventListener('resize', place);
+    document.addEventListener('scroll', place, true);
     const setActive = (i) => {
       active = i;
       list.querySelectorAll('[role=option]').forEach((o, n) => { o.setAttribute('aria-selected', String(n === i)); if (n === i) o.scrollIntoView({ block: 'nearest' }); });
@@ -5580,11 +5627,14 @@
       const hits = jumpIndex.filter((x) => toks.every((t) => x.hay.includes(t)));
       hits.sort((a, b) => a.rank - b.rank || (b.hay.startsWith(q) - a.hay.startsWith(q)) || a.name.localeCompare(b.name));
       const take = (t, n) => hits.filter((x) => x.t === t).slice(0, n);
-      const jt = JT();
-      items = [...take(jt[0], 4), ...take(jt[1], 6), ...take(jt[2], 8)];
+      // A government with no middle level names two levels alike (County: Department, Department, Line item): the
+      // repeated name is one group, so no department is listed twice.
+      const jt = JT(), cap = [4, 6, 8];
+      items = jt.flatMap((t, i) => (jt.indexOf(t) === i ? take(t, cap[i]) : []));
       list.innerHTML = items.length ? items.map((it, i) => `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"><span class="jt">${it.t}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`).join('')
         : '<li class="jump-none" role="presentation">No matches</li>';
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      place();
       setActive(items.length ? 0 : -1);
       status.textContent = items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
     }
@@ -6386,7 +6436,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
       const bi = taxByIncomeHTML(govs);
-      if ($('tx-byinc')) $('tx-byinc').hidden = !bi.on;
+      if ($('tx-byinc')) { $('tx-byinc').hidden = !bi.on; railScroll?.(); } // the rail lists it only while it shows
       if ($('tx-byinc-body')) $('tx-byinc-body').innerHTML = bi.html;
     };
     form.addEventListener('input', sync);
@@ -6931,7 +6981,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's
       // reserve view (its Fund list entry), as that government's own address for the page would send the reader.
       const toReserve = tail === 'fund-balance' && !GOV(id).fund_balance_page && GOV(id).reserve_name;
-      a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : tail));
+      // A page the other government does not have lands on its Overview, not on "Page not found" (the same tests the
+      // routes and the header nav use: its features, its calendar block, its tax rates).
+      const g = GOV(id), feats = g.features || {};
+      const lacks = (tail === 'capital' && !feats.capital) || (tail === 'home-rule' && !g.calendar?.home_rule) || (tail === 'budget-calendar' && !feats.budget_calendar)
+        || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length));
+      a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : lacks ? '' : tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
