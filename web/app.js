@@ -5833,7 +5833,20 @@ ${L.columns.map((keys) => `        <div class="about-col">
   };
   // "2022–2027"; years shown by a label that has its own dash read "2025–26 to 2026–27".
   const rangeText = (ys) => (ys.length === 1 ? yl(ys[0]) : `${yl(ys[0])}${CFG?.fiscal_year ? ' to ' : '–'}${yl(ys[ys.length - 1])}`);
-  const fundYears = (i) => rangeText([...new Set(Object.values(D.series).filter((x) => x.funds.includes(i)).map((x) => x.year))].sort((a, b) => a - b));
+  // Which figures a fund has in the data. A fund with the same figures (measure and year) as the government's other
+  // funds reads as one range of years; a fund whose figures differ (a fund the newest book no longer prints an
+  // actual for) names each figure and its years, so a range never implies a figure the data does not have.
+  function fundYears(i) {
+    const all = Object.values(D.series), mine = all.filter((x) => x.funds.includes(i));
+    const key = (x) => `${x.measure}|${x.year}`, have = new Set(mine.map(key));
+    // The fullest fund's figures are the government's common set.
+    const full = Math.max(...D.funds.map((_, f) => new Set(all.filter((x) => x.funds.includes(f)).map(key)).size));
+    if (have.size >= full) return rangeText([...new Set(mine.map((x) => x.year))].sort((a, b) => a - b));
+    const by = new Map();
+    for (const x of mine) by.set(x.measure, [...(by.get(x.measure) || []), x.year]);
+    const runs = (ys) => { const out = []; [...new Set(ys)].sort((a, b) => a - b).forEach((y) => { const l = out[out.length - 1]; if (l && y === l[1] + 1) l[1] = y; else out.push([y, y]); }); return out.map(([f, t]) => rangeText(f === t ? [f] : [f, t])); };
+    return [...by.entries()].map(([m, ys]) => `${LABEL[m] || m} ${runs(ys).join(', ')}`).join('; ');
+  }
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
   const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
@@ -6303,7 +6316,14 @@ ${L.columns.map((keys) => `        <div class="about-col">
         const same = !!cx && tax === 'real_estate' && reval.includes(g) && cn.base != null && cx.base === cn.base;
         if (same) cx = { amt: null, base: cx.base };
         const d = cx && cx.amt != null && cn.amt != null ? cx.amt - cn.amt : null;
-        lines.push({ g, tax, rn, rx, cn, cx, d, same });
+        // The year(s) of assessed value a reassessed-roll property line still waits for (a line with a next-year rate only).
+        const needs = [];
+        if (tax === 'real_estate' && rx && !same) {
+          const ya = rn.assessed_year, yb = taxRow(g, tax, next)?.assessed_year ?? ya;
+          if (cn.base == null) needs.push(ya);
+          if (yb !== ya && cx.base == null) needs.push(yb);
+        }
+        lines.push({ g, tax, rn, rx, cn, cx, d, same, needs });
         G[g].n += 1;
         if (cn.amt == null) G[g].nowOk = false; else G[g].now += cn.amt;
         if (!rx) G[g].set = false; else if (cx.amt == null) G[g].nextOk = false; else G[g].next += cx.amt;
@@ -6319,23 +6339,39 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // The change covers the governments with next year's rates; the others show this year only.
       from: counted.reduce((s, L) => s + L.cn.amt, 0), to: counted.reduce((s, L) => s + L.cx.amt, 0),
       ok: counted.length > 0 && !lines.some((L) => L.same), same: lines.some((L) => L.same), counted, missing,
+      // A property tax line missing a value: no total at all, since it would be built from one side of the change.
+      needsValue: lines.some((L) => L.needs.length),
       withNext, unset: gs.filter((g) => !G[g].set) };
     return { now, next, col, lines, G, gs, all };
   }
   const taxLineName = (L, M) => `${M.gs.length > 1 ? `${govShort(L.g)} ` : ''}${TAX_NAME[L.tax].toLowerCase()}`.replace(/^./, (c) => c.toUpperCase());
-  const taxChgHTML = (d, base) => `<span class="${d > 0.5 ? 'up' : d < -0.5 ? 'down' : ''}">${signMoney(d)}</span>${base ? `<span class="tx-pct">${signPct(d, base)}</span>` : ''}`;
+  // A change that rounds to $0 reads "No change", the words the rest of the site uses, with no percentage.
+  const taxChgHTML = (d, base) => (Math.round(d) === 0 ? '<span>No change</span>'
+    : `<span class="${d > 0.5 ? 'up' : d < -0.5 ? 'down' : ''}">${signMoney(d)}</span>${base ? `<span class="tx-pct">${signPct(d, base)}</span>` : ''}`);
   // How your taxes change: one line per tax (this year → next year, and the change), then the total.
   function taxSummaryHTML(M) {
     const { now, col, all } = M;
     const row = (name, from, to, chg, cls = '') => `<li class="tx-sum-row${cls}"><span class="tx-sum-name">${name}</span><span class="tx-sum-span">${from} → ${to}</span><span class="tx-sum-chg">${chg}</span></li>`;
+    const T = BASE.site.tax_estimate || {}, R = T.reassessment_year;
+    const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
+    // What a property line waits for, in the reader's words: the reassessment notice or the current bill.
+    const needsText = (L) => taxFill(L.needs.length > 1 ? T.needs_both_values : R && L.needs[0] >= R ? T.needs_reassessed_value : T.needs_current_value);
     const items = M.lines.map((L) => {
       const name = esc(taxLineName(L, M));
+      if (typed && L.needs.length && needsText(L)) return `<li class="tx-sum-row tx-sum-unset"><span class="tx-sum-name">${name}:</span><span class="tx-sum-span">${needsText(L)}</span><span class="tx-sum-chg"></span></li>`;
       if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(String(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
       return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), L.cx.amt == null ? '—' : money(L.cx.amt), L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt));
     });
     let total = '', samePrompt = '';
     if (all.same) samePrompt = `<p class="tx-deck tx-same" role="status">${taxFill(BASE.site.tax_estimate?.same_value_prompt)}</p>`;
-    else if (all.withNext.length && all.counted.length) {
+    else if (all.needsValue && typed) {
+      // The taxes with both values, in words; a total would be built from one side of the change.
+      const part = all.counted.map((L) => {
+        const dd = L.d, nm = taxLineName(L, M);
+        return Math.round(dd) === 0 ? `${nm} does not change, at ${money(L.cn.amt)}` : `${nm} goes ${dd > 0 ? 'up' : 'down'} by ${money(Math.abs(dd))} a year, from ${money(L.cn.amt)} to ${money(L.cx.amt)}`;
+      });
+      samePrompt = `<p class="tx-deck tx-partial" role="status">${part.length ? `${esc(part.join('. '))}. ` : ''}${taxFill(T.no_total_note)}</p>`;
+    } else if (all.withNext.length && all.counted.length) {
       const d = all.ok ? all.to - all.from : null;
       const word = d == null ? 'Total change' : d > 0.5 ? 'Total increase' : d < -0.5 ? 'Total decrease' : 'Total change';
       // What the total leaves out: governments with no rate yet, and taxes still waiting for a value to apply to.
@@ -6348,7 +6384,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const head = `<p class="tx-sum-head"><span>${esc(String(now))} → ${esc(col.label)}</span></p>`;
     const empty = M.lines.every((L) => L.cn.amt == null) ? '<p class="tx-deck">Type in your values above to see how your taxes change.</p>' : '';
     const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${M.next} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
-    const missNote = !all.same && !empty && all.missing.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(all.missing.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(all.missing.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
+    const miss = all.needsValue ? all.missing.filter((L) => !L.needs.length) : all.missing;  // a property line waiting for a value says so on its own line
+    const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
     return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
   }
   // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
@@ -6382,7 +6419,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
     const grandName = gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`;
     // The grand total adds the taxes whose inputs are known, like the summary above it, and names what is still missing.
-    if (!all.same && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
+    if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
     else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
@@ -6545,7 +6582,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <div class="panel-note">${T.capital_financing || ''}</div>
         <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
           <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
-          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}${f.note ? `<span class="cap-paid-note">${esc(f.note)}</span>` : ''}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>`).join('')}</tbody>
+          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>${f.note ? `<tr class="cap-fin-note${f.label === 'Unfunded' ? ' cap-unfunded' : ''}"><td colspan="3"><span class="cap-paid-note">${esc(f.note)}</span></td></tr>` : ''}`).join('')}</tbody>
           <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
         </table></div>
         ${P.bonds && P.bonds.length ? `<h3 class="wc-h3">The bond issues behind it</h3>

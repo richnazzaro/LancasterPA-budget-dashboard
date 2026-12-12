@@ -1679,5 +1679,8 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .cap-tag::before { content: "("; }
 .cap-tag::after { content: ")"; }
 .cap-fin tbody th[scope="row"] { font-weight: 600; }
+/* A row's note sits on its own line under the row, so the label and its amount stay on one line. */
+.cap-fin tbody tr:has(+ .cap-fin-note) > * { border-bottom: 0; }
+.cap-fin tr.cap-fin-note td { padding-top: 0; }
 .cap-fin tr.cap-unfunded th[scope="row"] { color: var(--red); }
 .cap-fin td.num, .cap-summary td.num { white-space: nowrap; }

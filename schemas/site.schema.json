@@ -128,6 +128,34 @@
       "Two values, because every property was reassessed for {year}: type the value on your current {now} bill in the first box and the value on your {year} reassessment notice in the second."
      ]
     },
+    "needs_reassessed_value": {
+     "type": "string",
+     "description": "What a property tax line says in place of its amounts when the value on the reassessment notice is missing (the line is shown as \"<tax name>: <this text>\"). {now} and {year} are filled in.",
+     "examples": [
+      "needs the value on your reassessment notice"
+     ]
+    },
+    "needs_current_value": {
+     "type": "string",
+     "description": "What a property tax line says in place of its amounts when the value on this year's bill is missing. {now} and {year} are filled in.",
+     "examples": [
+      "needs the value on your {now} bill"
+     ]
+    },
+    "needs_both_values": {
+     "type": "string",
+     "description": "What a property tax line says in place of its amounts when both the value on this year's bill and the value on the reassessment notice are missing. {now} and {year} are filled in.",
+     "examples": [
+      "needs the value on your {now} bill and the value on your reassessment notice"
+     ]
+    },
+    "no_total_note": {
+     "type": "string",
+     "description": "The sentence after the taxes that do have both values, in place of the total, while a property tax value is missing (a total built from one side of the change would mislead).",
+     "examples": [
+      "There is no total until every property tax has its values."
+     ]
+    },
     "same_value_prompt": {
      "type": "string",
      "description": "What the page says in place of the total when the two assessed values are the same in a reassessment year (the comparison would show the rate change only, not the reader's bill). {year} is the reassessment year.",

@@ -1,5 +1,5 @@
 code,fund,class,lines,evidence
-499000,,draw,Fund Balance Reserve,"Money taken from the fund's own savings to balance the budget, not money coming in. The General Fund's draw is the deficit on the Fund Balance Projection page."
+499000,,draw,Fund Balance Reserve,"Money taken from the fund's own reserve to balance the budget, not money coming in. The General Fund's draw is the deficit on the Fund Balance Projection page."
 404300,,transfer,Tsfr'd From Utility Funds,"The book's note: ""Revenue is derived from interfund transfers to the General Fund from the Water Fund."""
 404500,,charge,SF - Admin Indirect Costs,Indirect costs charged to the Sewer Fund under the City's full cost allocation plan (the book's note).
 404600,,charge,WF - Admin Indirect Costs,Indirect costs charged to the Water Fund under the City's full cost allocation plan.

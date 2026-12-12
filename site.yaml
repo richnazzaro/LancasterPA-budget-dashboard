@@ -18,6 +18,10 @@ tax_estimate:
   mill_note: A rate of 1 mill is $1 of tax for every $1,000 of assessed value.
   two_values_intro: "Two values, because every property was reassessed for {year}: type the value on your current {now} bill in the first box and the value on your {year} reassessment notice in the second."
   same_value_prompt: "Enter the value on your reassessment notice for {year}. With the same value in both years the comparison shows the rate change only, not your bill."
+  needs_reassessed_value: needs the value on your reassessment notice   # the property line's words when its {year} value is missing
+  needs_current_value: needs the value on your {now} bill                # ... when the {now} value is missing
+  needs_both_values: needs the value on your {now} bill and the value on your reassessment notice   # ... when both are missing
+  no_total_note: There is no total until every property tax has its values.   # in place of the total while a property value is missing
   combinations:                                  # what the tax page can add up: each with its label and governments
     - id: both
       label: City and County (property in the City)
@@ -28,6 +32,9 @@ tax_estimate:
     - id: county
       label: County only (outside the City)
       governments: [lancaster-county]
+    - id: county-school
+      label: County and School (outside the City)
+      governments: [lancaster-county, lancaster-sd]
     - id: school
       label: School only
       governments: [lancaster-sd]
