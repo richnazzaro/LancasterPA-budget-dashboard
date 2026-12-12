@@ -641,7 +641,10 @@ def summaries(budget: dict, comp: dict, shifts: list, codes: dict, units: list) 
                         s["cat_drivers"].append([c, clean(dv), d, p])
                     oppc = sorted(((c, sum(delta(i) for i in l), l) for c, l in by_cat.items()), key=lambda x: x[1] * sign)
                     s["cat_opp"] = []
-                    for c, dv, l in [x for x in oppc if x[1] * sign < 0][:2]:
+                    # The same materiality as the drivers: a category move under DRIVER_SHARE of the net change is not
+                    # led with (the Bureau of Police's "Debt, Transfers & Allocations −$445" beside $1.1M of increases);
+                    # with none left, the page names the lines that fell instead.
+                    for c, dv, l in [x for x in oppc if x[1] * sign < 0 and abs(x[1]) >= DRIVER_SHARE * abs(net)][:2]:
                         top = max(l, key=lambda i: abs(delta(i)))
                         ln = comp["lines"][top]
                         d, p = (ln[5], ln[6]) if ln[5] is not None else (ln[2], ln[3])

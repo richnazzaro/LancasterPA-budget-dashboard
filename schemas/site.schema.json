@@ -135,6 +135,34 @@
       "Enter the value on your reassessment notice for {year}. With the same value in both years the comparison shows the rate change only, not your bill."
      ]
     },
+    "reassessed_bill_note": {
+     "type": "string",
+     "description": "The sentence under a property tax tile for the reassessment year, on a government whose rate for that year is levied on the reassessed values (the Overview's What changed tile and What it costs you). It is followed by reassessed_link, which opens that government's tax page. {year} is the reassessment year.",
+     "examples": [
+      "Every property was reassessed for {year}; your bill depends on your new value."
+     ]
+    },
+    "reassessed_link": {
+     "type": "string",
+     "description": "The text of the link after reassessed_bill_note, to the government's tax page.",
+     "examples": [
+      "Estimate it →"
+     ]
+    },
+    "reassessed_no_change": {
+     "type": "string",
+     "description": "What a property tax tile says, in place of a change in mills, when the two rates are on different assessments and the government's own note prints no change in the levy (a mill difference across valuation bases is never computed).",
+     "examples": [
+      "No change in the levy; the rates are on different assessments"
+     ]
+    },
+    "reassessed_not_comparable": {
+     "type": "string",
+     "description": "What a property tax tile says, in place of a change in mills, when the two rates are on different assessments and no note prints the change in the levy.",
+     "examples": [
+      "Not compared: the rates are on different assessments"
+     ]
+    },
     "lookup": {
      "type": "array",
      "description": "Outside websites where a reader can look up their assessed value, one per assessment year.",
