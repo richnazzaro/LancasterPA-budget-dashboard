@@ -73,6 +73,7 @@ from check_debt import check_audited_debt
 from check_net_position import check_net_position
 from check_population import check_population
 from check_pensions import check_pensions
+import check_roles
 from crosscheck_audit import LINE_SECTIONS, applies, codes_of, load_mapping
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1429,7 +1430,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV) + check_about(GOV)
+        cap_failures = check_capital(GOV) + check_about(GOV) + check_roles.check(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -1519,6 +1520,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_net_position(budget, budget["docs"])
     failures += check_population(budget, budget["docs"], GOV)
     failures += check_pensions(budget, budget["docs"])
+    failures += check_roles.check(GOV)
     failures += tax_limit.check(budget, gov=GOV)
     failures += tax_rates.check()
     failures += build_pages.check(GOV.id)   # a page at every address of this government (scripts/build_pages.py)

@@ -75,6 +75,7 @@ from build_population import build_population
 from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
+import build_roles
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -396,6 +397,9 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     # The capital plan (scripts/build_capital.py): its own file, read only by the capital page. A government with no
     # capital book writes nothing here and its pages stay as they were.
     build_capital.write(processed, gov, out)
+    # Staff roles (scripts/build_roles.py; mapping/state_staff.yaml): its own file, read only by the roles page. A
+    # government with no role tables writes nothing here and its pages stay as they were.
+    build_roles.write(processed, gov, out)
     # "What changed" for the newest year (scripts/changes.py): comparisons, fund shifts, positions, policy notes.
     changes = build_changes(budget, processed, designated, newest, aliases, gov)
     write_json(out / "changes.json", changes)

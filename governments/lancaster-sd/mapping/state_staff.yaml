@@ -1,0 +1,90 @@
+# The state's staff report for this government: which district (AUN), where the workbooks come from, and one row for
+# every school year read. The workbooks are the publisher's, not the site's: they are read by
+# scripts/extract_pde_staff.py into data/processed/<id>/roles/ (aggregate counts only: no name, person id or other
+# personal detail is ever written), and scripts/build_roles.py turns those CSVs into the roles page's JSON. The
+# publisher prints two reports and this file names both: the individual staff report (one row per person, counted) and,
+# for each year that has one, the support personnel report (counts per LEA, read into support_staff.csv).
+# Schema: schemas/state_staff.schema.json. Check with: python scripts/validate_config.py
+# Keys and values here are facts about the government and the publisher's files, never about a person.
+
+# The district's AUN (the state's own nine-digit district number): the reader keeps the rows whose AUN column is this.
+aun: "113364002"
+
+# The report these workbooks are: named as its publisher names it, with the address of the publisher's hub page.
+source:
+  name: "Professional Personnel Individual Staff Report"
+  publisher: "Pennsylvania Department of Education"
+  hub: "https://www.pa.gov/agencies/education/data-and-reporting/school-staff/professional-and-support-personnel"
+
+# One row per school year read, oldest first. `school_year` is the year the workbook reports on and names the file
+# (`<school_year>.xlsx` in the reader's --src folder). `snapshot` is the staff-count date the report takes;
+# `file_created` the date the publisher's file was made. `summary_people` is the total the publisher's own summary
+# report prints for the district that year: scripts/check_roles.py requires the people counted here to equal it, so a
+# year is only listed once its summary has been read.
+#
+# A year's `support` block names the publisher's support personnel workbook for that year and the Total it prints:
+# `url` and `file_created` say where that file is and when it was made, and `full_time`/`part_time`/`people` are the
+# file's own Total row. scripts/check_roles.py requires the counts read from the workbook to equal these, and
+# scripts/extract_pde_staff.py prints both when the five categories add up to something else. A year with no support
+# workbook carries no `support` block: its support counts are simply not shown.
+years:
+  - school_year: "2021-22"
+    snapshot: "2021-10-01"
+    file_created: "2022-07-26"
+    url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2021-22%20professional%20personnel%20individual%20staff%20report.xlsx"
+    summary_url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2021-22%20professional%20staff%20summary%20report.xlsx"
+    summary_people: 1027
+    support:
+      url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2021-22%20public%20school%20support%20personnel.xlsx"
+      file_created: "2023-09-07"
+      full_time: 499
+      part_time: 41
+      people: 540
+  - school_year: "2022-23"
+    snapshot: "2022-10-03"
+    file_created: "2023-04-14"
+    url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2022-23%20professional%20personnel%20individual%20staff%20report.xlsx"
+    summary_url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2022-23%20professional%20staff%20summary%20report.xlsx"
+    summary_people: 1017
+    support:
+      url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2022-23%20public%20school%20support%20personnel.xlsx"
+      file_created: "2023-09-06"
+      full_time: 487
+      part_time: 28
+      people: 515
+  - school_year: "2023-24"
+    snapshot: "2023-10-02"
+    file_created: "2024-05-31"
+    url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2023-24%20professional%20personnel%20individual%20staff.xlsx"
+    summary_url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2023-24%20professional%20staff%20summary%20report.xlsx"
+    summary_people: 1096
+    support:
+      url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2023-24%20public%20school%20support%20personnel.xlsx"
+      file_created: "2024-04-24"
+      full_time: 464
+      part_time: 14
+      people: 478
+  - school_year: "2024-25"
+    snapshot: "2024-10-01"
+    file_created: "2025-04-08"
+    url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2024-25%20professional%20personnel%20individual%20staff.xlsx"
+    summary_url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2024-25%20professional%20staff%20summary%20report.xlsx"
+    summary_people: 1130
+    support:
+      url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2024-25%20public%20school%20support%20personnel.xlsx"
+      file_created: "2025-05-07"
+      full_time: 543
+      part_time: 12
+      people: 555
+  - school_year: "2025-26"
+    snapshot: "2025-10-01"
+    file_created: "2026-04-15"
+    url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2025-26%20professional%20personnel%20individual%20staff.xlsx"
+    summary_url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2025-26%20professional%20staff%20summary%20report.xlsx"
+    summary_people: 1135
+    support:
+      url: "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2025-26%20public%20school%20support%20personnel.xlsx"
+      file_created: "2026-05-12"
+      full_time: 579
+      part_time: 16
+      people: 595

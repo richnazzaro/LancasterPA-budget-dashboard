@@ -55,6 +55,7 @@ SCHEMA_FOR = {
     "about": "about.schema.json",
     "terms": "terms.schema.json",
     "tax_limit": "tax_limit.schema.json",
+    "state_staff": "state_staff.schema.json",
 }
 
 

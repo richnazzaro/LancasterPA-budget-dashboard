@@ -409,7 +409,8 @@
         "context_facts": {"$ref": "#/$defs/feature_mode", "description": "Context figures from outside the budget tables (tax rate history, ratings, grants), each with its source page. auto, on or off.", "examples": ["off"]},
         "unit_descriptions": {"$ref": "#/$defs/feature_mode", "description": "Descriptions of departments and units from the government's own documents. auto, on or off.", "examples": ["auto"]},
         "income_sources": {"$ref": "#/$defs/feature_mode", "description": "The Income Sources breakdown (taxes one by one, grants...). auto, on or off.", "examples": ["auto"]},
-        "capital": {"$ref": "#/$defs/feature_mode", "description": "The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages.", "examples": ["auto"]}
+        "capital": {"$ref": "#/$defs/feature_mode", "description": "The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages.", "examples": ["auto"]},
+        "roles": {"$ref": "#/$defs/feature_mode", "description": "The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data.", "examples": ["auto"]}
       }
     },
     "vocabulary": {
