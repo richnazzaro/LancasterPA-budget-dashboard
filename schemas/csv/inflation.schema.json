@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/inflation.schema.json",
+  "title": "inflation.csv",
+  "description": "The price index the projection model deflates a government's own budget history by, one row per published month and nothing derived: the annual average, the annual change and the newest 12-month change are all computed from these rows by scripts/build_projections.py, so no hand-entered percentage can disagree with the index it came from. From the U.S. Bureau of Labor Statistics, series CUUR0000SA0 — the Consumer Price Index for All Urban Consumers, U.S. city average, all items, not seasonally adjusted. A month the Bureau did not publish has no row; a year with fewer than twelve rows is a partial year and the model says so on the page rather than filling the gap. Not a budget figure and never shown as one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["month", "cpi_u", "source_url", "evidence"],
+  "properties": {
+    "month": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The month the index is for, YYYY-MM, as the Bureau publishes it.",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "examples": ["2026-11"]
+    },
+    "cpi_u": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The index value for that month, as published, three decimals. 1982-84 = 100. Never a percentage.",
+      "pattern": "^1\\d\\d\\.\\d{3}$|^2\\d\\d\\.\\d{3}$|^3\\d\\d\\.\\d{3}$",
+      "examples": ["336.040"]
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The address the value was read from: the Bureau's series page for CUUR0000SA0. Every row carries one; the index is never a figure the repository holds a document for.",
+      "pattern": "^https?://",
+      "examples": ["https://data.bls.gov/timeseries/CUUR0000SA0"]
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Which series and which month's cell the value is, in the publisher's own words, so the row can be found again.",
+      "minLength": 1,
+      "examples": ["Series CUUR0000SA0 (CPI-U, U.S. city average, all items, not seasonally adjusted), 2026 M11"]
+    }
+  }
+}

@@ -32,6 +32,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [funds.csv](#fundscsv)
   - [income_rules.csv](#income_rulescsv)
   - [income_sources.csv](#income_sourcescsv)
+  - [inflation.csv](#inflationcsv)
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
@@ -757,6 +758,19 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 | `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund. |  |
 | `source` | text | yes | The income source name shown on the site. | `Real estate tax` |
 | `evidence` | text | yes | Where the book prints the line, quoting its exact name. | `Line "City Real Estate Taxes" in Tax Revenue.` |
+
+### inflation.csv
+
+The price index the projection model deflates a government's own budget history by, one row per published month and nothing derived: the annual average, the annual change and the newest 12-month change are all computed from these rows by scripts/build_projections.py, so no hand-entered percentage can disagree with the index it came from. From the U.S. Bureau of Labor Statistics, series CUUR0000SA0 — the Consumer Price Index for All Urban Consumers, U.S. city average, all items, not seasonally adjusted. A month the Bureau did not publish has no row; a year with fewer than twelve rows is a partial year and the model says so on the page rather than filling the gap. Not a budget figure and never shown as one.
+
+Schema: `schemas/csv/inflation.schema.json`. Today's file(s): `governments/lancaster-county/mapping/inflation.csv`, `governments/lancaster-sd/mapping/inflation.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `month` | text | column yes, value may be empty | The month the index is for, YYYY-MM, as the Bureau publishes it. | `2026-11` |
+| `cpi_u` | number | column yes, value may be empty | The index value for that month, as published, three decimals. 1982-84 = 100. Never a percentage. | `336.040` |
+| `source_url` | text | column yes, value may be empty | The address the value was read from: the Bureau's series page for CUUR0000SA0. Every row carries one; the index is never a figure the repository holds a document for. | `https://data.bls.gov/timeseries/CUUR0000SA0` |
+| `evidence` | text | yes | Which series and which month's cell the value is, in the publisher's own words, so the row can be found again. | `Series CUUR0000SA0 (CPI-U, U.S. city average, all items, not season...` |
 
 ### known_issues.csv
 
