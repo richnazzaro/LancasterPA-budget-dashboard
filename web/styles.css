@@ -1437,7 +1437,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-scale span[data-first] { transform: none; }
 /* The axis ends on its last label: the final one hangs inside the plot rather than straddling the edge. */
 .mv-scale span:last-child { transform: translateX(-100%); }
-.mv-bars { position: relative; padding-bottom: 46px; }
+.mv-bars { position: relative; padding-bottom: 6px; }
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
 .mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
 .mv-barwrap { position: relative; height: 44px; }
@@ -1470,11 +1470,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-amt { text-align: right; font: 600 16.5px/1 var(--font); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--fg); }
 .mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
-.mv-bracket { position: absolute; bottom: 26px; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
-/* The caption labels the bracket, so it hangs from the bracket's right end — under the bar's end, in the
-   reader's eye — rather than floating to the left of it with a gap. */
-.mv-cap { position: absolute; right: 0; top: 13px; white-space: nowrap;
-  font: 700 12.5px/1.3 var(--font); color: var(--red); }
+ /* The gap's bracket and its caption: the bracket is placed on the bar's own scale, the caption sits in flow under it
+   and wraps inside the panel. A long caption (a form's other-financing split can run to three lines) must never run off
+   the panel's left edge, which is what a right-anchored, non-wrapping caption did at desktop widths under about 1300px. */
+.mv-gap { position: relative; padding-top: 12px; }
+.mv-gap .mv-bracket { position: absolute; top: 0; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
+.mv-cap { box-sizing: border-box; padding-right: 132px; margin: 5px 0 0 auto; text-align: right;
+  white-space: normal; overflow-wrap: break-word; font: 700 12.5px/1.3 var(--font); color: var(--red); }
 .mv-gapnote { display: none; }
 .mv-split { margin-top: 22px; }
 .mv-split .panel-note { margin: 6px 0 8px; }
@@ -1638,7 +1640,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
      running into its neighbour. */
   .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
   .mv-seg { padding: 0 6px; }
-  .mv-rule, .mv-bracket { display: none; }
+  .mv-rule, .mv-gap { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);
     font: 700 12.5px/1.3 var(--font); color: var(--red); }
