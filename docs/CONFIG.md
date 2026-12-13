@@ -20,6 +20,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [assessed_values.csv](#assessed_valuescsv)
   - [audit_lines.csv](#audit_linescsv)
   - [audited_debt.csv](#audited_debtcsv)
   - [capital_bonds.csv](#capital_bondscsv)
@@ -37,6 +38,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [income_rules.csv](#income_rulescsv)
   - [income_sources.csv](#income_sourcescsv)
   - [inflation.csv](#inflationcsv)
+  - [inflation_forecast.csv](#inflation_forecastcsv)
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
@@ -195,6 +197,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
 | `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. In the header for a government with exactly one project (text.project_nav), and linked from the Overview's debt panel and the named department pages. A scenario's years are never budget years. | `auto` |
+| `features.budget_projection` | one of: `auto`, `on`, `off` | no | The Budget Projection page (/&lt;route&gt;/budget-projection): this site's five-year model of the primary fund from content/projection.yaml and the hand-kept assessed values, price forecast and debt scenario in mapping/ (scripts/build_projections.py). auto = shown when the build wrote projection.json. Listed in the header above the budget calendar under content/projection.yaml `nav`. Its years are never budget years and its figures never appear on any other page. | `auto` |
 | `features.debt_schedule` | one of: `auto`, `on`, `off` | no | The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them. | `auto` |
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
@@ -631,6 +634,21 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
 
+### assessed_values.csv
+
+The taxable assessed value the Budget Projection grows the property tax by: one row per budget year, the figure the government's own tax-rate document prints (the County's budget resolution, page 1, "TAXABLE ASSESSED VALUE"; a school district's Real Estate Tax Rate report, line d "Assessed Value"). Hand-kept. scripts/build_projections.py averages the yearly growth and never measures it across a reassessment: a year on a new valuation base is marked reassessment=yes and starts a new run. Not a budget figure.
+
+Schema: `schemas/csv/assessed_values.schema.json`. Today's file(s): `governments/lancaster-county/mapping/assessed_values.csv`, `governments/lancaster-sd/mapping/assessed_values.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | column yes, value may be empty | The budget year the value is printed for. | `2026` |
+| `assessed_value` | money | column yes, value may be empty | The taxable assessed value in whole dollars, as printed, without commas. | `45286188100` |
+| `reassessment` | yes-no: `yes`, `no` | yes | yes when this year is on a new valuation base (a countywide reassessment); its change from the year before is never counted. | `no` |
+| `source_doc` | text | yes | The document that prints the value: a file name, or a path inside the government's sources/ folder. | `County-Resolution-79-of-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page (not the printed page number). | `1` |
+| `evidence` | text | yes | The printed line, quoted, so the row can be found again. | `"TAXABLE ASSESSED VALUE = $45,286,188,100"` |
+
 ### audit_lines.csv
 
 The crosswalk from the audited budget-to-actual schedule's spending lines to the budget books' org codes: one row per distinct printed (heading, line) on any uses page, with the 7-digit org codes whose book Actual the audit line covers, or blank where the books print no counterpart, and the years that mapping holds for. A code is chosen by name first and then by the arithmetic: the summed book Actual of the codes against the audited figure, year by year (scripts/crosscheck_audit.py). Where the audit splits a line in a later year, a second row carries the split's codes and that year.
@@ -939,6 +957,21 @@ Schema: `schemas/csv/inflation.schema.json`. Today's file(s): `governments/lanca
 | `cpi_u` | number | column yes, value may be empty | The index value for that month, as published, three decimals. 1982-84 = 100. Never a percentage. | `336.040` |
 | `source_url` | text | column yes, value may be empty | The address the value was read from: the Bureau's series page for CUUR0000SA0. Every row carries one; the index is never a figure the repository holds a document for. | `https://data.bls.gov/timeseries/CUUR0000SA0` |
 | `evidence` | text | yes | Which series and which month's cell the value is, in the publisher's own words, so the row can be found again. | `Series CUUR0000SA0 (CPI-U, U.S. city average, all items, not season...` |
+
+### inflation_forecast.csv
+
+The price change the Budget Projection grows costs by, one row per projected year, each a figure a named forecaster published (the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters: its Q4/Q4 headline CPI projection where it prints one for the year, otherwise its ten-year annual-average projection, said in `basis`). Hand-kept; refreshed when a newer survey is out. A projected year with no row stops scripts/build_projections.py. Not a budget figure.
+
+Schema: `schemas/csv/inflation_forecast.schema.json`. Today's file(s): `governments/lancaster-county/mapping/inflation_forecast.csv`, `governments/lancaster-sd/mapping/inflation_forecast.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | column yes, value may be empty | The projected year. | `2028` |
+| `cpi_change_pct` | number | column yes, value may be empty | The headline CPI change in percent, as published (2.3 means 2.3%). | `2.3` |
+| `basis` | choice: `q4_over_q4`, `ten_year_average` | yes | q4_over_q4: the survey's projection for that year; ten_year_average: its annual-average projection over ten years, used for a year it prints no single figure for. | `q4_over_q4` |
+| `released` | date | column yes, value may be empty | The date the forecast was published, YYYY-MM-DD. | `2026-11-16` |
+| `source_url` | text | column yes, value may be empty | The address of the published forecast. | `https://www.philadelphiafed.org/surveys-and-data/real-time-data-res...` |
+| `evidence` | text | yes | The table and row the figure is in, quoted. | `Headline CPI, Q4/Q4 Annual Averages: "2028 \| 2.3 \| 2.3"` |
 
 ### known_issues.csv
 

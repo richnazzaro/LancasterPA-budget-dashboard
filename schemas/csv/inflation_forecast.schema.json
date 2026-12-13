@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/inflation_forecast.schema.json",
+  "title": "inflation_forecast.csv",
+  "description": "The price change the Budget Projection grows costs by, one row per projected year, each a figure a named forecaster published (the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters: its Q4/Q4 headline CPI projection where it prints one for the year, otherwise its ten-year annual-average projection, said in `basis`). Hand-kept; refreshed when a newer survey is out. A projected year with no row stops scripts/build_projections.py. Not a budget figure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "year",
+    "cpi_change_pct",
+    "basis",
+    "released",
+    "source_url",
+    "evidence"
+  ],
+  "properties": {
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The projected year.",
+      "examples": [
+        "2028"
+      ],
+      "pattern": "^\\d{4}$"
+    },
+    "cpi_change_pct": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The headline CPI change in percent, as published (2.3 means 2.3%).",
+      "examples": [
+        "2.3"
+      ],
+      "pattern": "^-?\\d{1,2}(\\.\\d{1,3})?$"
+    },
+    "basis": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "q4_over_q4: the survey's projection for that year; ten_year_average: its annual-average projection over ten years, used for a year it prints no single figure for.",
+      "examples": [
+        "q4_over_q4"
+      ],
+      "enum": [
+        "q4_over_q4",
+        "ten_year_average"
+      ]
+    },
+    "released": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date the forecast was published, YYYY-MM-DD.",
+      "examples": [
+        "2026-11-16"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The address of the published forecast.",
+      "examples": [
+        "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026"
+      ],
+      "pattern": "^https?://"
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The table and row the figure is in, quoted.",
+      "examples": [
+        "Headline CPI, Q4/Q4 Annual Averages: \"2028 | 2.3 | 2.3\""
+      ],
+      "minLength": 1
+    }
+  }
+}

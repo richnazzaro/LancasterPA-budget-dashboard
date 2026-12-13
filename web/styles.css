@@ -369,6 +369,7 @@ details.values summary:hover { color: var(--fg); }
 .trend-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .trend-legend .ln { width: 24px; height: 0; border-top: 2px solid var(--sel); display: inline-block; }
 .trend-legend .ln.dashed { border-top-style: dashed; }
+.trend-legend .ln.pjn-dash { border-top-color: var(--muted); } /* Budget Projection: the model's years are dashed */
 /* Projection years: a dotted ink-gray line with hollow points (app.js drawTrend), muted rows and columns in tables. */
 .trend-legend .ln.dotted.proj { border-top: 2px dotted var(--cmp); width: 18px; }
 .trend-legend .dot.ring.proj { width: 10px; height: 10px; border: 1.5px solid var(--cmp); margin-left: -6px; }
@@ -1784,6 +1785,10 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .prj-scen td.num .cap-paid-note { white-space: normal; min-width: 11rem; max-width: 14rem; margin-left: auto; text-align: right; }
 .prj-docs-fold { margin-top: 20px; }
 .prj-fig + .panel-note { margin-top: 20px; }
+/* Budget Projection (/<route>/budget-projection): the newest budget's row opens each model table */
+.pjn-t tr.pjn-base > * { font-weight: 600; border-bottom: 2px solid var(--rule, currentColor); }
+.pjn-t .num { white-space: nowrap; }
+[id^="sec-pjn-"] .table-scroll + .panel-note { margin-top: 14px; }
 
 /* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
    a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page

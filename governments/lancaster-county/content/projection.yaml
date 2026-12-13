@@ -1,0 +1,70 @@
+# The Budget Projection page (/county/budget-projection). scripts/build_projections.py reads this file with the built
+# budget.json and the government's mapping/assessed_values.csv, inflation_forecast.csv, inflation.csv, tax_rates.csv
+# and financing_scenario_years.csv, and writes web/data/county/projection.json. The page computes nothing.
+#
+# This is a model, not a County figure. Every sentence says what the arithmetic does and what it leaves out; none
+# says what the County should do. {slots} are filled by the builder from the data; an unknown slot fails the build.
+
+nav: Budget Projection                       # the header entry (web/index.html data-nav="projection")
+title: Budget Projection
+
+model:
+  horizon: 5                                 # years after the newest budget
+  property_tax: ["A1700-6111"]               # the current real-estate tax line (Real Estate At Discount)
+  interest: ["A1114-6711"]                   # interest earnings: held at the newest budget's amount
+  debt_service: ["A1114-7951", "A1114-7953"] # the budget's debt-service lines, replaced forward by the scenario below
+  debt_scenario: 3                           # mapping/financing_scenario_years.csv: the option the projection carries
+  compare_scenarios: [1, 2, 4]               # the other published options, shown beside it, never added in
+  rate_shown: true                           # the newest rate is on the same valuation base as the projected years
+
+documents:                                   # every file a figure on the page opens (a path inside sources/)
+  County-Resolution-78-of-2026.pdf:
+    title: "Resolution No. 78 of 2026: the County of Lancaster's proposed 2027 budget"
+    url: https://www.lancastercountypa.gov/DocumentCenter/View/23090/Resolution-No-78-of-2026--2027-Proposed-Budget
+  County-Resolution-79-of-2025.pdf:
+    title: "Resolution No. 79 of 2025: the County of Lancaster's 2026 budget"
+    url: https://lancastercountypa.gov/DocumentCenter/View/18652/Resolution-No-79-of-2025
+  County-Resolution-83-of-2024.pdf:
+    title: "Resolution No. 83 of 2024: the County of Lancaster's 2025 budget"
+    url: https://lancastercountypa.gov/DocumentCenter/View/17144/Resolution-No-83-of-2024
+  County-Resolution-91-of-2023.pdf:
+    title: "Resolution No. 91 of 2023: the County of Lancaster's 2024 budget"
+    url: https://lancastercountypa.gov/DocumentCenter/View/16142/Resolution-No-91-of-2023
+  Projects/LCCF-Financing-Discussion-2026-03-31.pdf:
+    title: Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026
+    url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
+    note: Copy published by LNP | LancasterOnline; the County has not posted it.
+
+text:
+  lede: >-
+    What the County's General Fund would need from {first} to {last} to keep paying for what its {base} budget pays
+    for, with the new prison's debt, if prices rise as forecast and the tax rate stays where it is. This is this
+    site's arithmetic on the County's published figures, not a County forecast; the County publishes none.
+  base: >-
+    The {base} budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It covers
+    {financing} of that with transfers and charges to other funds, and the rest, {draw}, from the {reserve}. The
+    projection starts from that gap and does not assume the transfers recur.
+  balance: >-
+    The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
+    out in {runs_out}.
+  balance_lasts: >-
+    The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would last
+    through {last}.
+  balance_none: >-
+    The {reserve} is estimated at {balance} at the end of {base}, so there is nothing to draw on.
+  tax: >-
+    If the property tax alone closed each year's shortfall, the rate would have to rise by the percentage shown: the
+    shortfall divided by that year's projected real-estate tax line, which already allows for tax that goes
+    uncollected. The {base} rate is {rate} mills. This is arithmetic, not a proposal: spending less, other income and
+    the {reserve} are other ways a shortfall can be met, and none is modelled.
+  per_value: The dollar column is the added tax a year on a property assessed at $100,000 on the {base} values.
+  debt: >-
+    Every projected year carries option {scenario}, "{scenario_title}", from the County's financial advisors. Their
+    totals include the County's existing debt and are rounded to the nearest $1 million. No bonds have been sold and
+    no option has been chosen; when bonds are sold, their schedule replaces these figures. The other options are
+    shown for comparison only.
+  limits:
+    - It does not predict a recession, a new labor contract, a change in state funding, a reassessment or any decision the County has not made.
+    - It assumes the share of tax collected and the mix of income stay as budgeted, and that one-time money does not recur.
+    - It covers the General Fund only; the County's other funds are not projected.
+    - Where a County document prints a figure for a year, the rest of this site shows the document's figure, never this model's.
