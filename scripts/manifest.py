@@ -117,6 +117,10 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "income_sources": "income_sources" in budget,
         # A capital plan is its own file (scripts/build_capital.py): the page shows where the build wrote one.
         "capital": (data / "capital.json").exists(),
+        # Project pages are their own file (scripts/build_projects.py): a page per project where the build wrote one.
+        "projects": (data / "projects.json").exists(),
+        # The government's own debt schedule (scripts/build_debt.py): the Overview's debt panel shows it where written.
+        "debt_schedule": (data / "debt.json").exists(),
         # Staff roles are their own file (scripts/build_roles.py): the page shows where the build wrote one.
         "roles": (data / "roles.json").exists(),
         # Staff counts are their own file (scripts/build_staff_counts.py): the section shows where the build wrote one.
@@ -140,6 +144,8 @@ def _text(gov: govconfig.Gov, kind: dict) -> dict:
             out[k] = markdown_lite.inline(gov["text"][k])
     if gov["text"].get("source_labels"):
         out["source_labels"] = gov["text"]["source_labels"]
+    if gov["text"].get("project_nav"):
+        out["project_nav"] = gov["text"]["project_nav"]  # a name, not a sentence: carried as written
     seen = set()
     for path in sorted(gov.content.glob("*.md")):
         for name, html in markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).items():
@@ -281,6 +287,12 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         corrections = _corrections(gov)
         if corrections is not None:
             entry["about"] = {**ab, "corrections": corrections}
+    # The project pages' addresses and the sentences that link to them (the Overview's debt panel, named department
+    # pages), from projects.json (scripts/build_projects.py); the page itself loads the file only when opened.
+    if entry["features"].get("projects"):
+        pj = _read_json(gov.web_data / "projects.json") or {}
+        entry["projects"] = [{"slug": p["slug"], "title": p["title"], "links": p.get("links") or {}}
+                             for p in pj.get("projects") or []]
     return entry
 
 

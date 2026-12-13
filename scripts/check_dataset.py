@@ -1376,6 +1376,363 @@ def check_capital(gov) -> int:
     return failures
 
 
+def check_projects(gov) -> int:
+    """The project pages' JSON (scripts/build_projects.py) against the hand-kept CSVs and the documents they cite.
+
+    Every row's document exists under sources/ and its page is within the document (or the row carries a source
+    address); every figure and every doc link in the JSON opens a page that exists. The debt schedule's payments add
+    up to each printed year total and series total within $0.50 per cell added (the document's rounding, never more),
+    and the series' principal to the printed principal total. Each scenario's actual-year bar equals the schedule's
+    printed total for that year; scenario rows and years match the CSVs; a scenario whose figures are not published
+    carries no years; the JSON's row counts equal the CSVs'. The equivalents' spot values in projects.yaml
+    `equivalents.checks` are recomputed from the JSON's own inputs.
+    A government with no content/projects.yaml passes with nothing to check: the module is optional."""
+    import build_projects
+    import govconfig as gc
+    path = gov.web_data / "projects.json"
+    print("\nProjects (content/projects.yaml, mapping/project_*.csv, debt_schedule.csv, financing_scenario*.csv):")
+    if not (gov.content / "projects.yaml").exists():
+        if path.exists():
+            print("FAIL projects.json exists but the government has no content/projects.yaml")
+            return 1
+        print("ok   no project pages")
+        return 0
+    if not path.exists():
+        print("FAIL content/projects.yaml exists but the build wrote no projects.json")
+        return 1
+    J = json.loads(path.read_text(encoding="utf-8"))
+    bad = 0
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL projects: {msg}")
+
+    import pdfplumber
+    pages: dict[str, int | None] = {}
+
+    def count(rel_path: str) -> int | None:
+        if rel_path not in pages:
+            p = gov.sources / rel_path
+            if not p.exists():
+                pages[rel_path] = None
+            else:
+                with pdfplumber.open(p) as fh:
+                    pages[rel_path] = len(fh.pages)
+        return pages[rel_path]
+
+    # Documents and pages: the JSON's own list, every figure's {d, p} and every doc link in the reader text.
+    docs = J["docs"]
+    for d in docs:
+        if count(d["path"]) is None:
+            fail(f"document {d['path']} is not under {gc.rel(gov.sources)}")
+    refs = []
+
+    def walk(x, where):
+        if isinstance(x, dict):
+            if isinstance(x.get("d"), int) and isinstance(x.get("p"), int):
+                refs.append((x["d"], x["p"], where))
+            for k, v in x.items():
+                walk(v, f"{where}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{where}[{i}]")
+        elif isinstance(x, str):
+            for m in re.finditer(r'data-doc="(\d+)" data-page="(\d+)"', x):
+                refs.append((int(m.group(1)), int(m.group(2)), where))
+    walk(J, "projects.json")
+    for d, p, where in refs:
+        n = count(docs[d]["path"]) if 0 <= d < len(docs) else None
+        if n is None or not 1 <= p <= n:
+            fail(f"{where}: page {p} of document {d} ({docs[d]['path'] if 0 <= d < len(docs) else '?'}) does not exist")
+    # Every CSV row: a document under sources/ with the page in range, or a source address.
+    csvs = {name: build_projects.rows(gov, name) for name in build_projects.CSV_FILES}
+    for name, rs in csvs.items():
+        for i, r in enumerate(rs, start=2):
+            doc = r.get("source_doc", "")
+            if not doc:
+                if not r.get("source_url"):
+                    fail(f"mapping/{name}.csv line {i}: no source_doc and no source_url")
+                continue
+            rel_path = build_projects.doc_path(gov, doc)
+            n = count(rel_path)
+            if n is None:
+                fail(f"mapping/{name}.csv line {i}: {doc} is not under {gc.rel(gov.sources)}")
+            elif not 1 <= int(r["source_page"]) <= n:
+                fail(f"mapping/{name}.csv line {i}: page {r['source_page']} is past the last page of {doc} ({n})")
+
+    # Row counts: the JSON lists every CSV row once.
+    for key, name in (("estimates", "project_estimates"), ("milestones", "project_milestones"),
+                      ("budget_lines", "project_budget_lines")):
+        shown = sum(len(p[key]) for p in J["projects"])
+        if shown != len(csvs[name]):
+            fail(f"{shown} {key} in the JSON, {len(csvs[name])} rows in mapping/{name}.csv")
+
+    D = J.get("debt")
+    ds = csvs["debt_schedule"]
+    if ds and not D:
+        fail("mapping/debt_schedule.csv has rows but projects.json has no debt block (no project sets financing: true)")
+    if D:
+        shown = (len(D["years"]) + sum(len(s["payments"]) + (s["total"] is not None) + (s["principal"] is not None)
+                                       for s in D["series"]) + (D["total"] is not None) + (D["principal"] is not None))
+        if shown != len(ds):
+            fail(f"debt: {shown} figures in the JSON, {len(ds)} rows in mapping/debt_schedule.csv")
+        by_year = defaultdict(list)
+        for s in D["series"]:
+            for a in s["payments"]:
+                by_year[a["y"]].append(a["v"])
+            if s["total"] is not None:
+                got, n = sum(a["v"] for a in s["payments"]), len(s["payments"])
+                if abs(got - s["total"]["v"]) > 0.5 * n:
+                    fail(f"debt {s['name']}: payments add to {got:,.0f}, printed total {s['total']['v']:,.0f} "
+                         f"(allowed ${0.5 * n:.2f} for {n} cells)")
+        for y in D["years"]:
+            cells = by_year.get(y["y"], [])
+            if abs(sum(cells) - y["v"]) > 0.5 * len(cells):
+                fail(f"debt {y['y']}: payments add to {sum(cells):,.0f}, printed total {y['v']:,.0f} "
+                     f"(allowed ${0.5 * len(cells):.2f} for {len(cells)} cells)")
+        if set(by_year) - {y["y"] for y in D["years"]}:
+            fail(f"debt: payments in {sorted(set(by_year) - {y['y'] for y in D['years']})} have no printed year total")
+        if D["total"] is not None:
+            n = len(D["years"])
+            got = sum(y["v"] for y in D["years"])
+            if abs(got - D["total"]["v"]) > 0.5 * n:
+                fail(f"debt: year totals add to {got:,.0f}, printed grand total {D['total']['v']:,.0f} "
+                     f"(allowed ${0.5 * n:.2f} for {n} cells)")
+        if D["principal"] is not None:
+            parts = [s["principal"]["v"] for s in D["series"] if s["principal"] is not None]
+            if abs(sum(parts) - D["principal"]["v"]) > 0.5 * len(parts):
+                fail(f"debt principal: series add to {sum(parts):,.0f}, printed total {D['principal']['v']:,.0f}")
+        year_total = {y["y"]: y["v"] for y in D["years"]}
+
+    S = J.get("scenarios") or []
+    srows, yrows = csvs["financing_scenarios"], csvs["financing_scenario_years"]
+    if len(S) != len(srows):
+        fail(f"{len(S)} scenarios in the JSON, {len(srows)} rows in mapping/financing_scenarios.csv")
+    if sum(len(s["years"]) for s in S) != len(yrows):
+        fail(f"{sum(len(s['years']) for s in S)} scenario years in the JSON, {len(yrows)} rows in "
+             f"mapping/financing_scenario_years.csv")
+    csv_by_n = {int(r["scenario"]): r for r in srows}
+    for n in {int(r["scenario"]) for r in yrows} - set(csv_by_n):
+        fail(f"financing_scenario_years.csv: scenario {n} is not in financing_scenarios.csv")
+    for s in S:
+        r = csv_by_n.get(s["n"])
+        if r is None:
+            fail(f"scenario {s['n']}: no row in financing_scenarios.csv")
+            continue
+        for k, col in (("title", "title"), ("presented_on", "presented_on")):
+            if s[k] != r[col]:
+                fail(f"scenario {s['n']}: {k} {s[k]!r} vs csv {r[col]!r}")
+        for k in ("project_financed", "total_cost"):
+            want = float(r[k]) if r.get(k) else None
+            if s[k] != want:
+                fail(f"scenario {s['n']}: {k} {s[k]} vs csv {want}")
+        if s["published"] != (r["figures_published"] == "yes"):
+            fail(f"scenario {s['n']}: published flag does not match the csv")
+        # The advisors' totals count different things scenario by scenario: a total with no footnote would read as
+        # like for like with the others.
+        if r.get("total_cost") and not (r.get("total_cost_includes") or "").strip():
+            fail(f"scenario {s['n']}: a total_cost needs its total_cost_includes footnote")
+        if s.get("total_cost_includes") != ((r.get("total_cost_includes") or "").strip() or None):
+            fail(f"scenario {s['n']}: total_cost_includes in the JSON differs from the csv")
+        mine = sorted((int(x["year"]), float(x["total_debt_service"])) for x in yrows if int(x["scenario"]) == s["n"])
+        if not s["published"] and (mine or s["years"]):
+            fail(f"scenario {s['n']}: figures_published=no but it carries {len(mine)} year rows")
+        if sorted((a["y"], a["v"]) for a in s["years"]) != mine:
+            fail(f"scenario {s['n']}: years in the JSON differ from financing_scenario_years.csv")
+        for a in s["years"]:
+            if a["basis"] == "actual":
+                if not D or a["y"] not in year_total:
+                    fail(f"scenario {s['n']} {a['y']}: an actual bar but the debt schedule prints no total for the year")
+                elif abs(a["v"] - year_total[a["y"]]) > 0.5:
+                    fail(f"scenario {s['n']} {a['y']}: actual {a['v']:,.0f} vs the debt schedule's printed total "
+                         f"{year_total[a['y']]:,.0f}")
+
+    # The equivalents: recompute the spot values from the JSON's own inputs, as the page does.
+    E = J.get("equivalents")
+    if E:
+        mill = E["tax_line"]["v"] / E["rate"]["v"]
+        for c in E.get("checks") or []:
+            s = next((x for x in S if x["n"] == c["scenario"]), None)
+            base = next((a["v"] for a in (s or {}).get("years", []) if a["basis"] == "actual"), None)
+            bar = next((a["v"] for a in (s or {}).get("years", []) if a["y"] == c["year"]), None)
+            if base is None or bar is None:
+                fail(f"equivalents check: scenario {c['scenario']} has no actual year or no {c['year']} bar")
+                continue
+            change = bar - base
+            mills = change / mill
+            if abs(change - c["change"]) > 0.5 or round(mills, 4) != round(c["mills"], 4) \
+                    or round(mills * 100, 2) != round(c["per_100k"], 2):
+                fail(f"equivalents scenario {c['scenario']} {c['year']}: change {change:,.0f}, {mills:.4f} mills, "
+                     f"${mills * 100:.2f} per $100,000; expected {c['change']:,.0f}, {c['mills']}, ${c['per_100k']}")
+    if not bad:
+        print(f"ok   {len(J['projects'])} project(s), {len(docs)} documents, {len(refs)} page links; "
+              f"debt schedule foots ({len(ds)} rows); {len(S)} scenarios, {len(yrows)} scenario years; "
+              f"{len((E or {}).get('checks') or [])} equivalents spot values")
+    return bad
+
+
+def check_debt(gov) -> int:
+    """The government's own debt schedule (scripts/build_debt.py) against mapping/debt_schedule.csv and the project page.
+
+    Every payment's series carries a printed series total; every series' payments add to that total and every year's
+    payments to that year's printed total, within $0.50 per cell added (the schedule's own rounding, never more). The
+    All series row's printed debt service equals the year totals added and the series totals added, and its printed
+    principal equals the series' principal figures added, the same way. A payment or a printed total with no year, two
+    printed totals for one year, or a year with a total and no payment fails. web/<data_path>/debt.json must hold
+    exactly the figures the builder reads from the CSV (the whole file is compared, so a figure that drifts from its
+    row fails), and the same schedule's first year total and principal outstanding must equal the figures
+    projects.json draws on the project page: one schedule, two views of it.
+    A government with no mapping/debt_schedule.csv passes with nothing to check: the module is optional."""
+    import build_debt
+    import govconfig as gc
+    path = gov.web_data / "debt.json"
+    print("\nDebt schedule (mapping/debt_schedule.csv, web/<data_path>/debt.json):")
+    rs = build_debt.rows(gov, build_debt.SCHEDULE)
+    if not rs:
+        if path.exists():
+            print("FAIL debt schedule: debt.json exists but the government keeps no mapping/debt_schedule.csv")
+            return 1
+        print("ok   no debt schedule")
+        return 0
+    bad = 0
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL debt schedule: {msg}")
+
+    def amt(r):
+        return float(r["amount"])
+
+    names = sorted({r["series"] for r in rs if r["kind"] == "year_total"})
+    if len(names) != 1:
+        fail(f"the year_total rows name {len(names)} series; they must share one name")
+        return bad
+    total_name = names[0]
+
+    def one(kind: str):
+        found = [r for r in rs if r["series"] == total_name and r["kind"] == kind]
+        if len(found) != 1:
+            fail(f"{len(found)} printed {kind} rows for {total_name!r} (one expected)")
+            return None
+        return found[0]
+
+    # Each series: its payments add to its printed total.
+    series_tot = {r["series"]: r for r in rs if r["kind"] == "series_total" and r["series"] != total_name}
+    pays = defaultdict(list)
+    for r in rs:
+        if r["kind"] == "payment":
+            pays[r["series"]].append(r)
+            if r["series"] not in series_tot:
+                fail(f"{r['series']} {r['year']}: a payment for a series with no printed series total")
+    for name, rr in series_tot.items():
+        cells = [amt(x) for x in pays.get(name, [])]
+        if not cells:
+            fail(f"{name}: a printed series total and no payments")
+        elif abs(sum(cells) - amt(rr)) > 0.5 * len(cells):
+            fail(f"{name}: payments add to {sum(cells):,.0f}, printed total {amt(rr):,.0f} "
+                 f"(allowed ${0.5 * len(cells):.2f} for {len(cells)} cells)")
+
+    # Each year: its payments add to the printed year total; no year is empty or printed twice.
+    years = {}
+    for r in rs:
+        if r["kind"] != "year_total":
+            continue
+        if not r["year"]:
+            fail("a year_total row with no year")
+            continue
+        if r["year"] in years:
+            fail(f"{r['year']}: two printed year totals")
+        years[r["year"]] = r
+    by_year = defaultdict(list)
+    for r in rs:
+        if r["kind"] != "payment":
+            continue
+        if not r["year"]:
+            fail(f"{r['series']}: a payment with no year")
+            continue
+        by_year[r["year"]].append(r)
+    for y in sorted(years):
+        cells = [amt(x) for x in by_year.get(y, [])]
+        if not cells:
+            fail(f"{y}: a printed year total and no payments")
+        elif abs(sum(cells) - amt(years[y])) > 0.5 * len(cells):
+            fail(f"{y}: payments add to {sum(cells):,.0f}, printed total {amt(years[y]):,.0f} "
+                 f"(allowed ${0.5 * len(cells):.2f} for {len(cells)} cells)")
+    for y in sorted(set(by_year) - set(years)):
+        fail(f"{y}: payments for a year with no printed year total")
+
+    # The All series row: the year totals and the series totals add to it, and the series' principal to its principal.
+    grand, princ = one("series_total"), one("principal")
+    if grand and years:
+        ys = sum(amt(r) for r in years.values())
+        if abs(ys - amt(grand)) > 0.5 * len(years):
+            fail(f"the {len(years)} year totals add to {ys:,.0f}, printed total {amt(grand):,.0f} "
+                 f"(allowed ${0.5 * len(years):.2f})")
+        st = sum(amt(r) for r in series_tot.values())
+        if abs(st - amt(grand)) > 0.5 * len(series_tot):
+            fail(f"the {len(series_tot)} series totals add to {st:,.0f}, printed total {amt(grand):,.0f} "
+                 f"(allowed ${0.5 * len(series_tot):.2f})")
+    if princ:
+        ps = [amt(r) for r in rs if r["kind"] == "principal" and r["series"] != total_name]
+        if len(ps) != len(series_tot):
+            fail(f"{len(ps)} principal figures for {len(series_tot)} series")
+        if abs(sum(ps) - amt(princ)) > 0.5 * len(ps):
+            fail(f"the series' principal adds to {sum(ps):,.0f}, printed total {amt(princ):,.0f} "
+                 f"(allowed ${0.5 * len(ps):.2f})")
+
+    # debt.json: exactly the figures the builder reads from the CSV.
+    J = None
+    if not path.exists():
+        fail(f"the build wrote no {gc.rel(path)} (run scripts/build_dataset.py, or scripts/build_debt.py --gov)")
+    else:
+        J = json.loads(path.read_text(encoding="utf-8"))
+        want = build_debt.build(gov)
+        diffs: list[str] = []
+
+        def walk(a, b, where):
+            if len(diffs) >= 8:
+                return
+            if isinstance(a, dict) and isinstance(b, dict):
+                for k in sorted(set(a) | set(b)):
+                    walk(a.get(k), b.get(k), f"{where}.{k}" if where else k)
+            elif isinstance(a, list) and isinstance(b, list):
+                if len(a) != len(b):
+                    diffs.append(f"{where}: {len(a)} in the JSON, {len(b)} from the CSV")
+                    return
+                for i, (x, y) in enumerate(zip(a, b)):
+                    walk(x, y, f"{where}[{i}]")
+            elif a != b:
+                diffs.append(f"{where}: JSON {a!r}, CSV {b!r}")
+
+        walk(J, want, "")
+        for d in diffs:
+            fail(f"debt.json differs from the CSV, {d}")
+        if not diffs:
+            print(f"ok   debt.json: {len(J['series'])} series, {len(J['years'])} years, every figure the CSV holds")
+
+    # One schedule, two views: the project page's copy (projects.json `debt`) must show the same first year and principal.
+    pj = gov.web_data / "projects.json"
+    if J and pj.exists():
+        P = json.loads(pj.read_text(encoding="utf-8"))
+        D2 = P.get("debt") or {}
+        first = (J.get("years") or [None])[0]
+        if D2 and first:
+            theirs = next((y for y in D2.get("years") or [] if y["y"] == first["y"]), None)
+            if theirs is None:
+                fail(f"projects.json prints no {first['y']} total to compare with debt.json")
+            elif abs(theirs["v"] - first["v"]) > 0.5:
+                fail(f"{first['y']}: debt.json {first['v']:,.0f}, projects.json {theirs['v']:,.0f}")
+            mine, theirs = (J.get("principal") or {}).get("v"), (D2.get("principal") or {}).get("v")
+            if mine is not None and theirs is not None and abs(mine - theirs) > 0.5:
+                fail(f"principal: debt.json {mine:,.0f}, projects.json {theirs:,.0f}")
+    if not bad and grand and princ:
+        print(f"ok   printed totals: {amt(grand):,.0f} gross debt service over {len(years)} years, "
+              f"{amt(princ):,.0f} principal outstanding")
+    return bad
+
+
 def check_about(gov) -> int:
     """About (content/about.yaml): every section the layout lists has its words, and a government with a budget
     calendar has the note that points to it. The page leaves out a section whose words are missing, so without this
@@ -1431,7 +1788,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV)
+        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -1504,6 +1861,8 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += bad_years
 
     failures += check_capital(GOV)
+    failures += check_projects(GOV)
+    failures += check_debt(GOV)
     failures += check_about(GOV)
     failures += check_printed(budget)
 

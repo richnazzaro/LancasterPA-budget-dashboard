@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/financing_scenario_years.schema.json",
+  "title": "financing_scenario_years.csv",
+  "description": "Each published financing scenario's total debt service per year, as the presentation's bars print it (the government's existing debt service plus the new borrowing). Hand-kept. A bar the advisors rounded to the million is basis rounded_million; the first year's actual figure is basis actual, and scripts/check_dataset.py checks it equals the debt schedule's printed total for that year. These years are never budget years on the site: they appear only on the projects page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "year",
+    "total_debt_service",
+    "basis",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "The scenario's number in financing_scenarios.csv.",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d+$"
+    },
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The calendar year of the bar.",
+      "examples": [
+        "2027"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}$"
+    },
+    "total_debt_service": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The bar's figure, in dollars, as printed.",
+      "examples": [
+        "41000000"
+      ],
+      "minLength": 1,
+      "pattern": "^-?\\d+(\\.\\d+)?$"
+    },
+    "basis": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "actual",
+        "rounded_million"
+      ],
+      "description": "actual = the government's actual figure for the year; rounded_million = an estimate the advisors rounded to the nearest million.",
+      "examples": [
+        "rounded_million"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The PDF that prints the row, as a path inside the government's sources/ folder (Projects/<file>.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page.",
+      "examples": [
+        "Projects/County-Debt-Schedule-2026.pdf"
+      ],
+      "minLength": 1,
+      "pattern": "^[^/].*\\.pdf$"
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the row (the site links to it with #page=N).",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    }
+  }
+}
