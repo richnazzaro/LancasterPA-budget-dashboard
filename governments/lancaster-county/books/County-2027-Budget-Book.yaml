@@ -11,10 +11,15 @@ book_year: 2027
 years: [2026, 2027]
 title: County Budget for the Fiscal Year
 edition: >-
-  Proposed: published 2026-12-04 as the 2027 Budget Book, the account lines behind the 2027 Budget Reports;
-  Resolution No. 78 of 2026 is on record for public inspection until the adoption vote on 2026-12-23.
+  Proposed: published 2026-12-04 as the 2027 Budget Book and re-issued 2026-12-08 (150 pages: adds the Liquid Fuels
+  and Bridge funding-sources sheet and the Capital Reserve Fund page), the account lines behind the 2027 Budget
+  Reports; Resolution No. 78 of 2026 is on record for public inspection until the adoption vote on 2026-12-23.
 url: https://www.lancastercountypa.gov/DocumentCenter/View/23111
 original_file_name: 2027%20Budget%20Book.pdf
+# Two schedules bound among the department blocks that are not department tables: p94 Liquid Fuels and Various
+# Bridge Funds (funding sources by act) and p150 Capital Reserve Fund (the CIP for the year). The reader skips them.
+pages:
+  skip: [94, 150]
 # The fund title printed above a fund's summary pages -> the fund name used everywhere else (mapping/funds.csv).
 # A special fund's department block still prints "General Fund" in its own heading; the fund is taken from the block's
 # position under these summaries, never from that line.
@@ -29,7 +34,9 @@ fund_titles:
   Early Intervention Fund: Fund EI
   Child Welfare Fund: Fund Y
 _reviewed: >-
-  Checked against the PDF: 148 pages, text layer, created 2026-12-04 (byte-identical to the County's DocumentCenter
-  View/23111). The 50 department blocks (37 in the General Fund) and the eight special-fund summaries print the
+  Checked against the PDF: 150 pages, text layer, the County's re-issue of 2026-12-08 (byte-identical to
+  DocumentCenter View/23111 on 2026-12-12). Against the 148-page 2026-12-04 print it replaces: the cover moves ahead
+  of the two contents pages (pp1-3), p94 and p150 are new schedules, pp4-93 are unchanged and old pp94-148 are new
+  pp95-149 with identical text apart from the folio. The 50 department blocks (37 in the General Fund) and the eight special-fund summaries print the
   two-year columns the reader places by position; every block foots to its own Grand Total and to the totals its
   heading prints, and each fund's blocks add up to that fund's printed summary total.

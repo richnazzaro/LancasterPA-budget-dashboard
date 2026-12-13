@@ -114,6 +114,13 @@ def read_book(path, cfg):
     import pdfplumber
 
     titles = cfg.get("fund_titles") or {}
+    # Pages the book YAML marks `pages.skip`: a schedule bound among the blocks that is not a department table (a
+    # fund's funding-sources sheet, the Capital Reserve Fund page). Its EXPENSES heading would otherwise switch the
+    # open block's side and its lines would read as account rows.
+    skip = set()
+    for item in (cfg.get("pages") or {}).get("skip", []):
+        first, last = (item, item) if isinstance(item, int) else (item[0], item[1])
+        skip.update(range(first, last + 1))
     blocks, summary, groups = [], [], {}
     summary_rows = []                  # (code, name) of every account row printed in a fund's summary pages
     st = {"block": None, "side": None, "item": None, "fund": None, "sum_side": None, "sum_item": None}
@@ -132,7 +139,13 @@ def read_book(path, cfg):
 
     with pdfplumber.open(path) as pdf:
         for page_no, page in enumerate(pdf.pages, 1):
+            if page_no in skip:
+                continue
             lines = page_lines(page)
+            # The page's own folio (the printed page number, which equals the PDF page in this layout) is not text of
+            # the table: when a long account name wraps across it, it ended up inside the name ("Capital 103
+            # BlueCross"), and the name then changed whenever the book was re-paginated.
+            lines = [(t, ws) for t, ws in lines if " ".join(w["text"] for w in ws).strip() != str(page_no)]
             edges = column_edges(lines)
             for _top, ws in lines:
                 text = " ".join(w["text"] for w in ws)
