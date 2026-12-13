@@ -131,14 +131,24 @@
             "description": "Each panel's heading and note, in page order. The debt panel's words are the top-level `debt`.",
             "properties": {
               "glance": {"$ref": "#/$defs/panel"},
-              "decisions": {"$ref": "#/$defs/panel"},
+              "decisions": {
+                "type": "object", "additionalProperties": false, "required": ["title"],
+                "properties": {
+                  "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["Decisions so far"]},
+                  "note": {"type": "string", "examples": ["Votes and presentations, oldest first."]},
+                  "vote": {"type": "string", "description": "The words under a decision's date; {vote} is the recorded vote (\"2-1\", \"unanimous\").", "examples": ["Vote: {vote}"]},
+                  "presentation": {"type": "string", "description": "The words under the date of a row with no vote.", "examples": ["Presentation"]},
+                  "decision": {"type": "string", "description": "The words under the date of a decision whose vote the record does not give.", "examples": ["Decision"]}
+                }
+              },
               "estimates": {"$ref": "#/$defs/panel"},
               "budget": {
                 "type": "object", "additionalProperties": false, "required": ["title"],
                 "properties": {
                   "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["In the 2027 budget"]},
                   "note": {"type": "string", "examples": ["The County has not published how the 2027 debt-service figure was built."]},
-                  "lines_note": {"type": "string", "description": "A sentence over the project's budget-book lines.", "examples": ["The 2027 budget book's Capital Reserve Fund lines for the project."]}
+                  "lines_note": {"type": "string", "description": "A sentence over the project's budget-book lines.", "examples": ["The 2027 budget book's Capital Reserve Fund lines for the project."]},
+                  "lead": {"type": "string", "description": "The panel's opening sentence, filled from the data: {year} the budget year, {budget} the budget's debt-service lines, {existing} the existing schedule's total for the year, {scenarios} each published scenario's figure for the year, grouped by amount (\"$18,000,000 (Scenarios 2, 3 and 4) or $41,000,000 (Scenario 1)\"). Every figure keeps its link.", "examples": ["The {year} budget sets aside {budget} for debt service."]}
                 }
               },
               "financing": {
@@ -148,7 +158,10 @@
                   "note": {"type": "string"},
                   "caption": {"type": "string", "description": "The chart's caption.", "examples": ["Estimated – subject to change and for illustrative purposes (the advisors' words)."]},
                   "unpublished_row": {"type": "string", "description": "The table row of a scenario whose figures are not published; {date} is its presentation date. Linked to the record.", "examples": ["Presented {date}; figures not published"]},
-                  "preferences": {"type": "string", "description": "The sentence under the table that points to where the board's stated preferences are recorded (a link, never a paraphrase).", "examples": ["Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."]}
+                  "preferences": {"type": "string", "description": "The sentence under the table that points to where the board's stated preferences are recorded (a link, never a paraphrase).", "examples": ["Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."]},
+                  "constant_note": {"type": "string", "description": "Said once over the scenario table when every published scenario finances the same amount and ends in the same year (those two columns are then left out): {financed} and {maturity}, each linked.", "examples": ["Each scenario borrows {financed} and is repaid by {maturity}."]},
+                  "cost_note": {"type": "string", "description": "A sentence under the scenario table on the estimated total cost: each scenario's footnote, printed in its row, says what its total includes.", "examples": ["The totals do not count the same things."]},
+                  "chart_end": {"type": "string", "description": "The caption's first sentence: why the lines stop; {maturity} is the scenarios' final maturity.", "examples": ["The chart ends when each scenario's payments level off; level payments continue to {maturity}."]}
                 }
               },
               "equivalents": {
@@ -156,10 +169,20 @@
                 "properties": {
                   "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["What the equivalents mean"]},
                   "heading": {"type": "string", "description": "The table's caption.", "examples": ["At 2027 values — an equivalent, not a forecast"]},
-                  "note": {"type": "string", "description": "What the rows are and are not."}
+                  "note": {"type": "string", "description": "What the rows are and are not."},
+                  "summary_note": {"type": "string", "description": "The sentence over the summary table: what a change is; {base} the scenarios' actual year's figure (linked) and {base_year} its year.", "examples": ["Each change is that year's total minus what the County paid in {base_year}, {base}."]},
+                  "level_head": {"type": "string", "description": "The summary table's heading for the year each scenario's payments level off.", "examples": ["When payments level off"]},
+                  "fold": {"type": "string", "description": "The summary line of the fold that holds every scenario year; {n} is the number of rows.", "examples": ["Show all {n} years"]}
                 }
               },
-              "unpublished": {"$ref": "#/$defs/panel"}
+              "unpublished": {
+                "type": "object", "additionalProperties": false, "required": ["title"],
+                "properties": {
+                  "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["Not yet published"]},
+                  "note": {"type": "string"},
+                  "docs_fold": {"type": "string", "description": "The summary line of the fold that lists the documents on the page; {n} is their number.", "examples": ["The {n} documents on this page"]}
+                }
+              }
             }
           },
           "not_published": {"type": "array", "items": {"type": "string"}, "description": "One bullet per thing the government has not published about the project.", "examples": [["A construction contract or guaranteed maximum price"]]},

@@ -81,6 +81,10 @@ projects:
         text: "Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/))"
       - label: Estimated opening
         text: "[The County's project site gives 2029 as the estimated opening](https://lccf-pa.com/timeline-and-schedule/)"
+      - label: Cost estimate
+        text: "[$434.5 million to $497.3 million](doc:design#23) at design development (Skanska USA, January 6, 2026)"
+      - label: Amount the advisors' scenarios finance
+        text: "[$465 million](doc:deck#12), in every scenario"
       - label: Bonds
         text: "None issued; no debt ordinance adopted"
       - label: Construction contract
@@ -96,26 +100,36 @@ projects:
         title: At a glance
       decisions:
         title: Decisions so far
-        note: "Votes and presentations as the commissioners' minutes and budget book record them. Each date opens the page that records it."
+        note: "Votes and presentations, oldest first, as the commissioners' minutes and budget book record them. Each date opens the page that records it."
+        vote: "Vote: {vote}"
+        presentation: Presentation
+        decision: Decision
       estimates:
         title: Cost estimates
         note: "Two figures from two documents: the opinion of probable cost at design development, and the planning figure the financial advisors used in every scenario. They are different measures and are not added."
       budget:
         title: In the 2027 budget
-        note: "The County has not published how the 2027 debt-service figure was built."
+        lead: "The {year} budget sets aside {budget} for debt service. The County's existing schedule alone is {existing} for {year}; the advisors' scenarios put {year} at {scenarios}. The County has not published how the {year} figure was built."
         lines_note: "The 2027 budget book's Capital Reserve Fund lines for the project, as printed."
       financing:
         title: Financing options presented
         note: "The County's financial advisors presented four ways to borrow for the facility on [March 31, 2026](doc:ws0331#2) and a fifth on [June 23, 2026](doc:ws0623#2). Each line is the County's total debt service in a year: its existing debt plus the new borrowing."
-        caption: "Estimated – subject to change and for illustrative purposes (the advisors' words). Bars rounded to $1 million by the advisors."
-        unpublished_row: "Presented {date}; figures not published"
+        chart_end: "The chart ends when each scenario's payments level off; level payments continue to {maturity} (table below)."
+        caption: "Estimated – subject to change and for illustrative purposes (the advisors' words). Bars rounded to $1 million by the advisors. The grey bars are the existing debt from the chart above."
+        constant_note: "Each scenario borrows {financed} and is repaid by {maturity}."
+        cost_note: "The estimated total costs do not count the same things: under each total is what the advisors' slide says it includes."
+        unpublished_row: "Presented {date} under the same title as Scenario 4; its figures have not been published"
         preferences: "Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."
       equivalents:
         title: What the equivalents mean
         heading: "At 2027 values — an equivalent, not a forecast"
-        note: "These rows translate the advisors' illustrative totals into 2027 terms. They hold the tax base, the rest of the budget and prices at 2027 levels, and they are not a tax estimate: the County has not decided how it will pay the added debt service. The advisors named reserves, interest earned on bond proceeds and restructuring existing debt [as ways to phase it in](doc:deck#4)."
+        note: "These rows translate the advisors' illustrative totals into 2027 terms. They keep the tax base, the rest of the budget and prices at 2027 levels. They are not a tax estimate: the County has not decided how it will pay the added debt service. The advisors named reserves, interest earned on bond proceeds and restructuring existing debt [as ways to phase it in](doc:deck#4)."
+        summary_note: "Each change is that year's total minus what the County paid in {base_year}, {base}."
+        level_head: When payments level off
+        fold: "Show all {n} years"
       unpublished:
         title: Not yet published
+        docs_fold: "The {n} documents on this page"
     not_published:
       - "The figures for the fifth financing scenario, presented [June 23, 2026](doc:ws0623#3)"
       - "The construction draw schedule the advisors used ([dated February 2, 2026 in their deck](doc:deck#7))"

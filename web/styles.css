@@ -1770,8 +1770,20 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .prj-scen thead th, .prj-scen thead th.num { white-space: normal; vertical-align: bottom; }
 .prj-scen tbody th[scope="row"] { width: 13rem; min-width: 11rem; }
 .prj-scen th, .prj-scen td { padding-left: 8px; padding-right: 8px; }
-.prj-scen td[colspan] { white-space: normal; }
-@media (max-width: 639px) { .prj-wide { min-width: 36rem; } .prj-eq { min-width: 38rem; } .prj-scen { min-width: 52rem; } }
+.prj-scen td[colspan], .prj-scen td[colspan] a.src { white-space: normal; }
+@media (max-width: 639px) {
+  .prj-wide { min-width: 36rem; } .prj-eq { min-width: 38rem; } .prj-scen { min-width: 46rem; }
+  /* The scenario's name stays in view while the table scrolls sideways, so a row never loses its name. */
+  .prj-scen tbody th[scope="row"], .prj-scen thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); width: 9rem; min-width: 9rem; }
+}
+/* Decisions: two columns that fit a phone; the vote sits under its date. */
+.prj-dec th[scope="row"] { width: 9.5rem; min-width: 8rem; }
+.prj-dec td { white-space: normal; }
+.prj-eqs td.num { white-space: nowrap; }
+/* What each scenario's total includes wraps under the amount instead of widening the column. */
+.prj-scen td.num .cap-paid-note { white-space: normal; min-width: 11rem; max-width: 14rem; margin-left: auto; text-align: right; }
+.prj-docs-fold { margin-top: 20px; }
+.prj-fig + .panel-note { margin-top: 20px; }
 
 /* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
    a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page

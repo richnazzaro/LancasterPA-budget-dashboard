@@ -7058,11 +7058,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const glance = `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(N.glance.title)}"><tbody>
         ${p.facts.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td>${T(f.text)}</td></tr>`).join('')}</tbody></table></div>`;
 
-    const decisions = `${note(N.decisions.note)}<div class="table-scroll"><table class="table prj-t prj-wide" aria-label="${esc(N.decisions.title)}">
-        <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col">Vote</th></tr></thead>
-        <tbody>${p.milestones.map((m) => `<tr><th scope="row">${prjSrc(P, esc(longDate(m.date)), m)}</th>
-          <td>${esc(m.event)}${m.url ? ` <a class="prj-origin" href="${esc(m.url)}" target="_blank" rel="noopener">Posted by the ${esc(V('self_reference', 'government').replace(/^the /i, ''))}</a>` : ''}</td>
-          <td>${m.vote ? esc(m.vote) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+    // Two columns, so a phone needs no sideways swipe: the vote (or "Presentation") sits under the date it belongs to.
+    const decisions = `${note(N.decisions.note)}<div class="table-scroll"><table class="table prj-t prj-dec" aria-label="${esc(N.decisions.title)}">
+        <thead><tr><th scope="col">Date</th><th scope="col">What happened</th></tr></thead>
+        <tbody>${p.milestones.map((m) => `<tr><th scope="row">${prjSrc(P, esc(longDate(m.date)), m)}<span class="cap-paid-note">${esc(m.vote ? (N.decisions.vote || '{vote}').replace('{vote}', m.vote) : m.kind === 'decision' ? (N.decisions.decision || '') : (N.decisions.presentation || ''))}</span></th>
+          <td>${esc(m.event)}${m.url ? ` <a class="prj-origin" href="${esc(m.url)}" target="_blank" rel="noopener">Posted by the ${esc(V('self_reference', 'government').replace(/^the /i, ''))}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 
     const estimates = `${note(N.estimates.note)}<div class="table-scroll"><table class="table prj-t" aria-label="${esc(N.estimates.title)}">
         <thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Amount</th></tr></thead>
@@ -7079,10 +7079,20 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (dy) sideRows.push(`<tr><th scope="row">${esc(`Existing debt schedule, ${yl(by)} total`)}</th><td class="num">${prjSrc(P, money(dy.v), dy)}</td></tr>`);
     for (const s of pub) {
       const a = s.years.find((y) => y.y === by);
-      if (a) sideRows.push(`<tr><th scope="row">${esc(`Scenario ${s.n}: ${s.title}, ${yl(by)}`)}</th><td class="num">${prjSrc(P, money(a.v), a)}</td></tr>`);
+      if (a) sideRows.push(`<tr><th scope="row">${esc(`Scenario ${s.n}, ${yl(by)}`)}</th><td class="num">${prjSrc(P, money(a.v), a)}</td></tr>`);
     }
+    // The lead says the comparison in words: the budget's figure, the existing schedule's, and the scenarios' figures for
+    // the year grouped by amount ("$18,000,000 (Scenarios 2, 3 and 4) or $41,000,000 (Scenario 1)"), each linked.
+    const byAmt = new Map();
+    for (const s of pub) { const a = s.years.find((y) => y.y === by); if (a) { if (!byAmt.has(a.v)) byAmt.set(a.v, { a, ns: [] }); byAmt.get(a.v).ns.push(s.n); } }
+    const scenWords = [...byAmt.values()].sort((x, y) => x.a.v - y.a.v)
+      .map(({ a, ns }) => `${prjSrc(P, money(a.v), a)} (${ns.length > 1 ? `Scenarios ${andList(ns.map(String))}` : `Scenario ${ns[0]}`})`);
+    const lead = N.budget.lead && L && dy && scenWords.length
+      ? `<p class="panel-note">${T(N.budget.lead).replace(/\{year\}/g, yl(by)).replace('{budget}', L.whole)
+        .replace('{existing}', prjSrc(P, money(dy.v), dy)).replace('{scenarios}', scenWords.join(' or '))}</p>`
+      : note(N.budget.note);
     const kindWord = { revenue: 'Revenue', new_expense: 'Expense', rollover_expense: 'Expense carried over' };
-    const budget = `${note(N.budget.note)}${sideRows.length ? `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(`Debt service in ${yl(by)}`)}">
+    const budget = `${lead}${sideRows.length ? `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(`Debt service in ${yl(by)}`)}">
         <thead><tr><th scope="col">Debt service in ${esc(yl(by))}</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${sideRows.join('')}</tbody></table></div>` : ''}
       ${p.budget_lines.length ? `${note(N.budget.lines_note)}<div class="table-scroll"><table class="table prj-t prj-wide" aria-label="${esc(N.budget.lines_note ? N.budget.lines_note.replace(/<[^>]*>/g, '') : 'Budget lines')}">
         <thead><tr><th scope="col">Line</th><th scope="col">Fund</th><th scope="col">Kind</th><th scope="col" class="num">Amount</th></tr></thead>
@@ -7091,7 +7101,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const debtYears = D2 ? D2.years : [];
     const debt = D2 ? `${note(P.debt_text?.note)}
       <figure class="prj-fig"><div class="chart-box short"><canvas id="prj-debt-c" role="img" aria-label="${esc(`${P.debt_text?.title || ''}: debt service by year, ${yl(debtYears[0].y)} to ${yl(debtYears[debtYears.length - 1].y)}. ${debtYears.map((y) => `${yl(y.y)}: ${money(y.v)}`).join('; ')}.`)}"></canvas></div></figure>
-      ${D2.principal ? `<p class="cap-fact">Principal outstanding at ${esc(longDate(D2.principal.as_of))}: ${prjSrc(P, money(D2.principal.v), D2.principal)}${D2.total ? `; debt service scheduled as of ${esc(longDate(D2.total.as_of))}, ${yl(debtYears[0].y)}–${yl(debtYears[debtYears.length - 1].y)}: ${prjSrc(P, money(D2.total.v), D2.total)}` : ''}.</p>` : ''}
+      ${D2.principal ? `<p class="cap-fact">${selfRef(true)} owed ${prjSrc(P, money(D2.principal.v), D2.principal)} of principal on ${esc(longDate(D2.principal.as_of))}.${D2.total ? ` Its schedule of ${esc(longDate(D2.total.as_of))} shows ${prjSrc(P, money(D2.total.v), D2.total)} in payments, principal and interest, from ${yl(debtYears[0].y)} through ${yl(debtYears[debtYears.length - 1].y)}.` : ''}</p>` : ''}
       <details class="values"><summary>Show the ${debtYears.length} years</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(P.debt_text?.title || 'Debt service by year')}">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">Debt service</th></tr></thead>
         <tbody>${debtYears.map((y) => `<tr><th scope="row">${yl(y.y)}</th><td class="num">${prjSrc(P, money(y.v), y)}</td></tr>`).join('')}</tbody></table></div></details>
@@ -7099,19 +7109,30 @@ ${L.columns.map((keys) => `        <div class="about-col">
 
     const chartYears = [...new Set(pub.flatMap((s) => s.years.map((y) => y.y)))].sort((a, b) => a - b);
     const deck = pub.length ? P.docs[pub[0].d] : null;
+    // A column every published scenario shares (the amount financed, the final maturity) is said once over the table.
+    const same = (k) => pub.length > 1 && pub.every((s) => s[k] != null && s[k] === pub[0][k]);
+    const oneFinanced = same('project_financed'), oneMaturity = same('final_maturity');
+    const constant = oneFinanced && oneMaturity && N.financing.constant_note
+      ? `<p class="panel-note">${T(N.financing.constant_note).replace('{financed}', prjSrc(P, money(pub[0].project_financed), pub[0])).replace('{maturity}', prjSrc(P, yl(pub[0].final_maturity), pub[0]))}</p>` : '';
+    const showFinanced = !(constant && oneFinanced), showMaturity = !(constant && oneMaturity);
+    const nCols = 7 + (showFinanced ? 1 : 0) + (showMaturity ? 1 : 0);
     const scenRow = (s) => (s.published
-      ? `<tr><th scope="row">${prjSrc(P, esc(`Scenario ${s.n}: ${s.title}`), s)}</th><td class="num">${s.financings ?? '–'}</td><td class="num">${s.phase_in_years ?? '–'}</td>
-          <td class="num">${s.level_from ? `${yl(s.level_from)}–${yl(s.level_to)}` : '–'}</td><td class="num">${s.final_maturity ? yl(s.final_maturity) : '–'}</td>
+      ? `<tr><th scope="row">${prjSrc(P, esc(`Scenario ${s.n}: ${s.title}`), s)}</th>
+          <td class="num">${s.total_cost != null ? prjSrc(P, money(s.total_cost), s) : '–'}${s.total_cost_includes ? `<span class="cap-paid-note">${esc(s.total_cost_includes)}</span>` : ''}</td>
+          <td class="num">${s.financings ?? '–'}</td><td class="num">${s.phase_in_years ?? '–'}</td>
+          <td class="num">${s.level_from ? `${yl(s.level_from)}–${yl(s.level_to)}` : '–'}</td>${showMaturity ? `<td class="num">${s.final_maturity ? yl(s.final_maturity) : '–'}</td>` : ''}
           <td>${yes(s.restructuring)}</td><td>${yes(s.capitalized_interest)}</td><td>${yes(s.reserves)}</td>
-          <td class="num">${s.project_financed != null ? prjSrc(P, money(s.project_financed), s) : '–'}</td><td class="num">${s.total_cost != null ? prjSrc(P, money(s.total_cost), s) : '–'}</td></tr>`
-      : `<tr><th scope="row">${esc(`Scenario ${s.n}: ${s.title}`)}</th><td colspan="9">${prjSrc(P, esc(N.financing.unpublished_row.replace('{date}', s.presented_on)), s)}</td></tr>`);
+          ${showFinanced ? `<td class="num">${s.project_financed != null ? prjSrc(P, money(s.project_financed), s) : '–'}</td>` : ''}</tr>`
+      : `<tr><th scope="row">${esc(`Scenario ${s.n}: ${s.title}`)}</th><td colspan="${nCols - 1}">${prjSrc(P, esc(N.financing.unpublished_row.replace('{date}', longDate(s.presented_on))), s)}</td></tr>`);
+    const maturity = pub.length && oneMaturity ? yl(pub[0].final_maturity) : '';
+    const chartEnd = N.financing.chart_end && maturity ? `${T(N.financing.chart_end).replace('{maturity}', maturity)} ` : '';
     const financing = scen.length ? `${note(N.financing.note)}
       ${pub.length ? `<figure class="prj-fig"><ul class="trend-legend prj-legend">${pub.map((s, i) => `<li><i class="ln" style="border-top-color:${prjColors()[i % prjColors().length]}"></i>${esc(`Scenario ${s.n}: ${s.title}`)}</li>`).join('')}${D2 ? `<li><i class="sw" style="background:${CMP}"></i>${esc(P.debt_text?.title || '')}</li>` : ''}</ul><div class="chart-box"><canvas id="prj-fin-c" role="img" aria-label="${esc(`Total debt service by year, ${yl(chartYears[0])} to ${yl(chartYears[chartYears.length - 1])}: the existing schedule as bars and each scenario as a line. ${pub.map((s) => `Scenario ${s.n}: ${s.years.map((y) => `${yl(y.y)} ${money(y.v)}`).join(', ')}`).join('. ')}. The values are in the tables on this page.`)}"></canvas></div>
-        <figcaption class="draw-note">${T(N.financing.caption)}${deck ? ` ${esc(deck.title)}${deck.note ? `: ${esc(deck.note)}` : ''}${deck.url ? ` <a href="${esc(deck.url)}" target="_blank" rel="noopener">The published copy</a>.` : ''}` : ''}</figcaption></figure>` : ''}
-      <div class="table-scroll"><table class="table prj-t prj-scen" aria-label="${esc(N.financing.title)}">
-        <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Financings</th><th scope="col" class="num">Phase-in years</th><th scope="col" class="num">Level payments</th><th scope="col" class="num">Final maturity</th><th scope="col">Restructuring</th><th scope="col">Capitalized interest</th><th scope="col">Use of reserves</th><th scope="col" class="num">Total financed</th><th scope="col" class="num">Estimated total cost</th></tr></thead>
+        <figcaption class="draw-note">${chartEnd}${T(N.financing.caption)}${deck ? ` ${esc(deck.title)}${deck.note ? `: ${esc(deck.note)}` : ''}${deck.url ? ` <a href="${esc(deck.url)}" target="_blank" rel="noopener">The published copy</a>.` : ''}` : ''}</figcaption></figure>` : ''}
+      ${constant}<div class="table-scroll"><table class="table prj-t prj-scen" aria-label="${esc(N.financing.title)}">
+        <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Estimated total cost</th><th scope="col" class="num">Financings</th><th scope="col" class="num">Phase-in years</th><th scope="col" class="num">Level payments</th>${showMaturity ? '<th scope="col" class="num">Final maturity</th>' : ''}<th scope="col">Restructuring</th><th scope="col">Capitalized interest</th><th scope="col">Use of reserves</th>${showFinanced ? '<th scope="col" class="num">Total financed</th>' : ''}</tr></thead>
         <tbody>${scen.map(scenRow).join('')}</tbody></table></div>
-      ${note(N.financing.preferences)}` : '';
+      ${note(N.financing.cost_note)}${note(N.financing.preferences)}` : '';
 
     // The equivalents: each published scenario year from the budget year on, in that year's terms. Computed here and
     // labelled calculated; the inputs link to their pages. Never a tax estimate: the words come from projects.yaml.
@@ -7120,38 +7141,53 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const mill = E.tax_line.v / E.rate.v;
       const fund = fn(primFund());
       const rowsE = [];
+      // One row per scenario for the summary: its first year and the year its payments level off, each as the change
+      // from the actual year and that change per $100,000 of assessed value (the full grid is in the fold below).
+      const sumRows = [];
+      const cell = (y, base) => { const ch = y.v - base.v; return `${calcLink(money(ch))}<span class="cap-paid-note">${calcLink(`$${((ch / mill) * 100).toFixed(2)}`)} per $100,000</span>`; };
       for (const s of pub) {
         const base = s.years.find((y) => y.basis === 'actual');
         if (!base) continue;
         const ys = s.years.filter((y) => y.y >= E.year);
-        rowsE.push(`<tr class="cap-dept"><th colspan="6" scope="colgroup">${esc(`Scenario ${s.n}: ${s.title}`)}</th></tr>`);
+        rowsE.push(`<tr class="cap-dept"><th colspan="6" scope="colgroup">${esc(`Scenario ${s.n}`)}</th></tr>`);
         for (const y of ys) {
           const ch = y.v - base.v, mills = ch / mill;
           rowsE.push(`<tr><th scope="row">${yl(y.y)}</th><td class="num">${prjSrc(P, money(y.v), y)}</td><td class="num">${calcLink(money(ch))}</td>
             <td class="num">${calcLink(fmtPct((ch / E.spending.v) * 100))}</td><td class="num">${calcLink(mills.toFixed(4))}</td><td class="num">${calcLink(`$${(mills * 100).toFixed(2)}`)}</td></tr>`); // the site's own arithmetic: each links to what calculated means
         }
+        const first = ys[0], lvl = ys.find((y) => y.y === s.level_from) || null;
+        if (first) sumRows.push(`<tr><th scope="row">${esc(`Scenario ${s.n}`)}</th><td class="num">${cell(first, base)}</td>
+          <td class="num">${lvl ? `${yl(lvl.y)}: ${cell(lvl, base)}` : '–'}</td></tr>`);
       }
       const base0 = pub[0].years.find((y) => y.basis === 'actual');
+      const nYears = rowsE.filter((r) => !r.startsWith('<tr class="cap-dept"')).length;
       equiv = `${note(N.equivalents.note)}
-        <div class="table-scroll"><table class="table prj-t prj-eq" aria-label="${esc(N.equivalents.heading)}"><caption class="prj-cap">${esc(N.equivalents.heading)}</caption>
+        ${N.equivalents.summary_note ? `<p class="panel-note">${T(N.equivalents.summary_note).replace('{base_year}', yl(base0.y)).replace('{base}', prjSrc(P, money(base0.v), base0))}</p>` : ''}
+        <div class="table-scroll"><table class="table prj-t prj-eqs" aria-label="${esc(N.equivalents.heading)}"><caption class="prj-cap">${esc(N.equivalents.heading)}</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">${calcHead(`Change in ${yl(E.year)}`)}</th><th scope="col" class="num">${calcHead(N.equivalents.level_head || 'When payments level off')}</th></tr></thead>
+          <tbody>${sumRows.join('')}</tbody></table></div>
+        <details class="values"><summary>${esc((N.equivalents.fold || 'Show all {n} years').replace('{n}', nYears))}</summary>
+        <div class="table-scroll"><table class="table prj-t prj-eq" aria-label="${esc(N.equivalents.heading)}">
           <thead><tr><th scope="col">Year</th><th scope="col" class="num">Total debt service</th><th scope="col" class="num">${calcHead(`Change from ${yl(base0.y)}`)}</th>
             <th scope="col" class="num">${calcHead(`Share of ${yl(E.year)} ${fund} spending`)}</th><th scope="col" class="num">${calcHead('Mill equivalent')}</th><th scope="col" class="num">${calcHead('Per $100,000 of assessed value')}</th></tr></thead>
           <tbody>${rowsE.join('')}</tbody></table></div>
-        <p class="draw-note">The change is each year's total less the ${yl(base0.y)} actual, ${prjSrc(P, money(base0.v), base0)}. Share: the change divided by ${esc(fund)} spending in the ${yl(E.year)} budget, ${prjSrc(P, money(E.spending.v), E.spending)} (${esc(E.spending.label)}). Mill equivalent: the change divided by what one mill raised in ${yl(E.year)}, ${calcLink(money(mill))} ${CALC_TAG}, which is the ${esc(E.tax_line.label)} line, ${prjSrc(P, money(E.tax_line.v), E.tax_line)}, divided by the rate, ${prjSrc(P, `${E.rate.v} ${esc(E.rate.unit)}`, E.rate)}. Per $100,000 of assessed value: the mill equivalent times 100.</p>`;
+        <p class="draw-note">Share: the change divided by ${esc(fund)} spending in the ${yl(E.year)} budget, ${prjSrc(P, money(E.spending.v), E.spending)} (${esc(E.spending.label)}). Mill equivalent: the change divided by ${calcLink(money(mill))} ${CALC_TAG}, what one mill raised in ${yl(E.year)} (the budget's ${prjSrc(P, money(E.tax_line.v), E.tax_line)} ${esc(E.tax_line.label)} line at ${prjSrc(P, `${E.rate.v} ${esc(E.rate.unit)}`, E.rate)}). Per $100,000 of assessed value: the mill equivalent times 100.</p></details>`;
     }
 
     const unpublished = `<ul class="prj-list">${p.not_published.map((x) => `<li>${T(x)}</li>`).join('')}</ul>${p.closing ? `<p class="panel-note">${T(p.closing)}</p>` : ''}
-      <h3 class="wc-h3">The documents on this page</h3>
-      <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (<a href="${esc(d.url)}" target="_blank" rel="noopener">published here</a>)` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul>`;
+      <details class="values prj-docs-fold"><summary>${esc((N.unpublished.docs_fold || 'The {n} documents on this page').replace('{n}', P.docs.length))}</summary>
+      <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (<a href="${esc(d.url)}" target="_blank" rel="noopener">published here</a>)` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul></details>`;
 
+    // Section order: what it is, what has been decided, what it costs, the debt the County already carries, the options
+    // for borrowing, then the budget year against those options (it names the scenarios, so they come first).
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(p.title)}</h1>
         <p class="lede-sm">${T(p.description)}</p><p class="lede-sm prj-status">${T(p.status)}</p></header>
       ${panel('glance', N.glance.title, glance)}
       ${p.milestones.length ? panel('decisions', N.decisions.title, decisions) : ''}
       ${p.estimates.length ? panel('estimates', N.estimates.title, estimates) : ''}
-      ${sideRows.length || p.budget_lines.length ? panel('budget', N.budget.title, budget) : ''}
       ${D2 ? panel('debt', P.debt_text?.title || '', debt) : ''}
       ${scen.length ? panel('financing', N.financing.title, financing) : ''}
+      ${sideRows.length || p.budget_lines.length ? panel('budget', N.budget.title, budget) : ''}
       ${equiv ? panel('equivalents', N.equivalents.title, equiv) : ''}
       ${panel('unpublished', N.unpublished.title, unpublished)}`;
     return { html, after: () => drawProject(P, D2, pub, chartYears) };

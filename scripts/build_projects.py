@@ -107,7 +107,7 @@ def build(gov) -> dict | None:
     projects = []
     for p in text["projects"]:
         pid = p["id"]
-        panels = {k: {kk: (vv if kk in ("title", "heading", "unpublished_row") else md(vv)) for kk, vv in v.items()}
+        panels = {k: {kk: (vv if kk in ("title", "heading", "unpublished_row", "vote", "presentation", "decision", "level_head", "fold", "docs_fold") else md(vv)) for kk, vv in v.items()}
                   for k, v in p["panels"].items()}
         links = p.get("links") or {}
         projects.append({
@@ -196,6 +196,7 @@ def scenarios(gov, ref) -> list | None:
                     "capitalized_interest": _flag(r.get("capitalized_interest", "")),
                     "reserves": _flag(r.get("reserves", "")),
                     "project_financed": _num(r.get("project_financed", "")), "total_cost": _num(r.get("total_cost", "")),
+                    "total_cost_includes": r.get("total_cost_includes") or None,
                     **ref(r["source_doc"], r["source_page"], "financing_scenarios.csv"),
                     "years": sorted(by_n.get(n, []), key=lambda x: x["y"])})
     return out

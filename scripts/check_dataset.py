@@ -1529,6 +1529,12 @@ def check_projects(gov) -> int:
                 fail(f"scenario {s['n']}: {k} {s[k]} vs csv {want}")
         if s["published"] != (r["figures_published"] == "yes"):
             fail(f"scenario {s['n']}: published flag does not match the csv")
+        # The advisors' totals count different things scenario by scenario: a total with no footnote would read as
+        # like for like with the others.
+        if r.get("total_cost") and not (r.get("total_cost_includes") or "").strip():
+            fail(f"scenario {s['n']}: a total_cost needs its total_cost_includes footnote")
+        if s.get("total_cost_includes") != ((r.get("total_cost_includes") or "").strip() or None):
+            fail(f"scenario {s['n']}: total_cost_includes in the JSON differs from the csv")
         mine = sorted((int(x["year"]), float(x["total_debt_service"])) for x in yrows if int(x["scenario"]) == s["n"])
         if not s["published"] and (mine or s["years"]):
             fail(f"scenario {s['n']}: figures_published=no but it carries {len(mine)} year rows")

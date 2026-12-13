@@ -193,7 +193,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.unit_descriptions` | one of: `auto`, `on`, `off` | yes | Descriptions of departments and units from the government's own documents. auto, on or off. | `auto` |
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
-| `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. Linked from the Overview's debt panel and the named department pages, never the header. A scenario's years are never budget years. | `auto` |
+| `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. In the header for a government with exactly one project (text.project_nav), and linked from the Overview's debt panel and the named department pages. A scenario's years are never budget years. | `auto` |
 | `features.debt_schedule` | one of: `auto`, `on`, `off` | no | The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them. | `auto` |
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
@@ -507,8 +507,11 @@ Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's 
 | `projects[].panels.glance.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
 | `projects[].panels.glance.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
 | `projects[].panels.decisions` | group of fields | yes |  |  |
-| `projects[].panels.decisions.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
-| `projects[].panels.decisions.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].panels.decisions.title` | text | yes |  | `Decisions so far` |
+| `projects[].panels.decisions.note` | text | no |  | `Votes and presentations, oldest first.` |
+| `projects[].panels.decisions.vote` | text | no | The words under a decision's date; {vote} is the recorded vote ("2-1", "unanimous"). | `Vote: {vote}` |
+| `projects[].panels.decisions.presentation` | text | no | The words under the date of a row with no vote. | `Presentation` |
+| `projects[].panels.decisions.decision` | text | no | The words under the date of a decision whose vote the record does not give. | `Decision` |
 | `projects[].panels.estimates` | group of fields | yes |  |  |
 | `projects[].panels.estimates.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
 | `projects[].panels.estimates.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
@@ -516,19 +519,27 @@ Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's 
 | `projects[].panels.budget.title` | text | yes |  | `In the 2027 budget` |
 | `projects[].panels.budget.note` | text | no |  | `The County has not published how the 2027 debt-service figure was b...` |
 | `projects[].panels.budget.lines_note` | text | no | A sentence over the project's budget-book lines. | `The 2027 budget book's Capital Reserve Fund lines for the project.` |
+| `projects[].panels.budget.lead` | text | no | The panel's opening sentence, filled from the data: {year} the budget year, {budget} the budget's debt-service lines, {existing} the existing schedule's total for the year, {scenarios} each published scenario's figure for the year, grouped by amount ("$18,000,000 (Scenarios 2, 3 and 4) or $41,000,000 (Scenario 1)"). Every figure keeps its link. | `The {year} budget sets aside {budget} for debt service.` |
 | `projects[].panels.financing` | group of fields | yes |  |  |
 | `projects[].panels.financing.title` | text | yes |  | `Financing options presented` |
 | `projects[].panels.financing.note` | text | no |  |  |
 | `projects[].panels.financing.caption` | text | yes | The chart's caption. | `Estimated – subject to change and for illustrative purposes (the ad...` |
 | `projects[].panels.financing.unpublished_row` | text | yes | The table row of a scenario whose figures are not published; {date} is its presentation date. Linked to the record. | `Presented {date}; figures not published` |
 | `projects[].panels.financing.preferences` | text | no | The sentence under the table that points to where the board's stated preferences are recorded (a link, never a paraphrase). | `Each commissioner's stated preference is in the [minutes](doc:ws062...` |
+| `projects[].panels.financing.constant_note` | text | no | Said once over the scenario table when every published scenario finances the same amount and ends in the same year (those two columns are then left out): {financed} and {maturity}, each linked. | `Each scenario borrows {financed} and is repaid by {maturity}.` |
+| `projects[].panels.financing.cost_note` | text | no | A sentence under the scenario table on the estimated total cost: each scenario's footnote, printed in its row, says what its total includes. | `The totals do not count the same things.` |
+| `projects[].panels.financing.chart_end` | text | no | The caption's first sentence: why the lines stop; {maturity} is the scenarios' final maturity. | `The chart ends when each scenario's payments level off; level payme...` |
 | `projects[].panels.equivalents` | group of fields | yes |  |  |
 | `projects[].panels.equivalents.title` | text | yes |  | `What the equivalents mean` |
 | `projects[].panels.equivalents.heading` | text | yes | The table's caption. | `At 2027 values — an equivalent, not a forecast` |
 | `projects[].panels.equivalents.note` | text | yes | What the rows are and are not. |  |
+| `projects[].panels.equivalents.summary_note` | text | no | The sentence over the summary table: what a change is; {base} the scenarios' actual year's figure (linked) and {base_year} its year. | `Each change is that year's total minus what the County paid in {bas...` |
+| `projects[].panels.equivalents.level_head` | text | no | The summary table's heading for the year each scenario's payments level off. | `When payments level off` |
+| `projects[].panels.equivalents.fold` | text | no | The summary line of the fold that holds every scenario year; {n} is the number of rows. | `Show all {n} years` |
 | `projects[].panels.unpublished` | group of fields | yes |  |  |
-| `projects[].panels.unpublished.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
-| `projects[].panels.unpublished.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].panels.unpublished.title` | text | yes |  | `Not yet published` |
+| `projects[].panels.unpublished.note` | text | no |  |  |
+| `projects[].panels.unpublished.docs_fold` | text | no | The summary line of the fold that lists the documents on the page; {n} is their number. | `The {n} documents on this page` |
 | `projects[].not_published` | list of text | yes | One bullet per thing the government has not published about the project. | `["A construction contract or guaranteed maximum price"]` |
 | `projects[].closing` | text | no | A sentence after the list (what the page will do when the record changes). | `This page will replace the advisors' scenarios with the bonds' actu...` |
 
@@ -845,7 +856,8 @@ Schema: `schemas/csv/financing_scenarios.schema.json`. Today's file(s): `governm
 | `capitalized_interest` | choice: (empty), `yes`, `no` | optional column | Whether the scenario capitalizes interest. Empty for a scenario whose figures were not published. | `yes` |
 | `reserves` | choice: (empty), `yes`, `no` | optional column | Whether the scenario uses the government's reserves or interest earnings. Empty for a scenario whose figures were not published. | `yes` |
 | `project_financed` | number | optional column | The total project financed, in dollars, as printed. | `465000000` |
-| `total_cost` | number | optional column | The estimated total cost of the financing (principal and interest), in dollars, as printed. | `867000000` |
+| `total_cost` | number | optional column | The advisors' "Est. Total Cost of the Project", in dollars, as printed. What it includes differs by scenario: see total_cost_includes. | `867000000` |
+| `total_cost_includes` | text | optional column | The footnote the same slide prints under the total cost, saying what it includes ("Inclusive of …"), without the word "Inclusive of". Each scenario's differs, so the totals are not like for like; the page prints it beside each total. Required where total_cost is filled (scripts/check_dataset.py). | `Principal, interest, and capitalized interest.` |
 | `figures_published` | choice: `yes`, `no` | yes | yes = the presentation prints the scenario's figures; no = the scenario was presented but its figures have not been published. | `yes` |
 | `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
 | `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
