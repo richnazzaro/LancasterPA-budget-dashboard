@@ -2608,8 +2608,11 @@
       : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The line shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
     // What the panel's charts announce: each line, date by date, since the lines themselves are painted on a canvas.
     return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
+      <div class="panel-head">
       <h2 class="panel-title" id="yend-t">Fund Balance and Debt by Year</h2>
-      <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown. <a href="${esc(eh('fund-balance'))}">Fund balance and debt in detail</a> shows the forms behind each figure.</p>
+      <a class="panel-more" href="${esc(eh('fund-balance'))}">Fund balance and debt in detail →</a>
+      </div>
+      <p class="panel-note">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown.</p>
       <div class="ye-charts">
         <figure><figcaption>Fund balance at 30 June</figcaption>
           <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
