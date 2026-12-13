@@ -106,12 +106,14 @@ def place(cells, edges, page_no):
 
 
 def read_book(path, cfg):
-    """(blocks, summary, groups, group_rows) for one book.
+    """(blocks, summary, groups, group_rows, cover) for one book.
 
     A block is {'code', 'title', 'fund', 'page', 'printed': {side: amount},
     'items': {'revenue': [...], 'expense': [...]}} and each item {'code', 'name', 'page', 'amounts'}.
     `summary` is [(fund, side, printed_total, page)] from the fund summary pages, `groups` is {2-digit prefix: name},
-    and `group_rows` is the summaries' own account-group rows ({'code', 'name', 'fund', 'side', 'page', 'amounts'}).
+    `group_rows` is the summaries' own account-group rows ({'code', 'name', 'fund', 'side', 'page', 'amounts',
+    'accounts'}: the member account codes the page prints under that heading) and `cover` is {(fund, side, code): the
+    name of the group heading a line is printed under}.
     """
     import pdfplumber
 
@@ -244,16 +246,38 @@ def read_book(path, cfg):
     close_block()
 
     # A summary's group row names its account group ("6100 - Taxes" over 6111..); the block rows carry only codes.
-    group_rows = []
-    for i, row in enumerate(summary_rows):
+    # The group's members are the account rows the page prints under it, from that heading to the next: they need not
+    # share its first two digits (Fund H's and Fund EI's `7300 - Purchased Services` print their 76xx lines under it,
+    # and a fund can carry a department's pass-through line), so a printed group total is matched to what the page
+    # prints under it, never to a code prefix. An `x00` code is a heading or a standalone account (the General Fund's
+    # two 6800s), never a member, so it always opens a new group.
+    group_rows, cover = [], {}
+    head, members, run = None, [], None
+    for row in summary_rows:
+        if (row["fund"], row["side"]) != run:       # a heading collects only inside its own summary table
+            if head is not None:
+                head["accounts"] = members
+            head, members, run = None, [], (row["fund"], row["side"])
+        code, name = row["code"], row["name"]
+        if code.endswith("00") and name:
+            if head is not None:
+                head["accounts"] = members
+            head, members = row, []
+        elif head is not None:
+            members.append(code)
+            cover[(row["fund"], row["side"], code)] = head["name"]
+    if head is not None:
+        head["accounts"] = members
+
+    for row in summary_rows:
         code, name = row["code"], row["name"]
         if not OBJECT_RE.match(code) or not code.endswith("00") or not name:
             continue
-        nxt = summary_rows[i + 1]["code"] if i + 1 < len(summary_rows) else ""
-        if OBJECT_RE.match(nxt) and nxt[:2] == code[:2] and not nxt.endswith("00"):
-            groups.setdefault(code[:2], name)
-            group_rows.append(row)
-    return blocks, summary, groups, group_rows
+        if not row.get("accounts"):
+            continue                                # a standalone `x00` account: no lines printed under it
+        groups.setdefault(code[:2], name)
+        group_rows.append(row)
+    return blocks, summary, groups, group_rows, cover
 
 
 def acknowledge(checks, doc, gov):
@@ -280,7 +304,7 @@ def run(pdf, gov):
     doc = cfg["source_doc"]
     year1 = int(cfg.get("book_year") or cfg["budget_year"])
     year0 = int(cfg.get("years", [year1 - 1, year1])[0])
-    blocks, summary, groups, group_rows = read_book(pdf, cfg)
+    blocks, summary, groups, group_rows, cover = read_book(pdf, cfg)
 
     names, letters = {}, {}
     units = gov.mapping / Path((gov.data.get("org") or {}).get("units") or "units.csv").name
@@ -295,18 +319,22 @@ def run(pdf, gov):
 
     rows, items, checks = [], [], []
 
-    def check(name, label, column, printed, computed, page):
+    def check(name, label, column, printed, computed, page, accounts=""):
         diff = None if printed is None else printed - (computed or 0)
         ok = printed is not None and abs(diff) <= TOLERANCE
         checks.append({"budget_year": year1, "source_doc": doc, "check": name, "label": label, "column": column,
                        "printed": printed, "computed": computed, "diff": diff, "passed": bool(ok),
-                       "source_page": page})
+                       "source_page": page, "accounts": accounts})
 
     def emit(block, side, it):
         code = it["code"] if ORG_RE.match(it["code"]) else block["code"]
         acct = "0000" if ORG_RE.match(it["code"]) else it["code"]
         dept = names.get(code) or " ".join(block["title"]).strip()
-        category = "Department total" if acct == "0000" else groups.get(acct[:2], f"{side.title()} {acct[:2]}")
+        # The category is the name the book prints over the group the line sits in. A line whose own two digits carry
+        # no heading of their own is printed under another group's (Fund H's 7638 under `7300 - Purchased Services`),
+        # so the printed group's name wins over the code's prefix.
+        category = ("Department total" if acct == "0000" else
+                    cover.get((block["fund"], side, acct)) or groups.get(acct[:2], f"{side.title()} {acct[:2]}"))
         section = "General Fund" if block["fund"] == gov.primary_fund else "Other Funds"
         # line_items_<book>.csv names a fund the way every County book does: empty for the primary fund, else its
         # letter (the key the cross-book comparison joins on).
@@ -380,18 +408,22 @@ def run(pdf, gov):
         if row["amounts"] is None:
             continue
         label = f"{row['fund']} {row['side']} account group {row['code'][:2]} total"
+        members = row["accounts"] or []          # the lines printed under it; a two-digit prefix only where none are
         for col, y in ((0, year0), (1, year1)):
             lines = [r["amount"] for r in rows if r["fiscal_year"] == y and r["fund"] == row["fund"]
-                     and r["side"] == row["side"] and r["account"][:2] == row["code"][:2]]
+                     and r["side"] == row["side"] and
+                     (r["account"] in members if members else r["account"][:2] == row["code"][:2])]
             total = sum(a or 0 for a in lines)
             # A group total is written only where it matches the lines under it, by the printed-totals rule's
             # rounding allowance. Some funds' summary pages print amounts that differ from their own department
             # blocks for the same accounts (the 2027 book prints Fund F 7113 at $5,882,954.90 on the summary page
-            # and $5,757,141.17 in the block), so their group total is not the total of the lines this site shows;
-            # those keep the site's own sum, labelled calculated.
+            # and $5,757,141.17 in the block), and a group total can cover a department's pass-through line the
+            # summary's account table does not list (Fund F's 7100 over the B1711 line), so their group total is
+            # not the total of the lines this site shows; those keep the site's own sum, labelled calculated.
             if abs((row["amounts"][col] or 0) - total) > max(5, 0.5 * len(lines)):
                 continue
-            check("by-account report", label, f"budget_{y}", row["amounts"][col], total, row["page"])
+            check("by-account report", label, f"budget_{y}", row["amounts"][col], total, row["page"],
+                  ";".join(members))
 
     checks = acknowledge(pd.DataFrame(checks), doc, gov)
     out_dir = gov.processed
