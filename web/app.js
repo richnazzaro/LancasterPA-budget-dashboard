@@ -3607,15 +3607,36 @@
 
   /* ---------- Income Sources: income by source, year by year (home page, Income view) ----------
      A line's source: the name data/income_sources.csv gives its account (budget.json `income_sources`: the taxes one by one,
-     grants and reimbursements); else "Charges to other funds" when income_rules.csv calls it a charge; else the group the book
-     prints it under (the bureau). Draws and transfers are not income and never appear. The rows are the same lines the home
+     grants and reimbursements); else the book's own name for the group a charge line sits in, or the kind's words for a
+     charge where the book prints no group name (kinds/<kind>.yaml text.charges_source_name); else the group the book prints
+     it under (the bureau). Draws and transfers are not income and never appear. The rows are the same lines the home
      page's total uses (scoped()), so the All row is that total for every column. */
   let srcPts = new Map(), srcChart = null;
   function closeSrcChart() { if (srcChart) { srcChart.destroy(); srcChart = null; } }
+  // The books print their own name over the group a line sits in, and rename that group from one edition to the next
+  // ("Charges County Agencies", "Charges to County Agencies"): the site shows the newest edition's name, matched on the
+  // group's words, so a government keeps its own words for what it prints.
+  const groupWords = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
+  let bookGroupNames = null;
+  function bookGroupName(bureau) {
+    if (!bookGroupNames) {
+      bookGroupNames = new Map(); // the group's words -> the newest printed spelling
+      for (const x of D.printed || []) {
+        if (x.level !== 'account_group' || x.kind !== 'revenue' || !x.name) continue;
+        const ys = Object.keys(x.values || {}).map((k) => parseKey(k).y), y = ys.length ? Math.max(...ys) : 0;
+        const o = bookGroupNames.get(groupWords(x.name));
+        if (!o || y > o.y) bookGroupNames.set(groupWords(x.name), { name: x.name, y });
+      }
+    }
+    const n = bookGroupNames.get(groupWords(D.bureaus[bureau]));
+    return n ? n.name : '';
+  }
   function sourceOf(r) {
     const IS = D.income_sources, n = IS && IS.a ? IS.a[r.ai] : null;
     if (n != null) return IS.names[n];
-    return nonIncome(r.ai) === 'charge' ? 'Charges to other funds' : plainName(D.bureaus[r.bureau]);
+    if (nonIncome(r.ai) === 'charge') return bookGroupName(r.bureau) || SENT('charges_source_name', plainName(D.bureaus[r.bureau]));
+    return plainName(D.bureaus[r.bureau]);
   }
   // The books rename a group from year to year ("Water Revenues", "Water Revenue"; "&" and "and"; a hyphen added): one row for them.
   const sourceKey = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
@@ -3662,17 +3683,27 @@
     const shareBase = selTotal ? selTotal.v : names.reduce((t, s) => t + Math.max(0, val(s, sk)), 0);
     const multi = names.length > 1;
     names.forEach((s, i) => srcPts.set(`i${i}`, { name: label.get(s), money: true, pts: scols.map((k) => { const c = bySrc.get(s).get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) }));
-    const none = '<span class="missing">No figures</span>';
+    // A source the books print in one of the two years shown only: the other year is blank (the site's dash for a
+    // figure that is not there), never "No figures" — the row has a figure, just not in that year.
+    const none = '<span class="missing">—</span>';
     // Side pie: each source's share of the selected figure, the rows are its key; a slice opens that source's history row.
     const pieItems = names.map((s, i) => ({ label: label.get(s), v: val(s, sk), pick: `i${i}` }));
     const pie = sidePieHTML('pie-src', `Share of ${seriesLabel(sk)} income by source`, pieItems);
     if (pie) homePies.push(['pie-src', pieItems]);
     const cell = (s, k) => { const c = bySrc.get(s).get(k); return c ? fig(c.t, { notes, what: label.get(s) }) : none; };
+    // The change on the comparison figure: a source with nothing there and something now is new, the reverse has ended;
+    // a percentage against nothing would read −100% (or +∞) where nothing fell or rose.
+    const change = (s) => {
+      const a = S.c ? val(s, S.c) : 0, b = val(s, sk);
+      if (!a && b) return '<span class="up">new</span>';
+      if (a && !b) return '<span class="down">ended</span>';
+      return deltaHTML(b - a, a, mny);
+    };
     const head = `<tr><th scope="col">Source</th>${S.c ? `<th scope="col" class="num hide-sm">${esc(seriesLabel(S.c))}</th>` : ''}<th scope="col" class="num">${esc(seriesLabel(sk))}</th>${S.c ? '<th scope="col" class="num">Change</th>' : ''}<th scope="col" class="num hide-sm">Share</th></tr>`;
     const body = names.map((s, i) => {
-      const sel = val(s, sk), cmp = S.c ? val(s, S.c) : 0, sh = shareBase > 0 ? (Math.max(0, sel) / shareBase) * 100 : 0;
+      const sel = val(s, sk), sh = shareBase > 0 ? (Math.max(0, sel) / shareBase) * 100 : 0;
       const nm = multi ? `<button type="button" class="li-toggle is-toggle" data-is="i${i}" aria-expanded="false">${esc(label.get(s))}</button>` : esc(label.get(s));
-      return `<tr><th scope="row">${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${cell(s, S.c)}</td>` : ''}<td class="num">${cell(s, sk)}</td>${S.c ? `<td class="num">${deltaHTML(sel - cmp, cmp, mny)}</td>` : ''}<td class="num share-cell hide-sm"><span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</span></td></tr>`;
+      return `<tr><th scope="row">${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${cell(s, S.c)}</td>` : ''}<td class="num">${cell(s, sk)}</td>${S.c ? `<td class="num">${change(s)}</td>` : ''}<td class="num share-cell hide-sm"><span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</span></td></tr>`;
     }).join('');
     const ft = (t) => fig(t, { notes, what: 'Income' });
     const foot = `<tr><th scope="row">All</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? ft(cmpTotal) : ''}</td>` : ''}<td class="num">${selTotal ? ft(selTotal) : ''}</td>${S.c ? `<td class="num">${deltaHTML((selTotal?.v || 0) - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr>`;
@@ -5740,9 +5771,6 @@
     for (const o of m.values()) o.calc = o.n > 1;
     return [...m.values()].sort((a, b) => b.v - a.v);
   }
-  // The reports print "Charges to County Agencies" for money charged to other County funds; the site names that
-  // source as it names the City's ("Charges to other funds"), so the words match across both governments.
-  const thinSourceName = (n) => (/^Charges to County Agencies$/i.test(n) ? 'Charges to other funds' : n);
   function thinFlowHTML(k) {
     const t = thinChangeData();
     if (!t) return '';
@@ -5760,7 +5788,8 @@
     const items = [...groups.values()].sort((a, b) => b.v - a.v).map((g) => ({ name: g.name, href: g.href, calc: g.calc, hist: g.id, sel: { v: g.v, d: g.d, p: g.p }, cmp: { v: g.cmp } }));
     const sources = new Map();
     for (const f of fl) for (const [n, v, p] of f.categories.revenue) {
-      const name = thinSourceName(n), o = sources.get(name);
+      // The report's own name for the group, as printed: the County's 2027 reports print "Charges to County Agencies".
+      const name = n, o = sources.get(name);
       if (!o) sources.set(name, { name, v: v[1], cmp: v[0], d: f.doc, p }); else { o.v += v[1]; o.cmp += v[0]; }
     }
     const inGroups = [...sources.values()];
@@ -5844,7 +5873,7 @@
     srcPts = new Map();
     const rows = gf.categories.revenue.map(([n, v, p], i) => {
       const h = hist.get(norm(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
-      const name = thinSourceName(n);
+      const name = n;
       const withHist = pts.filter((x) => x.v != null).length > 2;
       if (withHist) srcPts.set(`t${i}`, { name, money: true, pts });
       return { name, v: v[1], cmp: v[0], p, id: `t${i}`, withHist };
@@ -6992,7 +7021,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       return false;
     }
     const c = ENTCACHE[id];
-    ENT = id; D = c.D; O = c.O; CH = c.CH; ST = c.ST; GB = c.GB; POS = c.POS; rowCache = c.rowCache; memberCache = c.memberCache; jumpIndex = null;
+    ENT = id; D = c.D; O = c.O; CH = c.CH; ST = c.ST; GB = c.GB; POS = c.POS; rowCache = c.rowCache; memberCache = c.memberCache; jumpIndex = null; bookGroupNames = null;
     const { site } = BASE;
     CFG = { ...e, contact_email: site.contact_email, repository: site.repository, site_title: SITE + (e.title_suffix || ''),
       fund_label: Object.fromEntries(e.fund_names) };
