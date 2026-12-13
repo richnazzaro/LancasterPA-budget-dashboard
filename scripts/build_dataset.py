@@ -75,6 +75,7 @@ from build_population import build_population
 from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
+import build_projects
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -808,10 +809,14 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
         # A family module that serves several governments takes the government; the County's reads its own.
         own = {"gov": gov} if "gov" in inspect.signature(module.build).parameters else {}
         module.report(module.build(processed or gov.processed, out, **own), out)
+        build_projects.write(gov, out)
         return
     processed = processed or gov.processed
     out = out or gov.web_data
     budget = build(processed, out, gov)
+    # Project pages (scripts/build_projects.py): their own file, read only by the project page. A government with no
+    # content/projects.yaml writes nothing here and its pages stay as they were.
+    build_projects.write(gov, out)
     import tax_rates  # the tax estimate page's rates (every government's mapping/tax_rates.csv)
     tax_rates.write(out / "tax_rates.json")
     print(f"Books: " + ", ".join(f"{b['year']}={b['doc']}{'' if b['used'] else ' (ignored)'}"

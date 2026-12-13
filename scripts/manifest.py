@@ -117,6 +117,8 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "income_sources": "income_sources" in budget,
         # A capital plan is its own file (scripts/build_capital.py): the page shows where the build wrote one.
         "capital": (data / "capital.json").exists(),
+        # Project pages are their own file (scripts/build_projects.py): a page per project where the build wrote one.
+        "projects": (data / "projects.json").exists(),
         # The What changed page either offers every pair of figures the site has (more than one comparison in the
         # changes data) or only the pairs the government's data holds.
         "changes_any_pair": len(changes.get("comparisons") or {}) > 1,
@@ -277,6 +279,12 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         corrections = _corrections(gov)
         if corrections is not None:
             entry["about"] = {**ab, "corrections": corrections}
+    # The project pages' addresses and the sentences that link to them (the Overview's debt panel, named department
+    # pages), from projects.json (scripts/build_projects.py); the page itself loads the file only when opened.
+    if entry["features"].get("projects"):
+        pj = _read_json(gov.web_data / "projects.json") or {}
+        entry["projects"] = [{"slug": p["slug"], "title": p["title"], "links": p.get("links") or {}}
+                             for p in pj.get("projects") or []]
     return entry
 
 
