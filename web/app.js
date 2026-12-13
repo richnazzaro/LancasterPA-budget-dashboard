@@ -706,6 +706,10 @@
       has('projection') && `<li><i class="ln dotted proj"></i><i class="dot ring proj"></i>Projection</li>`,
     ].filter(Boolean).join('');
   }
+  // Totals by Year: the chart, its legend, the Show values table, and — on the Overview, on the primary fund or All funds
+  // (a fund's own view is not what a forecast of the government's year is about), and not inside a Compare with pane,
+  // where the years are shown again out of context — the government's own note on a year it has since forecast
+  // (`SENT('overview_forecast_note')`, a content/*.md block; a government with none shows nothing).
   function trendHTML(scope, title, { bare = false } = {}) {
     trendScope = scope;
     const pts = trendData(scope);
@@ -726,7 +730,7 @@
       <ul class="trend-legend" aria-hidden="true">${legend}</ul>${revision}
       <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="Totals by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${[has('actual') && 'Solid line: actual.', has('budget') && 'Solid line: budget.', has('budgeted') && 'Solid line: budgeted.', has('projected') && 'Dashed line: projected.', has('proposed') && `Hollow diamond: proposed${rv ? '' : ', joined to the year before by a dashed line'}.`, has('revised') && 'Solid dot: revised, joined to the previous figure by a dashed line.'].filter(Boolean).join(' ')}${hasProj ? ' Dotted gray line with hollow points, on a shaded band: the city\'s projections.' : ''} The table below has the values."></canvas></div>
       <p class="trend-axis" id="trend-axis"></p>${spikeNotes(scope, S.k)}${projectionNote(scope, pts)}
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${gapNotes(notes)}</details>`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${gapNotes(notes)}</details>${bare || (S.f && S.f !== DEFAULT_FUND) ? '' : SENT('overview_forecast_note')}`;
     return bare ? inner : `<section class="panel" aria-labelledby="tr-t">${inner}</section>`;
   }
   function drawTrend() {
@@ -2351,7 +2355,9 @@
     const s = calSteps()[at], ds = s.date_source;
     const source = ds ? `<a class="src cite" href="${esc(ds.url)}" target="_blank" rel="noopener" aria-label="${esc(s.title)}: open ${esc(ds.label)}">${esc(ds.label)}</a>` : s.cite ? cite(s.cite.section) : '';
     const part = B.take_part ? ` <a class="mv-next-more" href="${esc(eh(`budget-calendar?s=${B.take_part.section}`))}">${esc(B.take_part.label)}</a>` : '';
-    return `<p class="mv-next"><span class="mv-next-k">Next:</span> <a href="${esc(eh('budget-calendar?s=cal-next'))}">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.${part}</p>`;
+    // The id is the calendar page's own marker for this step (`cal-next`), so a shared `/…/?s=cal-next` opens here on the
+    // Overview, where the date and the link to the step are, just as it does on the calendar page.
+    return `<p class="mv-next" id="cal-next" tabindex="-1"><span class="mv-next-k">Next:</span> <a href="${esc(eh('budget-calendar?s=cal-next'))}">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.${part}</p>`;
   }
 
   function mergedHeaderHTML(k, out, outCmp, inc, incCmp, scope) {
@@ -3718,7 +3724,11 @@
     const body = names.map((s, i) => {
       const sel = val(s, sk), sh = shareBase > 0 ? (Math.max(0, sel) / shareBase) * 100 : 0;
       const nm = multi ? `<button type="button" class="li-toggle is-toggle" data-is="i${i}" aria-expanded="false">${esc(label.get(s))}</button>` : esc(label.get(s));
-      return `<tr><th scope="row">${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${cell(s, S.c)}</td>` : ''}<td class="num">${cell(s, sk)}</td>${S.c ? `<td class="num">${change(s)}</td>` : ''}<td class="num share-cell hide-sm"><span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</span></td></tr>`;
+      // A source with no figure in the selected year has no share of it: the site's missing mark, not "0.0%", which
+      // reads as almost nothing rather than nothing at all. The row keeps its figure in the comparison year and its
+      // `ended` change; the pie (drawn from the selected figure) and the history row are unchanged.
+      const shr = bySrc.get(s).get(sk) ? `<span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</span>` : none;
+      return `<tr><th scope="row">${pie ? `<span class="keyed">${pieKey(i)}${nm}</span>` : nm}</th>${S.c ? `<td class="num hide-sm">${cell(s, S.c)}</td>` : ''}<td class="num">${cell(s, sk)}</td>${S.c ? `<td class="num">${change(s)}</td>` : ''}<td class="num share-cell hide-sm">${shr}</td></tr>`;
     }).join('');
     const ft = (t) => fig(t, { notes, what: 'Income' });
     const foot = `<tr><th scope="row">All</th>${S.c ? `<td class="num hide-sm">${cmpTotal ? ft(cmpTotal) : ''}</td>` : ''}<td class="num">${selTotal ? ft(selTotal) : ''}</td>${S.c ? `<td class="num">${deltaHTML((selTotal?.v || 0) - (cmpTotal?.v || 0), cmpTotal?.v || 0, mny)}</td>` : ''}<td class="num hide-sm">100%</td></tr>`;
@@ -5432,7 +5442,7 @@
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
-    else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
+    else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
@@ -5467,10 +5477,14 @@
       const nm = defaultMeasure(D.newest_year);
       wcLink.setAttribute('href', changesHash(S.y === D.newest_year ? {} : { y: D.newest_year, m: nm, c: defaultCompare(D.newest_year, nm) }));
     }
-    const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar' || route.name === 'home-rule') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
+    // A `?s=` link opens at its section on any page: the element the address names, if this page has one. A closed
+    // disclosure is opened first, so the section it holds is where the reader lands. Every route is allowed, because a
+    // link carries a section only when the page it names has one, and one that does not is simply no jump.
+    const jumpTo = q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
     // A `?s=` deep link opens at its section — on a new page (scroll) and on the first paint (scroll === null, from
     // boot), so a shared or bookmarked link lands where it points. A redraw passes false and leaves the reader put.
     if (jumpTo && scroll !== false) {
+      if (jumpTo.tagName === 'DETAILS') jumpTo.open = true;
       jumpTo.scrollIntoView();
       jumpTo.focus({ preventScroll: true });
     } else if (scroll) {
@@ -7602,7 +7616,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
     wire();
     initJump();
     $('site-footer').hidden = false; // shown only once there is something to show; About appears on its own page
-    onRoute(null); // the first paint: a `?s=` deep link jumps to its section, and nothing else moves the reader
+    // The first paint is a new page when the address carries a `?s=` section link: it opens at that section (see
+    // onRoute). Without one it is `null`: a page the reader reloaded mid-scroll stays where they were.
+    onRoute(new URLSearchParams(location.search).has('s') ? true : null);
   }
   boot();
 })();

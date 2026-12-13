@@ -2,6 +2,7 @@
 # scripts/manifest.py turns this file into web/data/manifest.json, which the website reads (Phase 3A);
 # scripts/validate_config.py checks it against schemas/site.schema.json.
 title: Lancaster, PA Budget Dashboard            # the site's name: header, browser tab, About page
+url: https://budget.nazwel.net/                  # the site's public address: the base of every absolute link the build writes (sitemap.xml, robots.txt)
 description: County and City of Lancaster, Pennsylvania budget information, straight from their published materials.   # the page description until a government's own replaces it (web/index.html meta, filled by app.js)
 contact_email: budget@nazwel.net
 repository: https://github.com/richnazzaro/LancasterPA-budget-dashboard
