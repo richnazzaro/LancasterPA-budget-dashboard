@@ -30,6 +30,7 @@ text:                            # sentences that differ by kind (inline Markdow
   figures_note: Every figure you can pick on the City pages is one of these.
   funding_note: The kinds of money a capital plan draws on. Each differs in who decides, who is repaid and over how long.
   years_note: "Each year shows one kind of figure: actual, projected or proposed{projections}."
+  charges_source_name: Charges to other funds   # web/app.js sourceOf: the name shown for a charge to another of the government's own funds where its book prints no group name of its own (the County's books print one; the City's print none)
   department_figure_word: Budget
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
   owes_title: What the City owes   # the Overview's debt panel and its contents-rail entry (web/app.js owesHTML); keep it short; a kind without it has no panel
