@@ -209,7 +209,7 @@ def equivalents(gov, cfg: dict | None, ref, where: str) -> dict | None:
         return None
     year = str(cfg["year"])
     res = []
-    for path in sorted(gov.processed.glob(cfg.get("source") or "resolutions_*.csv")):
+    for path in sorted(gov.processed.glob(cfg["source"])):
         with path.open(newline="", encoding="utf-8") as f:
             res += [r for r in csv.DictReader(f) if r.get("budget_year") == year]
 

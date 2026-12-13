@@ -458,7 +458,7 @@ Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's 
 | `debt.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
 | `equivalents` | group of fields | no | The inputs of the equivalents table (each published scenario year in the newest budget's terms), all read from data the build already has. The page computes the rows in the browser and labels them calculated. |  |
 | `equivalents.year` | whole number | yes | The budget year whose figures the equivalents are stated in. | `2027` |
-| `equivalents.source` | text | no | The processed budget-resolution file(s) under data/processed/&lt;gov&gt;/ that print the spending total and the tax line (a glob). | `resolutions_*.csv` |
+| `equivalents.source` | text | yes | The processed budget-resolution file(s) under data/processed/&lt;gov&gt;/ that print the spending total and the tax line (a glob). | `resolutions_*.csv` |
 | `equivalents.spending` | group of fields | yes | The primary fund's total spending for the year: the resolution row with this role and column. |  |
 | `equivalents.spending.role` | text | yes |  | `exp_total` |
 | `equivalents.spending.column` | text | yes |  | `general_fund` |

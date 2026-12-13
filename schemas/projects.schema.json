@@ -37,7 +37,7 @@
     "equivalents": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["year", "spending", "tax_line", "rate"],
+      "required": ["year", "source", "spending", "tax_line", "rate"],
       "description": "The inputs of the equivalents table (each published scenario year in the newest budget's terms), all read from data the build already has. The page computes the rows in the browser and labels them calculated.",
       "properties": {
         "year": {"type": "integer", "description": "The budget year whose figures the equivalents are stated in.", "examples": [2027]},
