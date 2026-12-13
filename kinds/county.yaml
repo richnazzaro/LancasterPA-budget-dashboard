@@ -53,7 +53,7 @@ text:                            # sentences that differ by kind (inline Markdow
   owes_schedule_year_head: Year
   owes_schedule_total_head: Total
   owes_schedule_totals: TOTALS   # the schedule's own total row and column
-  owes_schedule_basis: "The figures in this schedule are the County's own schedule as of its dates; the balances above come from the audited statements at each December 31; the two are not added."
+  owes_schedule_basis: "This schedule is the County's own, as of its dates. The balances above come from the audited statements at each December 31. The two are not added."
   pension_title: County pension plan   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
   pension_note: "The County's pension plan, from its audited financial statements. A plan is funded to the extent its investments cover what it owes its members: at 100% it holds as much as it owes, below that the County owes the difference (the net pension liability), above it the plan holds a surplus. Each year's figures are labelled with where the report prints them; the supplementary schedules are not audited."
   pension_basis_rsi: "From the audit report's supplementary schedule, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)
