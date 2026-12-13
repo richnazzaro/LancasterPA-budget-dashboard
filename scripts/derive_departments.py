@@ -85,8 +85,8 @@ def _printed_departments(items: Path) -> dict[str, str]:
 
 def generate(gov) -> list[dict]:
     rows: dict[str, dict] = {}
-    for _book_year, book in sorted(gov.books_by(FAMILY, "book_year").items(),
-                                   key=lambda item: item[0], reverse=True):
+    for _key, book in sorted(gov.books_by_year_and_file(FAMILY, "book_year").items(),
+                             key=lambda item: item[0][0], reverse=True):
         doc = book["source_doc"]
         stem = Path(doc).stem
         pages = _department_pages(gov.processed / f"validation_{stem}.csv")

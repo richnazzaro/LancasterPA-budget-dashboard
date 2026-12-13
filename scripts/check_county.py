@@ -96,16 +96,31 @@ def main(extra_failures: int = 0) -> int:
             if r["doc_type"] == "budget":
                 rows_by_doc[r["source_doc"]].append(r)
     book_year = {d: max(int(r["fiscal_year"]) for r in rs) for d, rs in rows_by_doc.items()}
+    sections = {d: {r["section"] for r in rs} for d, rs in rows_by_doc.items()}
     editions = defaultdict(list)
     for d, y in book_year.items():
         editions[y].append(d)
-    live = {y: sorted(ds, key=lambda d: ("adopt" in d.lower(), d))[-1] for y, ds in editions.items()}
+    # {book year: [files]}: one book year can be several files, each printing its own sections; files that print the
+    # same section are editions, and the adopted one (else the last by name) is used
+    live = {}
+    for y, ds in editions.items():
+        chosen = []
+        for d in sorted(ds, key=lambda d: ("adopt" in d.lower(), d), reverse=True):
+            if not any(sections[d] & sections[c] for c in chosen):
+                chosen.append(d)
+        live[y] = sorted(chosen)
     prints = defaultdict(set)
-    for y, d in live.items():
-        for r in rows_by_doc[d]:
-            prints[int(r["fiscal_year"])].add(d)
-    want_book = {fy: max(ds, key=lambda d: book_year[d]) for fy, ds in prints.items()}
+    for y, ds in live.items():
+        for d in ds:
+            for r in rows_by_doc[d]:
+                prints[int(r["fiscal_year"])].add(y)
+    # {fiscal year: [files]}: every file of the newest book year that prints the year
+    want_book = {fy: [d for d in live[max(ys)] if any(int(r["fiscal_year"]) == fy for r in rows_by_doc[d])]
+                 for fy, ys in prints.items()}
     newest = max(want_book)
+
+    def series_docs(s) -> list[str]:
+        return sorted({docs[i] for i in s["doc"]}) if isinstance(s["doc"], list) else [docs[s["doc"]]]
 
     print("County figure rule (newest book that prints the year, measure budget):")
     want_keys = {f"{fy}|budget" for fy in want_book}
@@ -120,16 +135,18 @@ def main(extra_failures: int = 0) -> int:
             failures += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {k:12s} from {'summary reports':32s} expected department granularity")
             continue
-        ok = s is not None and k in want_keys and docs[s["doc"]] == want_book[fy] and s["measure"] == "budget" and s["column"] == "budget"
+        # one file: one document for the series; several: a document per line, naming only those files
+        ok = s is not None and k in want_keys and series_docs(s) == want_book[fy] \
+            and isinstance(s["doc"], list) == (len(want_book[fy]) > 1) and s["measure"] == "budget" and s["column"] == "budget"
         failures += not ok
-        print(f"{'ok  ' if ok else 'FAIL'} {k:12s} from {docs[s['doc']] if s else '-':32s} expected {want_book.get(fy, 'no series')}")
+        print(f"{'ok  ' if ok else 'FAIL'} {k:12s} from {' + '.join(series_docs(s)) if s else '-':32s} expected {' + '.join(want_book.get(fy, ['no series']))}")
     shown_newest = max([newest] + [s["year"] for s in budget["series"].values() if s.get("measure") == "proposed"])
     ok = budget["newest_year"] == shown_newest
     failures += not ok
     print(f"{'ok  ' if ok else 'FAIL'} newest year {budget['newest_year']} (expected {shown_newest}: the newest book year or a proposed year)")
 
     def csv_rows(fy: int, doc: str | None = None) -> list[dict]:
-        return [r for r in rows_by_doc[doc or want_book[fy]] if int(r["fiscal_year"]) == fy]
+        return [r for d in ([doc] if doc else want_book[fy]) for r in rows_by_doc[d] if int(r["fiscal_year"]) == fy]
 
     def kind_of(r):
         return "revenue" if r["side"] == "revenue" else "expense"
@@ -142,10 +159,11 @@ def main(extra_failures: int = 0) -> int:
             continue        # the proposed year: checked against the summary reports, below
         fy = s["year"]
         got = Counter()
-        for a, v, p in zip(s["a"], s["v"], s["p"]):
+        line_docs = s["doc"] if isinstance(s["doc"], list) else [s["doc"]] * len(s["a"])
+        for a, v, p, di in zip(s["a"], s["v"], s["p"], line_docs):
             code, name, f, d, b, c = acc[a]
             rev = cats[c] == "Revenue"
-            got[(funds[f], code, name, depts[d], bureaus[b] if rev else cats[c], "revenue" if rev else "expense", v, p)] += 1
+            got[(funds[f], code, name, depts[d], bureaus[b] if rev else cats[c], "revenue" if rev else "expense", v, p, docs[di])] += 1
             if not rev and bureaus[b] != depts[d]:
                 failures += 1
                 print(f"FAIL {key} {code}: expense bureau {bureaus[b]!r} is not the department name")
@@ -155,7 +173,7 @@ def main(extra_failures: int = 0) -> int:
             v = amt(r["amount"])
             if v:
                 want[(r["fund"], r["account_code"], r["account_name"], r["department"], r["category"], kind_of(r),
-                      int(v) if v.is_integer() else v, int(r["source_page"]))] += 1
+                      int(v) if v.is_integer() else v, int(r["source_page"]), r["source_doc"])] += 1
         extra, missing = got - want, want - got
         for x in list(extra)[:5]:
             print(f"FAIL {key} shown but not in CSV: {x}")
@@ -667,23 +685,36 @@ def check_changes(budget, changes, csv_rows, want_book, book_year, newest) -> in
 def check_conflicts(conflicts, rows_by_doc, live, want_book) -> int:
     print("\nConflicts between books (conflicts.json):")
     want = Counter()
-    for fy, used in want_book.items():
-        def lines(doc):
-            out = defaultdict(float)
+
+    def lines(files, fy):
+        """{(fund, account_code): [amount, file]} for one book year's files together."""
+        out = {}
+        for doc in files:
             for r in rows_by_doc[doc]:
                 if int(r["fiscal_year"]) == fy:
-                    out[(r["fund"], r["account_code"])] += amt(r["amount"])
-            return out
-        mine = lines(used)
-        for doc in live.values():
-            if doc == used or not any(int(r["fiscal_year"]) == fy for r in rows_by_doc[doc]):
+                    out.setdefault((r["fund"], r["account_code"]), [0.0, doc])[0] += amt(r["amount"])
+        return out
+
+    def cover(files, k, other):
+        """The file of a book year that holds a line's section, for a line it does not print."""
+        sec = next(r["section"] for r in rows_by_doc[other[k][1]] if (r["fund"], r["account_code"]) == k)
+        return next((d for d in files if any(r["section"] == sec for r in rows_by_doc[d])), files[0])
+
+    for fy, used in want_book.items():
+        mine = lines(used, fy)
+        for year, files in live.items():
+            files = [d for d in files if any(int(r["fiscal_year"]) == fy for r in rows_by_doc[d])]
+            if not files or set(files) & set(used):
                 continue
-            theirs = lines(doc)
+            theirs = lines(files, fy)
             for k in set(mine) | set(theirs):
                 # The same rounding rule the build applies: a few cents is not a difference (the older books print
                 # whole dollars, the 2027 book prints cents).
-                if abs(mine.get(k, 0) - theirs.get(k, 0)) > ROUNDING_PER_LINE:
-                    want[(fy, k[0], k[1], mine.get(k, 0), theirs.get(k, 0), used, doc)] += 1
+                mv, tv = (mine[k][0] if k in mine else 0), (theirs[k][0] if k in theirs else 0)
+                if abs(mv - tv) > ROUNDING_PER_LINE:
+                    udoc = mine[k][1] if k in mine else cover(used, k, theirs)
+                    odoc = theirs[k][1] if k in theirs else cover(files, k, mine)
+                    want[(fy, k[0], k[1], mv, tv, udoc, odoc)] += 1
     got = Counter((c["fiscal_year"], c["fund"], c["account_code"], float(c["used"]), float(c["other"]), c["used_doc"], c["other_doc"])
                   for c in conflicts if c["kind"] == "value")
     bad = sum((want - got).values()) + sum((got - want).values())
@@ -697,6 +728,29 @@ def check_conflicts(conflicts, rows_by_doc, live, want_book) -> int:
 ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5
 
 
+def _printed_in(doc: str, fy: int, key: str, acct_re) -> dict:
+    """{(doc, page, label, key): printed} for every total one file prints for a shown year."""
+    want, fund_rows = {}, {}
+    for r in read(PROCESSED / f"validation_{doc[:-4]}.csv"):
+        if not r["printed"].strip():
+            continue
+        # A special fund's summary page prints that fund's own Grand Total (the primary fund's is the rollup).
+        fm = re.fullmatch(r"(.+) (revenue|expense)", r["label"]) if r["check"] == "blocks add up to the fund's summary" else None
+        fcol = re.fullmatch(r"(\d{4})", r["column"])
+        if fm and fcol and int(fcol.group(1)) == fy and fm.group(1) != PRIMARY:
+            page, prev = int(r["source_page"]), fund_rows.get(r["label"])
+            fund_rows[r["label"]] = (min(page, prev[0]) if prev else page, amt(r["printed"]))
+            continue
+        if r["column"] != f"budget_{fy}":
+            continue
+        if r["check"] in ("department total", "grand total vs departments") or \
+                (r["check"] == "by-account report" and acct_re.fullmatch(r["label"])):
+            want[(doc, int(r["source_page"]), r["label"], key)] = amt(r["printed"])
+    for label, (page, value) in fund_rows.items():
+        want[(doc, page, label, key)] = value
+    return want
+
+
 def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
     """Printed-totals rule: every total the chosen book prints for a shown year is in budget.json `printed` with the
     printed figure, and nothing else is; a flag is present exactly where the lines miss the printed figure by more
@@ -706,29 +760,12 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
     # A by-account row's label names its fund, the primary fund or any special fund (build_county.ACCOUNT_RE).
     acct_re = re.compile(r"(.+?) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
     want = {}
-    for fy, doc in want_book.items():
+    for fy, files in want_book.items():
         key = f"{fy}|budget"
         if key not in budget["series"]:
             continue
-        stem = doc[:-4]
-        fund_rows = {}
-        for r in read(PROCESSED / f"validation_{stem}.csv"):
-            if not r["printed"].strip():
-                continue
-            # A special fund's summary page prints that fund's own Grand Total (the primary fund's is the rollup).
-            fm = re.fullmatch(r"(.+) (revenue|expense)", r["label"]) if r["check"] == "blocks add up to the fund's summary" else None
-            fcol = re.fullmatch(r"(\d{4})", r["column"])
-            if fm and fcol and int(fcol.group(1)) == fy and fm.group(1) != PRIMARY:
-                page, prev = int(r["source_page"]), fund_rows.get(r["label"])
-                fund_rows[r["label"]] = (min(page, prev[0]) if prev else page, amt(r["printed"]))
-                continue
-            if r["column"] != f"budget_{fy}":
-                continue
-            if r["check"] in ("department total", "grand total vs departments") or \
-                    (r["check"] == "by-account report" and acct_re.fullmatch(r["label"])):
-                want[(doc, int(r["source_page"]), r["label"], key)] = amt(r["printed"])
-        for label, (page, value) in fund_rows.items():
-            want[(doc, page, label, key)] = value
+        for doc in files:
+            want.update(_printed_in(doc, fy, key, acct_re))
     got = {}
     for p in budget["printed"]:
         if p.get("level") == "proposed":
@@ -890,12 +927,15 @@ def check_actuals(budget, rows_by_doc, want_book) -> int:
     for y in years:
         if y not in want_book:
             continue
+        files = want_book[y]
         tot = defaultdict(float)
-        for r in rows_by_doc[want_book[y]]:
+        for r in (r for d in files for r in rows_by_doc[d]):
             if int(r["fiscal_year"]) == y:
                 tot[(r["fund"], "revenue" if r["side"] == "revenue" else "expense")] += amt(r["amount"])
         for sc in configs[y]["schedules"]:
-            want_b[(y, sc["fund"])] = (want_book[y], round(sum(tot[(bf, "revenue")] for bf in sc["book_funds"])),
+            # the file cited: the first (by name) that prints any of the schedule's funds
+            src = next((d for d in files if any(r["fund"] in sc["book_funds"] for r in rows_by_doc[d])), files[0])
+            want_b[(y, sc["fund"])] = (src, round(sum(tot[(bf, "revenue")] for bf in sc["book_funds"])),
                                        round(sum(tot[(bf, "expense")] for bf in sc["book_funds"])))
     got_b = {(b["year"], b["fund"]): (docs[b["doc"]], b["revenue"], b["expense"]) for b in a["book"]}
     for k in sorted(set(want_b) | set(got_b)):

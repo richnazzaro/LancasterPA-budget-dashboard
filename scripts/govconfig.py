@@ -521,6 +521,18 @@ class Gov:
             out[y] = cfg
         return dict(sorted(out.items()))
 
+    def books_by_year_and_file(self, family: str, year_field: str) -> dict[tuple[int, str], dict]:
+        """This government's books of one family keyed by (year field, pdf stem), in year then file order: for a
+        family where one year can be printed as several files (a primary-fund report and an Other Funds report, each
+        a book of its own). A book without the year field stops with a plain message, as in books_by."""
+        out = {}
+        for stem, cfg in self.books_of(family).items():
+            y = cfg.get(year_field)
+            if y is None:
+                raise ConfigError(f"{rel(self.books / (stem + '.yaml'))}: missing {year_field} (every {family} book has one)")
+            out[(y, stem)] = cfg
+        return dict(sorted(out.items()))
+
     def source_path(self, doc: str) -> Path:
         """Where a source PDF is saved: sources/<folder>/<doc> when its book YAML names a folder, else sources/<doc>,
         else the first file of that name anywhere under sources/ (a document with no book YAML, e.g. a presentation)."""

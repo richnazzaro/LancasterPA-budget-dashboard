@@ -764,7 +764,7 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `ModuleNotFoundError: No module named '…'` | the venv is not active | `source .venv/bin/activate` |
 | `govconfig: rpds.rpds is not installed` | a shell `PYTHONPATH` shadows the venv | run `env -u PYTHONPATH python …` or `unset PYTHONPATH` |
 | `FAIL page for an address the site no longer has` | a stale generated page | rerun `build_dataset.py --all` |
-| `two … books for <year>` | duplicate book YAMLs for one year | keep one, or set the correct `budget_year` |
+| `two … books for <year>` | duplicate book YAMLs for one year in a family that takes one document per year (a resolution, an audited report) | keep one, or set the correct `budget_year` / `fiscal_year`. A budget book year printed as several files (one per section) is allowed: give each file its own YAML with the same `book_year` |
 
 ## Appendix 4 — When the engine needs a code change
 
