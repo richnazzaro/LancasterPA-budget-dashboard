@@ -1,0 +1,951 @@
+fiscal_year,doc_type,fund,section,department_code,department,account_code,account,account_name,side,category,amount,source_doc,source_page
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6311,6311,Federal Grants,revenue,Revenue 63,1908265.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6311,6311,Federal Grants,revenue,Revenue 63,2780000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6321,6321,State Grants,revenue,Revenue 63,1487800.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6321,6321,State Grants,revenue,Revenue 63,1361250.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6711,6711,Interest,revenue,Revenue 67,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6711,6711,Interest,revenue,Revenue 67,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6311,6311,Federal Grants,revenue,Revenue 63,2412480.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6311,6311,Federal Grants,revenue,Revenue 63,2691717.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6321,6321,State Grants,revenue,Revenue 63,2846352.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6321,6321,State Grants,revenue,Revenue 63,2604656.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6471,6471,Act 198 Revenue,revenue,Revenue 64,248262.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6471,6471,Act 198 Revenue,revenue,Revenue 64,220093.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6472,6472,Title 42 Revenue,revenue,Revenue 64,675.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6472,6472,Title 42 Revenue,revenue,Revenue 64,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6473,6473,Health Choice Revenues,revenue,Revenue 64,648506.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6473,6473,Health Choice Revenues,revenue,Revenue 64,492254.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6711,6711,Interest,revenue,Revenue 67,4372.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6711,6711,Interest,revenue,Revenue 67,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6751,6751,Contributions,revenue,Revenue 67,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6965,6965,Transfer From Other Funds,revenue,Revenue 69,160000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6965,6965,Transfer From Other Funds,revenue,Revenue 69,160000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6967,6967,HSDF,revenue,Revenue 69,84000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6967,6967,HSDF,revenue,Revenue 69,84000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6311,6311,Federal Grants,revenue,Revenue 63,283551.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6311,6311,Federal Grants,revenue,Revenue 63,283551.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6321,6321,State Grants,revenue,Revenue 63,2650245.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6321,6321,State Grants,revenue,Revenue 63,4040800.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6327,6327,Medical Assistance,revenue,Revenue 63,960000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6327,6327,Medical Assistance,revenue,Revenue 63,895000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6444,6444,Other Fees,revenue,Revenue 64,14258.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6444,6444,Other Fees,revenue,Revenue 64,14000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6965,6965,Transfer From Other Funds,revenue,Revenue 69,380000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6965,6965,Transfer From Other Funds,revenue,Revenue 69,380000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6312,6312,Incentive Payment,revenue,Revenue 63,314431.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6313,6313,Federal Direct,revenue,Revenue 63,4407522.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6313,6313,Federal Direct,revenue,Revenue 63,4478425.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6444,6444,Other Fees,revenue,Revenue 64,48500.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6444,6444,Other Fees,revenue,Revenue 64,35000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6445,6445,Blood Test Fees,revenue,Revenue 64,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6445,6445,Blood Test Fees,revenue,Revenue 64,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6711,6711,Interest,revenue,Revenue 67,100000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6711,6711,Interest,revenue,Revenue 67,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2378889.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2378889.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6311,6311,Federal Grants,revenue,Revenue 63,2750648.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6311,6311,Federal Grants,revenue,Revenue 63,2922549.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6321,6321,State Grants,revenue,Revenue 63,8175289.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6321,6321,State Grants,revenue,Revenue 63,7587421.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6323,6323,State Direct,revenue,Revenue 63,730696.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6323,6323,State Direct,revenue,Revenue 63,1578169.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6444,6444,Other Fees,revenue,Revenue 64,53237.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6444,6444,Other Fees,revenue,Revenue 64,430240.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6751,6751,Contributions,revenue,Revenue 67,3212.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6751,6751,Contributions,revenue,Revenue 67,547900.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6965,6965,Transfer From Other Funds,revenue,Revenue 69,764980.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6965,6965,Transfer From Other Funds,revenue,Revenue 69,694159.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6311,6311,Federal Grants,revenue,Revenue 63,378824.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6311,6311,Federal Grants,revenue,Revenue 63,649304.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6314,6314,Title Xx,revenue,Revenue 63,179087.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6314,6314,Title Xx,revenue,Revenue 63,179086.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6321,6321,State Grants,revenue,Revenue 63,13079526.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6321,6321,State Grants,revenue,Revenue 63,13079526.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6327,6327,Medical Assistance,revenue,Revenue 63,145200.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6327,6327,Medical Assistance,revenue,Revenue 63,203700.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6444,6444,Other Fees,revenue,Revenue 64,37500.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6444,6444,Other Fees,revenue,Revenue 64,64850.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6463,6463,Concessions,revenue,Revenue 64,400.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6473,6473,Health Choice Revenues,revenue,Revenue 64,1817000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6473,6473,Health Choice Revenues,revenue,Revenue 64,2091000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6734,6734,Refunds,revenue,Revenue 67,0.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6965,6965,Transfer From Other Funds,revenue,Revenue 69,577000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6965,6965,Transfer From Other Funds,revenue,Revenue 69,577000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-6311,6311,Federal Grants,revenue,Revenue 63,508392.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-6311,6311,Federal Grants,revenue,Revenue 63,554076.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-6444,6444,Other Fees,revenue,Revenue 64,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-6444,6444,Other Fees,revenue,Revenue 64,59112.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-6454,6454,Other Support,revenue,Revenue 64,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-6479,6479,Grant Match,revenue,Revenue 64,90000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-6479,6479,Grant Match,revenue,Revenue 64,90000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6311,6311,Federal Grants,revenue,Revenue 63,691230.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6311,6311,Federal Grants,revenue,Revenue 63,688586.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6314,6314,Title Xx,revenue,Revenue 63,153522.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6314,6314,Title Xx,revenue,Revenue 63,153522.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6321,6321,State Grants,revenue,Revenue 63,3485137.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6321,6321,State Grants,revenue,Revenue 63,3371016.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6327,6327,Medical Assistance,revenue,Revenue 63,2980000.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6327,6327,Medical Assistance,revenue,Revenue 63,2970998.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6351,6351,Other Governmental,revenue,Revenue 63,101092.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6444,6444,Other Fees,revenue,Revenue 64,17800.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6311,6311,Federal Grants,revenue,Revenue 63,766609.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6311,6311,Federal Grants,revenue,Revenue 63,766609.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6313,6313,Federal Direct,revenue,Revenue 63,6941285.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6313,6313,Federal Direct,revenue,Revenue 63,6555532.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6314,6314,Title Xx,revenue,Revenue 63,291070.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6314,6314,Title Xx,revenue,Revenue 63,291070.0,2021-Other-Fund-Take-Away-Reports.pdf,2
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6321,6321,State Grants,revenue,Revenue 63,1097130.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6321,6321,State Grants,revenue,Revenue 63,1165904.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6323,6323,State Direct,revenue,Revenue 63,18072723.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6323,6323,State Direct,revenue,Revenue 63,17968155.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6452,6452,Social Security,revenue,Revenue 64,401432.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6452,6452,Social Security,revenue,Revenue 64,420433.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6453,6453,Dependent Support,revenue,Revenue 64,337239.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6453,6453,Dependent Support,revenue,Revenue 64,381736.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6965,6965,Transfer From Other Funds,revenue,Revenue 69,6098898.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6965,6965,Transfer From Other Funds,revenue,Revenue 69,6088862.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6311,6311,Federal Grants,revenue,Revenue 63,668935.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6311,6311,Federal Grants,revenue,Revenue 63,668935.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6321,6321,State Grants,revenue,Revenue 63,60400.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6321,6321,State Grants,revenue,Revenue 63,60400.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6323,6323,State Direct,revenue,Revenue 63,3213940.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6323,6323,State Direct,revenue,Revenue 63,3257336.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6452,6452,Social Security,revenue,Revenue 64,17006.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6452,6452,Social Security,revenue,Revenue 64,8471.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6453,6453,Dependent Support,revenue,Revenue 64,96276.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6453,6453,Dependent Support,revenue,Revenue 64,44538.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6965,6965,Transfer From Other Funds,revenue,Revenue 69,1253044.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6965,6965,Transfer From Other Funds,revenue,Revenue 69,1269921.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6313,6313,Federal Direct,revenue,Revenue 63,52601.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6313,6313,Federal Direct,revenue,Revenue 63,66009.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6323,6323,State Direct,revenue,Revenue 63,4954236.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6323,6323,State Direct,revenue,Revenue 63,5002188.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2942120.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2610093.0,2021-Other-Fund-Take-Away-Reports.pdf,3
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7215,7215,Office Supplies,expense,Expense 72,60.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7215,7215,Office Supplies,expense,Expense 72,45.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7226,7226,Agricultrl Supplies,expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7226,7226,Agricultrl Supplies,expense,Expense 72,375.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7228,7228,Other Equipment & Furniture,expense,Expense 72,600.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7228,7228,Other Equipment & Furniture,expense,Expense 72,450.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7241,7241,Building & Bridge Supplies,expense,Expense 72,30000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7241,7241,Building & Bridge Supplies,expense,Expense 72,22500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,3500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,2625.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7313,7313,Engineer & Architect,expense,Expense 73,100000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7313,7313,Engineer & Architect,expense,Expense 73,75000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7314,7314,Legal,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7314,7314,Legal,expense,Expense 73,1125.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7318,7318,Other Professional Services,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7318,7318,Other Professional Services,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7326,7326,Advertising & Public Relations,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7326,7326,Advertising & Public Relations,expense,Expense 73,2250.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7334,7334,Rent,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7334,7334,Rent,expense,Expense 73,3750.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7335,7335,Electric,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7335,7335,Electric,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7345,7345,Other Contractual Services,expense,Expense 73,200000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7345,7345,Other Contractual Services,expense,Expense 73,200000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7351,7351,Building Maintenance & Repair,expense,Expense 73,100000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7351,7351,Building Maintenance & Repair,expense,Expense 73,75000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7373,7373,Viewers,expense,Expense 73,500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7522,7522,Building Improvements,expense,Expense 75,140000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7523,7523,Bridge & Road Improvements,expense,Expense 75,6736130.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7523,7523,Bridge & Road Improvements,expense,Expense 75,6835500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7112,7112,Executive,expense,Expense 71,117869.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7112,7112,Executive,expense,Expense 71,117791.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7113,7113,Professional,expense,Expense 71,133314.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7113,7113,Professional,expense,Expense 71,189202.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7114,7114,Staff,expense,Expense 71,239664.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7114,7114,Staff,expense,Expense 71,206262.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7115,7115,Wages,expense,Expense 71,36702.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7115,7115,Wages,expense,Expense 71,24096.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7121,7121,Fica,expense,Expense 71,40357.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7121,7121,Fica,expense,Expense 71,41107.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7122,7122,Retirement,expense,Expense 71,44471.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7122,7122,Retirement,expense,Expense 71,44653.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7123,7123,Life Insurance,expense,Expense 71,1816.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7123,7123,Life Insurance,expense,Expense 71,1898.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7127,7127,Unemployment Comp,expense,Expense 71,720.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7127,7127,Unemployment Comp,expense,Expense 71,660.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7128,7128,Worker's Comp,expense,Expense 71,5961.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7128,7128,Worker's Comp,expense,Expense 71,6072.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7131,7131,Capital BlueCross,expense,Expense 71,106000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7131,7131,Capital BlueCross,expense,Expense 71,104341.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7132,7132,Dental,expense,Expense 71,2600.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7132,7132,Dental,expense,Expense 71,2678.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7133,7133,Vision,expense,Expense 71,550.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7133,7133,Vision,expense,Expense 71,567.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7213,7213,"Books, Films, & Materials",expense,Expense 72,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7213,7213,"Books, Films, & Materials",expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7215,7215,Office Supplies,expense,Expense 72,2700.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7215,7215,Office Supplies,expense,Expense 72,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7228,7228,Other Equipment & Furniture,expense,Expense 72,2250.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7228,7228,Other Equipment & Furniture,expense,Expense 72,1800.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7251,7251,Other Software,expense,Expense 72,2770.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7251,7251,Other Software,expense,Expense 72,4722.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7312,7312,Management Consulting,expense,Expense 73,40000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7312,7312,Management Consulting,expense,Expense 73,28200.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7318,7318,Other Professional Services,expense,Expense 73,1880000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7318,7318,Other Professional Services,expense,Expense 73,2087520.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7319,7319,Advisory Council,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7319,7319,Advisory Council,expense,Expense 73,550.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7321,7321,Telephone & Telegraph,expense,Expense 73,3780.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7321,7321,Telephone & Telegraph,expense,Expense 73,2798.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7322,7322,Postage,expense,Expense 73,2250.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7322,7322,Postage,expense,Expense 73,840.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,9000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7328,7328,Staff Development,expense,Expense 73,680.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7328,7328,Staff Development,expense,Expense 73,1900.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7331,7331,Insurance,expense,Expense 73,5353.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7331,7331,Insurance,expense,Expense 73,5255.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7332,7332,Printing,expense,Expense 73,4500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7332,7332,Printing,expense,Expense 73,6500.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7334,7334,Rent,expense,Expense 73,5040.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7334,7334,Rent,expense,Expense 73,5040.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,800.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,2200.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7345,7345,Other Contractual Services,expense,Expense 73,43000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7345,7345,Other Contractual Services,expense,Expense 73,6000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7346,7346,Misc Services,expense,Expense 73,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7346,7346,Misc Services,expense,Expense 73,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7367,7367,Association Dues,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7367,7367,Association Dues,expense,Expense 73,6300.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7421,7421,Rehabilitation,expense,Expense 74,3530798.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7421,7421,Rehabilitation,expense,Expense 74,3248666.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7536,7536,Computer Hardware,expense,Expense 75,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7536,7536,Computer Hardware,expense,Expense 75,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7964,7964,Indirect Expense,expense,Expense 79,132001.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7964,7964,Indirect Expense,expense,Expense 79,126601.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7113,7113,Professional,expense,Expense 71,1234503.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7113,7113,Professional,expense,Expense 71,1148718.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7114,7114,Staff,expense,Expense 71,49147.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7114,7114,Staff,expense,Expense 71,265118.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7115,7115,Wages,expense,Expense 71,39745.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7115,7115,Wages,expense,Expense 71,40484.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7121,7121,Fica,expense,Expense 71,101240.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7121,7121,Fica,expense,Expense 71,111256.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7122,7122,Retirement,expense,Expense 71,119900.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7122,7122,Retirement,expense,Expense 71,126526.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7123,7123,Life Insurance,expense,Expense 71,4750.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7123,7123,Life Insurance,expense,Expense 71,5231.0,2021-Other-Fund-Take-Away-Reports.pdf,4
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7127,7127,Unemployment Comp,expense,Expense 71,1974.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7127,7127,Unemployment Comp,expense,Expense 71,2133.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7128,7128,Worker's Comp,expense,Expense 71,14954.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7128,7128,Worker's Comp,expense,Expense 71,16434.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7131,7131,Capital BlueCross,expense,Expense 71,339200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7131,7131,Capital BlueCross,expense,Expense 71,365192.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7132,7132,Dental,expense,Expense 71,8320.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7132,7132,Dental,expense,Expense 71,9373.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7133,7133,Vision,expense,Expense 71,1760.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7133,7133,Vision,expense,Expense 71,1983.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7213,7213,"Books, Films, & Materials",expense,Expense 72,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7213,7213,"Books, Films, & Materials",expense,Expense 72,3050.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7215,7215,Office Supplies,expense,Expense 72,6200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7215,7215,Office Supplies,expense,Expense 72,5400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7221,7221,Food,expense,Expense 72,300.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7221,7221,Food,expense,Expense 72,400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7228,7228,Other Equipment & Furniture,expense,Expense 72,3300.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7228,7228,Other Equipment & Furniture,expense,Expense 72,3200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7251,7251,Other Software,expense,Expense 72,18200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7251,7251,Other Software,expense,Expense 72,18300.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7252,7252,Other Hardware,expense,Expense 72,1400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7252,7252,Other Hardware,expense,Expense 72,27260.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7314,7314,Legal,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7314,7314,Legal,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7318,7318,Other Professional Services,expense,Expense 73,140000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7318,7318,Other Professional Services,expense,Expense 73,120000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7321,7321,Telephone & Telegraph,expense,Expense 73,32000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7321,7321,Telephone & Telegraph,expense,Expense 73,40000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7322,7322,Postage,expense,Expense 73,12600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7322,7322,Postage,expense,Expense 73,12600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,32000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,28600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7326,7326,Advertising & Public Relations,expense,Expense 73,150.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7328,7328,Staff Development,expense,Expense 73,17000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7328,7328,Staff Development,expense,Expense 73,17000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7331,7331,Insurance,expense,Expense 73,14382.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7331,7331,Insurance,expense,Expense 73,24864.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7332,7332,Printing,expense,Expense 73,3600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7332,7332,Printing,expense,Expense 73,2600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7334,7334,Rent,expense,Expense 73,205044.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7334,7334,Rent,expense,Expense 73,209672.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,900.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,900.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7344,7344,Travel - Other,expense,Expense 73,1100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7344,7344,Travel - Other,expense,Expense 73,1100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7345,7345,Other Contractual Services,expense,Expense 73,64400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7345,7345,Other Contractual Services,expense,Expense 73,58000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7346,7346,Misc Services,expense,Expense 73,900.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7346,7346,Misc Services,expense,Expense 73,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7367,7367,Association Dues,expense,Expense 73,2900.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7367,7367,Association Dues,expense,Expense 73,3600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7399,7399,Other Services,expense,Expense 73,15000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7399,7399,Other Services,expense,Expense 73,15000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7401,7401,MASTRR Claims,expense,Expense 74,1670936.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7401,7401,MASTRR Claims,expense,Expense 74,2799595.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7531,7531,Furniture & Fixtures,expense,Expense 75,3200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7531,7531,Furniture & Fixtures,expense,Expense 75,3200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Expense 75,40100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Expense 75,47000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7536,7536,Computer Hardware,expense,Expense 75,2100.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect Expense,expense,Expense 79,86000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect Expense,expense,Expense 79,76012.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7112,7112,Executive,expense,Expense 71,108814.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7112,7112,Executive,expense,Expense 71,110997.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7113,7113,Professional,expense,Expense 71,2406369.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7113,7113,Professional,expense,Expense 71,2513430.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7114,7114,Staff,expense,Expense 71,1486411.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7114,7114,Staff,expense,Expense 71,1505030.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7115,7115,Wages,expense,Expense 71,134566.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7115,7115,Wages,expense,Expense 71,91536.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7121,7121,Fica,expense,Expense 71,316416.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7121,7121,Fica,expense,Expense 71,322906.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7122,7122,Retirement,expense,Expense 71,374736.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7122,7122,Retirement,expense,Expense 71,365703.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7123,7123,Life Insurance,expense,Expense 71,14811.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7123,7123,Life Insurance,expense,Expense 71,15277.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7127,7127,Unemployment Comp,expense,Expense 71,6120.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7127,7127,Unemployment Comp,expense,Expense 71,6042.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7128,7128,Worker's Comp,expense,Expense 71,16545.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7128,7128,Worker's Comp,expense,Expense 71,16884.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7131,7131,Capital BlueCross,expense,Expense 71,1017600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7131,7131,Capital BlueCross,expense,Expense 71,1001671.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7132,7132,Dental,expense,Expense 71,24960.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7132,7132,Dental,expense,Expense 71,25709.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7133,7133,Vision,expense,Expense 71,5280.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7133,7133,Vision,expense,Expense 71,5438.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7213,7213,"Books, Films, & Materials",expense,Expense 72,3410.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7213,7213,"Books, Films, & Materials",expense,Expense 72,3410.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7215,7215,Office Supplies,expense,Expense 72,61000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7215,7215,Office Supplies,expense,Expense 72,70000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7228,7228,Other Equipment & Furniture,expense,Expense 72,40000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7251,7251,Other Software,expense,Expense 72,1600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7251,7251,Other Software,expense,Expense 72,1600.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7252,7252,Other Hardware,expense,Expense 72,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7252,7252,Other Hardware,expense,Expense 72,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7314,7314,Legal,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7314,7314,Legal,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7316,7316,Hospital Services,expense,Expense 73,15000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7316,7316,Hospital Services,expense,Expense 73,15000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7318,7318,Other Professional Services,expense,Expense 73,21915.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7318,7318,Other Professional Services,expense,Expense 73,131915.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7321,7321,Telephone & Telegraph,expense,Expense 73,32691.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7321,7321,Telephone & Telegraph,expense,Expense 73,37731.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7322,7322,Postage,expense,Expense 73,115000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7322,7322,Postage,expense,Expense 73,115000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7324,7324,Freight & Messenger,expense,Expense 73,400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7324,7324,Freight & Messenger,expense,Expense 73,400.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7326,7326,Advertising & Public Relations,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7326,7326,Advertising & Public Relations,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7328,7328,Staff Development,expense,Expense 73,17225.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7328,7328,Staff Development,expense,Expense 73,18200.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7331,7331,Insurance,expense,Expense 73,47987.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7331,7331,Insurance,expense,Expense 73,47987.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7332,7332,Printing,expense,Expense 73,8000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7332,7332,Printing,expense,Expense 73,8000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7334,7334,Rent,expense,Expense 73,21550.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7334,7334,Rent,expense,Expense 73,19990.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,5
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7343,7343,Travel-Certification-Licenses,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7343,7343,Travel-Certification-Licenses,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7344,7344,Travel - Other,expense,Expense 73,10350.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7344,7344,Travel - Other,expense,Expense 73,14350.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7532,7532,Machnry & Equipment,expense,Expense 75,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7532,7532,Machnry & Equipment,expense,Expense 75,14000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7534,7534,Computer Software,expense,Expense 75,30000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7536,7536,Computer Hardware,expense,Expense 75,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7952,7952,Bank Charges,expense,Expense 79,2900.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7952,7952,Bank Charges,expense,Expense 79,2900.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7964,7964,Indirect Expense,expense,Expense 79,652755.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7964,7964,Indirect Expense,expense,Expense 79,654140.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7112,7112,Executive,expense,Expense 71,91045.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7112,7112,Executive,expense,Expense 71,93943.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7113,7113,Professional,expense,Expense 71,902067.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7113,7113,Professional,expense,Expense 71,918833.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7114,7114,Staff,expense,Expense 71,1954491.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7114,7114,Staff,expense,Expense 71,1934783.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7115,7115,Wages,expense,Expense 71,302857.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7115,7115,Wages,expense,Expense 71,316051.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7121,7121,Fica,expense,Expense 71,248660.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7121,7121,Fica,expense,Expense 71,249666.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7122,7122,Retirement,expense,Expense 71,292785.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7122,7122,Retirement,expense,Expense 71,283934.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7123,7123,Life Insurance,expense,Expense 71,10910.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7123,7123,Life Insurance,expense,Expense 71,10906.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7127,7127,Unemployment Comp,expense,Expense 71,4560.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7127,7127,Unemployment Comp,expense,Expense 71,4545.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7128,7128,Worker's Comp,expense,Expense 71,36730.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7128,7128,Worker's Comp,expense,Expense 71,36879.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7131,7131,Capital BlueCross,expense,Expense 71,710200.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7131,7131,Capital BlueCross,expense,Expense 71,688649.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7132,7132,Dental,expense,Expense 71,17420.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7132,7132,Dental,expense,Expense 71,17675.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7133,7133,Vision,expense,Expense 71,3685.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7133,7133,Vision,expense,Expense 71,3739.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7215,7215,Office Supplies,expense,Expense 72,12650.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7215,7215,Office Supplies,expense,Expense 72,11900.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7221,7221,Food,expense,Expense 72,328270.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7221,7221,Food,expense,Expense 72,328270.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7227,7227,Other Oper Supplies,expense,Expense 72,17600.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7227,7227,Other Oper Supplies,expense,Expense 72,27880.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7228,7228,Other Equipment & Furniture,expense,Expense 72,312260.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7228,7228,Other Equipment & Furniture,expense,Expense 72,195650.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7232,7232,Medical & Dental Supplies,expense,Expense 72,176701.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7232,7232,Medical & Dental Supplies,expense,Expense 72,176701.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,350.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7251,7251,Other Software,expense,Expense 72,26000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7251,7251,Other Software,expense,Expense 72,26000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7314,7314,Legal,expense,Expense 73,120000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7314,7314,Legal,expense,Expense 73,120000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7318,7318,Other Professional Services,expense,Expense 73,12750.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7318,7318,Other Professional Services,expense,Expense 73,12750.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7319,7319,Advisory Council,expense,Expense 73,1300.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7319,7319,Advisory Council,expense,Expense 73,1300.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7321,7321,Telephone & Telegraph,expense,Expense 73,23237.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7321,7321,Telephone & Telegraph,expense,Expense 73,33600.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7322,7322,Postage,expense,Expense 73,10915.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7322,7322,Postage,expense,Expense 73,10915.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,81375.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,80800.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7326,7326,Advertising & Public Relations,expense,Expense 73,14200.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7326,7326,Advertising & Public Relations,expense,Expense 73,28250.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7328,7328,Staff Development,expense,Expense 73,35925.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7328,7328,Staff Development,expense,Expense 73,12925.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7329,7329,Transportation,expense,Expense 73,175000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7329,7329,Transportation,expense,Expense 73,175000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7331,7331,Insurance,expense,Expense 73,33834.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7331,7331,Insurance,expense,Expense 73,33834.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7332,7332,Printing,expense,Expense 73,15500.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7332,7332,Printing,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7334,7334,Rent,expense,Expense 73,22220.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7334,7334,Rent,expense,Expense 73,19940.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7345,7345,Other Contractual Services,expense,Expense 73,2535416.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7345,7345,Other Contractual Services,expense,Expense 73,3078415.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7346,7346,Misc Services,expense,Expense 73,4250.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7346,7346,Misc Services,expense,Expense 73,4250.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7353,7353,Payment To State,expense,Expense 73,100000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7367,7367,Association Dues,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7367,7367,Association Dues,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7375,7375,Rep Typ Interpreter,expense,Expense 73,200.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7375,7375,Rep Typ Interpreter,expense,Expense 73,200.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7434,7434,Recreation & Education,expense,Expense 74,148119.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7434,7434,Recreation & Education,expense,Expense 74,184119.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7438,7438,Home Delivered Meals,expense,Expense 74,623000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7438,7438,Home Delivered Meals,expense,Expense 74,1633379.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7443,7443,Homemaker,expense,Expense 74,2258600.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7443,7443,Homemaker,expense,Expense 74,2258600.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7447,7447,Outreach,expense,Expense 74,101000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7447,7447,Outreach,expense,Expense 74,101000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7451,7451,Transportation (N),expense,Expense 74,75000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7451,7451,Transportation (N),expense,Expense 74,75000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7531,7531,Furniture & Fixtures,expense,Expense 75,12000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7531,7531,Furniture & Fixtures,expense,Expense 75,12000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7536,7536,Computer Hardware,expense,Expense 75,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7536,7536,Computer Hardware,expense,Expense 75,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7964,7964,Indirect Expense,expense,Expense 79,599980.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7964,7964,Indirect Expense,expense,Expense 79,529159.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7113,7113,Professional,expense,Expense 71,4103857.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7113,7113,Professional,expense,Expense 71,4012572.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7114,7114,Staff,expense,Expense 71,503782.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7114,7114,Staff,expense,Expense 71,563183.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7115,7115,Wages,expense,Expense 71,162044.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7115,7115,Wages,expense,Expense 71,192191.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7121,7121,Fica,expense,Expense 71,364881.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7121,7121,Fica,expense,Expense 71,364748.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7122,7122,Retirement,expense,Expense 71,426624.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7122,7122,Retirement,expense,Expense 71,407569.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7123,7123,Life Insurance,expense,Expense 71,17051.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7123,7123,Life Insurance,expense,Expense 71,16929.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7127,7127,Unemployment Comp,expense,Expense 71,6841.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7127,7127,Unemployment Comp,expense,Expense 71,6735.0,2021-Other-Fund-Take-Away-Reports.pdf,6
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7128,7128,Worker's Comp,expense,Expense 71,53897.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7128,7128,Worker's Comp,expense,Expense 71,53878.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7131,7131,Capital BlueCross,expense,Expense 71,1113000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7131,7131,Capital BlueCross,expense,Expense 71,1074709.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7132,7132,Dental,expense,Expense 71,27300.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7132,7132,Dental,expense,Expense 71,27583.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7133,7133,Vision,expense,Expense 71,5775.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7133,7133,Vision,expense,Expense 71,5835.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7213,7213,"Books, Films, & Materials",expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7213,7213,"Books, Films, & Materials",expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7215,7215,Office Supplies,expense,Expense 72,12000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7215,7215,Office Supplies,expense,Expense 72,11767.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7221,7221,Food,expense,Expense 72,2600.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7221,7221,Food,expense,Expense 72,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7228,7228,Other Equipment & Furniture,expense,Expense 72,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7228,7228,Other Equipment & Furniture,expense,Expense 72,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7231,7231,Drugs & Medicine,expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7231,7231,Drugs & Medicine,expense,Expense 72,800.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7232,7232,Medical & Dental Supplies,expense,Expense 72,100.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7251,7251,Other Software,expense,Expense 72,30000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7251,7251,Other Software,expense,Expense 72,60000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7252,7252,Other Hardware,expense,Expense 72,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7252,7252,Other Hardware,expense,Expense 72,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7314,7314,Legal,expense,Expense 73,63000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7314,7314,Legal,expense,Expense 73,60000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7318,7318,Other Professional Services,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7318,7318,Other Professional Services,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7321,7321,Telephone & Telegraph,expense,Expense 73,103000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7321,7321,Telephone & Telegraph,expense,Expense 73,99625.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7322,7322,Postage,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7322,7322,Postage,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,108000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,120000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7326,7326,Advertising & Public Relations,expense,Expense 73,2000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7326,7326,Advertising & Public Relations,expense,Expense 73,500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7328,7328,Staff Development,expense,Expense 73,22000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7328,7328,Staff Development,expense,Expense 73,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7331,7331,Insurance,expense,Expense 73,46000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7331,7331,Insurance,expense,Expense 73,40000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7332,7332,Printing,expense,Expense 73,4500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7332,7332,Printing,expense,Expense 73,2000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7334,7334,Rent,expense,Expense 73,691674.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7334,7334,Rent,expense,Expense 73,512740.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7335,7335,Electric,expense,Expense 73,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,152000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7339,7339,Water & Sewage,expense,Expense 73,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7342,7342,Laundry & Sanitation,expense,Expense 73,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7345,7345,Other Contractual Services,expense,Expense 73,67204.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7346,7346,Misc Services,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7351,7351,Building Maintenance & Repair,expense,Expense 73,250.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7353,7353,Payment To State,expense,Expense 73,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7367,7367,Association Dues,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7399,7399,Other Services,expense,Expense 73,39000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7401,7401,MASTRR Claims,expense,Expense 74,7456509.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7401,7401,MASTRR Claims,expense,Expense 74,8101979.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7446,7446,Legal Hearing,expense,Expense 74,80000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7446,7446,Legal Hearing,expense,Expense 74,99400.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,320000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,291417.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7534,7534,Computer Software,expense,Expense 75,16000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7534,7534,Computer Software,expense,Expense 75,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect Expense,expense,Expense 79,300000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect Expense,expense,Expense 79,261646.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7113,7113,Professional,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,30691.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7115,7115,Wages,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,2348.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,2781.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,114.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,60.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,123.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,10600.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,260.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,55.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Expense 72,2910.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Expense 72,3410.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,4350.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,4850.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,800.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,800.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7321,7321,Telephone & Telegraph,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7321,7321,Telephone & Telegraph,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,27500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,35000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,7500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,7500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,6000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,6000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,3050.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,7000.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,2500.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,32400.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,37595.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,9750.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,12750.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7353,7353,Payment To State,expense,Expense 73,80.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7353,7353,Payment To State,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7354,7354,Payment For Local Services,expense,Expense 73,80.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2021,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7354,7354,Payment For Local Services,expense,Expense 73,100.0,2021-Other-Fund-Take-Away-Reports.pdf,7
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7334,7334,Rent,expense,Expense 73,444432.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7334,7334,Rent,expense,Expense 73,490116.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7341,7341,Administrative Cost,expense,Expense 73,28572.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7341,7341,Administrative Cost,expense,Expense 73,28572.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7345,7345,Other Contractual Services,expense,Expense 73,90000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7345,7345,Other Contractual Services,expense,Expense 73,90000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7346,7346,Misc Services,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7346,7346,Misc Services,expense,Expense 73,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7357,7357,Security Deposits,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7357,7357,Security Deposits,expense,Expense 73,7500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund H,Other Funds,D2400,HUD,D2400-7401,7401,MASTRR Claims,expense,Expense 74,35388.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund H,Other Funds,D2400,HUD,D2400-7401,7401,MASTRR Claims,expense,Expense 74,70000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7113,7113,Professional,expense,Expense 71,2043293.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7113,7113,Professional,expense,Expense 71,2131539.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7114,7114,Staff,expense,Expense 71,203129.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7114,7114,Staff,expense,Expense 71,152336.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7115,7115,Wages,expense,Expense 71,29424.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7115,7115,Wages,expense,Expense 71,37599.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7121,7121,Fica,expense,Expense 71,174102.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7121,7121,Fica,expense,Expense 71,177593.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7122,7122,Retirement,expense,Expense 71,206192.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7122,7122,Retirement,expense,Expense 71,201968.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7123,7123,Life Insurance,expense,Expense 71,8312.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7123,7123,Life Insurance,expense,Expense 71,8449.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7127,7127,Unemployment Comp,expense,Expense 71,3420.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7127,7127,Unemployment Comp,expense,Expense 71,3477.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7128,7128,Worker's Comp,expense,Expense 71,25717.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7128,7128,Worker's Comp,expense,Expense 71,26233.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7131,7131,Capital BlueCross,expense,Expense 71,593600.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7131,7131,Capital BlueCross,expense,Expense 71,594742.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7132,7132,Dental,expense,Expense 71,14560.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7132,7132,Dental,expense,Expense 71,15265.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7133,7133,Vision,expense,Expense 71,3080.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7133,7133,Vision,expense,Expense 71,3229.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7213,7213,"Books, Films, & Materials",expense,Expense 72,100.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7213,7213,"Books, Films, & Materials",expense,Expense 72,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7215,7215,Office Supplies,expense,Expense 72,7400.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7215,7215,Office Supplies,expense,Expense 72,6800.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7221,7221,Food,expense,Expense 72,500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7221,7221,Food,expense,Expense 72,1500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7228,7228,Other Equipment & Furniture,expense,Expense 72,3500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7228,7228,Other Equipment & Furniture,expense,Expense 72,3700.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7251,7251,Other Software,expense,Expense 72,19500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7251,7251,Other Software,expense,Expense 72,22560.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7252,7252,Other Hardware,expense,Expense 72,2550.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7252,7252,Other Hardware,expense,Expense 72,25255.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7318,7318,Other Professional Services,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7318,7318,Other Professional Services,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7321,7321,Telephone & Telegraph,expense,Expense 73,43000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7321,7321,Telephone & Telegraph,expense,Expense 73,56000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7322,7322,Postage,expense,Expense 73,31450.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7322,7322,Postage,expense,Expense 73,17300.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,68400.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,65000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7326,7326,Advertising & Public Relations,expense,Expense 73,550.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7326,7326,Advertising & Public Relations,expense,Expense 73,250.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7328,7328,Staff Development,expense,Expense 73,17000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7328,7328,Staff Development,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7331,7331,Insurance,expense,Expense 73,22864.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7331,7331,Insurance,expense,Expense 73,23000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7332,7332,Printing,expense,Expense 73,2500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7332,7332,Printing,expense,Expense 73,2250.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7334,7334,Rent,expense,Expense 73,301295.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7334,7334,Rent,expense,Expense 73,309508.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,2250.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7344,7344,Travel - Other,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7344,7344,Travel - Other,expense,Expense 73,1700.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7345,7345,Other Contractual Services,expense,Expense 73,39000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7345,7345,Other Contractual Services,expense,Expense 73,15500.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7346,7346,Misc Services,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7346,7346,Misc Services,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7367,7367,Association Dues,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7367,7367,Association Dues,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7399,7399,Other Services,expense,Expense 73,20000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7399,7399,Other Services,expense,Expense 73,21000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7401,7401,MASTRR Claims,expense,Expense 74,2676093.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7401,7401,MASTRR Claims,expense,Expense 74,2305303.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,676000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,705750.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7534,7534,Computer Software,expense,Expense 75,45000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7534,7534,Computer Software,expense,Expense 75,110585.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7536,7536,Computer Hardware,expense,Expense 75,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7536,7536,Computer Hardware,expense,Expense 75,2000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7964,7964,Indirect Expense,expense,Expense 79,129000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7964,7964,Indirect Expense,expense,Expense 79,116782.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7112,7112,Executive,expense,Expense 71,103686.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7112,7112,Executive,expense,Expense 71,109986.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7113,7113,Professional,expense,Expense 71,4941000.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7113,7113,Professional,expense,Expense 71,4816971.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7114,7114,Staff,expense,Expense 71,1102602.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7114,7114,Staff,expense,Expense 71,1068296.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7115,7115,Wages,expense,Expense 71,142704.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7115,7115,Wages,expense,Expense 71,149919.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7121,7121,Fica,expense,Expense 71,481184.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7121,7121,Fica,expense,Expense 71,470106.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7122,7122,Retirement,expense,Expense 71,568216.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7122,7122,Retirement,expense,Expense 71,526695.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7123,7123,Life Insurance,expense,Expense 71,22735.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7123,7123,Life Insurance,expense,Expense 71,22187.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7127,7127,Unemployment Comp,expense,Expense 71,8911.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7127,7127,Unemployment Comp,expense,Expense 71,8340.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7128,7128,Worker's Comp,expense,Expense 71,71077.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7128,7128,Worker's Comp,expense,Expense 71,69440.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7131,7131,Capital BlueCross,expense,Expense 71,1515800.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7131,7131,Capital BlueCross,expense,Expense 71,1377297.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7132,7132,Dental,expense,Expense 71,37180.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7132,7132,Dental,expense,Expense 71,35350.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7133,7133,Vision,expense,Expense 71,7865.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7133,7133,Vision,expense,Expense 71,7478.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7213,7213,"Books, Films, & Materials",expense,Expense 72,2400.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7215,7215,Office Supplies,expense,Expense 72,15700.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7215,7215,Office Supplies,expense,Expense 72,14400.0,2021-Other-Fund-Take-Away-Reports.pdf,8
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7222,7222,Cleaning Supplies,expense,Expense 72,1300.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7222,7222,Cleaning Supplies,expense,Expense 72,2300.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7225,7225,Clothing,expense,Expense 72,45800.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7225,7225,Clothing,expense,Expense 72,39500.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7227,7227,Other Oper Supplies,expense,Expense 72,330.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7227,7227,Other Oper Supplies,expense,Expense 72,650.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7228,7228,Other Equipment & Furniture,expense,Expense 72,9585.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7228,7228,Other Equipment & Furniture,expense,Expense 72,13280.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7231,7231,Drugs & Medicine,expense,Expense 72,2700.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7231,7231,Drugs & Medicine,expense,Expense 72,2500.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1800.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1200.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7251,7251,Other Software,expense,Expense 72,67480.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7251,7251,Other Software,expense,Expense 72,67480.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7252,7252,Other Hardware,expense,Expense 72,8000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7252,7252,Other Hardware,expense,Expense 72,8000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7314,7314,Legal,expense,Expense 73,599040.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7314,7314,Legal,expense,Expense 73,594939.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7315,7315,Medical & Dental,expense,Expense 73,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7315,7315,Medical & Dental,expense,Expense 73,27000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7318,7318,Other Professional Services,expense,Expense 73,476930.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7318,7318,Other Professional Services,expense,Expense 73,560380.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7319,7319,Advisory Council,expense,Expense 73,475.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7319,7319,Advisory Council,expense,Expense 73,475.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7321,7321,Telephone & Telegraph,expense,Expense 73,84574.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7321,7321,Telephone & Telegraph,expense,Expense 73,120000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7322,7322,Postage,expense,Expense 73,40050.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7322,7322,Postage,expense,Expense 73,37490.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,359073.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,340080.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7326,7326,Advertising & Public Relations,expense,Expense 73,54333.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7326,7326,Advertising & Public Relations,expense,Expense 73,53275.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7328,7328,Staff Development,expense,Expense 73,55852.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7328,7328,Staff Development,expense,Expense 73,46138.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7329,7329,Transportation,expense,Expense 73,68475.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7329,7329,Transportation,expense,Expense 73,57632.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7331,7331,Insurance,expense,Expense 73,88276.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7331,7331,Insurance,expense,Expense 73,91464.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7332,7332,Printing,expense,Expense 73,6536.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7332,7332,Printing,expense,Expense 73,7436.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7334,7334,Rent,expense,Expense 73,537850.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7334,7334,Rent,expense,Expense 73,546276.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,6000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1300.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,762.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7342,7342,Laundry & Sanitation,expense,Expense 73,2880.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7342,7342,Laundry & Sanitation,expense,Expense 73,2750.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7344,7344,Travel - Other,expense,Expense 73,7138.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7344,7344,Travel - Other,expense,Expense 73,3518.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7345,7345,Other Contractual Services,expense,Expense 73,4930823.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7345,7345,Other Contractual Services,expense,Expense 73,5555854.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7364,7364,Subsidies,expense,Expense 73,6260369.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7364,7364,Subsidies,expense,Expense 73,6486983.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7399,7399,Other Services,expense,Expense 73,1563620.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7399,7399,Other Services,expense,Expense 73,1378974.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7421,7421,Rehabilitation,expense,Expense 74,273945.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7421,7421,Rehabilitation,expense,Expense 74,249347.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7431,7431,Day Care,expense,Expense 74,46698.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7431,7431,Day Care,expense,Expense 74,101748.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7434,7434,Recreation & Education,expense,Expense 74,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7434,7434,Recreation & Education,expense,Expense 74,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7442,7442,Board,expense,Expense 74,8619577.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7442,7442,Board,expense,Expense 74,7838262.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7536,7536,Computer Hardware,expense,Expense 75,41532.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7536,7536,Computer Hardware,expense,Expense 75,66600.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7952,7952,Bank Charges,expense,Expense 79,650.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7952,7952,Bank Charges,expense,Expense 79,600.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7964,7964,Indirect Expense,expense,Expense 79,690260.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7964,7964,Indirect Expense,expense,Expense 79,679459.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7112,7112,Executive,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7113,7113,Professional,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7113,7113,Professional,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,66165.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,71648.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7115,7115,Wages,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7115,7115,Wages,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,5062.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,5481.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,5995.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,6233.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,245.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,266.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,120.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,120.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,265.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,287.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,21200.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,20868.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,520.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,536.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,110.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,113.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Expense 72,120.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Expense 72,120.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7226,7226,Agricultrl Supplies,expense,Expense 72,455.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7226,7226,Agricultrl Supplies,expense,Expense 72,455.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7227,7227,Other Oper Supplies,expense,Expense 72,175.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,20625.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,19600.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1660.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1660.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7331,7331,Insurance,expense,Expense 73,1150.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7331,7331,Insurance,expense,Expense 73,1150.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,125000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,135000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,4304.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,4305.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,51000.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,44200.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,52585.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,45790.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,7545.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,7745.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,108041.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,107463.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,60885.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,55765.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7353,7353,Payment To State,expense,Expense 73,1020.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2021,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7353,7353,Payment To State,expense,Expense 73,1020.0,2021-Other-Fund-Take-Away-Reports.pdf,9
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7225,7225,Clothing,expense,Expense 72,10900.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7225,7225,Clothing,expense,Expense 72,10900.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7231,7231,Drugs & Medicine,expense,Expense 72,1700.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7231,7231,Drugs & Medicine,expense,Expense 72,1700.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7315,7315,Medical & Dental,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7315,7315,Medical & Dental,expense,Expense 73,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7329,7329,Transportation,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7329,7329,Transportation,expense,Expense 73,4000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7345,7345,Other Contractual Services,expense,Expense 73,1664602.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7345,7345,Other Contractual Services,expense,Expense 73,1864602.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7347,7347,Refunds,expense,Expense 73,12500.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7347,7347,Refunds,expense,Expense 73,12500.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7437,7437,Group Homes,expense,Expense 74,1688240.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7437,7437,Group Homes,expense,Expense 74,1688240.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7442,7442,Board,expense,Expense 74,1924659.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7442,7442,Board,expense,Expense 74,1724659.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7111,7111,Elected Officials,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7112,7112,Executive,expense,Expense 71,96508.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7112,7112,Executive,expense,Expense 71,99097.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7113,7113,Professional,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7113,7113,Professional,expense,Expense 71,36939.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7114,7114,Staff,expense,Expense 71,2812999.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7114,7114,Staff,expense,Expense 71,2876650.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7115,7115,Wages,expense,Expense 71,1043989.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7115,7115,Wages,expense,Expense 71,778152.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7119,7119,Tax Collectors,expense,Expense 71,0.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7121,7121,Fica,expense,Expense 71,302443.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7121,7121,Fica,expense,Expense 71,289999.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7122,7122,Retirement,expense,Expense 71,353288.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7122,7122,Retirement,expense,Expense 71,311853.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7123,7123,Life Insurance,expense,Expense 71,10770.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7123,7123,Life Insurance,expense,Expense 71,11145.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7127,7127,Unemployment Comp,expense,Expense 71,7056.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7127,7127,Unemployment Comp,expense,Expense 71,6675.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7128,7128,Worker's Comp,expense,Expense 71,44674.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7128,7128,Worker's Comp,expense,Expense 71,42837.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7131,7131,Capital BlueCross,expense,Expense 71,731400.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7131,7131,Capital BlueCross,expense,Expense 71,709517.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7132,7132,Dental,expense,Expense 71,17940.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7132,7132,Dental,expense,Expense 71,18210.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7133,7133,Vision,expense,Expense 71,3795.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7133,7133,Vision,expense,Expense 71,3852.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7215,7215,Office Supplies,expense,Expense 72,21000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7215,7215,Office Supplies,expense,Expense 72,18000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7222,7222,Cleaning Supplies,expense,Expense 72,23000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7222,7222,Cleaning Supplies,expense,Expense 72,23000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7225,7225,Clothing,expense,Expense 72,9500.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7225,7225,Clothing,expense,Expense 72,8000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7227,7227,Other Oper Supplies,expense,Expense 72,118750.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7227,7227,Other Oper Supplies,expense,Expense 72,110750.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7233,7233,Linens,expense,Expense 72,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7233,7233,Linens,expense,Expense 72,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7241,7241,Building & Bridge Supplies,expense,Expense 72,35000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7241,7241,Building & Bridge Supplies,expense,Expense 72,35000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,21300.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,11300.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7251,7251,Other Software,expense,Expense 72,63000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7251,7251,Other Software,expense,Expense 72,60000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7314,7314,Legal,expense,Expense 73,30000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7314,7314,Legal,expense,Expense 73,30000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7321,7321,Telephone & Telegraph,expense,Expense 73,34800.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7321,7321,Telephone & Telegraph,expense,Expense 73,34800.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7322,7322,Postage,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7322,7322,Postage,expense,Expense 73,5000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7326,7326,Advertising & Public Relations,expense,Expense 73,450.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7326,7326,Advertising & Public Relations,expense,Expense 73,450.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7328,7328,Staff Development,expense,Expense 73,26000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7328,7328,Staff Development,expense,Expense 73,26000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7331,7331,Insurance,expense,Expense 73,40055.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7331,7331,Insurance,expense,Expense 73,40055.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7332,7332,Printing,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7332,7332,Printing,expense,Expense 73,750.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7334,7334,Rent,expense,Expense 73,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7334,7334,Rent,expense,Expense 73,25000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7342,7342,Laundry & Sanitation,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7342,7342,Laundry & Sanitation,expense,Expense 73,11000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7344,7344,Travel - Other,expense,Expense 73,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7344,7344,Travel - Other,expense,Expense 73,10000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7345,7345,Other Contractual Services,expense,Expense 73,1003617.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7345,7345,Other Contractual Services,expense,Expense 73,1003617.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7367,7367,Association Dues,expense,Expense 73,17000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7367,7367,Association Dues,expense,Expense 73,17000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7522,7522,Building Improvements,expense,Expense 75,85000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7522,7522,Building Improvements,expense,Expense 75,60000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7531,7531,Furniture & Fixtures,expense,Expense 75,3000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7536,7536,Computer Hardware,expense,Expense 75,9000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7536,7536,Computer Hardware,expense,Expense 75,9000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2020,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7964,7964,Indirect Expense,expense,Expense 79,380000.0,2021-Other-Fund-Take-Away-Reports.pdf,10
+2021,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7964,7964,Indirect Expense,expense,Expense 79,380000.0,2021-Other-Fund-Take-Away-Reports.pdf,10

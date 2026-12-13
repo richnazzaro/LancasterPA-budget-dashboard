@@ -1,0 +1,27 @@
+# 2018-Other-Fund-Take-Away-Reports.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked against PDF text (9 pp, not 10 like later years): p1 department summary (no Account column; left out), p2-3 revenue and p4-9 expenditure Fund/Department/Account line items (pages [2,9]); page titles and columns both read 2018/2017, so book_year 2018, years [2017,2018] as drafted; draft title was a header line, reworded; no cover so entity unset."
+_review_notes:
+- 'not placed: pages [1]: a column header without every line-item label column (a summary report?); missing ACCOUNT'
+- 'line-item reports: ''Other Funds- 2018/2017 Budgeted Revenues'' pages [[2, 3]]; ''Other Funds- 2018/2017 Budgeted Expenditures''
+  pages [[4, 9]]'
+- no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set
+- budget year 2017 from the cover differs from the newest printed year (2018); the newest printed year is used. Check both.
+source_doc: 2018-Other-Fund-Take-Away-Reports.pdf
+layout_family: xposition_rows
+title: "2018 Other Fund Take Away Reports (Department Account reports)"
+book_year: 2018
+years:
+- 2017
+- 2018
+pages:
+  line_items:
+  - - 2
+    - 9
+_cover:
+  government: null
+  government_evidence: null
+  budget_year_votes:
+    '2017': 10
+    '2018': 5

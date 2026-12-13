@@ -1,0 +1,28 @@
+# 2017-General-Fund-Budget-Take-Away-Reports.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked against PDF text (26 pp): p1-5 department/account summaries (no Department+Account columns; left out), p6-8 revenue and p9-26 expenditure Department Account line items (pages [6,26]); printed columns '2017 BUDGET | 2016 BUDGET' so book_year 2017, years [2016,2017] as drafted; draft title was a header line, reworded; no cover so entity unset."
+_review_notes:
+- 'not placed: pages [[1, 5]]: a column header without every line-item label column (a summary report?); missing ACCOUNT,
+  DEPARTMENT'
+- 'line-item reports: ''General Fund- 2017/2016 Budgeted Revenues'' pages [[6, 8]]; ''General Fund- 2017/2016 Budgeted Expenditures''
+  pages [[9, 26]]'
+- no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set
+- budget year 2016 from the cover differs from the newest printed year (2017); the newest printed year is used. Check both.
+source_doc: 2017-General-Fund-Budget-Take-Away-Reports.pdf
+layout_family: xposition_rows
+title: "2017 General Fund Take Away Reports (Department Account reports)"
+book_year: 2017
+years:
+- 2016
+- 2017
+pages:
+  line_items:
+  - - 6
+    - 26
+_cover:
+  government: null
+  government_evidence: null
+  budget_year_votes:
+    '2016': 8
+    '2017': 4

@@ -1,0 +1,867 @@
+fiscal_year,doc_type,fund,section,department_code,department,account_code,account,account_name,side,category,amount,source_doc,source_page
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6311,6311,Federal Grants,revenue,Revenue 63,800000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6311,6311,Federal Grants,revenue,Revenue 63,980000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6321,6321,State Grants,revenue,Revenue 63,1148750.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6321,6321,State Grants,revenue,Revenue 63,1179500.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6711,6711,Interest,revenue,Revenue 67,1200.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-6711,6711,Interest,revenue,Revenue 67,1200.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6311,6311,Federal Grants,revenue,Revenue 63,1302043.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6311,6311,Federal Grants,revenue,Revenue 63,2174887.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6321,6321,State Grants,revenue,Revenue 63,3056409.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6321,6321,State Grants,revenue,Revenue 63,3019287.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6711,6711,Interest,revenue,Revenue 67,400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6711,6711,Interest,revenue,Revenue 67,1250.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6444,6444,Other Fees,revenue,Revenue 64,400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6444,6444,Other Fees,revenue,Revenue 64,472.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6965,6965,Transfer From Other Funds,revenue,Revenue 69,160000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6965,6965,Transfer From Other Funds,revenue,Revenue 69,160000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6751,6751,Contributions,revenue,Revenue 67,600.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6751,6751,Contributions,revenue,Revenue 67,0.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6471,6471,Act 198 Revenue,revenue,Revenue 64,94900.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6471,6471,Act 198 Revenue,revenue,Revenue 64,633904.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6472,6472,Title 42 Revenue,revenue,Revenue 64,400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6472,6472,Title 42 Revenue,revenue,Revenue 64,675.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6473,6473,Health Choice Revenues,revenue,Revenue 64,180000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6473,6473,Health Choice Revenues,revenue,Revenue 64,180000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6967,6967,HSDF,revenue,Revenue 69,84000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-6967,6967,HSDF,revenue,Revenue 69,84000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6311,6311,Federal Grants,revenue,Revenue 63,427923.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6311,6311,Federal Grants,revenue,Revenue 63,427924.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6321,6321,State Grants,revenue,Revenue 63,2643160.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6321,6321,State Grants,revenue,Revenue 63,2643158.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6711,6711,Interest,revenue,Revenue 67,300.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6444,6444,Other Fees,revenue,Revenue 64,25000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6444,6444,Other Fees,revenue,Revenue 64,14600.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6965,6965,Transfer From Other Funds,revenue,Revenue 69,335450.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6965,6965,Transfer From Other Funds,revenue,Revenue 69,340000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6327,6327,Medical Assistance,revenue,Revenue 63,1300000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-6327,6327,Medical Assistance,revenue,Revenue 63,900000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6711,6711,Interest,revenue,Revenue 67,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6711,6711,Interest,revenue,Revenue 67,20000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6313,6313,Federal Direct,revenue,Revenue 63,4264017.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6313,6313,Federal Direct,revenue,Revenue 63,4322446.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6444,6444,Other Fees,revenue,Revenue 64,65000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6444,6444,Other Fees,revenue,Revenue 64,58500.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6445,6445,Blood Test Fees,revenue,Revenue 64,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6445,6445,Blood Test Fees,revenue,Revenue 64,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2387748.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2411385.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6311,6311,Federal Grants,revenue,Revenue 63,2087593.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6311,6311,Federal Grants,revenue,Revenue 63,2246136.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6321,6321,State Grants,revenue,Revenue 63,7375456.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6321,6321,State Grants,revenue,Revenue 63,7918789.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6444,6444,Other Fees,revenue,Revenue 64,289002.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6444,6444,Other Fees,revenue,Revenue 64,362275.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6965,6965,Transfer From Other Funds,revenue,Revenue 69,165000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6965,6965,Transfer From Other Funds,revenue,Revenue 69,165000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6323,6323,State Direct,revenue,Revenue 63,724200.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6323,6323,State Direct,revenue,Revenue 63,968000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6751,6751,Contributions,revenue,Revenue 67,132476.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6751,6751,Contributions,revenue,Revenue 67,134224.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6964,6964,Indirect Revenue,revenue,Revenue 69,645639.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-6964,6964,Indirect Revenue,revenue,Revenue 69,691209.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6311,6311,Federal Grants,revenue,Revenue 63,928000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6311,6311,Federal Grants,revenue,Revenue 63,826000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6321,6321,State Grants,revenue,Revenue 63,10724000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6321,6321,State Grants,revenue,Revenue 63,11358600.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6711,6711,Interest,revenue,Revenue 67,50.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6444,6444,Other Fees,revenue,Revenue 64,80000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6444,6444,Other Fees,revenue,Revenue 64,220000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6965,6965,Transfer From Other Funds,revenue,Revenue 69,520000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6965,6965,Transfer From Other Funds,revenue,Revenue 69,515000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6314,6314,Title Xx,revenue,Revenue 63,180000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6314,6314,Title Xx,revenue,Revenue 63,180000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6473,6473,Health Choice Revenues,revenue,Revenue 64,1953800.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6473,6473,Health Choice Revenues,revenue,Revenue 64,1959000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6327,6327,Medical Assistance,revenue,Revenue 63,142800.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6327,6327,Medical Assistance,revenue,Revenue 63,139800.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6463,6463,Concessions,revenue,Revenue 64,400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-6463,6463,Concessions,revenue,Revenue 64,400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6311,6311,Federal Grants,revenue,Revenue 63,691953.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6311,6311,Federal Grants,revenue,Revenue 63,691953.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6321,6321,State Grants,revenue,Revenue 63,3485860.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6321,6321,State Grants,revenue,Revenue 63,3490860.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6711,6711,Interest,revenue,Revenue 67,1200.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6444,6444,Other Fees,revenue,Revenue 64,22000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6444,6444,Other Fees,revenue,Revenue 64,24000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6965,6965,Transfer From Other Funds,revenue,Revenue 69,158550.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6314,6314,Title Xx,revenue,Revenue 63,153522.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6314,6314,Title Xx,revenue,Revenue 63,153522.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6327,6327,Medical Assistance,revenue,Revenue 63,2900000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6327,6327,Medical Assistance,revenue,Revenue 63,3000000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6351,6351,Other Governmental,revenue,Revenue 63,125000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-6351,6351,Other Governmental,revenue,Revenue 63,125000.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6311,6311,Federal Grants,revenue,Revenue 63,668935.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6311,6311,Federal Grants,revenue,Revenue 63,668935.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6321,6321,State Grants,revenue,Revenue 63,60400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6321,6321,State Grants,revenue,Revenue 63,60400.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6965,6965,Transfer From Other Funds,revenue,Revenue 69,1560745.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6965,6965,Transfer From Other Funds,revenue,Revenue 69,1287955.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6323,6323,State Direct,revenue,Revenue 63,3823110.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6323,6323,State Direct,revenue,Revenue 63,3160852.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6452,6452,Social Security,revenue,Revenue 64,90796.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6452,6452,Social Security,revenue,Revenue 64,6353.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6453,6453,,revenue,Revenue 64,105615.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-6453,6453,,revenue,Revenue 64,125106.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6313,6313,Federal Direct,revenue,Revenue 63,85669.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6313,6313,Federal Direct,revenue,Revenue 63,122552.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6965,6965,Transfer From Other Funds,revenue,Revenue 69,1976449.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6965,6965,Transfer From Other Funds,revenue,Revenue 69,2545186.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6323,6323,State Direct,revenue,Revenue 63,4538501.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6323,6323,State Direct,revenue,Revenue 63,4429209.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6447,6447,Services To Other Counties,revenue,Revenue 64,1420616.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-6447,6447,Services To Other Counties,revenue,Revenue 64,929836.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6311,6311,Federal Grants,revenue,Revenue 63,766609.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6311,6311,Federal Grants,revenue,Revenue 63,766609.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6321,6321,State Grants,revenue,Revenue 63,1039289.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6321,6321,State Grants,revenue,Revenue 63,1049019.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6711,6711,Interest,revenue,Revenue 67,85.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6313,6313,Federal Direct,revenue,Revenue 63,7003885.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6313,6313,Federal Direct,revenue,Revenue 63,7573795.0,2018-Other-Fund-Take-Away-Reports.pdf,2
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6965,6965,Transfer From Other Funds,revenue,Revenue 69,5871455.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6965,6965,Transfer From Other Funds,revenue,Revenue 69,5575508.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6323,6323,State Direct,revenue,Revenue 63,15948017.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6323,6323,State Direct,revenue,Revenue 63,18022927.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6452,6452,Social Security,revenue,Revenue 64,306358.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6452,6452,Social Security,revenue,Revenue 64,476545.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6453,6453,,revenue,Revenue 64,445197.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6453,6453,,revenue,Revenue 64,502011.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6314,6314,Title Xx,revenue,Revenue 63,291070.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6314,6314,Title Xx,revenue,Revenue 63,291070.0,2018-Other-Fund-Take-Away-Reports.pdf,3
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7215,7215,Office Supplies,expense,Expense 72,100.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7215,7215,Office Supplies,expense,Expense 72,100.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7226,7226,Agricultrl Supplies,expense,Expense 72,600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7226,7226,Agricultrl Supplies,expense,Expense 72,600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7228,7228,Other Equipment & Furniture,expense,Expense 72,500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7228,7228,Other Equipment & Furniture,expense,Expense 72,600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7241,7241,Building & Bridge Supplies,expense,Expense 72,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7241,7241,Building & Bridge Supplies,expense,Expense 72,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7314,7314,Legal,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7314,7314,Legal,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7318,7318,Other Professional Services,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7318,7318,Other Professional Services,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,100.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,100.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7326,7326,Advertising & Public Relations,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7326,7326,Advertising & Public Relations,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7334,7334,Rent,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7334,7334,Rent,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7335,7335,Electric,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7335,7335,Electric,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7345,7345,Other Contractual Services,expense,Expense 73,240000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7345,7345,Other Contractual Services,expense,Expense 73,195000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7351,7351,Building Maintenance & Repair,expense,Expense 73,125000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7351,7351,Building Maintenance & Repair,expense,Expense 73,125000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7373,7373,Viewers,expense,Expense 73,500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7373,7373,Viewers,expense,Expense 73,500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7313,7313,Engineer & Architect,expense,Expense 73,100000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7313,7313,Engineer & Architect,expense,Expense 73,100000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7523,7523,Bridge & Road Improvements,expense,Expense 75,3141250.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7523,7523,Bridge & Road Improvements,expense,Expense 75,4420000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7964,7964,Indirect Expense,expense,Expense 79,17000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund B,Other Funds,A1300,Engineers Office,A1300-7964,7964,Indirect Expense,expense,Expense 79,17000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7112,7112,Executive,expense,Expense 71,116654.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7112,7112,Executive,expense,Expense 71,117681.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7113,7113,Professional,expense,Expense 71,80667.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7113,7113,Professional,expense,Expense 71,84532.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7114,7114,Staff,expense,Expense 71,123216.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7114,7114,Staff,expense,Expense 71,194345.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7115,7115,Wages,expense,Expense 71,86257.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7115,7115,Wages,expense,Expense 71,47720.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7121,7121,Fica,expense,Expense 71,31120.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7121,7121,Fica,expense,Expense 71,33987.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7122,7122,Retirement,expense,Expense 71,34699.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7122,7122,Retirement,expense,Expense 71,37897.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7123,7123,Life Insurance,expense,Expense 71,1187.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7123,7123,Life Insurance,expense,Expense 71,1467.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7127,7127,Unemployment Comp,expense,Expense 71,585.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7127,7127,Unemployment Comp,expense,Expense 71,600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7128,7128,Worker's Comp,expense,Expense 71,285.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7128,7128,Worker's Comp,expense,Expense 71,5020.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7131,7131,Capital BlueCross,expense,Expense 71,72800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7131,7131,Capital BlueCross,expense,Expense 71,84800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7132,7132,Dental,expense,Expense 71,1820.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7132,7132,Dental,expense,Expense 71,2080.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7133,7133,Vision,expense,Expense 71,385.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7133,7133,Vision,expense,Expense 71,440.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7213,7213,"Books, Films, & Materials",expense,Expense 72,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7213,7213,"Books, Films, & Materials",expense,Expense 72,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7215,7215,Office Supplies,expense,Expense 72,2710.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7215,7215,Office Supplies,expense,Expense 72,2710.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7228,7228,Other Equipment & Furniture,expense,Expense 72,2250.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7228,7228,Other Equipment & Furniture,expense,Expense 72,2250.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7251,7251,Other Software,expense,Expense 72,2770.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7251,7251,Other Software,expense,Expense 72,2770.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7312,7312,Management Consulting,expense,Expense 73,25850.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7312,7312,Management Consulting,expense,Expense 73,38000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7318,7318,Other Professional Services,expense,Expense 73,1440000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7318,7318,Other Professional Services,expense,Expense 73,1440000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7319,7319,Advisory Council,expense,Expense 73,1600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7319,7319,Advisory Council,expense,Expense 73,1600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7321,7321,Telephone & Telegraph,expense,Expense 73,2600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7321,7321,Telephone & Telegraph,expense,Expense 73,2600.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7322,7322,Postage,expense,Expense 73,2240.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7322,7322,Postage,expense,Expense 73,2240.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7328,7328,Staff Development,expense,Expense 73,680.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7328,7328,Staff Development,expense,Expense 73,680.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7331,7331,Insurance,expense,Expense 73,4800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7331,7331,Insurance,expense,Expense 73,5353.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7332,7332,Printing,expense,Expense 73,4500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7332,7332,Printing,expense,Expense 73,4500.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7334,7334,Rent,expense,Expense 73,5460.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7334,7334,Rent,expense,Expense 73,5460.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,2100.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7345,7345,Other Contractual Services,expense,Expense 73,18800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7346,7346,Misc Services,expense,Expense 73,1560.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7346,7346,Misc Services,expense,Expense 73,1200.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7367,7367,Association Dues,expense,Expense 73,4860.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7367,7367,Association Dues,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7421,7421,Rehabilitation,expense,Expense 74,2659998.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7421,7421,Rehabilitation,expense,Expense 74,3943367.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7536,7536,Computer Hardware,expense,Expense 75,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7964,7964,Indirect Expense,expense,Expense 79,145000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7964,7964,Indirect Expense,expense,Expense 79,145075.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7424,7424,Crisis Intervention,expense,Expense 74,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund E,Other Funds,D1700,Drug & Alcohol,D1700-7424,7424,Crisis Intervention,expense,Expense 74,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7112,7112,Executive,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7113,7113,Professional,expense,Expense 71,1106573.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7113,7113,Professional,expense,Expense 71,1044868.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7114,7114,Staff,expense,Expense 71,20970.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7114,7114,Staff,expense,Expense 71,20493.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7115,7115,Wages,expense,Expense 71,25544.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7115,7115,Wages,expense,Expense 71,26184.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7121,7121,Fica,expense,Expense 71,88211.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7121,7121,Fica,expense,Expense 71,83503.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7122,7122,Retirement,expense,Expense 71,96179.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7122,7122,Retirement,expense,Expense 71,90875.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7123,7123,Life Insurance,expense,Expense 71,4170.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7123,7123,Life Insurance,expense,Expense 71,3942.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7127,7127,Unemployment Comp,expense,Expense 71,1812.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7127,7127,Unemployment Comp,expense,Expense 71,1740.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7128,7128,Worker's Comp,expense,Expense 71,807.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7128,7128,Worker's Comp,expense,Expense 71,12334.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7131,7131,Capital BlueCross,expense,Expense 71,312000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7131,7131,Capital BlueCross,expense,Expense 71,296800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7132,7132,Dental,expense,Expense 71,7800.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7132,7132,Dental,expense,Expense 71,7280.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7133,7133,Vision,expense,Expense 71,1650.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7133,7133,Vision,expense,Expense 71,1540.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7213,7213,"Books, Films, & Materials",expense,Expense 72,8000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7213,7213,"Books, Films, & Materials",expense,Expense 72,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7215,7215,Office Supplies,expense,Expense 72,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7215,7215,Office Supplies,expense,Expense 72,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,4
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7221,7221,Food,expense,Expense 72,500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7251,7251,Other Software,expense,Expense 72,12500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7251,7251,Other Software,expense,Expense 72,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7252,7252,Other Hardware,expense,Expense 72,800.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7252,7252,Other Hardware,expense,Expense 72,8000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7311,7311,Accounting & Auditing,expense,Expense 73,6500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7314,7314,Legal,expense,Expense 73,400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7318,7318,Other Professional Services,expense,Expense 73,107500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7318,7318,Other Professional Services,expense,Expense 73,106000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7321,7321,Telephone & Telegraph,expense,Expense 73,22620.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7321,7321,Telephone & Telegraph,expense,Expense 73,21200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7322,7322,Postage,expense,Expense 73,14600.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7322,7322,Postage,expense,Expense 73,12400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,31200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,34800.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7326,7326,Advertising & Public Relations,expense,Expense 73,100.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7328,7328,Staff Development,expense,Expense 73,14200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7328,7328,Staff Development,expense,Expense 73,19000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7331,7331,Insurance,expense,Expense 73,20800.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7331,7331,Insurance,expense,Expense 73,15478.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7332,7332,Printing,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7332,7332,Printing,expense,Expense 73,6000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7334,7334,Rent,expense,Expense 73,238040.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7334,7334,Rent,expense,Expense 73,206480.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,2200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7344,7344,Travel - Other,expense,Expense 73,200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7345,7345,Other Contractual Services,expense,Expense 73,56000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7345,7345,Other Contractual Services,expense,Expense 73,19600.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7346,7346,Misc Services,expense,Expense 73,2200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7399,7399,Other Services,expense,Expense 73,16000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7399,7399,Other Services,expense,Expense 73,12000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Expense 75,55000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Expense 75,53200.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect Expense,expense,Expense 79,85000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect Expense,expense,Expense 79,86000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7401,7401,MASTRR Claims,expense,Expense 74,2363757.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7401,7401,MASTRR Claims,expense,Expense 74,2110965.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7112,7112,Executive,expense,Expense 71,109214.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7112,7112,Executive,expense,Expense 71,112491.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7113,7113,Professional,expense,Expense 71,2350596.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7113,7113,Professional,expense,Expense 71,2434430.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7114,7114,Staff,expense,Expense 71,1281482.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7114,7114,Staff,expense,Expense 71,1304555.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7115,7115,Wages,expense,Expense 71,149313.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7115,7115,Wages,expense,Expense 71,131014.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7121,7121,Fica,expense,Expense 71,297631.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7121,7121,Fica,expense,Expense 71,304661.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7122,7122,Retirement,expense,Expense 71,330856.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7122,7122,Retirement,expense,Expense 71,335980.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7123,7123,Life Insurance,expense,Expense 71,13846.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7123,7123,Life Insurance,expense,Expense 71,14249.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7127,7127,Unemployment Comp,expense,Expense 71,5967.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7127,7127,Unemployment Comp,expense,Expense 71,6120.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7128,7128,Worker's Comp,expense,Expense 71,19025.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7128,7128,Worker's Comp,expense,Expense 71,16025.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7131,7131,Capital BlueCross,expense,Expense 71,998400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7131,7131,Capital BlueCross,expense,Expense 71,1017600.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7132,7132,Dental,expense,Expense 71,24960.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7132,7132,Dental,expense,Expense 71,24960.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7133,7133,Vision,expense,Expense 71,5280.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7133,7133,Vision,expense,Expense 71,5280.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7213,7213,"Books, Films, & Materials",expense,Expense 72,3410.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7213,7213,"Books, Films, & Materials",expense,Expense 72,3410.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7215,7215,Office Supplies,expense,Expense 72,51000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7215,7215,Office Supplies,expense,Expense 72,51000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7228,7228,Other Equipment & Furniture,expense,Expense 72,1944.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7228,7228,Other Equipment & Furniture,expense,Expense 72,1944.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7251,7251,Other Software,expense,Expense 72,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7251,7251,Other Software,expense,Expense 72,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7252,7252,Other Hardware,expense,Expense 72,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7252,7252,Other Hardware,expense,Expense 72,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7311,7311,Accounting & Auditing,expense,Expense 73,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7311,7311,Accounting & Auditing,expense,Expense 73,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7314,7314,Legal,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7314,7314,Legal,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7318,7318,Other Professional Services,expense,Expense 73,11315.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7318,7318,Other Professional Services,expense,Expense 73,24315.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7321,7321,Telephone & Telegraph,expense,Expense 73,24480.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7321,7321,Telephone & Telegraph,expense,Expense 73,24480.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7322,7322,Postage,expense,Expense 73,173000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7322,7322,Postage,expense,Expense 73,165000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7324,7324,Freight & Messenger,expense,Expense 73,400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7324,7324,Freight & Messenger,expense,Expense 73,400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7326,7326,Advertising & Public Relations,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7326,7326,Advertising & Public Relations,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7328,7328,Staff Development,expense,Expense 73,15520.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7328,7328,Staff Development,expense,Expense 73,16925.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7331,7331,Insurance,expense,Expense 73,46404.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7331,7331,Insurance,expense,Expense 73,47987.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7332,7332,Printing,expense,Expense 73,6970.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7332,7332,Printing,expense,Expense 73,6970.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7334,7334,Rent,expense,Expense 73,18550.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7334,7334,Rent,expense,Expense 73,18550.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,20406.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,8500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7343,7343,Travel-Certification-Licenses,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7343,7343,Travel-Certification-Licenses,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7344,7344,Travel - Other,expense,Expense 73,13950.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7344,7344,Travel - Other,expense,Expense 73,13950.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7532,7532,Machnry & Equipment,expense,Expense 75,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7532,7532,Machnry & Equipment,expense,Expense 75,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7952,7952,Bank Charges,expense,Expense 79,500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7952,7952,Bank Charges,expense,Expense 79,500.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7964,7964,Indirect Expense,expense,Expense 79,716846.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7964,7964,Indirect Expense,expense,Expense 79,684536.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7316,7316,Hospital Services,expense,Expense 73,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund F,Other Funds,B1118,Domestic Relations,B1118-7316,7316,Hospital Services,expense,Expense 73,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7112,7112,Executive,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7113,7113,Professional,expense,Expense 71,68322.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7113,7113,Professional,expense,Expense 71,207149.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7114,7114,Staff,expense,Expense 71,3018982.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7114,7114,Staff,expense,Expense 71,2822192.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7115,7115,Wages,expense,Expense 71,493704.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7115,7115,Wages,expense,Expense 71,491300.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7121,7121,Fica,expense,Expense 71,273947.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7121,7121,Fica,expense,Expense 71,269329.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7122,7122,Retirement,expense,Expense 71,293162.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7122,7122,Retirement,expense,Expense 71,286809.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7123,7123,Life Insurance,expense,Expense 71,11419.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7123,7123,Life Insurance,expense,Expense 71,11210.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7127,7127,Unemployment Comp,expense,Expense 71,4902.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7127,7127,Unemployment Comp,expense,Expense 71,5019.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7128,7128,Worker's Comp,expense,Expense 71,2507.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7128,7128,Worker's Comp,expense,Expense 71,37211.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7131,7131,Capital BlueCross,expense,Expense 71,717600.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7131,7131,Capital BlueCross,expense,Expense 71,731400.0,2018-Other-Fund-Take-Away-Reports.pdf,5
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7132,7132,Dental,expense,Expense 71,17940.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7132,7132,Dental,expense,Expense 71,17940.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7133,7133,Vision,expense,Expense 71,3795.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7133,7133,Vision,expense,Expense 71,3795.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7215,7215,Office Supplies,expense,Expense 72,14750.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7215,7215,Office Supplies,expense,Expense 72,16918.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7221,7221,Food,expense,Expense 72,312000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7221,7221,Food,expense,Expense 72,401500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7227,7227,Other Oper Supplies,expense,Expense 72,7000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7227,7227,Other Oper Supplies,expense,Expense 72,8000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7228,7228,Other Equipment & Furniture,expense,Expense 72,7000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7228,7228,Other Equipment & Furniture,expense,Expense 72,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7232,7232,Medical & Dental Supplies,expense,Expense 72,164000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7232,7232,Medical & Dental Supplies,expense,Expense 72,175000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7251,7251,Other Software,expense,Expense 72,21053.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7251,7251,Other Software,expense,Expense 72,21053.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7314,7314,Legal,expense,Expense 73,52000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7314,7314,Legal,expense,Expense 73,55000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7318,7318,Other Professional Services,expense,Expense 73,63500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7318,7318,Other Professional Services,expense,Expense 73,73200.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7319,7319,Advisory Council,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7319,7319,Advisory Council,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7321,7321,Telephone & Telegraph,expense,Expense 73,49360.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7321,7321,Telephone & Telegraph,expense,Expense 73,50360.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7322,7322,Postage,expense,Expense 73,16575.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7322,7322,Postage,expense,Expense 73,16075.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,84800.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,83300.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7326,7326,Advertising & Public Relations,expense,Expense 73,15100.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7326,7326,Advertising & Public Relations,expense,Expense 73,17600.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7328,7328,Staff Development,expense,Expense 73,6900.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7328,7328,Staff Development,expense,Expense 73,7600.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7329,7329,Transportation,expense,Expense 73,225000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7329,7329,Transportation,expense,Expense 73,290000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7331,7331,Insurance,expense,Expense 73,40898.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7331,7331,Insurance,expense,Expense 73,43033.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7332,7332,Printing,expense,Expense 73,18500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7332,7332,Printing,expense,Expense 73,20500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7334,7334,Rent,expense,Expense 73,29000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7334,7334,Rent,expense,Expense 73,36260.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,2500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,2500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7345,7345,Other Contractual Services,expense,Expense 73,1897319.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7345,7345,Other Contractual Services,expense,Expense 73,2055241.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7346,7346,Misc Services,expense,Expense 73,200.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7346,7346,Misc Services,expense,Expense 73,300.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7353,7353,Payment To State,expense,Expense 73,422020.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7367,7367,Association Dues,expense,Expense 73,10300.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7367,7367,Association Dues,expense,Expense 73,13300.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7375,7375,Rep Typ Interpreter,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7375,7375,Rep Typ Interpreter,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7434,7434,Recreation & Education,expense,Expense 74,20000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7434,7434,Recreation & Education,expense,Expense 74,20000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7964,7964,Indirect Expense,expense,Expense 79,645639.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7964,7964,Indirect Expense,expense,Expense 79,691209.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7447,7447,Outreach,expense,Expense 74,107900.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7447,7447,Outreach,expense,Expense 74,105000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7451,7451,Transportation (N),expense,Expense 74,65000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7451,7451,Transportation (N),expense,Expense 74,75000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7443,7443,Homemaker,expense,Expense 74,2108479.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7443,7443,Homemaker,expense,Expense 74,2357809.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7438,7438,Home Delivered Meals,expense,Expense 74,523314.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7438,7438,Home Delivered Meals,expense,Expense 74,530000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7385,7385,Moving Expense,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund G,Other Funds,D1600,Office of Aging,D1600-7385,7385,Moving Expense,expense,Expense 73,500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7112,7112,Executive,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7113,7113,Professional,expense,Expense 71,3770953.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7113,7113,Professional,expense,Expense 71,3862515.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7114,7114,Staff,expense,Expense 71,417205.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7114,7114,Staff,expense,Expense 71,437630.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7115,7115,Wages,expense,Expense 71,185717.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7115,7115,Wages,expense,Expense 71,120833.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7121,7121,Fica,expense,Expense 71,334601.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7121,7121,Fica,expense,Expense 71,338205.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7122,7122,Retirement,expense,Expense 71,362650.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7122,7122,Retirement,expense,Expense 71,368632.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7123,7123,Life Insurance,expense,Expense 71,15501.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7123,7123,Life Insurance,expense,Expense 71,15916.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7127,7127,Unemployment Comp,expense,Expense 71,6587.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7127,7127,Unemployment Comp,expense,Expense 71,6540.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7128,7128,Worker's Comp,expense,Expense 71,3062.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7128,7128,Worker's Comp,expense,Expense 71,47249.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7131,7131,Capital BlueCross,expense,Expense 71,1040000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7131,7131,Capital BlueCross,expense,Expense 71,1070600.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7132,7132,Dental,expense,Expense 71,26000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7132,7132,Dental,expense,Expense 71,26260.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7133,7133,Vision,expense,Expense 71,5500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7133,7133,Vision,expense,Expense 71,5555.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7213,7213,"Books, Films, & Materials",expense,Expense 72,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7213,7213,"Books, Films, & Materials",expense,Expense 72,250.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7215,7215,Office Supplies,expense,Expense 72,7000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7215,7215,Office Supplies,expense,Expense 72,9500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7221,7221,Food,expense,Expense 72,1650.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7221,7221,Food,expense,Expense 72,500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7228,7228,Other Equipment & Furniture,expense,Expense 72,900.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7228,7228,Other Equipment & Furniture,expense,Expense 72,900.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7232,7232,Medical & Dental Supplies,expense,Expense 72,50.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7232,7232,Medical & Dental Supplies,expense,Expense 72,500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7251,7251,Other Software,expense,Expense 72,50000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7251,7251,Other Software,expense,Expense 72,50000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7252,7252,Other Hardware,expense,Expense 72,2500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7252,7252,Other Hardware,expense,Expense 72,2500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7311,7311,Accounting & Auditing,expense,Expense 73,12000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7314,7314,Legal,expense,Expense 73,102000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7314,7314,Legal,expense,Expense 73,91000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7318,7318,Other Professional Services,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7318,7318,Other Professional Services,expense,Expense 73,56000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7321,7321,Telephone & Telegraph,expense,Expense 73,60000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7321,7321,Telephone & Telegraph,expense,Expense 73,69600.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7322,7322,Postage,expense,Expense 73,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7322,7322,Postage,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,120000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,120000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7326,7326,Advertising & Public Relations,expense,Expense 73,750.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7326,7326,Advertising & Public Relations,expense,Expense 73,750.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7328,7328,Staff Development,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7328,7328,Staff Development,expense,Expense 73,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7331,7331,Insurance,expense,Expense 73,43500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7331,7331,Insurance,expense,Expense 73,46984.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7332,7332,Printing,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7332,7332,Printing,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7334,7334,Rent,expense,Expense 73,284220.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7334,7334,Rent,expense,Expense 73,635904.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,3300.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,4050.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7345,7345,Other Contractual Services,expense,Expense 73,20000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7345,7345,Other Contractual Services,expense,Expense 73,20000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7346,7346,Misc Services,expense,Expense 73,4240.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7346,7346,Misc Services,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7367,7367,Association Dues,expense,Expense 73,6000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7367,7367,Association Dues,expense,Expense 73,4500.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7399,7399,Other Services,expense,Expense 73,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7399,7399,Other Services,expense,Expense 73,35000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7534,7534,Computer Software,expense,Expense 75,42000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7534,7534,Computer Software,expense,Expense 75,42000.0,2018-Other-Fund-Take-Away-Reports.pdf,6
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect Expense,expense,Expense 79,528000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect Expense,expense,Expense 79,290000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7231,7231,Drugs & Medicine,expense,Expense 72,300.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7231,7231,Drugs & Medicine,expense,Expense 72,400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7451,7451,Transportation (N),expense,Expense 74,500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7451,7451,Transportation (N),expense,Expense 74,600.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7401,7401,MASTRR Claims,expense,Expense 74,6146863.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7401,7401,MASTRR Claims,expense,Expense 74,6436927.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7446,7446,Legal Hearing,expense,Expense 74,46500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7446,7446,Legal Hearing,expense,Expense 74,44000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,823000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,823000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7341,7341,Administrative Cost,expense,Expense 73,38000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7369,7369,Micro-media Reproduction,expense,Expense 73,48000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7112,7112,Executive,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7113,7113,Professional,expense,Expense 71,1984343.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7113,7113,Professional,expense,Expense 71,1959260.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7114,7114,Staff,expense,Expense 71,95330.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7114,7114,Staff,expense,Expense 71,69111.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7115,7115,Wages,expense,Expense 71,22697.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7115,7115,Wages,expense,Expense 71,33317.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7121,7121,Fica,expense,Expense 71,160831.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7121,7121,Fica,expense,Expense 71,157719.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7122,7122,Retirement,expense,Expense 71,177396.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7122,7122,Retirement,expense,Expense 71,173020.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7123,7123,Life Insurance,expense,Expense 71,7694.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7123,7123,Life Insurance,expense,Expense 71,7502.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7127,7127,Unemployment Comp,expense,Expense 71,3335.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7127,7127,Unemployment Comp,expense,Expense 71,3357.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7128,7128,Worker's Comp,expense,Expense 71,1472.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7128,7128,Worker's Comp,expense,Expense 71,21692.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7131,7131,Capital BlueCross,expense,Expense 71,582400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7131,7131,Capital BlueCross,expense,Expense 71,572400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7132,7132,Dental,expense,Expense 71,14560.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7132,7132,Dental,expense,Expense 71,14040.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7133,7133,Vision,expense,Expense 71,3080.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7133,7133,Vision,expense,Expense 71,2970.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7213,7213,"Books, Films, & Materials",expense,Expense 72,2200.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7213,7213,"Books, Films, & Materials",expense,Expense 72,2200.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7215,7215,Office Supplies,expense,Expense 72,6400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7215,7215,Office Supplies,expense,Expense 72,5500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7221,7221,Food,expense,Expense 72,400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7221,7221,Food,expense,Expense 72,150.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7228,7228,Other Equipment & Furniture,expense,Expense 72,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7228,7228,Other Equipment & Furniture,expense,Expense 72,16000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7251,7251,Other Software,expense,Expense 72,16750.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7251,7251,Other Software,expense,Expense 72,17000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7252,7252,Other Hardware,expense,Expense 72,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7252,7252,Other Hardware,expense,Expense 72,6000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7311,7311,Accounting & Auditing,expense,Expense 73,7500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7311,7311,Accounting & Auditing,expense,Expense 73,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7318,7318,Other Professional Services,expense,Expense 73,41000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7318,7318,Other Professional Services,expense,Expense 73,26000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7321,7321,Telephone & Telegraph,expense,Expense 73,44000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7321,7321,Telephone & Telegraph,expense,Expense 73,41000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7322,7322,Postage,expense,Expense 73,22000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7322,7322,Postage,expense,Expense 73,20800.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,65000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,70000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7326,7326,Advertising & Public Relations,expense,Expense 73,1000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7326,7326,Advertising & Public Relations,expense,Expense 73,900.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7328,7328,Staff Development,expense,Expense 73,4500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7328,7328,Staff Development,expense,Expense 73,4500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7331,7331,Insurance,expense,Expense 73,26000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7331,7331,Insurance,expense,Expense 73,28804.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7332,7332,Printing,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7332,7332,Printing,expense,Expense 73,4200.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7334,7334,Rent,expense,Expense 73,398720.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7334,7334,Rent,expense,Expense 73,322160.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,10300.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7344,7344,Travel - Other,expense,Expense 73,2000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7345,7345,Other Contractual Services,expense,Expense 73,6250.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7345,7345,Other Contractual Services,expense,Expense 73,8500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7346,7346,Misc Services,expense,Expense 73,5500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7346,7346,Misc Services,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7367,7367,Association Dues,expense,Expense 73,1250.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7367,7367,Association Dues,expense,Expense 73,2500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7399,7399,Other Services,expense,Expense 73,27000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7399,7399,Other Services,expense,Expense 73,24000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7534,7534,Computer Software,expense,Expense 75,60000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7534,7534,Computer Software,expense,Expense 75,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7536,7536,Computer Hardware,expense,Expense 75,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7536,7536,Computer Hardware,expense,Expense 75,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7964,7964,Indirect Expense,expense,Expense 79,120000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7964,7964,Indirect Expense,expense,Expense 79,130000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7401,7401,MASTRR Claims,expense,Expense 74,2997478.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7401,7401,MASTRR Claims,expense,Expense 74,3000913.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,600000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund R,Other Funds,D1900,Developmental Services,D1900-7470,7470,MH/MR Base Funded Svcs-Non-SSR,expense,Expense 74,682520.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7112,7112,Executive,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7113,7113,Professional,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,92057.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7114,7114,Staff,expense,Expense 71,95396.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7115,7115,Wages,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,7042.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7121,7121,Fica,expense,Expense 71,7298.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,7852.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7122,7122,Retirement,expense,Expense 71,8137.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,341.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7123,7123,Life Insurance,expense,Expense 71,353.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,117.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7127,7127,Unemployment Comp,expense,Expense 71,120.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,186.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7128,7128,Worker's Comp,expense,Expense 71,382.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,20800.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7131,7131,Capital BlueCross,expense,Expense 71,21200.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,520.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7132,7132,Dental,expense,Expense 71,520.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,110.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7133,7133,Vision,expense,Expense 71,110.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Expense 72,120.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7226,7226,Agricultrl Supplies,expense,Expense 72,500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7226,7226,Agricultrl Supplies,expense,Expense 72,400.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,22810.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7241,7241,Building & Bridge Supplies,expense,Expense 72,22610.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1320.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,1320.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7331,7331,Insurance,expense,Expense 73,1840.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7331,7331,Insurance,expense,Expense 73,1150.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,155000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7335,7335,Electric,expense,Expense 73,138500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,18200.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,14500.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,65000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7338,7338,Heat,expense,Expense 73,58000.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,32065.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7339,7339,Water & Sewage,expense,Expense 73,34455.0,2018-Other-Fund-Take-Away-Reports.pdf,7
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,7035.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7342,7342,Laundry & Sanitation,expense,Expense 73,7045.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,101450.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7345,7345,Other Contractual Services,expense,Expense 73,96456.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,39703.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,A3100,Facilities Management,A3100-7351,7351,Building Maintenance & Repair,expense,Expense 73,39710.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7225,7225,Clothing,expense,Expense 72,10900.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7225,7225,Clothing,expense,Expense 72,10900.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7315,7315,Medical & Dental,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7315,7315,Medical & Dental,expense,Expense 73,3000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7329,7329,Transportation,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7329,7329,Transportation,expense,Expense 73,4000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7345,7345,Other Contractual Services,expense,Expense 73,1564602.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7345,7345,Other Contractual Services,expense,Expense 73,1364602.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7347,7347,Refunds,expense,Expense 73,12500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7347,7347,Refunds,expense,Expense 73,12500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7231,7231,Drugs & Medicine,expense,Expense 72,1700.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7231,7231,Drugs & Medicine,expense,Expense 72,1700.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7437,7437,Group Homes,expense,Expense 74,2688240.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7437,7437,Group Homes,expense,Expense 74,1688240.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7442,7442,Board,expense,Expense 74,2024659.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1300,State Institutions,C1300-7442,7442,Board,expense,Expense 74,2224659.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7112,7112,Executive,expense,Expense 71,89240.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7112,7112,Executive,expense,Expense 71,91689.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7113,7113,Professional,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7114,7114,Staff,expense,Expense 71,2637504.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7114,7114,Staff,expense,Expense 71,2807553.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7115,7115,Wages,expense,Expense 71,1293762.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7115,7115,Wages,expense,Expense 71,1094307.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7121,7121,Fica,expense,Expense 71,307569.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7121,7121,Fica,expense,Expense 71,305507.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7122,7122,Retirement,expense,Expense 71,341243.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7122,7122,Retirement,expense,Expense 71,339462.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7123,7123,Life Insurance,expense,Expense 71,10087.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7123,7123,Life Insurance,expense,Expense 71,10725.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7127,7127,Unemployment Comp,expense,Expense 71,7430.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7127,7127,Unemployment Comp,expense,Expense 71,7500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7128,7128,Worker's Comp,expense,Expense 71,2814.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7128,7128,Worker's Comp,expense,Expense 71,44725.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7131,7131,Capital BlueCross,expense,Expense 71,728000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7131,7131,Capital BlueCross,expense,Expense 71,784400.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7132,7132,Dental,expense,Expense 71,18200.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7132,7132,Dental,expense,Expense 71,19240.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7133,7133,Vision,expense,Expense 71,3850.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7133,7133,Vision,expense,Expense 71,4070.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7215,7215,Office Supplies,expense,Expense 72,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7215,7215,Office Supplies,expense,Expense 72,23000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7222,7222,Cleaning Supplies,expense,Expense 72,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7222,7222,Cleaning Supplies,expense,Expense 72,23000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7225,7225,Clothing,expense,Expense 72,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7225,7225,Clothing,expense,Expense 72,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7227,7227,Other Oper Supplies,expense,Expense 72,89750.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7227,7227,Other Oper Supplies,expense,Expense 72,114750.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7233,7233,Linens,expense,Expense 72,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7233,7233,Linens,expense,Expense 72,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7241,7241,Building & Bridge Supplies,expense,Expense 72,40000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7241,7241,Building & Bridge Supplies,expense,Expense 72,40000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,102200.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,76200.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7251,7251,Other Software,expense,Expense 72,15000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7251,7251,Other Software,expense,Expense 72,51364.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7314,7314,Legal,expense,Expense 73,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7314,7314,Legal,expense,Expense 73,30000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7321,7321,Telephone & Telegraph,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7321,7321,Telephone & Telegraph,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7322,7322,Postage,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7322,7322,Postage,expense,Expense 73,5000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7326,7326,Advertising & Public Relations,expense,Expense 73,450.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7326,7326,Advertising & Public Relations,expense,Expense 73,450.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7328,7328,Staff Development,expense,Expense 73,30300.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7328,7328,Staff Development,expense,Expense 73,30500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7331,7331,Insurance,expense,Expense 73,50000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7331,7331,Insurance,expense,Expense 73,49346.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7332,7332,Printing,expense,Expense 73,1500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7332,7332,Printing,expense,Expense 73,750.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7334,7334,Rent,expense,Expense 73,15795.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7334,7334,Rent,expense,Expense 73,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7342,7342,Laundry & Sanitation,expense,Expense 73,18000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7342,7342,Laundry & Sanitation,expense,Expense 73,11000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7344,7344,Travel - Other,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7344,7344,Travel - Other,expense,Expense 73,10000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7345,7345,Other Contractual Services,expense,Expense 73,924870.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7345,7345,Other Contractual Services,expense,Expense 73,924618.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7367,7367,Association Dues,expense,Expense 73,17000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7367,7367,Association Dues,expense,Expense 73,17000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7522,7522,Building Improvements,expense,Expense 75,350000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7522,7522,Building Improvements,expense,Expense 75,287500.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7531,7531,Furniture & Fixtures,expense,Expense 75,25000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7536,7536,Computer Hardware,expense,Expense 75,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7536,7536,Computer Hardware,expense,Expense 75,9000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7964,7964,Indirect Expense,expense,Expense 79,237478.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7964,7964,Indirect Expense,expense,Expense 79,237478.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,C1411,Youth Intervention Center,C1411-7533,7533,Vehicles,expense,Expense 75,6000.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7111,7111,Elected Officials,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7112,7112,Executive,expense,Expense 71,98663.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7112,7112,Executive,expense,Expense 71,101293.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7113,7113,Professional,expense,Expense 71,4303650.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7113,7113,Professional,expense,Expense 71,4538890.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7114,7114,Staff,expense,Expense 71,1086239.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7114,7114,Staff,expense,Expense 71,1081183.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7115,7115,Wages,expense,Expense 71,155710.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7115,7115,Wages,expense,Expense 71,102870.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7119,7119,Tax Collectors,expense,Expense 71,0.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7121,7121,Fica,expense,Expense 71,431786.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7121,7121,Fica,expense,Expense 71,445554.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7122,7122,Retirement,expense,Expense 71,472594.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7122,7122,Retirement,expense,Expense 71,494632.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7123,7123,Life Insurance,expense,Expense 71,20307.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7123,7123,Life Insurance,expense,Expense 71,21166.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7127,7127,Unemployment Comp,expense,Expense 71,8309.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7127,7127,Unemployment Comp,expense,Expense 71,8400.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7128,7128,Worker's Comp,expense,Expense 71,3951.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7128,7128,Worker's Comp,expense,Expense 71,65814.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7131,7131,Capital BlueCross,expense,Expense 71,1372800.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7131,7131,Capital BlueCross,expense,Expense 71,1452200.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7132,7132,Dental,expense,Expense 71,34320.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7132,7132,Dental,expense,Expense 71,35620.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7133,7133,Vision,expense,Expense 71,7260.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7133,7133,Vision,expense,Expense 71,7535.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7213,7213,"Books, Films, & Materials",expense,Expense 72,1232.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7213,7213,"Books, Films, & Materials",expense,Expense 72,1170.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7215,7215,Office Supplies,expense,Expense 72,18159.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7215,7215,Office Supplies,expense,Expense 72,15033.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7222,7222,Cleaning Supplies,expense,Expense 72,1103.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7222,7222,Cleaning Supplies,expense,Expense 72,1079.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7225,7225,Clothing,expense,Expense 72,42271.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7225,7225,Clothing,expense,Expense 72,50774.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7227,7227,Other Oper Supplies,expense,Expense 72,982.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7227,7227,Other Oper Supplies,expense,Expense 72,1598.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7228,7228,Other Equipment & Furniture,expense,Expense 72,8415.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7228,7228,Other Equipment & Furniture,expense,Expense 72,7965.0,2018-Other-Fund-Take-Away-Reports.pdf,8
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,848.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7244,7244,Equip & Motor Vehicle Supplies,expense,Expense 72,800.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7251,7251,Other Software,expense,Expense 72,67200.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7251,7251,Other Software,expense,Expense 72,67200.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7252,7252,Other Hardware,expense,Expense 72,97260.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7252,7252,Other Hardware,expense,Expense 72,20760.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7311,7311,Accounting & Auditing,expense,Expense 73,35000.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7314,7314,Legal,expense,Expense 73,374873.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7314,7314,Legal,expense,Expense 73,584620.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7315,7315,Medical & Dental,expense,Expense 73,24110.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7315,7315,Medical & Dental,expense,Expense 73,16783.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7318,7318,Other Professional Services,expense,Expense 73,450316.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7318,7318,Other Professional Services,expense,Expense 73,336818.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7319,7319,Advisory Council,expense,Expense 73,431.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7319,7319,Advisory Council,expense,Expense 73,475.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7321,7321,Telephone & Telegraph,expense,Expense 73,61560.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7321,7321,Telephone & Telegraph,expense,Expense 73,84372.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7322,7322,Postage,expense,Expense 73,44003.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7322,7322,Postage,expense,Expense 73,47896.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,345416.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7323,7323,Travel - Mileage Reimbursement,expense,Expense 73,401930.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7326,7326,Advertising & Public Relations,expense,Expense 73,86892.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7326,7326,Advertising & Public Relations,expense,Expense 73,92329.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7328,7328,Staff Development,expense,Expense 73,35523.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7328,7328,Staff Development,expense,Expense 73,34538.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7329,7329,Transportation,expense,Expense 73,89619.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7329,7329,Transportation,expense,Expense 73,81961.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7331,7331,Insurance,expense,Expense 73,86043.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7331,7331,Insurance,expense,Expense 73,88726.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7332,7332,Printing,expense,Expense 73,5876.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7332,7332,Printing,expense,Expense 73,6697.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7334,7334,Rent,expense,Expense 73,309987.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7334,7334,Rent,expense,Expense 73,528964.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,3721.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7336,7336,Equipment Maintenance & Repair,expense,Expense 73,10893.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,7932.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7337,7337,Auto/Vehicle Maint & Repair,expense,Expense 73,7500.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7342,7342,Laundry & Sanitation,expense,Expense 73,2472.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7342,7342,Laundry & Sanitation,expense,Expense 73,4038.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7344,7344,Travel - Other,expense,Expense 73,5710.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7344,7344,Travel - Other,expense,Expense 73,9704.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7345,7345,Other Contractual Services,expense,Expense 73,4490825.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7345,7345,Other Contractual Services,expense,Expense 73,4145813.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7399,7399,Other Services,expense,Expense 73,1600070.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7399,7399,Other Services,expense,Expense 73,1604310.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7421,7421,Rehabilitation,expense,Expense 74,195879.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7421,7421,Rehabilitation,expense,Expense 74,191337.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7434,7434,Recreation & Education,expense,Expense 74,34133.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7434,7434,Recreation & Education,expense,Expense 74,19178.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7536,7536,Computer Hardware,expense,Expense 75,4800.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7536,7536,Computer Hardware,expense,Expense 75,1600.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7964,7964,Indirect Expense,expense,Expense 79,687780.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7964,7964,Indirect Expense,expense,Expense 79,736680.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7231,7231,Drugs & Medicine,expense,Expense 72,2117.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7231,7231,Drugs & Medicine,expense,Expense 72,1986.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7442,7442,Board,expense,Expense 74,9287823.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7442,7442,Board,expense,Expense 74,11092318.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7364,7364,Subsidies,expense,Expense 73,5016018.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7364,7364,Subsidies,expense,Expense 73,5418938.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2017,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7431,7431,Day Care,expense,Expense 74,110137.0,2018-Other-Fund-Take-Away-Reports.pdf,9
+2018,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-7431,7431,Day Care,expense,Expense 74,151497.0,2018-Other-Fund-Take-Away-Reports.pdf,9

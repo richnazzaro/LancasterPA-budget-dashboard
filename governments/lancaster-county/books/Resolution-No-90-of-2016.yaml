@@ -1,0 +1,17 @@
+# Resolution-No-90-of-2016.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked the one-page PDF text: resolution number, 2017 budget year, page 1, title match the printed page (3.735 mills; General Fund receipts 158,160,345 equals the 2017 take-away Grand Total; expenditures 157,689,973 vs take-away 157,689,974; Other Funds 97,787,917 / 99,511,017 equal the Other Fund take-away totals). The page's mover/seconder lines are blank ('Commissioner_____'), i.e. the PDF is an unsigned form, not a vote record; no edition field is drafted for it. Added folder, url, saved_from, copies ([]) by hand."
+_review_notes:
+- the PDF is not in the government's sources folder yet; folder (its subfolder there) not set
+- url, saved_from and copies (reprints of this page in other documents) are not printed on the page; add them by hand
+source_doc: Resolution-No-90-of-2016.pdf
+layout_family: budget_resolution
+folder: Resolutions
+resolution: Resolution No. 90 of 2016
+budget_year: 2017
+title: 'Resolution No. 90 of 2016: the County of Lancaster''s 2017 budget'
+page: 1
+url: https://lancastercountypa.gov/DocumentCenter/View/7218/Resolution-No-90-of-2016
+saved_from: Resolution-No-90-of-2016.pdf
+copies: []
