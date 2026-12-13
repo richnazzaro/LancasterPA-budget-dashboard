@@ -327,7 +327,16 @@ class Book:
                                            y1=y1, y2=y2))
                 continue
             i = next((i for i, t in enumerate(words) if re.match(r"^\d{4}", t)), None)
+            pending, self._pending_group_total = getattr(self, "_pending_group_total", None), None
             if i is None:
+                # The 2022 take-away report prints a group's "64 Total" label beside its last account line and the
+                # total's amounts one line lower, on the next group's heading ("67 Other Revenue" + 64's total).
+                hm = re.fullmatch(r"(\d\d) (\D+)", label)
+                if pending and hm and y1 is not None:
+                    self.groups.setdefault(hm.group(1), hm.group(2))
+                    self.byaccount.append(dict(section=section, side=side, kind="group", group=pending,
+                                               account=None, page=page_no, y1=y1, y2=y2))
+                    continue
                 self.unparsed.append((page_no, label))
                 continue
             acct = words[i][:4]
@@ -337,7 +346,9 @@ class Book:
                 if len(head[0]) == 2 and head[0] != group:
                     self.unparsed.append((page_no, f"{label}: group {head[0]} vs account {acct}"))
                 head = head[1:]
-            if head and head != ["Total"]:   # a group total printed beside an account line names no group
+            if head == ["Total"]:   # "64 Total" printed beside an account line: its amounts come on the next line
+                self._pending_group_total = group
+            elif head:
                 self.groups[group] = " ".join(head)
             self.byaccount.append(dict(section=section, side=side, kind="account", group=group,
                                        account=acct, page=page_no, y1=y1, y2=y2))

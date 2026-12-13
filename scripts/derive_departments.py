@@ -85,42 +85,34 @@ def _printed_departments(items: Path) -> dict[str, str]:
 
 def generate(gov) -> list[dict]:
     rows: dict[str, dict] = {}
-    budget_books = [b for b in gov.books_by_year_and_file(FAMILY, "book_year").values()
-                    if (gov.processed / f"line_items_{Path(b['source_doc']).stem}.csv").exists()]
-    line_books = sorted(budget_books, key=lambda b: b["book_year"], reverse=True)
-    # A code's page: the newest budget book that prints it (its page check, else its by-department row). A code no
-    # budget book lists gets the page of the take-away report that prints it.
+    line_books = sorted([b for b in gov.books_by_year_and_file(FAMILY, "book_year").values()
+                         if (gov.processed / f"line_items_{Path(b['source_doc']).stem}.csv").exists()],
+                        key=lambda b: (b["book_year"], b["source_doc"]), reverse=True)
+    # A code's page: its own page in the newest budget book that has department page checks. The 2017-2022
+    # take-away reports have no department pages; a code only they print gets the first page of its lines in the
+    # newest report that prints it. A code a budget book prints but without a page check stays blank for a person.
     newest_page: dict[str, tuple[str, str]] = {}
-    budgeted = set()
+    budgeted: set[str] = set()
+    report_books = []
     for book in line_books:
         stem = Path(book["source_doc"]).stem
+        pages = _department_pages(gov.processed / f"validation_{stem}.csv")
+        if not pages:
+            report_books.append(book)
+            continue
+        budgeted |= set(_printed_departments(gov.processed / f"line_items_{stem}.csv"))
+        for code, page in pages.items():
+            newest_page.setdefault(code, (book["source_doc"], str(page)))
+    for book in report_books:
+        stem = Path(book["source_doc"]).stem
+        first: dict[str, int] = {}
         for r in _rows(gov.processed / f"line_items_{stem}.csv"):
-            if (r.get("department_code") or "").strip():
-                budgeted.add(r["department_code"].strip())
-    for book in line_books:
-        stem = Path(book["source_doc"]).stem
-        doc = book["source_doc"]
-        for code, page in _department_pages(gov.processed / f"validation_{stem}.csv").items():
-            newest_page.setdefault(code, (doc, str(page)))
-        for r in _rows(gov.processed / f"validation_{stem}.csv"):
-            if r.get("check") != "by-department report":
-                continue
-            code = (r.get("label") or "").split(":", 1)[-1].strip().split(" ", 1)[0]
-            page = (r.get("source_page") or "").strip()
-            if code in budgeted and page.isdigit():
-                newest_page.setdefault(code, (doc, page))
-    for book in sorted([b for b in gov.books_by_year_and_file(FAMILY, "book_year").values()
-                        if (gov.processed / f"line_items_{Path(b['source_doc']).stem}.csv").exists()
-                        and b not in budget_books], key=lambda b: b["book_year"], reverse=True):
-        stem = Path(book["source_doc"]).stem
-        for r in _rows(gov.processed / f"validation_{stem}.csv"):
-            if r.get("check") != "by-department report":
-                continue
-            code = (r.get("label") or "").split(":", 1)[-1].strip().split(" ", 1)[0]
-            page = (r.get("source_page") or "").strip()
-            if code in budgeted or code in newest_page or not page.isdigit():
-                continue
-            newest_page[code] = (book["source_doc"], page)
+            code, page = (r.get("department_code") or "").strip(), (r.get("source_page") or "").strip()
+            if code and page.isdigit():
+                first[code] = min(first.get(code, int(page)), int(page))
+        for code, page in first.items():
+            if code not in budgeted:
+                newest_page.setdefault(code, (book["source_doc"], str(page)))
     # The department list, oldest first; the newest printing wins.
     for book in line_books:
         doc = book["source_doc"]

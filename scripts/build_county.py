@@ -433,10 +433,12 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
 
 
 def closing_fund(book: dict, fy: int, department: str, side: str, page: int) -> str | None:
-    """The Other Funds fund whose lines for this department end closest before the printed total's page."""
+    """The Other Funds fund whose lines for this department end closest before the printed total's page. Lines of
+    either year the book prints count: a fund new in the book's year has no lines in the prior year's column (the
+    2020 Other Funds report's Fund H for A3100), and the page layout is the same for both columns."""
     last = defaultdict(int)
     for r in book["rows"]:
-        if (int(r["fiscal_year"]) == fy and r["section"] == "Other Funds" and r["department"] == department
+        if (r["section"] == "Other Funds" and r["department"] == department
                 and r["side"] == side and int(r["source_page"]) <= page):
             last[r["fund"]] = max(last[r["fund"]], int(r["source_page"]))
     return max(last, key=lambda f: (last[f], f)) if last else None
@@ -555,6 +557,14 @@ def flag_printed(printed: list, fig_book: dict, known: list, docs) -> None:
                          if r["doc_type"] == MEASURE and members(item, r)]
                 if names and "name" not in item:
                     item["name"] = max(sorted(set(names)), key=names.count)  # sorted: a tie must not depend on the hash seed
+                elif not names and "name" not in item:
+                    # the book prints the account's total but none of its lines (the 2019 take-away report omits
+                    # 6111): take the name the other books print for it
+                    seen = {id(b): b for bs in fig_book.values() for b in bs}
+                    names = [r["account_name"] if "account" in item else r["category"]
+                             for b in seen.values() for r in b["rows"] if r["doc_type"] == MEASURE and members(item, r)]
+                    if names:
+                        item["name"] = max(sorted(set(names)), key=names.count)
             gap = round(pv - total, 2)
             allowance = max(ROUNDING_CELL, ROUNDING_PER_LINE * n)
             if abs(gap) > allowance:
