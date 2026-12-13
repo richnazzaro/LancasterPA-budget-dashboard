@@ -13,7 +13,7 @@ documents:
     path: Projects/County-Debt-Schedule-2026.pdf
     title: County debt schedule, 2026
     url: https://www.lancastercountypa.gov/DocumentCenter/View/23120
-    note: Posted by the County as an image scan; every figure on this page was typed from it by hand.
+    note: Posted by the County as an image scan; every figure on this page was read from it and checked against the advisors' copy of the same schedule.
   design:
     path: Projects/LCCF-Design-Development-2026-01-06.pdf
     title: "Design development presentation, January 6, 2026"
@@ -79,8 +79,8 @@ projects:
         text: "[1,046 in 22 housing units](doc:design#16), in the design-development plans"
       - label: Site
         text: "Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/))"
-      - label: Planned opening
-        text: "[The County's project site gives 2029 as the planned opening](https://lccf-pa.com/timeline-and-schedule/)"
+      - label: Estimated opening
+        text: "[The County's project site gives 2029 as the estimated opening](https://lccf-pa.com/timeline-and-schedule/)"
       - label: Bonds
         text: "None issued; no debt ordinance adopted"
       - label: Construction contract

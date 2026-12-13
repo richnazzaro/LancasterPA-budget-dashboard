@@ -6959,7 +6959,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const debtYears = D2 ? D2.years : [];
     const debt = D2 ? `${note(P.debt_text?.note)}
       <figure class="prj-fig"><div class="chart-box short"><canvas id="prj-debt-c" role="img" aria-label="${esc(`${P.debt_text?.title || ''}: debt service by year, ${yl(debtYears[0].y)} to ${yl(debtYears[debtYears.length - 1].y)}. ${debtYears.map((y) => `${yl(y.y)}: ${money(y.v)}`).join('; ')}.`)}"></canvas></div></figure>
-      ${D2.principal ? `<p class="cap-fact">Principal outstanding at ${esc(longDate(D2.principal.as_of))}: ${prjSrc(P, money(D2.principal.v), D2.principal)}${D2.total ? `; debt service still to pay, ${yl(debtYears[0].y)}–${yl(debtYears[debtYears.length - 1].y)}: ${prjSrc(P, money(D2.total.v), D2.total)}` : ''}.</p>` : ''}
+      ${D2.principal ? `<p class="cap-fact">Principal outstanding at ${esc(longDate(D2.principal.as_of))}: ${prjSrc(P, money(D2.principal.v), D2.principal)}${D2.total ? `; debt service scheduled as of ${esc(longDate(D2.total.as_of))}, ${yl(debtYears[0].y)}–${yl(debtYears[debtYears.length - 1].y)}: ${prjSrc(P, money(D2.total.v), D2.total)}` : ''}.</p>` : ''}
       <details class="values"><summary>Show the ${debtYears.length} years</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(P.debt_text?.title || 'Debt service by year')}">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">Debt service</th></tr></thead>
         <tbody>${debtYears.map((y) => `<tr><th scope="row">${yl(y.y)}</th><td class="num">${prjSrc(P, money(y.v), y)}</td></tr>`).join('')}</tbody></table></div></details>
