@@ -3067,7 +3067,7 @@
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${homeStaffHTML() || rolesStaffHTML()}${incomeSourcesHTML()}
+      ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
       ${yearEndHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
@@ -3079,7 +3079,7 @@
       <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
-      ${homeStaffHTML() || rolesStaffHTML()}${incomeSourcesHTML()}
+      ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}${perResidentHTML()}</div>`;
   }
 
@@ -3607,6 +3607,16 @@
       ${table}
       ${off.size ? `<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the ${CFG.org_as_of} organizational chart.</p>` : ''}
       <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p>${rolesLinkHTML()}</section>`;
+  }
+  /* The Overview's one Staff slot. A government can hold more than one staff source, so the order is explicit rather
+     than an `||` chain of builders that each decide for themselves: its budgeted-positions staffing schedule (the City's
+     detail pages hook), then the staff counts module (the County's), then the roles page's small section (the School
+     District's). Exactly one renders; each builder checks its own manifest feature besides. */
+  function overviewStaffHTML() {
+    if (has('staffing')) return homeStaffHTML();
+    if (has('staff_counts')) return staffCountsHTML();
+    if (has('roles')) return rolesStaffHTML();
+    return '';
   }
 
 
@@ -5417,8 +5427,9 @@
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
+    if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
@@ -7188,6 +7199,187 @@ ${L.columns.map((keys) => `        <div class="about-col">
       },
     };
   }
+
+  /* ---------- Staff counts (the Overview's Staff section where a government prints staff as counts) ----------
+     staff_counts.json holds measures from different documents: full-time employees by function at fiscal year end (the
+     audit's statistical table), employees by department at December 31 and funded positions (the budget presentation).
+     They count different things over different periods, so each gets its own table and its own figures, and they are
+     never added together or drawn on one axis. The section takes no part in Budget year or Compare with: its years are
+     the documents' own. Every figure links to its page; a figure whose document the build could not resolve (doc < 0,
+     as in the test fixture) shows without a link. Text: content/*.md `staff_counts_*` blocks. */
+  const SC = new Map();                       // data_path -> staff_counts.json, or null when the build wrote none
+  async function loadStaffCounts() {
+    const p = CFG.data_path;
+    if (!SC.has(p)) SC.set(p, await fetch(`${p}staff_counts.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return SC.get(p);
+  }
+  const scText = (k, slots = {}) => SENT(k).replace(/^\s*<p>([\s\S]*?)<\/p>\s*$/, '$1').replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] != null ? slots[n] : ''));
+  const scPlain = (h) => String(h).replace(/<[^>]+>/g, '').trim();
+  // A figure's page in the document the measure came from. A page the build has no document for (doc < 0) leaves the
+  // figure as plain text, so a fixture or a build without the PDFs still renders.
+  const scDocOk = (d) => d != null && d >= 0 && typeof D.docs[d] === 'string';
+  const scLink = (text, d, p) => (scDocOk(d)
+    ? `<a class="src" href="${pdfHref(d, p)}" target="_blank" rel="noopener" title="View the page in its source document" aria-label="${esc(text)}: open the page in its source document">${text}</a>`
+    : String(text));
+  const scFig = (v, d, p) => (v == null ? '—' : scLink(fmtN(v), d, p));
+  const scUnit = (u) => scPlain(scText(`staff_counts_${u}`)) || u;
+  /* One count line: people (or positions) on the vertical axis, one point a year. Same axis rules as trendChart() — the
+     note under the chart when it does not start at zero — and no animation under reduced motion. A single series, so it
+     carries no legend of point kinds; the legend above it names the series. */
+  function staffCountsChart(cv, pts, axisEl, unit = 'people') {
+    const th = chartTheme();
+    const vals = pts.map((p) => p.v).filter((v) => v != null && v > 0);
+    let yMin = 0;
+    if (vals.length) { const lo = Math.min(...vals) * 0.7, pow = 10 ** Math.floor(Math.log10(lo)); yMin = lo < 10 ? 0 : Math.floor(lo / pow) * pow; }
+    if (axisEl) axisEl.textContent = yMin > 0 ? scText('staff_counts_axis', { n: fmtN(yMin), unit: scUnit(unit) }) : '';
+    return new Chart(cv, { type: 'line', data: { labels: pts.map((p) => yl(p.y)), datasets: [{
+      label: scPlain(scText('staff_counts_series')), data: pts.map((p) => p.v), borderColor: SEL, backgroundColor: SEL,
+      borderWidth: 2, tension: 0, spanGaps: true, pointRadius: 4, pointHoverRadius: 6, pointHitRadius: 12,
+      pointBorderColor: SEL, pointBackgroundColor: SEL }] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => `${fmtN(c.raw)} ${scUnit(unit)}` } } },
+        scales: { x: { offset: true, grid: { color: th.grid }, ticks: { color: INK } },
+          y: { beginAtZero: yMin === 0, min: yMin || undefined, grid: { color: th.grid }, ticks: { color: th.tick, precision: 0, callback: (n) => fmtN(n) },
+            title: { display: true, text: scPlain(scText(`staff_counts_${unit}_head`)), color: MUTED, font: { size: 12, weight: 600 } } } } } });
+  }
+  /* The chart and its "Show values" for one series: the year total on its own (`id` names the always-open chart) or one
+     function's ten years unfolded under its name. The same block a Staff history uses, one column of counts. */
+  function staffCountsSeriesHTML(name, pts, id = '', unit = 'people') {
+    const rows = pts.map((p) => `<tr><th scope="row">${yl(p.y)}</th><td class="num">${scFig(p.v, p.d, p.p)}</td></tr>`).join('');
+    const first = yl(pts[0].y), last = yl(pts[pts.length - 1].y);
+    return `<div class="li-hist-body" role="group" aria-label="${esc(name)}">
+      <ul class="trend-legend" aria-hidden="true"><li><i class="ln"></i>${scText('staff_counts_series')}</li></ul>
+      <div class="chart-box short"><canvas${id ? ` id="${id}"` : ''} role="img" aria-label="${esc(`${name}, ${first} to ${last}. One line: ${scPlain(scText('staff_counts_series'))}. The table below has the values.`)}"></canvas></div>
+      <p class="trend-axis"></p>
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table roles-sub" aria-label="${esc(`${name}, ${first} to ${last}`)}"><thead><tr><th scope="col">${esc(scPlain(scText('staff_counts_year')))}</th><th scope="col" class="num">${esc(scPlain(scText(`staff_counts_${unit}_head`)))}</th></tr></thead><tbody>${rows}</tbody></table></div></details></div>`;
+  }
+  /* The newest year's ledger by function: Function | People | Change from the year before | Share, with the report's
+     printed total as the foot row. Shaped like rolesStaffLedger() rather than staffLedger(): there is no comparison column
+     from Budget year, the share divides by the printed total, and each name is its own toggle (mountStaffCounts), opening
+     a li-hist row under it. */
+  function staffCountsLedger(o) {
+    const share = (n) => {
+      if (n == null || !(o.total.n > 0)) return '';
+      const p = (Math.max(0, n) / o.total.n) * 100;
+      return `<span class="share-bar" aria-hidden="true"><i style="width:${p.toFixed(1)}%"></i></span><span class="share-n">${p > 0 && p < 0.1 ? '<0.1' : p.toFixed(1)}%</span>`;
+    };
+    const body = o.rows.map((r) => `<tr><th scope="row"><button type="button" class="li-toggle staff-counts-toggle" data-sc="${r.id}" aria-expanded="false">${esc(r.label)}</button></th><td class="num">${r.cell}</td><td class="num">${r.change || '<span class="missing">—</span>'}</td><td class="num hide-sm share-cell">${share(r.n)}</td></tr>`).join('');
+    return `<div class="table-scroll"><table class="table ledger staff-counts-ledger" aria-label="${esc(o.aria)}">
+      <thead><tr><th scope="col">${esc(scPlain(scText('staff_counts_function')))}</th><th scope="col" class="num">${esc(scPlain(scText('staff_counts_people_head')))}</th><th scope="col" class="num">${esc(scPlain(scText('staff_counts_change')))}</th><th scope="col" class="num hide-sm">${esc(scPlain(scText('staff_counts_share')))}</th></tr></thead>
+      <tbody>${body}</tbody>
+      <tfoot><tr><th scope="row">${esc(o.total.label)}</th><td class="num">${o.total.cell}</td><td class="num">${o.total.change || '<span class="missing">—</span>'}</td><td class="num hide-sm share-cell">${o.total.n > 0 ? '100%' : ''}</td></tr></tfoot></table></div>`;
+  }
+  let staffCountsHist = new Map(), staffCountsPts = [], staffCountsOpen = null;
+  function closeStaffCountsChart() { if (staffCountsOpen) { staffCountsOpen.destroy(); staffCountsOpen = null; } }
+  function staffCountsHTML() {
+    if (!has('staff_counts')) return '';
+    const SD = SC.get(CFG.data_path);
+    if (!SD || !SD.measures) return '';
+    staffCountsHist = new Map(); staffCountsPts = [];
+    const M = SD.measures;
+    const yrs = (m) => (m && m.years ? m.years.slice().sort((a, b) => a.year - b.year) : []);
+    // 1. Full-time employees by function, the audit's statistical table: the total over every year it prints.
+    const ft = M.employees_full_time, ftY = yrs(ft);
+    let ftBlock = '';
+    if (ft && ftY.length) {
+      staffCountsPts = ftY.map((y) => ({ y: y.year, v: y.total, d: y.total_doc, p: y.total_page }));
+      ftBlock = `<h3 class="wc-h3">${scText('staff_counts_time')}</h3>
+        <div class="panel-note">${scText('staff_counts_time_note')}</div>
+        ${staffCountsSeriesHTML(scPlain(scText('staff_counts_series')), staffCountsPts, 'staff-counts-chart')}`;
+    }
+    // 2. The newest year's ledger by function, in the table's printed order, each function's ten years under its name.
+    const last = ftY[ftY.length - 1], prev = ftY.length > 1 ? ftY[ftY.length - 2] : null;
+    const cellOf = (y, g) => (y && y.values ? y.values[g] : null) || null;
+    let ledBlock = '';
+    if (last && ft.groups && ft.groups.length) {
+      const sum = ft.groups.reduce((t, g) => t + (cellOf(last, g)?.value || 0), 0);
+      const rows = ft.groups.map((g, i) => {
+        const id = `ft-${i}`, c = cellOf(last, g), pc = cellOf(prev, g);
+        const pts = ftY.map((y) => { const x = cellOf(y, g); return { y: y.year, v: x ? x.value : null, d: x ? x.doc : null, p: x ? x.page : null }; });
+        staffCountsHist.set(id, { pts, html: staffCountsSeriesHTML(g, pts) });
+        return { id, label: g, n: c ? c.value : null, cell: c ? scLink(fmtN(c.value), c.doc, c.page) : '—',
+          change: c && pc ? deltaHTML(c.value - pc.value, pc.value, fmtN) : '' };
+      });
+      const total = { label: scPlain(scText('staff_counts_all')), n: last.total, cell: scLink(fmtN(last.total), last.total_doc, last.total_page),
+        change: prev && last.total != null && prev.total != null ? deltaHTML(last.total - prev.total, prev.total, fmtN) : '' };
+      ledBlock = `<h3 class="wc-h3">${scText('staff_counts_ledger', { year: yl(last.year) })}</h3>
+        <div class="panel-note">${scText('staff_counts_ledger_note', { year: yl(last.year) })}</div>
+        <p class="hint li-hint">${scText('staff_counts_hint')}</p>
+        ${staffCountsLedger({ aria: scPlain(scText('staff_counts_ledger', { year: yl(last.year) })), rows, total })}
+        ${sum === last.total
+          ? `<p class="panel-note staff-counts-say">${scText('staff_counts_sum_match', { count: String(ft.groups.length), n: fmtN(sum) })}</p>`
+          : `<p class="hint" role="status">${scText('staff_counts_gap', { ours: fmtN(sum), printed: fmtN(last.total), gap: fmtN(Math.abs(sum - last.total)) })}</p>`}`;
+    }
+    // 3. Employees by department: the presentation's own three columns, one row per department, plus its printed Grand
+    // Total. The two employee counts and the funded positions are different measures, so no change column across them.
+    const emp = M.employees_all_funds, pos = M.positions_funded, empY = yrs(emp), posY = yrs(pos);
+    const empA = empY.length > 1 ? empY[empY.length - 2] : null, empB = empY.length ? empY[empY.length - 1] : null;
+    const posA = posY.find((y) => y.values && Object.keys(y.values).length) || null; // the year printed by department
+    let depBlock = '';
+    if (empA && empB && posA) {
+      const names = [...new Set([...Object.keys(posA.values), ...Object.keys(empB.values || {}), ...Object.keys(empA.values || {})])];
+      const rows = names.map((g) => ({ g, a: cellOf(empA, g), b: cellOf(empB, g), p: cellOf(posA, g) }))
+        .sort((x, y) => (y.p?.value || 0) - (x.p?.value || 0) || (y.b?.value || 0) - (x.b?.value || 0) || (y.a?.value || 0) - (x.a?.value || 0) || String(x.g).localeCompare(String(y.g)));
+      const ym = (iso) => { const [y, m] = String(iso).split('-'); return `${m}/${y}`; };
+      const cells = (c) => `<td class="num">${c ? scLink(fmtN(c.value), c.doc, c.page) : '<span class="missing">—</span>'}</td>`;
+      const head = `<tr><th scope="col">${esc(scPlain(scText('staff_counts_department')))}</th>
+        <th scope="col" class="num">${scText('staff_counts_dept_col', { date: ym(empA.as_of) })}</th>
+        <th scope="col" class="num">${scText('staff_counts_dept_col', { date: ym(empB.as_of) })}</th>
+        <th scope="col" class="num">${scText('staff_counts_dept_col_funded', { year: String(posA.year) })}</th></tr>`;
+      const foot = `<tr><th scope="row">${esc(scPlain(scText('staff_counts_dept_total')))}</th>
+        <td class="num">${scFig(empA.total, empA.total_doc, empA.total_page)}</td>
+        <td class="num">${scFig(empB.total, empB.total_doc, empB.total_page)}</td>
+        <td class="num">${scFig(posA.total, posA.total_doc, posA.total_page)}</td></tr>`;
+      depBlock = `<h3 class="wc-h3">${scText('staff_counts_dept')}</h3>
+        <div class="panel-note">${scText('staff_counts_dept_note', { year: String(posA.year) })}</div>
+        <div class="table-scroll"><table class="table staff-counts-dept" aria-label="${esc(scPlain(scText('staff_counts_dept')))}">
+          <thead>${head}</thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.g)}</th>${cells(r.a)}${cells(r.b)}${cells(r.p)}</tr>`).join('')}</tbody><tfoot>${foot}</tfoot></table></div>`;
+    }
+    // 4. Funded positions, the budget's own count for each year it prints. A year whose presentation states something
+    // about its positions carries that sentence in content under its year (`staff_counts_funded_<year>`), with the figure
+    // linked to that year's page.
+    let posBlock = '';
+    if (pos && posY.length) {
+      const rows = posY.map((y) => `<tr><td>${yl(y.year)}</td><td class="num">${scFig(y.total, y.total_doc, y.total_page)}</td></tr>`).join('');
+      const stated = posY.map((y) => {
+        // A year's presentation can say something about its positions: the sentence lives in content as
+        // `staff_counts_funded_<year>`, closed with `{{source}}`, a link to the page that prints it. No figure sits in code.
+        const say = scText(`staff_counts_funded_${y.year}`, { source: scLink(scPlain(scText('staff_counts_source_link')), y.total_doc, y.total_page) });
+        return say ? `<p class="panel-note staff-counts-say">${say}</p>` : '';
+      }).join('');
+      posBlock = `<h3 class="wc-h3">${scText('staff_counts_funded')}</h3>
+        <div class="panel-note">${scText('staff_counts_funded_note')}</div>
+        <div class="table-scroll"><table class="table roles-sub" aria-label="${esc(scPlain(scText('staff_counts_funded')))}">
+          <thead><tr><th scope="col">${esc(scPlain(scText('staff_counts_year')))}</th><th scope="col" class="num">${esc(scPlain(scText('staff_counts_positions_head')))}</th></tr></thead>
+          <tbody>${rows}</tbody></table></div>${stated}`;
+    }
+    // 5. The notes: three measures, never combined; the years this site covers; what the County does not print.
+    const first = years().length ? Math.min(...years()) : ftY.length ? ftY[0].year : null;
+    return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
+      <p class="panel-note">${scText('staff_counts_lede')}</p>
+      ${ftBlock}${ledBlock}${depBlock}${posBlock}
+      <div class="panel-note">${scText('staff_counts_notes', { first: first == null ? '' : yl(first), oldest: ftY.length ? yl(ftY[0].year) : '' })}</div>${rolesLinkHTML()}</section>`;
+  }
+  // After the Overview is drawn: the always-open chart, then each function's toggle, one history open in the section at a
+  // time (the same contract as mountStaff, kept apart from it so the two never remove each other's open row).
+  function mountStaffCounts() {
+    const sec = $('sec-staff');
+    if (!sec) return;
+    const cv = $('staff-counts-chart');
+    if (cv && window.Chart && staffCountsPts.length) charts.push(staffCountsChart(cv, staffCountsPts, cv.closest('.li-hist-body').querySelector('.trend-axis')));
+    sec.querySelectorAll('.staff-counts-toggle').forEach((b) => b.addEventListener('click', () => {
+      const wasOpen = b.getAttribute('aria-expanded') === 'true';
+      closeStaffCountsChart();
+      sec.querySelectorAll('tr.li-hist').forEach((r) => r.remove());
+      sec.querySelectorAll('.staff-counts-toggle').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+      if (wasOpen) return;
+      const h = staffCountsHist.get(b.dataset.sc);
+      if (!h || !h.pts.some((p) => p.v != null)) return;
+      const box = openInlineRow(b, `sc-row-${b.dataset.sc}`, h.html);
+      if (window.Chart) staffCountsOpen = staffCountsChart(box.querySelector('canvas'), h.pts, box.querySelector('.trend-axis'));
+    }));
+  }
+
 
   function calendarPage(route = { name: 'calendar' }) {
     const B = calB();

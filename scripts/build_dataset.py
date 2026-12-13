@@ -76,6 +76,7 @@ from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
 import build_roles
+import build_staff_counts
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -391,6 +392,9 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     if audited:
         budget["audited"] = audited
     out.mkdir(parents=True, exist_ok=True)
+    # Staff counts (scripts/build_staff_counts.py; mapping/staff_counts.csv): its own file, read only by the site's
+    # staff-counts section, and written before budget.json so each figure's document index points into its `docs`.
+    build_staff_counts.write(gov, out, docs)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "staffing.json", staffing(processed, designated, newest))

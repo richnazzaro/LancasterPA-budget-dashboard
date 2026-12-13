@@ -1,0 +1,217 @@
+measure,year,as_of,group,value,is_total,source_doc,source_page,unit
+employees_full_time,2016,2016-12-31,General government,233,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,Public safety,98,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,"Health, education, and welfare",357,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,Judicial,608,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,Corrections,334,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,Cultural and recreation,12,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,Community development,5,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2016,2016-12-31,All functions,1647,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,General government,232,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,Public safety,102,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,"Health, education, and welfare",369,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,Judicial,608,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,Corrections,334,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,Cultural and recreation,13,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,Community development,5,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2017,2017-12-31,All functions,1663,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,General government,240,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,Public safety,96,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,"Health, education, and welfare",376,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,Judicial,608,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,Corrections,334,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,Cultural and recreation,13,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2018,2018-12-31,All functions,1673,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,General government,194,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,Public safety,128,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,"Health, education, and welfare",367,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,Judicial,598,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,Corrections,316,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,Cultural and recreation,13,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2019,2019-12-31,All functions,1622,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,General government,235,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,Public safety,96,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,"Health, education, and welfare",352,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,Judicial,594,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,Corrections,302,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,Cultural and recreation,12,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2020,2020-12-31,All functions,1597,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,General government,229,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,Public safety,89,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,"Health, education, and welfare",333,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,Judicial,572,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,Corrections,253,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,Cultural and recreation,13,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,Community development,5,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2021,2021-12-31,All functions,1494,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,General government,229,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,Public safety,97,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,"Health, education, and welfare",352,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,Judicial,559,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,Corrections,310,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,Cultural and recreation,12,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2022,2022-12-31,All functions,1565,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,General government,269,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,Public safety,109,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,"Health, education, and welfare",417,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,Judicial,640,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,Corrections,312,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,Cultural and recreation,22,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2023,2023-12-31,All functions,1775,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,General government,270,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,Public safety,104,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,"Health, education, and welfare",450,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,Judicial,669,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,Corrections,323,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,Cultural and recreation,24,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2024,2024-12-31,All functions,1846,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,General government,227,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,Public safety,104,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,"Health, education, and welfare",387,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,Judicial,641,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,Corrections,313,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,Cultural and recreation,28,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,Community development,6,false,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_full_time,2025,2025-12-31,All functions,1706,true,governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf,142,people
+employees_all_funds,2022,2022-12-31,Commissioners Office,8,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Commissioners Office,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Commissioners Office,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Purchasing,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Purchasing,12,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Purchasing,12,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Human Resources,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Human Resources,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Human Resources,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Budget Services,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Budget Services,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Budget Services,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Property Assessment,20,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Property Assessment,22,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Property Assessment,22,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Veterans Affairs,4,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Veterans Affairs,4,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Veterans Affairs,4,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Legal Department,8,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Legal Department,8,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Legal Department,8,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Voter Registration,15,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Voter Registration,16,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Voter Registration,16,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Treasurers Office,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Treasurers Office,11,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Treasurers Office,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Controllers Office,22,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Controllers Office,23,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Controllers Office,24,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Recorder of Deeds,7,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Recorder of Deeds,6,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Recorder of Deeds,6,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Tax Collectors,12,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Tax Collectors,11,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Tax Collectors,11,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Public Defender,36,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Public Defender,36,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Public Defender,34,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Emergency Management,19,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Emergency Management,19,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Emergency Management,19,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Communications,90,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Communications,92,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Communications,95,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Planning,23,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Planning,27,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Planning,27,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Ag Preserve,6,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Ag Preserve,6,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Ag Preserve,6,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Information Technology,45,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Information Technology,45,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Information Technology,45,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,General Services,45,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,General Services,53,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,General Services,99,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Court Administration,18,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Court Administration,18,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Court Administration,19,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Law Library,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Law Library,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Law Library,3,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Judicial Operations,58,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Judicial Operations,58,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Judicial Operations,59,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Court Reporters,16,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Court Reporters,13,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Court Reporters,14,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Jury Services,1,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Jury Services,1,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Jury Services,1,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Domestic Relations,79,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Domestic Relations,77,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Domestic Relations,76,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,APPS - Supervision Services,110,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,APPS - Supervision Services,113,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,APPS - Supervision Services,113,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Juvenile Probation,47,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Juvenile Probation,46,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Juvenile Probation,45,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,APPS- Special Services,17,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,APPS- Special Services,25,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,APPS- Special Services,26,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Clerk of Courts Office,18,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Clerk of Courts Office,17,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Clerk of Courts Office,17,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,District Attorneys Office,80,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,District Attorneys Office,79,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,District Attorneys Office,82,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Register of Wills Office,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Register of Wills Office,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Register of Wills Office,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Prothonotary,23,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Prothonotary,21,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Prothonotary,21,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Magisterial District Courts,83,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Magisterial District Courts,89,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Magisterial District Courts,93,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Sheriffs Office,58,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Sheriffs Office,60,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Sheriffs Office,60,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Coroners Office,11,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Coroners Office,13,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Coroners Office,15,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Prison,251,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Prison,239,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Prison,247,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Youth Intervention Center,70,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Youth Intervention Center,76,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Youth Intervention Center,78,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Children & Youth,133,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Children & Youth,138,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Children & Youth,138,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Office of Aging,83,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Office of Aging,81,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Office of Aging,78,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Drug & Alcohol,10,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Drug & Alcohol,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Drug & Alcohol,9,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Behavioral Health,102,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Behavioral Health,109,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Behavioral Health,108,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Developmental Services,41,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Developmental Services,48,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Developmental Services,49,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,Early Intervention,35,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,Early Intervention,35,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,Early Intervention,35,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+positions_funded,2024,2024-12-31,Funded Vacancy Pool- 2024,25,false,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+employees_all_funds,2022,2022-12-31,All departments,1749,true,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+employees_all_funds,2023,2023-12-31,All departments,1790,true,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,people
+positions_funded,2024,2024-12-31,All departments,1880,true,governments/lancaster-county/sources/County-2024-Budget-Presentation.pdf,21,positions
+positions_funded,2025,2025-12-31,All departments,1910,true,governments/lancaster-county/sources/County-2025-Budget-Presentation.pdf,4,positions
+positions_funded,2026,2026-12-31,All departments,1929,true,governments/lancaster-county/sources/County-2026-Budget-Presentation.pdf,4,positions
+positions_funded,2027,2027-12-31,All departments,1922,true,governments/lancaster-county/sources/County-2027-Budget-Presentation.pdf,5,positions
