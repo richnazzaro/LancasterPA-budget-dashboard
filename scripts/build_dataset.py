@@ -77,6 +77,8 @@ from changes import build_changes, build_positions, change_notes
 import build_capital
 import build_debt
 import build_projects
+import build_roles
+import build_staff_counts
 from org_structure import build_org
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -392,12 +394,18 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     if audited:
         budget["audited"] = audited
     out.mkdir(parents=True, exist_ok=True)
+    # Staff counts (scripts/build_staff_counts.py; mapping/staff_counts.csv): its own file, read only by the site's
+    # staff-counts section, and written before budget.json so each figure's document index points into its `docs`.
+    build_staff_counts.write(gov, out, docs)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "staffing.json", staffing(processed, designated, newest))
     # The capital plan (scripts/build_capital.py): its own file, read only by the capital page. A government with no
     # capital book writes nothing here and its pages stay as they were.
     build_capital.write(processed, gov, out)
+    # Staff roles (scripts/build_roles.py; mapping/state_staff.yaml): its own file, read only by the roles page. A
+    # government with no role tables writes nothing here and its pages stay as they were.
+    build_roles.write(processed, gov, out)
     # "What changed" for the newest year (scripts/changes.py): comparisons, fund shifts, positions, policy notes.
     changes = build_changes(budget, processed, designated, newest, aliases, gov)
     write_json(out / "changes.json", changes)

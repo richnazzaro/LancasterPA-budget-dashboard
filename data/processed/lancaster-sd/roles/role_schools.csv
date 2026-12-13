@@ -1,0 +1,811 @@
+school_year,school,role,people,salary_total
+2021-22,Burrowes El Sch,Elementary Special Ed. Teacher,1,55212
+2021-22,Burrowes El Sch,Elementary Teacher,22,1631375
+2021-22,Burrowes El Sch,Guidance,1,87007
+2021-22,Burrowes El Sch,Other,1,80619
+2021-22,Burrowes El Sch,School Administrator,1,103288
+2021-22,Burrowes El Sch,Specialist,1,66601
+2021-22,Burrowes El Sch,Ungraded Special Ed. Teacher,1,56828
+2021-22,Carter and MacRae El Sch,Elementary Special Ed. Teacher,4,288352
+2021-22,Carter and MacRae El Sch,Elementary Teacher,28,1975013
+2021-22,Carter and MacRae El Sch,Guidance,1,71276
+2021-22,Carter and MacRae El Sch,School Administrator,1,109530
+2021-22,Carter and MacRae El Sch,Secondary Teacher,2,126919
+2021-22,Carter and MacRae El Sch,Specialist,1,68937
+2021-22,Carter and MacRae El Sch,Ungraded Special Ed. Teacher,5,351852
+2021-22,Fulton El Sch,Elementary Special Ed. Teacher,1,56517
+2021-22,Fulton El Sch,Elementary Teacher,28,2008744
+2021-22,Fulton El Sch,Guidance,1,60011
+2021-22,Fulton El Sch,Health / Welfare,1,83526
+2021-22,Fulton El Sch,School Administrator,1,111870
+2021-22,Fulton El Sch,Secondary Teacher,1,83526
+2021-22,Fulton El Sch,Specialist,2,169962
+2021-22,Fulton El Sch,Ungraded Special Ed. Teacher,2,122174
+2021-22,Hamilton El Sch,Elementary Teacher,25,1748361
+2021-22,Hamilton El Sch,Guidance,1,73616
+2021-22,Hamilton El Sch,Health / Welfare,1,52705
+2021-22,Hamilton El Sch,School Administrator,2,186650
+2021-22,Hamilton El Sch,Specialist,2,159470
+2021-22,Hamilton El Sch,Ungraded Special Ed. Teacher,4,325906
+2021-22,Jackson MS,Elementary Teacher,6,420507
+2021-22,Jackson MS,Guidance,3,249963
+2021-22,Jackson MS,Other,2,144882
+2021-22,Jackson MS,School Administrator,3,298802
+2021-22,Jackson MS,Secondary Special Ed. Teacher,3,244692
+2021-22,Jackson MS,Secondary Teacher,29,1997219
+2021-22,Jackson MS,Specialist,6,429366
+2021-22,Jackson MS,Ungraded Special Ed. Teacher,14,958887
+2021-22,King El Sch,Elementary Special Ed. Teacher,1,68937
+2021-22,King El Sch,Elementary Teacher,35,2444972
+2021-22,King El Sch,Guidance,2,155940
+2021-22,King El Sch,Health / Welfare,1,55934
+2021-22,King El Sch,School Administrator,2,210282
+2021-22,King El Sch,Specialist,1,83526
+2021-22,King El Sch,Ungraded Special Ed. Teacher,4,260538
+2021-22,Lafayette El Sch,Elementary Special Ed. Teacher,5,383283
+2021-22,Lafayette El Sch,Elementary Teacher,30,2119788
+2021-22,Lafayette El Sch,Health / Welfare,1,54130
+2021-22,Lafayette El Sch,School Administrator,2,185941
+2021-22,Lafayette El Sch,Specialist,1,80619
+2021-22,Lafayette El Sch,Ungraded Special Ed. Teacher,2,133656
+2021-22,Lancaster SD,Chief School Administrator,1,216640
+2021-22,Lancaster SD,Elementary Teacher,6,407881
+2021-22,Lancaster SD,Guidance,1,77722
+2021-22,Lancaster SD,Health / Welfare,11,844060
+2021-22,Lancaster SD,LEA Administrator,1,165397
+2021-22,Lancaster SD,Operations,4,521540
+2021-22,Lancaster SD,Other,26,2509163
+2021-22,Lancaster SD,School Administrator,2,233102
+2021-22,Lancaster SD,Secondary Special Ed. Teacher,1,80619
+2021-22,Lancaster SD,Secondary Teacher,7,487870
+2021-22,Lancaster SD,Specialist,3,228804
+2021-22,Lancaster SD,Supervisor / Coordinator,6,516461
+2021-22,Lancaster SD,Ungraded Special Ed. Teacher,5,355741
+2021-22,Lincoln MS,Elementary Teacher,6,441042
+2021-22,Lincoln MS,Guidance,2,169348
+2021-22,Lincoln MS,Health / Welfare,1,80619
+2021-22,Lincoln MS,Other,2,147786
+2021-22,Lincoln MS,School Administrator,3,305355
+2021-22,Lincoln MS,Secondary Teacher,31,2381943
+2021-22,Lincoln MS,Specialist,2,164157
+2021-22,Lincoln MS,Ungraded Special Ed. Teacher,8,620694
+2021-22,Martin School,Elementary Special Ed. Teacher,2,115170
+2021-22,Martin School,Elementary Teacher,42,2882150
+2021-22,Martin School,Guidance,2,144416
+2021-22,Martin School,Health / Welfare,1,65464
+2021-22,Martin School,Other,2,168881
+2021-22,Martin School,School Administrator,2,201411
+2021-22,Martin School,Secondary Teacher,4,287559
+2021-22,Martin School,Ungraded Special Ed. Teacher,8,569202
+2021-22,McCaskey Campus,Elementary Special Ed. Teacher,3,196756
+2021-22,McCaskey Campus,Elementary Teacher,3,210048
+2021-22,McCaskey Campus,Guidance,9,713165
+2021-22,McCaskey Campus,Health / Welfare,7,480262
+2021-22,McCaskey Campus,Other,4,346312
+2021-22,McCaskey Campus,School Administrator,7,683398
+2021-22,McCaskey Campus,Secondary Special Ed. Teacher,7,514768
+2021-22,McCaskey Campus,Secondary Teacher,133,10043044
+2021-22,McCaskey Campus,Specialist,12,921483
+2021-22,McCaskey Campus,Ungraded Special Ed. Teacher,28,2094679
+2021-22,McCaskey Campus,Ungraded Teacher,1,89343
+2021-22,Price El Sch,Elementary Special Ed. Teacher,1,80619
+2021-22,Price El Sch,Elementary Teacher,29,1970313
+2021-22,Price El Sch,Guidance,1,80619
+2021-22,Price El Sch,Other,2,162390
+2021-22,Price El Sch,School Administrator,2,196063
+2021-22,Price El Sch,Secondary Teacher,1,54491
+2021-22,Price El Sch,Specialist,2,155958
+2021-22,Price El Sch,Ungraded Special Ed. Teacher,5,376791
+2021-22,Reynolds MS,Elementary Special Ed. Teacher,1,77722
+2021-22,Reynolds MS,Elementary Teacher,5,397223
+2021-22,Reynolds MS,Guidance,2,164145
+2021-22,Reynolds MS,Health / Welfare,2,144879
+2021-22,Reynolds MS,Other,1,75326
+2021-22,Reynolds MS,School Administrator,3,291554
+2021-22,Reynolds MS,Secondary Special Ed. Teacher,2,124149
+2021-22,Reynolds MS,Secondary Teacher,37,2664070
+2021-22,Reynolds MS,Specialist,4,305498
+2021-22,Reynolds MS,Ungraded Special Ed. Teacher,5,369846
+2021-22,Reynolds MS,Ungraded Teacher,1,84682
+2021-22,Ross El Sch,Elementary Special Ed. Teacher,1,73766
+2021-22,Ross El Sch,Elementary Teacher,19,1383052
+2021-22,Ross El Sch,Guidance,2,149557
+2021-22,Ross El Sch,Other,1,86435
+2021-22,Ross El Sch,School Administrator,1,129518
+2021-22,Smith-Wade-El El Sch,Elementary Special Ed. Teacher,1,71276
+2021-22,Smith-Wade-El El Sch,Elementary Teacher,21,1556900
+2021-22,Smith-Wade-El El Sch,Guidance,1,80619
+2021-22,Smith-Wade-El El Sch,Other,2,169962
+2021-22,Smith-Wade-El El Sch,School Administrator,1,105100
+2021-22,Smith-Wade-El El Sch,Specialist,2,151907
+2021-22,Smith-Wade-El El Sch,Ungraded Special Ed. Teacher,3,196539
+2021-22,Washington El Sch,Elementary Special Ed. Teacher,2,132213
+2021-22,Washington El Sch,Elementary Teacher,34,2386789
+2021-22,Washington El Sch,Health / Welfare,1,89343
+2021-22,Washington El Sch,Other,2,146656
+2021-22,Washington El Sch,School Administrator,2,194290
+2021-22,Washington El Sch,Specialist,3,213207
+2021-22,Washington El Sch,Ungraded Special Ed. Teacher,3,209153
+2021-22,Wharton El Sch,Elementary Teacher,23,1573526
+2021-22,Wharton El Sch,Guidance,1,86435
+2021-22,Wharton El Sch,Health / Welfare,3,188131
+2021-22,Wharton El Sch,Other,1,73616
+2021-22,Wharton El Sch,School Administrator,1,113420
+2021-22,Wharton El Sch,Secondary Teacher,1,48371
+2021-22,Wharton El Sch,Ungraded Special Ed. Teacher,3,224879
+2021-22,Wheatland MS,Elementary Special Ed. Teacher,1,73055
+2021-22,Wheatland MS,Elementary Teacher,4,314915
+2021-22,Wheatland MS,Guidance,2,140016
+2021-22,Wheatland MS,Other,2,175778
+2021-22,Wheatland MS,School Administrator,2,201402
+2021-22,Wheatland MS,Secondary Special Ed. Teacher,1,80619
+2021-22,Wheatland MS,Secondary Teacher,32,2405017
+2021-22,Wheatland MS,Specialist,2,158900
+2021-22,Wheatland MS,Ungraded Special Ed. Teacher,6,444001
+2021-22,Wickersham El Sch,Elementary Special Ed. Teacher,2,130407
+2021-22,Wickersham El Sch,Elementary Teacher,25,1761743
+2021-22,Wickersham El Sch,Guidance,1,75955
+2021-22,Wickersham El Sch,Health / Welfare,1,54491
+2021-22,Wickersham El Sch,Specialist,2,136884
+2021-22,Wickersham El Sch,Ungraded Special Ed. Teacher,2,148371
+2022-23,Burrowes El Sch,Elementary Special Ed. Teacher,1,62922
+2022-23,Burrowes El Sch,Elementary Teacher,23,1753963
+2022-23,Burrowes El Sch,Guidance,1,90343
+2022-23,Burrowes El Sch,Health / Welfare,1,81619
+2022-23,Burrowes El Sch,Other,1,81619
+2022-23,Burrowes El Sch,School Administrator,1,105767
+2022-23,Burrowes El Sch,Specialist,2,160961
+2022-23,Burrowes El Sch,Ungraded Special Ed. Teacher,2,130188
+2022-23,Carter and MacRae El Sch,Elementary Special Ed. Teacher,4,292750
+2022-23,Carter and MacRae El Sch,Elementary Teacher,29,2077640
+2022-23,Carter and MacRae El Sch,Guidance,1,61619
+2022-23,Carter and MacRae El Sch,Other,1,68419
+2022-23,Carter and MacRae El Sch,School Administrator,1,112159
+2022-23,Carter and MacRae El Sch,Secondary Teacher,2,135038
+2022-23,Carter and MacRae El Sch,Specialist,1,72819
+2022-23,Carter and MacRae El Sch,Ungraded Special Ed. Teacher,6,413985
+2022-23,Fulton El Sch,Elementary Teacher,26,1941890
+2022-23,Fulton El Sch,Guidance,1,62619
+2022-23,Fulton El Sch,Health / Welfare,1,93251
+2022-23,Fulton El Sch,Other,1,68419
+2022-23,Fulton El Sch,School Administrator,1,114555
+2022-23,Fulton El Sch,Secondary Teacher,1,84526
+2022-23,Fulton El Sch,Specialist,2,171962
+2022-23,Fulton El Sch,Ungraded Special Ed. Teacher,2,131885
+2022-23,Hamilton El Sch,Elementary Teacher,24,1783541
+2022-23,Hamilton El Sch,Guidance,1,77219
+2022-23,Hamilton El Sch,Health / Welfare,1,80126
+2022-23,Hamilton El Sch,Other,1,61619
+2022-23,Hamilton El Sch,School Administrator,2,191129
+2022-23,Hamilton El Sch,Specialist,2,166145
+2022-23,Hamilton El Sch,Ungraded Special Ed. Teacher,4,335124
+2022-23,Jackson MS,Elementary Teacher,6,429514
+2022-23,Jackson MS,Guidance,4,329231
+2022-23,Jackson MS,Other,2,143238
+2022-23,Jackson MS,School Administrator,3,300683
+2022-23,Jackson MS,Secondary Special Ed. Teacher,3,255629
+2022-23,Jackson MS,Secondary Teacher,29,2050616
+2022-23,Jackson MS,Specialist,5,388850
+2022-23,Jackson MS,Ungraded Special Ed. Teacher,13,934686
+2022-23,King El Sch,Elementary Special Ed. Teacher,1,72819
+2022-23,King El Sch,Elementary Teacher,32,2283415
+2022-23,King El Sch,Guidance,2,148554
+2022-23,King El Sch,Health / Welfare,1,63812
+2022-23,King El Sch,Other,1,64419
+2022-23,King El Sch,School Administrator,2,180500
+2022-23,King El Sch,Specialist,1,87435
+2022-23,King El Sch,Ungraded Special Ed. Teacher,4,285570
+2022-23,Lafayette El Sch,Elementary Special Ed. Teacher,6,442264
+2022-23,Lafayette El Sch,Elementary Teacher,30,2187358
+2022-23,Lafayette El Sch,Health / Welfare,1,57866
+2022-23,Lafayette El Sch,Other,2,150470
+2022-23,Lafayette El Sch,School Administrator,1,104807
+2022-23,Lafayette El Sch,Specialist,1,81619
+2022-23,Lafayette El Sch,Ungraded Special Ed. Teacher,2,147141
+2022-23,Lancaster SD,Chief School Administrator,1,197518
+2022-23,Lancaster SD,Elementary Teacher,8,602231
+2022-23,Lancaster SD,Health / Welfare,8,620834
+2022-23,Lancaster SD,Operations,4,534058
+2022-23,Lancaster SD,Other,27,2476556
+2022-23,Lancaster SD,School Administrator,1,145329
+2022-23,Lancaster SD,Secondary Special Ed. Teacher,1,81619
+2022-23,Lancaster SD,Secondary Teacher,6,436044
+2022-23,Lancaster SD,Specialist,2,150038
+2022-23,Lancaster SD,Supervisor / Coordinator,4,362775
+2022-23,Lancaster SD,Ungraded Special Ed. Teacher,7,478155
+2022-23,Lincoln MS,Elementary Teacher,7,529618
+2022-23,Lincoln MS,Guidance,2,174086
+2022-23,Lincoln MS,Other,2,155145
+2022-23,Lincoln MS,School Administrator,3,312683
+2022-23,Lincoln MS,Secondary Teacher,33,2553878
+2022-23,Lincoln MS,Specialist,3,210320
+2022-23,Lincoln MS,Ungraded Special Ed. Teacher,7,557991
+2022-23,Martin School,Elementary Special Ed. Teacher,2,121485
+2022-23,Martin School,Elementary Teacher,42,2957391
+2022-23,Martin School,Guidance,2,151854
+2022-23,Martin School,Health / Welfare,1,69812
+2022-23,Martin School,Other,3,217364
+2022-23,Martin School,School Administrator,2,206244
+2022-23,Martin School,Secondary Teacher,3,200823
+2022-23,Martin School,Ungraded Special Ed. Teacher,9,651005
+2022-23,McCaskey Campus,Elementary Special Ed. Teacher,3,208443
+2022-23,McCaskey Campus,Elementary Teacher,3,219164
+2022-23,McCaskey Campus,Guidance,10,813807
+2022-23,McCaskey Campus,Health / Welfare,7,492983
+2022-23,McCaskey Campus,Other,7,575229
+2022-23,McCaskey Campus,School Administrator,6,616545
+2022-23,McCaskey Campus,Secondary Special Ed. Teacher,6,434107
+2022-23,McCaskey Campus,Secondary Teacher,130,10142005
+2022-23,McCaskey Campus,Specialist,11,894946
+2022-23,McCaskey Campus,Ungraded Special Ed. Teacher,24,1869394
+2022-23,McCaskey Campus,Ungraded Teacher,1,90343
+2022-23,Price El Sch,Elementary Special Ed. Teacher,1,81619
+2022-23,Price El Sch,Elementary Teacher,28,2000234
+2022-23,Price El Sch,Guidance,1,81619
+2022-23,Price El Sch,Health / Welfare,1,81619
+2022-23,Price El Sch,Other,2,143945
+2022-23,Price El Sch,School Administrator,2,200768
+2022-23,Price El Sch,Secondary Teacher,1,54491
+2022-23,Price El Sch,Specialist,2,163161
+2022-23,Price El Sch,Ungraded Special Ed. Teacher,3,231935
+2022-23,Reynolds MS,Elementary Special Ed. Teacher,1,78722
+2022-23,Reynolds MS,Elementary Teacher,6,475144
+2022-23,Reynolds MS,Guidance,1,84526
+2022-23,Reynolds MS,Health / Welfare,1,68419
+2022-23,Reynolds MS,Other,2,135741
+2022-23,Reynolds MS,School Administrator,3,300590
+2022-23,Reynolds MS,Secondary Special Ed. Teacher,2,133085
+2022-23,Reynolds MS,Secondary Teacher,34,2605961
+2022-23,Reynolds MS,Specialist,1,90343
+2022-23,Reynolds MS,Ungraded Special Ed. Teacher,5,382558
+2022-23,Reynolds MS,Ungraded Teacher,1,88143
+2022-23,Ross El Sch,Elementary Special Ed. Teacher,2,131332
+2022-23,Ross El Sch,Elementary Teacher,17,1274453
+2022-23,Ross El Sch,Guidance,1,72959
+2022-23,Ross El Sch,Other,2,159469
+2022-23,Ross El Sch,School Administrator,1,153400
+2022-23,Smith-Wade-El El Sch,Elementary Special Ed. Teacher,2,136138
+2022-23,Smith-Wade-El El Sch,Elementary Teacher,23,1700231
+2022-23,Smith-Wade-El El Sch,Guidance,1,81619
+2022-23,Smith-Wade-El El Sch,Health / Welfare,1,73812
+2022-23,Smith-Wade-El El Sch,Other,1,57066
+2022-23,Smith-Wade-El El Sch,Specialist,2,159557
+2022-23,Smith-Wade-El El Sch,Ungraded Special Ed. Teacher,3,208019
+2022-23,Washington El Sch,Elementary Special Ed. Teacher,3,225306
+2022-23,Washington El Sch,Elementary Teacher,33,2414598
+2022-23,Washington El Sch,Guidance,1,81619
+2022-23,Washington El Sch,Health / Welfare,1,90343
+2022-23,Washington El Sch,Other,2,154341
+2022-23,Washington El Sch,School Administrator,1,88989
+2022-23,Washington El Sch,Specialist,3,227888
+2022-23,Washington El Sch,Ungraded Special Ed. Teacher,2,150038
+2022-23,Wharton El Sch,Elementary Teacher,21,1530916
+2022-23,Wharton El Sch,Guidance,1,87435
+2022-23,Wharton El Sch,Health / Welfare,2,121585
+2022-23,Wharton El Sch,Other,2,145638
+2022-23,Wharton El Sch,School Administrator,1,116142
+2022-23,Wharton El Sch,Secondary Teacher,1,48971
+2022-23,Wharton El Sch,Ungraded Special Ed. Teacher,3,233781
+2022-23,Wheatland MS,Elementary Special Ed. Teacher,1,53732
+2022-23,Wheatland MS,Elementary Teacher,6,448282
+2022-23,Wheatland MS,Guidance,2,126049
+2022-23,Wheatland MS,Health / Welfare,1,72035
+2022-23,Wheatland MS,Other,2,151962
+2022-23,Wheatland MS,School Administrator,2,206235
+2022-23,Wheatland MS,Secondary Special Ed. Teacher,1,81619
+2022-23,Wheatland MS,Secondary Teacher,30,2248869
+2022-23,Wheatland MS,Specialist,2,163238
+2022-23,Wheatland MS,Ungraded Special Ed. Teacher,7,554974
+2022-23,Wickersham El Sch,Elementary Special Ed. Teacher,2,137554
+2022-23,Wickersham El Sch,Elementary Teacher,24,1793969
+2022-23,Wickersham El Sch,Guidance,1,79419
+2022-23,Wickersham El Sch,Health / Welfare,1,39522
+2022-23,Wickersham El Sch,Other,1,68419
+2022-23,Wickersham El Sch,School Administrator,1,97900
+2022-23,Wickersham El Sch,Secondary Teacher,1,78722
+2022-23,Wickersham El Sch,Specialist,2,146065
+2022-23,Wickersham El Sch,Ungraded Special Ed. Teacher,2,155852
+2023-24,Burrowes El Sch,Elementary Special Ed. Teacher,1,65512
+2023-24,Burrowes El Sch,Elementary Teacher,21,1643138
+2023-24,Burrowes El Sch,Guidance,1,91743
+2023-24,Burrowes El Sch,Health / Welfare,1,83019
+2023-24,Burrowes El Sch,Other,3,231057
+2023-24,Burrowes El Sch,School Administrator,1,114140
+2023-24,Burrowes El Sch,Specialist,2,171854
+2023-24,Burrowes El Sch,Ungraded Special Ed. Teacher,2,137988
+2023-24,Carter and MacRae El Sch,Elementary Special Ed. Teacher,4,303950
+2023-24,Carter and MacRae El Sch,Elementary Teacher,30,2225447
+2023-24,Carter and MacRae El Sch,Guidance,1,64919
+2023-24,Carter and MacRae El Sch,Other,1,73019
+2023-24,Carter and MacRae El Sch,School Administrator,1,123325
+2023-24,Carter and MacRae El Sch,Secondary Teacher,2,144038
+2023-24,Carter and MacRae El Sch,Specialist,1,77019
+2023-24,Carter and MacRae El Sch,Ungraded Special Ed. Teacher,5,349589
+2023-24,Fulton El Sch,Elementary Teacher,23,1763816
+2023-24,Fulton El Sch,Guidance,1,67219
+2023-24,Fulton El Sch,Health / Welfare,2,155872
+2023-24,Fulton El Sch,Other,4,294939
+2023-24,Fulton El Sch,School Administrator,1,134259
+2023-24,Fulton El Sch,Secondary Teacher,1,85926
+2023-24,Fulton El Sch,Specialist,2,174762
+2023-24,Fulton El Sch,Ungraded Special Ed. Teacher,2,136685
+2023-24,Hamilton El Sch,Elementary Teacher,25,1886103
+2023-24,Hamilton El Sch,Guidance,1,81019
+2023-24,Hamilton El Sch,Other,2,132385
+2023-24,Hamilton El Sch,School Administrator,1,123181
+2023-24,Hamilton El Sch,Specialist,2,168945
+2023-24,Hamilton El Sch,Ungraded Special Ed. Teacher,4,343524
+2023-24,Jackson MS,Elementary Teacher,7,520437
+2023-24,Jackson MS,Guidance,4,340431
+2023-24,Jackson MS,Other,4,328516
+2023-24,Jackson MS,School Administrator,4,389002
+2023-24,Jackson MS,Secondary Special Ed. Teacher,4,328895
+2023-24,Jackson MS,Secondary Teacher,30,2224858
+2023-24,Jackson MS,Specialist,5,410357
+2023-24,Jackson MS,Ungraded Special Ed. Teacher,11,810424
+2023-24,King El Sch,Elementary Special Ed. Teacher,2,144206
+2023-24,King El Sch,Elementary Teacher,32,2300468
+2023-24,King El Sch,Guidance,2,129038
+2023-24,King El Sch,Health / Welfare,4,292124
+2023-24,King El Sch,Other,1,80122
+2023-24,King El Sch,School Administrator,1,102378
+2023-24,King El Sch,Secondary Teacher,1,75019
+2023-24,King El Sch,Specialist,1,88835
+2023-24,King El Sch,Ungraded Special Ed. Teacher,3,214244
+2023-24,Lafayette El Sch,Elementary Special Ed. Teacher,5,394198
+2023-24,Lafayette El Sch,Elementary Teacher,31,2345808
+2023-24,Lafayette El Sch,Health / Welfare,1,66766
+2023-24,Lafayette El Sch,Other,2,145041
+2023-24,Lafayette El Sch,School Administrator,2,190477
+2023-24,Lafayette El Sch,Specialist,1,83019
+2023-24,Lafayette El Sch,Ungraded Special Ed. Teacher,2,153141
+2023-24,Lancaster SD,Chief School Administrator,1,230000
+2023-24,Lancaster SD,Elementary Teacher,4,309500
+2023-24,Lancaster SD,Guidance,1,48000
+2023-24,Lancaster SD,Health / Welfare,11,762200
+2023-24,Lancaster SD,LEA Administrator,1,215000
+2023-24,Lancaster SD,LEA Administrators,1,82576
+2023-24,Lancaster SD,Operations,6,804128
+2023-24,Lancaster SD,Other,26,2616903
+2023-24,Lancaster SD,School Administrator,3,347308
+2023-24,Lancaster SD,Secondary Special Ed. Teacher,3,199938
+2023-24,Lancaster SD,Secondary Teacher,11,699990
+2023-24,Lancaster SD,Specialist,2,174762
+2023-24,Lancaster SD,Supervisor / Coordinator,8,756923
+2023-24,Lancaster SD,Ungraded Special Ed. Teacher,8,488571
+2023-24,Lincoln MS,Elementary Teacher,7,541738
+2023-24,Lincoln MS,Guidance,2,179486
+2023-24,Lincoln MS,Other,3,243964
+2023-24,Lincoln MS,School Administrator,3,353356
+2023-24,Lincoln MS,Secondary Teacher,33,2657150
+2023-24,Lincoln MS,Specialist,3,219020
+2023-24,Lincoln MS,Ungraded Special Ed. Teacher,8,645520
+2023-24,Martin School,Elementary Special Ed. Teacher,2,119285
+2023-24,Martin School,Elementary Teacher,43,3108299
+2023-24,Martin School,Guidance,2,160762
+2023-24,Martin School,Health / Welfare,2,168263
+2023-24,Martin School,Other,4,332674
+2023-24,Martin School,School Administrator,1,100977
+2023-24,Martin School,Secondary Teacher,2,151757
+2023-24,Martin School,Ungraded Special Ed. Teacher,8,592135
+2023-24,McCaskey Campus,Elementary Special Ed. Teacher,2,148531
+2023-24,McCaskey Campus,Elementary Teacher,4,321708
+2023-24,McCaskey Campus,Guidance,11,904726
+2023-24,McCaskey Campus,Health / Welfare,9,672028
+2023-24,McCaskey Campus,Other,8,667855
+2023-24,McCaskey Campus,School Administrator,6,619880
+2023-24,McCaskey Campus,Secondary Special Ed. Teacher,8,581730
+2023-24,McCaskey Campus,Secondary Teacher,130,10382330
+2023-24,McCaskey Campus,Specialist,10,840820
+2023-24,McCaskey Campus,Ungraded Special Ed. Teacher,23,1830047
+2023-24,McCaskey Campus,Ungraded Teacher,1,91743
+2023-24,Phoenix Academy,Elementary Special Ed. Teacher,1,90000
+2023-24,Phoenix Academy,Health / Welfare,1,50000
+2023-24,Phoenix Academy,School Administrator,3,275000
+2023-24,Phoenix Academy,Secondary Special Ed. Teacher,1,55000
+2023-24,Phoenix Academy,Secondary Teacher,16,831147
+2023-24,Phoenix Academy,Ungraded Special Ed. Teacher,3,126072
+2023-24,Price El Sch,Elementary Special Ed. Teacher,2,143085
+2023-24,Price El Sch,Elementary Teacher,30,2268299
+2023-24,Price El Sch,Guidance,1,83019
+2023-24,Price El Sch,Health / Welfare,1,83019
+2023-24,Price El Sch,Other,2,150845
+2023-24,Price El Sch,School Administrator,2,214250
+2023-24,Price El Sch,Specialist,2,170761
+2023-24,Price El Sch,Ungraded Special Ed. Teacher,3,215521
+2023-24,Reynolds MS,Elementary Special Ed. Teacher,1,60066
+2023-24,Reynolds MS,Elementary Teacher,7,551410
+2023-24,Reynolds MS,Guidance,1,85926
+2023-24,Reynolds MS,Health / Welfare,2,141145
+2023-24,Reynolds MS,Other,3,234845
+2023-24,Reynolds MS,School Administrator,3,328224
+2023-24,Reynolds MS,Secondary Special Ed. Teacher,1,64266
+2023-24,Reynolds MS,Secondary Teacher,35,2764867
+2023-24,Reynolds MS,Specialist,1,81926
+2023-24,Reynolds MS,Ungraded Special Ed. Teacher,5,395158
+2023-24,Reynolds MS,Ungraded Teacher,1,91743
+2023-24,Ross El Sch,Elementary Special Ed. Teacher,2,135632
+2023-24,Ross El Sch,Elementary Teacher,18,1363222
+2023-24,Ross El Sch,Guidance,1,85926
+2023-24,Ross El Sch,Other,3,238591
+2023-24,Smith-Wade-El El Sch,Elementary Special Ed. Teacher,3,205458
+2023-24,Smith-Wade-El El Sch,Elementary Teacher,25,1852936
+2023-24,Smith-Wade-El El Sch,Health / Welfare,3,221204
+2023-24,Smith-Wade-El El Sch,Other,3,202004
+2023-24,Smith-Wade-El El Sch,Specialist,2,164957
+2023-24,Smith-Wade-El El Sch,Ungraded Special Ed. Teacher,1,62466
+2023-24,Washington El Sch,Elementary Special Ed. Teacher,3,259724
+2023-24,Washington El Sch,Elementary Teacher,33,2536516
+2023-24,Washington El Sch,Guidance,1,83019
+2023-24,Washington El Sch,Health / Welfare,1,91743
+2023-24,Washington El Sch,Other,5,388598
+2023-24,Washington El Sch,School Administrator,1,103463
+2023-24,Washington El Sch,Specialist,3,240688
+2023-24,Washington El Sch,Ungraded Special Ed. Teacher,4,292323
+2023-24,Wharton El Sch,Elementary Teacher,24,1761843
+2023-24,Wharton El Sch,Guidance,1,85926
+2023-24,Wharton El Sch,Health / Welfare,3,207820
+2023-24,Wharton El Sch,Other,3,232160
+2023-24,Wharton El Sch,School Administrator,1,129440
+2023-24,Wharton El Sch,Secondary Teacher,1,49811
+2023-24,Wharton El Sch,Ungraded Special Ed. Teacher,1,79019
+2023-24,Wheatland MS,Elementary Special Ed. Teacher,1,62112
+2023-24,Wheatland MS,Elementary Teacher,4,330970
+2023-24,Wheatland MS,Guidance,2,147938
+2023-24,Wheatland MS,Health / Welfare,2,140954
+2023-24,Wheatland MS,Other,3,251313
+2023-24,Wheatland MS,School Administrator,3,314933
+2023-24,Wheatland MS,Secondary Special Ed. Teacher,1,83019
+2023-24,Wheatland MS,Secondary Teacher,32,2425950
+2023-24,Wheatland MS,Specialist,2,166038
+2023-24,Wheatland MS,Ungraded Special Ed. Teacher,6,486155
+2023-24,Wickersham El Sch,Elementary Special Ed. Teacher,2,144954
+2023-24,Wickersham El Sch,Elementary Teacher,24,1872135
+2023-24,Wickersham El Sch,Guidance,1,83019
+2023-24,Wickersham El Sch,Health / Welfare,2,125134
+2023-24,Wickersham El Sch,Other,3,227057
+2023-24,Wickersham El Sch,Secondary Teacher,1,80122
+2023-24,Wickersham El Sch,Specialist,1,71122
+2023-24,Wickersham El Sch,Ungraded Special Ed. Teacher,3,226318
+2024-25,Burrowes El Sch,Elementary Special Ed. Teacher,4,296419
+2024-25,Burrowes El Sch,Elementary Teacher,21,1669874
+2024-25,Burrowes El Sch,Guidance,1,72519
+2024-25,Burrowes El Sch,Health / Welfare,2,160454
+2024-25,Burrowes El Sch,Other,2,155341
+2024-25,Burrowes El Sch,School Administrator,1,118303
+2024-25,Burrowes El Sch,Ungraded Special Ed. Teacher,2,164745
+2024-25,Burrowes El Sch,Ungraded Teacher,1,81622
+2024-25,Carter and MacRae El Sch,Elementary Special Ed. Teacher,9,655846
+2024-25,Carter and MacRae El Sch,Elementary Teacher,34,2595114
+2024-25,Carter and MacRae El Sch,Guidance,1,69519
+2024-25,Carter and MacRae El Sch,Health / Welfare,3,222466
+2024-25,Carter and MacRae El Sch,Other,2,166141
+2024-25,Carter and MacRae El Sch,School Administrator,1,128941
+2024-25,Carter and MacRae El Sch,Secondary Teacher,2,169465
+2024-25,Carter and MacRae El Sch,Ungraded Special Ed. Teacher,2,175266
+2024-25,Carter and MacRae El Sch,Ungraded Teacher,1,84519
+2024-25,Fulton El Sch,Elementary Special Ed. Teacher,3,208451
+2024-25,Fulton El Sch,Elementary Teacher,21,1691071
+2024-25,Fulton El Sch,Guidance,1,72519
+2024-25,Fulton El Sch,Health / Welfare,2,147385
+2024-25,Fulton El Sch,Other,2,167654
+2024-25,Fulton El Sch,School Administrator,1,139004
+2024-25,Fulton El Sch,Ungraded Special Ed. Teacher,2,186486
+2024-25,Fulton El Sch,Ungraded Teacher,1,65266
+2024-25,Hamilton El Sch,Elementary Special Ed. Teacher,3,258681
+2024-25,Hamilton El Sch,Elementary Teacher,26,2035187
+2024-25,Hamilton El Sch,Guidance,1,84519
+2024-25,Hamilton El Sch,Health / Welfare,3,233060
+2024-25,Hamilton El Sch,Other,2,163201
+2024-25,Hamilton El Sch,School Administrator,1,128697
+2024-25,Hamilton El Sch,Ungraded Special Ed. Teacher,1,81622
+2024-25,Hamilton El Sch,Ungraded Teacher,1,84519
+2024-25,Jackson MS,Guidance,2,172362
+2024-25,Jackson MS,Health / Welfare,2,166083
+2024-25,Jackson MS,Other,3,269262
+2024-25,Jackson MS,School Administrator,2,219094
+2024-25,Jackson MS,Secondary Special Ed. Teacher,8,589552
+2024-25,Jackson MS,Secondary Teacher,42,3237527
+2024-25,Jackson MS,Ungraded Special Ed. Teacher,1,68112
+2024-25,King El Sch,Elementary Special Ed. Teacher,2,135732
+2024-25,King El Sch,Elementary Teacher,29,2127972
+2024-25,King El Sch,Guidance,1,78843
+2024-25,King El Sch,Health / Welfare,3,214280
+2024-25,King El Sch,School Administrator,2,237393
+2024-25,King El Sch,Secondary Special Ed. Teacher,1,66466
+2024-25,King El Sch,Secondary Teacher,1,77319
+2024-25,King El Sch,Ungraded Teacher,1,81622
+2024-25,Lafayette El Sch,Elementary Special Ed. Teacher,8,600372
+2024-25,Lafayette El Sch,Elementary Teacher,30,2294236
+2024-25,Lafayette El Sch,Guidance,1,68719
+2024-25,Lafayette El Sch,Health / Welfare,3,239791
+2024-25,Lafayette El Sch,Other,2,166141
+2024-25,Lafayette El Sch,School Administrator,2,197682
+2024-25,Lafayette El Sch,Secondary Teacher,1,83826
+2024-25,Lafayette El Sch,Ungraded Teacher,1,81622
+2024-25,Lancaster SD,Chief School Administrator,1,236095
+2024-25,Lancaster SD,Elementary Special Ed. Teacher,2,148541
+2024-25,Lancaster SD,Elementary Teacher,1,93243
+2024-25,Lancaster SD,Guidance,2,141243
+2024-25,Lancaster SD,Health / Welfare,13,932716
+2024-25,Lancaster SD,LEA Administrator,1,205000
+2024-25,Lancaster SD,Operations,6,758121
+2024-25,Lancaster SD,Other,21,1886938
+2024-25,Lancaster SD,School Administrator,2,206748
+2024-25,Lancaster SD,Secondary Special Ed. Teacher,6,399502
+2024-25,Lancaster SD,Secondary Teacher,16,1137197
+2024-25,Lancaster SD,Specialist,4,352651
+2024-25,Lancaster SD,Supervisor / Coordinator,27,2912198
+2024-25,Lancaster SD,Ungraded Special Ed. Teacher,6,490520
+2024-25,Lincoln MS,Elementary Special Ed. Teacher,1,62866
+2024-25,Lincoln MS,Guidance,2,184686
+2024-25,Lincoln MS,Health / Welfare,2,163638
+2024-25,Lincoln MS,Other,1,90335
+2024-25,Lincoln MS,School Administrator,3,338685
+2024-25,Lincoln MS,Secondary Special Ed. Teacher,6,497343
+2024-25,Lincoln MS,Secondary Teacher,42,3476364
+2024-25,Lincoln MS,Specialist,2,146745
+2024-25,Lincoln MS,Ungraded Special Ed. Teacher,1,84519
+2024-25,Lincoln MS,Ungraded Teacher,1,82443
+2024-25,Martin School,Elementary Special Ed. Teacher,6,420702
+2024-25,Martin School,Elementary Teacher,29,2159395
+2024-25,Martin School,Guidance,2,167262
+2024-25,Martin School,Health / Welfare,3,241858
+2024-25,Martin School,Other,2,170170
+2024-25,Martin School,School Administrator,2,188832
+2024-25,Martin School,Secondary Special Ed. Teacher,2,158538
+2024-25,Martin School,Secondary Teacher,15,1167522
+2024-25,Martin School,Ungraded Teacher,1,80919
+2024-25,McCaskey Campus,Guidance,10,860007
+2024-25,McCaskey Campus,Health / Welfare,8,625662
+2024-25,McCaskey Campus,Other,4,372972
+2024-25,McCaskey Campus,School Administrator,6,551631
+2024-25,McCaskey Campus,Secondary Special Ed. Teacher,22,1772465
+2024-25,McCaskey Campus,Secondary Teacher,151,12326328
+2024-25,McCaskey Campus,Specialist,1,87426
+2024-25,McCaskey Campus,Ungraded Special Ed. Teacher,2,171254
+2024-25,Phoenix Academy,Elementary Special Ed. Teacher,1,90000
+2024-25,Phoenix Academy,Health / Welfare,2,120000
+2024-25,Phoenix Academy,Other,4,257009
+2024-25,Phoenix Academy,School Administrator,2,182000
+2024-25,Phoenix Academy,Secondary Special Ed. Teacher,2,115000
+2024-25,Phoenix Academy,Secondary Teacher,19,1017357
+2024-25,Phoenix Academy,Ungraded Special Ed. Teacher,3,126072
+2024-25,Price El Sch,Elementary Special Ed. Teacher,4,299294
+2024-25,Price El Sch,Elementary Teacher,28,2162395
+2024-25,Price El Sch,Guidance,1,86043
+2024-25,Price El Sch,Health / Welfare,2,140538
+2024-25,Price El Sch,Other,1,87843
+2024-25,Price El Sch,School Administrator,1,93412
+2024-25,Price El Sch,Secondary Teacher,1,75322
+2024-25,Price El Sch,Ungraded Special Ed. Teacher,2,169038
+2024-25,Price El Sch,Ungraded Teacher,2,162961
+2024-25,Reynolds MS,Elementary Teacher,2,155444
+2024-25,Reynolds MS,Guidance,2,161445
+2024-25,Reynolds MS,Health / Welfare,4,322290
+2024-25,Reynolds MS,Other,2,177069
+2024-25,Reynolds MS,School Administrator,3,311282
+2024-25,Reynolds MS,Secondary Special Ed. Teacher,5,405414
+2024-25,Reynolds MS,Secondary Teacher,36,2895643
+2024-25,Reynolds MS,Ungraded Special Ed. Teacher,1,84519
+2024-25,Ross El Sch,Elementary Special Ed. Teacher,2,140532
+2024-25,Ross El Sch,Elementary Teacher,18,1398565
+2024-25,Ross El Sch,Guidance,1,87426
+2024-25,Ross El Sch,Health / Welfare,1,78426
+2024-25,Ross El Sch,Other,2,170065
+2024-25,Ross El Sch,School Administrator,1,112660
+2024-25,Ross El Sch,Ungraded Teacher,1,87426
+2024-25,Smith-Wade-El El Sch,Elementary Special Ed. Teacher,4,284016
+2024-25,Smith-Wade-El El Sch,Elementary Teacher,27,2088894
+2024-25,Smith-Wade-El El Sch,Guidance,1,69519
+2024-25,Smith-Wade-El El Sch,Health / Welfare,3,220211
+2024-25,Smith-Wade-El El Sch,Other,2,165438
+2024-25,Smith-Wade-El El Sch,School Administrator,1,115074
+2024-25,Smith-Wade-El El Sch,Secondary Teacher,1,74019
+2024-25,Smith-Wade-El El Sch,Ungraded Teacher,1,84519
+2024-25,Washington El Sch,Elementary Special Ed. Teacher,4,306026
+2024-25,Washington El Sch,Elementary Teacher,42,3361497
+2024-25,Washington El Sch,Guidance,1,84519
+2024-25,Washington El Sch,Health / Welfare,4,324092
+2024-25,Washington El Sch,Other,2,167238
+2024-25,Washington El Sch,School Administrator,2,207948
+2024-25,Washington El Sch,Secondary Teacher,1,78712
+2024-25,Washington El Sch,Specialist,2,171957
+2024-25,Washington El Sch,Ungraded Special Ed. Teacher,1,74019
+2024-25,Washington El Sch,Ungraded Teacher,1,80919
+2024-25,Wharton El Sch,Elementary Special Ed. Teacher,2,153738
+2024-25,Wharton El Sch,Elementary Teacher,24,1850024
+2024-25,Wharton El Sch,Guidance,1,87426
+2024-25,Wharton El Sch,Health / Welfare,2,156031
+2024-25,Wharton El Sch,Other,2,167248
+2024-25,Wharton El Sch,School Administrator,1,109701
+2024-25,Wharton El Sch,Ungraded Teacher,1,77319
+2024-25,Wheatland MS,Elementary Teacher,1,84519
+2024-25,Wheatland MS,Guidance,2,154038
+2024-25,Wheatland MS,Health / Welfare,3,211057
+2024-25,Wheatland MS,Other,2,189394
+2024-25,Wheatland MS,School Administrator,3,365278
+2024-25,Wheatland MS,Secondary Special Ed. Teacher,7,562853
+2024-25,Wheatland MS,Secondary Teacher,37,2927238
+2024-25,Wheatland MS,Ungraded Special Ed. Teacher,1,93243
+2024-25,Wheatland MS,Ungraded Teacher,1,82728
+2024-25,Wickersham El Sch,Elementary Special Ed. Teacher,3,228427
+2024-25,Wickersham El Sch,Elementary Teacher,29,2381614
+2024-25,Wickersham El Sch,Guidance,1,84519
+2024-25,Wickersham El Sch,Health / Welfare,3,218497
+2024-25,Wickersham El Sch,Other,2,161838
+2024-25,Wickersham El Sch,School Administrator,1,106563
+2024-25,Wickersham El Sch,Ungraded Special Ed. Teacher,1,83826
+2024-25,Wickersham El Sch,Ungraded Teacher,1,84519
+2025-26,Burrowes El Sch,Elementary Special Ed. Teacher,5,387404
+2025-26,Burrowes El Sch,Elementary Teacher,21,1724728
+2025-26,Burrowes El Sch,Guidance,1,77519
+2025-26,Burrowes El Sch,Health / Welfare,2,168854
+2025-26,Burrowes El Sch,Other,2,156641
+2025-26,Burrowes El Sch,School Administrator,1,131058
+2025-26,Burrowes El Sch,Ungraded Special Ed. Teacher,2,168945
+2025-26,Burrowes El Sch,Ungraded Teacher,1,81622
+2025-26,Carter and MacRae El Sch,Elementary Special Ed. Teacher,8,619266
+2025-26,Carter and MacRae El Sch,Elementary Teacher,33,2546248
+2025-26,Carter and MacRae El Sch,Guidance,1,75519
+2025-26,Carter and MacRae El Sch,Health / Welfare,3,222220
+2025-26,Carter and MacRae El Sch,Other,2,166141
+2025-26,Carter and MacRae El Sch,School Administrator,1,139501
+2025-26,Carter and MacRae El Sch,Secondary Teacher,2,176365
+2025-26,Carter and MacRae El Sch,Ungraded Special Ed. Teacher,2,171762
+2025-26,Carter and MacRae El Sch,Ungraded Teacher,1,84519
+2025-26,Fulton El Sch,Elementary Special Ed. Teacher,3,219751
+2025-26,Fulton El Sch,Elementary Teacher,21,1726723
+2025-26,Fulton El Sch,Guidance,1,77519
+2025-26,Fulton El Sch,Health / Welfare,2,155285
+2025-26,Fulton El Sch,Other,2,171854
+2025-26,Fulton El Sch,School Administrator,1,148999
+2025-26,Fulton El Sch,Ungraded Special Ed. Teacher,2,186486
+2025-26,Fulton El Sch,Ungraded Teacher,1,68966
+2025-26,Hamilton El Sch,Elementary Special Ed. Teacher,5,402366
+2025-26,Hamilton El Sch,Elementary Teacher,26,2079999
+2025-26,Hamilton El Sch,Guidance,1,84519
+2025-26,Hamilton El Sch,Health / Welfare,3,245067
+2025-26,Hamilton El Sch,Other,2,168209
+2025-26,Hamilton El Sch,Ungraded Special Ed. Teacher,1,81622
+2025-26,Hamilton El Sch,Ungraded Teacher,1,87426
+2025-26,Jackson MS,Guidance,2,176262
+2025-26,Jackson MS,Health / Welfare,2,172083
+2025-26,Jackson MS,Other,3,264611
+2025-26,Jackson MS,School Administrator,2,240668
+2025-26,Jackson MS,Secondary Special Ed. Teacher,7,535657
+2025-26,Jackson MS,Secondary Teacher,41,3224315
+2025-26,Jackson MS,Ungraded Special Ed. Teacher,1,72212
+2025-26,Jackson MS,Ungraded Teacher,1,94743
+2025-26,King El Sch,Elementary Special Ed. Teacher,4,271232
+2025-26,King El Sch,Elementary Teacher,32,2433339
+2025-26,King El Sch,Guidance,1,85243
+2025-26,King El Sch,Health / Welfare,3,233280
+2025-26,King El Sch,Other,1,81426
+2025-26,King El Sch,School Administrator,2,258506
+2025-26,King El Sch,Secondary Special Ed. Teacher,1,73122
+2025-26,King El Sch,Secondary Teacher,1,81519
+2025-26,King El Sch,Ungraded Teacher,1,81622
+2025-26,Lafayette El Sch,Elementary Special Ed. Teacher,6,471611
+2025-26,Lafayette El Sch,Elementary Teacher,28,2233077
+2025-26,Lafayette El Sch,Guidance,1,74519
+2025-26,Lafayette El Sch,Health / Welfare,3,261913
+2025-26,Lafayette El Sch,Other,2,166141
+2025-26,Lafayette El Sch,School Administrator,2,251243
+2025-26,Lafayette El Sch,Secondary Teacher,1,90335
+2025-26,Lafayette El Sch,Ungraded Teacher,1,81622
+2025-26,Lancaster SD,Chief School Administrator,1,244593
+2025-26,Lancaster SD,Elementary Special Ed. Teacher,1,74519
+2025-26,Lancaster SD,Elementary Teacher,1,93243
+2025-26,Lancaster SD,Guidance,2,141243
+2025-26,Lancaster SD,Health / Welfare,12,936959
+2025-26,Lancaster SD,LEA Administrator,2,401707
+2025-26,Lancaster SD,Operations,9,1012673
+2025-26,Lancaster SD,Other,20,1797498
+2025-26,Lancaster SD,School Administrator,2,219241
+2025-26,Lancaster SD,Secondary Special Ed. Teacher,6,442618
+2025-26,Lancaster SD,Secondary Teacher,16,1162752
+2025-26,Lancaster SD,Specialist,4,359851
+2025-26,Lancaster SD,Supervisor / Coordinator,25,2706369
+2025-26,Lancaster SD,Ungraded Special Ed. Teacher,5,413801
+2025-26,Lincoln MS,Guidance,2,187986
+2025-26,Lincoln MS,Health / Welfare,2,167538
+2025-26,Lincoln MS,Other,1,84519
+2025-26,Lincoln MS,School Administrator,3,364912
+2025-26,Lincoln MS,Secondary Special Ed. Teacher,5,436370
+2025-26,Lincoln MS,Secondary Teacher,42,3508458
+2025-26,Lincoln MS,Specialist,2,158445
+2025-26,Lincoln MS,Ungraded Special Ed. Teacher,1,84519
+2025-26,Lincoln MS,Ungraded Teacher,1,87243
+2025-26,Martin School,Elementary Special Ed. Teacher,5,367263
+2025-26,Martin School,Elementary Teacher,29,2321382
+2025-26,Martin School,Guidance,2,171762
+2025-26,Martin School,Health / Welfare,4,326477
+2025-26,Martin School,Other,2,183394
+2025-26,Martin School,School Administrator,3,306364
+2025-26,Martin School,Secondary Special Ed. Teacher,2,163038
+2025-26,Martin School,Secondary Teacher,14,1106456
+2025-26,Martin School,Ungraded Special Ed. Teacher,1,22137
+2025-26,Martin School,Ungraded Teacher,2,161945
+2025-26,McCaskey Campus,Guidance,11,955735
+2025-26,McCaskey Campus,Health / Welfare,9,721880
+2025-26,McCaskey Campus,Other,2,186486
+2025-26,McCaskey Campus,School Administrator,8,864820
+2025-26,McCaskey Campus,Secondary Special Ed. Teacher,23,1904923
+2025-26,McCaskey Campus,Secondary Teacher,151,12407639
+2025-26,McCaskey Campus,Specialist,1,90335
+2025-26,McCaskey Campus,Ungraded Special Ed. Teacher,3,252281
+2025-26,Phoenix Academy,Elementary Special Ed. Teacher,1,90000
+2025-26,Phoenix Academy,Health / Welfare,1,50000
+2025-26,Phoenix Academy,Other,6,370509
+2025-26,Phoenix Academy,School Administrator,2,182000
+2025-26,Phoenix Academy,Secondary Special Ed. Teacher,2,115000
+2025-26,Phoenix Academy,Secondary Teacher,22,1210357
+2025-26,Phoenix Academy,Ungraded Special Ed. Teacher,3,126072
+2025-26,Price El Sch,Elementary Special Ed. Teacher,3,217351
+2025-26,Price El Sch,Elementary Teacher,25,2022658
+2025-26,Price El Sch,Guidance,1,90243
+2025-26,Price El Sch,Health / Welfare,2,152038
+2025-26,Price El Sch,Other,1,87843
+2025-26,Price El Sch,School Administrator,2,207728
+2025-26,Price El Sch,Secondary Teacher,1,78622
+2025-26,Price El Sch,Ungraded Special Ed. Teacher,1,84519
+2025-26,Price El Sch,Ungraded Teacher,2,148940
+2025-26,Reynolds MS,Elementary Teacher,2,170365
+2025-26,Reynolds MS,Guidance,2,174670
+2025-26,Reynolds MS,Health / Welfare,4,340706
+2025-26,Reynolds MS,Other,1,93243
+2025-26,Reynolds MS,School Administrator,3,346398
+2025-26,Reynolds MS,Secondary Special Ed. Teacher,6,500033
+2025-26,Reynolds MS,Secondary Teacher,37,3079045
+2025-26,Reynolds MS,Ungraded Special Ed. Teacher,1,84519
+2025-26,Reynolds MS,Ungraded Teacher,1,65836
+2025-26,Ross El Sch,Elementary Special Ed. Teacher,3,211998
+2025-26,Ross El Sch,Elementary Teacher,18,1455094
+2025-26,Ross El Sch,Guidance,1,90335
+2025-26,Ross El Sch,Health / Welfare,1,88743
+2025-26,Ross El Sch,Other,2,173365
+2025-26,Ross El Sch,School Administrator,1,122495
+2025-26,Ross El Sch,Ungraded Teacher,1,87426
+2025-26,Smith-Wade-El El Sch,Elementary Special Ed. Teacher,4,296870
+2025-26,Smith-Wade-El El Sch,Elementary Teacher,27,2139690
+2025-26,Smith-Wade-El El Sch,Guidance,1,75519
+2025-26,Smith-Wade-El El Sch,Health / Welfare,3,229711
+2025-26,Smith-Wade-El El Sch,Other,2,171945
+2025-26,Smith-Wade-El El Sch,School Administrator,1,127481
+2025-26,Smith-Wade-El El Sch,Secondary Teacher,1,81426
+2025-26,Smith-Wade-El El Sch,Ungraded Teacher,1,84519
+2025-26,Washington El Sch,Elementary Special Ed. Teacher,5,407242
+2025-26,Washington El Sch,Elementary Teacher,38,3133676
+2025-26,Washington El Sch,Guidance,1,84519
+2025-26,Washington El Sch,Health / Welfare,4,339392
+2025-26,Washington El Sch,Other,2,170538
+2025-26,Washington El Sch,School Administrator,2,232446
+2025-26,Washington El Sch,Secondary Teacher,1,78712
+2025-26,Washington El Sch,Specialist,2,171957
+2025-26,Washington El Sch,Ungraded Special Ed. Teacher,1,78519
+2025-26,Washington El Sch,Ungraded Teacher,1,84519
+2025-26,Wharton El Sch,Elementary Special Ed. Teacher,3,232704
+2025-26,Wharton El Sch,Elementary Teacher,24,1921103
+2025-26,Wharton El Sch,Guidance,1,87426
+2025-26,Wharton El Sch,Health / Welfare,2,160231
+2025-26,Wharton El Sch,Other,2,173457
+2025-26,Wharton El Sch,School Administrator,1,121477
+2025-26,Wharton El Sch,Ungraded Teacher,1,81519
+2025-26,Wheatland MS,Elementary Teacher,1,84519
+2025-26,Wheatland MS,Guidance,2,165854
+2025-26,Wheatland MS,Health / Welfare,3,232976
+2025-26,Wheatland MS,Other,1,93243
+2025-26,Wheatland MS,School Administrator,3,391544
+2025-26,Wheatland MS,Secondary Special Ed. Teacher,7,515914
+2025-26,Wheatland MS,Secondary Teacher,37,2978545
+2025-26,Wheatland MS,Ungraded Special Ed. Teacher,1,93243
+2025-26,Wheatland MS,Ungraded Teacher,1,82728
+2025-26,Wickersham El Sch,Elementary Special Ed. Teacher,3,242035
+2025-26,Wickersham El Sch,Elementary Teacher,30,2458274
+2025-26,Wickersham El Sch,Guidance,1,84519
+2025-26,Wickersham El Sch,Health / Welfare,3,233404
+2025-26,Wickersham El Sch,Other,2,166038
+2025-26,Wickersham El Sch,School Administrator,2,203636
+2025-26,Wickersham El Sch,Ungraded Special Ed. Teacher,1,87426
+2025-26,Wickersham El Sch,Ungraded Teacher,1,84519

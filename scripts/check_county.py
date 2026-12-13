@@ -703,7 +703,8 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
     than max($5, $0.50 x lines summed), with the right sum, gap, line count, allowance and known issue."""
     print("\nPrinted totals as displayed (printed-totals rule) and their flags:")
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
-    acct_re = re.compile("(" + re.escape(PRIMARY) + r"|Other Funds) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
+    # A by-account row's label names its fund, the primary fund or any special fund (build_county.ACCOUNT_RE).
+    acct_re = re.compile(r"(.+?) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
     want = {}
     for fy, doc in want_book.items():
         key = f"{fy}|budget"
@@ -754,7 +755,9 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
         if "account" in p:
             return r["account"] == p["account"]
         if "account_group" in p:
-            return r["account"][:2] == p["account_group"]
+            # The lines the summary page prints under the heading (`accounts`), which need not share its two digits.
+            inside = (r["account"] in p["accounts"] if p.get("accounts") else r["account"][:2] == p["account_group"])
+            return inside and ("fund" not in p or r["fund"] == p["fund"])
         return True
 
     fbad = nflags = nnotes = 0

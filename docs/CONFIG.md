@@ -16,6 +16,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`About page`](#about-page)
 - [`content/projects.yaml`](#contentprojectsyaml)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
+- [`governments/<id>/mapping/state_staff.yaml`](#governmentsidmappingstate_staffyaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
@@ -52,6 +53,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [project_milestones.csv](#project_milestonescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [site_corrections.csv](#site_correctionscsv)
+  - [staff_counts.csv](#staff_countscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
   - [tax_limit_lines.csv](#tax_limit_linescsv)
   - [tax_rates.csv](#tax_ratescsv)
@@ -66,6 +68,7 @@ Schema: `schemas/site.schema.json`. Edited by: the site owner.
 |---|---|---|---|---|
 | `title` | text | yes | The site's name, shown in the header and the browser tab. | `Lancaster, PA Budget Dashboard` |
 | `description` | text | no | One sentence about the whole site, used as the page description (search engines, link previews) until a government's own description replaces it. Leave out for none. | `County and City of Lancaster, Pennsylvania budget information, stra...` |
+| `url` | text | no | The site's public address, its root with the trailing slash (the address every page sits under). The build writes sitemap.xml and robots.txt from it, so every address in them is absolute. Leave out and the build writes neither file. | `https://budget.nazwel.net/` |
 | `contact_email` | text | yes | The public email address readers can write to. Never a personal address. | `budget@nazwel.net` |
 | `repository` | text | yes | Web address of the project's public code repository, linked from the About page. | `https://github.com/richnazzaro/LancasterPA-budget-dashboard` |
 | `default_government` | text | yes | The government the site opens on when a reader visits the home address. Must be one of the ids listed under governments. | `lancaster-city` |
@@ -192,6 +195,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
 | `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. Linked from the Overview's debt panel and the named department pages, never the header. A scenario's years are never budget years. | `auto` |
 | `features.debt_schedule` | one of: `auto`, `on`, `off` | no | The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them. | `auto` |
+| `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
+| `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -550,6 +555,33 @@ Schema: `schemas/tax_limit.schema.json`. Edited by: whoever sets up a legal tax 
 | `transition` | group of fields | no | A transition rule that may waive the limit for some years. The site quotes it and does not decide whether it applies. |  |
 | `transition.section` | text | yes | The section with the transition rule. | `13.14` |
 | `transition.budget_years` | list of whole number | yes | The budget years the transition note is shown for. | `[2025, 2026, 2027]` |
+
+## `governments/<id>/mapping/state_staff.yaml`
+
+The state's staff report for one government: the district's AUN, the report it is, and one row per school year read. scripts/extract_pde_staff.py reads the publisher's workbooks named here into data/processed/&lt;id&gt;/roles/ as aggregate counts (roles, schools, assignments, and the support personnel counts; never a name, person id or any other personal detail), and scripts/build_roles.py writes the roles page's JSON from those CSVs. scripts/check_roles.py requires each year's counted people to equal the publisher's own summary total (`summary_people`), and a year's support counts to equal the Total the publisher's support workbook prints. Keys starting with an underscore are comments.
+
+Schema: `schemas/state_staff.schema.json`. Edited by: whoever sets up the staff roles page from the state's staff report.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `aun` | text | yes | The district's AUN, the state's own nine-digit district number, as text (it keeps a leading zero). The reader keeps the report's rows whose AUN column is this. | `113364002` |
+| `source` | group of fields | yes | The report the workbooks are: what the publisher calls it, who publishes it and the address of the publisher's own page for it. The roles page shows these as its source. |  |
+| `source.name` | text | yes | The report's name as its publisher prints it. | `Professional Personnel Individual Staff Report` |
+| `source.publisher` | text | yes | The body that publishes the report. | `Pennsylvania Department of Education` |
+| `source.hub` | text | yes | The address of the publisher's own page listing the report's files (where a reader can get them). | `https://www.pa.gov/agencies/education/data-and-reporting/school-sta...` |
+| `years` | list | yes | One row per school year read, oldest first. A year is listed only once its workbook and the publisher's summary total for it have been read: every year here is a year the page shows. |  |
+| `years[].school_year` | text | yes | The school year the workbook reports on, as the publisher labels it (YYYY-YY). It also names the workbook file: `&lt;school_year&gt;.xlsx` in the reader's --src folder. | `2025-26` |
+| `years[].snapshot` | text | yes | The date the report counts staff as of (YYYY-MM-DD), as the report's own snapshot field gives it. | `2025-10-01` |
+| `years[].file_created` | text | yes | The date the publisher's workbook was made (YYYY-MM-DD). It says how current a year's file is: a year's file is replaced when the publisher reissues it. | `2026-04-15` |
+| `years[].url` | text | yes | The publisher's address for that year's individual staff workbook (the file the reader reads). | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].summary_url` | text | yes | The publisher's address for that year's summary report: the totals `summary_people` is read from. | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].summary_people` | whole number | yes | The number of people the publisher's summary report prints for the district that year. scripts/check_roles.py requires the people counted from the workbook to equal it, so a year whose two counts disagree cannot be shown. | `1135` |
+| `years[].support` | group of fields | no | The publisher's support personnel workbook for that year, and the Total it prints for the district. The reader keeps that file's five printed categories for the district's AUN in data/processed/&lt;id&gt;/roles/support_staff.csv, and scripts/build_roles.py turns them into the year's support block (counts only: the report names no one). Optional: a year whose support workbook has not been read carries no support block, and its support counts are simply not shown. |  |
+| `years[].support.url` | text | yes | The publisher's address for that year's support personnel workbook (the file the reader reads; it looks for it in its --src folder or a support folder beside it). | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].support.file_created` | text | yes | The date the publisher's support workbook was made (YYYY-MM-DD), as that file says. | `2026-05-12` |
+| `years[].support.full_time` | whole number | yes | The full-time support people the workbook's own Total prints for the district that year. scripts/check_roles.py requires the categories read from the file to add up to it. | `579` |
+| `years[].support.part_time` | whole number | yes | The part-time support people the workbook's own Total prints for the district that year; the categories read from the file must add up to it. | `16` |
+| `years[].support.people` | whole number | yes | The support people the workbook's own Total prints for the district that year: its full-time and part-time counts added together. | `595` |
 
 ## Hand-kept CSV files
 
@@ -1162,6 +1194,24 @@ Schema: `schemas/csv/site_corrections.schema.json`. Today's file(s): `government
 | `page` | text | column yes, value may be empty | The page it was on, in a reader's words ("About", "Funds and terms"). May be blank when it affected the whole site. | `About` |
 | `what_was_wrong` | text | yes | What the page said or showed, in plain words, as a reader met it. No page numbers or file names. | `The 2027 Proposed budget was described as adopted on December 24, 2...` |
 | `what_changed` | text | yes | What it says or shows now. | `The adoption date is attached only to the 2026 budget it belongs to.` |
+
+### staff_counts.csv
+
+The government's staff counts, kept by hand: one row per measure, year and printed group, plus that measure's printed total row. A row gives the count the printed table shows for one group (a department, or a function for an audit report that groups them), each on the cited page of the cited document. scripts/build_staff_counts.py turns it into web/&lt;data_path&gt;/staff_counts.json: the printed groups in their printed order, every year's total, and each figure with the document and page it comes from. scripts/check_staff_counts.py re-adds every year's groups to its printed total. The counts are people or funded positions as the document prints them, never a per-person record and never a salary.
+
+Schema: `schemas/csv/staff_counts.schema.json`. Today's file(s): `governments/lancaster-county/mapping/staff_counts.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `measure` | choice: `employees_full_time`, `employees_all_funds`, `positions_funded` | yes | What is counted. employees_full_time = the audited report's full-time employees by function; employees_all_funds = the budget presentation's employees by department; positions_funded = the budget presentation's funded positions by department. | `employees_full_time` |
+| `year` | year | column yes, value may be empty | The year the count is for: the calendar year the count ends in. | `2016` |
+| `as_of` | text | column yes, value may be empty | The date the count is as of, YYYY-MM-DD: the year-end the printed column is measured at, the same for every row of one measure and year. | `2016-12-31` |
+| `group` | text | yes | The group the count is for, as the document prints it: a department's name, or a function's name where the audit report groups departments into functions. A total row's group is the whole it totals (All departments, All functions), never a group of its own. | `Public safety` |
+| `value` | number | column yes, value may be empty | The printed count: people for a people measure, funded positions for a positions measure. The total row's value is the total the document prints, never our sum of the groups. | `1647` |
+| `is_total` | true or false: `true`, `false` | yes | true on the one row per measure and year that carries the document's printed total, false on every group row. A measure's groups added together equal this row's value, which scripts/check_staff_counts.py re-adds. | `false` |
+| `source_doc` | text | column yes, value may be empty | The document in the repository that prints the table, as a path under the government's sources folder (a presentation saved at the top of it, an audited report in its ACFR/ folder). scripts/build_staff_counts.py shortens it to the file name the site stores and gives every figure that document's index. | `governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page that prints the row, counted from the document's first page (not the printed page number). scripts/check_staff_counts.py requires it to be a page of that document. | `142` |
+| `unit` | choice: `people`, `positions` | yes | What a count of this measure counts: people (a head count) or positions (posts funded whether or not someone holds one). Every row of one measure carries the same unit. | `people` |
 
 ### staffing_corrections.csv
 

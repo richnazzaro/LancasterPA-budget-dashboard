@@ -208,6 +208,12 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .panel { background: transparent; border: 0; border-top: 3px double var(--fg); border-radius: 0; padding: 20px 0 0; margin: 0 0 56px; }
 .panel-title, .panel-title-left, .total-label { text-transform: uppercase; letter-spacing: .16em; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg); border: 0; padding: 0; margin: 0 0 18px; text-align: left; }
 .panel-note { margin: -6px 0 20px; text-align: left; color: var(--muted); font-size: 15px; }
+/* A panel's heading row with the page it opens: the title on the left, one plain link on the right, wrapping at narrow
+   widths so nothing is cut (the Fund Balance and Debt panel's route to the Fund balance page). */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.panel-head .panel-title { margin: 0; }
+.panel-more { font-size: 14px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) { .panel-more { white-space: normal; } }
 
 .dept-top { display: flex; justify-content: flex-start; margin-bottom: 8px; }
 .dept-picker { max-width: 448px; margin: 0 0 24px; }
@@ -1431,7 +1437,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-scale span[data-first] { transform: none; }
 /* The axis ends on its last label: the final one hangs inside the plot rather than straddling the edge. */
 .mv-scale span:last-child { transform: translateX(-100%); }
-.mv-bars { position: relative; padding-bottom: 46px; }
+.mv-bars { position: relative; padding-bottom: 6px; }
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
 .mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
 .mv-barwrap { position: relative; height: 44px; }
@@ -1464,11 +1470,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-amt { text-align: right; font: 600 16.5px/1 var(--font); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--fg); }
 .mv-rule { position: absolute; top: 0; height: 100px; border-left: 1.5px dashed var(--fg); opacity: .45; pointer-events: none; }
-.mv-bracket { position: absolute; bottom: 26px; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
-/* The caption labels the bracket, so it hangs from the bracket's right end — under the bar's end, in the
-   reader's eye — rather than floating to the left of it with a gap. */
-.mv-cap { position: absolute; right: 0; top: 13px; white-space: nowrap;
-  font: 700 12.5px/1.3 var(--font); color: var(--red); }
+ /* The gap's bracket and its caption: the bracket is placed on the bar's own scale, the caption sits in flow under it
+   and wraps inside the panel. A long caption (a form's other-financing split can run to three lines) must never run off
+   the panel's left edge, which is what a right-anchored, non-wrapping caption did at desktop widths under about 1300px. */
+.mv-gap { position: relative; padding-top: 12px; }
+.mv-gap .mv-bracket { position: absolute; top: 0; height: 9px; border: 1.5px solid var(--red); border-top: 0; }
+.mv-cap { box-sizing: border-box; padding-right: 132px; margin: 5px 0 0 auto; text-align: right;
+  white-space: normal; overflow-wrap: break-word; font: 700 12.5px/1.3 var(--font); color: var(--red); }
 .mv-gapnote { display: none; }
 .mv-split { margin-top: 22px; }
 .mv-split .panel-note { margin: 6px 0 8px; }
@@ -1632,7 +1640,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
      running into its neighbour. */
   .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
   .mv-seg { padding: 0 6px; }
-  .mv-rule, .mv-bracket { display: none; }
+  .mv-rule, .mv-gap { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);
     font: 700 12.5px/1.3 var(--font); color: var(--red); }
@@ -1644,6 +1652,61 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-deck { max-width: none; }
 }
 
+/* Staff roles page (/<route>/staff-roles): ruled tables like the rest of the site, money colours from :root only. */
+.roles-asof, .roles-scope { max-width: 62ch; }
+.roles-asof { margin: 0 0 .6rem; font-size: .95rem; color: var(--muted); }
+.roles-asof p, .roles-scope p { margin: 0 0 .6rem; }
+.roles-fact { margin: 0 0 1rem; font-size: 1.05rem; }
+.roles-fact strong { color: var(--fg); }
+.roles-fallback { margin: .6rem 0; }
+.roles-cat th { padding: 1.1rem 0 .25rem; font: 600 .78rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); border-bottom: 1px solid var(--border); white-space: normal; }
+.roles-cat .roles-cat-n { margin-left: .8rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.roles-table td.num { white-space: nowrap; }
+.roles-fold { width: 0; min-width: 100%; }
+.roles-fold .wc-h3 { margin: .6rem 0 .3rem; }
+.roles-sub { width: 100%; max-width: 40rem; }
+.roles-sub th, .roles-sub td { padding: .3rem .6rem; }
+.roles-sub th[scope="row"] { white-space: normal; }
+.roles-sub th.roles-yr { white-space: nowrap; }
+.roles-now th, .roles-now td { font-weight: 600; }
+.roles-match { margin-left: .4rem; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.roles-link { margin: .8rem 0 0; }
+@media (max-width: 480px) { .roles-table td.num a.src, .roles-sub td.num a.src { white-space: normal; text-align: right; min-width: 0; } .roles-table td.num, .roles-table th.num, .roles-sub th.num { min-width: 0; white-space: normal; padding-left: 6px; padding-right: 6px; } .roles-sub th.num, .roles-sub td.num { white-space: normal; } .roles-cat .roles-cat-n { display: block; margin: .2rem 0 0; } .roles-sub th, .roles-sub td { padding: .3rem .3rem; } .roles-sub { font-size: .9rem; } }
+/* The Overview's Staff section where a government has no staffing schedule (the School District): a two-line chart and a
+   ledger in two groups. Professional staff and support staff come from different state files and are never one headcount,
+   so the group subtotals stand apart and the separator rule marks where the second file's rows begin. */
+.roles-ledger thead th { white-space: normal; }
+.roles-ledger tbody + tbody > tr:first-child > * { border-top: 2px solid var(--fg); }
+.roles-ledger tr.roles-subtot > * { font-weight: 600; }
+.roles-ledger .share-cell { white-space: nowrap; }
+.roles-ledger th .roles-toggle { min-height: 0; }
+/* A fold's values table is a data table, not a second ledger: an ancestor `.ledger tbody th` rule reaches every th in the
+   ledger's body, nested tables included, and sets the display serif that dwarfs their figures. Scoped here, not on the
+   roles page, so those folds keep the plain sub-table face. */
+.roles-ledger .roles-sub th { font-family: var(--font); font-size: 14px; line-height: 20px; }
+@media (max-width: 767px) {
+  .roles-ledger th, .roles-ledger td { padding-left: 8px; padding-right: 8px; }
+  .roles-ledger th[scope="row"], .roles-ledger thead th { white-space: normal; }
+  .roles-ledger td.num { white-space: nowrap; }
+  .roles-ledger tbody th { font-size: 16px; line-height: 23px; }
+}
+/* Staff counts (the Overview's Staff section where a government prints staff as counts): the by-function ledger wraps its
+   long headings and function names, its share column stays on one line, and the department table's printed Grand Total
+   foots the columns the way a ledger's foot row does. */
+.staff-counts-ledger thead th, .staff-counts-ledger th[scope="row"] { white-space: normal; }
+.staff-counts-ledger .share-cell { white-space: nowrap; }
+/* The house bar takes 60% of its cell; in this four-column table that percentage is what makes the table's min-content
+   wider than its column and clips the last figure. A fixed bar leaves the number whole. */
+.staff-counts-ledger .share-cell .share-bar { width: 52px; max-width: 52px; }
+.staff-counts-ledger th .staff-counts-toggle { min-height: 0; }
+.staff-counts-ledger .roles-sub th { font-family: var(--font); font-size: 14px; line-height: 20px; }
+/* A note that follows a table (the deck's own sentence, this site's sum): the house note tucks up under a heading, so
+   after a table it overlaps the last row's rule and needs its own top margin. */
+.staff-counts-say { margin-top: 10px; }
+.staff-counts-dept th[scope="row"] { white-space: normal; }
+.staff-counts-dept td.num { white-space: nowrap; }
+.staff-counts-dept tfoot th, .staff-counts-dept tfoot td { font-weight: 700; border-top: 2px solid var(--fg); }
+@media (max-width: 767px) { .staff-counts-ledger th, .staff-counts-ledger td { padding-left: 8px; padding-right: 8px; } .staff-counts-ledger tbody th { font-size: 16px; line-height: 23px; } }
 /* Capital plan (/<route>/capital): the ledger carries the funds by year, the project table carries the five-year total,
    and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
    measure. */

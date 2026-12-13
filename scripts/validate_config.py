@@ -45,6 +45,7 @@ GOVERNMENT_CSV = {
     "mapping/fund_net_position.csv": "fund_net_position",
     "mapping/population.csv": "population",
     "mapping/pensions.csv": "pensions",
+    "mapping/staff_counts.csv": "staff_counts",
     "mapping/capital_financing.csv": "capital_financing",
     "mapping/capital_bonds.csv": "capital_bonds",
     "mapping/pennvest_awards.csv": "pennvest_awards",
@@ -102,6 +103,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
     for g in sorted(govconfig.GOVERNMENTS_DIR.glob("*/")):
         out.append((g / "government.yaml", "government"))
         out += [(p, "book") for p in sorted((g / "books").glob("*.yaml"))]
+        if (g / "mapping" / "state_staff.yaml").exists():
+            out.append((g / "mapping" / "state_staff.yaml", "state_staff"))
         if (g / "content" / "calendar.yaml").exists():
             out.append((g / "content" / "calendar.yaml", "calendar"))
         if (g / "content" / "about.yaml").exists():

@@ -22,9 +22,15 @@ Addresses per government, all from web/data/manifest.json and the government's w
 The department and unit slugs are the ones budget.json carries (the site's links use them); each must already be in
 the form slug() gives (the same rule as slug() in web/app.js), so every address is a plain path.
 
+It also writes the site's two address files, from the same list and site.yaml `url` (the manifest carries it):
+web/sitemap.xml lists every address page above as an absolute <loc>, with no <lastmod> (the build knows no date it
+could vouch for), and web/robots.txt allows everything and points at the sitemap. A site.yaml with no `url` writes
+neither: a sitemap needs absolute addresses, and the build does not invent one.
+
 Usage:
     python scripts/build_pages.py            write the pages (build_dataset.py calls write() after the manifest)
-    python scripts/build_pages.py --check    exit 1 listing any page that is missing, stale or no longer an address
+    python scripts/build_pages.py --check    exit 1 listing any page that is missing, stale or no longer an address,
+                                             or any sitemap/robots.txt problem
 """
 from __future__ import annotations
 
@@ -33,16 +39,20 @@ import html
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
 import govconfig
 
 ROOT = govconfig.ROOT
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 WEB = ROOT / "web"
 MANIFEST = WEB / "data" / "manifest.json"
 TEMPLATE = WEB / "index.html"
 NOT_FOUND = WEB / "404.html"
+SITEMAP = WEB / "sitemap.xml"
+ROBOTS = WEB / "robots.txt"
 
 
 def slug(s: str) -> str:
@@ -97,6 +107,9 @@ def government_pages(entry: dict) -> list[str]:
     # A page per project where the build wrote projects.json (manifest features.projects and its `projects` list).
     if (entry.get("features") or {}).get("projects"):
         pages += [f"project/{p['slug']}" for p in entry.get("projects") or []]
+    # The staff roles page exists where the government's build wrote roles.json (manifest features.roles).
+    if (entry.get("features") or {}).get("roles"):
+        pages.append("staff-roles")
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:
@@ -220,8 +233,51 @@ def _generated(manifest: dict) -> list[Path]:
     return found
 
 
+def _site_url(manifest: dict) -> str | None:
+    """The site's own address (site.yaml `url`, carried by the manifest) without its trailing slash: the base of an
+    absolute link, so a caller appends a path that starts with '/'. None when the site sets no address."""
+    url = str((manifest["site"].get("url") or "")).strip().rstrip("/")
+    return url or None
+
+
+def _address_of(path: Path) -> str:
+    """The address a page file answers: web/city/terms/index.html -> '/city/terms/'."""
+    rel = path.relative_to(WEB).as_posix()
+    return "/" + rel[: -len("index.html")]
+
+
+def site_addresses(manifest: dict | None = None) -> list[str]:
+    """Every address the build answers under the site's root, in the order the pages are written. '/' is not one: the
+    root page draws the default government's overview, which is that government's own address (/city/ and so on)."""
+    manifest = manifest or _read_json(MANIFEST)
+    return [_address_of(p) for p in expected(manifest) if p != NOT_FOUND]
+
+
+def expected_sitemap(manifest: dict | None = None) -> str | None:
+    """sitemap.xml: one <loc> for every address page the build writes, under the site's own address (site.yaml `url`).
+    Only <loc>: the build knows no date it could vouch for, and it does not guess one. None when site.yaml sets no url,
+    which is the only case where the build writes no sitemap."""
+    manifest = manifest or _read_json(MANIFEST)
+    base = _site_url(manifest)
+    if not base:
+        return None
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lines += [f"  <url>\n    <loc>{html.escape(base + a, quote=False)}</loc>\n  </url>" for a in site_addresses(manifest)]
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def expected_robots(manifest: dict | None = None) -> str | None:
+    """robots.txt: the whole site is public, and the sitemap is where the crawlers are told to find it."""
+    manifest = manifest or _read_json(MANIFEST)
+    base = _site_url(manifest)
+    return None if not base else f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"
+
+
 def write() -> int:
-    """Write every page; remove pages for addresses that no longer exist. Returns the number of pages."""
+    """Write every page, the sitemap and robots.txt; remove pages for addresses that no longer exist. Returns the
+    number of pages (the 404 page counts as one)."""
     manifest = _read_json(MANIFEST)
     want = expected(manifest)
     redirects = expected_redirects(manifest)
@@ -241,6 +297,15 @@ def write() -> int:
         stub = _redirect_stub(href)
         if not path.exists() or path.read_text(encoding="utf-8") != stub:
             path.write_text(stub, encoding="utf-8")
+    # The site's own address files, from the same manifest: a sitemap of every address written above, and robots.txt
+    # pointing at it. A site with no `url` in site.yaml writes neither (a sitemap needs absolute addresses).
+    sitemap, robots = expected_sitemap(manifest), expected_robots(manifest)
+    for path, text in ((SITEMAP, sitemap), (ROBOTS, robots)):
+        if text is None:
+            if path.exists():
+                path.unlink()
+        elif not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
     for path in _generated(manifest):
         if path not in want and path not in redirects:
             path.unlink()
@@ -249,6 +314,53 @@ def write() -> int:
                 d.rmdir()
                 d = d.parent
     return len(want) + len(redirects)
+
+
+def check_sitemap(manifest: dict) -> int:
+    """Print one line per problem with sitemap.xml / robots.txt and return how many there are. The sitemap must list
+    every address page the build writes and nothing else; a `<loc>` that is not one of those addresses is a failure,
+    not a warning, because a sitemap tells search engines what the site has."""
+    sitemap, robots = expected_sitemap(manifest), expected_robots(manifest)
+    if sitemap is None:   # the site sets no url: it writes no sitemap, so there is none to check
+        if not SITEMAP.exists():
+            return 0
+        print(f"FAIL {govconfig.rel(SITEMAP)} is there but site.yaml sets no `url`: without the site's own address "
+              f"the build writes no sitemap")
+        return 1
+    if not SITEMAP.exists():
+        print(f"FAIL sitemap missing: {govconfig.rel(SITEMAP)} (run python scripts/build_pages.py)")
+        return 1
+    base = _site_url(manifest) or ""
+    text = SITEMAP.read_text(encoding="utf-8")
+    try:
+        found = [e.text or "" for e in ET.fromstring(text).iter(f"{{{SITEMAP_NS}}}loc")]
+    except ET.ParseError as e:
+        print(f"FAIL {govconfig.rel(SITEMAP)} is not XML: {e}")
+        return 1
+    want = {_address_of(p) for p in expected(manifest) if p != NOT_FOUND}
+    bad = 0
+    stale = [u for u in found if not u.startswith(base) or u[len(base):] not in want]
+    if stale:
+        print(f"FAIL {govconfig.rel(SITEMAP)} lists a <loc> that is not one of the site's addresses: "
+              + ", ".join(stale[:5]) + (" …" if len(stale) > 5 else ""))
+        bad += 1
+    seen = set(found)
+    missing = sorted(a for a in want if base + a not in seen)
+    if missing:
+        print(f"FAIL {govconfig.rel(SITEMAP)} leaves out {len(missing)} address page(s) the build writes, e.g. "
+              + ", ".join(base + a for a in missing[:3]))
+        bad += 1
+    if not bad and text != sitemap:
+        print(f"FAIL {govconfig.rel(SITEMAP)} is out of date (run python scripts/build_pages.py)")
+        bad += 1
+    if robots is not None:
+        if not ROBOTS.exists():
+            print(f"FAIL robots.txt missing: {govconfig.rel(ROBOTS)} (run python scripts/build_pages.py)")
+            bad += 1
+        elif ROBOTS.read_text(encoding="utf-8") != robots:
+            print(f"FAIL {govconfig.rel(ROBOTS)} is out of date (run python scripts/build_pages.py)")
+            bad += 1
+    return bad
 
 
 def check(gov_id: str | None = None) -> int:
@@ -285,9 +397,17 @@ def check(gov_id: str | None = None) -> int:
         if path not in want and path not in redirects and path.relative_to(WEB).parts[0] in routes:
             print(f"FAIL page for an address the site no longer has: {govconfig.rel(path)}")
             bad += 1
+    # The sitemap is site-wide (one file for every government's addresses), so it is checked whatever the scope: a
+    # sitemap that leaves an address out or lists one the site does not have misleads the search engines whichever
+    # government's build ran.
+    bad += check_sitemap(manifest)
     if not bad:
         extra = f" and {len(redirects)} redirect{'s' if len(redirects) != 1 else ''}" if redirects else ""
         print(f"ok   pages: {len(mine)} address pages{'' if gov_id is None else f' for {gov_id}'} match web/index.html{extra}")
+        smap = expected_sitemap(manifest)
+        if smap is not None:
+            print(f"ok   sitemap: {len(site_addresses(manifest))} addresses in {govconfig.rel(SITEMAP)}, "
+                  f"{govconfig.rel(ROBOTS)} points at it")
     return bad
 
 
@@ -302,6 +422,11 @@ def main() -> int:
         return 1 if bad else 0
     n = write()
     print(f"Pages: {n - 1} address pages + web/404.html under web/ (from {govconfig.rel(TEMPLATE)})")
+    smap = expected_sitemap()
+    if smap is None:
+        print(f"Sitemap: none (site.yaml sets no `url`, so there is no absolute address to write one from)")
+    else:
+        print(f"Sitemap: {len(site_addresses())} addresses in {govconfig.rel(SITEMAP)}; {govconfig.rel(ROBOTS)} points at it")
     return 0
 
 

@@ -121,6 +121,10 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "projects": (data / "projects.json").exists(),
         # The government's own debt schedule (scripts/build_debt.py): the Overview's debt panel shows it where written.
         "debt_schedule": (data / "debt.json").exists(),
+        # Staff roles are their own file (scripts/build_roles.py): the page shows where the build wrote one.
+        "roles": (data / "roles.json").exists(),
+        # Staff counts are their own file (scripts/build_staff_counts.py): the section shows where the build wrote one.
+        "staff_counts": (data / "staff_counts.json").exists(),
         # The What changed page either offers every pair of figures the site has (more than one comparison in the
         # changes data) or only the pairs the government's data holds.
         "changes_any_pair": len(changes.get("comparisons") or {}) > 1,
@@ -313,6 +317,8 @@ def build() -> dict:
     }
     if site.get("description"):
         out_site["description"] = site["description"]
+    if site.get("url"):
+        out_site["url"] = site["url"]   # the site's own address: build_pages writes sitemap.xml and robots.txt from it
     if tax:
         out_site["tax_estimate"] = tax
     return {"site": out_site, "governments": govs}

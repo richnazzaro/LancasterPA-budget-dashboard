@@ -45,7 +45,7 @@ display:
 # auto = shown when its data exists; on = always; off = never. YAML needs "off" and "on" in quotes.
 features:
   reserve: auto                          # the form's Fund Balance Summary page feeds balance.csv; shown once the parse step writes it
-  staffing: "off"                        # the form prints no staffing schedule (PLAN.md Phase 5)
+  staffing: "off"                        # the form prints no staffing schedule; a Staff roles page comes from mapping/state_staff.yaml (features.roles)
   actuals: "off"                         # audited reports are not part of the first pass
   projections: "off"                     # no projections book
   tax_limit: "off"                       # no legal tax-limit test configured (needs content/rules/tax_limit.yaml)

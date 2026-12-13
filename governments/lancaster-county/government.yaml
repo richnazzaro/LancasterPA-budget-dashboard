@@ -77,6 +77,7 @@ features:
   capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
   projects: auto                         # content/projects.yaml + the project CSVs in mapping/ -> web/data/county/projects.json (scripts/build_projects.py): the page /county/project/lccf
   debt_schedule: auto                    # mapping/debt_schedule.csv + `debt_schedule.document` below -> web/data/county/debt.json (scripts/build_debt.py): the bond-by-bond schedule inside the Overview's What the County owes panel
+  staff_counts: auto                     # mapping/staff_counts.csv: the County's printed head counts and funded positions (scripts/build_staff_counts.py -> staff_counts.json)
 
 debt_schedule:                           # the County's own bond and note schedule (scripts/build_debt.py; web/app.js debtScheduleHTML)
   document:                              # what every figure on the block opens: the schedule (one page)

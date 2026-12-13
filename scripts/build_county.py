@@ -79,6 +79,8 @@ from build_dataset import Interner, parse_amount, read_csv, write_json
 from build_debt import build_audited_debt
 from build_population import build_population
 from build_pensions import build_pensions
+import build_roles
+import build_staff_counts
 from changes import compare, change_notes
 import govconfig
 import income_rules
@@ -410,7 +412,10 @@ def closing_fund(book: dict, fy: int, department: str, side: str, page: int) -> 
 
 
 SECTIONS = "(" + re.escape(GOV.primary_fund) + "|Other Funds)"   # the two sections a book prints: the primary fund and the rest
-ACCOUNT_RE = re.compile(SECTIONS + r" (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
+# An account row's label names its fund ("General Fund revenue account group 61 total", "Fund B
+# revenue account group 61 total"): a group total covers only that fund's lines, so the item carries
+# the fund and the member test keeps to it. A primary-fund label's fund word is also its section.
+ACCOUNT_RE = re.compile(r"(.+?) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
 ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding is at most 5 dollars a cell or 50 cents a line summed
 
 
@@ -457,11 +462,21 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
             item["values"][key] = parse_amount(r["printed"])
             item["passed"] &= r["passed"] == "True"
             if am:
-                item["group"], item["kind"] = am.group(1), am.group(2)
+                # the label's first part is the fund whose summary page prints the row; its section is the
+                # primary fund itself or, for every special fund, "Other Funds"
+                fund = am.group(1)
+                item["kind"] = am.group(2)
+                item["group"] = PRIMARY if fund == PRIMARY else "Other Funds"
+                item["fund"] = fund
                 if am.group(3):
                     item["account"] = am.group(3)
                 else:
                     item["account_group"] = am.group(4)
+                    # The lines the summary page prints under that heading, which need not share its first two digits
+                    # (a fund's `7300 - Purchased Services` can cover 76xx lines). Empty for a book that prints none.
+                    accts = [c for c in (r.get("accounts") or "").split(";") if c]
+                    if accts:
+                        item["accounts"] = accts
                 continue
             lm = re.fullmatch(SECTIONS + r" (revenue|expense)(?:: (.+))?", r["label"])
             if lm:
@@ -489,7 +504,10 @@ def members(item: dict, r: dict) -> bool:
     if "account" in item:
         return r["account"] == item["account"]
     if "account_group" in item:
-        return r["account"][:2] == item["account_group"]
+        # A group covers the lines its summary page prints under the heading (`accounts`); only a book that records no
+        # members falls back to the two-digit prefix.
+        inside = (r["account"] in item["accounts"] if item.get("accounts") else r["account"][:2] == item["account_group"])
+        return inside and ("fund" not in item or r["fund"] == item["fund"])
     return True  # a primary fund / Other Funds grand total
 
 
@@ -1052,12 +1070,19 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "policy": [],
     }
     out.mkdir(parents=True, exist_ok=True)
+    # Staff counts (scripts/build_staff_counts.py; mapping/staff_counts.csv): its own file, read only by the site's
+    # staff-counts section, and written before budget.json so each figure's document index points into its `docs`. A
+    # government that keeps no such CSV writes nothing here and its pages stay as they were.
+    build_staff_counts.write(GOV, out, docs)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "changes.json", changes)
     gaap = build_gaap_fund_balance(processed)
     if gaap:
         write_json(out / "fund_balance_gaap.json", gaap)
+    # Staff roles (scripts/build_roles.py; mapping/state_staff.yaml): its own file, read only by the roles page. A
+    # government with no role tables writes nothing here and its pages stay as they were.
+    build_roles.write(processed, GOV, out)
     return budget
 
 

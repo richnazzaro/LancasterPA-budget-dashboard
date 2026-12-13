@@ -31,6 +31,7 @@ FILES = [
     ("about.schema.json", "whoever writes the government's About page: the site's sources, checks and limits, in its own words"),
     ("projects.schema.json", "whoever keeps a government's project pages: the reader text and the documents behind the project CSVs"),
     ("tax_limit.schema.json", "whoever sets up a legal tax limit test"),
+    ("state_staff.schema.json", "whoever sets up the staff roles page from the state's staff report"),
 ]
 
 
