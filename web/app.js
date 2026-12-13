@@ -2695,7 +2695,7 @@
       <h2 class="panel-title" id="owes-t">${esc(SENT('owes_title'))}</h2>
       <p class="panel-note">${SENT('owes_note')}</p>${totalLine}
       <div class="ye-charts">${charts}</div>
-      ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}${projectOwesHTML()}
+      ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}${has('debt_schedule') ? `<div id="owes-sched">${debtScheduleHTML()}</div>` : ''}${projectOwesHTML()}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}${withDebt && auA() && auSched() ? auditedDebt(null) : ''}</section>`;
   }
   function drawOwes() {
@@ -2766,6 +2766,71 @@
     }
     const split = andList(L.parts.map((p) => `${esc(fn(D.funds[p.fi]))} ${L.amount(p.v, p.list)}`));
     return `<p class="panel-note">${told(say(tpl, { year: esc(yl(L.y)), amount: L.whole, split }))}</p>`;
+  }
+
+  /* ---------- The government's own debt schedule (web/debt.json, mapping/debt_schedule.csv) ----------
+     Inside the panel above, after the newest budget year's debt-payment sentence: the bond and note schedule the
+     government publishes itself, every series with the principal outstanding on its date, the payments the schedule
+     lists to its last year, and the schedule's own table of each series by year. Its figures are the schedule's, not
+     the audited statements' balances the panel draws above, and it says so: the two are never added. The block is
+     fetched only when the government's manifest has the feature (features.debt_schedule), and it draws nothing until
+     the file arrives. Words: kinds/<kind>.yaml `text.owes_schedule*`; the schedule's own footnote is a content block
+     (`debt_schedule_footnote`); the document's title, address and note come from government.yaml. */
+  let DEBT;     // undefined: not fetched; null: none; else debt.json
+  let debtLoad; // the one fetch, so a redraw does not ask again
+  function debtData() {
+    if (!debtLoad) debtLoad = fetch(`${CFG.data_path}debt.json`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null))
+      .catch(() => null).then((d) => (DEBT = d));
+    return debtLoad;
+  }
+  async function mountDebtSchedule() {
+    if (!has('debt_schedule')) return;
+    if (DEBT === undefined) await debtData();
+    const el = $('owes-sched');
+    if (el && DEBT) el.innerHTML = debtScheduleHTML();
+  }
+  function debtScheduleHTML() {
+    const B = DEBT, tpl = SENT('owes_schedule');
+    if (!B || !tpl) return '';
+    const say = (t, vars) => Object.entries(vars).reduce((h, [k, v]) => h.replace(`{${k}}`, () => v), t);
+    // Every figure opens the schedule's own page (one page, `d` 0).
+    const amo = (x) => `<a class="src" href="${CFG.pdf_path}${B.doc.path.split('/').map(encodeURIComponent).join('/')}#page=${x.p}" target="_blank" rel="noopener" title="View in the ${esc(B.doc.title)}" aria-label="${esc(money(x.v))}: open the ${esc(B.doc.title)}, page ${x.p}">${money(x.v)}</a>`;
+    const lastYear = B.years.length ? B.years[B.years.length - 1].y : null;
+    const series = [...B.series].sort((a, b) => ((b.principal ? b.principal.v : 0) - (a.principal ? a.principal.v : 0)));
+    const purpose = (s) => (!s.purpose_code ? '—'
+      : !s.new_money_project ? esc(s.purpose_code)
+        : esc(say(SENT('owes_schedule_project', '{purpose} · {project}'), { purpose: s.purpose_code, project: s.new_money_project })));
+    const bySeries = series.map((s) => `<tr><th scope="row">${esc(s.name)}</th><td>${purpose(s)}</td>
+        <td>${s.call_date ? esc(longDate(s.call_date)) : '—'}</td><td class="num">${s.principal ? amo(s.principal) : '—'}</td>
+        <td class="num">${s.total ? amo(s.total) : '—'}</td><td class="num">${s.last_year ? yl(s.last_year) : '—'}</td></tr>`).join('');
+    const lastAll = Math.max(...series.map((s) => s.last_year || 0));
+    const allRow = `<tr class="sched-all"><th scope="row">${esc(SENT('owes_schedule_all', 'All series'))}</th><td></td><td></td>
+        <td class="num">${B.principal ? amo(B.principal) : '—'}</td><td class="num">${B.total ? amo(B.total) : '—'}</td>
+        <td class="num">${lastAll ? yl(lastAll) : '—'}</td></tr>`;
+    // The schedule itself, series by series and year by year, from the same rows: an empty cell is a year the
+    // schedule prints no payment for that series.
+    const pay = (s, y) => s.payments.find((x) => x.y === y);
+    const head = `<tr><th scope="col">${esc(SENT('owes_schedule_year_head', 'Year'))}</th>${series.map((s) => `<th scope="col" class="num">${esc(s.name)}</th>`).join('')}<th scope="col" class="num">${esc(SENT('owes_schedule_total_head', 'Total'))}</th></tr>`;
+    const body = B.years.map((y) => `<tr><th scope="row">${yl(y.y)}</th>${series.map((s) => {
+      const p = pay(s, y.y);
+      return `<td class="num">${p ? amo(p) : '–'}</td>`;
+    }).join('')}<td class="num">${amo(y)}</td></tr>`).join('');
+    const foot = `<tr><th scope="row">${esc(SENT('owes_schedule_totals', 'TOTALS'))}</th>${series.map((s) => `<td class="num">${s.total ? amo(s.total) : '–'}</td>`).join('')}<td class="num">${B.total ? amo(B.total) : '–'}</td></tr>`;
+    const legend = SENT('owes_schedule_legend') ? `<p class="panel-note">${SENT('owes_schedule_legend')}</p>` : '';
+    const footnote = SENT('debt_schedule_footnote') ? `<p class="draw-note">${SENT('debt_schedule_footnote')}</p>` : '';
+    const basis = SENT('owes_schedule_basis') ? `<p class="panel-note">${SENT('owes_schedule_basis')}</p>` : '';
+    const doc = `<p class="draw-note">${esc(B.doc.title)}${B.doc.url ? ` (<a href="${esc(B.doc.url)}" target="_blank" rel="noopener">published here</a>)` : ''}${B.doc.note ? `. ${esc(B.doc.note)}` : ''}</p>`;
+    return `<p class="panel-note">${say(tpl, { date: esc(B.principal_as_of ? longDate(B.principal_as_of) : ''), year: lastYear ? yl(lastYear) : '' })}</p>
+      <div class="table-scroll"><table class="table tight debt-sched" aria-label="${esc(B.doc.title)}">
+        <thead><tr><th scope="col">${esc(SENT('owes_schedule_h_series', 'Series'))}</th><th scope="col">${esc(SENT('owes_schedule_h_purpose', 'Purpose'))}</th>
+          <th scope="col">${esc(SENT('owes_schedule_h_call', 'Call date'))}</th><th scope="col" class="num">${esc(SENT('owes_schedule_h_principal', 'Principal outstanding'))}</th>
+          <th scope="col" class="num">${esc(say(SENT('owes_schedule_h_payments', 'Payments to {year}'), { year: lastYear ? yl(lastYear) : '' }))}</th>
+          <th scope="col" class="num">${esc(SENT('owes_schedule_h_last', 'Last payment'))}</th></tr></thead>
+        <tbody>${bySeries}${allRow}</tbody></table></div>${legend}${basis}
+      <details class="values"><summary>${esc(SENT('owes_schedule_fold', 'Show each series by year'))}</summary>
+        <div class="table-scroll"><table class="table tight debt-sched-years" aria-label="${esc(`${B.doc.title}: each series by year`)}">
+          <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div></details>
+      ${footnote}${doc}`;
   }
 
   /* ---------- Pensions (budget.json `pensions`, mapping/pensions.csv) ----------
@@ -5379,7 +5444,7 @@
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };

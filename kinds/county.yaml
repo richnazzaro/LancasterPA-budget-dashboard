@@ -39,6 +39,21 @@ text:                            # sentences that differ by kind (inline Markdow
   owes_other: "At {date} the report lists another {amount} of long-term liabilities besides borrowing and bond premium (such as pension and OPEB liabilities, accrued leave and leases). They are not borrowing, and this page never adds them to it."
   owes_payments: "The {year} budget pays {amount} of principal and interest on this debt: {split}."   # web/app.js owesPaymentsHTML: the newest budget year's debt-payment lines (government.yaml debt_service); {split} names each fund's own share
   owes_payments_one_fund: "The {year} budget pays {amount} of principal and interest on this debt, all from the {fund}."   # the same sentence where one fund carries every debt-payment line
+  owes_schedule: "The County's own debt schedule lists every bond and note it owes: the principal outstanding on {date} and what it pays each year to {year}."   # web/app.js debtScheduleHTML: the government's debt schedule (mapping/debt_schedule.csv), {date} and {year} from the data
+  owes_schedule_h_series: Series
+  owes_schedule_h_purpose: Purpose
+  owes_schedule_h_call: Call date
+  owes_schedule_h_principal: Principal outstanding
+  owes_schedule_h_payments: "Payments to {year}"
+  owes_schedule_h_last: Last payment
+  owes_schedule_all: All series   # the schedule's own name for its total row and column
+  owes_schedule_project: "{purpose} · {project}"   # the purpose cell where the schedule names the new-money project as well as the codes
+  owes_schedule_legend: "NM = new money, CR = current refunding, AR = advance refunding, DR = debt restructuring."
+  owes_schedule_fold: "Show each series by year"
+  owes_schedule_year_head: Year
+  owes_schedule_total_head: Total
+  owes_schedule_totals: TOTALS   # the schedule's own total row and column
+  owes_schedule_basis: "The figures in this schedule are the County's own schedule as of its dates; the balances above come from the audited statements at each December 31; the two are not added."
   pension_title: County pension plan   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
   pension_note: "The County's pension plan, from its audited financial statements. A plan is funded to the extent its investments cover what it owes its members: at 100% it holds as much as it owes, below that the County owes the difference (the net pension liability), above it the plan holds a surplus. Each year's figures are labelled with where the report prints them; the supplementary schedules are not audited."
   pension_basis_rsi: "From the audit report's supplementary schedule, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)

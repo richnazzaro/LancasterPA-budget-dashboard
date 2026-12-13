@@ -1709,3 +1709,14 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .prj-scen th, .prj-scen td { padding-left: 8px; padding-right: 8px; }
 .prj-scen td[colspan] { white-space: normal; }
 @media (max-width: 639px) { .prj-wide { min-width: 36rem; } .prj-eq { min-width: 38rem; } .prj-scen { min-width: 52rem; } }
+
+/* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
+   a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page
+   never scrolls sideways. The All series row and the TOTALS row are the schedule's own printed totals. */
+.debt-sched th[scope="row"] { white-space: normal; min-width: 13rem; }
+.debt-sched td:nth-child(3) { white-space: nowrap; }
+.debt-sched th.num, .debt-sched td.num { white-space: nowrap; }
+.debt-sched tr.sched-all th, .debt-sched tr.sched-all td { font-weight: 600; border-top: 2px solid var(--fg); }
+.debt-sched-years th, .debt-sched-years td { padding-left: 8px; padding-right: 8px; }
+.debt-sched-years thead th { vertical-align: bottom; }
+@media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }
