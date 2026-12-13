@@ -46,6 +46,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [population.csv](#populationcsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [site_corrections.csv](#site_correctionscsv)
+  - [staff_counts.csv](#staff_countscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
   - [tax_limit_lines.csv](#tax_limit_linescsv)
   - [tax_rates.csv](#tax_ratescsv)
@@ -179,6 +180,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
+| `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -982,6 +984,24 @@ Schema: `schemas/csv/site_corrections.schema.json`. Today's file(s): `government
 | `page` | text | column yes, value may be empty | The page it was on, in a reader's words ("About", "Funds and terms"). May be blank when it affected the whole site. | `About` |
 | `what_was_wrong` | text | yes | What the page said or showed, in plain words, as a reader met it. No page numbers or file names. | `The 2027 Proposed budget was described as adopted on December 24, 2...` |
 | `what_changed` | text | yes | What it says or shows now. | `The adoption date is attached only to the 2026 budget it belongs to.` |
+
+### staff_counts.csv
+
+The government's staff counts, kept by hand: one row per measure, year and printed group, plus that measure's printed total row. A row gives the count the printed table shows for one group (a department, or a function for an audit report that groups them), each on the cited page of the cited document. scripts/build_staff_counts.py turns it into web/&lt;data_path&gt;/staff_counts.json: the printed groups in their printed order, every year's total, and each figure with the document and page it comes from. scripts/check_staff_counts.py re-adds every year's groups to its printed total. The counts are people or funded positions as the document prints them, never a per-person record and never a salary.
+
+Schema: `schemas/csv/staff_counts.schema.json`. Today's file(s): `governments/lancaster-county/mapping/staff_counts.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `measure` | choice: `employees_full_time`, `employees_all_funds`, `positions_funded` | yes | What is counted. employees_full_time = the audited report's full-time employees by function; employees_all_funds = the budget presentation's employees by department; positions_funded = the budget presentation's funded positions by department. | `employees_full_time` |
+| `year` | year | column yes, value may be empty | The year the count is for: the calendar year the count ends in. | `2016` |
+| `as_of` | text | column yes, value may be empty | The date the count is as of, YYYY-MM-DD: the year-end the printed column is measured at, the same for every row of one measure and year. | `2016-12-31` |
+| `group` | text | yes | The group the count is for, as the document prints it: a department's name, or a function's name where the audit report groups departments into functions. A total row's group is the whole it totals (All departments, All functions), never a group of its own. | `Public safety` |
+| `value` | number | column yes, value may be empty | The printed count: people for a people measure, funded positions for a positions measure. The total row's value is the total the document prints, never our sum of the groups. | `1647` |
+| `is_total` | true or false: `true`, `false` | yes | true on the one row per measure and year that carries the document's printed total, false on every group row. A measure's groups added together equal this row's value, which scripts/check_staff_counts.py re-adds. | `false` |
+| `source_doc` | text | column yes, value may be empty | The document in the repository that prints the table, as a path under the government's sources folder (a presentation saved at the top of it, an audited report in its ACFR/ folder). scripts/build_staff_counts.py shortens it to the file name the site stores and gives every figure that document's index. | `governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page that prints the row, counted from the document's first page (not the printed page number). scripts/check_staff_counts.py requires it to be a page of that document. | `142` |
+| `unit` | choice: `people`, `positions` | yes | What a count of this measure counts: people (a head count) or positions (posts funded whether or not someone holds one). Every row of one measure carries the same unit. | `people` |
 
 ### staffing_corrections.csv
 

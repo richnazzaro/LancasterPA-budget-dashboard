@@ -1682,6 +1682,23 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .roles-ledger td.num { white-space: nowrap; }
   .roles-ledger tbody th { font-size: 16px; line-height: 23px; }
 }
+/* Staff counts (the Overview's Staff section where a government prints staff as counts): the by-function ledger wraps its
+   long headings and function names, its share column stays on one line, and the department table's printed Grand Total
+   foots the columns the way a ledger's foot row does. */
+.staff-counts-ledger thead th, .staff-counts-ledger th[scope="row"] { white-space: normal; }
+.staff-counts-ledger .share-cell { white-space: nowrap; }
+/* The house bar takes 60% of its cell; in this four-column table that percentage is what makes the table's min-content
+   wider than its column and clips the last figure. A fixed bar leaves the number whole. */
+.staff-counts-ledger .share-cell .share-bar { width: 52px; max-width: 52px; }
+.staff-counts-ledger th .staff-counts-toggle { min-height: 0; }
+.staff-counts-ledger .roles-sub th { font-family: var(--font); font-size: 14px; line-height: 20px; }
+/* A note that follows a table (the deck's own sentence, this site's sum): the house note tucks up under a heading, so
+   after a table it overlaps the last row's rule and needs its own top margin. */
+.staff-counts-say { margin-top: 10px; }
+.staff-counts-dept th[scope="row"] { white-space: normal; }
+.staff-counts-dept td.num { white-space: nowrap; }
+.staff-counts-dept tfoot th, .staff-counts-dept tfoot td { font-weight: 700; border-top: 2px solid var(--fg); }
+@media (max-width: 767px) { .staff-counts-ledger th, .staff-counts-ledger td { padding-left: 8px; padding-right: 8px; } .staff-counts-ledger tbody th { font-size: 16px; line-height: 23px; } }
 /* Capital plan (/<route>/capital): the ledger carries the funds by year, the project table carries the five-year total,
    and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
    measure. */

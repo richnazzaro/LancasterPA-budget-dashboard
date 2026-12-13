@@ -119,6 +119,8 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "capital": (data / "capital.json").exists(),
         # Staff roles are their own file (scripts/build_roles.py): the page shows where the build wrote one.
         "roles": (data / "roles.json").exists(),
+        # Staff counts are their own file (scripts/build_staff_counts.py): the section shows where the build wrote one.
+        "staff_counts": (data / "staff_counts.json").exists(),
         # The What changed page either offers every pair of figures the site has (more than one comparison in the
         # changes data) or only the pairs the government's data holds.
         "changes_any_pair": len(changes.get("comparisons") or {}) > 1,

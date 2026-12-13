@@ -80,6 +80,7 @@ from build_debt import build_audited_debt
 from build_population import build_population
 from build_pensions import build_pensions
 import build_roles
+import build_staff_counts
 from changes import compare, change_notes
 import govconfig
 import income_rules
@@ -1061,6 +1062,10 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
         "policy": [],
     }
     out.mkdir(parents=True, exist_ok=True)
+    # Staff counts (scripts/build_staff_counts.py; mapping/staff_counts.csv): its own file, read only by the site's
+    # staff-counts section, and written before budget.json so each figure's document index points into its `docs`. A
+    # government that keeps no such CSV writes nothing here and its pages stay as they were.
+    build_staff_counts.write(GOV, out, docs)
     write_json(out / "budget.json", budget)
     write_json(out / "conflicts.json", conflicts)
     write_json(out / "changes.json", changes)

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/staff_counts.schema.json",
+  "title": "staff_counts.csv",
+  "description": "The government's staff counts, kept by hand: one row per measure, year and printed group, plus that measure's printed total row. A row gives the count the printed table shows for one group (a department, or a function for an audit report that groups them), each on the cited page of the cited document. scripts/build_staff_counts.py turns it into web/<data_path>/staff_counts.json: the printed groups in their printed order, every year's total, and each figure with the document and page it comes from. scripts/check_staff_counts.py re-adds every year's groups to its printed total. The counts are people or funded positions as the document prints them, never a per-person record and never a salary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["measure", "year", "as_of", "group", "value", "is_total", "source_doc", "source_page", "unit"],
+  "properties": {
+    "measure": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "What is counted. employees_full_time = the audited report's full-time employees by function; employees_all_funds = the budget presentation's employees by department; positions_funded = the budget presentation's funded positions by department.",
+      "enum": ["employees_full_time", "employees_all_funds", "positions_funded"],
+      "examples": ["employees_full_time"]
+    },
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The year the count is for: the calendar year the count ends in.",
+      "pattern": "^(19|20|21)\\d\\d$",
+      "examples": ["2016"]
+    },
+    "as_of": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the count is as of, YYYY-MM-DD: the year-end the printed column is measured at, the same for every row of one measure and year.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2016-12-31"]
+    },
+    "group": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The group the count is for, as the document prints it: a department's name, or a function's name where the audit report groups departments into functions. A total row's group is the whole it totals (All departments, All functions), never a group of its own.",
+      "minLength": 1,
+      "examples": ["Public safety"]
+    },
+    "value": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The printed count: people for a people measure, funded positions for a positions measure. The total row's value is the total the document prints, never our sum of the groups.",
+      "pattern": "^[0-9]+$",
+      "examples": ["1647"]
+    },
+    "is_total": {
+      "type": "string",
+      "x-type": "true or false",
+      "description": "true on the one row per measure and year that carries the document's printed total, false on every group row. A measure's groups added together equal this row's value, which scripts/check_staff_counts.py re-adds.",
+      "enum": ["true", "false"],
+      "examples": ["false"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The document in the repository that prints the table, as a path under the government's sources folder (a presentation saved at the top of it, an audited report in its ACFR/ folder). scripts/build_staff_counts.py shortens it to the file name the site stores and gives every figure that document's index.",
+      "pattern": ".+\\.pdf$",
+      "examples": ["governments/lancaster-county/sources/ACFR/County-ACFR-2025.pdf"]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The PDF page that prints the row, counted from the document's first page (not the printed page number). scripts/check_staff_counts.py requires it to be a page of that document.",
+      "pattern": "^[1-9]\\d*$",
+      "examples": ["142"]
+    },
+    "unit": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "What a count of this measure counts: people (a head count) or positions (posts funded whether or not someone holds one). Every row of one measure carries the same unit.",
+      "enum": ["people", "positions"],
+      "examples": ["people"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"measure": {"const": "employees_full_time"}}, "required": ["measure"]},
+      "then": {"properties": {"unit": {"const": "people"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "employees_all_funds"}}, "required": ["measure"]},
+      "then": {"properties": {"unit": {"const": "people"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "positions_funded"}}, "required": ["measure"]},
+      "then": {"properties": {"unit": {"const": "positions"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "employees_full_time"}, "is_total": {"const": "true"}},
+             "required": ["measure", "is_total"]},
+      "then": {"properties": {"group": {"const": "All functions"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "employees_full_time"}}, "required": ["measure"]},
+      "then": {
+        "if": {"properties": {"is_total": {"const": "false"}}, "required": ["is_total"]},
+        "then": {"properties": {"group": {"not": {"const": "All functions"}}}}
+      }
+    },
+    {
+      "if": {"properties": {"measure": {"const": "employees_all_funds"}, "is_total": {"const": "true"}},
+             "required": ["measure", "is_total"]},
+      "then": {"properties": {"group": {"const": "All departments"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "employees_all_funds"}}, "required": ["measure"]},
+      "then": {
+        "if": {"properties": {"is_total": {"const": "false"}}, "required": ["is_total"]},
+        "then": {"properties": {"group": {"not": {"const": "All departments"}}}}
+      }
+    },
+    {
+      "if": {"properties": {"measure": {"const": "positions_funded"}, "is_total": {"const": "true"}},
+             "required": ["measure", "is_total"]},
+      "then": {"properties": {"group": {"const": "All departments"}}}
+    },
+    {
+      "if": {"properties": {"measure": {"const": "positions_funded"}}, "required": ["measure"]},
+      "then": {
+        "if": {"properties": {"is_total": {"const": "false"}}, "required": ["is_total"]},
+        "then": {"properties": {"group": {"not": {"const": "All departments"}}}}
+      }
+    }
+  ]
+}
