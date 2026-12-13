@@ -359,6 +359,7 @@
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
     else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
+    else if (parts[0] === 'project' && parts[1] && !parts[2] && (GOV(ent)?.projects || []).some((p) => p.slug === parts[1])) r = { name: 'project', slug: parts[1] }; // a page per project in projects.json (manifest `projects`)
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
     else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
@@ -2694,7 +2695,7 @@
       <h2 class="panel-title" id="owes-t">${esc(SENT('owes_title'))}</h2>
       <p class="panel-note">${SENT('owes_note')}</p>${totalLine}
       <div class="ye-charts">${charts}</div>
-      ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}
+      ${SENT('owes_rates_note') ? `<p class="panel-note">${SENT('owes_rates_note')}</p>` : ''}${owesPaymentsHTML()}${projectOwesHTML()}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(SENT('owes_title'))}"><thead><tr><th scope="col">${esc(SENT('owes_date_head', 'Year-end'))}</th>${O.funds.map((f) => `<th scope="col" class="num">${calcHead(f)}</th>`).join('')}${many ? `<th scope="col" class="num">${calcHead(SENT('owes_total_head', 'Total'))}</th>` : ''}</tr></thead><tbody>${rowsHTML}</tbody></table></div></details>${otherLine}${withDebt && auA() && auSched() ? auditedDebt(null) : ''}</section>`;
   }
   function drawOwes() {
@@ -4245,7 +4246,7 @@
     document.title = pageTitle(`${name} ${seriesLabel(k)}`);
     // A one-level department is its own unit, so an elected office says so here (its bureau page is this page).
     const soloUnit = O.flat ? O.units.find((u) => u.dept === di) : null;
-    const about = (soloUnit ? electedLineHTML(soloUnit) : '') + aboutHTML('What does this department do?', dept.desc);
+    const about = (soloUnit ? electedLineHTML(soloUnit) : '') + aboutHTML('What does this department do?', dept.desc) + projectDeptHTML(dept.code); // a project page that names this department (projects.yaml links.departments)
     const thin = !!(D.granularity && D.granularity[key(S.y, S.m)] === 'department');
     // A department that both takes in and spends shows both sides at once (E1): both totals in the header, one flow,
     // and the spending side's ledger in place of the bureau cards, which would list the same units again.
@@ -5386,6 +5387,7 @@
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'capital') page = await capitalPage();
+    else if (route.name === 'project') page = await projectPage(route);
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -5402,7 +5404,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : 'home'; // a project page has no header entry, so its outline closes the list; the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -6879,6 +6881,175 @@ ${L.columns.map((keys) => `        <div class="about-col">
         });
       },
     };
+  }
+
+  /* ---------- Project pages (/<route>/project/<slug>) ----------
+     One undertaking the budget books only touch (a new building and the borrowing for it), from projects.json
+     (scripts/build_projects.py): the government's content/projects.yaml text and its hand-kept project CSVs. Every
+     figure links to its page through the file's own document list (P.docs), never the operating books'; a sum or a
+     ratio the page makes itself carries CALC_TAG. A scenario's years are never budget years: they appear only here.
+     Linked from the Overview's debt panel and from the department pages projects.yaml names (manifest `projects`),
+     never from the header. The file is fetched once, when a project page first opens. */
+  let PRJ;                                     // undefined: not fetched; null: none; else projects.json
+  const prjHref = (P, ref) => `${CFG.pdf_path}${P.docs[ref.d].path.split('/').map(encodeURIComponent).join('/')}#page=${ref.p}`;
+  const prjSrc = (P, text, ref, cls = '') => {
+    const t = P.docs[ref.d].title;
+    return `<a class="src${cls}" href="${prjHref(P, ref)}" target="_blank" rel="noopener" title="View in the ${esc(t)}" aria-label="${esc(String(text).replace(/<[^>]*>/g, ''))}: open the ${esc(t)}, page ${ref.p}">${text}</a>`;
+  };
+  // Reader text from projects.yaml: its doc links ([text](doc:key#page)) open their page, underlined dotted and free to
+  // wrap as prose (a.src.cite.prj-c), unlike an amount; outside links open a new tab.
+  const prjText = (P, html) => String(html || '')
+    .replace(/<a class="src" data-doc="(\d+)" data-page="(\d+)">([\s\S]*?)<\/a>/g, (m, d, p, t) => prjSrc(P, t, { d: +d, p: +p }, ' cite prj-c'))
+    .replace(/<a href="(https?:[^"]+)">/g, '<a href="$1" target="_blank" rel="noopener">');
+  // One colour per scenario line, from the :root palette (no red, no orange); the existing schedule's bars are CMP.
+  const prjColors = () => [PALETTE[0], PALETTE[5], PALETTE[2], SEL, PALETTE[4], PALETTE[7]];
+  const prjAddr = (slug) => eh(`project/${slug}`);
+  // A link sentence (manifest `projects[].links`): {href} is the project page's address.
+  const prjLink = (p, html) => `<p class="panel-note prj-link">${String(html).replace(/\{href\}/g, esc(prjAddr(p.slug)))}</p>`;
+  const projectOwesHTML = () => (has('projects') ? (CFG.projects || []).filter((p) => p.links?.overview).map((p) => prjLink(p, p.links.overview)).join('') : '');
+  const projectDeptHTML = (code) => (has('projects') ? (CFG.projects || []).flatMap((p) => (p.links?.departments || []).filter((x) => x.code === code).map((x) => prjLink(p, x.text))).join('') : '');
+  async function projectPage(r) {
+    if (PRJ === undefined) {
+      PRJ = await fetch(`${CFG.data_path}projects.json`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    }
+    const P = PRJ, p = P && P.projects.find((x) => x.slug === r.slug);
+    if (!p) return notFound('Page');
+    document.title = pageTitle(p.title);
+    const T = (h) => prjText(P, h), N = p.panels, D2 = p.financing ? P.debt : null, E = p.financing ? P.equivalents : null;
+    const scen = p.financing ? P.scenarios || [] : [], pub = scen.filter((s) => s.published);
+    const yes = (b) => (b == null ? '–' : b ? 'Yes' : 'No');
+    const panel = (id, title, body) => `<section class="panel" id="sec-prj-${id}" tabindex="-1" aria-labelledby="prj-${id}-t">
+        <h2 class="panel-title" id="prj-${id}-t">${esc(title)}</h2>${body}</section>`;
+    const note = (h) => (h ? `<p class="panel-note">${T(h)}</p>` : '');
+    const calcHead = (label) => `${esc(label)}<span class="calc-tag calc-head">calculated</span>`;
+
+    const glance = `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(N.glance.title)}"><tbody>
+        ${p.facts.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td>${T(f.text)}</td></tr>`).join('')}</tbody></table></div>`;
+
+    const decisions = `${note(N.decisions.note)}<div class="table-scroll"><table class="table prj-t prj-wide" aria-label="${esc(N.decisions.title)}">
+        <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col">Vote</th></tr></thead>
+        <tbody>${p.milestones.map((m) => `<tr><th scope="row">${prjSrc(P, esc(longDate(m.date)), m)}</th>
+          <td>${esc(m.event)}${m.url ? ` <a class="prj-origin" href="${esc(m.url)}" target="_blank" rel="noopener">Posted by the ${esc(V('self_reference', 'government').replace(/^the /i, ''))}</a>` : ''}</td>
+          <td>${m.vote ? esc(m.vote) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+
+    const estimates = `${note(N.estimates.note)}<div class="table-scroll"><table class="table prj-t" aria-label="${esc(N.estimates.title)}">
+        <thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody>${p.estimates.map((x) => `<tr><th scope="row">${esc(x.estimator)}<span class="cap-paid-note">${esc(longDate(x.as_of))}${x.scope ? `. ${esc(x.scope)}` : ''}</span></th>
+          <td class="num">${x.low === x.high ? prjSrc(P, money(x.low), x) : `${prjSrc(P, money(x.low), x)} to ${prjSrc(P, money(x.high), x)}`}</td></tr>`).join('')}</tbody></table></div>`;
+
+    // In the budget year: the operating budget's debt-service lines, the existing schedule's total and every published
+    // scenario's bar for the year, side by side and never reconciled.
+    const by = E ? E.year : D.newest_year;
+    const L = budgetLines((CFG.debt_service || {}).codes || []);
+    const sideRows = [];
+    if (L) sideRows.push(`<tr><th scope="row">${esc(`${yl(L.y)} budget: ${andList([...new Set(L.hit.map((x) => x.name))])}`)}</th><td class="num">${L.whole}${L.hit.length > 1 ? ` ${CALC_TAG}` : ''}</td></tr>`);
+    const dy = D2 ? D2.years.find((y) => y.y === by) : null;
+    if (dy) sideRows.push(`<tr><th scope="row">${esc(`Existing debt schedule, ${yl(by)} total`)}</th><td class="num">${prjSrc(P, money(dy.v), dy)}</td></tr>`);
+    for (const s of pub) {
+      const a = s.years.find((y) => y.y === by);
+      if (a) sideRows.push(`<tr><th scope="row">${esc(`Scenario ${s.n}: ${s.title}, ${yl(by)}`)}</th><td class="num">${prjSrc(P, money(a.v), a)}</td></tr>`);
+    }
+    const kindWord = { revenue: 'Revenue', new_expense: 'Expense', rollover_expense: 'Expense carried over' };
+    const budget = `${note(N.budget.note)}${sideRows.length ? `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(`Debt service in ${yl(by)}`)}">
+        <thead><tr><th scope="col">Debt service in ${esc(yl(by))}</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${sideRows.join('')}</tbody></table></div>` : ''}
+      ${p.budget_lines.length ? `${note(N.budget.lines_note)}<div class="table-scroll"><table class="table prj-t prj-wide" aria-label="${esc(N.budget.lines_note ? N.budget.lines_note.replace(/<[^>]*>/g, '') : 'Budget lines')}">
+        <thead><tr><th scope="col">Line</th><th scope="col">Fund</th><th scope="col">Kind</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody>${p.budget_lines.map((b) => `<tr><th scope="row">${esc(b.line)}${b.note ? `<span class="cap-paid-note">${esc(b.note)}</span>` : ''}</th><td>${esc(b.fund)}</td><td>${esc(kindWord[b.kind] || b.kind)}</td><td class="num">${prjSrc(P, money(b.v), b)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+
+    const debtYears = D2 ? D2.years : [];
+    const debt = D2 ? `${note(P.debt_text?.note)}
+      <figure class="prj-fig"><div class="chart-box short"><canvas id="prj-debt-c" role="img" aria-label="${esc(`${P.debt_text?.title || ''}: debt service by year, ${yl(debtYears[0].y)} to ${yl(debtYears[debtYears.length - 1].y)}. ${debtYears.map((y) => `${yl(y.y)}: ${money(y.v)}`).join('; ')}.`)}"></canvas></div></figure>
+      ${D2.principal ? `<p class="cap-fact">Principal outstanding at ${esc(longDate(D2.principal.as_of))}: ${prjSrc(P, money(D2.principal.v), D2.principal)}${D2.total ? `; debt service still to pay, ${yl(debtYears[0].y)}–${yl(debtYears[debtYears.length - 1].y)}: ${prjSrc(P, money(D2.total.v), D2.total)}` : ''}.</p>` : ''}
+      <details class="values"><summary>Show the ${debtYears.length} years</summary><div class="table-scroll"><table class="table tight" aria-label="${esc(P.debt_text?.title || 'Debt service by year')}">
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Debt service</th></tr></thead>
+        <tbody>${debtYears.map((y) => `<tr><th scope="row">${yl(y.y)}</th><td class="num">${prjSrc(P, money(y.v), y)}</td></tr>`).join('')}</tbody></table></div></details>
+      <p class="draw-note">${esc(P.docs[debtYears[0].d].title)}${P.docs[debtYears[0].d].url ? ` (<a href="${esc(P.docs[debtYears[0].d].url)}" target="_blank" rel="noopener">published here</a>)` : ''}${P.docs[debtYears[0].d].note ? `. ${esc(P.docs[debtYears[0].d].note)}` : ''}</p>` : '';
+
+    const chartYears = [...new Set(pub.flatMap((s) => s.years.map((y) => y.y)))].sort((a, b) => a - b);
+    const deck = pub.length ? P.docs[pub[0].d] : null;
+    const scenRow = (s) => (s.published
+      ? `<tr><th scope="row">${prjSrc(P, esc(`Scenario ${s.n}: ${s.title}`), s)}</th><td class="num">${s.financings ?? '–'}</td><td class="num">${s.phase_in_years ?? '–'}</td>
+          <td class="num">${s.level_from ? `${yl(s.level_from)}–${yl(s.level_to)}` : '–'}</td><td class="num">${s.final_maturity ? yl(s.final_maturity) : '–'}</td>
+          <td>${yes(s.restructuring)}</td><td>${yes(s.capitalized_interest)}</td><td>${yes(s.reserves)}</td>
+          <td class="num">${s.project_financed != null ? prjSrc(P, money(s.project_financed), s) : '–'}</td><td class="num">${s.total_cost != null ? prjSrc(P, money(s.total_cost), s) : '–'}</td></tr>`
+      : `<tr><th scope="row">${esc(`Scenario ${s.n}: ${s.title}`)}</th><td colspan="9">${prjSrc(P, esc(N.financing.unpublished_row.replace('{date}', s.presented_on)), s)}</td></tr>`);
+    const financing = scen.length ? `${note(N.financing.note)}
+      ${pub.length ? `<figure class="prj-fig"><ul class="trend-legend prj-legend">${pub.map((s, i) => `<li><i class="ln" style="border-top-color:${prjColors()[i % prjColors().length]}"></i>${esc(`Scenario ${s.n}: ${s.title}`)}</li>`).join('')}${D2 ? `<li><i class="sw" style="background:${CMP}"></i>${esc(P.debt_text?.title || '')}</li>` : ''}</ul><div class="chart-box"><canvas id="prj-fin-c" role="img" aria-label="${esc(`Total debt service by year, ${yl(chartYears[0])} to ${yl(chartYears[chartYears.length - 1])}: the existing schedule as bars and each scenario as a line. ${pub.map((s) => `Scenario ${s.n}: ${s.years.map((y) => `${yl(y.y)} ${money(y.v)}`).join(', ')}`).join('. ')}. The values are in the tables on this page.`)}"></canvas></div>
+        <figcaption class="draw-note">${T(N.financing.caption)}${deck ? ` ${esc(deck.title)}${deck.note ? `: ${esc(deck.note)}` : ''}${deck.url ? ` <a href="${esc(deck.url)}" target="_blank" rel="noopener">The published copy</a>.` : ''}` : ''}</figcaption></figure>` : ''}
+      <div class="table-scroll"><table class="table prj-t prj-scen" aria-label="${esc(N.financing.title)}">
+        <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Financings</th><th scope="col" class="num">Phase-in years</th><th scope="col" class="num">Level payments</th><th scope="col" class="num">Final maturity</th><th scope="col">Restructuring</th><th scope="col">Capitalized interest</th><th scope="col">Use of reserves</th><th scope="col" class="num">Total financed</th><th scope="col" class="num">Estimated total cost</th></tr></thead>
+        <tbody>${scen.map(scenRow).join('')}</tbody></table></div>
+      ${note(N.financing.preferences)}` : '';
+
+    // The equivalents: each published scenario year from the budget year on, in that year's terms. Computed here and
+    // labelled calculated; the inputs link to their pages. Never a tax estimate: the words come from projects.yaml.
+    let equiv = '';
+    if (E && pub.length) {
+      const mill = E.tax_line.v / E.rate.v;
+      const fund = fn(primFund());
+      const rowsE = [];
+      for (const s of pub) {
+        const base = s.years.find((y) => y.basis === 'actual');
+        if (!base) continue;
+        const ys = s.years.filter((y) => y.y >= E.year);
+        rowsE.push(`<tr class="cap-dept"><th colspan="6" scope="colgroup">${esc(`Scenario ${s.n}: ${s.title}`)}</th></tr>`);
+        for (const y of ys) {
+          const ch = y.v - base.v, mills = ch / mill;
+          rowsE.push(`<tr><th scope="row">${yl(y.y)}</th><td class="num">${prjSrc(P, money(y.v), y)}</td><td class="num">${calcLink(money(ch))}</td>
+            <td class="num">${calcLink(fmtPct((ch / E.spending.v) * 100))}</td><td class="num">${calcLink(mills.toFixed(4))}</td><td class="num">${calcLink(`$${(mills * 100).toFixed(2)}`)}</td></tr>`); // the site's own arithmetic: each links to what calculated means
+        }
+      }
+      const base0 = pub[0].years.find((y) => y.basis === 'actual');
+      equiv = `${note(N.equivalents.note)}
+        <div class="table-scroll"><table class="table prj-t prj-eq" aria-label="${esc(N.equivalents.heading)}"><caption class="prj-cap">${esc(N.equivalents.heading)}</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">Total debt service</th><th scope="col" class="num">${calcHead(`Change from ${yl(base0.y)}`)}</th>
+            <th scope="col" class="num">${calcHead(`Share of ${yl(E.year)} ${fund} spending`)}</th><th scope="col" class="num">${calcHead('Mill equivalent')}</th><th scope="col" class="num">${calcHead('Per $100,000 of assessed value')}</th></tr></thead>
+          <tbody>${rowsE.join('')}</tbody></table></div>
+        <p class="draw-note">The change is each year's total less the ${yl(base0.y)} actual, ${prjSrc(P, money(base0.v), base0)}. Share: the change divided by ${esc(fund)} spending in the ${yl(E.year)} budget, ${prjSrc(P, money(E.spending.v), E.spending)} (${esc(E.spending.label)}). Mill equivalent: the change divided by what one mill raised in ${yl(E.year)}, ${calcLink(money(mill))} ${CALC_TAG}, which is the ${esc(E.tax_line.label)} line, ${prjSrc(P, money(E.tax_line.v), E.tax_line)}, divided by the rate, ${prjSrc(P, `${E.rate.v} ${esc(E.rate.unit)}`, E.rate)}. Per $100,000 of assessed value: the mill equivalent times 100.</p>`;
+    }
+
+    const unpublished = `<ul class="prj-list">${p.not_published.map((x) => `<li>${T(x)}</li>`).join('')}</ul>${p.closing ? `<p class="panel-note">${T(p.closing)}</p>` : ''}
+      <h3 class="wc-h3">The documents on this page</h3>
+      <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (<a href="${esc(d.url)}" target="_blank" rel="noopener">published here</a>)` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul>`;
+
+    const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(p.title)}</h1>
+        <p class="lede-sm">${T(p.description)}</p><p class="lede-sm prj-status">${T(p.status)}</p></header>
+      ${panel('glance', N.glance.title, glance)}
+      ${p.milestones.length ? panel('decisions', N.decisions.title, decisions) : ''}
+      ${p.estimates.length ? panel('estimates', N.estimates.title, estimates) : ''}
+      ${sideRows.length || p.budget_lines.length ? panel('budget', N.budget.title, budget) : ''}
+      ${D2 ? panel('debt', P.debt_text?.title || '', debt) : ''}
+      ${scen.length ? panel('financing', N.financing.title, financing) : ''}
+      ${equiv ? panel('equivalents', N.equivalents.title, equiv) : ''}
+      ${panel('unpublished', N.unpublished.title, unpublished)}`;
+    return { html, after: () => drawProject(P, D2, pub, chartYears) };
+  }
+  function drawProject(P, D2, pub, chartYears) {
+    if (!window.Chart) return;
+    const th = chartTheme();
+    let tickFmt = null, tickSource = null;
+    const tickText = (n, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(n); };
+    const scales = { x: { ticks: { color: INK }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: th.tick, callback: (n, j, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } };
+    const anim = reduceMotion() ? false : { duration: 300 };
+    const dc = $('prj-debt-c');
+    if (dc && D2) {
+      charts.push(new Chart(dc, { type: 'bar',
+        data: { labels: D2.years.map((y) => yl(y.y)), datasets: [{ label: P.debt_text?.title || '', data: D2.years.map((y) => y.v), backgroundColor: CMP, borderWidth: 0, borderRadius: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: anim,
+          plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => money(c.raw) } } }, scales } }));
+    }
+    const fc = $('prj-fin-c');
+    if (fc && pub.length) {
+      const colors = prjColors();
+      const bars = D2 ? chartYears.map((y) => D2.years.find((x) => x.y === y)?.v ?? null) : [];
+      const sets = pub.map((s, i) => ({ type: 'line', label: `Scenario ${s.n}: ${s.title}`, data: chartYears.map((y) => s.years.find((x) => x.y === y)?.v ?? null),
+        borderColor: colors[i % colors.length], backgroundColor: colors[i % colors.length], borderWidth: 2, tension: 0, spanGaps: false, pointRadius: 3, pointHoverRadius: 5, pointHitRadius: 8, order: 0 }));
+      if (D2) sets.push({ type: 'bar', label: P.debt_text?.title || '', data: bars, backgroundColor: CMP, borderWidth: 0, borderRadius: 0, order: 1 });
+      charts.push(new Chart(fc, { type: 'bar', data: { labels: chartYears.map(yl), datasets: sets },
+        options: { responsive: true, maintainAspectRatio: false, animation: anim,
+          plugins: { legend: { display: false }, // the legend is the list above the chart: it wraps on a phone
+            tooltip: { ...th.tip, callbacks: { label: (c) => `${c.dataset.label}: ${money(c.raw)}` } } }, scales } }));
+    }
   }
 
   function calendarPage(route = { name: 'calendar' }) {

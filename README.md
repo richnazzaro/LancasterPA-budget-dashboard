@@ -111,6 +111,8 @@ When one fund charges another for services (for example the Water Fund paying th
 
 **About the data** lists the books used for each year, how the figures were checked, every known error in the source books, a list of corrections to the site itself, who runs the site, and download links for the data.
 
+**Project pages** (not in the header) follow one undertaking the budget books only touch. The first is the County's new prison, the Lancaster County Correctional Facility (`/county/project/lccf`), linked from the County Overview's debt panel and from the Prison department page. It sets out, each figure linked to its document page: what has been decided so far, from the commissioners' minutes; the cost estimates; the 2027 budget's debt-service lines beside the existing debt schedule's 2027 total and the advisors' scenarios for that year, without reconciling them; the County's existing debt service by year; the five financing options the County's financial advisors presented in 2026 (four with published figures, drawn over the existing debt; the fifth's figures are not published), with the advisors' own caveat that they are estimates for illustration; a table that restates each scenario year in 2027 terms (the change from 2026 as a share of the General Fund and as a mill equivalent), labelled an equivalent, not a forecast or a tax estimate; and what the County has not published. The advisors' deck is a copy LNP | LancasterOnline published; the County has not posted it, and the page says so. A scenario's years are never budget years on the site.
+
 ## How to check a number
 
 1. **Click the amount.** Every dollar amount is a link. It opens the source PDF at the page that prints it.
