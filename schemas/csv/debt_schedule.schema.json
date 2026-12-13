@@ -66,6 +66,39 @@
       "minLength": 1,
       "pattern": "^-?\\d+(\\.\\d+)?$"
     },
+    "purpose_code": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the purpose codes the schedule prints for the issue (NM = new money, CR = current refunding, AR = advance refunding, DR = debt restructuring), with the years refunded. Empty on other rows.",
+      "examples": [
+        "CR09A, 14, NM"
+      ]
+    },
+    "refunded_series": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the series refunded, when the schedule names them apart from the purpose code. Empty otherwise.",
+      "examples": [
+        ""
+      ]
+    },
+    "new_money_project": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the new-money project the schedule names (Courthouse/Prison/Agriculture Preservation, Energy efficiency). Empty when the issue is a refunding or a restructuring.",
+      "examples": [
+        "Courthouse/Prison/Agriculture Preservation"
+      ]
+    },
+    "call_date": {
+      "type": "string",
+      "x-type": "date",
+      "description": "A series_total row: the series' first call date as printed, YYYY-MM-DD. Empty otherwise.",
+      "examples": [
+        "2027-05-01"
+      ],
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+    },
     "source_doc": {
       "type": "string",
       "x-type": "file name",
