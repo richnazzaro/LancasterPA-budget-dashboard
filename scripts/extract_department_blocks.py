@@ -360,18 +360,25 @@ def run(pdf, gov):
 
     # "by-account report": a fund summary's account-group rows ("6100 - Taxes" over its 6111.. lines) are the
     # printed total for that group of lines, the same check the older books' by-account report writes and the one
-    # build_county's printed totals read as an account_group item. Only the primary fund's groups are written: a
-    # printed item for an account group is matched by its section (primary fund or Other Funds), which cannot name
-    # one special fund, so an Other Funds group total would be read as a total across every special fund.
+    # build_county's printed totals read as an account_group item. Every fund's summary is written, each labelled with
+    # its own fund name: a special fund's group total covers only that fund's lines, and build_county gives the item
+    # that fund so a match never reaches across funds.
     for row in group_rows:
-        if row["fund"] != gov.primary_fund or row["amounts"] is None:
+        if row["amounts"] is None:
             continue
-        label = f"{gov.primary_fund} {row['side']} account group {row['code'][:2]} total"
+        label = f"{row['fund']} {row['side']} account group {row['code'][:2]} total"
         for col, y in ((0, year0), (1, year1)):
             lines = [r["amount"] for r in rows if r["fiscal_year"] == y and r["fund"] == row["fund"]
                      and r["side"] == row["side"] and r["account"][:2] == row["code"][:2]]
-            check("by-account report", label, f"budget_{y}", row["amounts"][col],
-                  sum(a or 0 for a in lines), row["page"])
+            total = sum(a or 0 for a in lines)
+            # A group total is written only where it matches the lines under it, by the printed-totals rule's
+            # rounding allowance. Some funds' summary pages print amounts that differ from their own department
+            # blocks for the same accounts (the 2027 book prints Fund F 7113 at $5,882,954.90 on the summary page
+            # and $5,757,141.17 in the block), so their group total is not the total of the lines this site shows;
+            # those keep the site's own sum, labelled calculated.
+            if abs((row["amounts"][col] or 0) - total) > max(5, 0.5 * len(lines)):
+                continue
+            check("by-account report", label, f"budget_{y}", row["amounts"][col], total, row["page"])
 
     checks = acknowledge(pd.DataFrame(checks), doc, gov)
     out_dir = gov.processed

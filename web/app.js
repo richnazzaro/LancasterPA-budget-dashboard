@@ -168,6 +168,9 @@
       if (isPrim(x.group) !== (r.fund === gf)) return false;
       if (x.department != null) return D.departments[r.dept] === x.department && (df < 0 || r.fund === df);
       const acct = r.code.split('-')[1] || '';
+      // A row's fund is a fund name; x.fund is set on an account row or account-group total whose page belongs to one
+      // fund's summary (a special fund's own group totals), so a match never reaches into another fund.
+      if (x.fund != null && D.funds[r.fund] !== x.fund) return false;
       if (x.account != null) return acct === x.account;
       if (x.account_group != null) return acct.slice(0, 2) === x.account_group;
       return true;
