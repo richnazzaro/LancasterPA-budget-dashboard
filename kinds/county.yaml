@@ -28,6 +28,7 @@ text:                            # sentences that differ by kind (inline Markdow
   units_note: The departments the County's budget book prints. Select one to see its line items.
   figures_note: Every figure on the County pages is one of these.
   years_note: Each year shows the County's budget.
+  charges_source_name: Charges to County Agencies   # web/app.js sourceOf: the name shown for a charge to another of the County's own funds where a book prints no group name of its own; the County's books print "6900 - Charges to County Agencies", which the site shows as printed
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
   owes_title: What the County owes   # the Overview's debt panel and its contents-rail entry (web/app.js owesHTML); keep it short; a kind without it has no panel
