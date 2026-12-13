@@ -91,6 +91,7 @@ text:
   tagline: This is an independent project, not associated with the County of Lancaster, Pennsylvania.
   overview_intro: "The County's budget, read from its published budget books and audited reports. This site also covers {others}. Run independently by <a href=\"/county/about#about-who\">Rich Nazzaro, a Lancaster City resident</a>."   # the line at the top of the Overview (web/app.js overviewIntroHTML)
   overview_name: the County                # how the other governments' Overview lines name this one
+  project_nav: New prison                 # the header entry for the government's project page (a government with exactly one; a hidden entry when it has none)
   footer: An independent transparency project using the County of Lancaster's published budget books and annual financial reports.
   proposed_no_detail: The summary reports behind this year print department totals only. The County's budget book prints every department's line items.
   proposed_total_only: The proposed report prints this department's total only.

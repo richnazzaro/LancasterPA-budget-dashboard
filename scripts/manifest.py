@@ -138,6 +138,8 @@ def _text(gov: govconfig.Gov, kind: dict) -> dict:
             out[k] = markdown_lite.inline(gov["text"][k])
     if gov["text"].get("source_labels"):
         out["source_labels"] = gov["text"]["source_labels"]
+    if gov["text"].get("project_nav"):
+        out["project_nav"] = gov["text"]["project_nav"]  # a name, not a sentence: carried as written
     seen = set()
     for path in sorted(gov.content.glob("*.md")):
         for name, html in markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).items():
