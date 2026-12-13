@@ -2305,7 +2305,7 @@
           <div class="mv-row"><span class="mv-who">Income</span><div class="mv-barwrap">${mvBar(inAll, inc.v, axMax, 'in', 'Income')}</div><span class="mv-amt">${money(inc.v)}</span></div>
           <div class="mv-row mv-out-row"><span class="mv-who">Spending</span><div class="mv-barwrap">${mvBar(outAll, out.v, axMax, 'out', 'Spending', gap > 0 && !opts.hideGap ? `Spending exceeds income by ${money(gap)}, ${gapWhy}` : '')}</div><span class="mv-amt">${money(out.v)}</span></div>
           <span class="mv-rule" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}))"></span>
-          ${gap > 0 && !opts.hideGap ? `<div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"><span class="mv-cap">${cap}</span></div>` : ''}
+          ${gap > 0 && !opts.hideGap ? `<div class="mv-gap"><div class="mv-bracket" aria-hidden="true" style="left:calc(76px + ${bar}${(inAt / 100).toFixed(5)}));width:calc((100% - 208px) * ${(gapAt / 100).toFixed(5)})"></div><p class="mv-cap">${cap}</p></div>` : ''}
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
         ${opts.split || ''}
