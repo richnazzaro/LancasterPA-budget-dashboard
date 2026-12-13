@@ -160,8 +160,9 @@
      lines each covers). Otherwise the site shows its own sum of the lines and labels it "calculated". Where the printed
      figure and its lines disagree by more than rounding (`flag`), the printed figure stays and a note gives our sum, the
      gap and the reviewed explanation from known_issues.csv. Rounding-only gaps are not mentioned. */
-  /* The County's printed items carry no member list: what a total covers follows from its kind, fund group, department
-     (and fund), account or account group, as in scripts/build_county.py. */
+  /* What a County printed item covers follows from its kind, group, department (and fund), account or account group,
+     as in scripts/build_county.py. An account-group total carries `accounts`, the lines its summary page prints under
+     the heading (they need not share its first two digits); the older books carry none and fall back to the prefix. */
   function countyMember(x) {
     const gf = D.funds.indexOf(primFund()), df = x.dept_fund != null ? D.funds.indexOf(x.dept_fund) : -1;
     return (r) => {
@@ -172,7 +173,9 @@
       // fund's summary (a special fund's own group totals), so a match never reaches into another fund.
       if (x.fund != null && D.funds[r.fund] !== x.fund) return false;
       if (x.account != null) return acct === x.account;
-      if (x.account_group != null) return acct.slice(0, 2) === x.account_group;
+      // A group total covers the lines its summary page prints under the heading (`accounts`, which need not share its
+      // two digits); only a book that records no members falls back to the prefix.
+      if (x.account_group != null) return x.accounts ? x.accounts.includes(acct) : acct.slice(0, 2) === x.account_group;
       return true;
     };
   }
