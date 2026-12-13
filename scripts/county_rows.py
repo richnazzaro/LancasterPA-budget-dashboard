@@ -14,6 +14,7 @@ Used by extract_county.py.
 import csv
 import re
 from collections import defaultdict
+from functools import partial
 
 import pandas as pd
 import pdfplumber
@@ -126,13 +127,19 @@ def _cluster(words):
     return [sorted(r, key=lambda w: w["x0"]) for r in rows]
 
 
-def header_bounds(rows):
+def header_bounds(rows, column_years=None):
     """Find the column header row and return the cell bounds.
 
     Returns dict with label edges ('fund', 'dept', 'account' x0 where printed),
-    'years' (the two budget years), and the right-edge limits of the four
+    'years' (the two budget years, prior year first), and the right-edge limits of the four
     cells. Numbers are right-aligned, so a word belongs to the first cell
     whose limit its right edge does not pass.
+
+    A header that prints the newer year first (the pre-2023 take-away reports:
+    "2022 BUDGET 2021 BUDGET") sets newer_first, as ocr_bounds does, so
+    read_words swaps the two budget cells. column_years (the book YAML's, left
+    to right) replaces the printed years where the header is known to be
+    stale; the cell positions still come from the printed header.
     """
     for r in rows:
         texts = [w["text"] for w in r]
@@ -142,9 +149,11 @@ def header_bounds(rows):
             pct = next(w for w in r if w["text"] == "%")
             label = {w["text"].lower(): w["x0"] for w in r
                      if w["text"] in ("Fund", "Department", "Account")}
+            printed = list(column_years) if column_years else [int(years[0]["text"]), int(years[1]["text"])]
             return {
                 "top": r[0]["top"],
-                "years": [int(years[0]["text"]), int(years[1]["text"])],
+                "years": sorted(printed),
+                "newer_first": printed[0] > printed[1],
                 "cells_start": years[0]["x0"] - 4,
                 "limits": [years[1]["x0"], var["x0"], pct["x0"] + 4, 10_000],
                 "label": label,
@@ -152,7 +161,7 @@ def header_bounds(rows):
     return None
 
 
-def read_page(page, bounds=None):
+def read_page(page, bounds=None, column_years=None):
     """Return (bounds, rows) for one table page of a text-layer book.
 
     Each row is a dict: top, label_words (list of (text, x0)), cells (4 raw
@@ -161,7 +170,7 @@ def read_page(page, bounds=None):
     page's bounds.
     """
     words = page.extract_words(x_tolerance=1.5, keep_blank_chars=False)
-    return read_words(words, bounds)
+    return read_words(words, bounds, find_header=partial(header_bounds, column_years=column_years))
 
 
 def read_words(words, bounds=None, find_header=None):

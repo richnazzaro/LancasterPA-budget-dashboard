@@ -289,6 +289,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `book_year` | whole number | no | The budget year of the book (County books, pde2028 forms). A July-June year is stored as the year it ends in: a 2026-2027 form has book_year 2027. | `2026` |
 | `fiscal_year` | whole number | no | The year an audited report covers. | `2025` |
 | `years` | list of whole number | no | Every year the book prints figures for. | `[2025, 2026]` |
+| `column_years` | list of whole number | no | xposition_rows text books only: the years of the two budget columns, left to right, where the printed column header names the wrong years (a stale header). Replaces the header's years; the column positions still come from the header. | `[2022, 2021]` |
 | `capital` | group of fields | no | capital_matrix: how a capital-plan row is placed. The printed 'Total &lt;label&gt;' rows end the blocks, so every project between two totals belongs to the section its closing total names. Nothing about a government, fund or department is in the code. |  |
 | `capital.plan_title` | text | no | The plan's title as printed on the cover or the first table page. | `Adopted 2027 - 2031 Capital Budget` |
 | `capital.adopted_on` | text | no | The date the plan was adopted, as printed. | `2026-09-30` |

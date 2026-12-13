@@ -54,8 +54,17 @@ LONG_COLUMNS = ["fiscal_year", "doc_type", "fund", "section", "department_code",
                 "category", "amount", "source_doc", "source_page"]
 
 
+FOOTER_RE = re.compile(r"^(\d{1,2}/\d{1,2}/\d{4}\s*)?Page\b")
+FOOTER_DATE_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+
+
 def is_footer(label_words):
-    return bool(label_words) and label_words[0][0] == "Page"
+    """A page footer: 'Page N of M' (the books), or '11/24/2021 Page 10 of 28' (the pre-2023 take-away reports,
+    whose run date would otherwise be read as a department name and carried onto the next page's lines)."""
+    if not label_words:
+        return False
+    text = " ".join(t for t, _ in label_words)
+    return bool(FOOTER_RE.match(text) or FOOTER_DATE_RE.match(text))
 
 
 def num(cell):
@@ -156,10 +165,12 @@ class Book:
         read from its OCR words (scripts/ocr_pages.py, cached)."""
         ocr = self.cfg.get("ocr")
         if not ocr:
+            # column_years: the printed amount columns' years, left to right, where a header prints the wrong ones
+            column_years = self.cfg.get("column_years")
             with open_pdf(self.pdf) as pdf:
                 for page_no, page in enumerate(pdf.pages, 1):
                     text = (page.extract_text() or "").strip().splitlines()
-                    yield page_no, text, partial(read_page, page)
+                    yield page_no, text, partial(read_page, page, column_years=column_years)
             return
         dpi, clean, years = ocr["dpi"], ocr.get("clean", False), ocr["column_years"]
         ocr_document(self.pdf, dpi, fallback_rotate=ocr.get("fallback_rotate", 90), clean=clean)

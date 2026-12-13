@@ -384,11 +384,14 @@ def draft_report_book(pdf_path, source, result, cover):
     if cover["title"]:
         cfg["title"] = cover["title"]
     if years:
+        # this family's reader takes its years from the report headers, so the newest printed year is the book's
+        # year; a cover that votes for another year (the pre-2023 County take-away reports' first pages vote for
+        # the prior year) is noted, not used
         newest = max(years)
-        by = cover["budget_year"] or newest
+        by = newest
         if cover["budget_year"] and cover["budget_year"] != newest:
             notes.append(f"budget year {cover['budget_year']} from the cover differs from the newest printed year "
-                         f"({newest}); the cover year is used. Check both.")
+                         f"({newest}); the newest printed year is used. Check both.")
         if cover["budget_year"] is None:
             notes.append(f"no budget year on the cover; {by} taken from the newest printed year")
         cfg["book_year"] = by
