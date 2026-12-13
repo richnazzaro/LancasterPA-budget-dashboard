@@ -208,6 +208,12 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .panel { background: transparent; border: 0; border-top: 3px double var(--fg); border-radius: 0; padding: 20px 0 0; margin: 0 0 56px; }
 .panel-title, .panel-title-left, .total-label { text-transform: uppercase; letter-spacing: .16em; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg); border: 0; padding: 0; margin: 0 0 18px; text-align: left; }
 .panel-note { margin: -6px 0 20px; text-align: left; color: var(--muted); font-size: 15px; }
+/* A panel's heading row with the page it opens: the title on the left, one plain link on the right, wrapping at narrow
+   widths so nothing is cut (the Fund Balance and Debt panel's route to the Fund balance page). */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.panel-head .panel-title { margin: 0; }
+.panel-more { font-size: 14px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) { .panel-more { white-space: normal; } }
 
 .dept-top { display: flex; justify-content: flex-start; margin-bottom: 8px; }
 .dept-picker { max-width: 448px; margin: 0 0 24px; }
