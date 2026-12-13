@@ -359,7 +359,9 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict, descs: dic
                       "code": c, "aliases": [old] if old != sl else [], "chart_page": None, "desc": _desc, "bureaus": False})
         units.append({"name": name, "printed": printed, "slug": sl, "dept": len(depts) - 1, "kind": "bureau",
                       "division": r["book_section"], "chart_page": None, "desc": _desc, "code": c,
-                      "page": int(r["department_page"]), "section_page": int(r["section_page"]), "doc": r["source_doc"]})
+                      "page": int(r["department_page"]) if r["department_page"] else None,
+                      "section_page": int(r["section_page"]) if r["section_page"] else None,
+                      "doc": r["source_doc"]})
     attach_elected(units, codes)
     for i, u in enumerate(units):
         depts[i]["elected"] = u.get("elected")

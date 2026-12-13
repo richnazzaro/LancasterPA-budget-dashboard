@@ -488,11 +488,15 @@ def ocr_bounds(rows, years=None, page_width=612):
 
 
 def amount(cell):
-    """Printed cell -> number. '' -> None (blank), '-' -> 0, '(1,440)' -> -1440."""
+    """Printed cell -> number. '' -> None (blank), '-' -> 0, '(1,440)' -> -1440. A dollar sign joined to the
+    amount's opening parenthesis ('$(1,000,000)', the pre-2023 take-away reports) is dropped first, so the
+    parenthesis still reads as negative."""
     c = cell.strip()
+    if c.startswith("$"):
+        c = c[1:].strip()
     if c == "":
         return None
-    if c in ("-", "$-"):
+    if c == "-":
         return 0
     neg = c.startswith("(") or c.startswith("-")
     digits = re.sub(r"[^\d.]", "", c)
