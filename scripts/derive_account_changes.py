@@ -65,9 +65,37 @@ def _books(gov) -> list[dict]:
         years = sorted(int(c[len(YEAR_PREFIX):]) for c in columns if c[len(YEAR_PREFIX):].isdigit())
         if len(years) < 2 or not rows:
             continue
+        for r in rows:
+            r["_doc"] = cfg["source_doc"]
         out.append({"doc": cfg["source_doc"], "book_year": int(cfg.get("book_year") or years[-1]),
                     "years": years, "rows": rows})
-    return sorted(out, key=lambda b: (b["book_year"], b["doc"]))
+    # One book year printed as several files (a report per section) is one book here: pairing its files with each
+    # other would read one file's accounts as dropped by the next.
+    by_year = defaultdict(list)
+    for b in sorted(out, key=lambda b: (b["book_year"], b["doc"])):
+        by_year[b["book_year"]].append(b)
+    return [parts[0] if len(parts) == 1 else
+            {"doc": None, "docs": [b["doc"] for b in parts], "book_year": year,
+             "years": sorted(set().union(*(b["years"] for b in parts))), "rows": [r for b in parts for r in b["rows"]]}
+            for year, parts in sorted(by_year.items())]
+
+
+def _name(book: dict) -> str:
+    """How the evidence names a book: its file, or a book year's files joined."""
+    return book["doc"] or " and ".join(book["docs"])
+
+
+def _first_book(newer: dict, account: str) -> str:
+    """The file a merge is first printed in: the book, or, for a book year printed as several files, the file that
+    carries most of the surviving account's money in its own year."""
+    if newer["doc"]:
+        return newer["doc"]
+    year = newer["years"][-1]
+    money = defaultdict(float)
+    for r in newer["rows"]:
+        if (r.get("account") or "").strip() == account:
+            money[r["_doc"]] += _money(r.get(YEAR_PREFIX + str(year)))
+    return max(sorted(money), key=lambda d: money[d]) if money else newer["docs"][0]
 
 
 def _money(text) -> float:
@@ -141,9 +169,9 @@ def _restated(older: dict, newer: dict) -> list[dict]:
             evidence = (f"{year} column: {acct} " +
                         " + ".join(f"{d} {_amount(by_account[acct][d])}" for d in sorted(depts)) +
                         f" = {_amount(total)} in {_count(len(depts), 'department')}; "
-                        f"{newer['doc']} prints no {acct} there and {to} is {_amount(total)} higher in the same "
+                        f"{_name(newer)} prints no {acct} there and {to} is {_amount(total)} higher in the same "
                         f"{_count(len(depts), 'department')}.")
-            rows.append({"first_book": newer["doc"], "department_scope": ALL_DEPARTMENTS, "from_accounts": acct,
+            rows.append({"first_book": _first_book(newer, to), "department_scope": ALL_DEPARTMENTS, "from_accounts": acct,
                          "to_account": to, "to_name": _printed_name(after_names, to), "evidence": evidence})
     return rows
 
@@ -184,10 +212,10 @@ def _retired(older: dict, newer: dict) -> list[dict]:
                     " and ".join(f"{a} {_amount(sum(by_account[a].values()))} "
                                  f"({_count(len([d for d, v in by_account[a].items() if v]), 'department')})"
                                  for a in accounts) +
-                    f" = {_amount(total)}; {newer['doc']} budgets no {newer_year} money in " +
+                    f" = {_amount(total)}; {_name(newer)} budgets no {newer_year} money in " +
                     (accounts[0] if len(accounts) == 1 else ", ".join(accounts[:-1]) + " or " + accounts[-1]) +
                     f", and {to} rises {_amount(rise)}.")
-        rows.append({"first_book": newer["doc"], "department_scope": ALL_DEPARTMENTS,
+        rows.append({"first_book": _first_book(newer, to), "department_scope": ALL_DEPARTMENTS,
                      "from_accounts": ";".join(accounts), "to_account": to,
                      "to_name": _printed_name(after_names, to), "evidence": evidence})
     return rows

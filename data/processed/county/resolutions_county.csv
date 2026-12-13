@@ -1,4 +1,319 @@
 budget_year,resolution,section,role,line,as_of,column,column_label,amount,source_doc,source_page
+2017,Resolution No. 90 of 2016,revenue,tax_line,Real Estate (3.735 Mills),,general_fund,GENERAL FUND,117476526,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,tax_line,Real Estate (3.735 Mills),,total,TOTAL,117476526,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,2235000,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,tax_line,Delinquent Taxes,,total,TOTAL,2235000,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,tax_total,Total County Tax Receipts--2017,,general_fund,GENERAL FUND,119711526,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,tax_total,Total County Tax Receipts--2017,,total,TOTAL,119711526,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,State & Federal Grants--2017,,general_fund,GENERAL FUND,4976843,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,State & Federal Grants--2017,,other_funds,OTHER FUNDS,78686171,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,State & Federal Grants--2017,,total,TOTAL,83663014,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Fees & Fines--2017,,general_fund,GENERAL FUND,33345976,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Fees & Fines--2017,,other_funds,OTHER FUNDS,7135239,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Fees & Fines--2017,,total,TOTAL,40481215,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Interest Earnings--2017,,general_fund,GENERAL FUND,126000,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Interest Earnings--2017,,other_funds,OTHER FUNDS,14150,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,Interest Earnings--2017,,total,TOTAL,140150,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,County Match-2017,,other_funds,OTHER FUNDS,11952357,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,revenue_line,County Match-2017,,total,TOTAL,11952357,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,receipts_total,TOTAL 2017 RECEIPTS,,general_fund,GENERAL FUND,158160345,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,receipts_total,TOTAL 2017 RECEIPTS,,other_funds,OTHER FUNDS,97787917,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,receipts_total,TOTAL 2017 RECEIPTS,,total,TOTAL,255948262,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,fb_start,Fund Balance Available 12/31/16,2016-12-31,general_fund,GENERAL FUND,19629101,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,fb_start,Fund Balance Available 12/31/16,2016-12-31,other_funds,OTHER FUNDS,10868664,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,fb_start,Fund Balance Available 12/31/16,2016-12-31,total,TOTAL,30497765,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,encumbrances,Reserve for Encumbrances,,general_fund,GENERAL FUND,4640385,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,encumbrances,Reserve for Encumbrances,,other_funds,OTHER FUNDS,804502,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,encumbrances,Reserve for Encumbrances,,total,TOTAL,5444887,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,182429831,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,109461083,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,291890914,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,83253924,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,35493467,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,118747391,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,30410674,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,60316500,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,90727174,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,1281345,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,3701050,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Capital,,total,TOTAL,4982395,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,25508131,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Debt Service,,total,TOTAL,25508131,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Radio Project Lease & Interest,,general_fund,GENERAL FUND,2226973,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Radio Project Lease & Interest,,total,TOTAL,2226973,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,11952357,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,County Match,,total,TOTAL,11952357,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,3056569,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,3056569,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,exp_total,TOTAL 2017 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,157689973,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,exp_total,TOTAL 2017 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,99511017,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,exp_total,TOTAL 2017 OPERATING EXPENDITURES,,total,TOTAL,257200990,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,commitments,2016 Commitments Expended in 2017,,general_fund,GENERAL FUND,4640385,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,commitments,2016 Commitments Expended in 2017,,other_funds,OTHER FUNDS,804502,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,commitments,2016 Commitments Expended in 2017,,total,TOTAL,5444887,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,fb_end,Fund Balance Remaining 12/31/17,2017-12-31,general_fund,GENERAL FUND,20099473,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,fb_end,Fund Balance Remaining 12/31/17,2017-12-31,other_funds,OTHER FUNDS,9145564,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,fb_end,Fund Balance Remaining 12/31/17,2017-12-31,total,TOTAL,29245037,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,uses_total,Total 2017 Operating Expenditures And Fund Balance Remaining 12/31/17,2017-12-31,general_fund,GENERAL FUND,182429831,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,uses_total,Total 2017 Operating Expenditures And Fund Balance Remaining 12/31/17,2017-12-31,other_funds,OTHER FUNDS,109461083,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,expenditure,uses_total,Total 2017 Operating Expenditures And Fund Balance Remaining 12/31/17,2017-12-31,total,TOTAL,291890914,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 3.735 MILLS,,,,3.735,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,tax,assessed_value,"TAXABLE ASSESSED VALUE = $32,356,650,900",,,,32356650900,Resolution-No-90-of-2016.pdf,1
+2017,Resolution No. 90 of 2016,tax,tax_increase_pct,TAX INCREASE OVER 2016 = 0%,,,,0,Resolution-No-90-of-2016.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Real Estate (2.911 Mills),,general_fund,GENERAL FUND,117476526,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Real Estate (2.911 Mills),,total,TOTAL,117476526,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Real Estate Natural Growth,,general_fund,GENERAL FUND,525071,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Real Estate Natural Growth,,total,TOTAL,525071,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,2235000,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_line,Delinquent Taxes,,total,TOTAL,2235000,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_total,Total County Tax Receipts--2018,,general_fund,GENERAL FUND,120236597,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,tax_total,Total County Tax Receipts--2018,,total,TOTAL,120236597,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,State & Federal Grants--2018,,general_fund,GENERAL FUND,5033810,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,State & Federal Grants--2018,,other_funds,OTHER FUNDS,82891230,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,State & Federal Grants--2018,,total,TOTAL,87925040,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Fees & Fines--2018,,general_fund,GENERAL FUND,34436362,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Fees & Fines--2018,,other_funds,OTHER FUNDS,5938069,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Fees & Fines--2018,,total,TOTAL,40374431,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Interest Earnings--2018,,general_fund,GENERAL FUND,200000,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Interest Earnings--2018,,other_funds,OTHER FUNDS,22535,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,Interest Earnings--2018,,total,TOTAL,222535,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,County Match-2018,,other_funds,OTHER FUNDS,13475075,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,revenue_line,County Match-2018,,total,TOTAL,13475075,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,receipts_total,TOTAL 2018 RECEIPTS,,general_fund,GENERAL FUND,159906769,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,receipts_total,TOTAL 2018 RECEIPTS,,other_funds,OTHER FUNDS,102326909,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,receipts_total,TOTAL 2018 RECEIPTS,,total,TOTAL,262233678,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,fb_start,Fund Balance Available 12/31/17,2017-12-31,general_fund,GENERAL FUND,26082776,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,fb_start,Fund Balance Available 12/31/17,2017-12-31,other_funds,OTHER FUNDS,4671836,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,fb_start,Fund Balance Available 12/31/17,2017-12-31,total,TOTAL,30754612,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,encumbrances,Reserve for Encumbrances,,general_fund,GENERAL FUND,4990519,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,encumbrances,Reserve for Encumbrances,,other_funds,OTHER FUNDS,1760310,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,encumbrances,Reserve for Encumbrances,,total,TOTAL,6750829,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,190980064,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,108759055,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,299739119,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,82830407,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,36103021,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,118933428,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,31283240,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,64105788,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,95389028,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,1223966,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,4864300,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Capital,,total,TOTAL,6088266,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,25543540,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Debt Service,,total,TOTAL,25543540,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Radio Project Lease & Interest,,general_fund,GENERAL FUND,2226973,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Radio Project Lease & Interest,,total,TOTAL,2226973,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,13475075,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,County Match,,total,TOTAL,13475075,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,2865695,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,2865695,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,exp_total,TOTAL 2018 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,159448896,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,exp_total,TOTAL 2018 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,105073109,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,exp_total,TOTAL 2018 OPERATING EXPENDITURES,,total,TOTAL,264522005,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,commitments,2017 Commitments Expended in 2018,,general_fund,GENERAL FUND,4990519,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,commitments,2017 Commitments Expended in 2018,,other_funds,OTHER FUNDS,1760310,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,commitments,2017 Commitments Expended in 2018,,total,TOTAL,6750829,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,fb_end,Fund Balance Remaining 12/31/18,2018-12-31,general_fund,GENERAL FUND,26540649,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,fb_end,Fund Balance Remaining 12/31/18,2018-12-31,other_funds,OTHER FUNDS,1925636,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,fb_end,Fund Balance Remaining 12/31/18,2018-12-31,total,TOTAL,28466285,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,uses_total,Total 2018 Operating Expenditures And Fund Balance Remaining 12/31/18,2018-12-31,general_fund,GENERAL FUND,190980064,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,uses_total,Total 2018 Operating Expenditures And Fund Balance Remaining 12/31/18,2018-12-31,other_funds,OTHER FUNDS,108759055,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,expenditure,uses_total,Total 2018 Operating Expenditures And Fund Balance Remaining 12/31/18,2018-12-31,total,TOTAL,299739119,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 2.911 MILLS,,,,2.911,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,tax,assessed_value,"TAXABLE ASSESSED VALUE = $41,790,150,700",,,,41790150700,Resolution-No-102-of-2017.pdf,1
+2018,Resolution No. 102 of 2017,tax,tax_increase_pct,TAX INCREASE OVER 2017 = 0%,,,,0,Resolution-No-102-of-2017.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_line,Real Estate (2.911 Mills),,general_fund,GENERAL FUND,119823866,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_line,Real Estate (2.911 Mills),,total,TOTAL,119823866,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,2235000,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_line,Delinquent Taxes,,total,TOTAL,2235000,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_total,Total County Tax Receipts--2019,,general_fund,GENERAL FUND,122058866,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,tax_total,Total County Tax Receipts--2019,,total,TOTAL,122058866,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,State & Federal Grants--2019,,general_fund,GENERAL FUND,4703833,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,State & Federal Grants--2019,,other_funds,OTHER FUNDS,83309701,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,State & Federal Grants--2019,,total,TOTAL,88013534,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Fees & Fines--2019,,general_fund,GENERAL FUND,35246671,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Fees & Fines--2019,,other_funds,OTHER FUNDS,5527739,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Fees & Fines--2019,,total,TOTAL,40774410,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Interest Earnings--2019,,general_fund,GENERAL FUND,1000000,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Interest Earnings--2019,,other_funds,OTHER FUNDS,65697,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,Interest Earnings--2019,,total,TOTAL,1065697,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,County Match-2019,,other_funds,OTHER FUNDS,13943378,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,revenue_line,County Match-2019,,total,TOTAL,13943378,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,receipts_total,TOTAL 2019 RECEIPTS,,general_fund,GENERAL FUND,163009370,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,receipts_total,TOTAL 2019 RECEIPTS,,other_funds,OTHER FUNDS,102846515,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,receipts_total,TOTAL 2019 RECEIPTS,,total,TOTAL,265855885,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,fb_start,Fund Balance Available 12/31/18,2018-12-31,general_fund,GENERAL FUND,32929863,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,fb_start,Fund Balance Available 12/31/18,2018-12-31,other_funds,OTHER FUNDS,12088464,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,fb_start,Fund Balance Available 12/31/18,2018-12-31,total,TOTAL,45018327,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,encumbrances,Reserve for Encumbrances,,general_fund,GENERAL FUND,5266345,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,encumbrances,Reserve for Encumbrances,,other_funds,OTHER FUNDS,2576860,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,encumbrances,Reserve for Encumbrances,,total,TOTAL,7843205,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,201205578,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,117511839,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,318717417,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,85971015,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,37088150,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,123059165,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,31786723,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,64091934,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,95878657,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,1268782,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,5320491,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Capital,,total,TOTAL,6589273,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,24639138,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Debt Service,,total,TOTAL,24639138,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Radio Project Lease & Interest,,general_fund,GENERAL FUND,2226973,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Radio Project Lease & Interest,,total,TOTAL,2226973,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,13943378,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,County Match,,total,TOTAL,13943378,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,2865695,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,2865695,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,exp_total,TOTAL 2019 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,162701704,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,exp_total,TOTAL 2019 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,106500575,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,exp_total,TOTAL 2019 OPERATING EXPENDITURES,,total,TOTAL,269202279,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,commitments,2018 Commitments Expended in 2019,,general_fund,GENERAL FUND,5266345,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,commitments,2018 Commitments Expended in 2019,,other_funds,OTHER FUNDS,2576860,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,commitments,2018 Commitments Expended in 2019,,total,TOTAL,7843205,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,fb_end,Fund Balance Remaining 12/31/19,2019-12-31,general_fund,GENERAL FUND,33237529,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,fb_end,Fund Balance Remaining 12/31/19,2019-12-31,other_funds,OTHER FUNDS,8434404,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,fb_end,Fund Balance Remaining 12/31/19,2019-12-31,total,TOTAL,41671933,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,uses_total,Total 2019 Operating Expenditures And Fund Balance Remaining 12/31/19,2019-12-31,general_fund,GENERAL FUND,201205578,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,uses_total,Total 2019 Operating Expenditures And Fund Balance Remaining 12/31/19,2019-12-31,other_funds,OTHER FUNDS,117511839,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,expenditure,uses_total,Total 2019 Operating Expenditures And Fund Balance Remaining 12/31/19,2019-12-31,total,TOTAL,318717417,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 2.911 MILLS,,,,2.911,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,tax,assessed_value,"TAXABLE ASSESSED VALUE = $42,346,969,400",,,,42346969400,Resolution-No-78-of-2018.pdf,1
+2019,Resolution No. 78 of 2018,tax,tax_increase_pct,TAX INCREASE OVER 2018 = 0%,,,,0,Resolution-No-78-of-2018.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_line,Real Estate (2.911 Mills),,general_fund,GENERAL FUND,122205605,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_line,Real Estate (2.911 Mills),,total,TOTAL,122205605,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,2075000,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_line,Delinquent Taxes,,total,TOTAL,2075000,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_total,Total County Tax Receipts--2021,,general_fund,GENERAL FUND,124280605,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,tax_total,Total County Tax Receipts--2021,,total,TOTAL,124280605,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,State & Federal Grants--2021,,general_fund,GENERAL FUND,5183253,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,State & Federal Grants--2021,,other_funds,OTHER FUNDS,89189921,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,State & Federal Grants--2021,,total,TOTAL,94373174,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Fees & Fines--2021,,general_fund,GENERAL FUND,36284310,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Fees & Fines--2021,,other_funds,OTHER FUNDS,5331032,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Fees & Fines--2021,,total,TOTAL,41615342,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Interest Earnings--2021,,general_fund,GENERAL FUND,200000,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Interest Earnings--2021,,other_funds,OTHER FUNDS,30000,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,Interest Earnings--2021,,total,TOTAL,230000,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,County Match-2021,,other_funds,OTHER FUNDS,13851119,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,revenue_line,County Match-2021,,total,TOTAL,13851119,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,receipts_total,TOTAL 2021 RECEIPTS,,general_fund,GENERAL FUND,165948168,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,receipts_total,TOTAL 2021 RECEIPTS,,other_funds,OTHER FUNDS,108402072,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,receipts_total,TOTAL 2021 RECEIPTS,,total,TOTAL,274350240,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,fb_start,Fund Balance Available 12/31/20,2020-12-31,general_fund,GENERAL FUND,43214575,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,fb_start,Fund Balance Available 12/31/20,2020-12-31,other_funds,OTHER FUNDS,8851036,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,fb_start,Fund Balance Available 12/31/20,2020-12-31,total,TOTAL,52065611,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,encumbrances,Reserve for Encumbrances,,general_fund,GENERAL FUND,6141244,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,encumbrances,Reserve for Encumbrances,,other_funds,OTHER FUNDS,1949489,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,encumbrances,Reserve for Encumbrances,,total,TOTAL,8090733,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,215303987,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,119202597,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,334506584,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,89493900,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,37402905,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,126896805,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,33594290,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,66846902,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,100441192,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,1394841,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,7232985,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Capital,,total,TOTAL,8627826,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,21704717,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Debt Service,,total,TOTAL,21704717,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Radio Project Lease & Interest,,general_fund,GENERAL FUND,2226973,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Radio Project Lease & Interest,,total,TOTAL,2226973,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Voting Machine Lease,,general_fund,GENERAL FUND,579007,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Voting Machine Lease,,total,TOTAL,579007,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,13851119,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,County Match,,total,TOTAL,13851119,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,2608195,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,2608195,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,RRTA Funding,,general_fund,GENERAL FUND,420126,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,expense_line,RRTA Funding,,total,TOTAL,420126,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,exp_total,TOTAL 2021 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,165873168,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,exp_total,TOTAL 2021 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,111482792,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,exp_total,TOTAL 2021 OPERATING EXPENDITURES,,total,TOTAL,277355960,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,commitments,2020 Commitments Expended in 2021,,general_fund,GENERAL FUND,6141244,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,commitments,2020 Commitments Expended in 2021,,other_funds,OTHER FUNDS,1949489,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,commitments,2020 Commitments Expended in 2021,,total,TOTAL,8090733,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,fb_end,Fund Balance Remaining 12/31/21,2021-12-31,general_fund,GENERAL FUND,43289575,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,fb_end,Fund Balance Remaining 12/31/21,2021-12-31,other_funds,OTHER FUNDS,5770316,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,fb_end,Fund Balance Remaining 12/31/21,2021-12-31,total,TOTAL,49059891,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,uses_total,Total 2021 Operating Expenditures And Fund Balance Remaining 12/31/21,2021-12-31,general_fund,GENERAL FUND,215303987,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,uses_total,Total 2021 Operating Expenditures And Fund Balance Remaining 12/31/21,2021-12-31,other_funds,OTHER FUNDS,119202597,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,expenditure,uses_total,Total 2021 Operating Expenditures And Fund Balance Remaining 12/31/21,2021-12-31,total,TOTAL,334506584,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 2.911 MILLS,,,,2.911,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,tax,assessed_value,"TAXABLE ASSESSED VALUE = $43,190,458,700",,,,43190458700,Resolution-No-109-of-2020.pdf,1
+2021,Resolution No. 109 of 2020,tax,tax_increase_pct,TAX INCREASE OVER 2020 = 0%,,,,0,Resolution-No-109-of-2020.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_line,Real Estate (2.911 Mills),,general_fund,GENERAL FUND,123969026,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_line,Real Estate (2.911 Mills),,total,TOTAL,123969026,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,2074000,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_line,Delinquent Taxes,,total,TOTAL,2074000,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_total,Total County Tax Receipts--2022,,general_fund,GENERAL FUND,126043026,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,tax_total,Total County Tax Receipts--2022,,total,TOTAL,126043026,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,State & Federal Grants--2022,,general_fund,GENERAL FUND,5534852,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,State & Federal Grants--2022,,other_funds,OTHER FUNDS,91347146,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,State & Federal Grants--2022,,total,TOTAL,96881998,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Fees & Fines--2022,,general_fund,GENERAL FUND,37112822,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Fees & Fines--2022,,other_funds,OTHER FUNDS,5399848,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Fees & Fines--2022,,total,TOTAL,42512669,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Interest Earnings--2022,,general_fund,GENERAL FUND,110000,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Interest Earnings--2022,,other_funds,OTHER FUNDS,27000,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,Interest Earnings--2022,,total,TOTAL,137000,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,County Match-2022,,other_funds,OTHER FUNDS,14512834,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,revenue_line,County Match-2022,,total,TOTAL,14512834,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,receipts_total,TOTAL 2022 RECEIPTS,,general_fund,GENERAL FUND,168800700,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,receipts_total,TOTAL 2022 RECEIPTS,,other_funds,OTHER FUNDS,111286827,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,receipts_total,TOTAL 2022 RECEIPTS,,total,TOTAL,280087527,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,fb_start,Fund Balance Available 12/31/21,2021-12-31,general_fund,GENERAL FUND,50405744,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,fb_start,Fund Balance Available 12/31/21,2021-12-31,other_funds,OTHER FUNDS,16234296,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,fb_start,Fund Balance Available 12/31/21,2021-12-31,total,TOTAL,66640040,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,encumbrances,Reserve for Encumbrances,,general_fund,GENERAL FUND,6939850,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,encumbrances,Reserve for Encumbrances,,other_funds,OTHER FUNDS,2533687,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,encumbrances,Reserve for Encumbrances,,total,TOTAL,9473537,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,resources_total,Total Receipts & Fund Balance,,general_fund,GENERAL FUND,226146294,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,resources_total,Total Receipts & Fund Balance,,other_funds,OTHER FUNDS,130054810,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,revenue,resources_total,Total Receipts & Fund Balance,,total,TOTAL,356201104,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Payroll & Fringe Benefits,,general_fund,GENERAL FUND,88956445,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Payroll & Fringe Benefits,,other_funds,OTHER FUNDS,40911017,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Payroll & Fringe Benefits,,total,TOTAL,129867462,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Other Operating Expenditures,,general_fund,GENERAL FUND,34925880,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Other Operating Expenditures,,other_funds,OTHER FUNDS,67963979,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Other Operating Expenditures,,total,TOTAL,102889860,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Capital,,general_fund,GENERAL FUND,2089393,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Capital,,other_funds,OTHER FUNDS,5324584,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Capital,,total,TOTAL,7413978,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Debt Service,,general_fund,GENERAL FUND,21619534,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Debt Service,,total,TOTAL,21619534,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Radio Project Lease & Interest,,general_fund,GENERAL FUND,2226973,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Radio Project Lease & Interest,,total,TOTAL,2226973,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Voting Machine Lease,,general_fund,GENERAL FUND,595258,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Voting Machine Lease,,total,TOTAL,595258,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,County Match,,general_fund,GENERAL FUND,14512834,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,County Match,,total,TOTAL,14512834,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,general_fund,GENERAL FUND,3333195,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,Affiliated Agency/Capital Project Grants,,total,TOTAL,3333195,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,RRTA Funding,,general_fund,GENERAL FUND,441187,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,expense_line,RRTA Funding,,total,TOTAL,441187,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,exp_total,TOTAL 2022 OPERATING EXPENDITURES,,general_fund,GENERAL FUND,168700700,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,exp_total,TOTAL 2022 OPERATING EXPENDITURES,,other_funds,OTHER FUNDS,114199580,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,exp_total,TOTAL 2022 OPERATING EXPENDITURES,,total,TOTAL,282900280,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,commitments,2021 Commitments Expended in 2022,,general_fund,GENERAL FUND,6939850,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,commitments,2021 Commitments Expended in 2022,,other_funds,OTHER FUNDS,2533687,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,commitments,2021 Commitments Expended in 2022,,total,TOTAL,9473537,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,fb_end,Fund Balance Remaining 12/31/22,2022-12-31,general_fund,GENERAL FUND,50505744,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,fb_end,Fund Balance Remaining 12/31/22,2022-12-31,other_funds,OTHER FUNDS,13321543,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,fb_end,Fund Balance Remaining 12/31/22,2022-12-31,total,TOTAL,63827287,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,uses_total,Total 2022 Operating Expenditures And Fund Balance Remaining 12/31/22,2022-12-31,general_fund,GENERAL FUND,226146294,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,uses_total,Total 2022 Operating Expenditures And Fund Balance Remaining 12/31/22,2022-12-31,other_funds,OTHER FUNDS,130054810,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,expenditure,uses_total,Total 2022 Operating Expenditures And Fund Balance Remaining 12/31/22,2022-12-31,total,TOTAL,356201104,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,tax,millage,TAX RATE ON ASSESSED VALUE OF REAL ESTATE = 2.911 MILLS,,,,2.911,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,tax,assessed_value,"TAXABLE ASSESSED VALUE = $43,590,281,700",,,,43590281700,Resolution-No-90-of-2021.pdf,1
+2022,Resolution No. 90 of 2021,tax,tax_increase_pct,TAX INCREASE OVER 2021 = 0%,,,,0,Resolution-No-90-of-2021.pdf,1
 2024,Resolution No. 91 of 2023,revenue,tax_line,Real Estate (2.911 Mills),,general_fund,GENERAL FUND,127223428,County-Resolution-91-of-2023.pdf,1
 2024,Resolution No. 91 of 2023,revenue,tax_line,Real Estate (2.911 Mills),,total,TOTAL,127223428,County-Resolution-91-of-2023.pdf,1
 2024,Resolution No. 91 of 2023,revenue,tax_line,Delinquent Taxes,,general_fund,GENERAL FUND,1885000,County-Resolution-91-of-2023.pdf,1

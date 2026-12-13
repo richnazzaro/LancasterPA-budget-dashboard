@@ -1,0 +1,28 @@
+# 2022-Other-Fund-Take-Away-Reports.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked against PDF text (10 pp). p1 is the department summary (no Account column; left out), p2-3 revenue and p4-10 expenditure Fund/Department/Account line items (pages [2,10]). Printed column headers read '2021 BUDGET | 2020 BUDGET' but the page titles read 2022/2021 and the first column differs from the 2021 report's 2021 column (Engineers Office revenue 1,870,217 here vs 4,142,250 in the 2021 report, which reappears as this file's 2020-labelled column): the headers are stale, so book_year set 2022, years [2021,2022] and column_years [2022,2021] added. No cover so entity unset."
+_review_notes:
+- 'not placed: pages [1]: a column header without every line-item label column (a summary report?); missing ACCOUNT'
+- 'line-item reports: ''Other Funds- 2022/2021 Budgeted Revenues'' pages [[2, 3]]; ''Other Funds- 2022/2021 Budgeted Expenditures''
+  pages [[4, 10]]'
+- no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set
+- budget year 2020 from the cover differs from the newest printed year (2021); the newest printed year is used. Check both.
+source_doc: 2022-Other-Fund-Take-Away-Reports.pdf
+layout_family: xposition_rows
+title: "2022 Other Fund Take Away Reports (Department Account reports)"
+book_year: 2022
+years:
+- 2021
+- 2022
+column_years: [2022, 2021]
+pages:
+  line_items:
+  - - 2
+    - 10
+_cover:
+  government: null
+  government_evidence: null
+  budget_year_votes:
+    '2020': 10
+    '2021': 5

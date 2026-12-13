@@ -1,0 +1,27 @@
+# 2021-Other-Fund-Take-Away-Reports.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked against PDF text (10 pp): p1 department summary (no Account column; left out), p2-3 revenue and p4-10 expenditure Fund/Department/Account line items (pages [2,10]); page titles and column headers both read 2021/2020, so book_year 2021, years [2020,2021] as drafted; draft title was a header line, reworded; no cover so entity unset."
+_review_notes:
+- 'not placed: pages [1]: a column header without every line-item label column (a summary report?); missing ACCOUNT'
+- 'line-item reports: ''Other Funds- 2021/2020 Budgeted Revenues'' pages [[2, 3]]; ''Other Funds- 2021/2020 Budgeted Expenditures''
+  pages [[4, 10]]'
+- no 'City/County/... of <name>' or '<name> School District' line on the cover; entity not set
+- budget year 2020 from the cover differs from the newest printed year (2021); the newest printed year is used. Check both.
+source_doc: 2021-Other-Fund-Take-Away-Reports.pdf
+layout_family: xposition_rows
+title: "2021 Other Fund Take Away Reports (Department Account reports)"
+book_year: 2021
+years:
+- 2020
+- 2021
+pages:
+  line_items:
+  - - 2
+    - 10
+_cover:
+  government: null
+  government_evidence: null
+  budget_year_votes:
+    '2020': 10
+    '2021': 5

@@ -1,0 +1,1836 @@
+fiscal_year,section,fund,department_code,side,account,older,account_name,older_page,newer,newer_page,diff,differs
+2018,General Fund,,A1100,expense,7361,0.0,,,2791239.0,9.0,2791239.0,True
+2018,General Fund,,A1111,expense,7111,0.0,,,299230.0,9.0,299230.0,True
+2018,General Fund,,A1111,expense,7112,0.0,,,107776.0,9.0,107776.0,True
+2018,General Fund,,A1111,expense,7113,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1111,expense,7114,0.0,,,203513.0,9.0,203513.0,True
+2018,General Fund,,A1111,expense,7115,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1111,expense,7119,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1111,expense,7121,0.0,,,46705.0,9.0,46705.0,True
+2018,General Fund,,A1111,expense,7122,0.0,,,52077.0,9.0,52077.0,True
+2018,General Fund,,A1111,expense,7123,0.0,,,2261.0,9.0,2261.0,True
+2018,General Fund,,A1111,expense,7127,0.0,,,360.0,9.0,360.0,True
+2018,General Fund,,A1111,expense,7128,0.0,,,2442.0,9.0,2442.0,True
+2018,General Fund,,A1111,expense,7131,0.0,,,95400.0,9.0,95400.0,True
+2018,General Fund,,A1111,expense,7132,0.0,,,2340.0,9.0,2340.0,True
+2018,General Fund,,A1111,expense,7133,0.0,,,495.0,9.0,495.0,True
+2018,General Fund,,A1111,expense,7215,0.0,,,3000.0,9.0,3000.0,True
+2018,General Fund,,A1111,expense,7216,0.0,,,3400.0,9.0,3400.0,True
+2018,General Fund,,A1111,expense,7221,0.0,,,500.0,9.0,500.0,True
+2018,General Fund,,A1111,expense,7228,0.0,,,500.0,9.0,500.0,True
+2018,General Fund,,A1111,expense,7318,0.0,,,56950.0,9.0,56950.0,True
+2018,General Fund,,A1111,expense,7321,0.0,,,2400.0,9.0,2400.0,True
+2018,General Fund,,A1111,expense,7322,0.0,,,1500.0,9.0,1500.0,True
+2018,General Fund,,A1111,expense,7323,0.0,,,4500.0,9.0,4500.0,True
+2018,General Fund,,A1111,expense,7326,0.0,,,5763.0,9.0,5763.0,True
+2018,General Fund,,A1111,expense,7328,0.0,,,5000.0,9.0,5000.0,True
+2018,General Fund,,A1111,expense,7331,0.0,,,12514.0,9.0,12514.0,True
+2018,General Fund,,A1111,expense,7332,0.0,,,3500.0,9.0,3500.0,True
+2018,General Fund,,A1111,expense,7334,0.0,,,2400.0,9.0,2400.0,True
+2018,General Fund,,A1111,expense,7336,0.0,,,500.0,9.0,500.0,True
+2018,General Fund,,A1111,expense,7344,0.0,,,5700.0,9.0,5700.0,True
+2018,General Fund,,A1111,expense,7361,0.0,,,5000.0,9.0,5000.0,True
+2018,General Fund,,A1111,expense,7367,0.0,,,38327.0,9.0,38327.0,True
+2018,General Fund,,A1111,revenue,6444,0.0,,,515074.0,6.0,515074.0,True
+2018,General Fund,,A1111,revenue,6721,0.0,,,7200.0,6.0,7200.0,True
+2018,General Fund,,A1112,expense,7111,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1112,expense,7112,0.0,,,68479.0,9.0,68479.0,True
+2018,General Fund,,A1112,expense,7113,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1112,expense,7114,0.0,,,337765.0,9.0,337765.0,True
+2018,General Fund,,A1112,expense,7115,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1112,expense,7119,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1112,expense,7121,0.0,,,31078.0,9.0,31078.0,True
+2018,General Fund,,A1112,expense,7122,0.0,,,32264.0,9.0,32264.0,True
+2018,General Fund,,A1112,expense,7123,0.0,,,1503.0,9.0,1503.0,True
+2018,General Fund,,A1112,expense,7127,0.0,,,660.0,9.0,660.0,True
+2018,General Fund,,A1112,expense,7133,0.0,,,605.0,9.0,605.0,True
+2018,General Fund,,A1112,expense,7215,0.0,,,3000.0,9.0,3000.0,True
+2018,General Fund,,A1112,expense,7244,0.0,,,3500.0,9.0,3500.0,True
+2018,General Fund,,A1112,expense,7321,0.0,,,3180.0,9.0,3180.0,True
+2018,General Fund,,A1112,expense,7322,0.0,,,2000.0,9.0,2000.0,True
+2018,General Fund,,A1112,expense,7323,0.0,,,450.0,9.0,450.0,True
+2018,General Fund,,A1112,expense,7326,0.0,,,5600.0,9.0,5600.0,True
+2018,General Fund,,A1112,expense,7331,0.0,,,5712.0,9.0,5712.0,True
+2018,General Fund,,A1112,expense,7332,0.0,,,250.0,9.0,250.0,True
+2018,General Fund,,A1112,expense,7334,0.0,,,12029.0,9.0,12029.0,True
+2018,General Fund,,A1112,expense,7337,0.0,,,2300.0,9.0,2300.0,True
+2018,General Fund,,A1112,expense,7367,0.0,,,850.0,9.0,850.0,True
+2018,General Fund,,A1112,revenue,6741,0.0,,,45000.0,6.0,45000.0,True
+2018,General Fund,,A1113,expense,7111,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1113,expense,7112,0.0,,,171988.0,9.0,171988.0,True
+2018,General Fund,,A1113,expense,7113,0.0,,,164374.0,9.0,164374.0,True
+2018,General Fund,,A1113,expense,7114,0.0,,,111173.0,9.0,111173.0,True
+2018,General Fund,,A1113,expense,7115,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1113,expense,7119,0.0,,,0.0,9.0,0.0,False
+2018,General Fund,,A1113,expense,7121,0.0,,,34236.0,9.0,34236.0,True
+2018,General Fund,,A1113,expense,7122,0.0,,,38175.0,9.0,38175.0,True
+2018,General Fund,,A1113,expense,7123,0.0,,,1656.0,9.0,1656.0,True
+2018,General Fund,,A1113,expense,7127,0.0,,,480.0,10.0,480.0,True
+2018,General Fund,,A1113,expense,7128,0.0,,,1790.0,10.0,1790.0,True
+2018,General Fund,,A1113,expense,7131,0.0,,,84800.0,10.0,84800.0,True
+2018,General Fund,,A1113,expense,7132,0.0,,,2080.0,10.0,2080.0,True
+2018,General Fund,,A1113,expense,7133,0.0,,,440.0,10.0,440.0,True
+2018,General Fund,,A1113,expense,7215,0.0,,,12000.0,10.0,12000.0,True
+2018,General Fund,,A1113,expense,7318,0.0,,,49000.0,10.0,49000.0,True
+2018,General Fund,,A1113,expense,7321,0.0,,,1875.0,10.0,1875.0,True
+2018,General Fund,,A1113,expense,7322,0.0,,,1500.0,10.0,1500.0,True
+2018,General Fund,,A1113,expense,7323,0.0,,,1000.0,10.0,1000.0,True
+2018,General Fund,,A1113,expense,7326,0.0,,,1200.0,10.0,1200.0,True
+2018,General Fund,,A1113,expense,7328,0.0,,,4350.0,10.0,4350.0,True
+2018,General Fund,,A1113,expense,7329,0.0,,,14000.0,10.0,14000.0,True
+2018,General Fund,,A1113,expense,7331,0.0,,,5393.0,10.0,5393.0,True
+2018,General Fund,,A1113,expense,7332,0.0,,,1000.0,10.0,1000.0,True
+2018,General Fund,,A1113,expense,7334,0.0,,,1560.0,10.0,1560.0,True
+2018,General Fund,,A1113,expense,7336,0.0,,,994.0,10.0,994.0,True
+2018,General Fund,,A1113,expense,7387,0.0,,,44225.0,10.0,44225.0,True
+2018,General Fund,,A1113,revenue,6321,0.0,,,126966.0,6.0,126966.0,True
+2018,General Fund,,A1114,expense,7312,0.0,,,14400.0,10.0,14400.0,True
+2018,General Fund,,A1114,expense,7326,0.0,,,4896.0,10.0,4896.0,True
+2018,General Fund,,A1114,expense,7328,0.0,,,19800.0,10.0,19800.0,True
+2018,General Fund,,A1114,expense,7334,0.0,,,1997508.0,10.0,1997508.0,True
+2018,General Fund,,A1114,expense,7336,0.0,,,440380.0,10.0,440380.0,True
+2018,General Fund,,A1114,expense,7344,0.0,,,3000.0,10.0,3000.0,True
+2018,General Fund,,A1114,expense,7345,0.0,,,150000.0,10.0,150000.0,True
+2018,General Fund,,A1114,expense,7347,0.0,,,25000.0,10.0,25000.0,True
+2018,General Fund,,A1114,expense,7376,0.0,,,550000.0,10.0,550000.0,True
+2018,General Fund,,A1114,expense,7377,0.0,,,350000.0,10.0,350000.0,True
+2018,General Fund,,A1114,expense,7951,0.0,,,8768305.0,10.0,8768305.0,True
+2018,General Fund,,A1114,expense,7952,0.0,,,75000.0,10.0,75000.0,True
+2018,General Fund,,A1114,expense,7953,0.0,,,17304700.0,10.0,17304700.0,True
+2018,General Fund,,A1114,expense,7955,0.0,,,450000.0,10.0,450000.0,True
+2018,General Fund,,A1114,expense,7965,0.0,,,13475075.0,10.0,13475075.0,True
+2018,General Fund,,A1114,revenue,6444,0.0,,,763384.0,6.0,763384.0,True
+2018,General Fund,,A1114,revenue,6711,0.0,,,200000.0,6.0,200000.0,True
+2018,General Fund,,A1114,revenue,6721,0.0,,,1074597.0,6.0,1074597.0,True
+2018,General Fund,,A1114,revenue,6725,0.0,,,326400.0,6.0,326400.0,True
+2018,General Fund,,A1114,revenue,6964,0.0,,,3098870.0,6.0,3098870.0,True
+2018,General Fund,,A1150,expense,7361,0.0,,,44455.0,10.0,44455.0,True
+2018,General Fund,,A1212,expense,7111,0.0,,,0.0,10.0,0.0,False
+2018,General Fund,,A1212,expense,7112,0.0,,,90953.0,10.0,90953.0,True
+2018,General Fund,,A1212,expense,7113,0.0,,,0.0,10.0,0.0,False
+2018,General Fund,,A1212,expense,7114,0.0,,,837184.0,10.0,837184.0,True
+2018,General Fund,,A1212,expense,7115,0.0,,,11748.0,10.0,11748.0,True
+2018,General Fund,,A1212,expense,7119,0.0,,,0.0,10.0,0.0,False
+2018,General Fund,,A1212,expense,7121,0.0,,,71901.0,10.0,71901.0,True
+2018,General Fund,,A1212,expense,7122,0.0,,,79170.0,10.0,79170.0,True
+2018,General Fund,,A1212,expense,7123,0.0,,,3436.0,10.0,3436.0,True
+2018,General Fund,,A1212,expense,7127,0.0,,,1320.0,10.0,1320.0,True
+2018,General Fund,,A1212,expense,7128,0.0,,,3760.0,10.0,3760.0,True
+2018,General Fund,,A1212,expense,7131,0.0,,,222600.0,10.0,222600.0,True
+2018,General Fund,,A1212,expense,7132,0.0,,,5460.0,10.0,5460.0,True
+2018,General Fund,,A1212,expense,7133,0.0,,,1155.0,10.0,1155.0,True
+2018,General Fund,,A1212,expense,7215,0.0,,,7500.0,10.0,7500.0,True
+2018,General Fund,,A1212,expense,7318,0.0,,,56400.0,10.0,56400.0,True
+2018,General Fund,,A1212,expense,7321,0.0,,,4120.0,10.0,4120.0,True
+2018,General Fund,,A1212,expense,7322,0.0,,,18500.0,10.0,18500.0,True
+2018,General Fund,,A1212,expense,7323,0.0,,,40734.0,10.0,40734.0,True
+2018,General Fund,,A1212,expense,7326,0.0,,,4636.0,10.0,4636.0,True
+2018,General Fund,,A1212,expense,7328,0.0,,,14100.0,10.0,14100.0,True
+2018,General Fund,,A1212,expense,7331,0.0,,,11326.0,10.0,11326.0,True
+2018,General Fund,,A1212,expense,7332,0.0,,,5000.0,10.0,5000.0,True
+2018,General Fund,,A1212,expense,7336,0.0,,,3000.0,10.0,3000.0,True
+2018,General Fund,,A1212,expense,7343,0.0,,,6800.0,10.0,6800.0,True
+2018,General Fund,,A1212,expense,7367,0.0,,,4395.0,10.0,4395.0,True
+2018,General Fund,,A1212,revenue,6323,0.0,,,1000.0,6.0,1000.0,True
+2018,General Fund,,A1212,revenue,6439,0.0,,,300.0,6.0,300.0,True
+2018,General Fund,,A1212,revenue,6444,0.0,,,5400.0,6.0,5400.0,True
+2018,General Fund,,A1212,revenue,6477,0.0,,,0.0,6.0,0.0,False
+2018,General Fund,,A1218,expense,7111,0.0,,,0.0,10.0,0.0,False
+2018,General Fund,,A1218,expense,7112,0.0,,,0.0,10.0,0.0,False
+2018,General Fund,,A1218,expense,7113,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1218,expense,7114,0.0,,,127311.0,11.0,127311.0,True
+2018,General Fund,,A1218,expense,7115,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1218,expense,7119,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1218,expense,7121,0.0,,,9739.0,11.0,9739.0,True
+2018,General Fund,,A1218,expense,7122,0.0,,,10860.0,11.0,10860.0,True
+2018,General Fund,,A1218,expense,7123,0.0,,,470.0,11.0,470.0,True
+2018,General Fund,,A1218,expense,7127,0.0,,,180.0,11.0,180.0,True
+2018,General Fund,,A1218,expense,7128,0.0,,,509.0,11.0,509.0,True
+2018,General Fund,,A1218,expense,7131,0.0,,,31800.0,11.0,31800.0,True
+2018,General Fund,,A1218,expense,7132,0.0,,,780.0,11.0,780.0,True
+2018,General Fund,,A1218,expense,7133,0.0,,,165.0,11.0,165.0,True
+2018,General Fund,,A1218,expense,7215,0.0,,,3500.0,11.0,3500.0,True
+2018,General Fund,,A1218,expense,7244,0.0,,,5000.0,11.0,5000.0,True
+2018,General Fund,,A1218,expense,7321,0.0,,,2200.0,11.0,2200.0,True
+2018,General Fund,,A1218,expense,7322,0.0,,,2000.0,11.0,2000.0,True
+2018,General Fund,,A1218,expense,7323,0.0,,,2000.0,11.0,2000.0,True
+2018,General Fund,,A1218,expense,7326,0.0,,,500.0,11.0,500.0,True
+2018,General Fund,,A1218,expense,7328,0.0,,,4000.0,11.0,4000.0,True
+2018,General Fund,,A1218,expense,7331,0.0,,,1942.0,11.0,1942.0,True
+2018,General Fund,,A1218,expense,7332,0.0,,,500.0,11.0,500.0,True
+2018,General Fund,,A1218,expense,7334,0.0,,,8640.0,11.0,8640.0,True
+2018,General Fund,,A1218,expense,7336,0.0,,,1850.0,11.0,1850.0,True
+2018,General Fund,,A1218,expense,7361,0.0,,,2200.0,11.0,2200.0,True
+2018,General Fund,,A1218,expense,7381,0.0,,,24000.0,11.0,24000.0,True
+2018,General Fund,,A1218,expense,7382,0.0,,,105000.0,11.0,105000.0,True
+2018,General Fund,,A1218,expense,7383,0.0,,,27000.0,11.0,27000.0,True
+2018,General Fund,,A1218,expense,7384,0.0,,,9000.0,11.0,9000.0,True
+2018,General Fund,,A1219,expense,7111,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1219,expense,7112,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1219,expense,7113,0.0,,,310109.0,11.0,310109.0,True
+2018,General Fund,,A1219,expense,7114,0.0,,,103524.0,11.0,103524.0,True
+2018,General Fund,,A1219,expense,7115,0.0,,,52250.0,11.0,52250.0,True
+2018,General Fund,,A1219,expense,7119,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1219,expense,7121,0.0,,,35640.0,11.0,35640.0,True
+2018,General Fund,,A1219,expense,7122,0.0,,,39740.0,11.0,39740.0,True
+2018,General Fund,,A1219,expense,7123,0.0,,,1530.0,11.0,1530.0,True
+2018,General Fund,,A1219,expense,7127,0.0,,,420.0,11.0,420.0,True
+2018,General Fund,,A1219,expense,7128,0.0,,,1864.0,11.0,1864.0,True
+2018,General Fund,,A1219,expense,7131,0.0,,,63600.0,11.0,63600.0,True
+2018,General Fund,,A1219,expense,7132,0.0,,,1560.0,11.0,1560.0,True
+2018,General Fund,,A1219,expense,7133,0.0,,,330.0,11.0,330.0,True
+2018,General Fund,,A1219,expense,7215,0.0,,,800.0,11.0,800.0,True
+2018,General Fund,,A1219,expense,7216,0.0,,,250.0,11.0,250.0,True
+2018,General Fund,,A1219,expense,7314,0.0,,,606000.0,11.0,606000.0,True
+2018,General Fund,,A1219,expense,7321,0.0,,,610.0,11.0,610.0,True
+2018,General Fund,,A1219,expense,7322,0.0,,,4750.0,11.0,4750.0,True
+2018,General Fund,,A1219,expense,7323,0.0,,,600.0,11.0,600.0,True
+2018,General Fund,,A1219,expense,7328,0.0,,,7454.0,11.0,7454.0,True
+2018,General Fund,,A1219,expense,7331,0.0,,,5614.0,11.0,5614.0,True
+2018,General Fund,,A1219,expense,7332,0.0,,,825.0,11.0,825.0,True
+2018,General Fund,,A1219,expense,7336,0.0,,,756.0,11.0,756.0,True
+2018,General Fund,,A1219,revenue,6414,0.0,,,10000.0,6.0,10000.0,True
+2018,General Fund,,A1219,revenue,6444,0.0,,,180245.0,6.0,180245.0,True
+2018,General Fund,,A1220,expense,7111,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1220,expense,7112,0.0,,,79697.0,11.0,79697.0,True
+2018,General Fund,,A1220,expense,7113,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1220,expense,7114,0.0,,,186794.0,11.0,186794.0,True
+2018,General Fund,,A1220,expense,7115,0.0,,,130661.0,11.0,130661.0,True
+2018,General Fund,,A1220,expense,7119,0.0,,,0.0,11.0,0.0,False
+2018,General Fund,,A1220,expense,7121,0.0,,,30382.0,11.0,30382.0,True
+2018,General Fund,,A1220,expense,7122,0.0,,,23580.0,11.0,23580.0,True
+2018,General Fund,,A1220,expense,7123,0.0,,,986.0,11.0,986.0,True
+2018,General Fund,,A1220,expense,7127,0.0,,,1016.0,11.0,1016.0,True
+2018,General Fund,,A1220,expense,7128,0.0,,,1633.0,11.0,1633.0,True
+2018,General Fund,,A1220,expense,7131,0.0,,,84800.0,11.0,84800.0,True
+2018,General Fund,,A1220,expense,7132,0.0,,,2080.0,12.0,2080.0,True
+2018,General Fund,,A1220,expense,7133,0.0,,,440.0,12.0,440.0,True
+2018,General Fund,,A1220,expense,7213,0.0,,,550.0,12.0,550.0,True
+2018,General Fund,,A1220,expense,7215,0.0,,,6750.0,12.0,6750.0,True
+2018,General Fund,,A1220,expense,7221,0.0,,,700.0,12.0,700.0,True
+2018,General Fund,,A1220,expense,7228,0.0,,,11000.0,12.0,11000.0,True
+2018,General Fund,,A1220,expense,7244,0.0,,,1000.0,12.0,1000.0,True
+2018,General Fund,,A1220,expense,7318,0.0,,,359670.0,12.0,359670.0,True
+2018,General Fund,,A1220,expense,7321,0.0,,,5200.0,12.0,5200.0,True
+2018,General Fund,,A1220,expense,7322,0.0,,,42410.0,12.0,42410.0,True
+2018,General Fund,,A1220,expense,7323,0.0,,,5775.0,12.0,5775.0,True
+2018,General Fund,,A1220,expense,7324,0.0,,,18400.0,12.0,18400.0,True
+2018,General Fund,,A1220,expense,7326,0.0,,,21770.0,12.0,21770.0,True
+2018,General Fund,,A1220,expense,7328,0.0,,,1105.0,12.0,1105.0,True
+2018,General Fund,,A1220,expense,7331,0.0,,,4785.0,12.0,4785.0,True
+2018,General Fund,,A1220,expense,7332,0.0,,,203450.0,12.0,203450.0,True
+2018,General Fund,,A1220,expense,7333,0.0,,,200.0,12.0,200.0,True
+2018,General Fund,,A1220,expense,7334,0.0,,,90895.0,12.0,90895.0,True
+2018,General Fund,,A1220,expense,7335,0.0,,,2500.0,12.0,2500.0,True
+2018,General Fund,,A1220,expense,7336,0.0,,,206100.0,12.0,206100.0,True
+2018,General Fund,,A1220,expense,7338,0.0,,,2500.0,12.0,2500.0,True
+2018,General Fund,,A1220,expense,7344,0.0,,,850.0,12.0,850.0,True
+2018,General Fund,,A1220,expense,7345,0.0,,,15400.0,12.0,15400.0,True
+2018,General Fund,,A1220,expense,7346,0.0,,,100.0,12.0,100.0,True
+2018,General Fund,,A1220,expense,7376,0.0,,,12000.0,12.0,12000.0,True
+2018,General Fund,,A1220,expense,7534,0.0,,,0.0,12.0,0.0,False
+2018,General Fund,,A1220,revenue,6418,0.0,,,0.0,6.0,0.0,False
+2018,General Fund,,A1220,revenue,6444,0.0,,,0.0,6.0,0.0,False
+2018,General Fund,,A1220,revenue,6463,0.0,,,250.0,6.0,250.0,True
+2018,General Fund,,A1400,expense,7111,0.0,,,86527.0,12.0,86527.0,True
+2018,General Fund,,A1400,expense,7112,0.0,,,40181.0,12.0,40181.0,True
+2018,General Fund,,A1400,expense,7113,0.0,,,79505.0,12.0,79505.0,True
+2018,General Fund,,A1400,expense,7114,0.0,,,237681.0,12.0,237681.0,True
+2018,General Fund,,A1400,expense,7115,0.0,,,24419.0,12.0,24419.0,True
+2018,General Fund,,A1400,expense,7119,0.0,,,0.0,12.0,0.0,False
+2018,General Fund,,A1400,expense,7121,0.0,,,35826.0,12.0,35826.0,True
+2018,General Fund,,A1400,expense,7122,0.0,,,37864.0,12.0,37864.0,True
+2018,General Fund,,A1400,expense,7123,0.0,,,1643.0,12.0,1643.0,True
+2018,General Fund,,A1400,expense,7127,0.0,,,682.0,12.0,682.0,True
+2018,General Fund,,A1400,expense,7128,0.0,,,1873.0,12.0,1873.0,True
+2018,General Fund,,A1400,expense,7131,0.0,,,106000.0,12.0,106000.0,True
+2018,General Fund,,A1400,expense,7132,0.0,,,2600.0,12.0,2600.0,True
+2018,General Fund,,A1400,expense,7133,0.0,,,550.0,12.0,550.0,True
+2018,General Fund,,A1400,expense,7212,0.0,,,9235.0,12.0,9235.0,True
+2018,General Fund,,A1400,expense,7213,0.0,,,424.0,12.0,424.0,True
+2018,General Fund,,A1400,expense,7215,0.0,,,6098.0,12.0,6098.0,True
+2018,General Fund,,A1400,expense,7228,0.0,,,1640.0,12.0,1640.0,True
+2018,General Fund,,A1400,expense,7314,0.0,,,1986.0,12.0,1986.0,True
+2018,General Fund,,A1400,expense,7321,0.0,,,3651.0,12.0,3651.0,True
+2018,General Fund,,A1400,expense,7322,0.0,,,13096.0,12.0,13096.0,True
+2018,General Fund,,A1400,expense,7323,0.0,,,3512.0,12.0,3512.0,True
+2018,General Fund,,A1400,expense,7326,0.0,,,225.0,12.0,225.0,True
+2018,General Fund,,A1400,expense,7328,0.0,,,6395.0,12.0,6395.0,True
+2018,General Fund,,A1400,expense,7331,0.0,,,5643.0,12.0,5643.0,True
+2018,General Fund,,A1400,expense,7332,0.0,,,2812.0,12.0,2812.0,True
+2018,General Fund,,A1400,expense,7334,0.0,,,5051.0,12.0,5051.0,True
+2018,General Fund,,A1400,expense,7336,0.0,,,6257.0,12.0,6257.0,True
+2018,General Fund,,A1400,expense,7952,0.0,,,0.0,12.0,0.0,False
+2018,General Fund,,A1400,revenue,6163,0.0,,,2100000.0,6.0,2100000.0,True
+2018,General Fund,,A1400,revenue,6164,0.0,,,135000.0,6.0,135000.0,True
+2018,General Fund,,A1400,revenue,6211,0.0,,,60000.0,6.0,60000.0,True
+2018,General Fund,,A1400,revenue,6212,0.0,,,200.0,6.0,200.0,True
+2018,General Fund,,A1400,revenue,6213,0.0,,,27000.0,6.0,27000.0,True
+2018,General Fund,,A1400,revenue,6251,0.0,,,600.0,6.0,600.0,True
+2018,General Fund,,A1400,revenue,6252,0.0,,,30000.0,6.0,30000.0,True
+2018,General Fund,,A1400,revenue,6415,0.0,,,180000.0,6.0,180000.0,True
+2018,General Fund,,A1400,revenue,6442,0.0,,,800000.0,6.0,800000.0,True
+2018,General Fund,,A1400,revenue,6444,0.0,,,159000.0,6.0,159000.0,True
+2018,General Fund,,A1400,revenue,6467,0.0,,,68000.0,6.0,68000.0,True
+2018,General Fund,,A1511,expense,7111,0.0,,,86527.0,12.0,86527.0,True
+2018,General Fund,,A1511,expense,7112,0.0,,,0.0,12.0,0.0,False
+2018,General Fund,,A1511,expense,7113,0.0,,,763911.0,12.0,763911.0,True
+2018,General Fund,,A1511,expense,7114,0.0,,,307651.0,12.0,307651.0,True
+2018,General Fund,,A1511,expense,7115,0.0,,,10277.0,12.0,10277.0,True
+2018,General Fund,,A1511,expense,7119,0.0,,,0.0,12.0,0.0,False
+2018,General Fund,,A1511,expense,7121,0.0,,,89380.0,12.0,89380.0,True
+2018,General Fund,,A1511,expense,7122,0.0,,,98785.0,12.0,98785.0,True
+2018,General Fund,,A1511,expense,7123,0.0,,,4285.0,12.0,4285.0,True
+2018,General Fund,,A1511,expense,7127,0.0,,,1380.0,13.0,1380.0,True
+2018,General Fund,,A1511,expense,7128,0.0,,,4695.0,13.0,4695.0,True
+2018,General Fund,,A1511,expense,7131,0.0,,,243800.0,13.0,243800.0,True
+2018,General Fund,,A1511,expense,7132,0.0,,,5980.0,13.0,5980.0,True
+2018,General Fund,,A1511,expense,7133,0.0,,,1265.0,13.0,1265.0,True
+2018,General Fund,,A1511,expense,7212,0.0,,,1750.0,13.0,1750.0,True
+2018,General Fund,,A1511,expense,7213,0.0,,,100.0,13.0,100.0,True
+2018,General Fund,,A1511,expense,7215,0.0,,,3500.0,13.0,3500.0,True
+2018,General Fund,,A1511,expense,7228,0.0,,,200.0,13.0,200.0,True
+2018,General Fund,,A1511,expense,7251,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1511,expense,7252,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1511,expense,7311,0.0,,,135725.0,13.0,135725.0,True
+2018,General Fund,,A1511,expense,7314,0.0,,,2000.0,13.0,2000.0,True
+2018,General Fund,,A1511,expense,7317,0.0,,,16000.0,13.0,16000.0,True
+2018,General Fund,,A1511,expense,7321,0.0,,,4500.0,13.0,4500.0,True
+2018,General Fund,,A1511,expense,7322,0.0,,,20500.0,13.0,20500.0,True
+2018,General Fund,,A1511,expense,7323,0.0,,,1500.0,13.0,1500.0,True
+2018,General Fund,,A1511,expense,7326,0.0,,,1500.0,13.0,1500.0,True
+2018,General Fund,,A1511,expense,7328,0.0,,,15049.0,13.0,15049.0,True
+2018,General Fund,,A1511,expense,7331,0.0,,,14078.0,13.0,14078.0,True
+2018,General Fund,,A1511,expense,7332,0.0,,,4994.0,13.0,4994.0,True
+2018,General Fund,,A1511,expense,7334,0.0,,,8482.0,13.0,8482.0,True
+2018,General Fund,,A1511,expense,7336,0.0,,,2325.0,13.0,2325.0,True
+2018,General Fund,,A1511,expense,7343,0.0,,,2312.0,13.0,2312.0,True
+2018,General Fund,,A1511,expense,7344,0.0,,,1600.0,13.0,1600.0,True
+2018,General Fund,,A1511,revenue,6444,0.0,,,200.0,6.0,200.0,True
+2018,General Fund,,A1611,expense,7111,0.0,,,86527.0,13.0,86527.0,True
+2018,General Fund,,A1611,expense,7112,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1611,expense,7113,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1611,expense,7114,0.0,,,251152.0,13.0,251152.0,True
+2018,General Fund,,A1611,expense,7115,0.0,,,9757.0,13.0,9757.0,True
+2018,General Fund,,A1611,expense,7119,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1611,expense,7121,0.0,,,26579.0,13.0,26579.0,True
+2018,General Fund,,A1611,expense,7122,0.0,,,28804.0,13.0,28804.0,True
+2018,General Fund,,A1611,expense,7123,0.0,,,1249.0,13.0,1249.0,True
+2018,General Fund,,A1611,expense,7127,0.0,,,539.0,13.0,539.0,True
+2018,General Fund,,A1611,expense,7128,0.0,,,1390.0,13.0,1390.0,True
+2018,General Fund,,A1611,expense,7131,0.0,,,95400.0,13.0,95400.0,True
+2018,General Fund,,A1611,expense,7132,0.0,,,2340.0,13.0,2340.0,True
+2018,General Fund,,A1611,expense,7133,0.0,,,495.0,13.0,495.0,True
+2018,General Fund,,A1611,expense,7213,0.0,,,4000.0,13.0,4000.0,True
+2018,General Fund,,A1611,expense,7215,0.0,,,4900.0,13.0,4900.0,True
+2018,General Fund,,A1611,expense,7216,0.0,,,1580.0,13.0,1580.0,True
+2018,General Fund,,A1611,expense,7251,0.0,,,1200.0,13.0,1200.0,True
+2018,General Fund,,A1611,expense,7317,0.0,,,5400.0,13.0,5400.0,True
+2018,General Fund,,A1611,expense,7318,0.0,,,79280.0,13.0,79280.0,True
+2018,General Fund,,A1611,expense,7321,0.0,,,2290.0,13.0,2290.0,True
+2018,General Fund,,A1611,expense,7322,0.0,,,708.0,13.0,708.0,True
+2018,General Fund,,A1611,expense,7323,0.0,,,3900.0,13.0,3900.0,True
+2018,General Fund,,A1611,expense,7328,0.0,,,3095.0,13.0,3095.0,True
+2018,General Fund,,A1611,expense,7331,0.0,,,4186.0,13.0,4186.0,True
+2018,General Fund,,A1611,expense,7332,0.0,,,1785.0,13.0,1785.0,True
+2018,General Fund,,A1611,expense,7334,0.0,,,66417.0,13.0,66417.0,True
+2018,General Fund,,A1611,expense,7336,0.0,,,9415.0,13.0,9415.0,True
+2018,General Fund,,A1611,expense,7346,0.0,,,250.0,13.0,250.0,True
+2018,General Fund,,A1611,revenue,6215,0.0,,,1050.0,6.0,1050.0,True
+2018,General Fund,,A1611,revenue,6216,0.0,,,185000.0,6.0,185000.0,True
+2018,General Fund,,A1611,revenue,6231,0.0,,,365000.0,6.0,365000.0,True
+2018,General Fund,,A1611,revenue,6412,0.0,,,1175000.0,6.0,1175000.0,True
+2018,General Fund,,A1611,revenue,6441,0.0,,,75000.0,6.0,75000.0,True
+2018,General Fund,,A1700,expense,7111,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7112,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7113,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7114,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7115,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7119,0.0,,,43216.0,13.0,43216.0,True
+2018,General Fund,,A1700,expense,7121,0.0,,,3306.0,13.0,3306.0,True
+2018,General Fund,,A1700,expense,7122,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7123,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7127,0.0,,,0.0,13.0,0.0,False
+2018,General Fund,,A1700,expense,7128,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1700,expense,7131,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1700,expense,7132,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1700,expense,7133,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1700,expense,7215,0.0,,,200.0,14.0,200.0,True
+2018,General Fund,,A1700,expense,7322,0.0,,,57533.0,14.0,57533.0,True
+2018,General Fund,,A1700,expense,7331,0.0,,,519.0,14.0,519.0,True
+2018,General Fund,,A1700,expense,7332,0.0,,,500.0,14.0,500.0,True
+2018,General Fund,,A1700,expense,7333,0.0,,,8132.0,14.0,8132.0,True
+2018,General Fund,,A1700,expense,7346,0.0,,,5000.0,14.0,5000.0,True
+2018,General Fund,,A1700,expense,7356,0.0,,,14331.0,14.0,14331.0,True
+2018,General Fund,,A1800,expense,7111,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1800,expense,7112,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1800,expense,7113,0.0,,,236338.0,14.0,236338.0,True
+2018,General Fund,,A1800,expense,7114,0.0,,,333805.0,14.0,333805.0,True
+2018,General Fund,,A1800,expense,7115,0.0,,,149053.0,14.0,149053.0,True
+2018,General Fund,,A1800,expense,7119,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1800,expense,7121,0.0,,,55019.0,14.0,55019.0,True
+2018,General Fund,,A1800,expense,7122,0.0,,,50375.0,14.0,50375.0,True
+2018,General Fund,,A1800,expense,7123,0.0,,,2110.0,14.0,2110.0,True
+2018,General Fund,,A1800,expense,7127,0.0,,,1612.0,14.0,1612.0,True
+2018,General Fund,,A1800,expense,7128,0.0,,,3596.0,14.0,3596.0,True
+2018,General Fund,,A1800,expense,7131,0.0,,,137800.0,14.0,137800.0,True
+2018,General Fund,,A1800,expense,7132,0.0,,,3380.0,14.0,3380.0,True
+2018,General Fund,,A1800,expense,7133,0.0,,,715.0,14.0,715.0,True
+2018,General Fund,,A1800,expense,7215,0.0,,,3946.0,14.0,3946.0,True
+2018,General Fund,,A1800,expense,7227,0.0,,,7136.0,14.0,7136.0,True
+2018,General Fund,,A1800,expense,7228,0.0,,,3513.0,14.0,3513.0,True
+2018,General Fund,,A1800,expense,7229,0.0,,,2812.0,14.0,2812.0,True
+2018,General Fund,,A1800,expense,7232,0.0,,,1652.0,14.0,1652.0,True
+2018,General Fund,,A1800,expense,7241,0.0,,,750.0,14.0,750.0,True
+2018,General Fund,,A1800,expense,7244,0.0,,,14000.0,14.0,14000.0,True
+2018,General Fund,,A1800,expense,7318,0.0,,,780.0,14.0,780.0,True
+2018,General Fund,,A1800,expense,7321,0.0,,,9628.0,14.0,9628.0,True
+2018,General Fund,,A1800,expense,7322,0.0,,,1281.0,14.0,1281.0,True
+2018,General Fund,,A1800,expense,7323,0.0,,,7618.0,14.0,7618.0,True
+2018,General Fund,,A1800,expense,7326,0.0,,,18.0,14.0,18.0,True
+2018,General Fund,,A1800,expense,7328,0.0,,,2385.0,14.0,2385.0,True
+2018,General Fund,,A1800,expense,7331,0.0,,,14209.0,14.0,14209.0,True
+2018,General Fund,,A1800,expense,7332,0.0,,,1892.0,14.0,1892.0,True
+2018,General Fund,,A1800,expense,7334,0.0,,,14121.0,14.0,14121.0,True
+2018,General Fund,,A1800,expense,7336,0.0,,,468.0,14.0,468.0,True
+2018,General Fund,,A1800,expense,7337,0.0,,,5000.0,14.0,5000.0,True
+2018,General Fund,,A1800,expense,7345,0.0,,,15273.0,14.0,15273.0,True
+2018,General Fund,,A1800,expense,7354,0.0,,,22392.0,14.0,22392.0,True
+2018,General Fund,,A1800,expense,7532,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A1800,expense,7952,0.0,,,4500.0,14.0,4500.0,True
+2018,General Fund,,A1800,revenue,6413,0.0,,,1550.0,6.0,1550.0,True
+2018,General Fund,,A1800,revenue,6461,0.0,,,46095.0,6.0,46095.0,True
+2018,General Fund,,A1800,revenue,6462,0.0,,,119783.0,6.0,119783.0,True
+2018,General Fund,,A1800,revenue,6463,0.0,,,400.0,6.0,400.0,True
+2018,General Fund,,A1800,revenue,6464,0.0,,,80200.0,6.0,80200.0,True
+2018,General Fund,,A1800,revenue,6465,0.0,,,73000.0,6.0,73000.0,True
+2018,General Fund,,A1800,revenue,6721,0.0,,,96277.0,6.0,96277.0,True
+2018,General Fund,,A1800,revenue,6753,0.0,,,500.0,6.0,500.0,True
+2018,General Fund,,A2100,expense,7111,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A2100,expense,7112,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A2100,expense,7113,0.0,,,79114.0,14.0,79114.0,True
+2018,General Fund,,A2100,expense,7114,0.0,,,84678.0,14.0,84678.0,True
+2018,General Fund,,A2100,expense,7115,0.0,,,70751.0,14.0,70751.0,True
+2018,General Fund,,A2100,expense,7119,0.0,,,0.0,14.0,0.0,False
+2018,General Fund,,A2100,expense,7121,0.0,,,17943.0,14.0,17943.0,True
+2018,General Fund,,A2100,expense,7122,0.0,,,15961.0,14.0,15961.0,True
+2018,General Fund,,A2100,expense,7123,0.0,,,606.0,14.0,606.0,True
+2018,General Fund,,A2100,expense,7127,0.0,,,566.0,14.0,566.0,True
+2018,General Fund,,A2100,expense,7128,0.0,,,938.0,14.0,938.0,True
+2018,General Fund,,A2100,expense,7131,0.0,,,31800.0,14.0,31800.0,True
+2018,General Fund,,A2100,expense,7132,0.0,,,780.0,14.0,780.0,True
+2018,General Fund,,A2100,expense,7133,0.0,,,165.0,14.0,165.0,True
+2018,General Fund,,A2100,expense,7213,0.0,,,21500.0,14.0,21500.0,True
+2018,General Fund,,A2100,expense,7215,0.0,,,2500.0,14.0,2500.0,True
+2018,General Fund,,A2100,expense,7221,0.0,,,65000.0,14.0,65000.0,True
+2018,General Fund,,A2100,expense,7222,0.0,,,500.0,15.0,500.0,True
+2018,General Fund,,A2100,expense,7225,0.0,,,2500.0,15.0,2500.0,True
+2018,General Fund,,A2100,expense,7227,0.0,,,16550.0,15.0,16550.0,True
+2018,General Fund,,A2100,expense,7232,0.0,,,500.0,15.0,500.0,True
+2018,General Fund,,A2100,expense,7244,0.0,,,10000.0,15.0,10000.0,True
+2018,General Fund,,A2100,expense,7318,0.0,,,22500.0,15.0,22500.0,True
+2018,General Fund,,A2100,expense,7321,0.0,,,15000.0,15.0,15000.0,True
+2018,General Fund,,A2100,expense,7322,0.0,,,1400.0,15.0,1400.0,True
+2018,General Fund,,A2100,expense,7323,0.0,,,250.0,15.0,250.0,True
+2018,General Fund,,A2100,expense,7326,0.0,,,150.0,15.0,150.0,True
+2018,General Fund,,A2100,expense,7331,0.0,,,19377.0,15.0,19377.0,True
+2018,General Fund,,A2100,expense,7332,0.0,,,500.0,15.0,500.0,True
+2018,General Fund,,A2100,expense,7334,0.0,,,14968.0,15.0,14968.0,True
+2018,General Fund,,A2100,expense,7336,0.0,,,85323.0,15.0,85323.0,True
+2018,General Fund,,A2100,expense,7337,0.0,,,7500.0,15.0,7500.0,True
+2018,General Fund,,A2100,expense,7338,0.0,,,7000.0,15.0,7000.0,True
+2018,General Fund,,A2100,expense,7344,0.0,,,250.0,15.0,250.0,True
+2018,General Fund,,A2100,expense,7522,0.0,,,4000.0,15.0,4000.0,True
+2018,General Fund,,A2100,expense,7531,0.0,,,62500.0,15.0,62500.0,True
+2018,General Fund,,A2100,expense,7532,0.0,,,14429.0,15.0,14429.0,True
+2018,General Fund,,A2100,expense,7952,0.0,,,500.0,15.0,500.0,True
+2018,General Fund,,A2100,revenue,6444,0.0,,,55000.0,6.0,55000.0,True
+2018,General Fund,,A2100,revenue,6465,0.0,,,170000.0,6.0,170000.0,True
+2018,General Fund,,A2100,revenue,6469,0.0,,,148500.0,6.0,148500.0,True
+2018,General Fund,,A2311,expense,7111,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2311,expense,7112,0.0,,,102698.0,15.0,102698.0,True
+2018,General Fund,,A2311,expense,7113,0.0,,,1524809.0,15.0,1524809.0,True
+2018,General Fund,,A2311,expense,7114,0.0,,,527281.0,15.0,527281.0,True
+2018,General Fund,,A2311,expense,7115,0.0,,,69269.0,15.0,69269.0,True
+2018,General Fund,,A2311,expense,7119,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2311,expense,7121,0.0,,,170140.0,15.0,170140.0,True
+2018,General Fund,,A2311,expense,7122,0.0,,,189712.0,15.0,189712.0,True
+2018,General Fund,,A2311,expense,7123,0.0,,,7976.0,15.0,7976.0,True
+2018,General Fund,,A2311,expense,7127,0.0,,,2340.0,15.0,2340.0,True
+2018,General Fund,,A2311,expense,7128,0.0,,,8916.0,15.0,8916.0,True
+2018,General Fund,,A2311,expense,7131,0.0,,,402800.0,15.0,402800.0,True
+2018,General Fund,,A2311,expense,7132,0.0,,,9880.0,15.0,9880.0,True
+2018,General Fund,,A2311,expense,7133,0.0,,,2090.0,15.0,2090.0,True
+2018,General Fund,,A2311,expense,7213,0.0,,,30590.0,15.0,30590.0,True
+2018,General Fund,,A2311,expense,7215,0.0,,,8000.0,15.0,8000.0,True
+2018,General Fund,,A2311,expense,7251,0.0,,,811.0,15.0,811.0,True
+2018,General Fund,,A2311,expense,7252,0.0,,,1595.0,15.0,1595.0,True
+2018,General Fund,,A2311,expense,7318,0.0,,,135472.0,15.0,135472.0,True
+2018,General Fund,,A2311,expense,7321,0.0,,,5765.0,15.0,5765.0,True
+2018,General Fund,,A2311,expense,7322,0.0,,,4300.0,15.0,4300.0,True
+2018,General Fund,,A2311,expense,7323,0.0,,,10829.0,15.0,10829.0,True
+2018,General Fund,,A2311,expense,7328,0.0,,,18000.0,15.0,18000.0,True
+2018,General Fund,,A2311,expense,7331,0.0,,,55961.0,15.0,55961.0,True
+2018,General Fund,,A2311,expense,7332,0.0,,,2000.0,15.0,2000.0,True
+2018,General Fund,,A2311,expense,7334,0.0,,,8295.0,15.0,8295.0,True
+2018,General Fund,,A2311,expense,7336,0.0,,,1870.0,15.0,1870.0,True
+2018,General Fund,,A2311,expense,7343,0.0,,,1110.0,15.0,1110.0,True
+2018,General Fund,,A2311,expense,7345,0.0,,,9525.0,15.0,9525.0,True
+2018,General Fund,,A2311,expense,7531,0.0,,,2973.0,15.0,2973.0,True
+2018,General Fund,,A2400,expense,7111,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2400,expense,7112,0.0,,,112937.0,15.0,112937.0,True
+2018,General Fund,,A2400,expense,7113,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2400,expense,7114,0.0,,,289548.0,15.0,289548.0,True
+2018,General Fund,,A2400,expense,7115,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2400,expense,7119,0.0,,,0.0,15.0,0.0,False
+2018,General Fund,,A2400,expense,7121,0.0,,,30790.0,15.0,30790.0,True
+2018,General Fund,,A2400,expense,7122,0.0,,,34332.0,15.0,34332.0,True
+2018,General Fund,,A2400,expense,7123,0.0,,,1490.0,15.0,1490.0,True
+2018,General Fund,,A2400,expense,7127,0.0,,,420.0,15.0,420.0,True
+2018,General Fund,,A2400,expense,7128,0.0,,,1610.0,15.0,1610.0,True
+2018,General Fund,,A2400,expense,7131,0.0,,,74200.0,15.0,74200.0,True
+2018,General Fund,,A2400,expense,7132,0.0,,,1820.0,15.0,1820.0,True
+2018,General Fund,,A2400,expense,7133,0.0,,,385.0,16.0,385.0,True
+2018,General Fund,,A2400,expense,7213,0.0,,,7750.0,16.0,7750.0,True
+2018,General Fund,,A2400,expense,7215,0.0,,,9250.0,16.0,9250.0,True
+2018,General Fund,,A2400,expense,7221,0.0,,,1950.0,16.0,1950.0,True
+2018,General Fund,,A2400,expense,7225,0.0,,,1500.0,16.0,1500.0,True
+2018,General Fund,,A2400,expense,7228,0.0,,,42616.0,16.0,42616.0,True
+2018,General Fund,,A2400,expense,7241,0.0,,,10000.0,16.0,10000.0,True
+2018,General Fund,,A2400,expense,7244,0.0,,,1800.0,16.0,1800.0,True
+2018,General Fund,,A2400,expense,7318,0.0,,,26280.0,16.0,26280.0,True
+2018,General Fund,,A2400,expense,7321,0.0,,,43134.0,16.0,43134.0,True
+2018,General Fund,,A2400,expense,7322,0.0,,,3300.0,16.0,3300.0,True
+2018,General Fund,,A2400,expense,7323,0.0,,,7980.0,16.0,7980.0,True
+2018,General Fund,,A2400,expense,7328,0.0,,,7750.0,16.0,7750.0,True
+2018,General Fund,,A2400,expense,7331,0.0,,,41192.0,16.0,41192.0,True
+2018,General Fund,,A2400,expense,7332,0.0,,,585.0,16.0,585.0,True
+2018,General Fund,,A2400,expense,7334,0.0,,,102654.0,16.0,102654.0,True
+2018,General Fund,,A2400,expense,7335,0.0,,,7500.0,16.0,7500.0,True
+2018,General Fund,,A2400,expense,7336,0.0,,,0.0,16.0,0.0,False
+2018,General Fund,,A2400,expense,7354,0.0,,,76500.0,16.0,76500.0,True
+2018,General Fund,,A2400,expense,7367,0.0,,,3100.0,16.0,3100.0,True
+2018,General Fund,,A2400,revenue,6321,0.0,,,207656.0,6.0,207656.0,True
+2018,General Fund,,A2400,revenue,6444,0.0,,,109180.0,6.0,109180.0,True
+2018,General Fund,,A2400,revenue,6454,0.0,,,55750.0,6.0,55750.0,True
+2018,General Fund,,A2413,expense,7111,0.0,,,0.0,16.0,0.0,False
+2018,General Fund,,A2413,expense,7112,0.0,,,118881.0,16.0,118881.0,True
+2018,General Fund,,A2413,expense,7113,0.0,,,99146.0,16.0,99146.0,True
+2018,General Fund,,A2413,expense,7114,0.0,,,4570171.0,16.0,4570171.0,True
+2018,General Fund,,A2413,expense,7115,0.0,,,214010.0,16.0,214010.0,True
+2018,General Fund,,A2413,expense,7119,0.0,,,0.0,16.0,0.0,False
+2018,General Fund,,A2413,expense,7121,0.0,,,382669.0,16.0,382669.0,True
+2018,General Fund,,A2413,expense,7122,0.0,,,416536.0,16.0,416536.0,True
+2018,General Fund,,A2413,expense,7123,0.0,,,17714.0,16.0,17714.0,True
+2018,General Fund,,A2413,expense,7127,0.0,,,6628.0,16.0,6628.0,True
+2018,General Fund,,A2413,expense,7128,0.0,,,20086.0,16.0,20086.0,True
+2018,General Fund,,A2413,expense,7131,0.0,,,1017600.0,16.0,1017600.0,True
+2018,General Fund,,A2413,expense,7132,0.0,,,24960.0,16.0,24960.0,True
+2018,General Fund,,A2413,expense,7133,0.0,,,5280.0,16.0,5280.0,True
+2018,General Fund,,A2413,expense,7213,0.0,,,900.0,16.0,900.0,True
+2018,General Fund,,A2413,expense,7215,0.0,,,13375.0,16.0,13375.0,True
+2018,General Fund,,A2413,expense,7221,0.0,,,4500.0,16.0,4500.0,True
+2018,General Fund,,A2413,expense,7222,0.0,,,5000.0,16.0,5000.0,True
+2018,General Fund,,A2413,expense,7226,0.0,,,700.0,16.0,700.0,True
+2018,General Fund,,A2413,expense,7228,0.0,,,3375.0,16.0,3375.0,True
+2018,General Fund,,A2413,expense,7241,0.0,,,8000.0,16.0,8000.0,True
+2018,General Fund,,A2413,expense,7244,0.0,,,20000.0,16.0,20000.0,True
+2018,General Fund,,A2413,expense,7251,0.0,,,0.0,16.0,0.0,False
+2018,General Fund,,A2413,expense,7252,0.0,,,2000.0,16.0,2000.0,True
+2018,General Fund,,A2413,expense,7318,0.0,,,436730.0,16.0,436730.0,True
+2018,General Fund,,A2413,expense,7321,0.0,,,857360.0,16.0,857360.0,True
+2018,General Fund,,A2413,expense,7322,0.0,,,1000.0,16.0,1000.0,True
+2018,General Fund,,A2413,expense,7323,0.0,,,7500.0,16.0,7500.0,True
+2018,General Fund,,A2413,expense,7324,0.0,,,700.0,16.0,700.0,True
+2018,General Fund,,A2413,expense,7326,0.0,,,9000.0,16.0,9000.0,True
+2018,General Fund,,A2413,expense,7328,0.0,,,19693.0,16.0,19693.0,True
+2018,General Fund,,A2413,expense,7331,0.0,,,83829.0,16.0,83829.0,True
+2018,General Fund,,A2413,expense,7332,0.0,,,250.0,16.0,250.0,True
+2018,General Fund,,A2413,expense,7334,0.0,,,282389.0,16.0,282389.0,True
+2018,General Fund,,A2413,expense,7335,0.0,,,50000.0,16.0,50000.0,True
+2018,General Fund,,A2413,expense,7336,0.0,,,1331944.0,16.0,1331944.0,True
+2018,General Fund,,A2413,expense,7337,0.0,,,11500.0,16.0,11500.0,True
+2018,General Fund,,A2413,expense,7343,0.0,,,500.0,16.0,500.0,True
+2018,General Fund,,A2413,expense,7344,0.0,,,4100.0,16.0,4100.0,True
+2018,General Fund,,A2413,expense,7346,0.0,,,2250.0,16.0,2250.0,True
+2018,General Fund,,A2413,expense,7532,0.0,,,81396.0,16.0,81396.0,True
+2018,General Fund,,A2413,expense,7534,0.0,,,92565.0,16.0,92565.0,True
+2018,General Fund,,A2413,expense,7536,0.0,,,7692.0,16.0,7692.0,True
+2018,General Fund,,A2413,revenue,6444,0.0,,,9457844.0,7.0,9457844.0,True
+2018,General Fund,,A2413,revenue,6734,0.0,,,188668.0,7.0,188668.0,True
+2018,General Fund,,A2600,expense,7111,0.0,,,0.0,16.0,0.0,False
+2018,General Fund,,A2600,expense,7112,0.0,,,117681.0,17.0,117681.0,True
+2018,General Fund,,A2600,expense,7113,0.0,,,1223411.0,17.0,1223411.0,True
+2018,General Fund,,A2600,expense,7114,0.0,,,246747.0,17.0,246747.0,True
+2018,General Fund,,A2600,expense,7115,0.0,,,25061.0,17.0,25061.0,True
+2018,General Fund,,A2600,expense,7119,0.0,,,0.0,17.0,0.0,False
+2018,General Fund,,A2600,expense,7121,0.0,,,123387.0,17.0,123387.0,True
+2018,General Fund,,A2600,expense,7122,0.0,,,135443.0,17.0,135443.0,True
+2018,General Fund,,A2600,expense,7123,0.0,,,5875.0,17.0,5875.0,True
+2018,General Fund,,A2600,expense,7127,0.0,,,1893.0,17.0,1893.0,True
+2018,General Fund,,A2600,expense,7128,0.0,,,6543.0,17.0,6543.0,True
+2018,General Fund,,A2600,expense,7131,0.0,,,318000.0,17.0,318000.0,True
+2018,General Fund,,A2600,expense,7132,0.0,,,7800.0,17.0,7800.0,True
+2018,General Fund,,A2600,expense,7133,0.0,,,1650.0,17.0,1650.0,True
+2018,General Fund,,A2600,expense,7213,0.0,,,150.0,17.0,150.0,True
+2018,General Fund,,A2600,expense,7215,0.0,,,11500.0,17.0,11500.0,True
+2018,General Fund,,A2600,expense,7227,0.0,,,1100.0,17.0,1100.0,True
+2018,General Fund,,A2600,expense,7228,0.0,,,2850.0,17.0,2850.0,True
+2018,General Fund,,A2600,expense,7244,0.0,,,650.0,17.0,650.0,True
+2018,General Fund,,A2600,expense,7251,0.0,,,1850.0,17.0,1850.0,True
+2018,General Fund,,A2600,expense,7252,0.0,,,2890.0,17.0,2890.0,True
+2018,General Fund,,A2600,expense,7317,0.0,,,2500.0,17.0,2500.0,True
+2018,General Fund,,A2600,expense,7318,0.0,,,74175.0,17.0,74175.0,True
+2018,General Fund,,A2600,expense,7321,0.0,,,5800.0,17.0,5800.0,True
+2018,General Fund,,A2600,expense,7322,0.0,,,5000.0,17.0,5000.0,True
+2018,General Fund,,A2600,expense,7323,0.0,,,9510.0,17.0,9510.0,True
+2018,General Fund,,A2600,expense,7326,0.0,,,9050.0,17.0,9050.0,True
+2018,General Fund,,A2600,expense,7328,0.0,,,18060.0,17.0,18060.0,True
+2018,General Fund,,A2600,expense,7329,0.0,,,6000.0,17.0,6000.0,True
+2018,General Fund,,A2600,expense,7331,0.0,,,19843.0,17.0,19843.0,True
+2018,General Fund,,A2600,expense,7332,0.0,,,2870.0,17.0,2870.0,True
+2018,General Fund,,A2600,expense,7334,0.0,,,24145.0,17.0,24145.0,True
+2018,General Fund,,A2600,expense,7336,0.0,,,26226.0,17.0,26226.0,True
+2018,General Fund,,A2600,expense,7344,0.0,,,3150.0,17.0,3150.0,True
+2018,General Fund,,A2600,expense,7345,0.0,,,19200.0,17.0,19200.0,True
+2018,General Fund,,A2600,expense,7354,0.0,,,50600.0,17.0,50600.0,True
+2018,General Fund,,A2600,expense,7361,0.0,,,30000.0,17.0,30000.0,True
+2018,General Fund,,A2600,revenue,6311,0.0,,,738956.0,7.0,738956.0,True
+2018,General Fund,,A2600,revenue,6321,0.0,,,87500.0,7.0,87500.0,True
+2018,General Fund,,A2600,revenue,6417,0.0,,,110000.0,7.0,110000.0,True
+2018,General Fund,,A2600,revenue,6439,0.0,,,25.0,7.0,25.0,True
+2018,General Fund,,A2700,expense,7111,0.0,,,0.0,17.0,0.0,False
+2018,General Fund,,A2700,expense,7112,0.0,,,0.0,17.0,0.0,False
+2018,General Fund,,A2700,expense,7113,0.0,,,259250.0,17.0,259250.0,True
+2018,General Fund,,A2700,expense,7114,0.0,,,33818.0,17.0,33818.0,True
+2018,General Fund,,A2700,expense,7115,0.0,,,14400.0,17.0,14400.0,True
+2018,General Fund,,A2700,expense,7119,0.0,,,0.0,17.0,0.0,False
+2018,General Fund,,A2700,expense,7121,0.0,,,23521.0,17.0,23521.0,True
+2018,General Fund,,A2700,expense,7122,0.0,,,26227.0,17.0,26227.0,True
+2018,General Fund,,A2700,expense,7123,0.0,,,1084.0,17.0,1084.0,True
+2018,General Fund,,A2700,expense,7127,0.0,,,360.0,17.0,360.0,True
+2018,General Fund,,A2700,expense,7128,0.0,,,1230.0,17.0,1230.0,True
+2018,General Fund,,A2700,expense,7131,0.0,,,53000.0,17.0,53000.0,True
+2018,General Fund,,A2700,expense,7132,0.0,,,1300.0,17.0,1300.0,True
+2018,General Fund,,A2700,expense,7133,0.0,,,275.0,17.0,275.0,True
+2018,General Fund,,A2700,expense,7215,0.0,,,6000.0,17.0,6000.0,True
+2018,General Fund,,A2700,expense,7319,0.0,,,1240.0,17.0,1240.0,True
+2018,General Fund,,A2700,expense,7321,0.0,,,1800.0,17.0,1800.0,True
+2018,General Fund,,A2700,expense,7322,0.0,,,4498.0,17.0,4498.0,True
+2018,General Fund,,A2700,expense,7323,0.0,,,3645.0,17.0,3645.0,True
+2018,General Fund,,A2700,expense,7326,0.0,,,1500.0,17.0,1500.0,True
+2018,General Fund,,A2700,expense,7328,0.0,,,1480.0,17.0,1480.0,True
+2018,General Fund,,A2700,expense,7331,0.0,,,3705.0,17.0,3705.0,True
+2018,General Fund,,A2700,expense,7332,0.0,,,2500.0,17.0,2500.0,True
+2018,General Fund,,A2700,expense,7334,0.0,,,1748.0,17.0,1748.0,True
+2018,General Fund,,A2700,expense,7336,0.0,,,1244.0,17.0,1244.0,True
+2018,General Fund,,A2700,expense,7344,0.0,,,600.0,17.0,600.0,True
+2018,General Fund,,A2700,expense,7345,0.0,,,2810.0,17.0,2810.0,True
+2018,General Fund,,A2700,revenue,6323,0.0,,,301500.0,7.0,301500.0,True
+2018,General Fund,,A2800,expense,7111,0.0,,,0.0,17.0,0.0,False
+2018,General Fund,,A2800,expense,7112,0.0,,,117682.0,18.0,117682.0,True
+2018,General Fund,,A2800,expense,7113,0.0,,,1915914.0,18.0,1915914.0,True
+2018,General Fund,,A2800,expense,7114,0.0,,,524960.0,18.0,524960.0,True
+2018,General Fund,,A2800,expense,7115,0.0,,,65036.0,18.0,65036.0,True
+2018,General Fund,,A2800,expense,7119,0.0,,,0.0,18.0,0.0,False
+2018,General Fund,,A2800,expense,7121,0.0,,,200705.0,18.0,200705.0,True
+2018,General Fund,,A2800,expense,7122,0.0,,,219742.0,18.0,219742.0,True
+2018,General Fund,,A2800,expense,7123,0.0,,,9466.0,18.0,9466.0,True
+2018,General Fund,,A2800,expense,7127,0.0,,,3055.0,18.0,3055.0,True
+2018,General Fund,,A2800,expense,7128,0.0,,,10524.0,18.0,10524.0,True
+2018,General Fund,,A2800,expense,7131,0.0,,,508800.0,18.0,508800.0,True
+2018,General Fund,,A2800,expense,7132,0.0,,,12480.0,18.0,12480.0,True
+2018,General Fund,,A2800,expense,7133,0.0,,,2640.0,18.0,2640.0,True
+2018,General Fund,,A2800,expense,7213,0.0,,,500.0,18.0,500.0,True
+2018,General Fund,,A2800,expense,7215,0.0,,,11500.0,18.0,11500.0,True
+2018,General Fund,,A2800,expense,7216,0.0,,,5000.0,18.0,5000.0,True
+2018,General Fund,,A2800,expense,7228,0.0,,,600.0,18.0,600.0,True
+2018,General Fund,,A2800,expense,7244,0.0,,,1500.0,18.0,1500.0,True
+2018,General Fund,,A2800,expense,7251,0.0,,,7000.0,18.0,7000.0,True
+2018,General Fund,,A2800,expense,7252,0.0,,,20500.0,18.0,20500.0,True
+2018,General Fund,,A2800,expense,7318,0.0,,,353750.0,18.0,353750.0,True
+2018,General Fund,,A2800,expense,7321,0.0,,,149539.0,18.0,149539.0,True
+2018,General Fund,,A2800,expense,7322,0.0,,,2275.0,18.0,2275.0,True
+2018,General Fund,,A2800,expense,7323,0.0,,,4650.0,18.0,4650.0,True
+2018,General Fund,,A2800,expense,7324,0.0,,,600.0,18.0,600.0,True
+2018,General Fund,,A2800,expense,7326,0.0,,,200.0,18.0,200.0,True
+2018,General Fund,,A2800,expense,7328,0.0,,,42100.0,18.0,42100.0,True
+2018,General Fund,,A2800,expense,7331,0.0,,,32434.0,18.0,32434.0,True
+2018,General Fund,,A2800,expense,7332,0.0,,,75.0,18.0,75.0,True
+2018,General Fund,,A2800,expense,7334,0.0,,,4900.0,18.0,4900.0,True
+2018,General Fund,,A2800,expense,7336,0.0,,,1475905.0,18.0,1475905.0,True
+2018,General Fund,,A2800,expense,7337,0.0,,,600.0,18.0,600.0,True
+2018,General Fund,,A2800,expense,7343,0.0,,,2000.0,18.0,2000.0,True
+2018,General Fund,,A2800,expense,7344,0.0,,,1500.0,18.0,1500.0,True
+2018,General Fund,,A2800,expense,7534,0.0,,,356898.0,18.0,356898.0,True
+2018,General Fund,,A2800,expense,7536,0.0,,,503373.0,18.0,503373.0,True
+2018,General Fund,,A2800,expense,7952,0.0,,,1300.0,18.0,1300.0,True
+2018,General Fund,,A2800,revenue,6416,0.0,,,89235.0,7.0,89235.0,True
+2018,General Fund,,A2800,revenue,6439,0.0,,,13500.0,7.0,13500.0,True
+2018,General Fund,,A2800,revenue,6444,0.0,,,672089.0,7.0,672089.0,True
+2018,General Fund,,A3100,expense,7111,0.0,,,0.0,18.0,0.0,False
+2018,General Fund,,A3100,expense,7112,0.0,,,119846.0,18.0,119846.0,True
+2018,General Fund,,A3100,expense,7113,0.0,,,87730.0,18.0,87730.0,True
+2018,General Fund,,A3100,expense,7114,0.0,,,1029310.0,18.0,1029310.0,True
+2018,General Fund,,A3100,expense,7115,0.0,,,143880.0,18.0,143880.0,True
+2018,General Fund,,A3100,expense,7119,0.0,,,0.0,18.0,0.0,False
+2018,General Fund,,A3100,expense,7121,0.0,,,105629.0,18.0,105629.0,True
+2018,General Fund,,A3100,expense,7122,0.0,,,108118.0,18.0,108118.0,True
+2018,General Fund,,A3100,expense,7123,0.0,,,4577.0,18.0,4577.0,True
+2018,General Fund,,A3100,expense,7127,0.0,,,2306.0,18.0,2306.0,True
+2018,General Fund,,A3100,expense,7128,0.0,,,5493.0,18.0,5493.0,True
+2018,General Fund,,A3100,expense,7131,0.0,,,286200.0,18.0,286200.0,True
+2018,General Fund,,A3100,expense,7132,0.0,,,7020.0,18.0,7020.0,True
+2018,General Fund,,A3100,expense,7133,0.0,,,1485.0,18.0,1485.0,True
+2018,General Fund,,A3100,expense,7213,0.0,,,100.0,18.0,100.0,True
+2018,General Fund,,A3100,expense,7215,0.0,,,5000.0,18.0,5000.0,True
+2018,General Fund,,A3100,expense,7221,0.0,,,400.0,18.0,400.0,True
+2018,General Fund,,A3100,expense,7222,0.0,,,72495.0,18.0,72495.0,True
+2018,General Fund,,A3100,expense,7225,0.0,,,4655.0,18.0,4655.0,True
+2018,General Fund,,A3100,expense,7226,0.0,,,11145.0,18.0,11145.0,True
+2018,General Fund,,A3100,expense,7227,0.0,,,5500.0,18.0,5500.0,True
+2018,General Fund,,A3100,expense,7228,0.0,,,11210.0,18.0,11210.0,True
+2018,General Fund,,A3100,expense,7229,0.0,,,6150.0,18.0,6150.0,True
+2018,General Fund,,A3100,expense,7241,0.0,,,271835.0,18.0,271835.0,True
+2018,General Fund,,A3100,expense,7244,0.0,,,39220.0,18.0,39220.0,True
+2018,General Fund,,A3100,expense,7318,0.0,,,10000.0,18.0,10000.0,True
+2018,General Fund,,A3100,expense,7321,0.0,,,23492.0,18.0,23492.0,True
+2018,General Fund,,A3100,expense,7322,0.0,,,500.0,18.0,500.0,True
+2018,General Fund,,A3100,expense,7323,0.0,,,832.0,19.0,832.0,True
+2018,General Fund,,A3100,expense,7326,0.0,,,1000.0,19.0,1000.0,True
+2018,General Fund,,A3100,expense,7328,0.0,,,3020.0,19.0,3020.0,True
+2018,General Fund,,A3100,expense,7331,0.0,,,30147.0,19.0,30147.0,True
+2018,General Fund,,A3100,expense,7332,0.0,,,1050.0,19.0,1050.0,True
+2018,General Fund,,A3100,expense,7334,0.0,,,30475.0,19.0,30475.0,True
+2018,General Fund,,A3100,expense,7335,0.0,,,875695.0,19.0,875695.0,True
+2018,General Fund,,A3100,expense,7336,0.0,,,85200.0,19.0,85200.0,True
+2018,General Fund,,A3100,expense,7337,0.0,,,40600.0,19.0,40600.0,True
+2018,General Fund,,A3100,expense,7338,0.0,,,259000.0,19.0,259000.0,True
+2018,General Fund,,A3100,expense,7339,0.0,,,301696.0,19.0,301696.0,True
+2018,General Fund,,A3100,expense,7342,0.0,,,81170.0,19.0,81170.0,True
+2018,General Fund,,A3100,expense,7345,0.0,,,1464001.0,19.0,1464001.0,True
+2018,General Fund,,A3100,expense,7351,0.0,,,310710.0,19.0,310710.0,True
+2018,General Fund,,A3100,expense,7353,0.0,,,2535.0,19.0,2535.0,True
+2018,General Fund,,A3100,expense,7354,0.0,,,3700.0,19.0,3700.0,True
+2018,General Fund,,A3100,expense,7522,0.0,,,12500.0,19.0,12500.0,True
+2018,General Fund,,A3100,expense,7531,0.0,,,3000.0,19.0,3000.0,True
+2018,General Fund,,A3100,expense,7532,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,A3100,revenue,6444,0.0,,,2675.0,7.0,2675.0,True
+2018,General Fund,,B1111,expense,7111,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1111,expense,7112,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1111,expense,7113,0.0,,,367949.0,19.0,367949.0,True
+2018,General Fund,,B1111,expense,7114,0.0,,,373358.0,19.0,373358.0,True
+2018,General Fund,,B1111,expense,7115,0.0,,,192.0,19.0,192.0,True
+2018,General Fund,,B1111,expense,7119,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1111,expense,7121,0.0,,,56725.0,19.0,56725.0,True
+2018,General Fund,,B1111,expense,7122,0.0,,,63234.0,19.0,63234.0,True
+2018,General Fund,,B1111,expense,7123,0.0,,,2742.0,19.0,2742.0,True
+2018,General Fund,,B1111,expense,7127,0.0,,,1138.0,19.0,1138.0,True
+2018,General Fund,,B1111,expense,7128,0.0,,,3058.0,19.0,3058.0,True
+2018,General Fund,,B1111,expense,7131,0.0,,,201400.0,19.0,201400.0,True
+2018,General Fund,,B1111,expense,7132,0.0,,,4940.0,19.0,4940.0,True
+2018,General Fund,,B1111,expense,7133,0.0,,,1045.0,19.0,1045.0,True
+2018,General Fund,,B1111,expense,7213,0.0,,,551.0,19.0,551.0,True
+2018,General Fund,,B1111,expense,7215,0.0,,,5500.0,19.0,5500.0,True
+2018,General Fund,,B1111,expense,7221,0.0,,,800.0,19.0,800.0,True
+2018,General Fund,,B1111,expense,7228,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1111,expense,7251,0.0,,,9920.0,19.0,9920.0,True
+2018,General Fund,,B1111,expense,7314,0.0,,,7000.0,19.0,7000.0,True
+2018,General Fund,,B1111,expense,7317,0.0,,,20000.0,19.0,20000.0,True
+2018,General Fund,,B1111,expense,7318,0.0,,,3114.0,19.0,3114.0,True
+2018,General Fund,,B1111,expense,7321,0.0,,,7795.0,19.0,7795.0,True
+2018,General Fund,,B1111,expense,7322,0.0,,,9600.0,19.0,9600.0,True
+2018,General Fund,,B1111,expense,7323,0.0,,,3185.0,19.0,3185.0,True
+2018,General Fund,,B1111,expense,7328,0.0,,,9100.0,19.0,9100.0,True
+2018,General Fund,,B1111,expense,7331,0.0,,,8935.0,19.0,8935.0,True
+2018,General Fund,,B1111,expense,7332,0.0,,,2475.0,19.0,2475.0,True
+2018,General Fund,,B1111,expense,7334,0.0,,,20961.0,19.0,20961.0,True
+2018,General Fund,,B1111,expense,7336,0.0,,,1360.0,19.0,1360.0,True
+2018,General Fund,,B1111,expense,7344,0.0,,,2650.0,19.0,2650.0,True
+2018,General Fund,,B1111,expense,7345,0.0,,,18260.0,19.0,18260.0,True
+2018,General Fund,,B1111,expense,7367,0.0,,,1389.0,19.0,1389.0,True
+2018,General Fund,,B1112,expense,7111,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1112,expense,7112,0.0,,,74792.0,19.0,74792.0,True
+2018,General Fund,,B1112,expense,7113,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1112,expense,7114,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1112,expense,7115,0.0,,,27456.0,19.0,27456.0,True
+2018,General Fund,,B1112,expense,7119,0.0,,,0.0,19.0,0.0,False
+2018,General Fund,,B1112,expense,7121,0.0,,,7822.0,19.0,7822.0,True
+2018,General Fund,,B1112,expense,7122,0.0,,,7555.0,19.0,7555.0,True
+2018,General Fund,,B1112,expense,7123,0.0,,,277.0,19.0,277.0,True
+2018,General Fund,,B1112,expense,7127,0.0,,,180.0,19.0,180.0,True
+2018,General Fund,,B1112,expense,7128,0.0,,,409.0,19.0,409.0,True
+2018,General Fund,,B1112,expense,7131,0.0,,,10600.0,19.0,10600.0,True
+2018,General Fund,,B1112,expense,7132,0.0,,,260.0,20.0,260.0,True
+2018,General Fund,,B1112,expense,7133,0.0,,,55.0,20.0,55.0,True
+2018,General Fund,,B1112,expense,7213,0.0,,,264953.0,20.0,264953.0,True
+2018,General Fund,,B1112,expense,7215,0.0,,,450.0,20.0,450.0,True
+2018,General Fund,,B1112,expense,7251,0.0,,,495.0,20.0,495.0,True
+2018,General Fund,,B1112,expense,7318,0.0,,,2000.0,20.0,2000.0,True
+2018,General Fund,,B1112,expense,7321,0.0,,,546.0,20.0,546.0,True
+2018,General Fund,,B1112,expense,7322,0.0,,,60.0,20.0,60.0,True
+2018,General Fund,,B1112,expense,7323,0.0,,,300.0,20.0,300.0,True
+2018,General Fund,,B1112,expense,7326,0.0,,,400.0,20.0,400.0,True
+2018,General Fund,,B1112,expense,7328,0.0,,,647.0,20.0,647.0,True
+2018,General Fund,,B1112,expense,7331,0.0,,,1230.0,20.0,1230.0,True
+2018,General Fund,,B1112,expense,7332,0.0,,,2800.0,20.0,2800.0,True
+2018,General Fund,,B1112,expense,7336,0.0,,,895.0,20.0,895.0,True
+2018,General Fund,,B1112,expense,7375,0.0,,,650.0,20.0,650.0,True
+2018,General Fund,,B1112,revenue,6413,0.0,,,200.0,7.0,200.0,True
+2018,General Fund,,B1112,revenue,6444,0.0,,,50.0,7.0,50.0,True
+2018,General Fund,,B1112,revenue,6463,0.0,,,8850.0,7.0,8850.0,True
+2018,General Fund,,B1113,expense,7314,0.0,,,482596.0,20.0,482596.0,True
+2018,General Fund,,B1113,expense,7318,0.0,,,115560.0,20.0,115560.0,True
+2018,General Fund,,B1113,expense,7345,0.0,,,44000.0,20.0,44000.0,True
+2018,General Fund,,B1113,expense,7346,0.0,,,49152.0,20.0,49152.0,True
+2018,General Fund,,B1113,expense,7373,0.0,,,4020.0,20.0,4020.0,True
+2018,General Fund,,B1113,expense,7374,0.0,,,25200.0,20.0,25200.0,True
+2018,General Fund,,B1113,expense,7375,0.0,,,211059.0,20.0,211059.0,True
+2018,General Fund,,B1113,expense,7399,0.0,,,786732.0,20.0,786732.0,True
+2018,General Fund,,B1113,revenue,6411,0.0,,,100000.0,7.0,100000.0,True
+2018,General Fund,,B1113,revenue,6418,0.0,,,6000.0,7.0,6000.0,True
+2018,General Fund,,B1113,revenue,6444,0.0,,,60000.0,7.0,60000.0,True
+2018,General Fund,,B1113,revenue,6456,0.0,,,600.0,7.0,600.0,True
+2018,General Fund,,B1115,expense,7111,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1115,expense,7112,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1115,expense,7113,0.0,,,802537.0,20.0,802537.0,True
+2018,General Fund,,B1115,expense,7114,0.0,,,650594.0,20.0,650594.0,True
+2018,General Fund,,B1115,expense,7115,0.0,,,311846.0,20.0,311846.0,True
+2018,General Fund,,B1115,expense,7119,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1115,expense,7121,0.0,,,135021.0,20.0,135021.0,True
+2018,General Fund,,B1115,expense,7122,0.0,,,135938.0,20.0,135938.0,True
+2018,General Fund,,B1115,expense,7123,0.0,,,5376.0,20.0,5376.0,True
+2018,General Fund,,B1115,expense,7127,0.0,,,3699.0,20.0,3699.0,True
+2018,General Fund,,B1115,expense,7128,0.0,,,7179.0,20.0,7179.0,True
+2018,General Fund,,B1115,expense,7131,0.0,,,349800.0,20.0,349800.0,True
+2018,General Fund,,B1115,expense,7132,0.0,,,8580.0,20.0,8580.0,True
+2018,General Fund,,B1115,expense,7133,0.0,,,1815.0,20.0,1815.0,True
+2018,General Fund,,B1115,expense,7213,0.0,,,95331.0,20.0,95331.0,True
+2018,General Fund,,B1115,expense,7215,0.0,,,6500.0,20.0,6500.0,True
+2018,General Fund,,B1115,expense,7251,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1115,expense,7321,0.0,,,13896.0,20.0,13896.0,True
+2018,General Fund,,B1115,expense,7322,0.0,,,6400.0,20.0,6400.0,True
+2018,General Fund,,B1115,expense,7323,0.0,,,700.0,20.0,700.0,True
+2018,General Fund,,B1115,expense,7328,0.0,,,9475.0,20.0,9475.0,True
+2018,General Fund,,B1115,expense,7331,0.0,,,21268.0,20.0,21268.0,True
+2018,General Fund,,B1115,expense,7332,0.0,,,1500.0,20.0,1500.0,True
+2018,General Fund,,B1115,expense,7334,0.0,,,2721.0,20.0,2721.0,True
+2018,General Fund,,B1115,expense,7336,0.0,,,960.0,20.0,960.0,True
+2018,General Fund,,B1115,expense,7346,0.0,,,199.0,20.0,199.0,True
+2018,General Fund,,B1115,expense,7367,0.0,,,10965.0,20.0,10965.0,True
+2018,General Fund,,B1115,revenue,6323,0.0,,,861290.0,7.0,861290.0,True
+2018,General Fund,,B1115,revenue,6734,0.0,,,1050.0,7.0,1050.0,True
+2018,General Fund,,B1116,expense,7111,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1116,expense,7112,0.0,,,69802.0,20.0,69802.0,True
+2018,General Fund,,B1116,expense,7113,0.0,,,860865.0,20.0,860865.0,True
+2018,General Fund,,B1116,expense,7114,0.0,,,69849.0,20.0,69849.0,True
+2018,General Fund,,B1116,expense,7115,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1116,expense,7119,0.0,,,0.0,20.0,0.0,False
+2018,General Fund,,B1116,expense,7121,0.0,,,76539.0,20.0,76539.0,True
+2018,General Fund,,B1116,expense,7122,0.0,,,85344.0,20.0,85344.0,True
+2018,General Fund,,B1116,expense,7123,0.0,,,3701.0,20.0,3701.0,True
+2018,General Fund,,B1116,expense,7127,0.0,,,1260.0,20.0,1260.0,True
+2018,General Fund,,B1116,expense,7128,0.0,,,4002.0,20.0,4002.0,True
+2018,General Fund,,B1116,expense,7131,0.0,,,222600.0,20.0,222600.0,True
+2018,General Fund,,B1116,expense,7132,0.0,,,5460.0,20.0,5460.0,True
+2018,General Fund,,B1116,expense,7133,0.0,,,1155.0,21.0,1155.0,True
+2018,General Fund,,B1116,expense,7213,0.0,,,300.0,21.0,300.0,True
+2018,General Fund,,B1116,expense,7215,0.0,,,12778.0,21.0,12778.0,True
+2018,General Fund,,B1116,expense,7251,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1116,expense,7318,0.0,,,15900.0,21.0,15900.0,True
+2018,General Fund,,B1116,expense,7321,0.0,,,3840.0,21.0,3840.0,True
+2018,General Fund,,B1116,expense,7322,0.0,,,300.0,21.0,300.0,True
+2018,General Fund,,B1116,expense,7323,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1116,expense,7328,0.0,,,6795.0,21.0,6795.0,True
+2018,General Fund,,B1116,expense,7331,0.0,,,12056.0,21.0,12056.0,True
+2018,General Fund,,B1116,expense,7332,0.0,,,150.0,21.0,150.0,True
+2018,General Fund,,B1116,expense,7334,0.0,,,2448.0,21.0,2448.0,True
+2018,General Fund,,B1116,expense,7336,0.0,,,1325.0,21.0,1325.0,True
+2018,General Fund,,B1116,expense,7343,0.0,,,12831.0,21.0,12831.0,True
+2018,General Fund,,B1116,expense,7345,0.0,,,68400.0,21.0,68400.0,True
+2018,General Fund,,B1116,expense,7367,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1116,revenue,6444,0.0,,,31000.0,7.0,31000.0,True
+2018,General Fund,,B1117,expense,7111,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1117,expense,7112,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1117,expense,7113,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1117,expense,7114,0.0,,,37000.0,21.0,37000.0,True
+2018,General Fund,,B1117,expense,7115,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1117,expense,7119,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1117,expense,7121,0.0,,,2831.0,21.0,2831.0,True
+2018,General Fund,,B1117,expense,7122,0.0,,,3156.0,21.0,3156.0,True
+2018,General Fund,,B1117,expense,7123,0.0,,,137.0,21.0,137.0,True
+2018,General Fund,,B1117,expense,7127,0.0,,,60.0,21.0,60.0,True
+2018,General Fund,,B1117,expense,7128,0.0,,,148.0,21.0,148.0,True
+2018,General Fund,,B1117,expense,7131,0.0,,,10600.0,21.0,10600.0,True
+2018,General Fund,,B1117,expense,7132,0.0,,,260.0,21.0,260.0,True
+2018,General Fund,,B1117,expense,7133,0.0,,,55.0,21.0,55.0,True
+2018,General Fund,,B1117,expense,7215,0.0,,,3000.0,21.0,3000.0,True
+2018,General Fund,,B1117,expense,7221,0.0,,,7500.0,21.0,7500.0,True
+2018,General Fund,,B1117,expense,7321,0.0,,,589.0,21.0,589.0,True
+2018,General Fund,,B1117,expense,7322,0.0,,,27000.0,21.0,27000.0,True
+2018,General Fund,,B1117,expense,7328,0.0,,,3000.0,21.0,3000.0,True
+2018,General Fund,,B1117,expense,7329,0.0,,,300.0,21.0,300.0,True
+2018,General Fund,,B1117,expense,7331,0.0,,,446.0,21.0,446.0,True
+2018,General Fund,,B1117,expense,7332,0.0,,,7336.0,21.0,7336.0,True
+2018,General Fund,,B1117,expense,7334,0.0,,,69552.0,21.0,69552.0,True
+2018,General Fund,,B1117,expense,7336,0.0,,,16239.0,21.0,16239.0,True
+2018,General Fund,,B1117,expense,7371,0.0,,,94092.0,21.0,94092.0,True
+2018,General Fund,,B1117,revenue,6323,0.0,,,15000.0,7.0,15000.0,True
+2018,General Fund,,B1117,revenue,6444,0.0,,,500.0,7.0,500.0,True
+2018,General Fund,,B1120,expense,7111,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7112,0.0,,,76352.0,21.0,76352.0,True
+2018,General Fund,,B1120,expense,7113,0.0,,,4204068.0,21.0,4204068.0,True
+2018,General Fund,,B1120,expense,7114,0.0,,,750427.0,21.0,750427.0,True
+2018,General Fund,,B1120,expense,7115,0.0,,,1824.0,21.0,1824.0,True
+2018,General Fund,,B1120,expense,7119,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7121,0.0,,,384999.0,21.0,384999.0,True
+2018,General Fund,,B1120,expense,7122,0.0,,,429131.0,21.0,429131.0,True
+2018,General Fund,,B1120,expense,7123,0.0,,,18610.0,21.0,18610.0,True
+2018,General Fund,,B1120,expense,7127,0.0,,,5891.0,21.0,5891.0,True
+2018,General Fund,,B1120,expense,7128,0.0,,,20214.0,21.0,20214.0,True
+2018,General Fund,,B1120,expense,7131,0.0,,,1038800.0,21.0,1038800.0,True
+2018,General Fund,,B1120,expense,7132,0.0,,,25480.0,21.0,25480.0,True
+2018,General Fund,,B1120,expense,7133,0.0,,,5390.0,21.0,5390.0,True
+2018,General Fund,,B1120,expense,7213,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7215,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7227,0.0,,,35929.0,21.0,35929.0,True
+2018,General Fund,,B1120,expense,7229,0.0,,,15600.0,21.0,15600.0,True
+2018,General Fund,,B1120,expense,7244,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7251,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7318,0.0,,,13410.0,21.0,13410.0,True
+2018,General Fund,,B1120,expense,7321,0.0,,,0.0,21.0,0.0,False
+2018,General Fund,,B1120,expense,7322,0.0,,,9000.0,21.0,9000.0,True
+2018,General Fund,,B1120,expense,7323,0.0,,,22680.0,22.0,22680.0,True
+2018,General Fund,,B1120,expense,7326,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1120,expense,7328,0.0,,,9300.0,22.0,9300.0,True
+2018,General Fund,,B1120,expense,7331,0.0,,,60069.0,22.0,60069.0,True
+2018,General Fund,,B1120,expense,7332,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1120,expense,7334,0.0,,,158593.0,22.0,158593.0,True
+2018,General Fund,,B1120,expense,7336,0.0,,,300.0,22.0,300.0,True
+2018,General Fund,,B1120,expense,7337,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1120,expense,7343,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1120,expense,7344,0.0,,,600.0,22.0,600.0,True
+2018,General Fund,,B1120,expense,7345,0.0,,,256363.0,22.0,256363.0,True
+2018,General Fund,,B1120,revenue,6321,0.0,,,0.0,7.0,0.0,False
+2018,General Fund,,B1120,revenue,6444,0.0,,,0.0,7.0,0.0,False
+2018,General Fund,,B1121,expense,7111,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1121,expense,7112,0.0,,,91681.0,22.0,91681.0,True
+2018,General Fund,,B1121,expense,7113,0.0,,,2555352.0,22.0,2555352.0,True
+2018,General Fund,,B1121,expense,7114,0.0,,,255983.0,22.0,255983.0,True
+2018,General Fund,,B1121,expense,7115,0.0,,,84849.0,22.0,84849.0,True
+2018,General Fund,,B1121,expense,7119,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1121,expense,7121,0.0,,,228572.0,22.0,228572.0,True
+2018,General Fund,,B1121,expense,7122,0.0,,,247627.0,22.0,247627.0,True
+2018,General Fund,,B1121,expense,7123,0.0,,,10739.0,22.0,10739.0,True
+2018,General Fund,,B1121,expense,7127,0.0,,,3360.0,22.0,3360.0,True
+2018,General Fund,,B1121,expense,7128,0.0,,,11951.0,22.0,11951.0,True
+2018,General Fund,,B1121,expense,7131,0.0,,,561800.0,22.0,561800.0,True
+2018,General Fund,,B1121,expense,7132,0.0,,,13780.0,22.0,13780.0,True
+2018,General Fund,,B1121,expense,7133,0.0,,,2915.0,22.0,2915.0,True
+2018,General Fund,,B1121,expense,7215,0.0,,,7000.0,22.0,7000.0,True
+2018,General Fund,,B1121,expense,7228,0.0,,,2700.0,22.0,2700.0,True
+2018,General Fund,,B1121,expense,7244,0.0,,,5000.0,22.0,5000.0,True
+2018,General Fund,,B1121,expense,7318,0.0,,,16800.0,22.0,16800.0,True
+2018,General Fund,,B1121,expense,7321,0.0,,,17500.0,22.0,17500.0,True
+2018,General Fund,,B1121,expense,7322,0.0,,,8000.0,22.0,8000.0,True
+2018,General Fund,,B1121,expense,7323,0.0,,,31200.0,22.0,31200.0,True
+2018,General Fund,,B1121,expense,7325,0.0,,,24000.0,22.0,24000.0,True
+2018,General Fund,,B1121,expense,7328,0.0,,,7110.0,22.0,7110.0,True
+2018,General Fund,,B1121,expense,7331,0.0,,,37231.0,22.0,37231.0,True
+2018,General Fund,,B1121,expense,7332,0.0,,,7000.0,22.0,7000.0,True
+2018,General Fund,,B1121,expense,7334,0.0,,,46611.0,22.0,46611.0,True
+2018,General Fund,,B1121,expense,7336,0.0,,,443.0,22.0,443.0,True
+2018,General Fund,,B1121,expense,7337,0.0,,,1000.0,22.0,1000.0,True
+2018,General Fund,,B1121,expense,7421,0.0,,,30020.0,22.0,30020.0,True
+2018,General Fund,,B1121,revenue,6311,0.0,,,100000.0,7.0,100000.0,True
+2018,General Fund,,B1121,revenue,6321,0.0,,,735440.0,7.0,735440.0,True
+2018,General Fund,,B1126,expense,7111,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1126,expense,7112,0.0,,,167171.0,22.0,167171.0,True
+2018,General Fund,,B1126,expense,7113,0.0,,,178843.0,22.0,178843.0,True
+2018,General Fund,,B1126,expense,7114,0.0,,,268247.0,22.0,268247.0,True
+2018,General Fund,,B1126,expense,7115,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1126,expense,7119,0.0,,,0.0,22.0,0.0,False
+2018,General Fund,,B1126,expense,7121,0.0,,,46991.0,22.0,46991.0,True
+2018,General Fund,,B1126,expense,7122,0.0,,,52396.0,22.0,52396.0,True
+2018,General Fund,,B1126,expense,7123,0.0,,,2273.0,22.0,2273.0,True
+2018,General Fund,,B1126,expense,7127,0.0,,,897.0,22.0,897.0,True
+2018,General Fund,,B1126,expense,7128,0.0,,,2493.0,22.0,2493.0,True
+2018,General Fund,,B1126,expense,7131,0.0,,,159000.0,22.0,159000.0,True
+2018,General Fund,,B1126,expense,7132,0.0,,,3900.0,22.0,3900.0,True
+2018,General Fund,,B1126,expense,7133,0.0,,,825.0,22.0,825.0,True
+2018,General Fund,,B1126,expense,7213,0.0,,,3800.0,22.0,3800.0,True
+2018,General Fund,,B1126,expense,7215,0.0,,,20100.0,22.0,20100.0,True
+2018,General Fund,,B1126,expense,7227,0.0,,,71398.0,22.0,71398.0,True
+2018,General Fund,,B1126,expense,7244,0.0,,,6000.0,22.0,6000.0,True
+2018,General Fund,,B1126,expense,7251,0.0,,,36310.0,22.0,36310.0,True
+2018,General Fund,,B1126,expense,7318,0.0,,,2410.0,22.0,2410.0,True
+2018,General Fund,,B1126,expense,7321,0.0,,,54917.0,22.0,54917.0,True
+2018,General Fund,,B1126,expense,7322,0.0,,,120.0,22.0,120.0,True
+2018,General Fund,,B1126,expense,7323,0.0,,,20972.0,22.0,20972.0,True
+2018,General Fund,,B1126,expense,7326,0.0,,,1100.0,22.0,1100.0,True
+2018,General Fund,,B1126,expense,7328,0.0,,,35979.0,23.0,35979.0,True
+2018,General Fund,,B1126,expense,7331,0.0,,,12896.0,23.0,12896.0,True
+2018,General Fund,,B1126,expense,7332,0.0,,,4000.0,23.0,4000.0,True
+2018,General Fund,,B1126,expense,7334,0.0,,,112781.0,23.0,112781.0,True
+2018,General Fund,,B1126,expense,7336,0.0,,,12380.0,23.0,12380.0,True
+2018,General Fund,,B1126,expense,7337,0.0,,,3000.0,23.0,3000.0,True
+2018,General Fund,,B1126,expense,7343,0.0,,,980.0,23.0,980.0,True
+2018,General Fund,,B1126,revenue,6321,0.0,,,360000.0,7.0,360000.0,True
+2018,General Fund,,B1126,revenue,6444,0.0,,,1585600.0,7.0,1585600.0,True
+2018,General Fund,,B1127,expense,7111,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1127,expense,7112,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1127,expense,7113,0.0,,,324810.0,23.0,324810.0,True
+2018,General Fund,,B1127,expense,7114,0.0,,,87611.0,23.0,87611.0,True
+2018,General Fund,,B1127,expense,7115,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1127,expense,7119,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1127,expense,7121,0.0,,,31550.0,23.0,31550.0,True
+2018,General Fund,,B1127,expense,7122,0.0,,,35180.0,23.0,35180.0,True
+2018,General Fund,,B1127,expense,7123,0.0,,,1524.0,23.0,1524.0,True
+2018,General Fund,,B1127,expense,7127,0.0,,,600.0,23.0,600.0,True
+2018,General Fund,,B1127,expense,7128,0.0,,,1650.0,23.0,1650.0,True
+2018,General Fund,,B1127,expense,7131,0.0,,,106000.0,23.0,106000.0,True
+2018,General Fund,,B1127,expense,7132,0.0,,,2600.0,23.0,2600.0,True
+2018,General Fund,,B1127,expense,7133,0.0,,,550.0,23.0,550.0,True
+2018,General Fund,,B1127,expense,7229,0.0,,,800.0,23.0,800.0,True
+2018,General Fund,,B1127,expense,7322,0.0,,,6500.0,23.0,6500.0,True
+2018,General Fund,,B1127,expense,7323,0.0,,,324.0,23.0,324.0,True
+2018,General Fund,,B1127,expense,7331,0.0,,,4970.0,23.0,4970.0,True
+2018,General Fund,,B1127,expense,7336,0.0,,,250.0,23.0,250.0,True
+2018,General Fund,,B1127,revenue,6444,0.0,,,604919.0,7.0,604919.0,True
+2018,General Fund,,B1131,expense,7111,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7112,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7113,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7114,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7115,0.0,,,8448.0,23.0,8448.0,True
+2018,General Fund,,B1131,expense,7119,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7121,0.0,,,646.0,23.0,646.0,True
+2018,General Fund,,B1131,expense,7122,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7123,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7127,0.0,,,51.0,23.0,51.0,True
+2018,General Fund,,B1131,expense,7128,0.0,,,35.0,23.0,35.0,True
+2018,General Fund,,B1131,expense,7131,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7132,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7133,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1131,expense,7331,0.0,,,99.0,23.0,99.0,True
+2018,General Fund,,B1131,revenue,6444,0.0,,,9279.0,7.0,9279.0,True
+2018,General Fund,,B1147,expense,7111,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1147,expense,7112,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1147,expense,7113,0.0,,,364360.0,23.0,364360.0,True
+2018,General Fund,,B1147,expense,7114,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1147,expense,7115,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1147,expense,7119,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1147,expense,7121,0.0,,,27874.0,23.0,27874.0,True
+2018,General Fund,,B1147,expense,7122,0.0,,,31080.0,23.0,31080.0,True
+2018,General Fund,,B1147,expense,7123,0.0,,,1347.0,23.0,1347.0,True
+2018,General Fund,,B1147,expense,7127,0.0,,,420.0,23.0,420.0,True
+2018,General Fund,,B1147,expense,7128,0.0,,,1457.0,23.0,1457.0,True
+2018,General Fund,,B1147,expense,7131,0.0,,,74200.0,23.0,74200.0,True
+2018,General Fund,,B1147,expense,7132,0.0,,,1820.0,23.0,1820.0,True
+2018,General Fund,,B1147,expense,7133,0.0,,,385.0,23.0,385.0,True
+2018,General Fund,,B1147,expense,7229,0.0,,,1200.0,23.0,1200.0,True
+2018,General Fund,,B1147,expense,7323,0.0,,,2041.0,23.0,2041.0,True
+2018,General Fund,,B1147,expense,7331,0.0,,,4390.0,23.0,4390.0,True
+2018,General Fund,,B1147,revenue,6444,0.0,,,510574.0,7.0,510574.0,True
+2018,General Fund,,B1148,expense,7111,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1148,expense,7112,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1148,expense,7113,0.0,,,279483.0,23.0,279483.0,True
+2018,General Fund,,B1148,expense,7114,0.0,,,0.0,23.0,0.0,False
+2018,General Fund,,B1148,expense,7115,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1148,expense,7119,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1148,expense,7121,0.0,,,21380.0,24.0,21380.0,True
+2018,General Fund,,B1148,expense,7122,0.0,,,23840.0,24.0,23840.0,True
+2018,General Fund,,B1148,expense,7123,0.0,,,1034.0,24.0,1034.0,True
+2018,General Fund,,B1148,expense,7127,0.0,,,300.0,24.0,300.0,True
+2018,General Fund,,B1148,expense,7128,0.0,,,1118.0,24.0,1118.0,True
+2018,General Fund,,B1148,expense,7131,0.0,,,53000.0,24.0,53000.0,True
+2018,General Fund,,B1148,expense,7132,0.0,,,1300.0,24.0,1300.0,True
+2018,General Fund,,B1148,expense,7133,0.0,,,275.0,24.0,275.0,True
+2018,General Fund,,B1148,expense,7229,0.0,,,800.0,24.0,800.0,True
+2018,General Fund,,B1148,expense,7322,0.0,,,500.0,24.0,500.0,True
+2018,General Fund,,B1148,expense,7323,0.0,,,972.0,24.0,972.0,True
+2018,General Fund,,B1148,expense,7326,0.0,,,1500.0,24.0,1500.0,True
+2018,General Fund,,B1148,expense,7331,0.0,,,3368.0,24.0,3368.0,True
+2018,General Fund,,B1148,revenue,6444,0.0,,,388871.0,7.0,388871.0,True
+2018,General Fund,,B1149,expense,7111,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1149,expense,7112,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1149,expense,7113,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1149,expense,7114,0.0,,,48426.0,24.0,48426.0,True
+2018,General Fund,,B1149,expense,7115,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1149,expense,7119,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1149,expense,7121,0.0,,,3705.0,24.0,3705.0,True
+2018,General Fund,,B1149,expense,7122,0.0,,,4131.0,24.0,4131.0,True
+2018,General Fund,,B1149,expense,7123,0.0,,,179.0,24.0,179.0,True
+2018,General Fund,,B1149,expense,7127,0.0,,,60.0,24.0,60.0,True
+2018,General Fund,,B1149,expense,7128,0.0,,,194.0,24.0,194.0,True
+2018,General Fund,,B1149,expense,7131,0.0,,,10600.0,24.0,10600.0,True
+2018,General Fund,,B1149,expense,7132,0.0,,,260.0,24.0,260.0,True
+2018,General Fund,,B1149,expense,7133,0.0,,,55.0,24.0,55.0,True
+2018,General Fund,,B1149,expense,7229,0.0,,,200.0,24.0,200.0,True
+2018,General Fund,,B1149,expense,7318,0.0,,,6708.0,24.0,6708.0,True
+2018,General Fund,,B1149,expense,7322,0.0,,,100.0,24.0,100.0,True
+2018,General Fund,,B1149,expense,7323,0.0,,,648.0,24.0,648.0,True
+2018,General Fund,,B1149,expense,7331,0.0,,,583.0,24.0,583.0,True
+2018,General Fund,,B1149,revenue,6444,0.0,,,75848.0,7.0,75848.0,True
+2018,General Fund,,B1211,expense,7111,0.0,,,86527.0,24.0,86527.0,True
+2018,General Fund,,B1211,expense,7112,0.0,,,63757.0,24.0,63757.0,True
+2018,General Fund,,B1211,expense,7113,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1211,expense,7114,0.0,,,447251.0,24.0,447251.0,True
+2018,General Fund,,B1211,expense,7115,0.0,,,65589.0,24.0,65589.0,True
+2018,General Fund,,B1211,expense,7119,0.0,,,0.0,24.0,0.0,False
+2018,General Fund,,B1211,expense,7121,0.0,,,50729.0,24.0,50729.0,True
+2018,General Fund,,B1211,expense,7122,0.0,,,50970.0,24.0,50970.0,True
+2018,General Fund,,B1211,expense,7123,0.0,,,2211.0,24.0,2211.0,True
+2018,General Fund,,B1211,expense,7127,0.0,,,1423.0,24.0,1423.0,True
+2018,General Fund,,B1211,expense,7128,0.0,,,2692.0,24.0,2692.0,True
+2018,General Fund,,B1211,expense,7131,0.0,,,201400.0,24.0,201400.0,True
+2018,General Fund,,B1211,expense,7132,0.0,,,4940.0,24.0,4940.0,True
+2018,General Fund,,B1211,expense,7133,0.0,,,1045.0,24.0,1045.0,True
+2018,General Fund,,B1211,expense,7213,0.0,,,400.0,24.0,400.0,True
+2018,General Fund,,B1211,expense,7215,0.0,,,11300.0,24.0,11300.0,True
+2018,General Fund,,B1211,expense,7314,0.0,,,2200.0,24.0,2200.0,True
+2018,General Fund,,B1211,expense,7321,0.0,,,3500.0,24.0,3500.0,True
+2018,General Fund,,B1211,expense,7322,0.0,,,23500.0,24.0,23500.0,True
+2018,General Fund,,B1211,expense,7328,0.0,,,700.0,24.0,700.0,True
+2018,General Fund,,B1211,expense,7331,0.0,,,7990.0,24.0,7990.0,True
+2018,General Fund,,B1211,expense,7332,0.0,,,6000.0,24.0,6000.0,True
+2018,General Fund,,B1211,expense,7334,0.0,,,2000.0,24.0,2000.0,True
+2018,General Fund,,B1211,expense,7336,0.0,,,800.0,24.0,800.0,True
+2018,General Fund,,B1211,expense,7372,0.0,,,2000.0,24.0,2000.0,True
+2018,General Fund,,B1211,revenue,6411,0.0,,,630000.0,7.0,630000.0,True
+2018,General Fund,,B1211,revenue,6444,0.0,,,580000.0,7.0,580000.0,True
+2018,General Fund,,B1300,expense,7111,0.0,,,180091.0,24.0,180091.0,True
+2018,General Fund,,B1300,expense,7112,0.0,,,157705.0,24.0,157705.0,True
+2018,General Fund,,B1300,expense,7113,0.0,,,2209390.0,24.0,2209390.0,True
+2018,General Fund,,B1300,expense,7114,0.0,,,2138181.0,24.0,2138181.0,True
+2018,General Fund,,B1300,expense,7115,0.0,,,115525.0,25.0,115525.0,True
+2018,General Fund,,B1300,expense,7119,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1300,expense,7121,0.0,,,367268.0,25.0,367268.0,True
+2018,General Fund,,B1300,expense,7122,0.0,,,399313.0,25.0,399313.0,True
+2018,General Fund,,B1300,expense,7123,0.0,,,17339.0,25.0,17339.0,True
+2018,General Fund,,B1300,expense,7127,0.0,,,5188.0,25.0,5188.0,True
+2018,General Fund,,B1300,expense,7128,0.0,,,19519.0,25.0,19519.0,True
+2018,General Fund,,B1300,expense,7131,0.0,,,879800.0,25.0,879800.0,True
+2018,General Fund,,B1300,expense,7132,0.0,,,21580.0,25.0,21580.0,True
+2018,General Fund,,B1300,expense,7133,0.0,,,4565.0,25.0,4565.0,True
+2018,General Fund,,B1300,expense,7213,0.0,,,25200.0,25.0,25200.0,True
+2018,General Fund,,B1300,expense,7215,0.0,,,29250.0,25.0,29250.0,True
+2018,General Fund,,B1300,expense,7221,0.0,,,3000.0,25.0,3000.0,True
+2018,General Fund,,B1300,expense,7227,0.0,,,1000.0,25.0,1000.0,True
+2018,General Fund,,B1300,expense,7228,0.0,,,47655.0,25.0,47655.0,True
+2018,General Fund,,B1300,expense,7244,0.0,,,15000.0,25.0,15000.0,True
+2018,General Fund,,B1300,expense,7251,0.0,,,38916.0,25.0,38916.0,True
+2018,General Fund,,B1300,expense,7252,0.0,,,12600.0,25.0,12600.0,True
+2018,General Fund,,B1300,expense,7314,0.0,,,5000.0,25.0,5000.0,True
+2018,General Fund,,B1300,expense,7318,0.0,,,175475.0,25.0,175475.0,True
+2018,General Fund,,B1300,expense,7321,0.0,,,31800.0,25.0,31800.0,True
+2018,General Fund,,B1300,expense,7322,0.0,,,20000.0,25.0,20000.0,True
+2018,General Fund,,B1300,expense,7323,0.0,,,26500.0,25.0,26500.0,True
+2018,General Fund,,B1300,expense,7328,0.0,,,85503.0,25.0,85503.0,True
+2018,General Fund,,B1300,expense,7331,0.0,,,67262.0,25.0,67262.0,True
+2018,General Fund,,B1300,expense,7332,0.0,,,19000.0,25.0,19000.0,True
+2018,General Fund,,B1300,expense,7334,0.0,,,83995.0,25.0,83995.0,True
+2018,General Fund,,B1300,expense,7336,0.0,,,19276.0,25.0,19276.0,True
+2018,General Fund,,B1300,expense,7337,0.0,,,9000.0,25.0,9000.0,True
+2018,General Fund,,B1300,expense,7343,0.0,,,11500.0,25.0,11500.0,True
+2018,General Fund,,B1300,expense,7345,0.0,,,106259.0,25.0,106259.0,True
+2018,General Fund,,B1300,expense,7361,0.0,,,100000.0,25.0,100000.0,True
+2018,General Fund,,B1300,expense,7372,0.0,,,27900.0,25.0,27900.0,True
+2018,General Fund,,B1300,expense,7375,0.0,,,15000.0,25.0,15000.0,True
+2018,General Fund,,B1300,expense,7532,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1300,expense,7536,0.0,,,4500.0,25.0,4500.0,True
+2018,General Fund,,B1300,revenue,6311,0.0,,,397385.0,7.0,397385.0,True
+2018,General Fund,,B1300,revenue,6321,0.0,,,469028.0,7.0,469028.0,True
+2018,General Fund,,B1300,revenue,6351,0.0,,,42229.0,7.0,42229.0,True
+2018,General Fund,,B1300,revenue,6421,0.0,,,83945.0,7.0,83945.0,True
+2018,General Fund,,B1300,revenue,6444,0.0,,,717730.0,7.0,717730.0,True
+2018,General Fund,,B1411,expense,7111,0.0,,,88552.0,25.0,88552.0,True
+2018,General Fund,,B1411,expense,7112,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1411,expense,7113,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1411,expense,7114,0.0,,,162853.0,25.0,162853.0,True
+2018,General Fund,,B1411,expense,7115,0.0,,,19020.0,25.0,19020.0,True
+2018,General Fund,,B1411,expense,7119,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1411,expense,7121,0.0,,,20688.0,25.0,20688.0,True
+2018,General Fund,,B1411,expense,7122,0.0,,,21445.0,25.0,21445.0,True
+2018,General Fund,,B1411,expense,7123,0.0,,,930.0,25.0,930.0,True
+2018,General Fund,,B1411,expense,7127,0.0,,,474.0,25.0,474.0,True
+2018,General Fund,,B1411,expense,7128,0.0,,,1082.0,25.0,1082.0,True
+2018,General Fund,,B1411,expense,7131,0.0,,,74200.0,25.0,74200.0,True
+2018,General Fund,,B1411,expense,7132,0.0,,,1820.0,25.0,1820.0,True
+2018,General Fund,,B1411,expense,7133,0.0,,,385.0,25.0,385.0,True
+2018,General Fund,,B1411,expense,7215,0.0,,,3000.0,25.0,3000.0,True
+2018,General Fund,,B1411,expense,7317,0.0,,,2400.0,25.0,2400.0,True
+2018,General Fund,,B1411,expense,7318,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1411,expense,7321,0.0,,,1700.0,25.0,1700.0,True
+2018,General Fund,,B1411,expense,7322,0.0,,,2100.0,25.0,2100.0,True
+2018,General Fund,,B1411,expense,7323,0.0,,,400.0,25.0,400.0,True
+2018,General Fund,,B1411,expense,7326,0.0,,,9500.0,25.0,9500.0,True
+2018,General Fund,,B1411,expense,7328,0.0,,,4170.0,25.0,4170.0,True
+2018,General Fund,,B1411,expense,7331,0.0,,,3259.0,25.0,3259.0,True
+2018,General Fund,,B1411,expense,7332,0.0,,,2200.0,25.0,2200.0,True
+2018,General Fund,,B1411,expense,7334,0.0,,,9100.0,25.0,9100.0,True
+2018,General Fund,,B1411,expense,7336,0.0,,,17700.0,25.0,17700.0,True
+2018,General Fund,,B1411,expense,7344,0.0,,,0.0,25.0,0.0,False
+2018,General Fund,,B1411,revenue,6217,0.0,,,600000.0,7.0,600000.0,True
+2018,General Fund,,B1411,revenue,6218,0.0,,,80000.0,8.0,80000.0,True
+2018,General Fund,,B1411,revenue,6323,0.0,,,175000.0,8.0,175000.0,True
+2018,General Fund,,B1411,revenue,6412,0.0,,,145000.0,8.0,145000.0,True
+2018,General Fund,,B1411,revenue,6444,0.0,,,100000.0,8.0,100000.0,True
+2018,General Fund,,B1511,expense,7111,0.0,,,86527.0,25.0,86527.0,True
+2018,General Fund,,B1511,expense,7112,0.0,,,127699.0,26.0,127699.0,True
+2018,General Fund,,B1511,expense,7113,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1511,expense,7114,0.0,,,388471.0,26.0,388471.0,True
+2018,General Fund,,B1511,expense,7115,0.0,,,141365.0,26.0,141365.0,True
+2018,General Fund,,B1511,expense,7119,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1511,expense,7121,0.0,,,56921.0,26.0,56921.0,True
+2018,General Fund,,B1511,expense,7122,0.0,,,61231.0,26.0,61231.0,True
+2018,General Fund,,B1511,expense,7123,0.0,,,2232.0,26.0,2232.0,True
+2018,General Fund,,B1511,expense,7127,0.0,,,1613.0,26.0,1613.0,True
+2018,General Fund,,B1511,expense,7128,0.0,,,2976.0,26.0,2976.0,True
+2018,General Fund,,B1511,expense,7131,0.0,,,190800.0,26.0,190800.0,True
+2018,General Fund,,B1511,expense,7132,0.0,,,4680.0,26.0,4680.0,True
+2018,General Fund,,B1511,expense,7133,0.0,,,990.0,26.0,990.0,True
+2018,General Fund,,B1511,expense,7215,0.0,,,21350.0,26.0,21350.0,True
+2018,General Fund,,B1511,expense,7251,0.0,,,1500.0,26.0,1500.0,True
+2018,General Fund,,B1511,expense,7252,0.0,,,16100.0,26.0,16100.0,True
+2018,General Fund,,B1511,expense,7317,0.0,,,1300.0,26.0,1300.0,True
+2018,General Fund,,B1511,expense,7318,0.0,,,700.0,26.0,700.0,True
+2018,General Fund,,B1511,expense,7321,0.0,,,4800.0,26.0,4800.0,True
+2018,General Fund,,B1511,expense,7322,0.0,,,28000.0,26.0,28000.0,True
+2018,General Fund,,B1511,expense,7323,0.0,,,3400.0,26.0,3400.0,True
+2018,General Fund,,B1511,expense,7326,0.0,,,800.0,26.0,800.0,True
+2018,General Fund,,B1511,expense,7328,0.0,,,6275.0,26.0,6275.0,True
+2018,General Fund,,B1511,expense,7331,0.0,,,8966.0,26.0,8966.0,True
+2018,General Fund,,B1511,expense,7332,0.0,,,4000.0,26.0,4000.0,True
+2018,General Fund,,B1511,expense,7334,0.0,,,2050.0,26.0,2050.0,True
+2018,General Fund,,B1511,expense,7336,0.0,,,34100.0,26.0,34100.0,True
+2018,General Fund,,B1511,expense,7346,0.0,,,1000.0,26.0,1000.0,True
+2018,General Fund,,B1511,expense,7367,0.0,,,795.0,26.0,795.0,True
+2018,General Fund,,B1511,revenue,6436,0.0,,,1120000.0,8.0,1120000.0,True
+2018,General Fund,,B1600,expense,7111,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1600,expense,7112,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1600,expense,7113,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1600,expense,7114,0.0,,,2189426.0,26.0,2189426.0,True
+2018,General Fund,,B1600,expense,7115,0.0,,,204908.0,26.0,204908.0,True
+2018,General Fund,,B1600,expense,7119,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1600,expense,7121,0.0,,,183167.0,26.0,183167.0,True
+2018,General Fund,,B1600,expense,7122,0.0,,,192487.0,26.0,192487.0,True
+2018,General Fund,,B1600,expense,7123,0.0,,,8102.0,26.0,8102.0,True
+2018,General Fund,,B1600,expense,7127,0.0,,,5553.0,26.0,5553.0,True
+2018,General Fund,,B1600,expense,7128,0.0,,,9577.0,26.0,9577.0,True
+2018,General Fund,,B1600,expense,7131,0.0,,,784400.0,26.0,784400.0,True
+2018,General Fund,,B1600,expense,7132,0.0,,,19240.0,26.0,19240.0,True
+2018,General Fund,,B1600,expense,7133,0.0,,,4070.0,26.0,4070.0,True
+2018,General Fund,,B1600,expense,7212,0.0,,,2025.0,26.0,2025.0,True
+2018,General Fund,,B1600,expense,7213,0.0,,,7217.0,26.0,7217.0,True
+2018,General Fund,,B1600,expense,7215,0.0,,,71546.0,26.0,71546.0,True
+2018,General Fund,,B1600,expense,7228,0.0,,,2500.0,26.0,2500.0,True
+2018,General Fund,,B1600,expense,7321,0.0,,,62219.0,26.0,62219.0,True
+2018,General Fund,,B1600,expense,7322,0.0,,,266000.0,26.0,266000.0,True
+2018,General Fund,,B1600,expense,7323,0.0,,,12000.0,26.0,12000.0,True
+2018,General Fund,,B1600,expense,7326,0.0,,,600.0,26.0,600.0,True
+2018,General Fund,,B1600,expense,7328,0.0,,,3425.0,26.0,3425.0,True
+2018,General Fund,,B1600,expense,7331,0.0,,,28849.0,26.0,28849.0,True
+2018,General Fund,,B1600,expense,7332,0.0,,,13850.0,26.0,13850.0,True
+2018,General Fund,,B1600,expense,7334,0.0,,,552264.0,26.0,552264.0,True
+2018,General Fund,,B1600,expense,7335,0.0,,,22320.0,26.0,22320.0,True
+2018,General Fund,,B1600,expense,7336,0.0,,,8650.0,26.0,8650.0,True
+2018,General Fund,,B1600,expense,7338,0.0,,,1250.0,26.0,1250.0,True
+2018,General Fund,,B1600,expense,7345,0.0,,,22332.0,26.0,22332.0,True
+2018,General Fund,,B1600,expense,7532,0.0,,,4000.0,26.0,4000.0,True
+2018,General Fund,,B1600,expense,7952,0.0,,,6600.0,26.0,6600.0,True
+2018,General Fund,,B1600,revenue,6411,0.0,,,2543600.0,8.0,2543600.0,True
+2018,General Fund,,B1711,expense,7111,0.0,,,86527.0,26.0,86527.0,True
+2018,General Fund,,B1711,expense,7112,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1711,expense,7113,0.0,,,0.0,26.0,0.0,False
+2018,General Fund,,B1711,expense,7114,0.0,,,2860885.0,27.0,2860885.0,True
+2018,General Fund,,B1711,expense,7115,0.0,,,173036.0,27.0,173036.0,True
+2018,General Fund,,B1711,expense,7119,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1711,expense,7121,0.0,,,238714.0,27.0,238714.0,True
+2018,General Fund,,B1711,expense,7122,0.0,,,256951.0,27.0,256951.0,True
+2018,General Fund,,B1711,expense,7123,0.0,,,10906.0,27.0,10906.0,True
+2018,General Fund,,B1711,expense,7127,0.0,,,4677.0,27.0,4677.0,True
+2018,General Fund,,B1711,expense,7128,0.0,,,12482.0,27.0,12482.0,True
+2018,General Fund,,B1711,expense,7131,0.0,,,710200.0,27.0,710200.0,True
+2018,General Fund,,B1711,expense,7132,0.0,,,17420.0,27.0,17420.0,True
+2018,General Fund,,B1711,expense,7133,0.0,,,3685.0,27.0,3685.0,True
+2018,General Fund,,B1711,expense,7213,0.0,,,34257.0,27.0,34257.0,True
+2018,General Fund,,B1711,expense,7215,0.0,,,9330.0,27.0,9330.0,True
+2018,General Fund,,B1711,expense,7216,0.0,,,13000.0,27.0,13000.0,True
+2018,General Fund,,B1711,expense,7227,0.0,,,35750.0,27.0,35750.0,True
+2018,General Fund,,B1711,expense,7228,0.0,,,1400.0,27.0,1400.0,True
+2018,General Fund,,B1711,expense,7229,0.0,,,58800.0,27.0,58800.0,True
+2018,General Fund,,B1711,expense,7232,0.0,,,3900.0,27.0,3900.0,True
+2018,General Fund,,B1711,expense,7244,0.0,,,38500.0,27.0,38500.0,True
+2018,General Fund,,B1711,expense,7314,0.0,,,1500.0,27.0,1500.0,True
+2018,General Fund,,B1711,expense,7317,0.0,,,18000.0,27.0,18000.0,True
+2018,General Fund,,B1711,expense,7318,0.0,,,1237.0,27.0,1237.0,True
+2018,General Fund,,B1711,expense,7321,0.0,,,30020.0,27.0,30020.0,True
+2018,General Fund,,B1711,expense,7322,0.0,,,40000.0,27.0,40000.0,True
+2018,General Fund,,B1711,expense,7323,0.0,,,58200.0,27.0,58200.0,True
+2018,General Fund,,B1711,expense,7326,0.0,,,2431.0,27.0,2431.0,True
+2018,General Fund,,B1711,expense,7328,0.0,,,5925.0,27.0,5925.0,True
+2018,General Fund,,B1711,expense,7329,0.0,,,6000.0,27.0,6000.0,True
+2018,General Fund,,B1711,expense,7331,0.0,,,46196.0,27.0,46196.0,True
+2018,General Fund,,B1711,expense,7332,0.0,,,8500.0,27.0,8500.0,True
+2018,General Fund,,B1711,expense,7334,0.0,,,96944.0,27.0,96944.0,True
+2018,General Fund,,B1711,expense,7336,0.0,,,138925.0,27.0,138925.0,True
+2018,General Fund,,B1711,expense,7337,0.0,,,21500.0,27.0,21500.0,True
+2018,General Fund,,B1711,expense,7343,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1711,expense,7347,0.0,,,7000.0,27.0,7000.0,True
+2018,General Fund,,B1711,expense,7532,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1711,expense,7534,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1711,expense,7536,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1711,revenue,6251,0.0,,,220000.0,8.0,220000.0,True
+2018,General Fund,,B1711,revenue,6323,0.0,,,102860.0,8.0,102860.0,True
+2018,General Fund,,B1711,revenue,6411,0.0,,,0.0,8.0,0.0,False
+2018,General Fund,,B1711,revenue,6438,0.0,,,340000.0,8.0,340000.0,True
+2018,General Fund,,B1711,revenue,6442,0.0,,,585000.0,8.0,585000.0,True
+2018,General Fund,,B1711,revenue,6443,0.0,,,85000.0,8.0,85000.0,True
+2018,General Fund,,B1711,revenue,6444,0.0,,,570000.0,8.0,570000.0,True
+2018,General Fund,,B1811,expense,7111,0.0,,,86527.0,27.0,86527.0,True
+2018,General Fund,,B1811,expense,7112,0.0,,,76336.0,27.0,76336.0,True
+2018,General Fund,,B1811,expense,7113,0.0,,,233480.0,27.0,233480.0,True
+2018,General Fund,,B1811,expense,7114,0.0,,,33352.0,27.0,33352.0,True
+2018,General Fund,,B1811,expense,7115,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1811,expense,7119,0.0,,,0.0,27.0,0.0,False
+2018,General Fund,,B1811,expense,7121,0.0,,,32872.0,27.0,32872.0,True
+2018,General Fund,,B1811,expense,7122,0.0,,,36653.0,27.0,36653.0,True
+2018,General Fund,,B1811,expense,7123,0.0,,,1589.0,27.0,1589.0,True
+2018,General Fund,,B1811,expense,7127,0.0,,,420.0,27.0,420.0,True
+2018,General Fund,,B1811,expense,7128,0.0,,,1719.0,27.0,1719.0,True
+2018,General Fund,,B1811,expense,7131,0.0,,,84800.0,27.0,84800.0,True
+2018,General Fund,,B1811,expense,7132,0.0,,,2080.0,27.0,2080.0,True
+2018,General Fund,,B1811,expense,7133,0.0,,,440.0,27.0,440.0,True
+2018,General Fund,,B1811,expense,7215,0.0,,,1250.0,27.0,1250.0,True
+2018,General Fund,,B1811,expense,7227,0.0,,,5500.0,27.0,5500.0,True
+2018,General Fund,,B1811,expense,7229,0.0,,,1500.0,27.0,1500.0,True
+2018,General Fund,,B1811,expense,7232,0.0,,,20000.0,27.0,20000.0,True
+2018,General Fund,,B1811,expense,7244,0.0,,,5500.0,27.0,5500.0,True
+2018,General Fund,,B1811,expense,7314,0.0,,,4000.0,27.0,4000.0,True
+2018,General Fund,,B1811,expense,7315,0.0,,,442909.0,27.0,442909.0,True
+2018,General Fund,,B1811,expense,7318,0.0,,,113420.0,27.0,113420.0,True
+2018,General Fund,,B1811,expense,7321,0.0,,,17400.0,27.0,17400.0,True
+2018,General Fund,,B1811,expense,7322,0.0,,,700.0,27.0,700.0,True
+2018,General Fund,,B1811,expense,7323,0.0,,,1000.0,27.0,1000.0,True
+2018,General Fund,,B1811,expense,7328,0.0,,,6190.0,27.0,6190.0,True
+2018,General Fund,,B1811,expense,7329,0.0,,,30000.0,27.0,30000.0,True
+2018,General Fund,,B1811,expense,7331,0.0,,,6406.0,28.0,6406.0,True
+2018,General Fund,,B1811,expense,7332,0.0,,,1500.0,28.0,1500.0,True
+2018,General Fund,,B1811,expense,7334,0.0,,,69234.0,28.0,69234.0,True
+2018,General Fund,,B1811,expense,7336,0.0,,,11600.0,28.0,11600.0,True
+2018,General Fund,,B1811,expense,7337,0.0,,,2500.0,28.0,2500.0,True
+2018,General Fund,,B1811,expense,7342,0.0,,,15504.0,28.0,15504.0,True
+2018,General Fund,,B1811,expense,7345,0.0,,,73271.0,28.0,73271.0,True
+2018,General Fund,,B1811,expense,7354,0.0,,,10000.0,28.0,10000.0,True
+2018,General Fund,,B1811,expense,7532,0.0,,,13165.0,28.0,13165.0,True
+2018,General Fund,,B1811,revenue,6444,0.0,,,183406.0,8.0,183406.0,True
+2018,General Fund,,C1200,expense,7111,0.0,,,0.0,28.0,0.0,False
+2018,General Fund,,C1200,expense,7112,0.0,,,0.0,28.0,0.0,False
+2018,General Fund,,C1200,expense,7113,0.0,,,743362.0,28.0,743362.0,True
+2018,General Fund,,C1200,expense,7114,0.0,,,12979112.0,28.0,12979112.0,True
+2018,General Fund,,C1200,expense,7115,0.0,,,101256.0,28.0,101256.0,True
+2018,General Fund,,C1200,expense,7119,0.0,,,0.0,28.0,0.0,False
+2018,General Fund,,C1200,expense,7121,0.0,,,1057516.0,28.0,1057516.0,True
+2018,General Fund,,C1200,expense,7122,0.0,,,1176803.0,28.0,1176803.0,True
+2018,General Fund,,C1200,expense,7123,0.0,,,50781.0,28.0,50781.0,True
+2018,General Fund,,C1200,expense,7127,0.0,,,17635.0,28.0,17635.0,True
+2018,General Fund,,C1200,expense,7128,0.0,,,153727.0,28.0,153727.0,True
+2018,General Fund,,C1200,expense,7131,0.0,,,3042200.0,28.0,3042200.0,True
+2018,General Fund,,C1200,expense,7132,0.0,,,74620.0,28.0,74620.0,True
+2018,General Fund,,C1200,expense,7133,0.0,,,15785.0,28.0,15785.0,True
+2018,General Fund,,C1200,expense,7212,0.0,,,14000.0,28.0,14000.0,True
+2018,General Fund,,C1200,expense,7213,0.0,,,47195.0,28.0,47195.0,True
+2018,General Fund,,C1200,expense,7215,0.0,,,36800.0,28.0,36800.0,True
+2018,General Fund,,C1200,expense,7222,0.0,,,152000.0,28.0,152000.0,True
+2018,General Fund,,C1200,expense,7225,0.0,,,34300.0,28.0,34300.0,True
+2018,General Fund,,C1200,expense,7227,0.0,,,272350.0,28.0,272350.0,True
+2018,General Fund,,C1200,expense,7228,0.0,,,89245.0,28.0,89245.0,True
+2018,General Fund,,C1200,expense,7229,0.0,,,94560.0,28.0,94560.0,True
+2018,General Fund,,C1200,expense,7232,0.0,,,5000.0,28.0,5000.0,True
+2018,General Fund,,C1200,expense,7233,0.0,,,36400.0,28.0,36400.0,True
+2018,General Fund,,C1200,expense,7235,0.0,,,15150.0,28.0,15150.0,True
+2018,General Fund,,C1200,expense,7244,0.0,,,3000.0,28.0,3000.0,True
+2018,General Fund,,C1200,expense,7251,0.0,,,1500.0,28.0,1500.0,True
+2018,General Fund,,C1200,expense,7252,0.0,,,3000.0,28.0,3000.0,True
+2018,General Fund,,C1200,expense,7318,0.0,,,4146910.0,28.0,4146910.0,True
+2018,General Fund,,C1200,expense,7321,0.0,,,649430.0,28.0,649430.0,True
+2018,General Fund,,C1200,expense,7322,0.0,,,5000.0,28.0,5000.0,True
+2018,General Fund,,C1200,expense,7323,0.0,,,4000.0,28.0,4000.0,True
+2018,General Fund,,C1200,expense,7324,0.0,,,250.0,28.0,250.0,True
+2018,General Fund,,C1200,expense,7326,0.0,,,2500.0,28.0,2500.0,True
+2018,General Fund,,C1200,expense,7328,0.0,,,65900.0,28.0,65900.0,True
+2018,General Fund,,C1200,expense,7331,0.0,,,172435.0,28.0,172435.0,True
+2018,General Fund,,C1200,expense,7332,0.0,,,6500.0,28.0,6500.0,True
+2018,General Fund,,C1200,expense,7334,0.0,,,58670.0,28.0,58670.0,True
+2018,General Fund,,C1200,expense,7336,0.0,,,191770.0,28.0,191770.0,True
+2018,General Fund,,C1200,expense,7337,0.0,,,3000.0,28.0,3000.0,True
+2018,General Fund,,C1200,expense,7343,0.0,,,2800.0,28.0,2800.0,True
+2018,General Fund,,C1200,expense,7344,0.0,,,1500.0,28.0,1500.0,True
+2018,General Fund,,C1200,expense,7345,0.0,,,1439250.0,28.0,1439250.0,True
+2018,General Fund,,C1200,expense,7367,0.0,,,2530.0,28.0,2530.0,True
+2018,General Fund,,C1200,expense,7531,0.0,,,0.0,28.0,0.0,False
+2018,General Fund,,C1200,expense,7532,0.0,,,60975.0,28.0,60975.0,True
+2018,General Fund,,C1200,revenue,6215,0.0,,,35000.0,8.0,35000.0,True
+2018,General Fund,,C1200,revenue,6311,0.0,,,32000.0,8.0,32000.0,True
+2018,General Fund,,C1200,revenue,6321,0.0,,,280000.0,8.0,280000.0,True
+2018,General Fund,,C1200,revenue,6444,0.0,,,1471000.0,8.0,1471000.0,True
+2018,General Fund,,C1200,revenue,6446,0.0,,,33000.0,8.0,33000.0,True
+2018,General Fund,,C1200,revenue,6478,0.0,,,15000.0,8.0,15000.0,True
+2018,General Fund,,C1200,revenue,6721,0.0,,,130000.0,8.0,130000.0,True
+2018,Other Funds,B,A1300,expense,7215,100.0,Office Supplies,4.0,0.0,,-100.0,True
+2018,Other Funds,B,A1300,expense,7226,600.0,Agricultrl Supplies,4.0,0.0,,-600.0,True
+2018,Other Funds,B,A1300,expense,7228,600.0,Other Equipment & Furniture,4.0,0.0,,-600.0,True
+2018,Other Funds,B,A1300,expense,7241,30000.0,Building & Bridge Supplies,4.0,0.0,,-30000.0,True
+2018,Other Funds,B,A1300,expense,7244,4000.0,Equip & Motor Vehicle Supplies,4.0,0.0,,-4000.0,True
+2018,Other Funds,B,A1300,expense,7313,100000.0,Engineer & Architect,4.0,0.0,,-100000.0,True
+2018,Other Funds,B,A1300,expense,7314,1500.0,Legal,4.0,0.0,,-1500.0,True
+2018,Other Funds,B,A1300,expense,7318,1000.0,Other Professional Services,4.0,0.0,,-1000.0,True
+2018,Other Funds,B,A1300,expense,7323,100.0,Travel - Mileage Reimbursement,4.0,0.0,,-100.0,True
+2018,Other Funds,B,A1300,expense,7326,3000.0,Advertising & Public Relations,4.0,0.0,,-3000.0,True
+2018,Other Funds,B,A1300,expense,7334,5000.0,Rent,4.0,0.0,,-5000.0,True
+2018,Other Funds,B,A1300,expense,7335,1000.0,Electric,4.0,0.0,,-1000.0,True
+2018,Other Funds,B,A1300,expense,7336,1000.0,Equipment Maintenance & Repair,4.0,0.0,,-1000.0,True
+2018,Other Funds,B,A1300,expense,7337,1500.0,Auto/Vehicle Maint & Repair,4.0,0.0,,-1500.0,True
+2018,Other Funds,B,A1300,expense,7345,195000.0,Other Contractual Services,4.0,0.0,,-195000.0,True
+2018,Other Funds,B,A1300,expense,7351,125000.0,Building Maintenance & Repair,4.0,0.0,,-125000.0,True
+2018,Other Funds,B,A1300,expense,7373,500.0,Viewers,4.0,0.0,,-500.0,True
+2018,Other Funds,B,A1300,expense,7523,4420000.0,Bridge & Road Improvements,4.0,0.0,,-4420000.0,True
+2018,Other Funds,B,A1300,expense,7964,17000.0,Indirect Expense,4.0,0.0,,-17000.0,True
+2018,Other Funds,B,A1300,revenue,6311,980000.0,Federal Grants,2.0,0.0,,-980000.0,True
+2018,Other Funds,B,A1300,revenue,6321,1179500.0,State Grants,2.0,0.0,,-1179500.0,True
+2018,Other Funds,B,A1300,revenue,6711,1200.0,Interest,2.0,0.0,,-1200.0,True
+2018,Other Funds,E,D1700,expense,7111,0.0,Elected Officials,4.0,0.0,,0.0,False
+2018,Other Funds,E,D1700,expense,7112,117681.0,Executive,4.0,0.0,,-117681.0,True
+2018,Other Funds,E,D1700,expense,7113,84532.0,Professional,4.0,0.0,,-84532.0,True
+2018,Other Funds,E,D1700,expense,7114,194345.0,Staff,4.0,0.0,,-194345.0,True
+2018,Other Funds,E,D1700,expense,7115,47720.0,Wages,4.0,0.0,,-47720.0,True
+2018,Other Funds,E,D1700,expense,7119,0.0,Tax Collectors,4.0,0.0,,0.0,False
+2018,Other Funds,E,D1700,expense,7121,33987.0,Fica,4.0,0.0,,-33987.0,True
+2018,Other Funds,E,D1700,expense,7122,37897.0,Retirement,4.0,0.0,,-37897.0,True
+2018,Other Funds,E,D1700,expense,7123,1467.0,Life Insurance,4.0,0.0,,-1467.0,True
+2018,Other Funds,E,D1700,expense,7127,600.0,Unemployment Comp,4.0,0.0,,-600.0,True
+2018,Other Funds,E,D1700,expense,7128,5020.0,Worker's Comp,4.0,0.0,,-5020.0,True
+2018,Other Funds,E,D1700,expense,7131,84800.0,Capital BlueCross,4.0,0.0,,-84800.0,True
+2018,Other Funds,E,D1700,expense,7132,2080.0,Dental,4.0,0.0,,-2080.0,True
+2018,Other Funds,E,D1700,expense,7133,440.0,Vision,4.0,0.0,,-440.0,True
+2018,Other Funds,E,D1700,expense,7213,1500.0,"Books, Films, & Materials",4.0,0.0,,-1500.0,True
+2018,Other Funds,E,D1700,expense,7215,2710.0,Office Supplies,4.0,0.0,,-2710.0,True
+2018,Other Funds,E,D1700,expense,7228,2250.0,Other Equipment & Furniture,4.0,0.0,,-2250.0,True
+2018,Other Funds,E,D1700,expense,7251,2770.0,Other Software,4.0,0.0,,-2770.0,True
+2018,Other Funds,E,D1700,expense,7312,38000.0,Management Consulting,4.0,0.0,,-38000.0,True
+2018,Other Funds,E,D1700,expense,7318,1440000.0,Other Professional Services,4.0,0.0,,-1440000.0,True
+2018,Other Funds,E,D1700,expense,7319,1600.0,Advisory Council,4.0,0.0,,-1600.0,True
+2018,Other Funds,E,D1700,expense,7321,2600.0,Telephone & Telegraph,4.0,0.0,,-2600.0,True
+2018,Other Funds,E,D1700,expense,7322,2240.0,Postage,4.0,0.0,,-2240.0,True
+2018,Other Funds,E,D1700,expense,7323,9000.0,Travel - Mileage Reimbursement,4.0,0.0,,-9000.0,True
+2018,Other Funds,E,D1700,expense,7328,680.0,Staff Development,4.0,0.0,,-680.0,True
+2018,Other Funds,E,D1700,expense,7331,5353.0,Insurance,4.0,0.0,,-5353.0,True
+2018,Other Funds,E,D1700,expense,7332,4500.0,Printing,4.0,0.0,,-4500.0,True
+2018,Other Funds,E,D1700,expense,7334,5460.0,Rent,4.0,0.0,,-5460.0,True
+2018,Other Funds,E,D1700,expense,7336,800.0,Equipment Maintenance & Repair,4.0,0.0,,-800.0,True
+2018,Other Funds,E,D1700,expense,7345,18800.0,Other Contractual Services,4.0,0.0,,-18800.0,True
+2018,Other Funds,E,D1700,expense,7346,1200.0,Misc Services,4.0,0.0,,-1200.0,True
+2018,Other Funds,E,D1700,expense,7367,5000.0,Association Dues,4.0,0.0,,-5000.0,True
+2018,Other Funds,E,D1700,expense,7421,3943367.0,Rehabilitation,4.0,0.0,,-3943367.0,True
+2018,Other Funds,E,D1700,expense,7424,10000.0,Crisis Intervention,4.0,0.0,,-10000.0,True
+2018,Other Funds,E,D1700,expense,7536,1000.0,Computer Hardware,4.0,0.0,,-1000.0,True
+2018,Other Funds,E,D1700,expense,7964,145075.0,Indirect Expense,4.0,0.0,,-145075.0,True
+2018,Other Funds,E,D1700,revenue,6311,2174887.0,Federal Grants,2.0,0.0,,-2174887.0,True
+2018,Other Funds,E,D1700,revenue,6321,3019287.0,State Grants,2.0,0.0,,-3019287.0,True
+2018,Other Funds,E,D1700,revenue,6444,472.0,Other Fees,2.0,0.0,,-472.0,True
+2018,Other Funds,E,D1700,revenue,6471,633904.0,Act 198 Revenue,2.0,0.0,,-633904.0,True
+2018,Other Funds,E,D1700,revenue,6472,675.0,Title 42 Revenue,2.0,0.0,,-675.0,True
+2018,Other Funds,E,D1700,revenue,6473,180000.0,Health Choice Revenues,2.0,0.0,,-180000.0,True
+2018,Other Funds,E,D1700,revenue,6711,1250.0,Interest,2.0,0.0,,-1250.0,True
+2018,Other Funds,E,D1700,revenue,6751,0.0,Contributions,2.0,0.0,,0.0,False
+2018,Other Funds,E,D1700,revenue,6965,160000.0,Transfer From Other Funds,2.0,0.0,,-160000.0,True
+2018,Other Funds,E,D1700,revenue,6967,84000.0,HSDF,2.0,0.0,,-84000.0,True
+2018,Other Funds,EI,D2100,expense,7111,0.0,Elected Officials,4.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7112,0.0,Executive,4.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7113,1044868.0,Professional,4.0,0.0,,-1044868.0,True
+2018,Other Funds,EI,D2100,expense,7114,20493.0,Staff,4.0,0.0,,-20493.0,True
+2018,Other Funds,EI,D2100,expense,7115,26184.0,Wages,4.0,0.0,,-26184.0,True
+2018,Other Funds,EI,D2100,expense,7119,0.0,Tax Collectors,4.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7121,83503.0,Fica,4.0,0.0,,-83503.0,True
+2018,Other Funds,EI,D2100,expense,7122,90875.0,Retirement,4.0,0.0,,-90875.0,True
+2018,Other Funds,EI,D2100,expense,7123,3942.0,Life Insurance,4.0,0.0,,-3942.0,True
+2018,Other Funds,EI,D2100,expense,7127,1740.0,Unemployment Comp,4.0,0.0,,-1740.0,True
+2018,Other Funds,EI,D2100,expense,7128,12334.0,Worker's Comp,4.0,0.0,,-12334.0,True
+2018,Other Funds,EI,D2100,expense,7131,296800.0,Capital BlueCross,4.0,0.0,,-296800.0,True
+2018,Other Funds,EI,D2100,expense,7132,7280.0,Dental,4.0,0.0,,-7280.0,True
+2018,Other Funds,EI,D2100,expense,7133,1540.0,Vision,4.0,0.0,,-1540.0,True
+2018,Other Funds,EI,D2100,expense,7213,5000.0,"Books, Films, & Materials",4.0,0.0,,-5000.0,True
+2018,Other Funds,EI,D2100,expense,7215,5000.0,Office Supplies,4.0,0.0,,-5000.0,True
+2018,Other Funds,EI,D2100,expense,7221,0.0,Food,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7251,11000.0,Other Software,5.0,0.0,,-11000.0,True
+2018,Other Funds,EI,D2100,expense,7252,8000.0,Other Hardware,5.0,0.0,,-8000.0,True
+2018,Other Funds,EI,D2100,expense,7311,0.0,Accounting & Auditing,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7314,0.0,Legal,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7318,106000.0,Other Professional Services,5.0,0.0,,-106000.0,True
+2018,Other Funds,EI,D2100,expense,7321,21200.0,Telephone & Telegraph,5.0,0.0,,-21200.0,True
+2018,Other Funds,EI,D2100,expense,7322,12400.0,Postage,5.0,0.0,,-12400.0,True
+2018,Other Funds,EI,D2100,expense,7323,34800.0,Travel - Mileage Reimbursement,5.0,0.0,,-34800.0,True
+2018,Other Funds,EI,D2100,expense,7326,0.0,Advertising & Public Relations,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7328,19000.0,Staff Development,5.0,0.0,,-19000.0,True
+2018,Other Funds,EI,D2100,expense,7331,15478.0,Insurance,5.0,0.0,,-15478.0,True
+2018,Other Funds,EI,D2100,expense,7332,6000.0,Printing,5.0,0.0,,-6000.0,True
+2018,Other Funds,EI,D2100,expense,7334,206480.0,Rent,5.0,0.0,,-206480.0,True
+2018,Other Funds,EI,D2100,expense,7336,4000.0,Equipment Maintenance & Repair,5.0,0.0,,-4000.0,True
+2018,Other Funds,EI,D2100,expense,7344,0.0,Travel - Other,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7345,19600.0,Other Contractual Services,5.0,0.0,,-19600.0,True
+2018,Other Funds,EI,D2100,expense,7346,0.0,Misc Services,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7399,12000.0,Other Services,5.0,0.0,,-12000.0,True
+2018,Other Funds,EI,D2100,expense,7401,2110965.0,MASTRR Claims,5.0,0.0,,-2110965.0,True
+2018,Other Funds,EI,D2100,expense,7534,53200.0,Computer Software,5.0,0.0,,-53200.0,True
+2018,Other Funds,EI,D2100,expense,7964,86000.0,Indirect Expense,5.0,0.0,,-86000.0,True
+2018,Other Funds,EI,D2100,revenue,6311,427924.0,Federal Grants,2.0,0.0,,-427924.0,True
+2018,Other Funds,EI,D2100,revenue,6321,2643158.0,State Grants,2.0,0.0,,-2643158.0,True
+2018,Other Funds,EI,D2100,revenue,6327,900000.0,Medical Assistance,2.0,0.0,,-900000.0,True
+2018,Other Funds,EI,D2100,revenue,6444,14600.0,Other Fees,2.0,0.0,,-14600.0,True
+2018,Other Funds,EI,D2100,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,revenue,6965,340000.0,Transfer From Other Funds,2.0,0.0,,-340000.0,True
+2018,Other Funds,F,B1118,expense,7111,0.0,Elected Officials,5.0,0.0,,0.0,False
+2018,Other Funds,F,B1118,expense,7112,112491.0,Executive,5.0,0.0,,-112491.0,True
+2018,Other Funds,F,B1118,expense,7113,2434430.0,Professional,5.0,0.0,,-2434430.0,True
+2018,Other Funds,F,B1118,expense,7114,1304555.0,Staff,5.0,0.0,,-1304555.0,True
+2018,Other Funds,F,B1118,expense,7115,131014.0,Wages,5.0,0.0,,-131014.0,True
+2018,Other Funds,F,B1118,expense,7119,0.0,Tax Collectors,5.0,0.0,,0.0,False
+2018,Other Funds,F,B1118,expense,7121,304661.0,Fica,5.0,0.0,,-304661.0,True
+2018,Other Funds,F,B1118,expense,7122,335980.0,Retirement,5.0,0.0,,-335980.0,True
+2018,Other Funds,F,B1118,expense,7123,14249.0,Life Insurance,5.0,0.0,,-14249.0,True
+2018,Other Funds,F,B1118,expense,7127,6120.0,Unemployment Comp,5.0,0.0,,-6120.0,True
+2018,Other Funds,F,B1118,expense,7128,16025.0,Worker's Comp,5.0,0.0,,-16025.0,True
+2018,Other Funds,F,B1118,expense,7131,1017600.0,Capital BlueCross,5.0,0.0,,-1017600.0,True
+2018,Other Funds,F,B1118,expense,7132,24960.0,Dental,5.0,0.0,,-24960.0,True
+2018,Other Funds,F,B1118,expense,7133,5280.0,Vision,5.0,0.0,,-5280.0,True
+2018,Other Funds,F,B1118,expense,7213,3410.0,"Books, Films, & Materials",5.0,0.0,,-3410.0,True
+2018,Other Funds,F,B1118,expense,7215,51000.0,Office Supplies,5.0,0.0,,-51000.0,True
+2018,Other Funds,F,B1118,expense,7228,1944.0,Other Equipment & Furniture,5.0,0.0,,-1944.0,True
+2018,Other Funds,F,B1118,expense,7251,1000.0,Other Software,5.0,0.0,,-1000.0,True
+2018,Other Funds,F,B1118,expense,7252,5000.0,Other Hardware,5.0,0.0,,-5000.0,True
+2018,Other Funds,F,B1118,expense,7311,15000.0,Accounting & Auditing,5.0,0.0,,-15000.0,True
+2018,Other Funds,F,B1118,expense,7314,1500.0,Legal,5.0,0.0,,-1500.0,True
+2018,Other Funds,F,B1118,expense,7316,15000.0,Hospital Services,5.0,0.0,,-15000.0,True
+2018,Other Funds,F,B1118,expense,7318,24315.0,Other Professional Services,5.0,0.0,,-24315.0,True
+2018,Other Funds,F,B1118,expense,7321,24480.0,Telephone & Telegraph,5.0,0.0,,-24480.0,True
+2018,Other Funds,F,B1118,expense,7322,165000.0,Postage,5.0,0.0,,-165000.0,True
+2018,Other Funds,F,B1118,expense,7323,1000.0,Travel - Mileage Reimbursement,5.0,0.0,,-1000.0,True
+2018,Other Funds,F,B1118,expense,7324,400.0,Freight & Messenger,5.0,0.0,,-400.0,True
+2018,Other Funds,F,B1118,expense,7326,1000.0,Advertising & Public Relations,5.0,0.0,,-1000.0,True
+2018,Other Funds,F,B1118,expense,7328,16925.0,Staff Development,5.0,0.0,,-16925.0,True
+2018,Other Funds,F,B1118,expense,7331,47987.0,Insurance,5.0,0.0,,-47987.0,True
+2018,Other Funds,F,B1118,expense,7332,6970.0,Printing,5.0,0.0,,-6970.0,True
+2018,Other Funds,F,B1118,expense,7334,18550.0,Rent,5.0,0.0,,-18550.0,True
+2018,Other Funds,F,B1118,expense,7336,8500.0,Equipment Maintenance & Repair,5.0,0.0,,-8500.0,True
+2018,Other Funds,F,B1118,expense,7343,3000.0,Travel-Certification-Licenses,5.0,0.0,,-3000.0,True
+2018,Other Funds,F,B1118,expense,7344,13950.0,Travel - Other,5.0,0.0,,-13950.0,True
+2018,Other Funds,F,B1118,expense,7532,4000.0,Machnry & Equipment,5.0,0.0,,-4000.0,True
+2018,Other Funds,F,B1118,expense,7952,500.0,Bank Charges,5.0,0.0,,-500.0,True
+2018,Other Funds,F,B1118,expense,7964,684536.0,Indirect Expense,5.0,0.0,,-684536.0,True
+2018,Other Funds,F,B1118,revenue,6313,4322446.0,Federal Direct,2.0,0.0,,-4322446.0,True
+2018,Other Funds,F,B1118,revenue,6444,58500.0,Other Fees,2.0,0.0,,-58500.0,True
+2018,Other Funds,F,B1118,revenue,6445,10000.0,Blood Test Fees,2.0,0.0,,-10000.0,True
+2018,Other Funds,F,B1118,revenue,6711,20000.0,Interest,2.0,0.0,,-20000.0,True
+2018,Other Funds,F,B1118,revenue,6965,2411385.0,Transfer From Other Funds,2.0,0.0,,-2411385.0,True
+2018,Other Funds,G,D1600,expense,7111,0.0,Elected Officials,5.0,0.0,,0.0,False
+2018,Other Funds,G,D1600,expense,7112,0.0,Executive,5.0,0.0,,0.0,False
+2018,Other Funds,G,D1600,expense,7113,207149.0,Professional,5.0,0.0,,-207149.0,True
+2018,Other Funds,G,D1600,expense,7114,2822192.0,Staff,5.0,0.0,,-2822192.0,True
+2018,Other Funds,G,D1600,expense,7115,491300.0,Wages,5.0,0.0,,-491300.0,True
+2018,Other Funds,G,D1600,expense,7119,0.0,Tax Collectors,5.0,0.0,,0.0,False
+2018,Other Funds,G,D1600,expense,7121,269329.0,Fica,5.0,0.0,,-269329.0,True
+2018,Other Funds,G,D1600,expense,7122,286809.0,Retirement,5.0,0.0,,-286809.0,True
+2018,Other Funds,G,D1600,expense,7123,11210.0,Life Insurance,5.0,0.0,,-11210.0,True
+2018,Other Funds,G,D1600,expense,7127,5019.0,Unemployment Comp,5.0,0.0,,-5019.0,True
+2018,Other Funds,G,D1600,expense,7128,37211.0,Worker's Comp,5.0,0.0,,-37211.0,True
+2018,Other Funds,G,D1600,expense,7131,731400.0,Capital BlueCross,5.0,0.0,,-731400.0,True
+2018,Other Funds,G,D1600,expense,7132,17940.0,Dental,6.0,0.0,,-17940.0,True
+2018,Other Funds,G,D1600,expense,7133,3795.0,Vision,6.0,0.0,,-3795.0,True
+2018,Other Funds,G,D1600,expense,7215,16918.0,Office Supplies,6.0,0.0,,-16918.0,True
+2018,Other Funds,G,D1600,expense,7221,401500.0,Food,6.0,0.0,,-401500.0,True
+2018,Other Funds,G,D1600,expense,7227,8000.0,Other Oper Supplies,6.0,0.0,,-8000.0,True
+2018,Other Funds,G,D1600,expense,7228,10000.0,Other Equipment & Furniture,6.0,0.0,,-10000.0,True
+2018,Other Funds,G,D1600,expense,7232,175000.0,Medical & Dental Supplies,6.0,0.0,,-175000.0,True
+2018,Other Funds,G,D1600,expense,7244,1000.0,Equip & Motor Vehicle Supplies,6.0,0.0,,-1000.0,True
+2018,Other Funds,G,D1600,expense,7251,21053.0,Other Software,6.0,0.0,,-21053.0,True
+2018,Other Funds,G,D1600,expense,7314,55000.0,Legal,6.0,0.0,,-55000.0,True
+2018,Other Funds,G,D1600,expense,7318,73200.0,Other Professional Services,6.0,0.0,,-73200.0,True
+2018,Other Funds,G,D1600,expense,7319,1000.0,Advisory Council,6.0,0.0,,-1000.0,True
+2018,Other Funds,G,D1600,expense,7321,50360.0,Telephone & Telegraph,6.0,0.0,,-50360.0,True
+2018,Other Funds,G,D1600,expense,7322,16075.0,Postage,6.0,0.0,,-16075.0,True
+2018,Other Funds,G,D1600,expense,7323,83300.0,Travel - Mileage Reimbursement,6.0,0.0,,-83300.0,True
+2018,Other Funds,G,D1600,expense,7326,17600.0,Advertising & Public Relations,6.0,0.0,,-17600.0,True
+2018,Other Funds,G,D1600,expense,7328,7600.0,Staff Development,6.0,0.0,,-7600.0,True
+2018,Other Funds,G,D1600,expense,7329,290000.0,Transportation,6.0,0.0,,-290000.0,True
+2018,Other Funds,G,D1600,expense,7331,43033.0,Insurance,6.0,0.0,,-43033.0,True
+2018,Other Funds,G,D1600,expense,7332,20500.0,Printing,6.0,0.0,,-20500.0,True
+2018,Other Funds,G,D1600,expense,7334,36260.0,Rent,6.0,0.0,,-36260.0,True
+2018,Other Funds,G,D1600,expense,7336,500.0,Equipment Maintenance & Repair,6.0,0.0,,-500.0,True
+2018,Other Funds,G,D1600,expense,7337,2500.0,Auto/Vehicle Maint & Repair,6.0,0.0,,-2500.0,True
+2018,Other Funds,G,D1600,expense,7345,2055241.0,Other Contractual Services,6.0,0.0,,-2055241.0,True
+2018,Other Funds,G,D1600,expense,7346,300.0,Misc Services,6.0,0.0,,-300.0,True
+2018,Other Funds,G,D1600,expense,7353,422020.0,Payment To State,6.0,0.0,,-422020.0,True
+2018,Other Funds,G,D1600,expense,7367,13300.0,Association Dues,6.0,0.0,,-13300.0,True
+2018,Other Funds,G,D1600,expense,7375,1500.0,Rep Typ Interpreter,6.0,0.0,,-1500.0,True
+2018,Other Funds,G,D1600,expense,7385,500.0,Moving Expense,6.0,0.0,,-500.0,True
+2018,Other Funds,G,D1600,expense,7434,20000.0,Recreation & Education,6.0,0.0,,-20000.0,True
+2018,Other Funds,G,D1600,expense,7438,530000.0,Home Delivered Meals,6.0,0.0,,-530000.0,True
+2018,Other Funds,G,D1600,expense,7443,2357809.0,Homemaker,6.0,0.0,,-2357809.0,True
+2018,Other Funds,G,D1600,expense,7447,105000.0,Outreach,6.0,0.0,,-105000.0,True
+2018,Other Funds,G,D1600,expense,7451,75000.0,Transportation (N),6.0,0.0,,-75000.0,True
+2018,Other Funds,G,D1600,expense,7964,691209.0,Indirect Expense,6.0,0.0,,-691209.0,True
+2018,Other Funds,G,D1600,revenue,6311,2246136.0,Federal Grants,2.0,0.0,,-2246136.0,True
+2018,Other Funds,G,D1600,revenue,6321,7918789.0,State Grants,2.0,0.0,,-7918789.0,True
+2018,Other Funds,G,D1600,revenue,6323,968000.0,State Direct,2.0,0.0,,-968000.0,True
+2018,Other Funds,G,D1600,revenue,6444,362275.0,Other Fees,2.0,0.0,,-362275.0,True
+2018,Other Funds,G,D1600,revenue,6751,134224.0,Contributions,2.0,0.0,,-134224.0,True
+2018,Other Funds,G,D1600,revenue,6964,691209.0,Indirect Revenue,2.0,0.0,,-691209.0,True
+2018,Other Funds,G,D1600,revenue,6965,165000.0,Transfer From Other Funds,2.0,0.0,,-165000.0,True
+2018,Other Funds,H,D1800,expense,7111,0.0,Elected Officials,6.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,expense,7112,0.0,Executive,6.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,expense,7113,3862515.0,Professional,6.0,0.0,,-3862515.0,True
+2018,Other Funds,H,D1800,expense,7114,437630.0,Staff,6.0,0.0,,-437630.0,True
+2018,Other Funds,H,D1800,expense,7115,120833.0,Wages,6.0,0.0,,-120833.0,True
+2018,Other Funds,H,D1800,expense,7119,0.0,Tax Collectors,6.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,expense,7121,338205.0,Fica,6.0,0.0,,-338205.0,True
+2018,Other Funds,H,D1800,expense,7122,368632.0,Retirement,6.0,0.0,,-368632.0,True
+2018,Other Funds,H,D1800,expense,7123,15916.0,Life Insurance,6.0,0.0,,-15916.0,True
+2018,Other Funds,H,D1800,expense,7127,6540.0,Unemployment Comp,6.0,0.0,,-6540.0,True
+2018,Other Funds,H,D1800,expense,7128,47249.0,Worker's Comp,6.0,0.0,,-47249.0,True
+2018,Other Funds,H,D1800,expense,7131,1070600.0,Capital BlueCross,6.0,0.0,,-1070600.0,True
+2018,Other Funds,H,D1800,expense,7132,26260.0,Dental,6.0,0.0,,-26260.0,True
+2018,Other Funds,H,D1800,expense,7133,5555.0,Vision,6.0,0.0,,-5555.0,True
+2018,Other Funds,H,D1800,expense,7213,250.0,"Books, Films, & Materials",6.0,0.0,,-250.0,True
+2018,Other Funds,H,D1800,expense,7215,9500.0,Office Supplies,6.0,0.0,,-9500.0,True
+2018,Other Funds,H,D1800,expense,7221,500.0,Food,6.0,0.0,,-500.0,True
+2018,Other Funds,H,D1800,expense,7228,900.0,Other Equipment & Furniture,6.0,0.0,,-900.0,True
+2018,Other Funds,H,D1800,expense,7231,400.0,Drugs & Medicine,7.0,0.0,,-400.0,True
+2018,Other Funds,H,D1800,expense,7232,500.0,Medical & Dental Supplies,6.0,0.0,,-500.0,True
+2018,Other Funds,H,D1800,expense,7251,50000.0,Other Software,6.0,0.0,,-50000.0,True
+2018,Other Funds,H,D1800,expense,7252,2500.0,Other Hardware,6.0,0.0,,-2500.0,True
+2018,Other Funds,H,D1800,expense,7311,0.0,Accounting & Auditing,6.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,expense,7314,91000.0,Legal,6.0,0.0,,-91000.0,True
+2018,Other Funds,H,D1800,expense,7318,56000.0,Other Professional Services,6.0,0.0,,-56000.0,True
+2018,Other Funds,H,D1800,expense,7321,69600.0,Telephone & Telegraph,6.0,0.0,,-69600.0,True
+2018,Other Funds,H,D1800,expense,7322,10000.0,Postage,6.0,0.0,,-10000.0,True
+2018,Other Funds,H,D1800,expense,7323,120000.0,Travel - Mileage Reimbursement,6.0,0.0,,-120000.0,True
+2018,Other Funds,H,D1800,expense,7326,750.0,Advertising & Public Relations,6.0,0.0,,-750.0,True
+2018,Other Funds,H,D1800,expense,7328,9000.0,Staff Development,6.0,0.0,,-9000.0,True
+2018,Other Funds,H,D1800,expense,7331,46984.0,Insurance,6.0,0.0,,-46984.0,True
+2018,Other Funds,H,D1800,expense,7332,4000.0,Printing,6.0,0.0,,-4000.0,True
+2018,Other Funds,H,D1800,expense,7334,635904.0,Rent,6.0,0.0,,-635904.0,True
+2018,Other Funds,H,D1800,expense,7336,4050.0,Equipment Maintenance & Repair,6.0,0.0,,-4050.0,True
+2018,Other Funds,H,D1800,expense,7341,38000.0,Administrative Cost,7.0,0.0,,-38000.0,True
+2018,Other Funds,H,D1800,expense,7345,20000.0,Other Contractual Services,6.0,0.0,,-20000.0,True
+2018,Other Funds,H,D1800,expense,7346,5000.0,Misc Services,6.0,0.0,,-5000.0,True
+2018,Other Funds,H,D1800,expense,7367,4500.0,Association Dues,6.0,0.0,,-4500.0,True
+2018,Other Funds,H,D1800,expense,7369,48000.0,Micro-media Reproduction,7.0,0.0,,-48000.0,True
+2018,Other Funds,H,D1800,expense,7399,35000.0,Other Services,6.0,0.0,,-35000.0,True
+2018,Other Funds,H,D1800,expense,7401,6436927.0,MASTRR Claims,7.0,0.0,,-6436927.0,True
+2018,Other Funds,H,D1800,expense,7446,44000.0,Legal Hearing,7.0,0.0,,-44000.0,True
+2018,Other Funds,H,D1800,expense,7451,600.0,Transportation (N),7.0,0.0,,-600.0,True
+2018,Other Funds,H,D1800,expense,7470,823000.0,MH/MR Base Funded Svcs-Non-SSR,7.0,0.0,,-823000.0,True
+2018,Other Funds,H,D1800,expense,7534,42000.0,Computer Software,6.0,0.0,,-42000.0,True
+2018,Other Funds,H,D1800,expense,7964,290000.0,Indirect Expense,7.0,0.0,,-290000.0,True
+2018,Other Funds,H,D1800,revenue,6311,826000.0,Federal Grants,2.0,0.0,,-826000.0,True
+2018,Other Funds,H,D1800,revenue,6314,180000.0,Title Xx,2.0,0.0,,-180000.0,True
+2018,Other Funds,H,D1800,revenue,6321,11358600.0,State Grants,2.0,0.0,,-11358600.0,True
+2018,Other Funds,H,D1800,revenue,6327,139800.0,Medical Assistance,2.0,0.0,,-139800.0,True
+2018,Other Funds,H,D1800,revenue,6444,220000.0,Other Fees,2.0,0.0,,-220000.0,True
+2018,Other Funds,H,D1800,revenue,6463,400.0,Concessions,2.0,0.0,,-400.0,True
+2018,Other Funds,H,D1800,revenue,6473,1959000.0,Health Choice Revenues,2.0,0.0,,-1959000.0,True
+2018,Other Funds,H,D1800,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,revenue,6965,515000.0,Transfer From Other Funds,2.0,0.0,,-515000.0,True
+2018,Other Funds,R,D1900,expense,7111,0.0,Elected Officials,7.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,expense,7112,0.0,Executive,7.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,expense,7113,1959260.0,Professional,7.0,0.0,,-1959260.0,True
+2018,Other Funds,R,D1900,expense,7114,69111.0,Staff,7.0,0.0,,-69111.0,True
+2018,Other Funds,R,D1900,expense,7115,33317.0,Wages,7.0,0.0,,-33317.0,True
+2018,Other Funds,R,D1900,expense,7119,0.0,Tax Collectors,7.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,expense,7121,157719.0,Fica,7.0,0.0,,-157719.0,True
+2018,Other Funds,R,D1900,expense,7122,173020.0,Retirement,7.0,0.0,,-173020.0,True
+2018,Other Funds,R,D1900,expense,7123,7502.0,Life Insurance,7.0,0.0,,-7502.0,True
+2018,Other Funds,R,D1900,expense,7127,3357.0,Unemployment Comp,7.0,0.0,,-3357.0,True
+2018,Other Funds,R,D1900,expense,7128,21692.0,Worker's Comp,7.0,0.0,,-21692.0,True
+2018,Other Funds,R,D1900,expense,7131,572400.0,Capital BlueCross,7.0,0.0,,-572400.0,True
+2018,Other Funds,R,D1900,expense,7132,14040.0,Dental,7.0,0.0,,-14040.0,True
+2018,Other Funds,R,D1900,expense,7133,2970.0,Vision,7.0,0.0,,-2970.0,True
+2018,Other Funds,R,D1900,expense,7213,2200.0,"Books, Films, & Materials",7.0,0.0,,-2200.0,True
+2018,Other Funds,R,D1900,expense,7215,5500.0,Office Supplies,7.0,0.0,,-5500.0,True
+2018,Other Funds,R,D1900,expense,7221,150.0,Food,7.0,0.0,,-150.0,True
+2018,Other Funds,R,D1900,expense,7228,16000.0,Other Equipment & Furniture,7.0,0.0,,-16000.0,True
+2018,Other Funds,R,D1900,expense,7251,17000.0,Other Software,7.0,0.0,,-17000.0,True
+2018,Other Funds,R,D1900,expense,7252,6000.0,Other Hardware,7.0,0.0,,-6000.0,True
+2018,Other Funds,R,D1900,expense,7311,0.0,Accounting & Auditing,7.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,expense,7318,26000.0,Other Professional Services,7.0,0.0,,-26000.0,True
+2018,Other Funds,R,D1900,expense,7321,41000.0,Telephone & Telegraph,7.0,0.0,,-41000.0,True
+2018,Other Funds,R,D1900,expense,7322,20800.0,Postage,7.0,0.0,,-20800.0,True
+2018,Other Funds,R,D1900,expense,7323,70000.0,Travel - Mileage Reimbursement,7.0,0.0,,-70000.0,True
+2018,Other Funds,R,D1900,expense,7326,900.0,Advertising & Public Relations,7.0,0.0,,-900.0,True
+2018,Other Funds,R,D1900,expense,7328,4500.0,Staff Development,7.0,0.0,,-4500.0,True
+2018,Other Funds,R,D1900,expense,7331,28804.0,Insurance,7.0,0.0,,-28804.0,True
+2018,Other Funds,R,D1900,expense,7332,4200.0,Printing,7.0,0.0,,-4200.0,True
+2018,Other Funds,R,D1900,expense,7334,322160.0,Rent,7.0,0.0,,-322160.0,True
+2018,Other Funds,R,D1900,expense,7336,10300.0,Equipment Maintenance & Repair,7.0,0.0,,-10300.0,True
+2018,Other Funds,R,D1900,expense,7344,2000.0,Travel - Other,7.0,0.0,,-2000.0,True
+2018,Other Funds,R,D1900,expense,7345,8500.0,Other Contractual Services,7.0,0.0,,-8500.0,True
+2018,Other Funds,R,D1900,expense,7346,5000.0,Misc Services,7.0,0.0,,-5000.0,True
+2018,Other Funds,R,D1900,expense,7367,2500.0,Association Dues,7.0,0.0,,-2500.0,True
+2018,Other Funds,R,D1900,expense,7399,24000.0,Other Services,7.0,0.0,,-24000.0,True
+2018,Other Funds,R,D1900,expense,7401,3000913.0,MASTRR Claims,7.0,0.0,,-3000913.0,True
+2018,Other Funds,R,D1900,expense,7470,682520.0,MH/MR Base Funded Svcs-Non-SSR,7.0,0.0,,-682520.0,True
+2018,Other Funds,R,D1900,expense,7534,30000.0,Computer Software,7.0,0.0,,-30000.0,True
+2018,Other Funds,R,D1900,expense,7536,10000.0,Computer Hardware,7.0,0.0,,-10000.0,True
+2018,Other Funds,R,D1900,expense,7964,130000.0,Indirect Expense,7.0,0.0,,-130000.0,True
+2018,Other Funds,R,D1900,revenue,6311,691953.0,Federal Grants,2.0,0.0,,-691953.0,True
+2018,Other Funds,R,D1900,revenue,6314,153522.0,Title Xx,2.0,0.0,,-153522.0,True
+2018,Other Funds,R,D1900,revenue,6321,3490860.0,State Grants,2.0,0.0,,-3490860.0,True
+2018,Other Funds,R,D1900,revenue,6327,3000000.0,Medical Assistance,2.0,0.0,,-3000000.0,True
+2018,Other Funds,R,D1900,revenue,6351,125000.0,Other Governmental,2.0,0.0,,-125000.0,True
+2018,Other Funds,R,D1900,revenue,6444,24000.0,Other Fees,2.0,0.0,,-24000.0,True
+2018,Other Funds,R,D1900,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,revenue,6965,0.0,Transfer From Other Funds,2.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7111,0.0,Elected Officials,7.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7112,0.0,Executive,7.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7113,0.0,Professional,7.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7114,95396.0,Staff,7.0,0.0,,-95396.0,True
+2018,Other Funds,Y,A3100,expense,7115,0.0,Wages,7.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7119,0.0,Tax Collectors,7.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7121,7298.0,Fica,7.0,0.0,,-7298.0,True
+2018,Other Funds,Y,A3100,expense,7122,8137.0,Retirement,7.0,0.0,,-8137.0,True
+2018,Other Funds,Y,A3100,expense,7123,353.0,Life Insurance,7.0,0.0,,-353.0,True
+2018,Other Funds,Y,A3100,expense,7127,120.0,Unemployment Comp,7.0,0.0,,-120.0,True
+2018,Other Funds,Y,A3100,expense,7128,382.0,Worker's Comp,7.0,0.0,,-382.0,True
+2018,Other Funds,Y,A3100,expense,7131,21200.0,Capital BlueCross,7.0,0.0,,-21200.0,True
+2018,Other Funds,Y,A3100,expense,7132,520.0,Dental,7.0,0.0,,-520.0,True
+2018,Other Funds,Y,A3100,expense,7133,110.0,Vision,7.0,0.0,,-110.0,True
+2018,Other Funds,Y,A3100,expense,7222,120.0,Cleaning Supplies,7.0,0.0,,-120.0,True
+2018,Other Funds,Y,A3100,expense,7226,400.0,Agricultrl Supplies,7.0,0.0,,-400.0,True
+2018,Other Funds,Y,A3100,expense,7241,22610.0,Building & Bridge Supplies,7.0,0.0,,-22610.0,True
+2018,Other Funds,Y,A3100,expense,7244,1320.0,Equip & Motor Vehicle Supplies,7.0,0.0,,-1320.0,True
+2018,Other Funds,Y,A3100,expense,7331,1150.0,Insurance,7.0,0.0,,-1150.0,True
+2018,Other Funds,Y,A3100,expense,7335,138500.0,Electric,7.0,0.0,,-138500.0,True
+2018,Other Funds,Y,A3100,expense,7336,14500.0,Equipment Maintenance & Repair,7.0,0.0,,-14500.0,True
+2018,Other Funds,Y,A3100,expense,7338,58000.0,Heat,7.0,0.0,,-58000.0,True
+2018,Other Funds,Y,A3100,expense,7339,34455.0,Water & Sewage,7.0,0.0,,-34455.0,True
+2018,Other Funds,Y,A3100,expense,7342,7045.0,Laundry & Sanitation,8.0,0.0,,-7045.0,True
+2018,Other Funds,Y,A3100,expense,7345,96456.0,Other Contractual Services,8.0,0.0,,-96456.0,True
+2018,Other Funds,Y,A3100,expense,7351,39710.0,Building Maintenance & Repair,8.0,0.0,,-39710.0,True
+2018,Other Funds,Y,C1300,expense,7225,10900.0,Clothing,8.0,0.0,,-10900.0,True
+2018,Other Funds,Y,C1300,expense,7231,1700.0,Drugs & Medicine,8.0,0.0,,-1700.0,True
+2018,Other Funds,Y,C1300,expense,7315,3000.0,Medical & Dental,8.0,0.0,,-3000.0,True
+2018,Other Funds,Y,C1300,expense,7329,4000.0,Transportation,8.0,0.0,,-4000.0,True
+2018,Other Funds,Y,C1300,expense,7345,1364602.0,Other Contractual Services,8.0,0.0,,-1364602.0,True
+2018,Other Funds,Y,C1300,expense,7347,12500.0,Refunds,8.0,0.0,,-12500.0,True
+2018,Other Funds,Y,C1300,expense,7437,1688240.0,Group Homes,8.0,0.0,,-1688240.0,True
+2018,Other Funds,Y,C1300,expense,7442,2224659.0,Board,8.0,0.0,,-2224659.0,True
+2018,Other Funds,Y,C1300,revenue,6311,668935.0,Federal Grants,2.0,0.0,,-668935.0,True
+2018,Other Funds,Y,C1300,revenue,6321,60400.0,State Grants,2.0,0.0,,-60400.0,True
+2018,Other Funds,Y,C1300,revenue,6323,3160852.0,State Direct,2.0,0.0,,-3160852.0,True
+2018,Other Funds,Y,C1300,revenue,6452,6353.0,Social Security,2.0,0.0,,-6353.0,True
+2018,Other Funds,Y,C1300,revenue,6453,125106.0,,2.0,0.0,,-125106.0,True
+2018,Other Funds,Y,C1300,revenue,6965,1287955.0,Transfer From Other Funds,2.0,0.0,,-1287955.0,True
+2018,Other Funds,Y,C1411,expense,7111,0.0,Elected Officials,8.0,0.0,,0.0,False
+2018,Other Funds,Y,C1411,expense,7112,91689.0,Executive,8.0,0.0,,-91689.0,True
+2018,Other Funds,Y,C1411,expense,7113,0.0,Professional,8.0,0.0,,0.0,False
+2018,Other Funds,Y,C1411,expense,7114,2807553.0,Staff,8.0,0.0,,-2807553.0,True
+2018,Other Funds,Y,C1411,expense,7115,1094307.0,Wages,8.0,0.0,,-1094307.0,True
+2018,Other Funds,Y,C1411,expense,7119,0.0,Tax Collectors,8.0,0.0,,0.0,False
+2018,Other Funds,Y,C1411,expense,7121,305507.0,Fica,8.0,0.0,,-305507.0,True
+2018,Other Funds,Y,C1411,expense,7122,339462.0,Retirement,8.0,0.0,,-339462.0,True
+2018,Other Funds,Y,C1411,expense,7123,10725.0,Life Insurance,8.0,0.0,,-10725.0,True
+2018,Other Funds,Y,C1411,expense,7127,7500.0,Unemployment Comp,8.0,0.0,,-7500.0,True
+2018,Other Funds,Y,C1411,expense,7128,44725.0,Worker's Comp,8.0,0.0,,-44725.0,True
+2018,Other Funds,Y,C1411,expense,7131,784400.0,Capital BlueCross,8.0,0.0,,-784400.0,True
+2018,Other Funds,Y,C1411,expense,7132,19240.0,Dental,8.0,0.0,,-19240.0,True
+2018,Other Funds,Y,C1411,expense,7133,4070.0,Vision,8.0,0.0,,-4070.0,True
+2018,Other Funds,Y,C1411,expense,7215,23000.0,Office Supplies,8.0,0.0,,-23000.0,True
+2018,Other Funds,Y,C1411,expense,7222,23000.0,Cleaning Supplies,8.0,0.0,,-23000.0,True
+2018,Other Funds,Y,C1411,expense,7225,15000.0,Clothing,8.0,0.0,,-15000.0,True
+2018,Other Funds,Y,C1411,expense,7227,114750.0,Other Oper Supplies,8.0,0.0,,-114750.0,True
+2018,Other Funds,Y,C1411,expense,7233,10000.0,Linens,8.0,0.0,,-10000.0,True
+2018,Other Funds,Y,C1411,expense,7241,40000.0,Building & Bridge Supplies,8.0,0.0,,-40000.0,True
+2018,Other Funds,Y,C1411,expense,7244,76200.0,Equip & Motor Vehicle Supplies,8.0,0.0,,-76200.0,True
+2018,Other Funds,Y,C1411,expense,7251,51364.0,Other Software,8.0,0.0,,-51364.0,True
+2018,Other Funds,Y,C1411,expense,7314,30000.0,Legal,8.0,0.0,,-30000.0,True
+2018,Other Funds,Y,C1411,expense,7321,10000.0,Telephone & Telegraph,8.0,0.0,,-10000.0,True
+2018,Other Funds,Y,C1411,expense,7322,5000.0,Postage,8.0,0.0,,-5000.0,True
+2018,Other Funds,Y,C1411,expense,7323,11000.0,Travel - Mileage Reimbursement,8.0,0.0,,-11000.0,True
+2018,Other Funds,Y,C1411,expense,7326,450.0,Advertising & Public Relations,8.0,0.0,,-450.0,True
+2018,Other Funds,Y,C1411,expense,7328,30500.0,Staff Development,8.0,0.0,,-30500.0,True
+2018,Other Funds,Y,C1411,expense,7331,49346.0,Insurance,8.0,0.0,,-49346.0,True
+2018,Other Funds,Y,C1411,expense,7332,750.0,Printing,8.0,0.0,,-750.0,True
+2018,Other Funds,Y,C1411,expense,7334,11000.0,Rent,8.0,0.0,,-11000.0,True
+2018,Other Funds,Y,C1411,expense,7342,11000.0,Laundry & Sanitation,8.0,0.0,,-11000.0,True
+2018,Other Funds,Y,C1411,expense,7344,10000.0,Travel - Other,8.0,0.0,,-10000.0,True
+2018,Other Funds,Y,C1411,expense,7345,924618.0,Other Contractual Services,8.0,0.0,,-924618.0,True
+2018,Other Funds,Y,C1411,expense,7367,17000.0,Association Dues,8.0,0.0,,-17000.0,True
+2018,Other Funds,Y,C1411,expense,7522,287500.0,Building Improvements,8.0,0.0,,-287500.0,True
+2018,Other Funds,Y,C1411,expense,7531,0.0,Furniture & Fixtures,8.0,0.0,,0.0,False
+2018,Other Funds,Y,C1411,expense,7533,6000.0,Vehicles,8.0,0.0,,-6000.0,True
+2018,Other Funds,Y,C1411,expense,7536,9000.0,Computer Hardware,8.0,0.0,,-9000.0,True
+2018,Other Funds,Y,C1411,expense,7964,237478.0,Indirect Expense,8.0,0.0,,-237478.0,True
+2018,Other Funds,Y,C1411,revenue,6313,122552.0,Federal Direct,2.0,0.0,,-122552.0,True
+2018,Other Funds,Y,C1411,revenue,6323,4429209.0,State Direct,2.0,0.0,,-4429209.0,True
+2018,Other Funds,Y,C1411,revenue,6447,929836.0,Services To Other Counties,2.0,0.0,,-929836.0,True
+2018,Other Funds,Y,C1411,revenue,6965,2545186.0,Transfer From Other Funds,2.0,0.0,,-2545186.0,True
+2018,Other Funds,Y,D1400,expense,7111,0.0,Elected Officials,8.0,0.0,,0.0,False
+2018,Other Funds,Y,D1400,expense,7112,101293.0,Executive,8.0,0.0,,-101293.0,True
+2018,Other Funds,Y,D1400,expense,7113,4538890.0,Professional,8.0,0.0,,-4538890.0,True
+2018,Other Funds,Y,D1400,expense,7114,1081183.0,Staff,8.0,0.0,,-1081183.0,True
+2018,Other Funds,Y,D1400,expense,7115,102870.0,Wages,8.0,0.0,,-102870.0,True
+2018,Other Funds,Y,D1400,expense,7119,0.0,Tax Collectors,8.0,0.0,,0.0,False
+2018,Other Funds,Y,D1400,expense,7121,445554.0,Fica,8.0,0.0,,-445554.0,True
+2018,Other Funds,Y,D1400,expense,7122,494632.0,Retirement,8.0,0.0,,-494632.0,True
+2018,Other Funds,Y,D1400,expense,7123,21166.0,Life Insurance,8.0,0.0,,-21166.0,True
+2018,Other Funds,Y,D1400,expense,7127,8400.0,Unemployment Comp,8.0,0.0,,-8400.0,True
+2018,Other Funds,Y,D1400,expense,7128,65814.0,Worker's Comp,8.0,0.0,,-65814.0,True
+2018,Other Funds,Y,D1400,expense,7131,1452200.0,Capital BlueCross,8.0,0.0,,-1452200.0,True
+2018,Other Funds,Y,D1400,expense,7132,35620.0,Dental,8.0,0.0,,-35620.0,True
+2018,Other Funds,Y,D1400,expense,7133,7535.0,Vision,8.0,0.0,,-7535.0,True
+2018,Other Funds,Y,D1400,expense,7213,1170.0,"Books, Films, & Materials",8.0,0.0,,-1170.0,True
+2018,Other Funds,Y,D1400,expense,7215,15033.0,Office Supplies,8.0,0.0,,-15033.0,True
+2018,Other Funds,Y,D1400,expense,7222,1079.0,Cleaning Supplies,8.0,0.0,,-1079.0,True
+2018,Other Funds,Y,D1400,expense,7225,50774.0,Clothing,8.0,0.0,,-50774.0,True
+2018,Other Funds,Y,D1400,expense,7227,1598.0,Other Oper Supplies,8.0,0.0,,-1598.0,True
+2018,Other Funds,Y,D1400,expense,7228,7965.0,Other Equipment & Furniture,8.0,0.0,,-7965.0,True
+2018,Other Funds,Y,D1400,expense,7231,1986.0,Drugs & Medicine,9.0,0.0,,-1986.0,True
+2018,Other Funds,Y,D1400,expense,7244,800.0,Equip & Motor Vehicle Supplies,9.0,0.0,,-800.0,True
+2018,Other Funds,Y,D1400,expense,7251,67200.0,Other Software,9.0,0.0,,-67200.0,True
+2018,Other Funds,Y,D1400,expense,7252,20760.0,Other Hardware,9.0,0.0,,-20760.0,True
+2018,Other Funds,Y,D1400,expense,7311,0.0,Accounting & Auditing,9.0,0.0,,0.0,False
+2018,Other Funds,Y,D1400,expense,7314,584620.0,Legal,9.0,0.0,,-584620.0,True
+2018,Other Funds,Y,D1400,expense,7315,16783.0,Medical & Dental,9.0,0.0,,-16783.0,True
+2018,Other Funds,Y,D1400,expense,7318,336818.0,Other Professional Services,9.0,0.0,,-336818.0,True
+2018,Other Funds,Y,D1400,expense,7319,475.0,Advisory Council,9.0,0.0,,-475.0,True
+2018,Other Funds,Y,D1400,expense,7321,84372.0,Telephone & Telegraph,9.0,0.0,,-84372.0,True
+2018,Other Funds,Y,D1400,expense,7322,47896.0,Postage,9.0,0.0,,-47896.0,True
+2018,Other Funds,Y,D1400,expense,7323,401930.0,Travel - Mileage Reimbursement,9.0,0.0,,-401930.0,True
+2018,Other Funds,Y,D1400,expense,7326,92329.0,Advertising & Public Relations,9.0,0.0,,-92329.0,True
+2018,Other Funds,Y,D1400,expense,7328,34538.0,Staff Development,9.0,0.0,,-34538.0,True
+2018,Other Funds,Y,D1400,expense,7329,81961.0,Transportation,9.0,0.0,,-81961.0,True
+2018,Other Funds,Y,D1400,expense,7331,88726.0,Insurance,9.0,0.0,,-88726.0,True
+2018,Other Funds,Y,D1400,expense,7332,6697.0,Printing,9.0,0.0,,-6697.0,True
+2018,Other Funds,Y,D1400,expense,7334,528964.0,Rent,9.0,0.0,,-528964.0,True
+2018,Other Funds,Y,D1400,expense,7336,10893.0,Equipment Maintenance & Repair,9.0,0.0,,-10893.0,True
+2018,Other Funds,Y,D1400,expense,7337,7500.0,Auto/Vehicle Maint & Repair,9.0,0.0,,-7500.0,True
+2018,Other Funds,Y,D1400,expense,7342,4038.0,Laundry & Sanitation,9.0,0.0,,-4038.0,True
+2018,Other Funds,Y,D1400,expense,7344,9704.0,Travel - Other,9.0,0.0,,-9704.0,True
+2018,Other Funds,Y,D1400,expense,7345,4145813.0,Other Contractual Services,9.0,0.0,,-4145813.0,True
+2018,Other Funds,Y,D1400,expense,7364,5418938.0,Subsidies,9.0,0.0,,-5418938.0,True
+2018,Other Funds,Y,D1400,expense,7399,1604310.0,Other Services,9.0,0.0,,-1604310.0,True
+2018,Other Funds,Y,D1400,expense,7421,191337.0,Rehabilitation,9.0,0.0,,-191337.0,True
+2018,Other Funds,Y,D1400,expense,7431,151497.0,Day Care,9.0,0.0,,-151497.0,True
+2018,Other Funds,Y,D1400,expense,7434,19178.0,Recreation & Education,9.0,0.0,,-19178.0,True
+2018,Other Funds,Y,D1400,expense,7442,11092318.0,Board,9.0,0.0,,-11092318.0,True
+2018,Other Funds,Y,D1400,expense,7536,1600.0,Computer Hardware,9.0,0.0,,-1600.0,True
+2018,Other Funds,Y,D1400,expense,7964,736680.0,Indirect Expense,9.0,0.0,,-736680.0,True
+2018,Other Funds,Y,D1400,revenue,6311,766609.0,Federal Grants,2.0,0.0,,-766609.0,True
+2018,Other Funds,Y,D1400,revenue,6313,7573795.0,Federal Direct,2.0,0.0,,-7573795.0,True
+2018,Other Funds,Y,D1400,revenue,6314,291070.0,Title Xx,3.0,0.0,,-291070.0,True
+2018,Other Funds,Y,D1400,revenue,6321,1049019.0,State Grants,2.0,0.0,,-1049019.0,True
+2018,Other Funds,Y,D1400,revenue,6323,18022927.0,State Direct,3.0,0.0,,-18022927.0,True
+2018,Other Funds,Y,D1400,revenue,6452,476545.0,Social Security,3.0,0.0,,-476545.0,True
+2018,Other Funds,Y,D1400,revenue,6453,502011.0,,3.0,0.0,,-502011.0,True
+2018,Other Funds,Y,D1400,revenue,6711,85.0,Interest,2.0,0.0,,-85.0,True
+2018,Other Funds,Y,D1400,revenue,6965,5575508.0,Transfer From Other Funds,3.0,0.0,,-5575508.0,True
