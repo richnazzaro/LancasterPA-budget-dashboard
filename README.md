@@ -19,6 +19,7 @@ Each of them publishes its budget as a long PDF book — the School District fil
 - What changed in the newest budget, and why?
 - How much is being drawn from the reserve fund to balance the budget?
 - Which funds are paid for by taxes, and which by fees or grants?
+- How many people work for the government, and how many positions does its budget pay for?
 
 Use the **City**, **County** and **School** tabs at the top of the page to switch between the three. Every page names the budget it shows above its heading ("City of Lancaster", "County of Lancaster" or "School District of Lancaster").
 
@@ -52,6 +53,7 @@ When the City publishes a new budget book, every year moves forward: the new yea
 - **Budget, 2023–2026,** from the County's budget books for 2024, 2025 and 2026. Each book also reprints the year before. The 2026 budget was adopted on December 24, 2025 (Resolution 79 of 2025). The County's books print budgets only, so every County figure is labelled **Budget**.
 - **Actual, 2023–2025,** from the County's audited annual financial reports: each fund that gets an appropriation has a budget-to-actual statement, printed with the original budget, the final budget and the year's actual. The fund's page shows it under **Budget, Actual and Audit report** for the years the audit covers; the auditor gives no opinion on these statements, and the fund balances (the General Fund's among them) come from the audited statements the opinion does cover.
 - **General Fund Balance,** from the budget resolution adopted with each year's budget (2024, 2025 and 2026), next to the audited balance at the end of each year.
+- **Staff, three ways,** each from the County's own documents and each kept apart. Full-time employees by function, 2016 to 2025, from the statistical table in the County's annual financial report (unaudited, and credited to the Controller's Office). Employees by department at the two December 31 dates and 2024 funded positions, from the 2024 budget presentation's slide. And the funded positions each budget pays for: 1,880 for 2024, 1,910 for 2025 and 1,929 for 2026, with the 2025 presentation's note that 317 vacant and/or no longer necessary positions were removed and no layoffs or cuts were proposed to active positions. A funded position is a slot the budget pays for, whether or not someone is in it yet. The three count different things over different periods, so they are never added together or drawn on one chart.
 
 ### School District of Lancaster
 
@@ -134,7 +136,7 @@ When one fund charges another for services (for example the Water Fund paying th
 
 **County**
 - **No line-by-line actuals.** The County's books print budgets only. Audited actual figures exist only for 2023–2025, and only at the fund level, by income source and by spending function. No variance between budget and actual is shown, because the two are counted differently.
-- **No staffing schedule.** The County does not print one, so County pages have no Staff section.
+- **Staffing, three measures, never totaled.** The County prints full-time employees by function at fiscal year end, employees by department on December 31, and funded positions, in three different documents; the site shows each on its own and never adds them. It prints no year-by-year staffing schedule by department, so a count for each department over time would take a request under Pennsylvania's Right-to-Know Law.
 - **Two kinds of fund balance.** The budget resolutions' balances are estimates and do not match the audited ones; the site shows both and never combines them. About the data lists 27 reviewed problems and differences in the County's documents.
 - **Fund names.** The County's books print funds as letters (Fund B, Fund Y and so on); the names shown come from the County's audited reports.
 - **The 2024 book is a scanned photocopy.** It was read by text recognition, and every misread figure was corrected and recorded with its evidence.

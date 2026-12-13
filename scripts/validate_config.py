@@ -45,6 +45,7 @@ GOVERNMENT_CSV = {
     "mapping/fund_net_position.csv": "fund_net_position",
     "mapping/population.csv": "population",
     "mapping/pensions.csv": "pensions",
+    "mapping/staff_counts.csv": "staff_counts",
     "mapping/capital_financing.csv": "capital_financing",
     "mapping/capital_bonds.csv": "capital_bonds",
     "mapping/pennvest_awards.csv": "pennvest_awards",
