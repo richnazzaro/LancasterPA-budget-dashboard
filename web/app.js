@@ -2355,7 +2355,9 @@
     const s = calSteps()[at], ds = s.date_source;
     const source = ds ? `<a class="src cite" href="${esc(ds.url)}" target="_blank" rel="noopener" aria-label="${esc(s.title)}: open ${esc(ds.label)}">${esc(ds.label)}</a>` : s.cite ? cite(s.cite.section) : '';
     const part = B.take_part ? ` <a class="mv-next-more" href="${esc(eh(`budget-calendar?s=${B.take_part.section}`))}">${esc(B.take_part.label)}</a>` : '';
-    return `<p class="mv-next"><span class="mv-next-k">Next:</span> <a href="${esc(eh('budget-calendar?s=cal-next'))}">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.${part}</p>`;
+    // The id is the calendar page's own marker for this step (`cal-next`), so a shared `/…/?s=cal-next` opens here on the
+    // Overview, where the date and the link to the step are, just as it does on the calendar page.
+    return `<p class="mv-next" id="cal-next" tabindex="-1"><span class="mv-next-k">Next:</span> <a href="${esc(eh('budget-calendar?s=cal-next'))}">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.${part}</p>`;
   }
 
   function mergedHeaderHTML(k, out, outCmp, inc, incCmp, scope) {
@@ -5440,7 +5442,7 @@
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
-    else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
+    else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };
     else if (route.name === 'terms') page = termsPage(q);
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
@@ -5475,10 +5477,14 @@
       const nm = defaultMeasure(D.newest_year);
       wcLink.setAttribute('href', changesHash(S.y === D.newest_year ? {} : { y: D.newest_year, m: nm, c: defaultCompare(D.newest_year, nm) }));
     }
-    const jumpTo = (route.name === 'changes' || route.name === 'terms' || route.name === 'calendar' || route.name === 'home-rule') && q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
+    // A `?s=` link opens at its section on any page: the element the address names, if this page has one. A closed
+    // disclosure is opened first, so the section it holds is where the reader lands. Every route is allowed, because a
+    // link carries a section only when the page it names has one, and one that does not is simply no jump.
+    const jumpTo = q.get('s') ? $(q.get('s')) : null; // e.g. "How this is counted" from the Overview
     // A `?s=` deep link opens at its section — on a new page (scroll) and on the first paint (scroll === null, from
     // boot), so a shared or bookmarked link lands where it points. A redraw passes false and leaves the reader put.
     if (jumpTo && scroll !== false) {
+      if (jumpTo.tagName === 'DETAILS') jumpTo.open = true;
       jumpTo.scrollIntoView();
       jumpTo.focus({ preventScroll: true });
     } else if (scroll) {
@@ -7610,7 +7616,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
     wire();
     initJump();
     $('site-footer').hidden = false; // shown only once there is something to show; About appears on its own page
-    onRoute(null); // the first paint: a `?s=` deep link jumps to its section, and nothing else moves the reader
+    // The first paint is a new page when the address carries a `?s=` section link: it opens at that section (see
+    // onRoute). Without one it is `null`: a page the reader reloaded mid-scroll stays where they were.
+    onRoute(new URLSearchParams(location.search).has('s') ? true : null);
   }
   boot();
 })();
