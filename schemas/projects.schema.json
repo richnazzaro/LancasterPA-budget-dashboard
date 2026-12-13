@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "projects.schema.json",
+  "title": "content/projects.yaml",
+  "description": "The projects module: the reader text of each project page (/<route>/project/<slug>) and the documents its figures cite. The figures themselves come from hand-kept CSVs in mapping/ (project_estimates, project_milestones, project_budget_lines, debt_schedule, financing_scenarios, financing_scenario_years); scripts/build_projects.py joins them with this file into web/<data_path>/projects.json. A government without this file has no projects page and no link to one. Text fields are inline Markdown; a link written [text](doc:<key>#<page>) opens page <page> of the document under `documents.<key>`, and {href} in a link sentence is the project page's address.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["documents", "projects"],
+  "$defs": {
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 34, "description": "The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones).", "examples": ["Decisions so far"]},
+        "note": {"type": "string", "description": "A paragraph under the heading (inline Markdown).", "examples": ["Each row links to the minutes that record it."]}
+      }
+    }
+  },
+  "properties": {
+    "documents": {
+      "type": "object",
+      "description": "Every document a project row or sentence cites, by a short key. The page lists them with their origin and note; a CSV row's source_doc must be one of these paths.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "title"],
+        "properties": {
+          "path": {"type": "string", "pattern": "\\.pdf$", "description": "The saved copy, as a path inside the government's sources/ folder.", "examples": ["Projects/County-Debt-Schedule-2026.pdf"]},
+          "title": {"type": "string", "minLength": 1, "description": "The document's name as the page lists it.", "examples": ["County debt schedule, 2026"]},
+          "url": {"type": "string", "pattern": "^https?://", "description": "Where the document is published (the government's address, or the publisher that posted it).", "examples": ["https://www.lancastercountypa.gov/DocumentCenter/View/23120"]},
+          "note": {"type": "string", "description": "A sentence about the copy: who published it, whether the government has posted it, whether it is a scan.", "examples": ["Copy published by LNP | LancasterOnline; the County has not posted it."]}
+        }
+      }
+    },
+    "debt": {"$ref": "#/$defs/panel", "description": "The panel on the government's existing debt (mapping/debt_schedule.csv), shown on a project page that sets `financing: true`."},
+    "equivalents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "spending", "tax_line", "rate"],
+      "description": "The inputs of the equivalents table (each published scenario year in the newest budget's terms), all read from data the build already has. The page computes the rows in the browser and labels them calculated.",
+      "properties": {
+        "year": {"type": "integer", "description": "The budget year whose figures the equivalents are stated in.", "examples": [2027]},
+        "source": {"type": "string", "description": "The processed budget-resolution file(s) under data/processed/<gov>/ that print the spending total and the tax line (a glob).", "examples": ["resolutions_*.csv"]},
+        "spending": {
+          "type": "object", "additionalProperties": false, "required": ["role", "column"],
+          "description": "The primary fund's total spending for the year: the resolution row with this role and column.",
+          "properties": {
+            "role": {"type": "string", "examples": ["exp_total"]},
+            "column": {"type": "string", "examples": ["general_fund"]}
+          }
+        },
+        "tax_line": {
+          "type": "object", "additionalProperties": false, "required": ["role", "line", "column"],
+          "description": "The property-tax line for the year (what one rate raises): the resolution row with this role and column whose line matches `line` (a regular expression).",
+          "properties": {
+            "role": {"type": "string", "examples": ["tax_line"]},
+            "line": {"type": "string", "examples": ["^Real Estate \\("]},
+            "column": {"type": "string", "examples": ["general_fund"]}
+          }
+        },
+        "rate": {
+          "type": "object", "additionalProperties": false, "required": ["tax"],
+          "description": "The tax rate for the year, from mapping/tax_rates.csv (the row with this tax and the year).",
+          "properties": {"tax": {"type": "string", "examples": ["real_estate"]}}
+        },
+        "checks": {
+          "type": "array",
+          "description": "Spot values scripts/check_dataset.py recomputes from projects.json's inputs: the change from the actual year, the mill equivalent (4 decimals) and the dollars per $100,000 of assessed value (2 decimals).",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["scenario", "year", "change", "mills", "per_100k"],
+            "properties": {
+              "scenario": {"type": "integer", "examples": [1]},
+              "year": {"type": "integer", "examples": [2027]},
+              "change": {"type": "number", "examples": [25599974]},
+              "mills": {"type": "number", "examples": [0.3231]},
+              "per_100k": {"type": "number", "examples": [32.31]}
+            }
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per project page.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "slug", "title", "description", "status", "facts", "panels", "not_published"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_-]+$", "description": "The project's id; the CSV rows' `project` column names it.", "examples": ["lccf"]},
+          "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The page address: /<route>/project/<slug>.", "examples": ["lccf"]},
+          "title": {"type": "string", "minLength": 1, "description": "The page heading.", "examples": ["New County prison (Lancaster County Correctional Facility)"]},
+          "description": {"type": "string", "minLength": 1, "description": "One paragraph on what the project is (inline Markdown).", "examples": ["The County plans to replace Lancaster County Prison with a new facility."]},
+          "status": {"type": "string", "minLength": 1, "description": "One or two sentences on where the project stands, each claim linked to its record.", "examples": ["No construction contract, bond issue or debt ordinance has been approved."]},
+          "facts": {
+            "type": "array",
+            "description": "The At a glance list: a label and its text, each linked to its source.",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["label", "text"],
+              "properties": {
+                "label": {"type": "string", "minLength": 1, "examples": ["Beds"]},
+                "text": {"type": "string", "minLength": 1, "examples": ["[1,046 in 22 housing units](doc:design#16)"]}
+              }
+            }
+          },
+          "financing": {"type": "boolean", "description": "true: this project's page carries the government's debt schedule and the financing scenarios (mapping/debt_schedule.csv, financing_scenarios.csv, financing_scenario_years.csv). At most one project sets it.", "examples": [true]},
+          "links": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Where the site links to the page from (never the header): a sentence in the Overview's debt panel and a sentence on named department pages. {href} is the page's address.",
+            "properties": {
+              "overview": {"type": "string", "description": "The sentence in the Overview's debt panel, beside the debt-service sentence.", "examples": ["The County expects to issue bonds for a new prison; [its project page]({href}) shows the options presented."]},
+              "departments": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["code", "text"],
+                  "properties": {
+                    "code": {"type": "string", "description": "The department's org code (budget.json org.departments[].code).", "examples": ["C1200"]},
+                    "text": {"type": "string", "examples": ["The County plans to replace the prison; [the project page]({href}) has the record so far."]}
+                  }
+                }
+              }
+            }
+          },
+          "panels": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["glance", "decisions", "estimates", "budget", "financing", "equivalents", "unpublished"],
+            "description": "Each panel's heading and note, in page order. The debt panel's words are the top-level `debt`.",
+            "properties": {
+              "glance": {"$ref": "#/$defs/panel"},
+              "decisions": {"$ref": "#/$defs/panel"},
+              "estimates": {"$ref": "#/$defs/panel"},
+              "budget": {
+                "type": "object", "additionalProperties": false, "required": ["title"],
+                "properties": {
+                  "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["In the 2027 budget"]},
+                  "note": {"type": "string", "examples": ["The County has not published how the 2027 debt-service figure was built."]},
+                  "lines_note": {"type": "string", "description": "A sentence over the project's budget-book lines.", "examples": ["The 2027 budget book's Capital Reserve Fund lines for the project."]}
+                }
+              },
+              "financing": {
+                "type": "object", "additionalProperties": false, "required": ["title", "caption", "unpublished_row"],
+                "properties": {
+                  "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["Financing options presented"]},
+                  "note": {"type": "string"},
+                  "caption": {"type": "string", "description": "The chart's caption.", "examples": ["Estimated – subject to change and for illustrative purposes (the advisors' words)."]},
+                  "unpublished_row": {"type": "string", "description": "The table row of a scenario whose figures are not published; {date} is its presentation date. Linked to the record.", "examples": ["Presented {date}; figures not published"]},
+                  "preferences": {"type": "string", "description": "The sentence under the table that points to where the board's stated preferences are recorded (a link, never a paraphrase).", "examples": ["Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."]}
+                }
+              },
+              "equivalents": {
+                "type": "object", "additionalProperties": false, "required": ["title", "heading", "note"],
+                "properties": {
+                  "title": {"type": "string", "minLength": 1, "maxLength": 34, "examples": ["What the equivalents mean"]},
+                  "heading": {"type": "string", "description": "The table's caption.", "examples": ["At 2027 values — an equivalent, not a forecast"]},
+                  "note": {"type": "string", "description": "What the rows are and are not."}
+                }
+              },
+              "unpublished": {"$ref": "#/$defs/panel"}
+            }
+          },
+          "not_published": {"type": "array", "items": {"type": "string"}, "description": "One bullet per thing the government has not published about the project.", "examples": [["A construction contract or guaranteed maximum price"]]},
+          "closing": {"type": "string", "description": "A sentence after the list (what the page will do when the record changes).", "examples": ["This page will replace the advisors' scenarios with the bonds' actual repayment schedule once bonds are sold."]}
+        }
+      }
+    }
+  }
+}

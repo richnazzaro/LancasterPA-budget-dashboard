@@ -14,6 +14,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/books/<book>.yaml`](#governmentsidbooksbookyaml)
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
 - [`About page`](#about-page)
+- [`content/projects.yaml`](#contentprojectsyaml)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
@@ -25,8 +26,11 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
+  - [debt_schedule.csv](#debt_schedulecsv)
   - [mapping/departments.csv](#mappingdepartmentscsv)
   - [content/elected_offices.csv](#contentelected_officescsv)
+  - [financing_scenario_years.csv](#financing_scenario_yearscsv)
+  - [financing_scenarios.csv](#financing_scenarioscsv)
   - [fund_net_position.csv](#fund_net_positioncsv)
   - [funds.csv](#fundscsv)
   - [income_rules.csv](#income_rulescsv)
@@ -43,6 +47,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pensions.csv](#pensionscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [population.csv](#populationcsv)
+  - [project_budget_lines.csv](#project_budget_linescsv)
+  - [project_estimates.csv](#project_estimatescsv)
+  - [project_milestones.csv](#project_milestonescsv)
   - [sign_corrections.csv](#sign_correctionscsv)
   - [site_corrections.csv](#site_correctionscsv)
   - [staffing_corrections.csv](#staffing_correctionscsv)
@@ -177,6 +184,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.unit_descriptions` | one of: `auto`, `on`, `off` | yes | Descriptions of departments and units from the government's own documents. auto, on or off. | `auto` |
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
+| `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. Linked from the Overview's debt panel and the named department pages, never the header. A scenario's years are never budget years. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -432,6 +440,85 @@ Schema: `schemas/about.schema.json`. Edited by: whoever writes the government's 
 | `layout.after` | list of text | no | Full-width section keys under the columns, in order. |  |
 | `text` | map of name → text | yes | The page's sections, keyed. Each value is markup; {0}, {1} … are filled, in order, from the data. |  |
 
+## `content/projects.yaml`
+
+The projects module: the reader text of each project page (/&lt;route&gt;/project/&lt;slug&gt;) and the documents its figures cite. The figures themselves come from hand-kept CSVs in mapping/ (project_estimates, project_milestones, project_budget_lines, debt_schedule, financing_scenarios, financing_scenario_years); scripts/build_projects.py joins them with this file into web/&lt;data_path&gt;/projects.json. A government without this file has no projects page and no link to one. Text fields are inline Markdown; a link written [text](doc:&lt;key&gt;#&lt;page&gt;) opens page &lt;page&gt; of the document under `documents.&lt;key&gt;`, and {href} in a link sentence is the project page's address.
+
+Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's project pages: the reader text and the documents behind the project CSVs.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `documents` | map of name → group of fields | yes | Every document a project row or sentence cites, by a short key. The page lists them with their origin and note; a CSV row's source_doc must be one of these paths. |  |
+| `documents.<name>.path` | text | yes | The saved copy, as a path inside the government's sources/ folder. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `documents.<name>.title` | text | yes | The document's name as the page lists it. | `County debt schedule, 2026` |
+| `documents.<name>.url` | text | no | Where the document is published (the government's address, or the publisher that posted it). | `https://www.lancastercountypa.gov/DocumentCenter/View/23120` |
+| `documents.<name>.note` | text | no | A sentence about the copy: who published it, whether the government has posted it, whether it is a scan. | `Copy published by LNP \| LancasterOnline; the County has not posted it.` |
+| `debt` | group of fields | no | The panel on the government's existing debt (mapping/debt_schedule.csv), shown on a project page that sets `financing: true`. |  |
+| `debt.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
+| `debt.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `equivalents` | group of fields | no | The inputs of the equivalents table (each published scenario year in the newest budget's terms), all read from data the build already has. The page computes the rows in the browser and labels them calculated. |  |
+| `equivalents.year` | whole number | yes | The budget year whose figures the equivalents are stated in. | `2027` |
+| `equivalents.source` | text | no | The processed budget-resolution file(s) under data/processed/&lt;gov&gt;/ that print the spending total and the tax line (a glob). | `resolutions_*.csv` |
+| `equivalents.spending` | group of fields | yes | The primary fund's total spending for the year: the resolution row with this role and column. |  |
+| `equivalents.spending.role` | text | yes |  | `exp_total` |
+| `equivalents.spending.column` | text | yes |  | `general_fund` |
+| `equivalents.tax_line` | group of fields | yes | The property-tax line for the year (what one rate raises): the resolution row with this role and column whose line matches `line` (a regular expression). |  |
+| `equivalents.tax_line.role` | text | yes |  | `tax_line` |
+| `equivalents.tax_line.line` | text | yes |  | `^Real Estate \(` |
+| `equivalents.tax_line.column` | text | yes |  | `general_fund` |
+| `equivalents.rate` | group of fields | yes | The tax rate for the year, from mapping/tax_rates.csv (the row with this tax and the year). |  |
+| `equivalents.rate.tax` | text | yes |  | `real_estate` |
+| `equivalents.checks` | list | no | Spot values scripts/check_dataset.py recomputes from projects.json's inputs: the change from the actual year, the mill equivalent (4 decimals) and the dollars per $100,000 of assessed value (2 decimals). |  |
+| `equivalents.checks[].scenario` | whole number | yes |  | `1` |
+| `equivalents.checks[].year` | whole number | yes |  | `2027` |
+| `equivalents.checks[].change` | number | yes |  | `25599974` |
+| `equivalents.checks[].mills` | number | yes |  | `0.3231` |
+| `equivalents.checks[].per_100k` | number | yes |  | `32.31` |
+| `projects` | list | yes | One entry per project page. |  |
+| `projects[].id` | text | yes | The project's id; the CSV rows' `project` column names it. | `lccf` |
+| `projects[].slug` | text | yes | The page address: /&lt;route&gt;/project/&lt;slug&gt;. | `lccf` |
+| `projects[].title` | text | yes | The page heading. | `New County prison (Lancaster County Correctional Facility)` |
+| `projects[].description` | text | yes | One paragraph on what the project is (inline Markdown). | `The County plans to replace Lancaster County Prison with a new faci...` |
+| `projects[].status` | text | yes | One or two sentences on where the project stands, each claim linked to its record. | `No construction contract, bond issue or debt ordinance has been app...` |
+| `projects[].facts` | list | yes | The At a glance list: a label and its text, each linked to its source. |  |
+| `projects[].facts[].label` | text | yes |  | `Beds` |
+| `projects[].facts[].text` | text | yes |  | `[1,046 in 22 housing units](doc:design#16)` |
+| `projects[].financing` | true/false | no | true: this project's page carries the government's debt schedule and the financing scenarios (mapping/debt_schedule.csv, financing_scenarios.csv, financing_scenario_years.csv). At most one project sets it. | `true` |
+| `projects[].links` | group of fields | no | Where the site links to the page from (never the header): a sentence in the Overview's debt panel and a sentence on named department pages. {href} is the page's address. |  |
+| `projects[].links.overview` | text | no | The sentence in the Overview's debt panel, beside the debt-service sentence. | `The County expects to issue bonds for a new prison; [its project pa...` |
+| `projects[].links.departments` | list | no |  |  |
+| `projects[].links.departments[].code` | text | yes | The department's org code (budget.json org.departments[].code). | `C1200` |
+| `projects[].links.departments[].text` | text | yes |  | `The County plans to replace the prison; [the project page]({href}) ...` |
+| `projects[].panels` | group of fields | yes | Each panel's heading and note, in page order. The debt panel's words are the top-level `debt`. |  |
+| `projects[].panels.glance` | group of fields | yes |  |  |
+| `projects[].panels.glance.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
+| `projects[].panels.glance.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].panels.decisions` | group of fields | yes |  |  |
+| `projects[].panels.decisions.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
+| `projects[].panels.decisions.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].panels.estimates` | group of fields | yes |  |  |
+| `projects[].panels.estimates.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
+| `projects[].panels.estimates.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].panels.budget` | group of fields | yes |  |  |
+| `projects[].panels.budget.title` | text | yes |  | `In the 2027 budget` |
+| `projects[].panels.budget.note` | text | no |  | `The County has not published how the 2027 debt-service figure was b...` |
+| `projects[].panels.budget.lines_note` | text | no | A sentence over the project's budget-book lines. | `The 2027 budget book's Capital Reserve Fund lines for the project.` |
+| `projects[].panels.financing` | group of fields | yes |  |  |
+| `projects[].panels.financing.title` | text | yes |  | `Financing options presented` |
+| `projects[].panels.financing.note` | text | no |  |  |
+| `projects[].panels.financing.caption` | text | yes | The chart's caption. | `Estimated – subject to change and for illustrative purposes (the ad...` |
+| `projects[].panels.financing.unpublished_row` | text | yes | The table row of a scenario whose figures are not published; {date} is its presentation date. Linked to the record. | `Presented {date}; figures not published` |
+| `projects[].panels.financing.preferences` | text | no | The sentence under the table that points to where the board's stated preferences are recorded (a link, never a paraphrase). | `Each commissioner's stated preference is in the [minutes](doc:ws062...` |
+| `projects[].panels.equivalents` | group of fields | yes |  |  |
+| `projects[].panels.equivalents.title` | text | yes |  | `What the equivalents mean` |
+| `projects[].panels.equivalents.heading` | text | yes | The table's caption. | `At 2027 values — an equivalent, not a forecast` |
+| `projects[].panels.equivalents.note` | text | yes | What the rows are and are not. |  |
+| `projects[].panels.unpublished` | group of fields | yes |  |  |
+| `projects[].panels.unpublished.title` | text | yes | The panel's heading, also its entry in the contents rail (at most 34 characters: the rail cuts longer ones). | `Decisions so far` |
+| `projects[].panels.unpublished.note` | text | no | A paragraph under the heading (inline Markdown). | `Each row links to the minutes that record it.` |
+| `projects[].not_published` | list of text | yes | One bullet per thing the government has not published about the project. | `["A construction contract or guaranteed maximum price"]` |
+| `projects[].closing` | text | no | A sentence after the list (what the page will do when the record changes). | `This page will replace the advisors' scenarios with the bonds' actu...` |
+
 ## `governments/<id>/content/rules/tax_limit.yaml`
 
 A legal limit on how fast tax revenue may grow, tested against each budget (today the City's Home Rule Charter § 8.08 6% test, in config/tax_limit.json). Which lines count as tax revenue is listed in a separate CSV (today data/tax_limit_lines.csv). Keys starting with an underscore are comments.
@@ -628,6 +715,22 @@ Schema: `schemas/csv/debt.schema.json`. Today's file(s): `governments/lancaster-
 | `source_page` | number | column yes, value may be empty | The page of the form that prints the line. | `20` |
 | `evidence` | text | yes | The printed heading or total the row comes from. | `Schedule Of Indebtedness, Long-Term Indebtedness, 06/30/2026 Estimate` |
 
+### debt_schedule.csv
+
+A government's existing debt service by bond series and year, as its debt schedule prints it, with the schedule's printed totals and each series' principal outstanding. Hand-kept: the schedule is a scanned image, so every cell is typed here with its page. The projects page draws the year totals as bars and lists them; scripts/check_dataset.py adds the payments up to each printed year total and series total (within $0.50 per cell added, the document's own rounding) and the series' principal to the printed principal total.
+
+Schema: `schemas/csv/debt_schedule.schema.json`. Today's file(s): `governments/lancaster-county/mapping/debt_schedule.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `as_of` | date | yes | The date the schedule is as of, YYYY-MM-DD (a principal row: the date its principal is stated). | `2026-01-01` |
+| `series` | text | yes | The bond or note series as printed, or the schedule's own name for its total column/row (the same name on every total row). | `GO Bonds Series of 2019` |
+| `kind` | choice: `payment`, `year_total`, `series_total`, `principal` | yes | payment = one series' debt service in one year; year_total = the schedule's printed total for a year; series_total = a series' printed total over every year (the total row: all years and series); principal = the principal outstanding of a series (or of all series). | `payment` |
+| `year` | year | optional column | The calendar year of a payment or year_total row; empty for series_total and principal rows. | `2027` |
+| `amount` | number | yes | The amount printed, in dollars. | `1237563` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+
 ### mapping/departments.csv
 
 Department codes -&gt; department name and the group (by the code's first letter) they belong to, with their pages in the budget book. For books whose departments carry letter-prefixed codes (layout_family xposition_rows); the order of first appearance of each group letter is the order groups are listed.
@@ -662,6 +765,46 @@ Schema: `schemas/csv/elected_offices.schema.json`. Today's file(s): `governments
 | `source_page` | page number | yes | The page. | `10` |
 | `also_in` | text | column yes, value may be empty | Other places: &lt;file&gt;#&lt;page&gt;, separated by ;. | `County-ACFR-2025.pdf#17;County-2026-Budget-Presentation.pdf#3` |
 | `note` | text | yes | The evidence, for people. | `Report p.10: "three county commissioners are elected every four yea...` |
+
+### financing_scenario_years.csv
+
+Each published financing scenario's total debt service per year, as the presentation's bars print it (the government's existing debt service plus the new borrowing). Hand-kept. A bar the advisors rounded to the million is basis rounded_million; the first year's actual figure is basis actual, and scripts/check_dataset.py checks it equals the debt schedule's printed total for that year. These years are never budget years on the site: they appear only on the projects page.
+
+Schema: `schemas/csv/financing_scenario_years.schema.json`. Today's file(s): `governments/lancaster-county/mapping/financing_scenario_years.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `scenario` | whole number | yes | The scenario's number in financing_scenarios.csv. | `1` |
+| `year` | year | yes | The calendar year of the bar. | `2027` |
+| `total_debt_service` | number | yes | The bar's figure, in dollars, as printed. | `41000000` |
+| `basis` | choice: `actual`, `rounded_million` | yes | actual = the government's actual figure for the year; rounded_million = an estimate the advisors rounded to the nearest million. | `rounded_million` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+
+### financing_scenarios.csv
+
+The financing options a government's advisors presented for a project, one row per scenario, as their presentation prints each scenario's overview. Hand-kept. A scenario presented without published figures has figures_published=no, only its title, date and the minutes page that records it, and no rows in financing_scenario_years.csv (scripts/check_dataset.py fails it otherwise). These are illustrations, not a plan: the projects page says so and never treats a scenario as adopted.
+
+Schema: `schemas/csv/financing_scenarios.schema.json`. Today's file(s): `governments/lancaster-county/mapping/financing_scenarios.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `scenario` | whole number | yes | The scenario's number as presented. | `1` |
+| `title` | text | yes | The scenario's title, verbatim (the chart legend uses it). | `Single Borrowing` |
+| `presented_on` | date | yes | The date it was presented, YYYY-MM-DD. | `2026-03-31` |
+| `financings` | whole number | optional column | How many borrowings the scenario uses. | `3` |
+| `phase_in_years` | whole number | optional column | Over how many years the debt service is phased in. | `5` |
+| `level_from` | year | optional column | The first year of level payments. | `2031` |
+| `level_to` | year | optional column | The last year of level payments. | `2059` |
+| `final_maturity` | year | optional column | The year the last bond matures. | `2059` |
+| `restructuring` | choice: (empty), `yes`, `no` | optional column | Whether the scenario restructures existing debt. Empty for a scenario whose figures were not published. | `yes` |
+| `capitalized_interest` | choice: (empty), `yes`, `no` | optional column | Whether the scenario capitalizes interest. Empty for a scenario whose figures were not published. | `yes` |
+| `reserves` | choice: (empty), `yes`, `no` | optional column | Whether the scenario uses the government's reserves or interest earnings. Empty for a scenario whose figures were not published. | `yes` |
+| `project_financed` | number | optional column | The total project financed, in dollars, as printed. | `465000000` |
+| `total_cost` | number | optional column | The estimated total cost of the financing (principal and interest), in dollars, as printed. | `867000000` |
+| `figures_published` | choice: `yes`, `no` | yes | yes = the presentation prints the scenario's figures; no = the scenario was presented but its figures have not been published. | `yes` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
 
 ### fund_net_position.csv
 
@@ -919,6 +1062,60 @@ Schema: `schemas/csv/population.schema.json`. Today's file(s): `governments/lanc
 | `source_page` | number | column yes, value may be empty | The page of source_doc that prints the figure; blank when the row cites a source_url. | `140` |
 | `source_url` | text | column yes, value may be empty | The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository. | `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/ci...` |
 | `evidence` | text | yes | Where on that page or in that file the figure sits: the row and column label as printed. | `Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as...` |
+
+### project_budget_lines.csv
+
+A project's lines in the government's budget book (a capital reserve fund's revenue and expense lines), as printed, with the book's footnote where it has one. Hand-kept; shown beside the operating budget's own figures on the projects page, never added into them.
+
+Schema: `schemas/csv/project_budget_lines.schema.json`. Today's file(s): `governments/lancaster-county/mapping/project_budget_lines.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `project` | id | yes | The project's id in content/projects.yaml (`projects[].id`). Every row's project must be listed there. | `lccf` |
+| `budget_year` | year | yes | The budget year of the book. | `2027` |
+| `fund` | text | yes | The fund the line sits in, as printed. | `Capital Reserve Fund` |
+| `line` | text | yes | The line's name, as printed. | `Bond Issuance for LCCF` |
+| `kind` | choice: `revenue`, `new_expense`, `rollover_expense` | yes | revenue = money the fund expects in; new_expense = a new expense in the year; rollover_expense = a balance carried from the year before. | `revenue` |
+| `amount` | number | yes | The amount printed, in dollars (positive; kind says which way it goes). | `3500000` |
+| `note` | text | optional column | The book's footnote or note on the line, quoted. | `Anticipate bond issuance for LCCF in 2027.` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+
+### project_estimates.csv
+
+Cost estimates for a project, one row per estimate, as the document that makes it prints it (an opinion of probable cost, an advisor's planning figure). Hand-kept. A single figure has low = high.
+
+Schema: `schemas/csv/project_estimates.schema.json`. Today's file(s): `governments/lancaster-county/mapping/project_estimates.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `project` | id | yes | The project's id in content/projects.yaml (`projects[].id`). Every row's project must be listed there. | `lccf` |
+| `as_of` | date | yes | The date of the estimate, YYYY-MM-DD. | `2026-01-06` |
+| `estimator` | text | yes | Who made the estimate and what it is, in the document's words. | `Opinion of probable cost, design development (Skanska USA)` |
+| `low` | number | yes | The low end of the estimate, in dollars. | `434500000` |
+| `high` | number | yes | The high end (equal to low for a single figure), in dollars. | `497260000` |
+| `scope` | text | optional column | What the estimate covers, as printed. | `Base project, alternates and soft cost` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
+
+### project_milestones.csv
+
+Decisions and presentations on a project, one row per event, as the government's minutes or budget record them. Hand-kept; each row carries the page that records it and, for minutes, the address where the government publishes them.
+
+Schema: `schemas/csv/project_milestones.schema.json`. Today's file(s): `governments/lancaster-county/mapping/project_milestones.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `project` | id | yes | The project's id in content/projects.yaml (`projects[].id`). Every row's project must be listed there. | `lccf` |
+| `date` | date | yes | The date of the meeting or decision, YYYY-MM-DD. | `2026-06-24` |
+| `event` | text | yes | What happened, in plain words close to the record's. | `Design development phase approved` |
+| `kind` | choice: `decision`, `presentation` | yes | decision = a vote or approval; presentation = something shown to the board without a vote. | `decision` |
+| `amount` | number | optional column | A dollar figure the event names (an estimate, a maximum), when it names one. | `50000000` |
+| `vote` | text | optional column | The vote as recorded (unanimous, 2-1); empty for a presentation or when not recorded. | `unanimous` |
+| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
 
 ### sign_corrections.csv
 

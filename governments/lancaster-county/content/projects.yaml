@@ -1,0 +1,126 @@
+# The projects module: the reader text of each project page (/<route>/project/<slug>) and the documents it cites.
+# scripts/build_projects.py joins this file with the hand-kept CSVs in mapping/ (project_estimates, project_milestones,
+# project_budget_lines, debt_schedule, financing_scenarios, financing_scenario_years) into web/data/county/projects.json.
+# Links: [text](doc:<key>#<page>) opens that page of documents.<key>; {href} is the project page's address.
+
+documents:
+  deck:
+    path: Projects/LCCF-Financing-Discussion-2026-03-31.pdf
+    title: "Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026"
+    url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
+    note: "Copy published by LNP | LancasterOnline; the County has not posted it."
+  debt:
+    path: Projects/County-Debt-Schedule-2026.pdf
+    title: County debt schedule, 2026
+    url: https://www.lancastercountypa.gov/DocumentCenter/View/23120
+    note: Posted by the County as an image scan; every figure on this page was typed from it by hand.
+  design:
+    path: Projects/LCCF-Design-Development-2026-01-06.pdf
+    title: "Design development presentation, January 6, 2026"
+    url: https://lccf-pa.com/download/17229532/?tmstv=1767710426
+    note: Posted on the County's project site.
+  book2027:
+    path: County-2027-Budget-Book.pdf
+    title: 2027 budget book
+  book2026:
+    path: County-2026-Budget-Book.pdf
+    title: 2026 budget book
+  res78:
+    path: Resolutions/County-Resolution-78-of-2026.pdf
+    title: "Resolution No. 78 of 2026, the proposed 2027 budget"
+  ws0106:
+    path: Projects/Work-Session-Minutes-2026-01-06.pdf
+    title: "Commissioners' work session minutes, January 6, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_01062026-3517
+  ws0331:
+    path: Projects/Work-Session-Minutes-2026-03-31.pdf
+    title: "Commissioners' work session minutes, March 31, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_03312026-3575
+  cm0617:
+    path: Projects/Commissioners-Minutes-2026-06-17.pdf
+    title: "Commissioners' meeting minutes, June 17, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06172026-3630
+  ws0623:
+    path: Projects/Work-Session-Minutes-2026-06-23.pdf
+    title: "Commissioners' work session minutes, June 23, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06232026-3634
+  cm0624:
+    path: Projects/Commissioners-Minutes-2026-06-24.pdf
+    title: "Commissioners' meeting minutes, June 24, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-3635
+  ws1110:
+    path: Projects/Work-Session-Minutes-2026-11-10.pdf
+    title: "Commissioners' work session minutes, November 10, 2026"
+    url: https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_11102026-3727
+
+debt:
+  title: The County's existing debt
+  note: "What the County pays each year on the bonds and notes it already owes, before any borrowing for the new prison, as its debt schedule prints it."
+
+equivalents:
+  year: 2027
+  source: resolutions_*.csv
+  spending: {role: exp_total, column: general_fund}
+  tax_line: {role: tax_line, line: "^Real Estate \\(", column: general_fund}
+  rate: {tax: real_estate}
+  checks:
+    - {scenario: 1, year: 2027, change: 25599974, mills: 0.3231, per_100k: 32.31}
+    - {scenario: 3, year: 2033, change: 20599974, mills: 0.2600, per_100k: 26.00}
+    - {scenario: 4, year: 2034, change: 21599974, mills: 0.2726, per_100k: 27.26}
+
+projects:
+  - id: lccf
+    slug: lccf
+    title: New County prison (Lancaster County Correctional Facility)
+    description: "The County plans to replace Lancaster County Prison with a new facility on a site in Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/)). The design-development plans call for [1,046 beds in 22 housing units](doc:design#16). The County expects to borrow for it by issuing bonds; its 2027 budget [anticipates the first bond issue in 2027](doc:book2027#150)."
+    status: "No construction contract, bond issue or debt ordinance has been approved. On June 24, 2026 the commissioners [approved the design development phase](doc:cm0624#6), which lets construction and bid documents proceed but not bidding or construction."
+    facts:
+      - label: Beds
+        text: "[1,046 in 22 housing units](doc:design#16), in the design-development plans"
+      - label: Site
+        text: "Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/))"
+      - label: Planned opening
+        text: "[The County's project site gives 2029 as the planned opening](https://lccf-pa.com/timeline-and-schedule/)"
+      - label: Bonds
+        text: "None issued; no debt ordinance adopted"
+      - label: Construction contract
+        text: None approved
+    financing: true
+    links:
+      overview: "The County expects to issue bonds for a new prison; [its project page]({href}) shows the financing options presented so far and what has not been published."
+      departments:
+        - code: C1200
+          text: "The County plans to replace the prison with a new facility; [the project page]({href}) has the decisions, cost estimates and financing options so far."
+    panels:
+      glance:
+        title: At a glance
+      decisions:
+        title: Decisions so far
+        note: "Votes and presentations as the commissioners' minutes and budget book record them. Each date opens the page that records it."
+      estimates:
+        title: Cost estimates
+        note: "Two figures from two documents: the opinion of probable cost at design development, and the planning figure the financial advisors used in every scenario. They are different measures and are not added."
+      budget:
+        title: In the 2027 budget
+        note: "The County has not published how the 2027 debt-service figure was built."
+        lines_note: "The 2027 budget book's Capital Reserve Fund lines for the project, as printed."
+      financing:
+        title: Financing options presented
+        note: "The County's financial advisors presented four ways to borrow for the facility on [March 31, 2026](doc:ws0331#2) and a fifth on [June 23, 2026](doc:ws0623#2). Each line is the County's total debt service in a year: its existing debt plus the new borrowing."
+        caption: "Estimated – subject to change and for illustrative purposes (the advisors' words). Bars rounded to $1 million by the advisors."
+        unpublished_row: "Presented {date}; figures not published"
+        preferences: "Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."
+      equivalents:
+        title: What the equivalents mean
+        heading: "At 2027 values — an equivalent, not a forecast"
+        note: "These rows translate the advisors' illustrative totals into 2027 terms. They hold the tax base, the rest of the budget and prices at 2027 levels, and they are not a tax estimate: the County has not decided how it will pay the added debt service. The advisors named reserves, interest earned on bond proceeds and restructuring existing debt [as ways to phase it in](doc:deck#4)."
+      unpublished:
+        title: Not yet published
+    not_published:
+      - "The figures for the fifth financing scenario, presented [June 23, 2026](doc:ws0623#3)"
+      - "The construction draw schedule the advisors used ([dated February 2, 2026 in their deck](doc:deck#7))"
+      - "Any bond amount, rate, term or structure the County has chosen; no debt ordinance has been adopted"
+      - A construction contract or guaranteed maximum price
+      - An estimate of what it will cost to run the new facility each year
+      - A County statement of how it will pay the added debt service
+    closing: "This page will replace the advisors' scenarios with the bonds' actual repayment schedule once bonds are sold."

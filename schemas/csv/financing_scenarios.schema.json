@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/financing_scenarios.schema.json",
+  "title": "financing_scenarios.csv",
+  "description": "The financing options a government's advisors presented for a project, one row per scenario, as their presentation prints each scenario's overview. Hand-kept. A scenario presented without published figures has figures_published=no, only its title, date and the minutes page that records it, and no rows in financing_scenario_years.csv (scripts/check_dataset.py fails it otherwise). These are illustrations, not a plan: the projects page says so and never treats a scenario as adopted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "title",
+    "presented_on",
+    "figures_published",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "The scenario's number as presented.",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d+$"
+    },
+    "title": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The scenario's title, verbatim (the chart legend uses it).",
+      "examples": [
+        "Single Borrowing"
+      ],
+      "minLength": 1
+    },
+    "presented_on": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date it was presented, YYYY-MM-DD.",
+      "examples": [
+        "2026-03-31"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "financings": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "How many borrowings the scenario uses.",
+      "examples": [
+        "3"
+      ],
+      "pattern": "^$|^\\d+$"
+    },
+    "phase_in_years": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "Over how many years the debt service is phased in.",
+      "examples": [
+        "5"
+      ],
+      "pattern": "^$|^\\d+$"
+    },
+    "level_from": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The first year of level payments.",
+      "examples": [
+        "2031"
+      ],
+      "pattern": "^$|^\\d{4}$"
+    },
+    "level_to": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The last year of level payments.",
+      "examples": [
+        "2059"
+      ],
+      "pattern": "^$|^\\d{4}$"
+    },
+    "final_maturity": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The year the last bond matures.",
+      "examples": [
+        "2059"
+      ],
+      "pattern": "^$|^\\d{4}$"
+    },
+    "restructuring": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "",
+        "yes",
+        "no"
+      ],
+      "description": "Whether the scenario restructures existing debt. Empty for a scenario whose figures were not published.",
+      "examples": [
+        "yes"
+      ]
+    },
+    "capitalized_interest": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "",
+        "yes",
+        "no"
+      ],
+      "description": "Whether the scenario capitalizes interest. Empty for a scenario whose figures were not published.",
+      "examples": [
+        "yes"
+      ]
+    },
+    "reserves": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "",
+        "yes",
+        "no"
+      ],
+      "description": "Whether the scenario uses the government's reserves or interest earnings. Empty for a scenario whose figures were not published.",
+      "examples": [
+        "yes"
+      ]
+    },
+    "project_financed": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The total project financed, in dollars, as printed.",
+      "examples": [
+        "465000000"
+      ],
+      "pattern": "^$|^-?\\d+(\\.\\d+)?$"
+    },
+    "total_cost": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The estimated total cost of the financing (principal and interest), in dollars, as printed.",
+      "examples": [
+        "867000000"
+      ],
+      "pattern": "^$|^-?\\d+(\\.\\d+)?$"
+    },
+    "figures_published": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "description": "yes = the presentation prints the scenario's figures; no = the scenario was presented but its figures have not been published.",
+      "examples": [
+        "yes"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The PDF that prints the row, as a path inside the government's sources/ folder (Projects/<file>.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page.",
+      "examples": [
+        "Projects/County-Debt-Schedule-2026.pdf"
+      ],
+      "minLength": 1,
+      "pattern": "^[^/].*\\.pdf$"
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the row (the site links to it with #page=N).",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "figures_published": {
+            "const": "yes"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "project_financed": {
+            "minLength": 1
+          },
+          "total_cost": {
+            "minLength": 1
+          },
+          "financings": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "figures_published": {
+            "const": "no"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "project_financed": {
+            "const": ""
+          },
+          "total_cost": {
+            "const": ""
+          }
+        }
+      }
+    }
+  ]
+}

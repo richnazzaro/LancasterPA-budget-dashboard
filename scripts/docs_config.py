@@ -29,6 +29,7 @@ FILES = [
     ("book.schema.json", "the reviewer of each new PDF (drafted by the detect step from Phase 4)"),
     ("calendar.schema.json", "whoever writes the government's budget calendar from its own documents"),
     ("about.schema.json", "whoever writes the government's About page: the site's sources, checks and limits, in its own words"),
+    ("projects.schema.json", "whoever keeps a government's project pages: the reader text and the documents behind the project CSVs"),
     ("tax_limit.schema.json", "whoever sets up a legal tax limit test"),
 ]
 

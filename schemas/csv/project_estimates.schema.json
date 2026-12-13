@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/project_estimates.schema.json",
+  "title": "project_estimates.csv",
+  "description": "Cost estimates for a project, one row per estimate, as the document that makes it prints it (an opinion of probable cost, an advisor's planning figure). Hand-kept. A single figure has low = high.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "as_of",
+    "estimator",
+    "low",
+    "high",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The project's id in content/projects.yaml (`projects[].id`). Every row's project must be listed there.",
+      "examples": [
+        "lccf"
+      ],
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date of the estimate, YYYY-MM-DD.",
+      "examples": [
+        "2026-01-06"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "estimator": {
+      "type": "string",
+      "x-type": "text",
+      "description": "Who made the estimate and what it is, in the document's words.",
+      "examples": [
+        "Opinion of probable cost, design development (Skanska USA)"
+      ],
+      "minLength": 1
+    },
+    "low": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The low end of the estimate, in dollars.",
+      "examples": [
+        "434500000"
+      ],
+      "minLength": 1,
+      "pattern": "^-?\\d+(\\.\\d+)?$"
+    },
+    "high": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The high end (equal to low for a single figure), in dollars.",
+      "examples": [
+        "497260000"
+      ],
+      "minLength": 1,
+      "pattern": "^-?\\d+(\\.\\d+)?$"
+    },
+    "scope": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What the estimate covers, as printed.",
+      "examples": [
+        "Base project, alternates and soft cost"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The PDF that prints the row, as a path inside the government's sources/ folder (Projects/<file>.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page.",
+      "examples": [
+        "Projects/County-Debt-Schedule-2026.pdf"
+      ],
+      "minLength": 1,
+      "pattern": "^[^/].*\\.pdf$"
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the row (the site links to it with #page=N).",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "PDF link",
+      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one.",
+      "examples": [
+        "https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-3635"
+      ],
+      "pattern": "^$|^https?://\\S+$"
+    }
+  }
+}
