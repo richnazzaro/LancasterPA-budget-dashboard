@@ -1,0 +1,475 @@
+school_year,role,assignment,people,salary_median
+2021-22,Chief School Administrator,Superintendent,1,216640
+2021-22,Elementary Special Ed. Teacher,"Special Ed, Elementary Subjects, PreK-6",26,70106
+2021-22,Elementary Teacher,"Art, Elementary (PreK-6)",15,66601
+2021-22,Elementary Teacher,"Developmental Reading, Elementary Classes, PreK-6",3,78281
+2021-22,Elementary Teacher,"Elementary, Intermediate Grades 4-6",81,75383
+2021-22,Elementary Teacher,"Elementary, Primary Grades 1-3",148,68937
+2021-22,Elementary Teacher,"English as Second Language, Elementary, PreK-6",36,80619
+2021-22,Elementary Teacher,"Gifted Classes, Elementary. PreK-6",3,83526
+2021-22,Elementary Teacher,"Health and Physical Education, Elementary, PreK-6",15,64260
+2021-22,Elementary Teacher,"Kindergarten, age 4 (K4)",9,80619
+2021-22,Elementary Teacher,"Kindergarten, age 5 (K5)",30,64260
+2021-22,Elementary Teacher,"Music, Elementary, PreK-6",17,76525
+2021-22,Elementary Teacher,Pre Kindergarten (PreK),14,74574
+2021-22,Elementary Teacher,"Spanish, Elementary, PreK-6",3,55212
+2021-22,Elementary Teacher,"Speech Correction, Elementary, PreK-6",17,73616
+2021-22,Guidance,Elementary School Counselor,15,78281
+2021-22,Guidance,Secondary School Counselor,18,80619
+2021-22,Health / Welfare,Dental Hygienist,1,80619
+2021-22,Health / Welfare,Home and School Visitor,3,76525
+2021-22,Health / Welfare,School Nurse,14,56506
+2021-22,Health / Welfare,School Psychologist,11,73616
+2021-22,Health / Welfare,School Social Worker,2,80594
+2021-22,LEA Administrator,Assistant Superintendent,1,165397
+2021-22,Operations,Business Manager,1,133846
+2021-22,Operations,Director of Athletics,1,119400
+2021-22,Operations,Director of Management Information Systems,1,123605
+2021-22,Operations,Director of Personnel,1,144689
+2021-22,Other,"Literacy, Staff Coach",13,80619
+2021-22,Other,"Mathematics, Staff Coach",1,87007
+2021-22,Other,Other Not Listed Above (certificated personnel),30,89343
+2021-22,Other,Other Not Listed Above (non-certificated personnel),4,104247
+2021-22,School Administrator,Assistant or Vice Elementary Principal,6,87360
+2021-22,School Administrator,Assistant or Vice Middle School Principal,5,93009
+2021-22,School Administrator,Assistant or Vice Secondary Principal,9,93033
+2021-22,School Administrator,Elementary Principal,13,109530
+2021-22,School Administrator,Middle School Principal,2,109804
+2021-22,School Administrator,Secondary Principal,3,110399
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Middle Level English, 7-9",4,80312
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Middle Level Math, 7-9",1,68937
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Secondary English, 10-12",2,70008
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Secondary Math, 10-12",4,79143
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Secondary Science, 10-12",1,54491
+2021-22,Secondary Special Ed. Teacher,"Special Ed, Secondary Social Studies, 10-12",2,81554
+2021-22,Secondary Teacher,Accounting/Bookkeeping,1,67165
+2021-22,Secondary Teacher,Allied Health Science Technology,1,80619
+2021-22,Secondary Teacher,"Art, Secondary (7-12)",11,77722
+2021-22,Secondary Teacher,Biology,12,75669
+2021-22,Secondary Teacher,Building Construction Trades,1,56740
+2021-22,Secondary Teacher,"Business Education, Secondary",4,80312
+2021-22,Secondary Teacher,Chemistry,2,70644
+2021-22,Secondary Teacher,Commercial Art,1,89343
+2021-22,Secondary Teacher,Cosmetology,2,68096
+2021-22,Secondary Teacher,"Developmental Reading, Secondary Classes, 7-12",1,89343
+2021-22,Secondary Teacher,Electronics Technology,1,80619
+2021-22,Secondary Teacher,"English as Second Language, Middle Level English, 7-9",5,80619
+2021-22,Secondary Teacher,"English as Second Language, Secondary English, 10-12",12,78864
+2021-22,Secondary Teacher,"English/Communication, 10-12",28,70676
+2021-22,Secondary Teacher,"French, 6-12",2,81480
+2021-22,Secondary Teacher,"General Science, Advanced, 10-12",1,84098
+2021-22,Secondary Teacher,"General Science, Intermediate, 10-12",6,75948
+2021-22,Secondary Teacher,"German, 7-12",1,75955
+2021-22,Secondary Teacher,"Gifted Classes, Tutorial/Resource, Secondary, 7-12",1,78281
+2021-22,Secondary Teacher,Health Related Technology,2,64652
+2021-22,Secondary Teacher,"Health and Physical Education, Secondary, 7-12",20,77722
+2021-22,Secondary Teacher,"Mathematics, 10-12",23,77722
+2021-22,Secondary Teacher,"Middle Level English, 7-9",21,64260
+2021-22,Secondary Teacher,"Middle Level Mathematics, 7-9",20,76239
+2021-22,Secondary Teacher,"Middle Level Science, 7-9",14,78002
+2021-22,Secondary Teacher,"Middle Level Social Studies, 7-9",12,77722
+2021-22,Secondary Teacher,"Music, Secondary, 7-12",10,77722
+2021-22,Secondary Teacher,Other Business Subjects,3,89343
+2021-22,Secondary Teacher,Physical Education,1,54491
+2021-22,Secondary Teacher,"Physics, 10-12",4,75948
+2021-22,Secondary Teacher,"Science, Interdisciplinary Advanced, 10-12",1,81773
+2021-22,Secondary Teacher,"Social Studies, 10-12",31,73616
+2021-22,Secondary Teacher,"Spanish, 7-12",15,74185
+2021-22,Secondary Teacher,Speech,2,75064
+2021-22,Secondary Teacher,"Speech Correction, Secondary, 7-12",5,66601
+2021-22,Secondary Teacher,Vocational Instruction,1,80619
+2021-22,Specialist,"Diagnostic/Prescriptive Reading, Elementary, PreK-6",8,70962
+2021-22,Specialist,"Diagnostic/Prescriptive Reading, Secondary, 7-12",4,83527
+2021-22,Specialist,Education Program Specialist,2,69326
+2021-22,Specialist,"English as Second Language, K-12 Resource (Take student out for language support)",27,75955
+2021-22,Specialist,"Library Sciences, Elementary, PreK-6",2,78002
+2021-22,Specialist,"Library Sciences, Secondary, 7-12",3,80619
+2021-22,Supervisor / Coordinator,"Supervisor, Elementary Education",1,83526
+2021-22,Supervisor / Coordinator,"Supervisor, Mathematics",1,99189
+2021-22,Supervisor / Coordinator,"Supervisor, School Social Services",1,71705
+2021-22,Supervisor / Coordinator,"Supervisor, Special Education",2,85650
+2021-22,Supervisor / Coordinator,"Supervisor, Vocational Education",1,90740
+2021-22,Ungraded Special Ed. Teacher,"Special Ed, Resource PreK-12",108,73336
+2021-22,Ungraded Teacher,Instructional Support Teachers,2,87012
+2022-23,Chief School Administrator,Acting Superintendent,1,197518
+2022-23,Elementary Special Ed. Teacher,"Special Ed, Elementary Subjects, PreK-6",29,70619
+2022-23,Elementary Teacher,"Art, Elementary (PreK-6)",15,68419
+2022-23,Elementary Teacher,"Developmental Reading, Elementary Classes, PreK-6",2,81619
+2022-23,Elementary Teacher,"Elementary, Intermediate Grades 4-6",83,78722
+2022-23,Elementary Teacher,"Elementary, Primary Grades 1-3",148,71024
+2022-23,Elementary Teacher,"English as Second Language, Elementary, PreK-6",32,81619
+2022-23,Elementary Teacher,"Gifted Classes, Elementary. PreK-6",3,84526
+2022-23,Elementary Teacher,"Health and Physical Education, Elementary, PreK-6",13,71326
+2022-23,Elementary Teacher,"Kindergarten, age 4 (K4)",9,81619
+2022-23,Elementary Teacher,"Kindergarten, age 5 (K5)",32,69519
+2022-23,Elementary Teacher,"Music, Elementary, PreK-6",17,78722
+2022-23,Elementary Teacher,Pre Kindergarten (PreK),13,77219
+2022-23,Elementary Teacher,"Spanish, Elementary, PreK-6",2,76758
+2022-23,Elementary Teacher,"Speech Correction, Elementary, PreK-6",19,78635
+2022-23,Guidance,Elementary School Counselor,15,81619
+2022-23,Guidance,Secondary School Counselor,18,81619
+2022-23,Health / Welfare,Dental Hygienist,1,81619
+2022-23,Health / Welfare,Home and School Visitor,3,80126
+2022-23,Health / Welfare,School Nurse,14,64267
+2022-23,Health / Welfare,School Psychologist,10,69580
+2022-23,Health / Welfare,School Social Worker,1,92251
+2022-23,Operations,Business Manager,1,137059
+2022-23,Operations,Director of Athletics,1,122266
+2022-23,Operations,Director of Management Information Systems,1,126571
+2022-23,Operations,Director of Personnel,1,148162
+2022-23,Other,"Literacy, Staff Coach",14,81972
+2022-23,Other,"Mathematics, Staff Coach",1,90343
+2022-23,Other,Other Not Listed Above (certificated personnel),35,87450
+2022-23,Other,Other Not Listed Above (non-certificated personnel),12,68419
+2022-23,School Administrator,Assistant or Vice Elementary Principal,5,88989
+2022-23,School Administrator,Assistant or Vice Middle School Principal,4,100333
+2022-23,School Administrator,Assistant or Vice Secondary Principal,8,95286
+2022-23,School Administrator,Elementary Principal,12,111501
+2022-23,School Administrator,Middle School Principal,2,112440
+2022-23,School Administrator,Secondary Principal,3,113048
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Middle Level English, 7-9",4,82681
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Middle Level Math, 7-9",1,72819
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Secondary English, 10-12",2,71619
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Secondary Math, 10-12",3,83743
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Secondary Science, 10-12",1,60922
+2022-23,Secondary Special Ed. Teacher,"Special Ed, Secondary Social Studies, 10-12",2,73704
+2022-23,Secondary Teacher,Accounting/Bookkeeping,1,71326
+2022-23,Secondary Teacher,Allied Health Science Technology,1,81619
+2022-23,Secondary Teacher,"Art, Secondary (7-12)",12,78722
+2022-23,Secondary Teacher,Biology,12,79032
+2022-23,Secondary Teacher,Building Construction Trades,1,63766
+2022-23,Secondary Teacher,"Business Education, Secondary",3,83743
+2022-23,Secondary Teacher,Chemistry,3,60512
+2022-23,Secondary Teacher,Commercial Art,1,90343
+2022-23,Secondary Teacher,Cosmetology,2,71442
+2022-23,Secondary Teacher,"Developmental Reading, Secondary Classes, 7-12",1,90343
+2022-23,Secondary Teacher,Electronics Technology,1,81619
+2022-23,Secondary Teacher,"English as Second Language, Middle Level English, 7-9",5,81619
+2022-23,Secondary Teacher,"English as Second Language, Secondary English, 10-12",13,81619
+2022-23,Secondary Teacher,"English/Communication, 10-12",28,73526
+2022-23,Secondary Teacher,"French, 6-12",2,83781
+2022-23,Secondary Teacher,"General Science, Advanced, 10-12",1,90343
+2022-23,Secondary Teacher,"General Science, Intermediate, 10-12",6,78319
+2022-23,Secondary Teacher,"German, 7-12",1,79419
+2022-23,Secondary Teacher,"Gifted Classes, Tutorial/Resource, Secondary, 7-12",1,84526
+2022-23,Secondary Teacher,Health Related Technology,2,70142
+2022-23,Secondary Teacher,"Health and Physical Education, Secondary, 7-12",18,78722
+2022-23,Secondary Teacher,"Mathematics, 10-12",23,78722
+2022-23,Secondary Teacher,"Middle Level English, 7-9",18,68722
+2022-23,Secondary Teacher,"Middle Level Mathematics, 7-9",20,77970
+2022-23,Secondary Teacher,"Middle Level Science, 7-9",12,80170
+2022-23,Secondary Teacher,"Middle Level Social Studies, 7-9",13,76722
+2022-23,Secondary Teacher,"Music, Secondary, 7-12",10,78722
+2022-23,Secondary Teacher,Other Business Subjects,3,90343
+2022-23,Secondary Teacher,Physical Education,1,54491
+2022-23,Secondary Teacher,"Physics, 10-12",4,81226
+2022-23,Secondary Teacher,"Science, Interdisciplinary Advanced, 10-12",1,85235
+2022-23,Secondary Teacher,"Social Studies, 10-12",30,77970
+2022-23,Secondary Teacher,"Spanish, 7-12",13,77926
+2022-23,Secondary Teacher,Speech,2,77572
+2022-23,Secondary Teacher,"Speech Correction, Secondary, 7-12",5,70619
+2022-23,Secondary Teacher,Vocational Instruction,1,81619
+2022-23,Specialist,"Diagnostic/Prescriptive Reading, Elementary, PreK-6",6,79343
+2022-23,Specialist,"Diagnostic/Prescriptive Reading, Secondary, 7-12",4,84527
+2022-23,Specialist,Education Program Specialist,2,73778
+2022-23,Specialist,"English as Second Language, K-12 Resource (Take student out for language support)",25,81619
+2022-23,Specialist,"Library Sciences, Elementary, PreK-6",2,83078
+2022-23,Specialist,"Library Sciences, Secondary, 7-12",3,61619
+2022-23,Supervisor / Coordinator,"Supervisor, Elementary Education",1,84526
+2022-23,Supervisor / Coordinator,"Supervisor, School Social Services",1,91000
+2022-23,Supervisor / Coordinator,"Supervisor, Special Education",2,93624
+2022-23,Ungraded Special Ed. Teacher,"Special Ed, Resource PreK-12",105,75019
+2022-23,Ungraded Teacher,Instructional Support Teachers,2,89243
+2023-24,Chief School Administrator,Superintendent,1,230000
+2023-24,Elementary Special Ed. Teacher,"Special Ed, Elementary Subjects, PreK-6",31,73019
+2023-24,Elementary Teacher,"Art, Elementary (PreK-6)",15,73019
+2023-24,Elementary Teacher,"Developmental Reading, Elementary Classes, PreK-6",2,83019
+2023-24,Elementary Teacher,"Elementary, Intermediate Grades 4-6",79,78322
+2023-24,Elementary Teacher,"Elementary, Primary Grades 1-3",149,73019
+2023-24,Elementary Teacher,"English as Second Language, Elementary, PreK-6",35,83019
+2023-24,Elementary Teacher,"Gifted Classes, Elementary. PreK-6",4,87380
+2023-24,Elementary Teacher,"Health and Physical Education, Elementary, PreK-6",16,74472
+2023-24,Elementary Teacher,"Kindergarten, age 4 (K4)",9,83019
+2023-24,Elementary Teacher,"Kindergarten, age 5 (K5)",33,75019
+2023-24,Elementary Teacher,"Music, Elementary, PreK-6",18,76770
+2023-24,Elementary Teacher,Pre Kindergarten (PreK),11,80122
+2023-24,Elementary Teacher,"Spanish, Elementary, PreK-6",2,79458
+2023-24,Elementary Teacher,"Speech Correction, Elementary, PreK-6",19,82835
+2023-24,Guidance,Elementary School Counselor,14,83019
+2023-24,Guidance,Secondary School Counselor,20,83381
+2023-24,Health / Welfare,Dental Hygienist,1,83019
+2023-24,Health / Welfare,Home and School Visitor,8,66104
+2023-24,Health / Welfare,School Nurse,20,70230
+2023-24,Health / Welfare,School Psychologist,13,71926
+2023-24,Health / Welfare,School Social Worker,3,63319
+2023-24,LEA Administrator,Assistant Superintendent,1,215000
+2023-24,LEA Administrators,School Safety and Security Coordinator,1,82576
+2023-24,Operations,Business Manager,1,150224
+2023-24,Operations,Director of Athletics,1,123910
+2023-24,Operations,Director of Management Information Systems,1,148044
+2023-24,Operations,Director of Personnel,2,138910
+2023-24,Operations,Food Service Manager,1,104131
+2023-24,Other,"Literacy, Staff Coach",14,84472
+2023-24,Other,"Mathematics, Staff Coach",1,91743
+2023-24,Other,Other Not Listed Above (certificated personnel),41,88835
+2023-24,Other,Other Not Listed Above (non-certificated personnel),26,73019
+2023-24,Other,"Other, Staff Coach (Not Math, Literacy, Science, or Special Education)",1,77926
+2023-24,School Administrator,Assistant or Vice Elementary Principal,4,95988
+2023-24,School Administrator,Assistant or Vice Middle School Principal,4,109424
+2023-24,School Administrator,Assistant or Vice Secondary Principal,9,98115
+2023-24,School Administrator,Elementary Principal,11,123181
+2023-24,School Administrator,Middle School Principal,2,116070
+2023-24,School Administrator,Secondary Principal,7,97000
+2023-24,Secondary Special Ed. Teacher,"Special Ed, Middle Level English, 7-9",8,64592
+2023-24,Secondary Special Ed. Teacher,"Special Ed, Secondary English, 10-12",4,69842
+2023-24,Secondary Special Ed. Teacher,"Special Ed, Secondary Math, 10-12",3,87743
+2023-24,Secondary Special Ed. Teacher,"Special Ed, Secondary Science, 10-12",1,64522
+2023-24,Secondary Special Ed. Teacher,"Special Ed, Secondary Social Studies, 10-12",2,76304
+2023-24,Secondary Teacher,Accounting/Bookkeeping,1,75926
+2023-24,Secondary Teacher,Allied Health Science Technology,1,88835
+2023-24,Secondary Teacher,"Alternate Education, Middle Level Science, 7-9",1,47500
+2023-24,Secondary Teacher,"Alternate Education, Secondary English, 10-12",1,49000
+2023-24,Secondary Teacher,"Alternate Education, Secondary Math, 10-12",1,49862
+2023-24,Secondary Teacher,"Alternate Education, Secondary Social Studies, 10-12",1,49955
+2023-24,Secondary Teacher,"Art, Secondary (7-12)",14,80122
+2023-24,Secondary Teacher,Biology,12,82019
+2023-24,Secondary Teacher,Building Construction Trades,1,68266
+2023-24,Secondary Teacher,"Business Education, Secondary",3,87743
+2023-24,Secondary Teacher,Chemistry,3,64512
+2023-24,Secondary Teacher,Commercial Art,1,91743
+2023-24,Secondary Teacher,Cosmetology,2,74142
+2023-24,Secondary Teacher,"Developmental Reading, Secondary Classes, 7-12",1,91743
+2023-24,Secondary Teacher,Electronics Technology,1,83019
+2023-24,Secondary Teacher,"English as Second Language, Middle Level English, 7-9",6,83472
+2023-24,Secondary Teacher,"English as Second Language, Secondary English, 10-12",14,83927
+2023-24,Secondary Teacher,"English/Communication, 10-12",26,80024
+2023-24,Secondary Teacher,"French, 6-12",2,86381
+2023-24,Secondary Teacher,"General Science, Advanced, 10-12",1,91743
+2023-24,Secondary Teacher,"General Science, Intermediate, 10-12",6,78019
+2023-24,Secondary Teacher,"German, 7-12",1,83019
+2023-24,Secondary Teacher,"Gifted Classes, Tutorial/Resource, Secondary, 7-12",1,85926
+2023-24,Secondary Teacher,"Government, 10-12",1,48410
+2023-24,Secondary Teacher,Health Related Technology,2,72742
+2023-24,Secondary Teacher,"Health and Physical Education, Secondary, 7-12",22,80122
+2023-24,Secondary Teacher,Law Enforcement,1,48410
+2023-24,Secondary Teacher,"Mathematics, 10-12",25,80122
+2023-24,Secondary Teacher,"Middle Level English, 7-9",24,71122
+2023-24,Secondary Teacher,"Middle Level Mathematics, 7-9",20,80122
+2023-24,Secondary Teacher,"Middle Level Science, 7-9",14,80122
+2023-24,Secondary Teacher,"Middle Level Social Studies, 7-9",14,77670
+2023-24,Secondary Teacher,"Music, Secondary, 7-12",10,81411
+2023-24,Secondary Teacher,Other Business Subjects,2,85932
+2023-24,Secondary Teacher,Physical Education,1,75019
+2023-24,Secondary Teacher,"Physics, 10-12",4,83926
+2023-24,Secondary Teacher,"Social Studies, 10-12",32,80024
+2023-24,Secondary Teacher,"Spanish, 7-12",14,70170
+2023-24,Secondary Teacher,Speech,2,80472
+2023-24,Secondary Teacher,"Speech Correction, Secondary, 7-12",5,75019
+2023-24,Secondary Teacher,Vocational Instruction,1,83019
+2023-24,Specialist,"Diagnostic/Prescriptive Reading, Elementary, PreK-6",6,82381
+2023-24,Specialist,"Diagnostic/Prescriptive Reading, Secondary, 7-12",4,85927
+2023-24,Specialist,Education Program Specialist,2,77978
+2023-24,Specialist,"English as Second Language, K-12 Resource (Take student out for language support)",22,83381
+2023-24,Specialist,Instructional Technology Specialist,1,91743
+2023-24,Specialist,"Library Sciences, Elementary, PreK-6",2,84478
+2023-24,Specialist,"Library Sciences, Secondary, 7-12",3,65266
+2023-24,Supervisor / Coordinator,"Supervisor, Elementary Education",1,85926
+2023-24,Supervisor / Coordinator,"Supervisor, Mathematics",1,81227
+2023-24,Supervisor / Coordinator,"Supervisor, School Social Services",3,97148
+2023-24,Supervisor / Coordinator,"Supervisor, Special Education",3,85926
+2023-24,Ungraded Special Ed. Teacher,"Special Ed, Resource PreK-12",102,76522
+2023-24,Ungraded Teacher,Instructional Support Teachers,2,91743
+2024-25,Chief School Administrator,Superintendent,1,236095
+2024-25,Elementary Special Ed. Teacher,"Special Ed, Elementary Subjects, PreK-6",58,71892
+2024-25,Elementary Teacher,"Alternate Education Program, K-6",1,93243
+2024-25,Elementary Teacher,"Art, Elementary (PreK-6)",7,81622
+2024-25,Elementary Teacher,"Developmental Reading, Elementary Classes, PreK-6",4,83272
+2024-25,Elementary Teacher,"Elementary, Intermediate Grades 4-6",80,73522
+2024-25,Elementary Teacher,"Elementary, Primary Grades 1-3",112,77070
+2024-25,Elementary Teacher,"English as Second Language, Elementary, PreK-6",44,84519
+2024-25,Elementary Teacher,"Gifted Classes, Elementary. PreK-6",1,87426
+2024-25,Elementary Teacher,"Health and Physical Education, Elementary, PreK-6",18,81622
+2024-25,Elementary Teacher,"Kindergarten, age 4 (K4)",19,83826
+2024-25,Elementary Teacher,"Kindergarten, age 5 (K5)",38,75420
+2024-25,Elementary Teacher,"Music, Elementary, PreK-6",17,78322
+2024-25,Elementary Teacher,"Speech Correction, Elementary, PreK-6",21,80919
+2024-25,Guidance,Elementary School Counselor,15,84519
+2024-25,Guidance,Secondary School Counselor,19,87426
+2024-25,Health / Welfare,Dental Hygienist,1,84519
+2024-25,Health / Welfare,Home and School Visitor,10,71281
+2024-25,Health / Welfare,School Nurse,19,77112
+2024-25,Health / Welfare,School Psychologist,13,76626
+2024-25,Health / Welfare,School Social Worker,25,71226
+2024-25,LEA Administrator,Assistant Superintendent,1,205000
+2024-25,Operations,Business Manager,1,155639
+2024-25,Operations,Director of Athletics,2,102613
+2024-25,Operations,Director of Management Information Systems,1,153292
+2024-25,Operations,Director of Personnel,1,135000
+2024-25,Operations,Food Service Manager,1,108964
+2024-25,Other,"Literacy, Staff Coach",2,85280
+2024-25,Other,"Mathematics, Staff Coach",22,86734
+2024-25,Other,Other Not Listed Above (certificated personnel),22,82170
+2024-25,Other,Other Not Listed Above (non-certificated personnel),6,52368
+2024-25,Other,"Other, Staff Coach (Not Math, Literacy, Science, or Special Education)",8,89434
+2024-25,School Administrator,Assistant or Vice Elementary Principal,5,96805
+2024-25,School Administrator,Assistant or Vice Middle School Principal,8,101569
+2024-25,School Administrator,Assistant or Vice Secondary Principal,5,84892
+2024-25,School Administrator,Elementary Principal,12,116630
+2024-25,School Administrator,Middle School Principal,5,127605
+2024-25,School Administrator,Secondary Principal,3,97000
+2024-25,Secondary Special Ed. Teacher,"Special Ed, Middle Level English, 7-9",31,78426
+2024-25,Secondary Special Ed. Teacher,"Special Ed, Secondary English, 10-12",26,80370
+2024-25,Secondary Special Ed. Teacher,"Special Ed, Secondary Social Studies, 10-12",2,63233
+2024-25,Secondary Teacher,Accounting/Bookkeeping,1,64066
+2024-25,Secondary Teacher,"Alternate Education, Middle Level English, 7-9",9,75266
+2024-25,Secondary Teacher,"Alternate Education, Middle Level Math, 7-9",1,49862
+2024-25,Secondary Teacher,"Alternate Education, Middle Level Science, 7-9",1,47500
+2024-25,Secondary Teacher,"Alternate Education, Middle Level Social Studies, 7-9",2,53978
+2024-25,Secondary Teacher,"Alternate Education, Secondary English, 10-12",2,59000
+2024-25,Secondary Teacher,"Alternate Education, Secondary Math, 10-12",1,60000
+2024-25,Secondary Teacher,"Alternate Education, Secondary Science, 10-12",1,60000
+2024-25,Secondary Teacher,"Alternate Education, Secondary Social Studies, 10-12",1,60000
+2024-25,Secondary Teacher,"Art, Secondary (7-12)",24,80370
+2024-25,Secondary Teacher,Biology,3,78722
+2024-25,Secondary Teacher,Building Construction Trades,1,72866
+2024-25,Secondary Teacher,"Business Education, Secondary",2,86532
+2024-25,Secondary Teacher,Chemistry,5,75266
+2024-25,Secondary Teacher,"Computer Science, Secondary, 7-12",1,64066
+2024-25,Secondary Teacher,Cooperative Education,1,84519
+2024-25,Secondary Teacher,Cosmetology,2,77892
+2024-25,Secondary Teacher,"Developmental Reading, Secondary Classes, 7-12",11,87426
+2024-25,Secondary Teacher,Engineering Related Technology,1,81622
+2024-25,Secondary Teacher,"English as Second Language, Middle Level English, 7-9",19,87426
+2024-25,Secondary Teacher,"English as Second Language, Secondary English, 10-12",12,86734
+2024-25,Secondary Teacher,"English/Communication, 10-12",18,81270
+2024-25,Secondary Teacher,"French, 6-12",2,88881
+2024-25,Secondary Teacher,"General Science, Intermediate, 10-12",10,83619
+2024-25,Secondary Teacher,"German, 7-12",1,84519
+2024-25,Secondary Teacher,"Gifted Classes, Tutorial/Resource, Secondary, 7-12",6,88880
+2024-25,Secondary Teacher,"Government, 10-12",1,48410
+2024-25,Secondary Teacher,"Health and Physical Education, Secondary, 7-12",23,81622
+2024-25,Secondary Teacher,Law Enforcement,1,48410
+2024-25,Secondary Teacher,"Mathematics, 10-12",23,82026
+2024-25,Secondary Teacher,"Middle Level English, 7-9",35,75322
+2024-25,Secondary Teacher,"Middle Level Mathematics, 7-9",34,81622
+2024-25,Secondary Teacher,"Middle Level Science, 7-9",18,81622
+2024-25,Secondary Teacher,"Middle Level Social Studies, 7-9",18,81622
+2024-25,Secondary Teacher,"Music, Secondary, 7-12",11,81622
+2024-25,Secondary Teacher,"Physics, 10-12",2,86181
+2024-25,Secondary Teacher,"Social Studies, 10-12",22,83272
+2024-25,Secondary Teacher,"Spanish, 7-12",14,74544
+2024-25,Secondary Teacher,"Special Ed, Life Skills, Autistic and Multiple-Disability Support",14,81622
+2024-25,Secondary Teacher,"Speech Correction, Secondary, 7-12",6,79269
+2024-25,Secondary Teacher,Vocational Instruction,5,87426
+2024-25,Specialist,Instructional Technology Specialist,4,90543
+2024-25,Specialist,"Library Sciences, Elementary, PreK-6",5,81622
+2024-25,Supervisor / Coordinator,"Coordinator, Specially Funded Programs",1,106317
+2024-25,Supervisor / Coordinator,"Supervisor, Art, K-12",1,123910
+2024-25,Supervisor / Coordinator,"Supervisor, Curriculum and Instruction",1,146581
+2024-25,Supervisor / Coordinator,"Supervisor, English/Communication",3,113920
+2024-25,Supervisor / Coordinator,"Supervisor, Foreign Languages",1,114856
+2024-25,Supervisor / Coordinator,"Supervisor, Instructional Technology",1,96976
+2024-25,Supervisor / Coordinator,"Supervisor, Mathematics",3,94346
+2024-25,Supervisor / Coordinator,"Supervisor, Pupil Personnel Services",1,185000
+2024-25,Supervisor / Coordinator,"Supervisor, School Health Services",1,105240
+2024-25,Supervisor / Coordinator,"Supervisor, School Social Services",7,91685
+2024-25,Supervisor / Coordinator,"Supervisor, Special Education",6,105906
+2024-25,Supervisor / Coordinator,"Supervisor, Vocational Education",1,100605
+2024-25,Ungraded Special Ed. Teacher,"Special Ed, Resource PreK-12",26,84519
+2024-25,Ungraded Teacher,Instructional Support Teachers,16,82032
+2025-26,Chief School Administrator,Superintendent,1,244593
+2025-26,Elementary Special Ed. Teacher,"Special Ed, Elementary Subjects, PreK-6",59,75122
+2025-26,Elementary Teacher,"Alternate Education Program, K-6",1,93243
+2025-26,Elementary Teacher,"Art, Elementary (PreK-6)",8,83070
+2025-26,Elementary Teacher,"Developmental Reading, Elementary Classes, PreK-6",4,85222
+2025-26,Elementary Teacher,"Elementary, Intermediate Grades 4-6",69,80019
+2025-26,Elementary Teacher,"Elementary, Primary Grades 1-3",109,80426
+2025-26,Elementary Teacher,"English as Second Language, Elementary, PreK-6",46,84519
+2025-26,Elementary Teacher,"Gifted Classes, Elementary. PreK-6",1,90335
+2025-26,Elementary Teacher,"Health and Physical Education, Elementary, PreK-6",19,81622
+2025-26,Elementary Teacher,"Kindergarten, age 4 (K4)",20,83820
+2025-26,Elementary Teacher,"Kindergarten, age 5 (K5)",36,80769
+2025-26,Elementary Teacher,"Music, Elementary, PreK-6",18,79972
+2025-26,Elementary Teacher,"Speech Correction, Elementary, PreK-6",25,83019
+2025-26,Guidance,Elementary School Counselor,15,84519
+2025-26,Guidance,Secondary School Counselor,20,87426
+2025-26,Health / Welfare,Dental Hygienist,1,68966
+2025-26,Health / Welfare,Home and School Visitor,10,77019
+2025-26,Health / Welfare,School Nurse,20,80917
+2025-26,Health / Welfare,School Psychologist,14,83630
+2025-26,Health / Welfare,School Social Worker,23,81335
+2025-26,LEA Administrator,Assistant Superintendent,2,200854
+2025-26,Operations,Business Manager,2,113226
+2025-26,Operations,Director of Athletics,1,83430
+2025-26,Operations,Director of Management Information Systems,1,146840
+2025-26,Operations,Director of Personnel,2,155783
+2025-26,Operations,Food Service Manager,3,70000
+2025-26,Other,"Literacy, Staff Coach",2,88182
+2025-26,Other,"Mathematics, Staff Coach",21,87243
+2025-26,Other,Other Not Listed Above (certificated personnel),22,83070
+2025-26,Other,Other Not Listed Above (non-certificated personnel),7,52736
+2025-26,Other,"Other, Staff Coach (Not Math, Literacy, Science, or Special Education)",6,90334
+2025-26,School Administrator,Assistant or Vice Elementary Principal,7,106274
+2025-26,School Administrator,Assistant or Vice Middle School Principal,8,110984
+2025-26,School Administrator,Assistant or Vice Secondary Principal,7,100211
+2025-26,School Administrator,Elementary Principal,12,124988
+2025-26,School Administrator,Middle School Principal,5,136780
+2025-26,School Administrator,Secondary Principal,3,97000
+2025-26,Secondary Special Ed. Teacher,"Special Ed, Middle Level English, 7-9",30,79366
+2025-26,Secondary Special Ed. Teacher,"Special Ed, Secondary English, 10-12",27,81622
+2025-26,Secondary Special Ed. Teacher,"Special Ed, Secondary Social Studies, 10-12",2,66561
+2025-26,Secondary Teacher,Accounting/Bookkeeping,1,67766
+2025-26,Secondary Teacher,"Alternate Education, Middle Level English, 7-9",9,78622
+2025-26,Secondary Teacher,"Alternate Education, Middle Level Math, 7-9",1,49862
+2025-26,Secondary Teacher,"Alternate Education, Middle Level Science, 7-9",1,47500
+2025-26,Secondary Teacher,"Alternate Education, Middle Level Social Studies, 7-9",2,53978
+2025-26,Secondary Teacher,"Alternate Education, Secondary English, 10-12",2,59000
+2025-26,Secondary Teacher,"Alternate Education, Secondary Math, 10-12",1,60000
+2025-26,Secondary Teacher,"Alternate Education, Secondary Science, 10-12",2,60000
+2025-26,Secondary Teacher,"Alternate Education, Secondary Social Studies, 10-12",1,60000
+2025-26,Secondary Teacher,"Art, Secondary (7-12)",25,81622
+2025-26,Secondary Teacher,Biology,3,74566
+2025-26,Secondary Teacher,Building Construction Trades,1,74966
+2025-26,Secondary Teacher,"Business Education, Secondary",2,88182
+2025-26,Secondary Teacher,Chemistry,5,77519
+2025-26,Secondary Teacher,"Computer Science, Secondary, 7-12",1,71122
+2025-26,Secondary Teacher,Cooperative Education,1,84519
+2025-26,Secondary Teacher,Cosmetology,2,79342
+2025-26,Secondary Teacher,"Developmental Reading, Secondary Classes, 7-12",11,90335
+2025-26,Secondary Teacher,Engineering Related Technology,1,81622
+2025-26,Secondary Teacher,"English as Second Language, Middle Level English, 7-9",19,87426
+2025-26,Secondary Teacher,"English as Second Language, Secondary English, 10-12",12,88084
+2025-26,Secondary Teacher,"English/Communication, 10-12",18,81622
+2025-26,Secondary Teacher,"French, 6-12",2,88881
+2025-26,Secondary Teacher,"General Science, Intermediate, 10-12",10,85269
+2025-26,Secondary Teacher,"German, 7-12",1,84519
+2025-26,Secondary Teacher,"Gifted Classes, Tutorial/Resource, Secondary, 7-12",6,90289
+2025-26,Secondary Teacher,"Government, 10-12",1,48410
+2025-26,Secondary Teacher,"Health and Physical Education, Secondary, 7-12",22,81622
+2025-26,Secondary Teacher,Law Enforcement,1,48410
+2025-26,Secondary Teacher,"Mathematics, 10-12",25,84519
+2025-26,Secondary Teacher,"Middle Level English, 7-9",32,74392
+2025-26,Secondary Teacher,"Middle Level Mathematics, 7-9",31,81622
+2025-26,Secondary Teacher,"Middle Level Science, 7-9",20,81622
+2025-26,Secondary Teacher,"Middle Level Social Studies, 7-9",22,76920
+2025-26,Secondary Teacher,"Music, Secondary, 7-12",10,83769
+2025-26,Secondary Teacher,"Physics, 10-12",1,83019
+2025-26,Secondary Teacher,"Social Studies, 10-12",21,84519
+2025-26,Secondary Teacher,"Spanish, 7-12",15,75266
+2025-26,Secondary Teacher,"Special Ed, Life Skills, Autistic and Multiple-Disability Support",15,81622
+2025-26,Secondary Teacher,"Speech Correction, Secondary, 7-12",6,82364
+2025-26,Secondary Teacher,Vocational Instruction,5,87426
+2025-26,Specialist,Instructional Technology Specialist,4,92493
+2025-26,Specialist,"Library Sciences, Elementary, PreK-6",5,81622
+2025-26,Supervisor / Coordinator,"Coordinator, Specially Funded Programs",1,111206
+2025-26,Supervisor / Coordinator,"Supervisor, Art, K-12",1,125769
+2025-26,Supervisor / Coordinator,"Supervisor, Curriculum and Instruction",1,151858
+2025-26,Supervisor / Coordinator,"Supervisor, English/Communication",3,119159
+2025-26,Supervisor / Coordinator,"Supervisor, Foreign Languages",1,120138
+2025-26,Supervisor / Coordinator,"Supervisor, Instructional Technology",1,101436
+2025-26,Supervisor / Coordinator,"Supervisor, Mathematics",2,96227
+2025-26,Supervisor / Coordinator,"Supervisor, School Health Services",1,109028
+2025-26,Supervisor / Coordinator,"Supervisor, School Social Services",6,98746
+2025-26,Supervisor / Coordinator,"Supervisor, Special Education",8,103784
+2025-26,Ungraded Special Ed. Teacher,"Special Ed, Resource PreK-12",26,83769
+2025-26,Ungraded Teacher,Instructional Support Teachers,19,82728

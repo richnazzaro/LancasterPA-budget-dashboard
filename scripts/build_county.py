@@ -79,6 +79,7 @@ from build_dataset import Interner, parse_amount, read_csv, write_json
 from build_debt import build_audited_debt
 from build_population import build_population
 from build_pensions import build_pensions
+import build_roles
 from changes import compare, change_notes
 import govconfig
 import income_rules
@@ -1066,6 +1067,9 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
     gaap = build_gaap_fund_balance(processed)
     if gaap:
         write_json(out / "fund_balance_gaap.json", gaap)
+    # Staff roles (scripts/build_roles.py; mapping/state_staff.yaml): its own file, read only by the roles page. A
+    # government with no role tables writes nothing here and its pages stay as they were.
+    build_roles.write(processed, GOV, out)
     return budget
 
 

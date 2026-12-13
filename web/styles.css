@@ -1644,6 +1644,44 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
   .mv-deck { max-width: none; }
 }
 
+/* Staff roles page (/<route>/staff-roles): ruled tables like the rest of the site, money colours from :root only. */
+.roles-asof, .roles-scope { max-width: 62ch; }
+.roles-asof { margin: 0 0 .6rem; font-size: .95rem; color: var(--muted); }
+.roles-asof p, .roles-scope p { margin: 0 0 .6rem; }
+.roles-fact { margin: 0 0 1rem; font-size: 1.05rem; }
+.roles-fact strong { color: var(--fg); }
+.roles-fallback { margin: .6rem 0; }
+.roles-cat th { padding: 1.1rem 0 .25rem; font: 600 .78rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); border-bottom: 1px solid var(--border); white-space: normal; }
+.roles-cat .roles-cat-n { margin-left: .8rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.roles-table td.num { white-space: nowrap; }
+.roles-fold { width: 0; min-width: 100%; }
+.roles-fold .wc-h3 { margin: .6rem 0 .3rem; }
+.roles-sub { width: 100%; max-width: 40rem; }
+.roles-sub th, .roles-sub td { padding: .3rem .6rem; }
+.roles-sub th[scope="row"] { white-space: normal; }
+.roles-sub th.roles-yr { white-space: nowrap; }
+.roles-now th, .roles-now td { font-weight: 600; }
+.roles-match { margin-left: .4rem; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.roles-link { margin: .8rem 0 0; }
+@media (max-width: 480px) { .roles-table td.num a.src, .roles-sub td.num a.src { white-space: normal; text-align: right; min-width: 0; } .roles-table td.num, .roles-table th.num, .roles-sub th.num { min-width: 0; white-space: normal; padding-left: 6px; padding-right: 6px; } .roles-sub th.num, .roles-sub td.num { white-space: normal; } .roles-cat .roles-cat-n { display: block; margin: .2rem 0 0; } .roles-sub th, .roles-sub td { padding: .3rem .3rem; } .roles-sub { font-size: .9rem; } }
+/* The Overview's Staff section where a government has no staffing schedule (the School District): a two-line chart and a
+   ledger in two groups. Professional staff and support staff come from different state files and are never one headcount,
+   so the group subtotals stand apart and the separator rule marks where the second file's rows begin. */
+.roles-ledger thead th { white-space: normal; }
+.roles-ledger tbody + tbody > tr:first-child > * { border-top: 2px solid var(--fg); }
+.roles-ledger tr.roles-subtot > * { font-weight: 600; }
+.roles-ledger .share-cell { white-space: nowrap; }
+.roles-ledger th .roles-toggle { min-height: 0; }
+/* A fold's values table is a data table, not a second ledger: an ancestor `.ledger tbody th` rule reaches every th in the
+   ledger's body, nested tables included, and sets the display serif that dwarfs their figures. Scoped here, not on the
+   roles page, so those folds keep the plain sub-table face. */
+.roles-ledger .roles-sub th { font-family: var(--font); font-size: 14px; line-height: 20px; }
+@media (max-width: 767px) {
+  .roles-ledger th, .roles-ledger td { padding-left: 8px; padding-right: 8px; }
+  .roles-ledger th[scope="row"], .roles-ledger thead th { white-space: normal; }
+  .roles-ledger td.num { white-space: nowrap; }
+  .roles-ledger tbody th { font-size: 16px; line-height: 23px; }
+}
 /* Capital plan (/<route>/capital): the ledger carries the funds by year, the project table carries the five-year total,
    and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
    measure. */

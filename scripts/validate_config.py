@@ -96,6 +96,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
     for g in sorted(govconfig.GOVERNMENTS_DIR.glob("*/")):
         out.append((g / "government.yaml", "government"))
         out += [(p, "book") for p in sorted((g / "books").glob("*.yaml"))]
+        if (g / "mapping" / "state_staff.yaml").exists():
+            out.append((g / "mapping" / "state_staff.yaml", "state_staff"))
         if (g / "content" / "calendar.yaml").exists():
             out.append((g / "content" / "calendar.yaml", "calendar"))
         if (g / "content" / "about.yaml").exists():

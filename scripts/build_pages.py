@@ -93,6 +93,9 @@ def government_pages(entry: dict) -> list[str]:
     # The capital plan page exists where the government's build wrote capital.json (manifest features.capital).
     if (entry.get("features") or {}).get("capital"):
         pages.append("capital")
+    # The staff roles page exists where the government's build wrote roles.json (manifest features.roles).
+    if (entry.get("features") or {}).get("roles"):
+        pages.append("staff-roles")
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:

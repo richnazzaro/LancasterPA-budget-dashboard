@@ -1,0 +1,76 @@
+school_year,category,role,people,full_time,part_time,salary_people,salary_total,salary_median,salary_min,salary_max
+2021-22,Chief School Administrator,Chief School Administrator,1,1,0,1,216640,216640,216640,216640
+2021-22,Classroom Teachers,Elementary Special Ed. Teacher,26,25,1,26,1803285,70106,54130,89343
+2021-22,Classroom Teachers,Elementary Teacher,391,389,2,391,27634342,73616,52705,89343
+2021-22,Classroom Teachers,Secondary Special Ed. Teacher,14,14,0,14,1044847,79143,54491,89343
+2021-22,Classroom Teachers,Secondary Teacher,278,277,1,278,20580029,77722,48371,89343
+2021-22,Classroom Teachers,Ungraded Special Ed. Teacher,108,107,1,108,7819737,73336,50264,89343
+2021-22,Classroom Teachers,Ungraded Teacher,2,2,0,2,174025,87012,84682,89343
+2021-22,Coordinate Services,Guidance,33,33,0,33,2579810,80619,59397,89343
+2021-22,Coordinate Services,Health / Welfare,31,30,1,31,2193544,68937,52705,92251
+2021-22,Coordinate Services,Operations,4,4,0,4,521540,128726,119400,144689
+2021-22,Coordinate Services,Specialist,46,45,1,46,3495279,77722,55573,92251
+2021-22,Other Supervisory Coordinator,LEA Administrator,1,1,0,1,165397,165397,165397,165397
+2021-22,Other Supervisory Coordinator,Supervisor / Coordinator,6,6,0,6,516461,87133,71705,99189
+2021-22,Others,Other,48,48,0,48,4287806,86721,63124,192889
+2021-22,School Administrator,School Administrator,38,38,0,38,3860976,102652,80560,141923
+2022-23,Chief School Administrator,Chief School Administrator,1,1,0,1,197518,197518,197518,197518
+2022-23,Classroom Teachers,Elementary Special Ed. Teacher,29,28,1,29,2045086,70619,53732,93650
+2022-23,Classroom Teachers,Elementary Teacher,388,386,2,388,28403552,75812,44292,93251
+2022-23,Classroom Teachers,Secondary Special Ed. Teacher,13,13,0,13,986059,81619,57066,90343
+2022-23,Classroom Teachers,Secondary Teacher,271,270,1,271,20639944,78722,29897,93475
+2022-23,Classroom Teachers,Ungraded Special Ed. Teacher,105,104,1,105,7852281,75019,53162,91487
+2022-23,Classroom Teachers,Ungraded Teacher,2,2,0,2,178486,89243,88143,90343
+2022-23,Coordinate Services,Guidance,33,33,0,33,2604577,81619,44430,90343
+2022-23,Coordinate Services,Health / Welfare,29,28,1,29,2107638,69812,39522,93607
+2022-23,Coordinate Services,Operations,4,4,0,4,534058,131815,122266,148162
+2022-23,Coordinate Services,Specialist,42,41,1,42,3335347,81581,61266,90343
+2022-23,Other Supervisory Coordinator,Supervisor / Coordinator,4,4,0,4,362775,87763,81619,105630
+2022-23,Others,Other,62,62,0,62,5079078,81619,57066,121687
+2022-23,School Administrator,School Administrator,34,34,0,34,3554425,105162,81200,153400
+2023-24,Chief School Administrator,Chief School Administrator,1,1,0,1,230000,230000,230000,230000
+2023-24,Classroom Teachers,Elementary Special Ed. Teacher,31,30,1,31,2276713,73019,50266,109276
+2023-24,Classroom Teachers,Elementary Teacher,392,390,2,392,29503793,77116,50266,94651
+2023-24,Classroom Teachers,Secondary Special Ed. Teacher,18,18,0,18,1312848,69842,52000,91743
+2023-24,Classroom Teachers,Secondary Teacher,295,294,1,295,22572965,80122,42963,101854
+2023-24,Classroom Teachers,Ungraded Special Ed. Teacher,102,101,1,102,7584900,76522,41200,91743
+2023-24,Classroom Teachers,Ungraded Teacher,2,2,0,2,183486,91743,91743,91743
+2023-24,Coordinate Services,Guidance,34,34,0,34,2722116,83019,48000,91743
+2023-24,Coordinate Services,Health / Welfare,45,44,1,45,3261291,71343,50000,95166
+2023-24,Coordinate Services,Operations,6,6,0,6,804128,138127,104131,150224
+2023-24,Coordinate Services,Specialist,40,39,1,40,3304885,83019,64919,91743
+2023-24,Other Supervisory Coordinator,LEA Administrator,1,1,0,1,215000,215000,215000,215000
+2023-24,Other Supervisory Coordinator,LEA Administrators,1,1,0,1,82576,82576,82576,82576
+2023-24,Other Supervisory Coordinator,Supervisor / Coordinator,8,8,0,8,756923,88312,81227,124446
+2023-24,Others,Other,83,83,0,83,7071888,80122,60066,159805
+2023-24,School Administrator,School Administrator,37,37,0,37,3963593,106240,73019,151298
+2024-25,Chief School Administrator,Chief School Administrator,1,1,0,1,236095,236095,236095,236095
+2024-25,Classroom Teachers,Elementary Special Ed. Teacher,58,58,0,58,4289643,71892,61542,93243
+2024-25,Classroom Teachers,Elementary Teacher,362,362,0,362,28149044,79119,62866,142532
+2024-25,Classroom Teachers,Secondary Special Ed. Teacher,59,59,0,59,4567133,78426,55000,93243
+2024-25,Classroom Teachers,Secondary Teacher,365,365,0,365,28743839,81622,43713,96151
+2024-25,Classroom Teachers,Ungraded Special Ed. Teacher,26,26,0,26,2053241,84519,41200,93243
+2024-25,Classroom Teachers,Ungraded Teacher,16,16,0,16,1302923,82032,65266,90442
+2024-25,Coordinate Services,Guidance,34,34,0,34,2787133,84519,48000,93243
+2024-25,Coordinate Services,Health / Welfare,68,68,0,68,5138535,76626,50000,96564
+2024-25,Coordinate Services,Operations,6,6,0,6,758121,129455,81316,155639
+2024-25,Coordinate Services,Specialist,9,9,0,9,758779,87426,71226,93243
+2024-25,Other Supervisory Coordinator,LEA Administrator,1,1,0,1,205000,205000,205000,205000
+2024-25,Other Supervisory Coordinator,Supervisor / Coordinator,27,27,0,27,2912198,105240,70100,185000
+2024-25,Others,Other,60,60,0,60,5151297,84519,41000,165631
+2024-25,School Administrator,School Administrator,38,38,0,38,4058928,108219,65266,139004
+2025-26,Chief School Administrator,Chief School Administrator,1,1,0,1,244593,244593,244593,244593
+2025-26,Classroom Teachers,Elementary Special Ed. Teacher,59,59,0,59,4511612,75122,64334,93243
+2025-26,Classroom Teachers,Elementary Teacher,356,356,0,356,28544118,81622,25788,156852
+2025-26,Classroom Teachers,Secondary Special Ed. Teacher,59,59,0,59,4686675,81426,32036,93243
+2025-26,Classroom Teachers,Secondary Teacher,367,367,0,367,29264546,81622,23198,147532
+2025-26,Classroom Teachers,Ungraded Special Ed. Teacher,26,26,0,26,2008063,83769,22137,93243
+2025-26,Classroom Teachers,Ungraded Teacher,19,19,0,19,1549714,82728,65836,94743
+2025-26,Coordinate Services,Guidance,35,35,0,35,2960911,84519,48000,96151
+2025-26,Coordinate Services,Health / Welfare,68,68,0,68,5438757,81380,50000,96564
+2025-26,Coordinate Services,Operations,9,9,0,9,1012673,112886,61500,168000
+2025-26,Coordinate Services,Specialist,9,9,0,9,780588,90335,78426,93243
+2025-26,Other Supervisory Coordinator,LEA Administrator,2,2,0,2,401707,200854,191377,210330
+2025-26,Other Supervisory Coordinator,Supervisor / Coordinator,25,25,0,25,2706369,107172,77444,151858
+2025-26,Others,Other,58,58,0,58,4927101,84519,41000,169236
+2025-26,School Administrator,School Administrator,42,42,0,42,4860517,118829,84519,148999

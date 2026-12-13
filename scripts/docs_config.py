@@ -30,6 +30,7 @@ FILES = [
     ("calendar.schema.json", "whoever writes the government's budget calendar from its own documents"),
     ("about.schema.json", "whoever writes the government's About page: the site's sources, checks and limits, in its own words"),
     ("tax_limit.schema.json", "whoever sets up a legal tax limit test"),
+    ("state_staff.schema.json", "whoever sets up the staff roles page from the state's staff report"),
 ]
 
 

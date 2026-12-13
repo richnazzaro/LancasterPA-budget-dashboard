@@ -362,6 +362,7 @@
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
     else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
+    else if (parts[0] === 'staff-roles' && GOV(ent)?.features?.roles) r = { name: 'staff-roles' }; // not in the header: the Overview's Staff section links to it
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
     else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
@@ -420,7 +421,7 @@
     return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
   const balanceHash = (o) => eh(`fund-balance?${query(o)}`);
-  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
+  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'staff-roles' ? (o) => eh(`staff-roles?${query(o)}`) : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
   /* A proposal the governing body has adopted before its adopted book is out (government.yaml `text.adoption`): the
@@ -510,6 +511,7 @@
       const e = has('reserve_curve') ? resCur() : null;
       return [e ? resLabel(e) : `${yl(S.y)}: ${balStamp()}`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
     }
+    if (route.name === 'staff-roles') return seriesLabel(key(S.y, S.m)); // the Staff roles page has Budget year only
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
     return parts.join(' · '); // the bar names the selections only: year, comparison and fund
@@ -518,7 +520,7 @@
     const summary = esc(controlsSummary(fields));
     // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
     // compares nothing, so it carries no label.
-    const label = isReserve() ? '' : 'Comparing';
+    const label = isReserve() || route.name === 'staff-roles' ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
       <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
@@ -3062,7 +3064,7 @@
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
       ${departmentsPanelHTML(k)}
-      ${homeStaffHTML()}${incomeSourcesHTML()}
+      ${homeStaffHTML() || rolesStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
       ${yearEndHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
@@ -3074,7 +3076,7 @@
       <section class="panel" id="sec-departments" tabindex="-1" aria-labelledby="dep-t"><h2 class="panel-title" id="dep-t">${SENT('departments_title')}</h2>
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
-      ${homeStaffHTML()}${incomeSourcesHTML()}
+      ${homeStaffHTML() || rolesStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}${perResidentHTML()}</div>`;
   }
 
@@ -3601,7 +3603,7 @@
       ${rows.length > 1 ? '<p class="hint li-hint">Select a department to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
       ${table}
       ${off.size ? `<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the ${CFG.org_as_of} organizational chart.</p>` : ''}
-      <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p></section>`;
+      <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p>${rolesLinkHTML()}</section>`;
   }
 
 
@@ -5380,8 +5382,9 @@
     bothPage = false;
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
+    if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>', after: () => { const t = q.get('s') && $(q.get('s')); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView(); } } };
@@ -5389,6 +5392,7 @@
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'capital') page = await capitalPage();
+    else if (route.name === 'staff-roles') page = await staffRolesPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -5405,7 +5409,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -6884,6 +6888,275 @@ ${L.columns.map((keys) => `        <div class="about-col">
     };
   }
 
+  /* ---------- Staff roles (/<route>/staff-roles) ----------
+     A role-transparency page: every professional role a government reports to the state, with its people, its pay as a
+     median and a range, and where the people work. It owns its file (roles.json, scripts/build_roles.py), fetched once per
+     government and kept, and has no names, no person IDs and no per-person rows. Every figure links to the state's file for
+     its year (roles.json `years[].url`), never to the budget books. The year is the site's Budget year; a year the state
+     has not published shows the nearest year it has, and says so. The Overview links here from its Staff section, or draws
+     a small one where the government has no staffing schedule. Text: content/*.md `roles_*` blocks. */
+  const ROLES = new Map();                     // data_path -> roles.json, or null when the build wrote none
+  async function loadRoles() {
+    const p = CFG.data_path;
+    if (!ROLES.has(p)) ROLES.set(p, await fetch(`${p}roles.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return ROLES.get(p);
+  }
+  const rolesText = (k, slots = {}) => SENT(k).replace(/^\s*<p>([\s\S]*?)<\/p>\s*$/, '$1').replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] != null ? slots[n] : ''));
+  // The state's file for the Budget year on screen, or the nearest year it has (the newest earlier one; the oldest when none is earlier).
+  function rolesPick(R) {
+    const ys = R.years.map((y) => y.year).sort((a, b) => a - b);
+    const use = ys.filter((y) => y <= S.y).pop() ?? ys[0];
+    return { use, asked: S.y, row: R.years.find((y) => y.year === use) };
+  }
+  // A figure as a link to a state file (the year's individual file by default; `href` for the state's summary report).
+  const rolesLink = (R, text, y, href = null) => {
+    const to = href || R.years.find((x) => x.year === y)?.url;
+    return to ? `<a class="src" href="${esc(to)}" target="_blank" rel="noopener" title="Open the state's file" aria-label="${esc(String(text))}: open the state's file for ${esc(yl(y))}">${text}</a>` : String(text);
+  };
+  const rolesRange = (d) => (d.salary_people ? (d.min === d.max ? money(d.min) : `${money(d.min)}–${money(d.max)}`) : '—');
+  const rolesHref = () => eh(`staff-roles?y=${S.y}&m=${S.m}`);
+  const rolesLinkHTML = () => (has('roles') ? `<p class="roles-link"><a href="${esc(rolesHref())}">${rolesText('roles_link')}</a></p>` : '');
+  // The Overview's small Staff section where the government has no staffing schedule of its own to hang the link on.
+  // Two collections, never one headcount: professional staff from the state's individual staff report and support staff
+  // from its Public School Support Personnel file (roles.json `years[].support`). They carry their own snapshot dates and
+  // counting rules, so the chart draws two lines and the ledger groups them under a subtotal each; the total of the two is
+  // this site's own sum and says calculated. A year the state has not published falls back to the newest year it has and
+  // says so (T.roles_not_yet); a year with no support block shows — for support and says why. Text: content/*.md `roles_*`.
+  let rolesPts = [];                           // [{ y, prof, sup }] for the Overview's chart, filled by rolesStaffHTML()
+  const rolesChg = (n, p) => (p == null ? '<span class="missing">—</span>' : `${n - p > 0 ? '+' : n - p < 0 ? '−' : ''}${fmtN(Math.abs(n - p))}`);
+  // A content label as the plain words a chart tooltip and an aria-label need (no markup).
+  const rolesPlain = (h) => String(h).replace(/<[^>]+>/g, '').trim();
+  /* Two lines on one axis: professional staff (green, solid) and support staff (PALETTE[0], dashed), people on the state's
+     fall snapshot dates, through the years roles.json covers. Same axis rules as trendChart(): a count axis, and the note
+     under the chart when it does not start at zero. Animation off under reduced motion. */
+  function rolesTrendChart(cv, pts, axisEl) {
+    const th = chartTheme();
+    const vals = pts.flatMap((p) => [p.prof, p.sup]).filter((v) => v != null && v > 0);
+    let yMin = 0;
+    if (vals.length) { const lo = Math.min(...vals) * 0.7, pow = 10 ** Math.floor(Math.log10(lo)); yMin = lo < 10 ? 0 : Math.floor(lo / pow) * pow; }
+    if (axisEl) axisEl.textContent = yMin > 0 ? `The vertical axis starts at ${fmtN(yMin)} people, not zero.` : '';
+    const line = (label, key, color, dash) => ({ label, data: pts.map((p) => p[key]), borderColor: color, backgroundColor: color, borderWidth: 2, borderDash: dash, tension: 0, spanGaps: true, pointRadius: 4, pointHoverRadius: 6, pointHitRadius: 12, pointBorderColor: color, pointBackgroundColor: color });
+    return new Chart(cv, { type: 'line', data: { labels: pts.map((p) => yl(p.y)), datasets: [
+      line(rolesPlain(rolesText('roles_staff_prof')), 'prof', SEL),
+      line(rolesPlain(rolesText('roles_staff_sup')), 'sup', PALETTE[0], [6, 4]),
+    ] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => `${c.dataset.label}: ${c.raw == null ? '—' : `${fmtN(c.raw)} people`}` } } },
+        scales: { x: { offset: true, grid: { color: th.grid }, ticks: { color: INK } },
+          y: { beginAtZero: yMin === 0, min: yMin || undefined, grid: { color: th.grid }, ticks: { color: th.tick, precision: 0, callback: (n) => fmtN(n) },
+            title: { display: true, text: 'People', color: MUTED, font: { size: 12, weight: 600 } } } } } });
+  }
+  /* The Overview's staff ledger: Role/group | People | Change from the year before | Share of its group, in two groups
+     (professional, support) with a subtotal each. Built here rather than by staffLedger(): that one's comparison and share
+     columns encode the City's budgeted positions, so a second data source would silently invent a comparison. There is no
+     combined total row: the professional and support files are separate state collections with their own counting rules, and
+     this site does not add them into one headcount. Each row's share divides by its own group's subtotal (`r.den`). */
+  function rolesStaffLedger(o) {
+    const share = (n, den) => {
+      if (n == null || !(den > 0)) return '';
+      const p = (Math.max(0, n) / den) * 100;
+      return `<span class="share-bar" aria-hidden="true"><i style="width:${p.toFixed(1)}%"></i></span><span class="share-n">${p > 0 && p < 0.1 ? '<0.1' : p.toFixed(1)}%</span>`;
+    };
+    const rowHTML = (cls, name, n, cell, change, den) => `<tr${cls}><th scope="row">${name}</th><td class="num">${cell}</td><td class="num">${change}</td><td class="num hide-sm share-cell">${share(n, den)}</td></tr>`;
+    const body = o.groups.map((g) => `<tbody>
+      ${g.rows.map((r) => `${rowHTML(' class="roles-grow"', `<button type="button" class="li-toggle roles-toggle" aria-expanded="false" aria-controls="${r.id}">${esc(r.label)}</button>`, r.n, r.cell, r.change, g.sub.n)}
+        <tr class="li-hist roles-hist" id="${r.id}" hidden><td colspan="4">${r.hist}</td></tr>`).join('')}
+      ${rowHTML(' class="roles-subtot"', `${esc(g.sub.label)} ${CALC_TAG}`, g.sub.n, g.sub.cell, g.sub.change, null)}
+    </tbody>`).join('');
+    return `<div class="table-scroll"><table class="table ledger roles-ledger" aria-label="${esc(o.aria)}">
+      <thead><tr><th scope="col">Role/group</th><th scope="col" class="num">People</th><th scope="col" class="num">Change from year before</th><th scope="col" class="num hide-sm">${esc(o.shareHead)}</th></tr></thead>
+      ${body}</table></div>`;
+  }
+  function rolesStaffHTML() {
+    if (!has('roles') || has('staffing')) return '';
+    const R = ROLES.get(CFG.data_path);
+    rolesPts = [];
+    let sentence = '', fallback = '', body = '';
+    if (R && R.years.length) {
+      const yrs = R.years.slice().sort((a, b) => a.year - b.year);
+      const { use, asked, row } = rolesPick(R);
+      const U = String(use), prev = yrs.filter((y) => y.year < use).pop() || null, sup = row.support || null;
+      sentence = rolesText('roles_staff', { year: yl(row.year), date: longDate(row.snapshot), people: rolesLink(R, fmtN(row.people), row.year) });
+      fallback = asked === use ? '' : `<p class="hint roles-fallback" role="status">${rolesText(asked > use ? 'roles_not_yet' : 'roles_too_early', { asked: yl(asked), shown: yl(use) })}</p>`;
+      // The chart: every year roles.json covers, each series where its own file has a figure (support is null before its file starts).
+      rolesPts = yrs.map((y) => ({ y: y.year, prof: y.people, sup: y.support ? y.support.people : null }));
+      const miss = '<span class="missing" title="Not in that year\'s file">—</span>';
+      const chart = `<h3 class="wc-h3">${rolesText('roles_staff_time')}</h3>
+        <div class="panel-note">${rolesText('roles_staff_time_note')}</div>
+        <ul class="trend-legend" aria-hidden="true"><li><i class="ln" style="border-top-color:${SEL}"></i>${rolesText('roles_staff_prof')}</li><li><i class="ln dashed" style="border-top-color:${PALETTE[0]}"></i>${rolesText('roles_staff_sup')}</li></ul>
+        <div class="chart-box short"><canvas id="roles-staff-chart" role="img" aria-label="${esc(`${rolesPlain(rolesText('roles_staff_time'))}, ${yl(yrs[0].year)} to ${yl(yrs[yrs.length - 1].year)}. Solid line: ${rolesPlain(rolesText('roles_staff_prof'))}. Dashed line: ${rolesPlain(rolesText('roles_staff_sup'))}. The table below has the values.`)}"></canvas></div>
+        <p class="trend-axis" id="roles-staff-axis"></p>
+        <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table" aria-label="${esc(`${rolesPlain(rolesText('roles_staff_time'))}, values`)}">
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">${rolesText('roles_staff_prof')}</th><th scope="col" class="num">${rolesText('roles_staff_sup')}</th></tr></thead>
+          <tbody>${yrs.map((y) => `<tr${y.year === use ? ' class="roles-now"' : ''}><th scope="row">${yl(y.year)}</th><td class="num">${rolesLink(R, fmtN(y.people), y.year)}</td><td class="num">${y.support ? rolesLink(R, fmtN(y.support.people), y.year, y.support.url) : miss}</td></tr>`).join('')}</tbody></table></div></details>`;
+      // Professional: the state's categories, each the sum of the roles it lists for the year, most people first (never by pay).
+      const allCats = [...new Set(R.roles.map((r) => r.category))];
+      const catN = (c, y) => R.roles.filter((r) => r.category === c).reduce((t, r) => t + (r.by_year[String(y)]?.people || 0), 0);
+      const catHas = (c, y) => R.roles.some((r) => r.category === c && r.by_year[String(y)]);
+      const cats = allCats.filter((c) => catHas(c, use)).sort((a, b) => catN(b, use) - catN(a, use) || a.localeCompare(b));
+      const profRows = cats.map((c, i) => {
+        const n = catN(c, use), id = `roles-g-${i}`, vals = yrs.map((y) => (catHas(c, y.year) ? catN(c, y.year) : null));
+        const inRoles = R.roles.filter((r) => r.category === c && r.by_year[U]).sort((a, b) => b.by_year[U].people - a.by_year[U].people || a.role.localeCompare(b.role));
+        const hist = `<div class="roles-fold"><h3 class="wc-h3">${esc(c)}, year by year</h3>
+          <div class="table-scroll"><table class="table roles-sub" aria-label="${esc(`${c}, people by year`)}"><thead><tr><th scope="col">Year</th><th scope="col" class="num">People</th><th scope="col" class="num">Change</th></tr></thead><tbody>
+            ${vals.map((v, j) => { const pv = j ? vals[j - 1] : null;
+              return `<tr${yrs[j].year === use ? ' class="roles-now"' : ''}><th scope="row" class="roles-yr">${yl(yrs[j].year)}</th><td class="num">${v == null ? '<span class="missing">—</span>' : rolesLink(R, fmtN(v), yrs[j].year)}</td><td class="num">${v == null ? '' : rolesChg(v, pv)}</td></tr>`; }).join('')}
+          </tbody></table></div>
+          <h3 class="wc-h3">Roles in ${yl(use)}</h3>
+          <div class="table-scroll"><table class="table roles-sub" aria-label="${esc(`${c}, roles in ${yl(use)}`)}"><thead><tr><th scope="col">Role</th><th scope="col" class="num">People</th></tr></thead><tbody>
+            ${inRoles.map((r) => `<tr><th scope="row">${esc(r.role)}</th><td class="num">${rolesLink(R, fmtN(r.by_year[U].people), use)}</td></tr>`).join('')}
+          </tbody></table></div></div>`;
+        return { id, label: c, n, cell: rolesLink(R, fmtN(n), use), change: rolesChg(n, prev && catHas(c, prev.year) ? catN(c, prev.year) : null), hist };
+      });
+      // Support: the file's own groups. Its categories keep their names across the years, so each row folds out its five counts;
+      // a year the support file does not cover reads —, and the rows still stand so the reader sees what is missing.
+      const named = sup || yrs.filter((y) => y.support).pop()?.support || null;
+      const supN = (name, y) => { const c = R.years.find((x) => x.year === y)?.support?.categories.find((x) => x.category === name); return c ? c.people : null; };
+      const supRows = (named ? named.categories.slice() : []).sort((a, b) => (b.people || 0) - (a.people || 0) || a.category.localeCompare(b.category)).map((c, i) => {
+        const id = `roles-su-${i}`, n = sup ? supN(c.category, use) : null, vals = yrs.map((y) => supN(c.category, y.year));
+        const hist = `<div class="roles-fold"><h3 class="wc-h3">${esc(c.category)}, year by year</h3><div class="table-scroll"><table class="table roles-sub" aria-label="${esc(`${c.category}, people by year`)}"><thead><tr><th scope="col">Year</th><th scope="col" class="num">People</th><th scope="col" class="num">Change</th></tr></thead><tbody>
+          ${vals.map((v, j) => { const pv = j ? vals[j - 1] : null;
+            return `<tr${yrs[j].year === use ? ' class="roles-now"' : ''}><th scope="row" class="roles-yr">${yl(yrs[j].year)}</th><td class="num">${v == null ? '<span class="missing">—</span>' : rolesLink(R, fmtN(v), yrs[j].year, R.years.find((x) => x.year === yrs[j].year)?.support?.url)}</td><td class="num">${v == null ? '' : rolesChg(v, pv)}</td></tr>`; }).join('')}
+        </tbody></table></div></div>`;
+        return { id, label: c.category, n, cell: n == null ? '<span class="missing">—</span>' : rolesLink(R, fmtN(n), use, sup.url),
+          change: n == null ? '<span class="missing">—</span>' : rolesChg(n, prev && prev.support ? supN(c.category, prev.year) : null), hist };
+      });
+      const profN = allCats.reduce((t, c) => t + (catHas(c, use) ? catN(c, use) : 0), 0);
+      const prevN = prev ? allCats.reduce((t, c) => t + (catHas(c, prev.year) ? catN(c, prev.year) : 0), 0) : null;
+      const supNall = sup ? sup.people : null;
+      const ledger = rolesStaffLedger({
+        aria: `${rolesPlain(rolesText('roles_staff_ledger'))}, ${yl(use)}`, shareHead: rolesPlain(rolesText('roles_staff_share')),
+        groups: [
+          { rows: profRows, sub: { label: rolesPlain(rolesText('roles_staff_prof_sub')), n: profN, cell: calcLink(fmtN(profN)), change: rolesChg(profN, prevN) } },
+          { rows: supRows, sub: { label: rolesPlain(rolesText('roles_staff_sup_sub')), n: supNall, cell: supNall == null ? '<span class="missing">—</span>' : calcLink(fmtN(supNall)), change: supNall == null ? '<span class="missing">—</span>' : rolesChg(supNall, prev && prev.support ? prev.support.people : null) } },
+        ],
+      });
+      body = `${chart}
+        <h3 class="wc-h3">${rolesText('roles_staff_ledger')}</h3>
+        <div class="panel-note">${rolesText('roles_staff_notes')}</div>
+        ${sup ? '' : `<p class="hint roles-fallback" role="status">${rolesText('roles_staff_support_absent', { year: yl(use) })}</p>`}
+        <p class="hint li-hint">${rolesText('roles_staff_hint')}</p>
+        ${ledger}`;
+    }
+    return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
+      ${sentence ? `<p class="panel-note">${sentence}</p>` : ''}${fallback}${body}${rolesLinkHTML()}</section>`;
+  }
+  // After the Overview is drawn: the section's two-line chart (the site's shared Chart, so a theme flip re-renders it) and
+  // the group toggles, one history open in the section at a time, the same contract as the roles table on the page itself.
+  function mountRolesStaff() {
+    const sec = $('sec-staff');
+    if (!sec || !rolesPts.length) return;
+    const cv = $('roles-staff-chart');
+    if (cv && window.Chart) charts.push(rolesTrendChart(cv, rolesPts, $('roles-staff-axis')));
+    sec.querySelectorAll('.roles-toggle').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      sec.querySelectorAll('.roles-toggle[aria-expanded="true"]').forEach((x) => { x.setAttribute('aria-expanded', 'false'); const r = $(x.getAttribute('aria-controls')); if (r) r.hidden = true; });
+      b.setAttribute('aria-expanded', String(!open));
+      const row = $(b.getAttribute('aria-controls')); if (row) row.hidden = open;
+    }));
+  }
+  async function staffRolesPage() {
+    document.title = pageTitle('Staff roles');
+    const R = await loadRoles();
+    const head = '<header class="page-head"><h1 id="page-h" tabindex="-1">Staff roles</h1></header>';
+    if (!R || !R.years.length) return { html: `${head}<div class="lede-sm">${SENT('roles_missing')}</div>` };
+    const { use, asked, row } = rolesPick(R), Y = String(use);
+    const L = (text, y = use) => rolesLink(R, text, y);
+    const yrs = R.years.slice().sort((a, b) => a.year - b.year);
+    const k = key(S.y, S.m);
+    const controls = controlsWrap(selField('f-y', 'ym', 'Budget year', figureOptions(figureKeys(), k)));
+    const slots = { asked: yl(asked), shown: yl(use) };
+    const fallback = asked === use ? '' : `<p class="hint roles-fallback" role="status">${rolesText(asked > use ? 'roles_not_yet' : 'roles_too_early', slots)}</p>`;
+    const asOf = rolesText('roles_asof', { date: longDate(row.snapshot), publisher: esc(R.source.publisher), file: L(yl(use)) });
+    const unpaid = row.salary_people < row.people ? ` ${rolesText('roles_unpaid', { paid: fmtN(row.salary_people), people: fmtN(row.people) })}` : '';
+    const fact = `<p class="roles-fact"><strong>${L(fmtN(row.people))}</strong> people · <strong>${L(money(row.salary_total))}</strong> ${CALC_TAG} total annual salary${row.median != null ? ` · median pay <strong>${L(money(row.median))}</strong>` : ''}</p>`;
+
+    // Roles, grouped by the state's categories; most people first (never by pay).
+    const now = R.roles.filter((r) => r.by_year[Y]);
+    const cats = [...new Set(now.map((r) => r.category))].map((c) => {
+      const rs = now.filter((r) => r.category === c).sort((a, b) => b.by_year[Y].people - a.by_year[Y].people || a.role.localeCompare(b.role));
+      return { c, rs, n: rs.reduce((t, r) => t + r.by_year[Y].people, 0) };
+    }).sort((a, b) => b.n - a.n || a.c.localeCompare(b.c));
+    const pay = (d, y) => (d.salary_people ? L(money(d.median), y) : '<span class="missing">—</span>');
+    const rng = (d, y) => (d.salary_people ? L(rolesRange(d), y) : '<span class="missing">—</span>');
+    const noYear = '<td class="num"><span class="missing" title="Not in this year\'s file">—</span></td>';
+    let i = 0;
+    const roleRows = cats.map(({ c, rs, n }) => `<tr class="roles-cat"><th colspan="5" scope="colgroup">${esc(c)}<span class="roles-cat-n">${L(fmtN(n))} ${n === 1 ? 'person' : 'people'} ${CALC_TAG}</span></th></tr>`
+      + rs.map((r) => {
+        const d = r.by_year[Y], id = `roles-r-${i++}`;
+        const hist = yrs.map((y) => { const x = r.by_year[String(y.year)]; return `<tr${y.year === use ? ' class="roles-now"' : ''}><th scope="row" class="roles-yr">${yl(y.year)}</th>${x ? `<td class="num">${L(fmtN(x.people), y.year)}</td><td class="num">${pay(x, y.year)}</td><td class="num">${rng(x, y.year)}</td>` : noYear.repeat(3)}</tr>`; }).join('');
+        const asg = (R.assignments[r.role] || []).filter((a) => a.by_year[Y]).sort((a, b) => b.by_year[Y].people - a.by_year[Y].people || a.assignment.localeCompare(b.assignment));
+        const asgTable = asg.length ? `<h3 class="wc-h3">Assignments, ${yl(use)}</h3><div class="table-scroll"><table class="table roles-sub" aria-label="${esc(r.role)}, assignments in ${esc(yl(use))}"><thead><tr><th scope="col">Assignment</th><th scope="col" class="num">People</th><th scope="col" class="num">Median pay</th></tr></thead><tbody>${asg.map((a) => `<tr><th scope="row">${esc(a.assignment)}</th><td class="num">${L(fmtN(a.by_year[Y].people))}</td><td class="num">${a.by_year[Y].median != null ? L(money(a.by_year[Y].median)) : '<span class="missing">—</span>'}</td></tr>`).join('')}</tbody></table></div>` : '';
+        return `<tr class="roles-row"><th scope="row"><button type="button" class="li-toggle roles-toggle" aria-expanded="false" aria-controls="${id}">${esc(r.role)}</button></th>
+          <td class="num">${L(fmtN(d.people))}</td><td class="num hide-sm">${d.full_time} / ${d.part_time}</td><td class="num">${pay(d, use)}</td><td class="num">${rng(d, use)}</td></tr>
+          <tr class="li-hist roles-hist" id="${id}" hidden><td colspan="5"><div class="roles-fold"><h3 class="wc-h3">${esc(r.role)}, year by year</h3>
+            <p class="cap-facts">${yl(use)}: ${fmtN(d.full_time)} full-time and ${fmtN(d.part_time)} part-time.</p>
+            <div class="table-scroll"><table class="table roles-sub" aria-label="${esc(r.role)}, people and pay by year"><thead><tr><th scope="col">Year</th><th scope="col" class="num">People</th><th scope="col" class="num">Median pay</th><th scope="col" class="num">Pay range</th></tr></thead><tbody>${hist}</tbody></table></div>${asgTable}</div></td></tr>`;
+      }).join('')).join('');
+
+    // Schools, alphabetical; a name opens the roles of the people placed there.
+    const schools = R.schools.filter((s) => s.by_year[Y]).sort((a, b) => a.school.localeCompare(b.school));
+    const schoolRows = schools.map((s, j) => {
+      const d = s.by_year[Y], id = `roles-s-${j}`;
+      const rl = Object.entries(d.roles).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      return `<tr class="roles-row"><th scope="row"><button type="button" class="li-toggle roles-toggle" aria-expanded="false" aria-controls="${id}">${esc(s.school)}</button></th>
+        <td class="num">${L(fmtN(d.people))}</td><td class="num">${L(money(d.salary_total))}</td></tr>
+        <tr class="li-hist roles-hist" id="${id}" hidden><td colspan="3"><div class="roles-fold"><h3 class="wc-h3">${esc(s.school)}, ${yl(use)}</h3>
+          <div class="table-scroll"><table class="table roles-sub" aria-label="${esc(s.school)}, people by role in ${esc(yl(use))}"><thead><tr><th scope="col">Role</th><th scope="col" class="num">People</th></tr></thead><tbody>${rl.map(([n, c]) => `<tr><th scope="row">${esc(n)}</th><td class="num">${L(fmtN(c))}</td></tr>`).join('')}</tbody></table></div></div></td></tr>`;
+    }).join('');
+
+    // Over time: the state's file for each year, against the state's own summary headcount.
+    const timeRows = yrs.map((y) => {
+      const diff = y.summary_people == null ? null : y.people - y.summary_people;
+      const note = diff == null ? '' : ` <span class="roles-match">${diff === 0 ? rolesText('roles_match') : rolesText('roles_differs', { n: fmtN(Math.abs(diff)) })}</span>`;
+      return `<tr${y.year === use ? ' class="roles-now"' : ''}><th scope="row">${yl(y.year)}</th><td class="num">${L(fmtN(y.people), y.year)}</td><td class="num">${L(money(y.salary_total), y.year)}</td>
+        <td class="num">${y.summary_people == null ? '<span class="missing">—</span>' : `${rolesLink(R, fmtN(y.summary_people), y.year, y.summary_url)}${note}`}</td></tr>`;
+    }).join('');
+
+    const html = `${head}
+      <div class="lede-sm">${SENT('roles_lede')}</div>
+      ${controls}
+      ${fallback}
+      <div class="roles-asof">${asOf}</div>
+      ${fact}
+      <div class="panel-note roles-scope">${SENT('roles_scope')}${unpaid ? `<p>${unpaid.trim()}</p>` : ''}${SENT('roles_pay')}<p>${rolesText('roles_sum_note')}</p></div>
+      <section class="panel" id="sec-roles" tabindex="-1" aria-labelledby="roles-t">
+        <h2 class="panel-title" id="roles-t">Roles</h2>
+        <div class="panel-note">${SENT('roles_roles_note')}</div>
+        <p class="hint li-hint">${rolesText('roles_roles_hint')}</p>
+        <div class="table-scroll"><table class="table ledger roles-table" aria-label="Roles, ${esc(yl(use))}">
+          <thead><tr><th scope="col">Role</th><th scope="col" class="num">People</th><th scope="col" class="num hide-sm">Full-time / part-time</th><th scope="col" class="num">Median pay</th><th scope="col" class="num">Pay range</th></tr></thead>
+          <tbody>${roleRows}</tbody></table></div>
+      </section>
+      <section class="panel" id="sec-roles-schools" tabindex="-1" aria-labelledby="roles-s-t">
+        <h2 class="panel-title" id="roles-s-t">Schools</h2>
+        <div class="panel-note">${SENT('roles_schools_note')}</div>
+        <p class="hint li-hint">${rolesText('roles_schools_hint')}</p>
+        <div class="table-scroll"><table class="table ledger roles-table roles-schools" aria-label="Schools, ${esc(yl(use))}">
+          <thead><tr><th scope="col">School</th><th scope="col" class="num">People</th><th scope="col" class="num">Total salary ${CALC_TAG}</th></tr></thead>
+          <tbody>${schoolRows}</tbody></table></div>
+      </section>
+      <section class="panel" id="sec-roles-years" tabindex="-1" aria-labelledby="roles-y-t">
+        <h2 class="panel-title" id="roles-y-t">Over time</h2>
+        <div class="panel-note">${SENT('roles_years_note')}</div>
+        <div class="table-scroll"><table class="table ledger roles-table roles-years" aria-label="People and salary by year">
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">People</th><th scope="col" class="num">Total salary ${CALC_TAG}</th><th scope="col" class="num">State's summary count</th></tr></thead>
+          <tbody>${timeRows}</tbody></table></div>
+      </section>`;
+    return {
+      html,
+      after: () => {
+        $('view').querySelectorAll('.roles-toggle').forEach((b) => b.addEventListener('click', () => {
+          const row = $(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') === 'true';
+          const table = b.closest('table');
+          table.querySelectorAll('.roles-toggle[aria-expanded="true"]').forEach((x) => { x.setAttribute('aria-expanded', 'false'); $(x.getAttribute('aria-controls')).hidden = true; }); // one open row per table
+          b.setAttribute('aria-expanded', String(!open));
+          row.hidden = open;
+        }));
+      },
+    };
+  }
+
   function calendarPage(route = { name: 'calendar' }) {
     const B = calB();
     const H = B && route.name === 'home-rule' ? B.home_rule : null;
@@ -7050,7 +7323,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's
@@ -7059,7 +7332,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // A page the other government does not have lands on its Overview, not on "Page not found" (the same tests the
       // routes and the header nav use: its features, its calendar block, its tax rates).
       const g = GOV(id), feats = g.features || {};
-      const lacks = (tail === 'capital' && !feats.capital) || (tail === 'home-rule' && !g.calendar?.home_rule) || (tail === 'budget-calendar' && !feats.budget_calendar)
+      const lacks = (tail === 'capital' && !feats.capital) || (tail === 'staff-roles' && !feats.roles) || (tail === 'home-rule' && !g.calendar?.home_rule) || (tail === 'budget-calendar' && !feats.budget_calendar)
         || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length));
       a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : lacks ? '' : tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

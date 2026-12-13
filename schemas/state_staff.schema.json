@@ -1,0 +1,200 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "state_staff.schema.json",
+ "title": "governments/<id>/mapping/state_staff.yaml",
+ "description": "The state's staff report for one government: the district's AUN, the report it is, and one row per school year read. scripts/extract_pde_staff.py reads the publisher's workbooks named here into data/processed/<id>/roles/ as aggregate counts (roles, schools, assignments, and the support personnel counts; never a name, person id or any other personal detail), and scripts/build_roles.py writes the roles page's JSON from those CSVs. scripts/check_roles.py requires each year's counted people to equal the publisher's own summary total (`summary_people`), and a year's support counts to equal the Total the publisher's support workbook prints. Keys starting with an underscore are comments.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "aun",
+  "source",
+  "years"
+ ],
+ "patternProperties": {
+  "^_": {
+   "description": "A comment for people reading the file; ignored by the scripts."
+  }
+ },
+ "properties": {
+  "aun": {
+   "type": "string",
+   "x-type": "text",
+   "description": "The district's AUN, the state's own nine-digit district number, as text (it keeps a leading zero). The reader keeps the report's rows whose AUN column is this.",
+   "pattern": "^[0-9]{9}$",
+   "examples": [
+    "113364002"
+   ]
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "publisher",
+    "hub"
+   ],
+   "description": "The report the workbooks are: what the publisher calls it, who publishes it and the address of the publisher's own page for it. The roles page shows these as its source.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "x-type": "text",
+     "description": "The report's name as its publisher prints it.",
+     "minLength": 1,
+     "examples": [
+      "Professional Personnel Individual Staff Report"
+     ]
+    },
+    "publisher": {
+     "type": "string",
+     "x-type": "text",
+     "description": "The body that publishes the report.",
+     "minLength": 1,
+     "examples": [
+      "Pennsylvania Department of Education"
+     ]
+    },
+    "hub": {
+     "type": "string",
+     "x-type": "text",
+     "description": "The address of the publisher's own page listing the report's files (where a reader can get them).",
+     "pattern": "^https?://",
+     "examples": [
+      "https://www.pa.gov/agencies/education/data-and-reporting/school-staff/professional-and-support-personnel"
+     ]
+    }
+   }
+  },
+  "years": {
+   "type": "array",
+   "description": "One row per school year read, oldest first. A year is listed only once its workbook and the publisher's summary total for it have been read: every year here is a year the page shows.",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "school_year",
+     "snapshot",
+     "file_created",
+     "url",
+     "summary_url",
+     "summary_people"
+    ],
+    "properties": {
+     "school_year": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The school year the workbook reports on, as the publisher labels it (YYYY-YY). It also names the workbook file: `<school_year>.xlsx` in the reader's --src folder.",
+      "pattern": "^[0-9]{4}-[0-9]{2}$",
+      "examples": [
+       "2025-26"
+      ]
+     },
+     "snapshot": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the report counts staff as of (YYYY-MM-DD), as the report's own snapshot field gives it.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "examples": [
+       "2025-10-01"
+      ]
+     },
+     "file_created": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the publisher's workbook was made (YYYY-MM-DD). It says how current a year's file is: a year's file is replaced when the publisher reissues it.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "examples": [
+       "2026-04-15"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The publisher's address for that year's individual staff workbook (the file the reader reads).",
+      "pattern": "^https?://",
+      "examples": [
+       "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/individual/2025-26%20professional%20personnel%20individual%20staff.xlsx"
+      ]
+     },
+     "summary_url": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The publisher's address for that year's summary report: the totals `summary_people` is read from.",
+      "pattern": "^https?://",
+      "examples": [
+       "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/prof-staff-summary/2025-26%20professional%20staff%20summary%20report.xlsx"
+      ]
+     },
+     "summary_people": {
+      "type": "integer",
+      "x-type": "whole number",
+      "description": "The number of people the publisher's summary report prints for the district that year. scripts/check_roles.py requires the people counted from the workbook to equal it, so a year whose two counts disagree cannot be shown.",
+      "minimum": 1,
+      "examples": [
+       1135
+      ]
+     },
+     "support": {
+      "type": "object",
+      "description": "The publisher's support personnel workbook for that year, and the Total it prints for the district. The reader keeps that file's five printed categories for the district's AUN in data/processed/<id>/roles/support_staff.csv, and scripts/build_roles.py turns them into the year's support block (counts only: the report names no one). Optional: a year whose support workbook has not been read carries no support block, and its support counts are simply not shown.",
+      "additionalProperties": false,
+      "required": [
+       "url",
+       "file_created",
+       "full_time",
+       "part_time",
+       "people"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "x-type": "text",
+        "description": "The publisher's address for that year's support personnel workbook (the file the reader reads; it looks for it in its --src folder or a support folder beside it).",
+        "pattern": "^https?://",
+        "examples": [
+         "https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/data-and-reporting/professional-and-support-personnel/support-staff/2025-26%20public%20school%20support%20personnel.xlsx"
+        ]
+       },
+       "file_created": {
+        "type": "string",
+        "x-type": "text",
+        "description": "The date the publisher's support workbook was made (YYYY-MM-DD), as that file says.",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+        "examples": [
+         "2026-05-12"
+        ]
+       },
+       "full_time": {
+        "type": "integer",
+        "x-type": "whole number",
+        "description": "The full-time support people the workbook's own Total prints for the district that year. scripts/check_roles.py requires the categories read from the file to add up to it.",
+        "minimum": 0,
+        "examples": [
+         579
+        ]
+       },
+       "part_time": {
+        "type": "integer",
+        "x-type": "whole number",
+        "description": "The part-time support people the workbook's own Total prints for the district that year; the categories read from the file must add up to it.",
+        "minimum": 0,
+        "examples": [
+         16
+        ]
+       },
+       "people": {
+        "type": "integer",
+        "x-type": "whole number",
+        "description": "The support people the workbook's own Total prints for the district that year: its full-time and part-time counts added together.",
+        "minimum": 0,
+        "examples": [
+         595
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

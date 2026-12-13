@@ -15,6 +15,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
 - [`About page`](#about-page)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
+- [`governments/<id>/mapping/state_staff.yaml`](#governmentsidmappingstate_staffyaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
@@ -177,6 +178,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.unit_descriptions` | one of: `auto`, `on`, `off` | yes | Descriptions of departments and units from the government's own documents. auto, on or off. | `auto` |
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
+| `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -455,6 +457,33 @@ Schema: `schemas/tax_limit.schema.json`. Edited by: whoever sets up a legal tax 
 | `transition` | group of fields | no | A transition rule that may waive the limit for some years. The site quotes it and does not decide whether it applies. |  |
 | `transition.section` | text | yes | The section with the transition rule. | `13.14` |
 | `transition.budget_years` | list of whole number | yes | The budget years the transition note is shown for. | `[2025, 2026, 2027]` |
+
+## `governments/<id>/mapping/state_staff.yaml`
+
+The state's staff report for one government: the district's AUN, the report it is, and one row per school year read. scripts/extract_pde_staff.py reads the publisher's workbooks named here into data/processed/&lt;id&gt;/roles/ as aggregate counts (roles, schools, assignments, and the support personnel counts; never a name, person id or any other personal detail), and scripts/build_roles.py writes the roles page's JSON from those CSVs. scripts/check_roles.py requires each year's counted people to equal the publisher's own summary total (`summary_people`), and a year's support counts to equal the Total the publisher's support workbook prints. Keys starting with an underscore are comments.
+
+Schema: `schemas/state_staff.schema.json`. Edited by: whoever sets up the staff roles page from the state's staff report.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `aun` | text | yes | The district's AUN, the state's own nine-digit district number, as text (it keeps a leading zero). The reader keeps the report's rows whose AUN column is this. | `113364002` |
+| `source` | group of fields | yes | The report the workbooks are: what the publisher calls it, who publishes it and the address of the publisher's own page for it. The roles page shows these as its source. |  |
+| `source.name` | text | yes | The report's name as its publisher prints it. | `Professional Personnel Individual Staff Report` |
+| `source.publisher` | text | yes | The body that publishes the report. | `Pennsylvania Department of Education` |
+| `source.hub` | text | yes | The address of the publisher's own page listing the report's files (where a reader can get them). | `https://www.pa.gov/agencies/education/data-and-reporting/school-sta...` |
+| `years` | list | yes | One row per school year read, oldest first. A year is listed only once its workbook and the publisher's summary total for it have been read: every year here is a year the page shows. |  |
+| `years[].school_year` | text | yes | The school year the workbook reports on, as the publisher labels it (YYYY-YY). It also names the workbook file: `&lt;school_year&gt;.xlsx` in the reader's --src folder. | `2025-26` |
+| `years[].snapshot` | text | yes | The date the report counts staff as of (YYYY-MM-DD), as the report's own snapshot field gives it. | `2025-10-01` |
+| `years[].file_created` | text | yes | The date the publisher's workbook was made (YYYY-MM-DD). It says how current a year's file is: a year's file is replaced when the publisher reissues it. | `2026-04-15` |
+| `years[].url` | text | yes | The publisher's address for that year's individual staff workbook (the file the reader reads). | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].summary_url` | text | yes | The publisher's address for that year's summary report: the totals `summary_people` is read from. | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].summary_people` | whole number | yes | The number of people the publisher's summary report prints for the district that year. scripts/check_roles.py requires the people counted from the workbook to equal it, so a year whose two counts disagree cannot be shown. | `1135` |
+| `years[].support` | group of fields | no | The publisher's support personnel workbook for that year, and the Total it prints for the district. The reader keeps that file's five printed categories for the district's AUN in data/processed/&lt;id&gt;/roles/support_staff.csv, and scripts/build_roles.py turns them into the year's support block (counts only: the report names no one). Optional: a year whose support workbook has not been read carries no support block, and its support counts are simply not shown. |  |
+| `years[].support.url` | text | yes | The publisher's address for that year's support personnel workbook (the file the reader reads; it looks for it in its --src folder or a support folder beside it). | `https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents...` |
+| `years[].support.file_created` | text | yes | The date the publisher's support workbook was made (YYYY-MM-DD), as that file says. | `2026-05-12` |
+| `years[].support.full_time` | whole number | yes | The full-time support people the workbook's own Total prints for the district that year. scripts/check_roles.py requires the categories read from the file to add up to it. | `579` |
+| `years[].support.part_time` | whole number | yes | The part-time support people the workbook's own Total prints for the district that year; the categories read from the file must add up to it. | `16` |
+| `years[].support.people` | whole number | yes | The support people the workbook's own Total prints for the district that year: its full-time and part-time counts added together. | `595` |
 
 ## Hand-kept CSV files
 
