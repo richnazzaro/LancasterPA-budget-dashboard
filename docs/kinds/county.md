@@ -15,14 +15,14 @@ A County year is a **family of documents**, not one book:
 | 2027 Budget Book | the County's 2027 book, an OpenBook print: one block per department (a heading, the year's revenue and expense totals, then that department's Revenues and Expenses account lines in the 2026 and 2027 columns), and a summary page per fund | `department_blocks` | `sources/` |
 | Budget presentation | slides used only for the context facts, never as a primary source | — | `sources/` |
 
-The budget presentation is named in `government.yaml` `context.presentation` and skipped by the book run. A County book is **not** a line-item book with org-object codes: it prints funds, letter groups (General Government, Public Safety, …) and departments, and account totals for the fund as a whole.
+The budget presentation is named in `government.yaml` `context.presentation` and skipped by the book run. A County book prints funds, letter groups (General Government, Public Safety, …) and departments. The 2024–2026 books (`xposition_rows`) print account totals for the fund as a whole, not under a department; the 2027 book (`department_blocks`) prints each department's own Revenue and Expenses account lines in its two columns, so 2027 has lines and line history like the City's books.
 
 ## The figures a County shows
 
-- **Budget**, one figure per year, from the newest book that prints that year (2023–2026).
+- **Budget**, one figure per year, from the newest book that prints that year (2023–2027).
 - **Actual**, audited, for 2023–2025, from the ACFRs: fund totals, General Fund revenue by source and spending by function. Actuals sit beside the Budget, never combined, and no variance is shown because the bases differ.
-- **Proposed**, when the County publishes summary reports before the adopted book or resolution. The 2027 proposed year is department-granularity: department totals and fund-wide accounts, no account under a department.
-- `features.staffing`, `features.projections` and `features.tax_limit` are **off**: the County prints no staffing schedule, no projections book, and has no home-rule charter. `features.actuals`, `context_facts` and elected offices are on.
+- **Proposed**, while the newest book's year awaits adoption. The 2027 book is on the site as that year, with Resolution No. 78 of 2026 on record: the stamp reads "2027: Proposed, not adopted" until the adopted resolution replaces it, and the resolution stays the source of the General Fund draw.
+- `features.staffing` stays **off** — no book prints a staffing schedule — but `features.staff_counts` is **on**: the Staff section shows the three measures the County does print (`mapping/staff_counts.csv` → `staff_counts.json`). `features.projections` and `features.tax_limit` are **off**: no projections book, no home-rule charter. `features.actuals`, `context_facts` and elected offices are on.
 
 ## Run the pipeline — a family, not one PDF
 
@@ -67,7 +67,7 @@ The 2024 book is a scan read at 400 DPI with the page cleaned, and pages 111 and
 
 `budget.py --gov lancaster-county --all` drafts the department codes and names, the account-change rows, the County's tax rows and the OCR proposals, then prints the to-do list (REFERENCE §6 names each file's manual columns).
 
-For the 2027 reports, the build also records `granularity: department` and the printed `printed` totals (18 fund totals), so a fund total links to its report page and the site says plainly that the reports do not reveal a department's accounts.
+For 2027 the book is the year's source; the Revenue and Expense Summary reports that first carried the year are its document list and the cross-check (`extract_variance.py`, `check_county.py`), and the build keeps their printed fund totals (`printed`, 18 fund totals) so a fund total still links to the page that prints it.
 
 ## Tax, the balance and actuals
 
@@ -83,12 +83,12 @@ python scripts/check_dataset.py --all
 python -m http.server 8765 --directory web
 ```
 
-The County's build is `scripts/build_county.py`; its check is `scripts/check_county.py`, which recomputes every figure from the CSVs without importing the build. The run must end **"0 series mismatches"** and **"--all: 2 government(s) passed"**. Preview at `/county/`; the 2027 proposed year is also at `/county/proposed/`.
+The County's build is `scripts/build_county.py`; its check is `scripts/check_county.py`, which recomputes every figure from the CSVs without importing the build. The run must end **"0 series mismatches"** and **"--all: 3 government(s) passed"**. Preview at `/county/`.
 
 ## What not to expect
 
-- **Line items for 2027.** The OpenBook reports print department totals and fund-wide accounts, never an account under a department; the site says so where the detail would be.
-- **Staffing or positions.** The County prints no staffing schedule, for any year.
+- **Line items in the Revenue and Expense Summary reports.** Those reports print department totals and fund-wide accounts, never an account under a department; the 2027 *book* is the year's line-item source, and the site reads the book.
+- **A staffing schedule.** The County prints no positions-by-department schedule for any year. The Staff section shows the three measures it does print: full-time employees by function over ten fiscal years (the ACFR's statistical table), employees by department at 12/2022 and 12/2023 beside 2024 funded positions (the 2024 budget presentation), and each budget's funded-position total (2024–2027). They are different measures and are never added together; a year-by-year department series would take a Right-to-Know request.
 - **Projections past the budget year.** There is no County projections book.
 - **A 6% charter test.** The County has no home-rule charter; the test is City-only.
 - **Account-level actuals.** The ACFRs print fund, revenue-source and function totals, not line items.

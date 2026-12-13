@@ -39,7 +39,8 @@ display:
 
 features:
   reserve: auto
-  staffing: "off"
+  staffing: "off"                        # the books print no staffing schedule; the Staff section comes from staff_counts instead
+  staff_counts: "off"                    # auto once mapping/staff_counts.csv holds the county's printed staff figures (see docs/kinds/county.md)
   actuals: auto
   projections: "off"
   tax_limit: "off"
