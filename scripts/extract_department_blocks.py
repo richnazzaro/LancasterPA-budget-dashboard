@@ -19,8 +19,9 @@ The book YAML (governments/<id>/books/<pdf-name>.yaml) names the PDF, the budget
 reads the book's pages first (docs/ONBOARDING.md Part A).
 
 Checks: every block's rows foot to its Grand Total in both printed years, the block's 2027 Grand Total is the total
-its own heading line prints, and each fund's blocks add up to the Grand Total of that fund's summary pages. A
-printed figure that is wrong goes in the government's notes/known_issues.csv; nothing is ever inferred.
+its own heading line prints, each fund's blocks add up to the Grand Total of that fund's summary pages, and the
+summary's account-group rows ("6100 - Taxes" over 6111..) add up to the lines under them. A printed figure that is
+wrong goes in the government's notes/known_issues.csv; nothing is ever inferred.
 """
 import argparse
 import re
@@ -105,11 +106,12 @@ def place(cells, edges, page_no):
 
 
 def read_book(path, cfg):
-    """(blocks, summary, groups) for one book.
+    """(blocks, summary, groups, group_rows) for one book.
 
     A block is {'code', 'title', 'fund', 'page', 'printed': {side: amount},
     'items': {'revenue': [...], 'expense': [...]}} and each item {'code', 'name', 'page', 'amounts'}.
-    `summary` is [(fund, side, printed_total, page)] from the fund summary pages, `groups` is {2-digit prefix: name}.
+    `summary` is [(fund, side, printed_total, page)] from the fund summary pages, `groups` is {2-digit prefix: name},
+    and `group_rows` is the summaries' own account-group rows ({'code', 'name', 'fund', 'side', 'page', 'amounts'}).
     """
     import pdfplumber
 
@@ -129,6 +131,12 @@ def read_book(path, cfg):
         if st["item"]["amounts"] is not None:
             raise ValueError(f"p{page_no}: one row prints two amount lines: {st['item']['name']!r}")
         st["item"]["amounts"] = place(cells, edges, page_no)
+
+    def sum_amounts(cells, page_no):
+        """A fund summary's own row (its account-group and account totals), which has no block around it."""
+        if st["sum_item"] is None or not cells or st["sum_item"]["amounts"] is not None:
+            return
+        st["sum_item"]["amounts"] = place(cells, edges, page_no)
 
     with pdfplumber.open(path) as pdf:
         for page_no, page in enumerate(pdf.pages, 1):
@@ -177,6 +185,7 @@ def read_book(path, cfg):
                 label = [w for w in ws if not is_cell(w["text"])]
                 if not label:
                     attach(cells, page_no)
+                    sum_amounts(cells, page_no)
                     continue
                 first = label[0]["text"]
                 if text.startswith("Grand Total"):
@@ -199,10 +208,14 @@ def read_book(path, cfg):
                         if cells:
                             attach(cells, page_no)
                     elif OBJECT_RE.match(first):
-                        row = {"code": first, "name": name}     # a fund summary's own account rows: names only
+                        # A fund summary's own account rows: its account-group and account totals, with their
+                        # printed amounts (the summary is the page that totals a group of lines).
+                        row = {"code": first, "name": name, "fund": st["fund"], "side": st["sum_side"],
+                               "page": page_no, "amounts": None}
                         summary_rows.append(row)
                         st["sum_item"] = row
                         st["item"] = None
+                        sum_amounts(cells, page_no)
                     continue
                 if st["item"] is not None:                 # a name that wraps onto a second line
                     if cells:
@@ -211,11 +224,14 @@ def read_book(path, cfg):
                         st["item"]["name"] = (st["item"]["name"] + " " + " ".join(w["text"] for w in label)).strip()
                     continue
                 if st["sum_item"] is not None and label:   # a fund summary row's name, wrapped
+                    if cells:
+                        sum_amounts(cells, page_no)
                     st["sum_item"]["name"] = (st["sum_item"]["name"] + " " + text).strip()
                     continue
     close_block()
 
     # A summary's group row names its account group ("6100 - Taxes" over 6111..); the block rows carry only codes.
+    group_rows = []
     for i, row in enumerate(summary_rows):
         code, name = row["code"], row["name"]
         if not OBJECT_RE.match(code) or not code.endswith("00") or not name:
@@ -223,7 +239,8 @@ def read_book(path, cfg):
         nxt = summary_rows[i + 1]["code"] if i + 1 < len(summary_rows) else ""
         if OBJECT_RE.match(nxt) and nxt[:2] == code[:2] and not nxt.endswith("00"):
             groups.setdefault(code[:2], name)
-    return blocks, summary, groups
+            group_rows.append(row)
+    return blocks, summary, groups, group_rows
 
 
 def acknowledge(checks, doc, gov):
@@ -250,7 +267,7 @@ def run(pdf, gov):
     doc = cfg["source_doc"]
     year1 = int(cfg.get("book_year") or cfg["budget_year"])
     year0 = int(cfg.get("years", [year1 - 1, year1])[0])
-    blocks, summary, groups = read_book(pdf, cfg)
+    blocks, summary, groups, group_rows = read_book(pdf, cfg)
 
     names, letters = {}, {}
     units = gov.mapping / Path((gov.data.get("org") or {}).get("units") or "units.csv").name
@@ -340,6 +357,21 @@ def run(pdf, gov):
                 for col, y in ((0, year0), (1, year1)):
                     check("grand total vs departments", f"{section} {side}", f"budget_{y}", printeds[0][2][col],
                           blocksum[col], printeds[0][3])
+
+    # "by-account report": a fund summary's account-group rows ("6100 - Taxes" over its 6111.. lines) are the
+    # printed total for that group of lines, the same check the older books' by-account report writes and the one
+    # build_county's printed totals read as an account_group item. Only the primary fund's groups are written: a
+    # printed item for an account group is matched by its section (primary fund or Other Funds), which cannot name
+    # one special fund, so an Other Funds group total would be read as a total across every special fund.
+    for row in group_rows:
+        if row["fund"] != gov.primary_fund or row["amounts"] is None:
+            continue
+        label = f"{gov.primary_fund} {row['side']} account group {row['code'][:2]} total"
+        for col, y in ((0, year0), (1, year1)):
+            lines = [r["amount"] for r in rows if r["fiscal_year"] == y and r["fund"] == row["fund"]
+                     and r["side"] == row["side"] and r["account"][:2] == row["code"][:2]]
+            check("by-account report", label, f"budget_{y}", row["amounts"][col],
+                  sum(a or 0 for a in lines), row["page"])
 
     checks = acknowledge(pd.DataFrame(checks), doc, gov)
     out_dir = gov.processed
