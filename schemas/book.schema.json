@@ -168,7 +168,7 @@
     },
     "pages": {
       "type": "object",
-      "description": "Page ranges by role (for example line_items, staffing, fund_balance, summary), each a list of single pages or [first, last] pairs. New in the portable layout; today these live in the extractors or in the layout prose. A pde2028 form uses one role per section its reader reads: revenue_summary (Estimated Revenues and Other Financing Sources: Budget Summary), revenue (... : Detail), spending_summary (Estimated Expenditures and Other Financing Uses: Budget Summary), spending (... : Detail) and balance (Fund Balance Summary); detect places them from each page's printed title.",
+      "description": "Page ranges by role (for example line_items, staffing, fund_balance, summary), each a list of single pages or [first, last] pairs. New in the portable layout; today these live in the extractors or in the layout prose. A pde2028 form uses one role per section its reader reads: revenue_summary (Estimated Revenues and Other Financing Sources: Budget Summary), revenue (... : Detail), spending_summary (Estimated Expenditures and Other Financing Uses: Budget Summary), spending (... : Detail) and balance (Fund Balance Summary); detect places them from each page's printed title; skip names pages a reader must pass over (a schedule bound among the tables that is not one of them, as in a department_blocks book).",
       "propertyNames": {"pattern": "^[a-z][a-z_]*$"},
       "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/page_range"}},
       "examples": [{"line_items": [[9, 28], [114, 123]], "fund_balance": [35]}, {"revenue_summary": [5], "revenue": [[6, 7]], "spending_summary": [13], "spending": [[14, 17]], "balance": [31]}]
