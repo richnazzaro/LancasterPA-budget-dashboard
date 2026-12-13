@@ -29,6 +29,14 @@
     "County and City of Lancaster, Pennsylvania budget information, straight from their published materials."
    ]
   },
+  "url": {
+   "type": "string",
+   "pattern": "^https://[^\\s]+/$",
+   "description": "The site's public address, its root with the trailing slash (the address every page sits under). The build writes sitemap.xml and robots.txt from it, so every address in them is absolute. Leave out and the build writes neither file.",
+   "examples": [
+    "https://budget.nazwel.net/"
+   ]
+  },
   "contact_email": {
    "type": "string",
    "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",

@@ -3101,16 +3101,16 @@ fiscal_year,doc_type,fund,section,department_code,department,account_code,accoun
 2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7534,7534,Computer Software,expense,Capital Expenditures,131000.0,County-2027-Budget-Book.pdf,122
 2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7536,7536,Computer Hardware,expense,Capital Expenditures,0.0,County-2027-Budget-Book.pdf,122
 2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7536,7536,Computer Hardware,expense,Capital Expenditures,0.0,County-2027-Budget-Book.pdf,122
-2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Expense 76,3500.0,County-2027-Budget-Book.pdf,122
-2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Expense 76,0.0,County-2027-Budget-Book.pdf,122
-2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7674,7674,"Supplies - Signs, Sign Materials, Sign Making Accessories",expense,Expense 76,3100.0,County-2027-Budget-Book.pdf,122
-2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7674,7674,"Supplies - Signs, Sign Materials, Sign Making Accessories",expense,Expense 76,0.0,County-2027-Budget-Book.pdf,122
-2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7689,7689,Printing - Envelopes,expense,Expense 76,4500.0,County-2027-Budget-Book.pdf,122
-2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7689,7689,Printing - Envelopes,expense,Expense 76,0.0,County-2027-Budget-Book.pdf,122
-2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7693,7693,Rent - Copiers,expense,Expense 76,5300.0,County-2027-Budget-Book.pdf,122
-2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7693,7693,Rent - Copiers,expense,Expense 76,0.0,County-2027-Budget-Book.pdf,122
-2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7694,7694,Services - Shredding,expense,Expense 76,4540.0,County-2027-Budget-Book.pdf,122
-2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7694,7694,Services - Shredding,expense,Expense 76,0.0,County-2027-Budget-Book.pdf,122
+2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Purchased Services,3500.0,County-2027-Budget-Book.pdf,122
+2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,122
+2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7674,7674,"Supplies - Signs, Sign Materials, Sign Making Accessories",expense,Purchased Services,3100.0,County-2027-Budget-Book.pdf,122
+2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7674,7674,"Supplies - Signs, Sign Materials, Sign Making Accessories",expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,122
+2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7689,7689,Printing - Envelopes,expense,Purchased Services,4500.0,County-2027-Budget-Book.pdf,122
+2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7689,7689,Printing - Envelopes,expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,122
+2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7693,7693,Rent - Copiers,expense,Purchased Services,5300.0,County-2027-Budget-Book.pdf,122
+2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7693,7693,Rent - Copiers,expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,122
+2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7694,7694,Services - Shredding,expense,Purchased Services,4540.0,County-2027-Budget-Book.pdf,122
+2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7694,7694,Services - Shredding,expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,122
 2026,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect,expense,Charges from County Agents,395000.0,County-2027-Budget-Book.pdf,122
 2027,budget,Fund H,Other Funds,D1800,Behavioral Health,D1800-7964,7964,Indirect,expense,Charges from County Agents,446000.0,County-2027-Budget-Book.pdf,122
 2026,budget,Fund H,Other Funds,A3100,Facilities Management,A3100-7222,7222,Cleaning Supplies,expense,Supplies,3400.0,County-2027-Budget-Book.pdf,123
@@ -3353,10 +3353,10 @@ fiscal_year,doc_type,fund,section,department_code,department,account_code,accoun
 2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7401,7401,MASTRR Claims,expense,Special Services,5486509.48,County-2027-Budget-Book.pdf,134
 2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Capital Expenditures,37500.0,County-2027-Budget-Book.pdf,134
 2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7534,7534,Computer Software,expense,Capital Expenditures,44256.0,County-2027-Budget-Book.pdf,134
-2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Expense 76,42000.0,County-2027-Budget-Book.pdf,134
-2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Expense 76,0.0,County-2027-Budget-Book.pdf,134
-2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7693,7693,Rent - Copiers,expense,Expense 76,4400.0,County-2027-Budget-Book.pdf,134
-2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7693,7693,Rent - Copiers,expense,Expense 76,0.0,County-2027-Budget-Book.pdf,134
+2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Purchased Services,42000.0,County-2027-Budget-Book.pdf,134
+2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7638,7638,"Equipment - Telecommunications, Cellular, Accessories",expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,134
+2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7693,7693,Rent - Copiers,expense,Purchased Services,4400.0,County-2027-Budget-Book.pdf,134
+2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7693,7693,Rent - Copiers,expense,Purchased Services,0.0,County-2027-Budget-Book.pdf,134
 2026,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect,expense,Charges from County Agents,180600.0,County-2027-Budget-Book.pdf,134
 2027,budget,Fund EI,Other Funds,D2100,Early Intervention,D2100-7964,7964,Indirect,expense,Charges from County Agents,180000.0,County-2027-Budget-Book.pdf,134
 2026,budget,Fund Y,Other Funds,D1400,Children & Youth,D1400-6311,6311,Federal Grants,revenue,Intergovernmental,1810186.0,County-2027-Budget-Book.pdf,140

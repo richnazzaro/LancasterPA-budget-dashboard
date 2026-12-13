@@ -748,6 +748,7 @@ The City read/detect/review numbers and the County numbers were reproduced on sc
 | `web/data/<id>/*.json` | yes | `build_dataset.py` | the site's data (not committed; rebuilt at build time) |
 | `web/data/manifest.json` | yes | `manifest.py` | the only file the site reads (not committed) |
 | `web/<route>/…/index.html`, `web/404.html` | yes | `build_pages.py` | one page per address (not committed) |
+| `web/sitemap.xml`, `web/robots.txt` | yes | `build_pages.py` | every address in a sitemap, absolute under `site.yaml` `url`, and a robots.txt pointing at it (not committed) |
 | `docs/CONFIG.md` | yes | `scripts/docs_config.py` | every field, from the schemas |
 
 ## Appendix 3 — Common failures

@@ -792,7 +792,9 @@ def check_printed_display(budget, csv_rows, want_book, known, docs) -> int:
         if "account" in p:
             return r["account"] == p["account"]
         if "account_group" in p:
-            return r["account"][:2] == p["account_group"] and ("fund" not in p or r["fund"] == p["fund"])
+            # The lines the summary page prints under the heading (`accounts`), which need not share its two digits.
+            inside = (r["account"] in p["accounts"] if p.get("accounts") else r["account"][:2] == p["account_group"])
+            return inside and ("fund" not in p or r["fund"] == p["fund"])
         return True
 
     fbad = nflags = nnotes = 0

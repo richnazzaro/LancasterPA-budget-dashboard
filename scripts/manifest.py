@@ -305,6 +305,8 @@ def build() -> dict:
     }
     if site.get("description"):
         out_site["description"] = site["description"]
+    if site.get("url"):
+        out_site["url"] = site["url"]   # the site's own address: build_pages writes sitemap.xml and robots.txt from it
     if tax:
         out_site["tax_estimate"] = tax
     return {"site": out_site, "governments": govs}

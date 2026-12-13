@@ -505,6 +505,11 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
                     item["account"] = am.group(3)
                 else:
                     item["account_group"] = am.group(4)
+                    # The lines the summary page prints under that heading, which need not share its first two digits
+                    # (a fund's `7300 - Purchased Services` can cover 76xx lines). Empty for a book that prints none.
+                    accts = [c for c in (r.get("accounts") or "").split(";") if c]
+                    if accts:
+                        item["accounts"] = accts
                 continue
             lm = re.fullmatch(SECTIONS + r" (revenue|expense)(?:: (.+))?", r["label"])
             if lm:
@@ -532,7 +537,10 @@ def members(item: dict, r: dict) -> bool:
     if "account" in item:
         return r["account"] == item["account"]
     if "account_group" in item:
-        return r["account"][:2] == item["account_group"] and ("fund" not in item or r["fund"] == item["fund"])
+        # A group covers the lines its summary page prints under the heading (`accounts`); only a book that records no
+        # members falls back to the two-digit prefix.
+        inside = (r["account"] in item["accounts"] if item.get("accounts") else r["account"][:2] == item["account_group"])
+        return inside and ("fund" not in item or r["fund"] == item["fund"])
     return True  # a primary fund / Other Funds grand total
 
 
