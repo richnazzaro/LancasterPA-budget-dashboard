@@ -411,7 +411,10 @@ def closing_fund(book: dict, fy: int, department: str, side: str, page: int) -> 
 
 
 SECTIONS = "(" + re.escape(GOV.primary_fund) + "|Other Funds)"   # the two sections a book prints: the primary fund and the rest
-ACCOUNT_RE = re.compile(SECTIONS + r" (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
+# An account row's label names its fund ("General Fund revenue account group 61 total", "Fund B
+# revenue account group 61 total"): a group total covers only that fund's lines, so the item carries
+# the fund and the member test keeps to it. A primary-fund label's fund word is also its section.
+ACCOUNT_RE = re.compile(r"(.+?) (revenue|expense) account (?:(\d{4})|group (\d\d) total)")
 ROUNDING_CELL, ROUNDING_PER_LINE = 5, 0.5  # the printed-totals rule: rounding is at most 5 dollars a cell or 50 cents a line summed
 
 
@@ -458,7 +461,12 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
             item["values"][key] = parse_amount(r["printed"])
             item["passed"] &= r["passed"] == "True"
             if am:
-                item["group"], item["kind"] = am.group(1), am.group(2)
+                # the label's first part is the fund whose summary page prints the row; its section is the
+                # primary fund itself or, for every special fund, "Other Funds"
+                fund = am.group(1)
+                item["kind"] = am.group(2)
+                item["group"] = PRIMARY if fund == PRIMARY else "Other Funds"
+                item["fund"] = fund
                 if am.group(3):
                     item["account"] = am.group(3)
                 else:
@@ -490,7 +498,7 @@ def members(item: dict, r: dict) -> bool:
     if "account" in item:
         return r["account"] == item["account"]
     if "account_group" in item:
-        return r["account"][:2] == item["account_group"]
+        return r["account"][:2] == item["account_group"] and ("fund" not in item or r["fund"] == item["fund"])
     return True  # a primary fund / Other Funds grand total
 
 
