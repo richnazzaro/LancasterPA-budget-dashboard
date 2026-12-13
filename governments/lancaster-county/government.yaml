@@ -76,6 +76,14 @@ features:
   income_sources: "on"                     # the Income Sources panel shows for the County too, from printed groups (the County has no mapping/income_sources.csv)
   capital: auto                          # web/data/county/capital.json when the County's capital CSV and builder land (scripts/build_capital.py); today no file, so no page
   projects: auto                         # content/projects.yaml + the project CSVs in mapping/ -> web/data/county/projects.json (scripts/build_projects.py): the page /county/project/lccf
+  debt_schedule: auto                    # mapping/debt_schedule.csv + `debt_schedule.document` below -> web/data/county/debt.json (scripts/build_debt.py): the bond-by-bond schedule inside the Overview's What the County owes panel
+
+debt_schedule:                           # the County's own bond and note schedule (scripts/build_debt.py; web/app.js debtScheduleHTML)
+  document:                              # what every figure on the block opens: the schedule (one page)
+    path: Projects/County-Debt-Schedule-2026.pdf
+    title: County debt schedule, 2026
+    url: https://www.lancastercountypa.gov/DocumentCenter/View/23120
+    note: Posted by the County as an image scan; every figure on this page was read from it and checked against the advisors' copy of the same schedule.
 
 debt_service:                            # the budget lines that pay debt (web/app.js owesPaymentsHTML, kinds/county.yaml text.owes_payments*)
   codes: ["A1114-7951", "A1114-7953"]    # General Fund, Fiscal Affairs: 7951 Interest Expense (renamed "Interest" in the 2027 book) and 7953 Bond Redemption

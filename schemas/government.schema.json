@@ -352,6 +352,46 @@
         }
       }
     },
+    "debt_schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document"],
+      "description": "The government's own bond-and-note schedule (mapping/debt_schedule.csv), shown inside the Overview's debt panel by web/app.js debtScheduleHTML: every series with its principal outstanding and its payments by year, each figure opening the schedule's page. The CSV holds the figures; this block holds only the document they open. A government with no CSV writes no debt.json and shows no block.",
+      "properties": {
+        "document": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "title"],
+          "description": "The schedule itself: one page that prints every figure on the block.",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The PDF as a path inside the government's sources/ folder (the same path mapping/debt_schedule.csv carries in source_doc).",
+              "examples": ["Projects/County-Debt-Schedule-2026.pdf"]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the document is called on the page and in every link's title.",
+              "examples": ["County debt schedule, 2026"]
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Where the document is published, when it is published elsewhere; the page links to it.",
+              "examples": ["https://example.gov/debt-schedule"]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One sentence about the document (how it was published, how its figures were read), shown under the block.",
+              "examples": ["Posted by the government as an image scan; every figure was read from it."]
+            }
+          }
+        }
+      }
+    },
     "pension_contribution": {
       "type": "object",
       "additionalProperties": false,
@@ -410,7 +450,8 @@
         "unit_descriptions": {"$ref": "#/$defs/feature_mode", "description": "Descriptions of departments and units from the government's own documents. auto, on or off.", "examples": ["auto"]},
         "income_sources": {"$ref": "#/$defs/feature_mode", "description": "The Income Sources breakdown (taxes one by one, grants...). auto, on or off.", "examples": ["auto"]},
         "capital": {"$ref": "#/$defs/feature_mode", "description": "The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages.", "examples": ["auto"]},
-        "projects": {"$ref": "#/$defs/feature_mode", "description": "Project pages (/<route>/project/<slug>): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. Linked from the Overview's debt panel and the named department pages, never the header. A scenario's years are never budget years.", "examples": ["auto"]}
+        "projects": {"$ref": "#/$defs/feature_mode", "description": "Project pages (/<route>/project/<slug>): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. Linked from the Overview's debt panel and the named department pages, never the header. A scenario's years are never budget years.", "examples": ["auto"]},
+        "debt_schedule": {"$ref": "#/$defs/feature_mode", "description": "The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them.", "examples": ["auto"]}
       }
     },
     "vocabulary": {

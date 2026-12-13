@@ -119,6 +119,8 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "capital": (data / "capital.json").exists(),
         # Project pages are their own file (scripts/build_projects.py): a page per project where the build wrote one.
         "projects": (data / "projects.json").exists(),
+        # The government's own debt schedule (scripts/build_debt.py): the Overview's debt panel shows it where written.
+        "debt_schedule": (data / "debt.json").exists(),
         # The What changed page either offers every pair of figures the site has (more than one comparison in the
         # changes data) or only the pairs the government's data holds.
         "changes_any_pair": len(changes.get("comparisons") or {}) > 1,
