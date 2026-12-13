@@ -1,0 +1,6 @@
+scenario,title,presented_on,financings,phase_in_years,level_from,level_to,final_maturity,restructuring,capitalized_interest,reserves,project_financed,total_cost,figures_published,source_doc,source_page
+1,Single Borrowing,2026-03-31,1,1,2031,2059,2059,no,no,no,465000000,867000000,yes,Projects/LCCF-Financing-Discussion-2026-03-31.pdf,12
+2,Multi-Borrowing with Capitalized Interest,2026-03-31,3,5,2031,2059,2059,no,yes,no,465000000,1045000000,yes,Projects/LCCF-Financing-Discussion-2026-03-31.pdf,13
+3,"Multi-Borrowing, Capitalized Interest & Use of Reserves",2026-03-31,3,7,2033,2059,2059,no,yes,yes,465000000,1061000000,yes,Projects/LCCF-Financing-Discussion-2026-03-31.pdf,14
+4,"Multi-Borrowing, Capitalized Interest & Debt Restructuring",2026-03-31,3,8,2034,2059,2059,yes,yes,no,465000000,1050000000,yes,Projects/LCCF-Financing-Discussion-2026-03-31.pdf,15
+5,"Multi-Borrowing, Capitalized Interest & Debt Restructuring",2026-06-23,,,,,,,,,,,no,Projects/Work-Session-Minutes-2026-06-23.pdf,3

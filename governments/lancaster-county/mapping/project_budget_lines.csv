@@ -1,0 +1,5 @@
+project,budget_year,fund,line,kind,amount,note,source_doc,source_page
+lccf,2027,Capital Reserve Fund,Bond Issuance for LCCF,revenue,3500000,"Footnote: ""Anticipate bond issuance for LCCF in 2027.""",County-2027-Budget-Book.pdf,150
+lccf,2027,Capital Reserve Fund,LCCF - Design Costs,new_expense,626620,,County-2027-Budget-Book.pdf,150
+lccf,2027,Capital Reserve Fund,Enabling Package- LCCF,new_expense,500000,,County-2027-Budget-Book.pdf,150
+lccf,2027,Capital Reserve Fund,LCCF - Design Costs,rollover_expense,2606314,Projected project balance through the end of fiscal year 2026,County-2027-Budget-Book.pdf,150
