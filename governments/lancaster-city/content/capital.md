@@ -4,9 +4,6 @@ The City adopts a five-year capital budget every year. This plan is the one Coun
 <!-- block: capital_years -->
 Fund and department totals are the City's printed totals. The General Fund is tax-supported; the Water, Sewer and Stormwater plans are paid for by those funds' own fees, not by taxes.
 
-<!-- block: capital_projects -->
-Every project the adopted 2027&ndash;2031 plan lists is here, in the order it prints them. A project is listed whether or not any money is attached to it. It is listed whether or not it has a funding source, which this plan does not print. 29 of its 200 lines carry no amount in any year. The General Fund's projects are grouped by department. Select a project to see its five years. The arrow beside an amount opens the page that prints it.
-
 <!-- block: capital_financing -->
 The plan itself prints no funding. This breakdown covers the whole plan, not each project. It comes from the City's 6 July 2026 capital presentation, slide 8. Its categories add to $550,009,044. That is $104,000 more than the plan's adopted $549,905,044, so the two do not tie to the dollar. The presentation's next slide re-cuts the same money. Adding its lines would count the same money twice. Its bond, grant and PENNVEST categories are different kinds of money. A bond is borrowed from investors and repaid with interest. A grant comes from another government for a named purpose and is not repaid. PENNVEST is the Pennsylvania Infrastructure Investment Authority. It is the state's lender for drinking water, wastewater, stormwater and non-point source projects. Its money is repaid from the utilities' own rates, not from taxes.
 
