@@ -51,7 +51,7 @@ text:
 
   projections: |
     <h2 class="about-h">Projections</h2>
-    <p>The {0} prints every account line of the {1} and the four utility funds for {2}, with each fund's total income, total spending and surplus or deficit. The site checks every section and fund total against its lines, as it does for the budget books. Its {3}: no water, sewer, stormwater or trash rate increases; 3% salary increases; {4} costs following each department's history; and, in the utility funds, 5% medical and 2% operating cost increases. {5} notes that actual results will differ where costs depart from past trends.</p>
+    <p>The {0} prints every account line of the {1} and the four utility funds for {2}, with each fund's total income, total spending and surplus or deficit. The site checks every section and fund total against its lines, as it does for the budget books. Its {3}: no water, sewer, stormwater or trash rate increases; 3% salary increases; {4} costs following each department's history; and, in the utility funds, 5% medical and 2% day-to-day cost increases. {5} notes that actual results will differ where costs depart from past trends.</p>
     <p>The projections list no money drawn from the Reserve Fund (their "Fund Balance Reserve" lines are blank), so where spending is higher than income they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
 
   reserve: |
