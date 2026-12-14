@@ -30,7 +30,7 @@ layout:
 text:
   sources: |
     <h2 class="about-h">Sources</h2>
-    <p>This is the City of Lancaster in Lancaster County, Pennsylvania. Every figure comes from {0} published budget books. Each book reports several years side by side; this site picks <strong>one main kind of figure per year</strong>, which the multi-year charts and tables draw:</p>
+    <p>This is the City of Lancaster in Lancaster County, Pennsylvania. Every figure comes from {0} published budget books. Each book reports several years side by side. This site picks <strong>one main kind of figure per year</strong> for the multi-year charts and tables:</p>
     <ul>
       <li><strong>{1}: Actual</strong>, the actual spending reported in the budget book published two years later. The books' Actuals are unaudited; for the years the City's audit report covers, its figures are shown beside them, never in their place.</li>
       {2}
@@ -44,19 +44,19 @@ text:
     <li><strong>{0}: Projected</strong>, {1} year-end estimate (the revised projection when present) from the next year's book. The actual for {2} not published yet.</li>
 
   sources_projection: |
-    <li><strong>{0}: Projection</strong>, {1} own multi-year estimates made with the {2} budget, from its {3}. They appear only at the end of the multi-year charts and tables (Totals by Year and the Staff salaries table), drawn lighter and labelled "Projection"; they are never the year you pick, and the headline, the change sentence and What changed stay on {4}.</li>
+    <li><strong>{0}: Projection</strong>, {1} own multi-year estimates made with the {2} budget, from its {3}. They appear at the end of the multi-year charts and tables (Totals by Year and the Staff salaries table). They are drawn lighter and labelled "Projection". They are never the year you pick. The headline, the change sentence and What changed stay on {4}.</li>
 
   sources_budget_figure: |
-    <p>Each year also has <strong>one budget figure</strong> you can pick in Budget year or Compare with: the <strong>Amended</strong> budget where the next year's book prints one{0}, otherwise the <strong>Adopted</strong> budget{1}; never both. It is not drawn on the multi-year charts.</p>
+    <p>Each year also has <strong>one budget figure</strong> you can pick in Budget year or Compare with. It is the <strong>Amended</strong> budget where the next year's book prints one{0}, otherwise the <strong>Adopted</strong> budget{1}. It is never both. It is not drawn on the multi-year charts.</p>
 
   projections: |
     <h2 class="about-h">Projections</h2>
-    <p>The {0} prints every account line of the {1} and the four utility funds for {2}, with each fund's total income, total spending and surplus or deficit. The site checks every section and fund total against its lines, as it does for the budget books. Its {3}: no water, sewer, stormwater or trash rate increases; 3% salary increases; {4} costs following each department's history; and, in the utility funds, 5% medical and 2% day-to-day cost increases. {5} notes that actual results will differ where costs depart from past trends.</p>
-    <p>The projections list no money drawn from the Reserve Fund (their "Fund Balance Reserve" lines are blank), so where spending is higher than income they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
+    <p>The {0} prints every account line of the {1} and the four utility funds for {2}. Each fund's total income, total spending and surplus or deficit are shown. The site checks every section and fund total against its lines, as it does for the budget books. Its {3} are these. There are no water, sewer, stormwater or trash rate increases. Salaries rise 3%. {4} costs follow each department's history. In the utility funds, medical costs rise 5%. Day-to-day costs rise 2%. {5} notes that actual results will differ where costs depart from past trends.</p>
+    <p>The projections list no money drawn from the Reserve Fund. Their "Fund Balance Reserve" lines are blank. So where spending is higher than income, they show a deficit. They have no Fund Balance Projection page, so the {6} ends at {7}.</p>
 
   reserve: |
     <h2 class="about-h">{0}</h2>
-    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the budget book's Fund Balance Projection page. Each book prints the actual balance at the end of the year two years earlier; that is the <strong>actual</strong> year-end balance for that year (unaudited for recent years). The newest book also prints a projected balance for the prior year and proposed and revised balances for the newest year. The same one-kind-per-year rule applies. Where a book prints two columns that disagree, the revised column is used and the difference is stated on the page.</p>
+    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the budget book's Fund Balance Projection page. Each book prints the actual balance at the end of the year two years earlier. That is the <strong>actual</strong> year-end balance for that year (unaudited for recent years). The newest book also prints a projected balance for the prior year and proposed and revised balances for the newest year. The same one-kind-per-year rule applies. Where a book prints two columns that disagree, the revised column is used and the difference is stated on the page.</p>
 
   books: |
     <p>Books in use:</p><ul>{0}{1}</ul>
@@ -65,11 +65,11 @@ text:
     {3}
 
   calendar_note: |
-    <p>Who prepares and approves the budget and the five-year capital program, and by when: <a href="{0}">{1}</a>, the budget calendar in {2} {3}.</p>
+    <p>Who prepares and approves the budget and the five-year capital program, and by when. See <a href="{0}">{1}</a>, the budget calendar in {2} {3}.</p>
 
   departments: |
     <h2 class="about-h">Departments and bureaus</h2>
-    <p>Departments and bureaus follow {0} <a href="{1}" target="_blank" rel="noopener">{4} organizational chart</a>. Each budget line belongs to a bureau by its account number, so older years are grouped the same way even where the budget book printed them under another department or name (for example, Human Resources is shown under Executive in every year). Budget groups that are not a bureau, such as city-wide insurance, benefits and debt service or fee revenue, are shown as a separate "department-wide" group. Descriptions of what each department and bureau does are quoted from {0} <a href="{3}" target="_blank" rel="noopener">{4} organization descriptions</a>.</p>
+    <p>Departments and bureaus follow {0} <a href="{1}" target="_blank" rel="noopener">{4} organizational chart</a>. Each budget line belongs to a bureau by its account number. So older years are grouped the same way. The book may have printed them under another department or name. For example, Human Resources is under Executive in every year. Groups that are not a bureau are shown as a separate "department-wide" group. These include city-wide insurance, benefits and debt service, or fee revenue. What each department and bureau does is quoted from {0} <a href="{3}" target="_blank" rel="noopener">{4} organization descriptions</a>.</p>
 
   validation: |
     <h2 class="about-h">Validation</h2>
@@ -77,13 +77,13 @@ text:
 
   totals: |
     <h2 class="about-h" id="about-totals">Printed and calculated totals</h2>
-    <p>Every total is shown exactly as {0} printed it, and links to its page. The site adds up the line items under each printed total (each section, department roll-up and fund) only to check it. A difference of up to $5 on a section total, or up to 50 cents for each line in a larger roll-up, is {1} rounding to whole dollars and is not mentioned.</p>
-    <p>Where the lines add up to something else, the printed total is still the one shown. It carries a <span class="gap-mark" aria-hidden="true">{2}</span> sign, and a note beside it gives what the lines add up to, the difference, and the reviewed explanation from the list of known problems below.</p>
-    <p>Where the book prints no total for exactly what you are looking at, the figure is this site's own sum of the line items, labelled <span class="calc-tag">calculated</span>. That covers all funds together, departments and bureaus regrouped to the 2027 org chart, spending categories, and line items narrowed by a search.</p>
+    <p>Every total is shown exactly as {0} printed it, and links to its page. The site adds up the line items under each printed total (each section, department roll-up and fund) to check it. A difference of up to $5 on a section total is {1} rounding to whole dollars. For each line in a larger roll-up, the limit is 50 cents. Rounding is not mentioned.</p>
+    <p>Where the lines add up to something else, the printed total is still the one shown. It carries a <span class="gap-mark" aria-hidden="true">{2}</span> sign. A note beside it gives what the lines add up to, the difference, and the reviewed explanation. That explanation comes from the list of known problems below.</p>
+    <p>Where the book prints no total for exactly what you are looking at, the figure is this site's own sum. That sum adds up the line items, and it is labelled <span class="calc-tag">calculated</span>. It covers all funds together, departments and bureaus regrouped to the 2027 org chart, spending categories, and line items narrowed by a search.</p>
 
   income: |
     <h2 class="about-h" id="about-income" tabindex="-1">What counts as income</h2>
-    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from the Reserve Fund and money moved in from {0} other funds. The site leaves both out of income, so an income total is usually this site's own sum, labelled calculated, rather than the book's printed revenue total. What one of {0} funds charges another for services stays in the income of the fund that is paid, marked on its lines, and is left out of the All funds total so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
+    <p>Income is money coming in: taxes, fees, grants, state and federal payments, interest and the like. The budget books also list as revenue money drawn from the Reserve Fund and money moved in from {0} other funds. The site leaves both out of income. So an income total is usually this site's own sum rather than the book's printed revenue total. The site labels that sum calculated. What one of {0} funds charges another for services stays in the income of the fund that is paid. It is marked on its lines. It is left out of the All funds total, so it is not counted twice. Spending is shown as printed, transfers out included. <a href="{1}">More on what counts as income</a></p>
 
   known: |
     <h2 class="about-h">Known problems in the source books</h2>
@@ -97,7 +97,7 @@ text:
 
   data: |
     <h2 class="about-h">Get the data</h2>
-    <p><a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}staffing.json">staffing.json</a> (budgeted positions), <a href="{0}conflicts.json">conflicts.json</a>, <a href="{0}changes.json">changes.json</a> (what changed in {2}, with the fund shifts and position counts). The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+    <p>Download <a href="{0}budget.json">budget.json</a> (every figure shown here{1}), <a href="{0}staffing.json">staffing.json</a> (budgeted positions) and <a href="{0}conflicts.json">conflicts.json</a>. The site also has <a href="{0}changes.json">changes.json</a>, which shows what changed in {2}, with the fund shifts and position counts. The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
 
   who: |
     <h2 class="about-h" id="about-who">Who runs this site</h2>
