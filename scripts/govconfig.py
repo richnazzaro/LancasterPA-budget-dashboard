@@ -54,6 +54,7 @@ SCHEMA_FOR = {
     "calendar": "calendar.schema.json",
     "about": "about.schema.json",
     "terms": "terms.schema.json",
+    "projects": "projects.schema.json",
     "tax_limit": "tax_limit.schema.json",
     "state_staff": "state_staff.schema.json",
 }
@@ -402,6 +403,13 @@ def about(gov_id: str) -> dict | None:
     """governments/<id>/content/about.yaml, checked; None when the government has none."""
     path = content_dir(gov_id) / "about.yaml"
     return _load(path, "about") if path.exists() else None
+
+
+def projects(gov_id: str) -> dict | None:
+    """governments/<id>/content/projects.yaml (the projects module's reader text), checked; None when the government
+    has none, which means no projects page and no link to one."""
+    path = content_dir(gov_id) / "projects.yaml"
+    return _load(path, "projects") if path.exists() else None
 
 
 def tax_limit(gov_id: str) -> dict | None:

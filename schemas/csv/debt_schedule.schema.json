@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/debt_schedule.schema.json",
+  "title": "debt_schedule.csv",
+  "description": "A government's existing debt service by bond series and year, as its debt schedule prints it, with the schedule's printed totals and each series' principal outstanding. Hand-kept: the schedule is a scanned image, so every cell is typed here with its page. The projects page draws the year totals as bars and lists them; scripts/check_dataset.py adds the payments up to each printed year total and series total (within $0.50 per cell added, the document's own rounding) and the series' principal to the printed principal total.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of",
+    "series",
+    "kind",
+    "amount",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date the schedule is as of, YYYY-MM-DD (a principal row: the date its principal is stated).",
+      "examples": [
+        "2026-01-01"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "series": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The bond or note series as printed, or the schedule's own name for its total column/row (the same name on every total row).",
+      "examples": [
+        "GO Bonds Series of 2019"
+      ],
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "payment",
+        "year_total",
+        "series_total",
+        "principal"
+      ],
+      "description": "payment = one series' debt service in one year; year_total = the schedule's printed total for a year; series_total = a series' printed total over every year (the total row: all years and series); principal = the principal outstanding of a series (or of all series).",
+      "examples": [
+        "payment"
+      ]
+    },
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The calendar year of a payment or year_total row; empty for series_total and principal rows.",
+      "examples": [
+        "2027"
+      ],
+      "pattern": "^$|^\\d{4}$"
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The amount printed, in dollars.",
+      "examples": [
+        "1237563"
+      ],
+      "minLength": 1,
+      "pattern": "^-?\\d+(\\.\\d+)?$"
+    },
+    "purpose_code": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the purpose codes the schedule prints for the issue (NM = new money, CR = current refunding, AR = advance refunding, DR = debt restructuring), with the years refunded. Empty on other rows.",
+      "examples": [
+        "CR09A, 14, NM"
+      ]
+    },
+    "refunded_series": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the series refunded, when the schedule names them apart from the purpose code. Empty otherwise.",
+      "examples": [
+        ""
+      ]
+    },
+    "new_money_project": {
+      "type": "string",
+      "x-type": "text",
+      "description": "A series_total row: the new-money project the schedule names (Courthouse/Prison/Agriculture Preservation, Energy efficiency). Empty when the issue is a refunding or a restructuring.",
+      "examples": [
+        "Courthouse/Prison/Agriculture Preservation"
+      ]
+    },
+    "call_date": {
+      "type": "string",
+      "x-type": "date",
+      "description": "A series_total row: the series' first call date as printed, YYYY-MM-DD. Empty otherwise.",
+      "examples": [
+        "2027-05-01"
+      ],
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The PDF that prints the row, as a path inside the government's sources/ folder (Projects/<file>.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page.",
+      "examples": [
+        "Projects/County-Debt-Schedule-2026.pdf"
+      ],
+      "minLength": 1,
+      "pattern": "^[^/].*\\.pdf$"
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the row (the site links to it with #page=N).",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "payment",
+              "year_total"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "year": {
+            "pattern": "^\\d{4}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "series_total",
+              "principal"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "year": {
+            "const": ""
+          }
+        }
+      }
+    }
+  ]
+}

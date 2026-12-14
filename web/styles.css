@@ -1750,3 +1750,51 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .cap-fin tr.cap-fin-note td { padding-top: 0; }
 .cap-fin tr.cap-unfunded th[scope="row"] { color: var(--red); }
 .cap-fin td.num, .cap-summary td.num { white-space: nowrap; }
+
+/* Project pages (/<route>/project/<slug>, web/app.js projectPage). House tables; a row heading carrying a note wraps
+   (the house .table th is nowrap), and the wide tables keep their columns on a phone so .table-scroll carries them. */
+.prj-t th[scope="row"], .prj-t th[scope="row"] a.src { white-space: normal; }
+.prj-t th[scope="row"] { max-width: 26rem; }
+.prj-t .cap-paid-note { display: block; margin-top: .15rem; font-size: .76rem; font-weight: 400; line-height: 1.35; color: var(--muted); }
+.prj-t td { vertical-align: top; }
+.prj-origin { font-size: .8rem; white-space: nowrap; }
+a.src.cite.prj-c { white-space: normal; } /* a document link inside a sentence is prose: it wraps (amounts stay nowrap) */
+.prj-status { margin-top: .6rem; }
+.prj-link { margin-top: .5rem; }
+section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
+.prj-cap { caption-side: top; text-align: left; padding: 0 0 .5rem; font-weight: 600; color: var(--fg); }
+.prj-list { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 62ch; }
+.prj-list li { margin: .3rem 0; }
+.prj-fig { margin: 0; }
+.prj-legend { justify-content: flex-start; margin-top: 8px; }
+.prj-scen thead th, .prj-scen thead th.num { white-space: normal; vertical-align: bottom; }
+.prj-scen tbody th[scope="row"] { width: 13rem; min-width: 11rem; }
+.prj-scen th, .prj-scen td { padding-left: 8px; padding-right: 8px; }
+.prj-scen td[colspan], .prj-scen td[colspan] a.src { white-space: normal; }
+@media (max-width: 639px) {
+  .prj-wide { min-width: 36rem; } .prj-eq { min-width: 38rem; } .prj-scen { min-width: 46rem; }
+  /* The scenario's name stays in view while the table scrolls sideways, so a row never loses its name. */
+  .prj-scen tbody th[scope="row"], .prj-scen thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); width: 9rem; min-width: 9rem; }
+}
+/* Decisions: two columns that fit a phone; the vote sits under its date. */
+.prj-dec th[scope="row"] { width: 9.5rem; min-width: 8rem; }
+.prj-dec td { white-space: normal; }
+.prj-eqs td.num { white-space: nowrap; }
+/* What each scenario's total includes wraps under the amount instead of widening the column. */
+.prj-scen td.num .cap-paid-note { white-space: normal; min-width: 11rem; max-width: 14rem; margin-left: auto; text-align: right; }
+.prj-docs-fold { margin-top: 20px; }
+/* Said only where the scenario table is wider than the screen. */
+.prj-scroll-hint { display: none; }
+@media (max-width: 639px) { .prj-scroll-hint { display: block; margin: 0 0 6px; } }
+.prj-fig + .panel-note { margin-top: 20px; }
+
+/* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
+   a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page
+   never scrolls sideways. The All series row and the TOTALS row are the schedule's own printed totals. */
+.debt-sched th[scope="row"] { white-space: normal; min-width: 13rem; }
+.debt-sched td:nth-child(3) { white-space: nowrap; }
+.debt-sched th.num, .debt-sched td.num { white-space: nowrap; }
+.debt-sched tr.sched-all th, .debt-sched tr.sched-all td { font-weight: 600; border-top: 2px solid var(--fg); }
+.debt-sched-years th, .debt-sched-years td { padding-left: 8px; padding-right: 8px; }
+.debt-sched-years thead th { vertical-align: bottom; }
+@media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }

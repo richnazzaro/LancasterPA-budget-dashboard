@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/project_milestones.schema.json",
+  "title": "project_milestones.csv",
+  "description": "Decisions and presentations on a project, one row per event, as the government's minutes or budget record them. Hand-kept; each row carries the page that records it and, for minutes, the address where the government publishes them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "date",
+    "event",
+    "kind",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The project's id in content/projects.yaml (`projects[].id`). Every row's project must be listed there.",
+      "examples": [
+        "lccf"
+      ],
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date of the meeting or decision, YYYY-MM-DD.",
+      "examples": [
+        "2026-06-24"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "event": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What happened, in plain words close to the record's.",
+      "examples": [
+        "Design development phase approved"
+      ],
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "decision",
+        "presentation"
+      ],
+      "description": "decision = a vote or approval; presentation = something shown to the board without a vote.",
+      "examples": [
+        "decision"
+      ]
+    },
+    "amount": {
+      "type": "string",
+      "x-type": "number",
+      "description": "A dollar figure the event names (an estimate, a maximum), when it names one.",
+      "examples": [
+        "50000000"
+      ],
+      "pattern": "^$|^-?\\d+(\\.\\d+)?$"
+    },
+    "vote": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The vote as recorded (unanimous, 2-1); empty for a presentation or when not recorded.",
+      "examples": [
+        "unanimous"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The PDF that prints the row, as a path inside the government's sources/ folder (Projects/<file>.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page.",
+      "examples": [
+        "Projects/County-Debt-Schedule-2026.pdf"
+      ],
+      "minLength": 1,
+      "pattern": "^[^/].*\\.pdf$"
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the row (the site links to it with #page=N).",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    },
+    "source_url": {
+      "type": "string",
+      "x-type": "PDF link",
+      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one.",
+      "examples": [
+        "https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-3635"
+      ],
+      "pattern": "^$|^https?://\\S+$"
+    }
+  }
+}

@@ -16,6 +16,7 @@ Addresses per government, all from web/data/manifest.json and the government's w
   /<route>/home-rule                         the panels of that calendar file marked page: home-rule (the City's
                                               Home Rule page); an address only where the file has a `home_rule` block
   /<route>/department/<slug>                  every department in budget.json org.departments
+  /<route>/project/<slug>                     every project in projects.json (scripts/build_projects.py), where built
   /<route>/department/<slug>/bureau/<slug>    every unit in budget.json org.units
 
 The department and unit slugs are the ones budget.json carries (the site's links use them); each must already be in
@@ -103,6 +104,9 @@ def government_pages(entry: dict) -> list[str]:
     # The capital plan page exists where the government's build wrote capital.json (manifest features.capital).
     if (entry.get("features") or {}).get("capital"):
         pages.append("capital")
+    # A page per project where the build wrote projects.json (manifest features.projects and its `projects` list).
+    if (entry.get("features") or {}).get("projects"):
+        pages += [f"project/{p['slug']}" for p in entry.get("projects") or []]
     # The staff roles page exists where the government's build wrote roles.json (manifest features.roles).
     if (entry.get("features") or {}).get("roles"):
         pages.append("staff-roles")

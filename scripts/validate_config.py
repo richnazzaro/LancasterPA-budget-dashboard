@@ -49,6 +49,12 @@ GOVERNMENT_CSV = {
     "mapping/capital_financing.csv": "capital_financing",
     "mapping/capital_bonds.csv": "capital_bonds",
     "mapping/pennvest_awards.csv": "pennvest_awards",
+    "mapping/debt_schedule.csv": "debt_schedule",
+    "mapping/financing_scenarios.csv": "financing_scenarios",
+    "mapping/financing_scenario_years.csv": "financing_scenario_years",
+    "mapping/project_estimates.csv": "project_estimates",
+    "mapping/project_milestones.csv": "project_milestones",
+    "mapping/project_budget_lines.csv": "project_budget_lines",
     "mapping/actuals.csv": "actuals",
     "mapping/org_structure.csv": "org_structure",
     "mapping/units.csv": "org_units",
@@ -105,6 +111,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
             out.append((g / "content" / "about.yaml", "about"))
         if (g / "content" / "terms.yaml").exists():
             out.append((g / "content" / "terms.yaml", "terms"))
+        if (g / "content" / "projects.yaml").exists():
+            out.append((g / "content" / "projects.yaml", "projects"))
         out += [(p, "tax_limit") for p in sorted((g / "content" / "rules").glob("tax_limit.yaml"))]
         out += [(p, "rule?") for p in sorted((g / "content" / "rules").glob("*.yaml")) if p.name != "tax_limit.yaml"]
     return out
@@ -192,6 +200,8 @@ def guess_kind(path: Path) -> str | None:
         return "kind"
     if name.startswith("terms"):
         return "terms"
+    if name.startswith("projects"):
+        return "projects"
     if name.startswith("calendar"):
         return "calendar"
     if name.startswith("about"):

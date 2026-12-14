@@ -75,6 +75,8 @@ from build_population import build_population
 from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
+import build_debt
+import build_projects
 import build_roles
 import build_staff_counts
 from org_structure import build_org
@@ -816,10 +818,19 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
         # A family module that serves several governments takes the government; the County's reads its own.
         own = {"gov": gov} if "gov" in inspect.signature(module.build).parameters else {}
         module.report(module.build(processed or gov.processed, out, **own), out)
+        build_projects.write(gov, out)
+        # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel. A government
+        # with no mapping/debt_schedule.csv writes nothing here.
+        build_debt.write(gov, out)
         return
     processed = processed or gov.processed
     out = out or gov.web_data
     budget = build(processed, out, gov)
+    # Project pages (scripts/build_projects.py): their own file, read only by the project page. A government with no
+    # content/projects.yaml writes nothing here and its pages stay as they were.
+    build_projects.write(gov, out)
+    # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel.
+    build_debt.write(gov, out)
     import tax_rates  # the tax estimate page's rates (every government's mapping/tax_rates.csv)
     tax_rates.write(out / "tax_rates.json")
     print(f"Books: " + ", ".join(f"{b['year']}={b['doc']}{'' if b['used'] else ' (ignored)'}"
