@@ -155,6 +155,34 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         hist[int(y)] = r
     hist = dict(sorted(hist.items()))
     base_y = int(B["newest_year"])
+
+    # A line the book the site shows for a past year leaves out, taken from another book that prints it for the same
+    # year (content/projection.yaml `history_lines`). Never typed in on trust: the line must be absent from the shown
+    # year (or it would count twice) and present, at that value, in that book's processed rows on that page.
+    fills = []
+    slot_key = {"property_tax": ("prop", prop_codes), "interest": ("interest", int_codes), "other": ("other", None)}
+    for h in cfg.get("history_lines") or []:
+        y, code, val = int(h["year"]), str(h["account"]), float(h["value"])
+        key, codes = slot_key[h["slot"]]
+        if codes is not None and code not in codes:
+            raise ProjectionError(f"{where}: history_lines {y} {code} is not one of the model's {h['slot']} lines {sorted(codes)}")
+        if y not in hist or y == base_y:
+            raise ProjectionError(f"{where}: history_lines {y} is not a past budget year in budget.json")
+        s = B["series"][f"{y}|budget"]
+        if any(acc[ai][0] == code and funds[acc[ai][2]] == fund and v for ai, v in zip(s["a"], s["v"])):
+            raise ProjectionError(f"{where}: history_lines {y} {code} is already in the {y} budget; remove the entry")
+        src_name = doc_path(gov, h["doc"]).split("/")[-1]
+        found = [r for r in _rows(gov.processed / f"budget_long_{Path(src_name).stem}.csv")
+                 if r["source_doc"] == src_name and r["fiscal_year"] == str(y)
+                 and r["account_code"] == code and r["fund"] == fund and r["source_page"] == str(h["page"])]
+        if not any(abs(_num(r["amount"]) - val) <= TOLERANCE for r in found):
+            raise ProjectionError(f"{where}: history_lines {y} {code} {val:,.2f} is not printed on {h['doc']} p. {h['page']} "
+                                  f"(processed rows there: {[r['amount'] for r in found] or 'none'}); fix the entry, not the check")
+        hist[y][key] += val
+        bad = set(re.findall(r"\{(\w+)\}", h["note"])) - {"year", "value"}
+        if bad:
+            raise ProjectionError(f"{where}: history_lines {y} note has unknown slot(s) {sorted(bad)}; it fills year, value")
+        fills.append({"y": y, "slot": h["slot"], "v": val, "note": h["note"], "doc": h["doc"], "page": int(h["page"])})
     b = hist[base_y]
     if not b["prop"]:
         raise ProjectionError(f"{where}: no {fund} line {sorted(prop_codes)} in the {base_y} budget")
@@ -328,6 +356,8 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                             | printed,
                  "draw": rnd(-line["surplus"]["v"]) if line["surplus"]["v"] < 0 else 0},
         "history": [{"y": y, **{k: rnd(v) for k, v in r.items()}} for y, r in hist.items()],
+        "history_lines": [{"y": f["y"], "slot": f["slot"], "v": rnd(f["v"]), "note": f["note"], **ref(f["doc"], f["page"])}
+                          for f in fills],
         "inflation": infl,
         "cpi": {"url": (_rows(gov.mapping / "inflation.csv") or [{}])[0].get("source_url"),
                 "series": "CPI-U, U.S. city average, all items (BLS CUUR0000SA0)"},

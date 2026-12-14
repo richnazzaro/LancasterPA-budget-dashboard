@@ -38,6 +38,19 @@ documents:                                   # every file a figure on the page o
     title: Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026
     url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
     note: Copy published by LNP | LancasterOnline; the County has not posted it.
+  2018-General-Fund-Take-Away-Reports.pdf:
+    title: 2018 General Fund budget report (the 2018 real-estate tax line the 2019 report leaves out)
+
+history_lines:                               # a past year's line the book the site shows leaves out (the build checks each)
+  - year: 2018
+    slot: property_tax
+    account: A1700-6111
+    doc: 2018-General-Fund-Take-Away-Reports.pdf
+    page: 6
+    value: 118001597
+    note: >-
+      The {year} property tax in the chart is {value}, as the {year} report prints it. The 2019 report, which this
+      site uses for {year}, leaves that line out of its list, though its tax collectors' total includes it.
 
 base_printed:                                # base-year figures a document prints as one line (the build checks each)
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total

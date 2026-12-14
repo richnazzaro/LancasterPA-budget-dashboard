@@ -594,6 +594,14 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `base_printed.financing.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
 | `base_printed.financing.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.financing.value` | number | yes | The figure as printed, in dollars. |  |
+| `history_lines` | list | no | Lines a past year's shown book leaves out although it prints them in a total, taken from another book that prints the line for the same year. The model's history adds each one; the build stops unless the line is absent from that year's budget and present, at this value, in the named book's processed rows on that page. The page prints each note under the chart. |  |
+| `history_lines[].year` | whole number | yes | The budget year the line belongs to (a past year, never the newest). |  |
+| `history_lines[].slot` | one of: `property_tax`, `interest`, `other` | yes | Which part of recurring income the line counts in; property_tax and interest must be one of the model's lines for that slot. |  |
+| `history_lines[].account` | text | yes | The account code as budget.json spells it (e.g. A1700-6111). |  |
+| `history_lines[].doc` | text | yes | The book that prints the line: a file name or path inside sources/; it must also be listed under documents. |  |
+| `history_lines[].page` | whole number | yes | The PDF page the line is printed on. |  |
+| `history_lines[].value` | number | yes | The line as printed, in dollars. |  |
+| `history_lines[].note` | text | yes | The sentence under the chart; {year} and {value} (linked to the page) are filled in. |  |
 | `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
 | `text.lede` | text | yes | The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is "proposed " or empty. |  |
 | `text.base` | text | yes | The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve. |  |

@@ -93,6 +93,24 @@
         }
       }
     },
+    "history_lines": {
+      "type": "array",
+      "description": "Lines a past year's shown book leaves out although it prints them in a total, taken from another book that prints the line for the same year. The model's history adds each one; the build stops unless the line is absent from that year's budget and present, at this value, in the named book's processed rows on that page. The page prints each note under the chart.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["year", "slot", "account", "doc", "page", "value", "note"],
+        "properties": {
+          "year": {"type": "integer", "description": "The budget year the line belongs to (a past year, never the newest)."},
+          "slot": {"enum": ["property_tax", "interest", "other"], "description": "Which part of recurring income the line counts in; property_tax and interest must be one of the model's lines for that slot."},
+          "account": {"type": "string", "minLength": 1, "description": "The account code as budget.json spells it (e.g. A1700-6111)."},
+          "doc": {"type": "string", "minLength": 1, "description": "The book that prints the line: a file name or path inside sources/; it must also be listed under documents."},
+          "page": {"type": "integer", "minimum": 1, "description": "The PDF page the line is printed on."},
+          "value": {"type": "number", "description": "The line as printed, in dollars."},
+          "note": {"type": "string", "minLength": 1, "description": "The sentence under the chart; {year} and {value} (linked to the page) are filled in."}
+        }
+      }
+    },
     "text": {
       "type": "object",
       "additionalProperties": false,
