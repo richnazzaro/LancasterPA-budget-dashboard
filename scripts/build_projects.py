@@ -107,7 +107,7 @@ def build(gov) -> dict | None:
     projects = []
     for p in text["projects"]:
         pid = p["id"]
-        panels = {k: {kk: (vv if kk in ("title", "heading", "unpublished_row", "vote", "presentation", "decision", "level_head", "fold", "docs_fold") else md(vv)) for kk, vv in v.items()}
+        panels = {k: {kk: (vv if kk in ("title", "heading", "unpublished_row", "vote", "presentation", "decision", "level_head", "fold", "docs_fold", "scroll_hint") else md(vv)) for kk, vv in v.items()}
                   for k, v in p["panels"].items()}
         links = p.get("links") or {}
         projects.append({

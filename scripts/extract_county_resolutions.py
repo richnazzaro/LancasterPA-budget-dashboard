@@ -98,12 +98,14 @@ def column_edges(rows):
     for r in rows:
         text = " ".join(w["text"] for w in r)
         if re.match(r"^TOTAL \d{4} RECEIPTS\b", text):
-            # every amount on this row starts with "$"; each amount's last piece is its column's right edge
-            dollars = [i for i, w in enumerate(r) if w["text"] == "$"]
+            # every amount on this row starts with "$", printed apart ("$ 158,160,345", the 2023 resolution onward) or
+            # joined to its digits ("$158,160,345", the 2017-2022 resolutions); each amount's last piece is its
+            # column's right edge
+            dollars = [i for i, w in enumerate(r) if w["text"].startswith("$")]
             if len(dollars) != 3:
                 raise ValueError(f"TOTAL RECEIPTS row does not print three amounts: {text!r}")
             ends = [r[j - 1] for j in dollars[1:]] + [r[-1]]
-            if not all(AMOUNT_RE.match(w["text"]) for w in ends):
+            if not all(AMOUNT_RE.match(w["text"].lstrip("$")) for w in ends):
                 raise ValueError(f"TOTAL RECEIPTS row does not end its amounts in digits: {text!r}")
             return [w["x1"] for w in ends], r[dollars[0]]["x0"] - 3
     raise ValueError("no TOTAL <year> RECEIPTS row")

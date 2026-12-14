@@ -1,0 +1,1257 @@
+fiscal_year,section,fund,department_code,side,account,older,account_name,older_page,newer,newer_page,diff,differs
+2017,General Fund,,A1100,expense,7361,2778739.0,Program Support Payment,9.0,2778739.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7111,295549.0,Elected Officials,9.0,295549.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7112,0.0,,,0.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7113,107221.0,Professional,9.0,107221.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7114,195276.0,Staff,9.0,195276.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7121,45751.0,Fica,9.0,45751.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7122,51013.0,Retirement,9.0,51013.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7123,2213.0,Life Insurance,9.0,2213.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7127,351.0,Unemployment Comp,9.0,351.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7128,2924.0,Worker's Comp,9.0,2924.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7131,93600.0,Capital BlueCross,9.0,93600.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7132,2340.0,Dental,9.0,2340.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7133,495.0,Vision,9.0,495.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7215,3000.0,Office Supplies,9.0,3000.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7216,3400.0,Printing Supplies,9.0,3400.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7221,500.0,Food,9.0,500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7228,500.0,Other Equipment & Furniture,9.0,500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7318,66950.0,Other Professional Services,9.0,66950.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7321,2280.0,Telephone & Telegraph,9.0,2280.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7322,1500.0,Postage,9.0,1500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7323,4500.0,Travel - Mileage Reimbursement,9.0,4500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7326,5650.0,Advertising & Public Relations,9.0,5650.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7328,5000.0,Staff Development,9.0,5000.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7331,12138.0,Insurance,9.0,12138.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7332,3500.0,Printing,9.0,3500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7334,2400.0,Rent,9.0,2400.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7336,500.0,Equipment Maintenance & Repair,9.0,500.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7344,5700.0,Travel - Other,9.0,5700.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7361,5000.0,Program Support Payment,9.0,5000.0,9.0,0.0,False
+2017,General Fund,,A1111,expense,7367,29744.0,Association Dues,9.0,29744.0,9.0,0.0,False
+2017,General Fund,,A1111,revenue,6444,492366.0,Other Fees,6.0,492366.0,6.0,0.0,False
+2017,General Fund,,A1111,revenue,6721,8310.0,Rent & Royalty,6.0,8310.0,6.0,0.0,False
+2017,General Fund,,A1112,expense,7112,66646.0,Executive,9.0,66646.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7114,346558.0,Staff,9.0,346558.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7121,31610.0,Fica,9.0,31610.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7122,35246.0,Retirement,9.0,35246.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7123,1529.0,Life Insurance,9.0,1529.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7127,644.0,Unemployment Comp,9.0,644.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7128,2021.0,Worker's Comp,9.0,2021.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7131,114400.0,Capital BlueCross,9.0,114400.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7132,2860.0,Dental,9.0,2860.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7133,605.0,Vision,9.0,605.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7215,3000.0,Office Supplies,9.0,3000.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7244,3500.0,Equip & Motor Vehicle Supplies,9.0,3500.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7321,3180.0,Telephone & Telegraph,9.0,3180.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7322,2000.0,Postage,9.0,2000.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7323,450.0,Travel - Mileage Reimbursement,9.0,450.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7326,5600.0,Advertising & Public Relations,9.0,5600.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7331,5476.0,Insurance,9.0,5476.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7332,250.0,Printing,9.0,250.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7334,12029.0,Rent,9.0,12029.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7337,2300.0,Auto/Vehicle Maint & Repair,9.0,2300.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7367,850.0,Association Dues,9.0,850.0,9.0,0.0,False
+2017,General Fund,,A1112,expense,7533,0.0,Vehicles,9.0,0.0,,0.0,False
+2017,General Fund,,A1112,revenue,6741,50000.0,Sale Of Assets,6.0,50000.0,6.0,0.0,False
+2017,General Fund,,A1113,expense,7112,180262.0,Executive,9.0,180262.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7113,163312.0,Professional,9.0,163312.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7114,108397.0,Staff,9.0,108397.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7115,0.0,Wages,9.0,0.0,,0.0,False
+2017,General Fund,,A1113,expense,7121,34576.0,Fica,9.0,34576.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7122,38553.0,Retirement,9.0,38553.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7123,1672.0,Life Insurance,9.0,1672.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7127,468.0,Unemployment Comp,9.0,468.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7128,2210.0,Worker's Comp,9.0,2210.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7131,83200.0,Capital BlueCross,9.0,83200.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7132,2080.0,Dental,9.0,2080.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7133,440.0,Vision,9.0,440.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7215,12000.0,Office Supplies,10.0,12000.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7318,46000.0,Other Professional Services,10.0,46000.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7321,2675.0,Telephone & Telegraph,10.0,2675.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7322,2300.0,Postage,10.0,2300.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7323,1000.0,Travel - Mileage Reimbursement,10.0,1000.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7326,1600.0,Advertising & Public Relations,10.0,1600.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7328,3295.0,Staff Development,10.0,3295.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7329,15000.0,Transportation,10.0,15000.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7331,5208.0,Insurance,10.0,5208.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7332,1000.0,Printing,10.0,1000.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7334,1320.0,Rent,10.0,1320.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7336,994.0,Equipment Maintenance & Repair,10.0,994.0,9.0,0.0,False
+2017,General Fund,,A1113,expense,7387,58000.0,Wellness,10.0,58000.0,10.0,0.0,False
+2017,General Fund,,A1113,expense,7534,0.0,Computer Software,10.0,0.0,,0.0,False
+2017,General Fund,,A1113,revenue,6321,126966.0,State Grants,6.0,126966.0,6.0,0.0,False
+2017,General Fund,,A1114,expense,7312,14500.0,Management Consulting,10.0,14500.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7326,4480.0,Advertising & Public Relations,10.0,4480.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7328,19800.0,Staff Development,10.0,19800.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7334,1945128.0,Rent,10.0,1945128.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7336,440380.0,Equipment Maintenance & Repair,10.0,440380.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7344,3000.0,Travel - Other,10.0,3000.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7345,334898.0,Other Contractual Services,10.0,334898.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7347,25000.0,Refunds,10.0,25000.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7376,450000.0,Constable Costs,10.0,450000.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7377,450000.0,Sheriff Constables,10.0,450000.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7531,0.0,Furniture & Fixtures,10.0,0.0,,0.0,False
+2017,General Fund,,A1114,expense,7536,347320.0,Computer Hardware,10.0,347320.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7951,9191577.0,Interest Expense,10.0,9191577.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7952,65550.0,Bank Charges,10.0,65550.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7953,16898400.0,Bond Redemption,10.0,16898400.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7955,0.0,,,0.0,10.0,0.0,False
+2017,General Fund,,A1114,expense,7965,11952357.0,Transfers To Other Funds,10.0,11952357.0,10.0,0.0,False
+2017,General Fund,,A1114,revenue,6444,715384.0,Other Fees,6.0,715384.0,6.0,0.0,False
+2017,General Fund,,A1114,revenue,6711,125000.0,Interest,6.0,125000.0,6.0,0.0,False
+2017,General Fund,,A1114,revenue,6721,1161378.0,Rent & Royalty,6.0,1161378.0,6.0,0.0,False
+2017,General Fund,,A1114,revenue,6725,325814.0,Tax Credit Subsidy,6.0,325814.0,6.0,0.0,False
+2017,General Fund,,A1114,revenue,6964,2925983.0,Indirect Revenue,6.0,2925983.0,6.0,0.0,False
+2017,General Fund,,A1150,expense,7361,94455.0,Program Support Payment,10.0,94455.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7112,88735.0,Executive,10.0,88735.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7114,874527.0,Staff,10.0,874527.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7115,13606.0,Wages,10.0,13606.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7121,74730.0,Fica,10.0,74730.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7122,82166.0,Retirement,10.0,82166.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7123,3562.0,Life Insurance,10.0,3562.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7127,1287.0,Unemployment Comp,10.0,1287.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7128,4777.0,Worker's Comp,10.0,4777.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7131,218400.0,Capital BlueCross,10.0,218400.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7132,5460.0,Dental,10.0,5460.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7133,1155.0,Vision,10.0,1155.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7215,7500.0,Office Supplies,10.0,7500.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7318,135710.0,Other Professional Services,10.0,135710.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7321,4120.0,Telephone & Telegraph,10.0,4120.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7322,18500.0,Postage,10.0,18500.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7323,40734.0,Travel - Mileage Reimbursement,10.0,40734.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7326,6000.0,Advertising & Public Relations,10.0,6000.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7328,14100.0,Staff Development,10.0,14100.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7331,11456.0,Insurance,10.0,11456.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7332,5000.0,Printing,10.0,5000.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7334,0.0,Rent,10.0,0.0,,0.0,False
+2017,General Fund,,A1212,expense,7336,3000.0,Equipment Maintenance & Repair,10.0,3000.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7343,6800.0,Travel-Certification-Licenses,10.0,6800.0,10.0,0.0,False
+2017,General Fund,,A1212,expense,7345,0.0,Other Contractual Services,10.0,0.0,,0.0,False
+2017,General Fund,,A1212,expense,7367,4335.0,Association Dues,10.0,4335.0,10.0,0.0,False
+2017,General Fund,,A1212,revenue,6323,1000.0,State Direct,6.0,1000.0,6.0,0.0,False
+2017,General Fund,,A1212,revenue,6439,300.0,Mapping & Publication,6.0,300.0,6.0,0.0,False
+2017,General Fund,,A1212,revenue,6444,7500.0,Other Fees,6.0,7500.0,6.0,0.0,False
+2017,General Fund,,A1218,expense,7114,121520.0,Staff,10.0,121520.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7115,10951.0,Wages,10.0,10951.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7121,10134.0,Fica,10.0,10134.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7122,11300.0,Retirement,10.0,11300.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7123,450.0,Life Insurance,10.0,450.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7127,234.0,Unemployment Comp,11.0,234.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7128,648.0,Worker's Comp,11.0,648.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7131,31200.0,Capital BlueCross,11.0,31200.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7132,780.0,Dental,11.0,780.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7133,165.0,Vision,11.0,165.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7215,2500.0,Office Supplies,11.0,2500.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7244,5500.0,Equip & Motor Vehicle Supplies,11.0,5500.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7321,2200.0,Telephone & Telegraph,11.0,2200.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7322,2000.0,Postage,11.0,2000.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7323,2000.0,Travel - Mileage Reimbursement,11.0,2000.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7326,500.0,Advertising & Public Relations,11.0,500.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7328,4500.0,Staff Development,11.0,4500.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7331,1883.0,Insurance,11.0,1883.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7332,500.0,Printing,11.0,500.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7334,8640.0,Rent,11.0,8640.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7336,1850.0,Equipment Maintenance & Repair,11.0,1850.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7361,2200.0,Program Support Payment,11.0,2200.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7381,24000.0,Headstones,11.0,24000.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7382,105000.0,Burials,11.0,105000.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7383,27000.0,Flags & Markers,11.0,27000.0,10.0,0.0,False
+2017,General Fund,,A1218,expense,7384,9000.0,Maintenance Of Graves,11.0,9000.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7113,357080.0,Professional,11.0,357080.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7114,48142.0,Staff,11.0,48142.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7115,52250.0,Wages,11.0,52250.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7121,34997.0,Fica,11.0,34997.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7122,39022.0,Retirement,11.0,39022.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7123,1499.0,Life Insurance,11.0,1499.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7127,410.0,Unemployment Comp,11.0,410.0,10.0,0.0,False
+2017,General Fund,,A1219,expense,7128,2237.0,Worker's Comp,11.0,2237.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7131,62400.0,Capital BlueCross,11.0,62400.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7132,1560.0,Dental,11.0,1560.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7133,330.0,Vision,11.0,330.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7215,800.0,Office Supplies,11.0,800.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7216,250.0,Printing Supplies,11.0,250.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7314,606000.0,Legal,11.0,606000.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7321,610.0,Telephone & Telegraph,11.0,610.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7322,4750.0,Postage,11.0,4750.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7323,600.0,Travel - Mileage Reimbursement,11.0,600.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7328,7632.0,Staff Development,11.0,7632.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7331,5281.0,Insurance,11.0,5281.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7332,825.0,Printing,11.0,825.0,11.0,0.0,False
+2017,General Fund,,A1219,expense,7336,600.0,Equipment Maintenance & Repair,11.0,600.0,11.0,0.0,False
+2017,General Fund,,A1219,revenue,6414,20000.0,Bail Forfeits,6.0,20000.0,6.0,0.0,False
+2017,General Fund,,A1219,revenue,6444,172342.0,Other Fees,6.0,172342.0,6.0,0.0,False
+2017,General Fund,,A1220,expense,7112,77564.0,Executive,11.0,77564.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7114,184675.0,Staff,11.0,184675.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7115,126176.0,Wages,11.0,126176.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7121,29714.0,Fica,11.0,29714.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7122,24908.0,Retirement,11.0,24908.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7123,971.0,Life Insurance,11.0,971.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7127,988.0,Unemployment Comp,11.0,988.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7128,1899.0,Worker's Comp,11.0,1899.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7131,83200.0,Capital BlueCross,11.0,83200.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7132,2080.0,Dental,11.0,2080.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7133,440.0,Vision,11.0,440.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7213,550.0,"Books, Films, & Materials",11.0,550.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7215,6500.0,Office Supplies,11.0,6500.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7221,800.0,Food,11.0,800.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7228,9000.0,Other Equipment & Furniture,11.0,9000.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7244,1500.0,Equip & Motor Vehicle Supplies,11.0,1500.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7318,342450.0,Other Professional Services,11.0,342450.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7321,6200.0,Telephone & Telegraph,11.0,6200.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7322,42910.0,Postage,11.0,42910.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7323,5875.0,Travel - Mileage Reimbursement,11.0,5875.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7324,18400.0,Freight & Messenger,11.0,18400.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7326,31785.0,Advertising & Public Relations,11.0,31785.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7328,1489.0,Staff Development,12.0,1489.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7331,5000.0,Insurance,12.0,5000.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7332,278816.0,Printing,12.0,278816.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7333,100.0,Bonding Premium,12.0,100.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7334,82560.0,Rent,12.0,82560.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7335,2500.0,Electric,12.0,2500.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7336,148162.0,Equipment Maintenance & Repair,12.0,148162.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7338,3000.0,Heat,12.0,3000.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7344,850.0,Travel - Other,12.0,850.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7345,15360.0,Other Contractual Services,12.0,15360.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7346,100.0,Misc Services,12.0,100.0,11.0,0.0,False
+2017,General Fund,,A1220,expense,7376,12000.0,Constable Costs,12.0,12000.0,11.0,0.0,False
+2017,General Fund,,A1220,revenue,6323,0.0,State Direct,6.0,0.0,,0.0,False
+2017,General Fund,,A1220,revenue,6444,1500.0,Other Fees,6.0,1500.0,6.0,0.0,False
+2017,General Fund,,A1220,revenue,6463,100.0,Concessions,6.0,100.0,6.0,0.0,False
+2017,General Fund,,A1400,expense,7111,85459.0,Elected Officials,12.0,85459.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7112,39146.0,Executive,12.0,39146.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7113,77566.0,Professional,12.0,77566.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7114,231754.0,Staff,12.0,231754.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7115,30490.0,Wages,12.0,30490.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7121,35528.0,Fica,12.0,35528.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7122,37014.0,Retirement,12.0,37014.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7123,1606.0,Life Insurance,12.0,1606.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7127,705.0,Unemployment Comp,12.0,705.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7128,2271.0,Worker's Comp,12.0,2271.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7131,104000.0,Capital BlueCross,12.0,104000.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7132,2600.0,Dental,12.0,2600.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7133,550.0,Vision,12.0,550.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7212,14235.0,Forms & Documents,12.0,14235.0,12.0,0.0,False
+2017,General Fund,,A1400,expense,7213,424.0,"Books, Films, & Materials",12.0,424.0,12.0,0.0,False
+2017,General Fund,,A1400,expense,7215,6098.0,Office Supplies,12.0,6098.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7228,1640.0,Other Equipment & Furniture,12.0,1640.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7314,1986.0,Legal,12.0,1986.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7321,3651.0,Telephone & Telegraph,12.0,3651.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7322,13096.0,Postage,12.0,13096.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7323,3512.0,Travel - Mileage Reimbursement,12.0,3512.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7326,225.0,Advertising & Public Relations,12.0,225.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7328,7395.0,Staff Development,12.0,7395.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7331,5823.0,Insurance,12.0,5823.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7332,2812.0,Printing,12.0,2812.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7334,5051.0,Rent,12.0,5051.0,11.0,0.0,False
+2017,General Fund,,A1400,expense,7336,10258.0,Equipment Maintenance & Repair,12.0,10258.0,11.0,0.0,False
+2017,General Fund,,A1400,revenue,6163,2100000.0,Delinquent Tax,6.0,2100000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6164,135000.0,Delinquent Tax/Interest,6.0,135000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6211,60000.0,Dog Licenses,6.0,60000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6212,200.0,Fish Licenses,6.0,200.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6213,27000.0,Hunting Licenses,6.0,27000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6251,600.0,Firearms Licenses,6.0,600.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6252,30000.0,Bingo Licenses,6.0,30000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6415,180000.0,Delinquent Tax Fees,6.0,180000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6442,800000.0,Real Estate Fee,6.0,800000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6444,159000.0,Other Fees,6.0,159000.0,6.0,0.0,False
+2017,General Fund,,A1400,revenue,6467,68000.0,Excise Tax Reimbursement,6.0,68000.0,6.0,0.0,False
+2017,General Fund,,A1511,expense,7111,85459.0,Elected Officials,12.0,85459.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7112,0.0,Executive,12.0,0.0,,0.0,False
+2017,General Fund,,A1511,expense,7113,908517.0,Professional,12.0,908517.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7114,232267.0,Staff,12.0,232267.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7115,10030.0,Wages,12.0,10030.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7121,94575.0,Fica,12.0,94575.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7122,104599.0,Retirement,12.0,104599.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7123,4538.0,Life Insurance,12.0,4538.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7127,1346.0,Unemployment Comp,12.0,1346.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7128,6045.0,Worker's Comp,12.0,6045.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7131,234000.0,Capital BlueCross,12.0,234000.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7132,5850.0,Dental,12.0,5850.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7133,1238.0,Vision,12.0,1238.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7212,1750.0,Forms & Documents,12.0,1750.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7213,100.0,"Books, Films, & Materials",12.0,100.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7215,3500.0,Office Supplies,12.0,3500.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7228,200.0,Other Equipment & Furniture,12.0,200.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7311,135725.0,Accounting & Auditing,12.0,135725.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7314,2000.0,Legal,12.0,2000.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7317,15424.0,Solicitor,12.0,15424.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7321,4500.0,Telephone & Telegraph,12.0,4500.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7322,20500.0,Postage,12.0,20500.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7323,1500.0,Travel - Mileage Reimbursement,12.0,1500.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7326,1500.0,Advertising & Public Relations,12.0,1500.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7328,13899.0,Staff Development,12.0,13899.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7331,15143.0,Insurance,13.0,15143.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7332,5024.0,Printing,13.0,5024.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7334,10642.0,Rent,13.0,10642.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7336,1649.0,Equipment Maintenance & Repair,13.0,1649.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7343,2522.0,Travel-Certification-Licenses,13.0,2522.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7344,1560.0,Travel - Other,13.0,1560.0,12.0,0.0,False
+2017,General Fund,,A1511,expense,7536,4700.0,Computer Hardware,13.0,4700.0,12.0,0.0,False
+2017,General Fund,,A1511,revenue,6444,200.0,Other Fees,6.0,200.0,6.0,0.0,False
+2017,General Fund,,A1611,expense,7111,85459.0,Elected Officials,13.0,85459.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7113,70995.0,Professional,13.0,70995.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7114,213297.0,Staff,13.0,213297.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7115,11315.0,Wages,13.0,11315.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7121,29152.0,Fica,13.0,29152.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7122,32505.0,Retirement,13.0,32505.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7123,1367.0,Life Insurance,13.0,1367.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7127,527.0,Unemployment Comp,13.0,527.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7128,1863.0,Worker's Comp,13.0,1863.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7131,93600.0,Capital BlueCross,13.0,93600.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7132,2340.0,Dental,13.0,2340.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7133,495.0,Vision,13.0,495.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7213,4000.0,"Books, Films, & Materials",13.0,4000.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7215,4900.0,Office Supplies,13.0,4900.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7216,1580.0,Printing Supplies,13.0,1580.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7251,1200.0,Other Software,13.0,1200.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7317,5400.0,Solicitor,13.0,5400.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7318,79280.0,Other Professional Services,13.0,79280.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7321,2290.0,Telephone & Telegraph,13.0,2290.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7322,708.0,Postage,13.0,708.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7323,3900.0,Travel - Mileage Reimbursement,13.0,3900.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7328,3095.0,Staff Development,13.0,3095.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7331,4434.0,Insurance,13.0,4434.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7332,1785.0,Printing,13.0,1785.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7334,66417.0,Rent,13.0,66417.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7336,9415.0,Equipment Maintenance & Repair,13.0,9415.0,12.0,0.0,False
+2017,General Fund,,A1611,expense,7346,250.0,Misc Services,13.0,250.0,12.0,0.0,False
+2017,General Fund,,A1611,revenue,6215,1000.0,Office Comm/Notary,6.0,1000.0,6.0,0.0,False
+2017,General Fund,,A1611,revenue,6216,180000.0,Pa Stamps,6.0,180000.0,6.0,0.0,False
+2017,General Fund,,A1611,revenue,6231,350000.0,Local Realty Tax,6.0,350000.0,6.0,0.0,False
+2017,General Fund,,A1611,revenue,6412,1147000.0,Record Legal Instruments,6.0,1147000.0,6.0,0.0,False
+2017,General Fund,,A1611,revenue,6441,60000.0,Secured Tranasaction,6.0,60000.0,6.0,0.0,False
+2017,General Fund,,A1611,revenue,6444,142300.0,Other Fees,6.0,142300.0,6.0,0.0,False
+2017,General Fund,,A1700,expense,7119,43086.0,Tax Collectors,13.0,43086.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7121,3292.0,Fica,13.0,3292.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7215,200.0,Office Supplies,13.0,200.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7322,57533.0,Postage,13.0,57533.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7331,519.0,Insurance,13.0,519.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7332,500.0,Printing,13.0,500.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7333,8260.0,Bonding Premium,13.0,8260.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7346,5000.0,Misc Services,13.0,5000.0,12.0,0.0,False
+2017,General Fund,,A1700,expense,7356,14352.0,Commission To Tax Collectors,13.0,14352.0,12.0,0.0,False
+2017,General Fund,,A1700,revenue,6111,117476526.0,Real Estate At Discount,6.0,117476526.0,6.0,0.0,False
+2017,General Fund,,A1800,expense,7113,230364.0,Professional,13.0,230364.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7114,328532.0,Staff,13.0,328532.0,12.0,0.0,False
+2017,General Fund,,A1800,expense,7115,154112.0,Wages,13.0,154112.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7121,54545.0,Fica,13.0,54545.0,12.0,0.0,False
+2017,General Fund,,A1800,expense,7122,49374.0,Retirement,13.0,49374.0,12.0,0.0,False
+2017,General Fund,,A1800,expense,7123,2068.0,Life Insurance,13.0,2068.0,12.0,0.0,False
+2017,General Fund,,A1800,expense,7127,1624.0,Unemployment Comp,13.0,1624.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7128,25126.0,Worker's Comp,13.0,25126.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7131,135200.0,Capital BlueCross,13.0,135200.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7132,3380.0,Dental,13.0,3380.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7133,715.0,Vision,13.0,715.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7215,4443.0,Office Supplies,13.0,4443.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7227,6927.0,Other Oper Supplies,13.0,6927.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7228,2171.0,Other Equipment & Furniture,13.0,2171.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7229,2966.0,Uniforms,13.0,2966.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7232,1380.0,Medical & Dental Supplies,13.0,1380.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7241,800.0,Building & Bridge Supplies,13.0,800.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7244,14000.0,Equip & Motor Vehicle Supplies,13.0,14000.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7318,750.0,Other Professional Services,13.0,750.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7321,9880.0,Telephone & Telegraph,13.0,9880.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7322,1276.0,Postage,14.0,1276.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7323,7672.0,Travel - Mileage Reimbursement,14.0,7672.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7326,0.0,Advertising & Public Relations,14.0,0.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7328,2987.0,Staff Development,14.0,2987.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7331,13830.0,Insurance,14.0,13830.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7332,1359.0,Printing,14.0,1359.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7334,0.0,,,0.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7336,2078.0,Equipment Maintenance & Repair,14.0,2078.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7337,5000.0,Auto/Vehicle Maint & Repair,14.0,5000.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7345,15800.0,Other Contractual Services,14.0,15800.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7354,23624.0,Payment For Local Services,14.0,23624.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7522,16000.0,Building Improvements,14.0,16000.0,13.0,0.0,False
+2017,General Fund,,A1800,expense,7534,0.0,Computer Software,14.0,0.0,,0.0,False
+2017,General Fund,,A1800,expense,7952,3250.0,Bank Charges,14.0,3250.0,13.0,0.0,False
+2017,General Fund,,A1800,revenue,6413,1550.0,County Fines,6.0,1550.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6444,2150.0,Other Fees,6.0,2150.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6461,46095.0,Season Pass Collections,6.0,46095.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6462,117600.0,Admission Fees,6.0,117600.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6463,400.0,Concessions,6.0,400.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6464,78200.0,Recreation & Education Fees,6.0,78200.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6465,73000.0,Pavilion Fees,6.0,73000.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6721,96596.0,Rent & Royalty,6.0,96596.0,6.0,0.0,False
+2017,General Fund,,A1800,revenue,6753,500.0,Reimbursement For Damage,6.0,500.0,6.0,0.0,False
+2017,General Fund,,A2100,expense,7113,77185.0,Professional,14.0,77185.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7114,82542.0,Staff,14.0,82542.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7115,70391.0,Wages,14.0,70391.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7121,17604.0,Fica,14.0,17604.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7122,14523.0,Retirement,14.0,14523.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7123,592.0,Life Insurance,14.0,592.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7127,566.0,Unemployment Comp,14.0,566.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7128,1125.0,Worker's Comp,14.0,1125.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7131,31200.0,Capital BlueCross,14.0,31200.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7132,780.0,Dental,14.0,780.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7133,165.0,Vision,14.0,165.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7213,15500.0,"Books, Films, & Materials",14.0,15500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7215,2000.0,Office Supplies,14.0,2000.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7221,63000.0,Food,14.0,63000.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7222,500.0,Cleaning Supplies,14.0,500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7225,500.0,Clothing,14.0,500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7227,15600.0,Other Oper Supplies,14.0,15600.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7232,500.0,Medical & Dental Supplies,14.0,500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7244,10000.0,Equip & Motor Vehicle Supplies,14.0,10000.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7318,12500.0,Other Professional Services,14.0,12500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7321,15000.0,Telephone & Telegraph,14.0,15000.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7322,1400.0,Postage,14.0,1400.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7323,250.0,Travel - Mileage Reimbursement,14.0,250.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7326,150.0,Advertising & Public Relations,14.0,150.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7331,17578.0,Insurance,14.0,17578.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7332,500.0,Printing,14.0,500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7334,10211.0,Rent,14.0,10211.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7336,81850.0,Equipment Maintenance & Repair,14.0,81850.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7337,7500.0,Auto/Vehicle Maint & Repair,14.0,7500.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7338,7000.0,Heat,14.0,7000.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7344,250.0,Travel - Other,14.0,250.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7522,0.0,,,0.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7531,0.0,,,0.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7532,0.0,Machnry & Equipment,14.0,0.0,13.0,0.0,False
+2017,General Fund,,A2100,expense,7534,0.0,Computer Software,14.0,0.0,,0.0,False
+2017,General Fund,,A2100,expense,7952,500.0,Bank Charges,14.0,500.0,13.0,0.0,False
+2017,General Fund,,A2100,revenue,6444,55000.0,Other Fees,6.0,55000.0,6.0,0.0,False
+2017,General Fund,,A2100,revenue,6465,170000.0,Pavilion Fees,6.0,170000.0,6.0,0.0,False
+2017,General Fund,,A2100,revenue,6469,66072.0,Training Fees,6.0,66072.0,6.0,0.0,False
+2017,General Fund,,A2311,expense,7112,99950.0,Executive,14.0,99950.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7113,1483150.0,Professional,14.0,1483150.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7114,525394.0,Staff,14.0,525394.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7115,70065.0,Wages,14.0,70065.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7121,166660.0,Fica,14.0,166660.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7122,185831.0,Retirement,14.0,185831.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7123,7802.0,Life Insurance,14.0,7802.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7127,2282.0,Unemployment Comp,14.0,2282.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7128,10653.0,Worker's Comp,14.0,10653.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7131,395200.0,Capital BlueCross,14.0,395200.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7132,9880.0,Dental,14.0,9880.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7133,2090.0,Vision,14.0,2090.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7213,30337.0,"Books, Films, & Materials",14.0,30337.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7215,7000.0,Office Supplies,14.0,7000.0,13.0,0.0,False
+2017,General Fund,,A2311,expense,7228,450.0,Other Equipment & Furniture,14.0,450.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7251,2546.0,Other Software,14.0,2546.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7252,1300.0,Other Hardware,14.0,1300.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7318,138558.0,Other Professional Services,15.0,138558.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7321,5525.0,Telephone & Telegraph,15.0,5525.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7322,4300.0,Postage,15.0,4300.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7323,14000.0,Travel - Mileage Reimbursement,15.0,14000.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7326,0.0,Advertising & Public Relations,15.0,0.0,,0.0,False
+2017,General Fund,,A2311,expense,7328,14240.0,Staff Development,15.0,14240.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7331,54465.0,Insurance,15.0,54465.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7332,3000.0,Printing,15.0,3000.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7334,8415.0,Rent,15.0,8415.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7336,200.0,Equipment Maintenance & Repair,15.0,200.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7343,1110.0,Travel-Certification-Licenses,15.0,1110.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7345,7025.0,Other Contractual Services,15.0,7025.0,14.0,0.0,False
+2017,General Fund,,A2311,expense,7531,3900.0,Furniture & Fixtures,15.0,3900.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7112,110198.0,Executive,15.0,110198.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7114,285062.0,Staff,15.0,285062.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7121,30237.0,Fica,15.0,30237.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7122,33716.0,Retirement,15.0,33716.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7123,1464.0,Life Insurance,15.0,1464.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7127,410.0,Unemployment Comp,15.0,410.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7128,1933.0,Worker's Comp,15.0,1933.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7131,72800.0,Capital BlueCross,15.0,72800.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7132,1820.0,Dental,15.0,1820.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7133,385.0,Vision,15.0,385.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7213,7750.0,"Books, Films, & Materials",15.0,7750.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7215,9250.0,Office Supplies,15.0,9250.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7221,1950.0,Food,15.0,1950.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7225,1500.0,Clothing,15.0,1500.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7228,23616.0,Other Equipment & Furniture,15.0,23616.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7241,10000.0,Building & Bridge Supplies,15.0,10000.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7244,1800.0,Equip & Motor Vehicle Supplies,15.0,1800.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7314,1000.0,Legal,15.0,1000.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7316,0.0,Hospital Services,15.0,0.0,,0.0,False
+2017,General Fund,,A2400,expense,7318,115205.0,Other Professional Services,15.0,115205.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7321,43834.0,Telephone & Telegraph,15.0,43834.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7322,3300.0,Postage,15.0,3300.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7323,8855.0,Travel - Mileage Reimbursement,15.0,8855.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7326,100.0,Advertising & Public Relations,15.0,100.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7328,14350.0,Staff Development,15.0,14350.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7331,40456.0,Insurance,15.0,40456.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7332,585.0,Printing,15.0,585.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7334,187386.0,Rent,15.0,187386.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7335,0.0,,,0.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7336,2850.0,Equipment Maintenance & Repair,15.0,2850.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7337,2000.0,Auto/Vehicle Maint & Repair,15.0,2000.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7354,75500.0,Payment For Local Services,15.0,75500.0,14.0,0.0,False
+2017,General Fund,,A2400,expense,7367,3100.0,Association Dues,15.0,3100.0,14.0,0.0,False
+2017,General Fund,,A2400,revenue,6321,292024.0,State Grants,6.0,292024.0,6.0,0.0,False
+2017,General Fund,,A2400,revenue,6444,106000.0,Other Fees,6.0,106000.0,6.0,0.0,False
+2017,General Fund,,A2400,revenue,6454,56600.0,Other Support,6.0,56600.0,6.0,0.0,False
+2017,General Fund,,A2413,expense,7112,118810.0,Executive,15.0,118810.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7113,96554.0,Professional,15.0,96554.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7114,4519926.0,Staff,15.0,4519926.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7115,254432.0,Wages,15.0,254432.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7121,381714.0,Fica,15.0,381714.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7122,410966.0,Retirement,15.0,410966.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7123,17518.0,Life Insurance,15.0,17518.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7127,6643.0,Unemployment Comp,15.0,6643.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7128,24400.0,Worker's Comp,15.0,24400.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7131,998400.0,Capital BlueCross,15.0,998400.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7132,24960.0,Dental,15.0,24960.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7133,5280.0,Vision,15.0,5280.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7213,603.0,"Books, Films, & Materials",15.0,603.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7215,13375.0,Office Supplies,15.0,13375.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7221,5000.0,Food,15.0,5000.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7222,5000.0,Cleaning Supplies,15.0,5000.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7226,750.0,Agricultrl Supplies,15.0,750.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7228,3375.0,Other Equipment & Furniture,15.0,3375.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7241,8000.0,Building & Bridge Supplies,15.0,8000.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7244,35000.0,Equip & Motor Vehicle Supplies,16.0,35000.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7252,2000.0,Other Hardware,16.0,2000.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7318,438680.0,Other Professional Services,16.0,438680.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7321,857360.0,Telephone & Telegraph,16.0,857360.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7322,1000.0,Postage,16.0,1000.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7323,10000.0,Travel - Mileage Reimbursement,16.0,10000.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7324,700.0,Freight & Messenger,16.0,700.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7326,9000.0,Advertising & Public Relations,16.0,9000.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7328,20568.0,Staff Development,16.0,20568.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7331,80138.0,Insurance,16.0,80138.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7332,250.0,Printing,16.0,250.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7334,324306.0,Rent,16.0,324306.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7335,50000.0,Electric,16.0,50000.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7336,1331521.0,Equipment Maintenance & Repair,16.0,1331521.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7337,12500.0,Auto/Vehicle Maint & Repair,16.0,12500.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7343,0.0,Travel-Certification-Licenses,16.0,0.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7344,4100.0,Travel - Other,16.0,4100.0,14.0,0.0,False
+2017,General Fund,,A2413,expense,7346,2250.0,Misc Services,16.0,2250.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7532,27900.0,Machnry & Equipment,16.0,27900.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7533,0.0,Vehicles,16.0,0.0,,0.0,False
+2017,General Fund,,A2413,expense,7534,29750.0,Computer Software,16.0,29750.0,15.0,0.0,False
+2017,General Fund,,A2413,expense,7536,105090.0,Computer Hardware,16.0,105090.0,15.0,0.0,False
+2017,General Fund,,A2413,revenue,6444,9253844.0,Other Fees,7.0,9253844.0,6.0,0.0,False
+2017,General Fund,,A2413,revenue,6734,180153.0,Refunds,7.0,180153.0,6.0,0.0,False
+2017,General Fund,,A2600,expense,7112,117681.0,Executive,16.0,117681.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7113,1275343.0,Professional,16.0,1275343.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7114,233783.0,Staff,16.0,233783.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7115,28197.0,Wages,16.0,28197.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7121,126608.0,Fica,16.0,126608.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7122,138767.0,Retirement,16.0,138767.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7123,6017.0,Life Insurance,16.0,6017.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7127,1879.0,Unemployment Comp,16.0,1879.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7128,8093.0,Worker's Comp,16.0,8093.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7131,312000.0,Capital BlueCross,16.0,312000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7132,7800.0,Dental,16.0,7800.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7133,1650.0,Vision,16.0,1650.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7213,300.0,"Books, Films, & Materials",16.0,300.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7215,12000.0,Office Supplies,16.0,12000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7227,600.0,Other Oper Supplies,16.0,600.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7228,2600.0,Other Equipment & Furniture,16.0,2600.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7244,2200.0,Equip & Motor Vehicle Supplies,16.0,2200.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7251,2000.0,Other Software,16.0,2000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7252,995.0,Other Hardware,16.0,995.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7317,5000.0,Solicitor,16.0,5000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7318,88995.0,Other Professional Services,16.0,88995.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7321,6150.0,Telephone & Telegraph,16.0,6150.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7322,5000.0,Postage,16.0,5000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7323,10610.0,Travel - Mileage Reimbursement,16.0,10610.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7326,12450.0,Advertising & Public Relations,16.0,12450.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7328,24453.0,Staff Development,16.0,24453.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7329,6000.0,Transportation,16.0,6000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7331,20471.0,Insurance,16.0,20471.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7332,3000.0,Printing,16.0,3000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7334,21735.0,Rent,16.0,21735.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7336,25161.0,Equipment Maintenance & Repair,16.0,25161.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7344,10000.0,Travel - Other,16.0,10000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7345,19200.0,Other Contractual Services,16.0,19200.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7354,50600.0,Payment For Local Services,16.0,50600.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7361,42500.0,Program Support Payment,16.0,42500.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7534,10000.0,Computer Software,16.0,10000.0,15.0,0.0,False
+2017,General Fund,,A2600,expense,7952,0.0,Bank Charges,16.0,0.0,,0.0,False
+2017,General Fund,,A2600,revenue,6311,732956.0,Federal Grants,7.0,732956.0,6.0,0.0,False
+2017,General Fund,,A2600,revenue,6321,95000.0,State Grants,7.0,95000.0,6.0,0.0,False
+2017,General Fund,,A2600,revenue,6417,85000.0,Zoning & Subdivision Fees,7.0,85000.0,6.0,0.0,False
+2017,General Fund,,A2600,revenue,6439,25.0,Mapping & Publication,7.0,25.0,6.0,0.0,False
+2017,General Fund,,A2700,expense,7113,256294.0,Professional,16.0,256294.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7114,32994.0,Staff,16.0,32994.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7115,18850.0,Wages,16.0,18850.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7121,23573.0,Fica,16.0,23573.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7122,26284.0,Retirement,16.0,26284.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7123,1070.0,Life Insurance,17.0,1070.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7127,351.0,Unemployment Comp,17.0,351.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7128,1507.0,Worker's Comp,17.0,1507.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7131,52000.0,Capital BlueCross,17.0,52000.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7132,1300.0,Dental,17.0,1300.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7133,275.0,Vision,17.0,275.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7215,6000.0,Office Supplies,17.0,6000.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7319,1240.0,Advisory Council,17.0,1240.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7321,1810.0,Telephone & Telegraph,17.0,1810.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7322,4104.0,Postage,17.0,4104.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7323,3753.0,Travel - Mileage Reimbursement,17.0,3753.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7326,2000.0,Advertising & Public Relations,17.0,2000.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7328,1380.0,Staff Development,17.0,1380.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7331,3660.0,Insurance,17.0,3660.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7332,3500.0,Printing,17.0,3500.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7334,1710.0,Rent,17.0,1710.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7336,818.0,Equipment Maintenance & Repair,17.0,818.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7344,600.0,Travel - Other,17.0,600.0,15.0,0.0,False
+2017,General Fund,,A2700,expense,7345,2148.0,Other Contractual Services,17.0,2148.0,15.0,0.0,False
+2017,General Fund,,A2700,revenue,6323,301500.0,State Direct,7.0,301500.0,6.0,0.0,False
+2017,General Fund,,A2800,expense,7112,117682.0,Executive,17.0,117682.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7113,2102936.0,Professional,17.0,2102936.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7114,354708.0,Staff,17.0,354708.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7115,60715.0,Wages,17.0,60715.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7121,201657.0,Fica,17.0,201657.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7122,219675.0,Retirement,17.0,219675.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7123,9528.0,Life Insurance,17.0,9528.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7127,2984.0,Unemployment Comp,17.0,2984.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7128,12890.0,Worker's Comp,17.0,12890.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7131,499200.0,Capital BlueCross,17.0,499200.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7132,12480.0,Dental,17.0,12480.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7133,2640.0,Vision,17.0,2640.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7213,500.0,"Books, Films, & Materials",17.0,500.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7215,12000.0,Office Supplies,17.0,12000.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7216,6035.0,Printing Supplies,17.0,6035.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7228,400.0,Other Equipment & Furniture,17.0,400.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7244,2000.0,Equip & Motor Vehicle Supplies,17.0,2000.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7251,11550.0,Other Software,17.0,11550.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7252,24000.0,Other Hardware,17.0,24000.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7318,186775.0,Other Professional Services,17.0,186775.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7321,148039.0,Telephone & Telegraph,17.0,148039.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7322,2197.0,Postage,17.0,2197.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7323,6350.0,Travel - Mileage Reimbursement,17.0,6350.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7324,600.0,Freight & Messenger,17.0,600.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7326,200.0,Advertising & Public Relations,17.0,200.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7328,28885.0,Staff Development,17.0,28885.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7331,32815.0,Insurance,17.0,32815.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7332,75.0,Printing,17.0,75.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7334,6460.0,Rent,17.0,6460.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7336,1505011.0,Equipment Maintenance & Repair,17.0,1505011.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7337,600.0,Auto/Vehicle Maint & Repair,17.0,600.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7343,1500.0,Travel-Certification-Licenses,17.0,1500.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7344,1500.0,Travel - Other,17.0,1500.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7361,140875.0,Program Support Payment,17.0,140875.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7534,164550.0,Computer Software,17.0,164550.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7536,296000.0,Computer Hardware,17.0,296000.0,16.0,0.0,False
+2017,General Fund,,A2800,expense,7952,600.0,Bank Charges,17.0,600.0,16.0,0.0,False
+2017,General Fund,,A2800,revenue,6416,89235.0,Service Fees,7.0,89235.0,7.0,0.0,False
+2017,General Fund,,A2800,revenue,6439,13500.0,Mapping & Publication,7.0,13500.0,7.0,0.0,False
+2017,General Fund,,A2800,revenue,6444,710333.0,Other Fees,7.0,710333.0,7.0,0.0,False
+2017,General Fund,,A3100,expense,7112,117681.0,Executive,17.0,117681.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7113,87730.0,Professional,17.0,87730.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7114,1406664.0,Staff,17.0,1406664.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7115,111870.0,Wages,17.0,111870.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7121,131882.0,Fica,17.0,131882.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7122,138905.0,Retirement,17.0,138905.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7123,5963.0,Life Insurance,17.0,5963.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7127,2796.0,Unemployment Comp,17.0,2796.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7128,3482.0,Worker's Comp,18.0,3482.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7131,384800.0,Capital BlueCross,18.0,384800.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7132,9620.0,Dental,18.0,9620.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7133,2035.0,Vision,18.0,2035.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7213,100.0,"Books, Films, & Materials",18.0,100.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7215,6000.0,Office Supplies,18.0,6000.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7221,500.0,Food,18.0,500.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7222,82250.0,Cleaning Supplies,18.0,82250.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7225,5370.0,Clothing,18.0,5370.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7226,10980.0,Agricultrl Supplies,18.0,10980.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7227,3900.0,Other Oper Supplies,18.0,3900.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7228,5275.0,Other Equipment & Furniture,18.0,5275.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7229,8205.0,Uniforms,18.0,8205.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7241,264910.0,Building & Bridge Supplies,18.0,264910.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7244,41850.0,Equip & Motor Vehicle Supplies,18.0,41850.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7318,15000.0,Other Professional Services,18.0,15000.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7321,24270.0,Telephone & Telegraph,18.0,24270.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7322,500.0,Postage,18.0,500.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7323,1175.0,Travel - Mileage Reimbursement,18.0,1175.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7326,1000.0,Advertising & Public Relations,18.0,1000.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7328,2620.0,Staff Development,18.0,2620.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7331,34031.0,Insurance,18.0,34031.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7332,1050.0,Printing,18.0,1050.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7334,7500.0,Rent,18.0,7500.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7335,1018810.0,Electric,18.0,1018810.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7336,103650.0,Equipment Maintenance & Repair,18.0,103650.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7337,44500.0,Auto/Vehicle Maint & Repair,18.0,44500.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7338,271500.0,Heat,18.0,271500.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7339,280850.0,Water & Sewage,18.0,280850.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7342,81400.0,Laundry & Sanitation,18.0,81400.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7345,884575.0,Other Contractual Services,18.0,884575.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7351,496350.0,Building Maintenance & Repair,18.0,496350.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7353,2455.0,Payment To State,18.0,2455.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7354,7450.0,Payment For Local Services,18.0,7450.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7522,7000.0,Building Improvements,18.0,7000.0,16.0,0.0,False
+2017,General Fund,,A3100,expense,7531,25000.0,Furniture & Fixtures,18.0,25000.0,17.0,0.0,False
+2017,General Fund,,A3100,expense,7532,67700.0,Machnry & Equipment,18.0,67700.0,17.0,0.0,False
+2017,General Fund,,A3100,revenue,6444,2975.0,Other Fees,7.0,2975.0,7.0,0.0,False
+2017,General Fund,,B1111,expense,7113,363430.0,Professional,18.0,363430.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7114,373780.0,Staff,18.0,373780.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7115,2552.0,Wages,18.0,2552.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7121,56592.0,Fica,18.0,56592.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7122,62884.0,Retirement,18.0,62884.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7123,2729.0,Life Insurance,18.0,2729.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7127,1127.0,Unemployment Comp,18.0,1127.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7128,3617.0,Worker's Comp,18.0,3617.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7131,197600.0,Capital BlueCross,18.0,197600.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7132,4940.0,Dental,18.0,4940.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7133,1045.0,Vision,18.0,1045.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7213,500.0,"Books, Films, & Materials",18.0,500.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7215,5500.0,Office Supplies,18.0,5500.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7221,800.0,Food,18.0,800.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7251,1013.0,Other Software,18.0,1013.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7314,7000.0,Legal,18.0,7000.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7317,20000.0,Solicitor,18.0,20000.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7318,1823.0,Other Professional Services,18.0,1823.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7321,7795.0,Telephone & Telegraph,18.0,7795.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7322,9600.0,Postage,18.0,9600.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7323,3185.0,Travel - Mileage Reimbursement,18.0,3185.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7328,13815.0,Staff Development,18.0,13815.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7331,8481.0,Insurance,18.0,8481.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7332,2475.0,Printing,18.0,2475.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7334,20961.0,Rent,18.0,20961.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7336,1360.0,Equipment Maintenance & Repair,18.0,1360.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7344,2650.0,Travel - Other,18.0,2650.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7345,18260.0,Other Contractual Services,18.0,18260.0,17.0,0.0,False
+2017,General Fund,,B1111,expense,7367,0.0,,,0.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7112,74792.0,Executive,19.0,74792.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7115,28053.0,Wages,19.0,28053.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7121,7868.0,Fica,19.0,7868.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7122,7637.0,Retirement,19.0,7637.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7123,277.0,Life Insurance,19.0,277.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7127,176.0,Unemployment Comp,19.0,176.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7128,503.0,Worker's Comp,19.0,503.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7131,10400.0,Capital BlueCross,19.0,10400.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7132,260.0,Dental,19.0,260.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7133,55.0,Vision,19.0,55.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7213,258090.0,"Books, Films, & Materials",19.0,258090.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7215,450.0,Office Supplies,19.0,450.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7251,495.0,Other Software,19.0,495.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7318,2000.0,Other Professional Services,19.0,2000.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7321,546.0,Telephone & Telegraph,19.0,546.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7322,60.0,Postage,19.0,60.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7323,300.0,Travel - Mileage Reimbursement,19.0,300.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7326,400.0,Advertising & Public Relations,19.0,400.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7328,642.0,Staff Development,19.0,642.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7331,1161.0,Insurance,19.0,1161.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7332,2500.0,Printing,19.0,2500.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7336,1395.0,Equipment Maintenance & Repair,19.0,1395.0,17.0,0.0,False
+2017,General Fund,,B1112,expense,7375,100.0,Rep Typ Interpreter,19.0,100.0,17.0,0.0,False
+2017,General Fund,,B1112,revenue,6413,200.0,County Fines,7.0,200.0,7.0,0.0,False
+2017,General Fund,,B1112,revenue,6444,50.0,Other Fees,7.0,50.0,7.0,0.0,False
+2017,General Fund,,B1112,revenue,6463,8850.0,Concessions,7.0,8850.0,7.0,0.0,False
+2017,General Fund,,B1113,expense,7314,460596.0,Legal,19.0,460596.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7318,91836.0,Other Professional Services,19.0,91836.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7345,44000.0,Other Contractual Services,19.0,44000.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7346,49152.0,Misc Services,19.0,49152.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7373,4020.0,Viewers,19.0,4020.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7374,25200.0,Arbitrators,19.0,25200.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7375,175577.0,Rep Typ Interpreter,19.0,175577.0,17.0,0.0,False
+2017,General Fund,,B1113,expense,7399,777732.0,Other Services,19.0,777732.0,17.0,0.0,False
+2017,General Fund,,B1113,revenue,6411,100000.0,County Costs,7.0,100000.0,7.0,0.0,False
+2017,General Fund,,B1113,revenue,6418,6000.0,Filing Fees,7.0,6000.0,7.0,0.0,False
+2017,General Fund,,B1113,revenue,6444,60000.0,Other Fees,7.0,60000.0,7.0,0.0,False
+2017,General Fund,,B1113,revenue,6456,600.0,Act 66 PFA Fees,7.0,600.0,7.0,0.0,False
+2017,General Fund,,B1115,expense,7113,763085.0,Professional,19.0,763085.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7114,705742.0,Staff,19.0,705742.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7115,325383.0,Wages,19.0,325383.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7121,137257.0,Fica,19.0,137257.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7122,138087.0,Retirement,19.0,138087.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7123,5436.0,Life Insurance,19.0,5436.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7127,3714.0,Unemployment Comp,19.0,3714.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7128,8774.0,Worker's Comp,19.0,8774.0,17.0,0.0,False
+2017,General Fund,,B1115,expense,7131,343200.0,Capital BlueCross,19.0,343200.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7132,8580.0,Dental,19.0,8580.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7133,1815.0,Vision,19.0,1815.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7213,90791.0,"Books, Films, & Materials",19.0,90791.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7215,4400.0,Office Supplies,19.0,4400.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7251,1306.0,Other Software,19.0,1306.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7321,13896.0,Telephone & Telegraph,19.0,13896.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7322,6400.0,Postage,19.0,6400.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7323,700.0,Travel - Mileage Reimbursement,19.0,700.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7328,18315.0,Staff Development,19.0,18315.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7331,21773.0,Insurance,19.0,21773.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7332,2000.0,Printing,19.0,2000.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7334,2721.0,Rent,19.0,2721.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7336,1260.0,Equipment Maintenance & Repair,19.0,1260.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7346,199.0,Misc Services,19.0,199.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7367,0.0,,,0.0,18.0,0.0,False
+2017,General Fund,,B1115,expense,7534,0.0,Computer Software,19.0,0.0,,0.0,False
+2017,General Fund,,B1115,revenue,6323,861290.0,State Direct,7.0,861290.0,7.0,0.0,False
+2017,General Fund,,B1115,revenue,6734,1050.0,Refunds,7.0,1050.0,7.0,0.0,False
+2017,General Fund,,B1116,expense,7112,68191.0,Executive,19.0,68191.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7113,864958.0,Professional,19.0,864958.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7114,68923.0,Staff,19.0,68923.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7121,76659.0,Fica,19.0,76659.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7122,85477.0,Retirement,19.0,85477.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7123,3707.0,Life Insurance,19.0,3707.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7127,1229.0,Unemployment Comp,20.0,1229.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7128,4900.0,Worker's Comp,20.0,4900.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7131,218400.0,Capital BlueCross,20.0,218400.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7132,5460.0,Dental,20.0,5460.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7133,1155.0,Vision,20.0,1155.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7213,500.0,"Books, Films, & Materials",20.0,500.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7215,12778.0,Office Supplies,20.0,12778.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7228,0.0,Other Equipment & Furniture,20.0,0.0,,0.0,False
+2017,General Fund,,B1116,expense,7318,15600.0,Other Professional Services,20.0,15600.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7321,3840.0,Telephone & Telegraph,20.0,3840.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7322,300.0,Postage,20.0,300.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7323,0.0,Travel - Mileage Reimbursement,20.0,0.0,,0.0,False
+2017,General Fund,,B1116,expense,7328,4750.0,Staff Development,20.0,4750.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7331,12178.0,Insurance,20.0,12178.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7332,150.0,Printing,20.0,150.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7334,2130.0,Rent,20.0,2130.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7336,1502.0,Equipment Maintenance & Repair,20.0,1502.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7343,11516.0,Travel-Certification-Licenses,20.0,11516.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7345,72000.0,Other Contractual Services,20.0,72000.0,18.0,0.0,False
+2017,General Fund,,B1116,expense,7532,5000.0,Machnry & Equipment,20.0,5000.0,18.0,0.0,False
+2017,General Fund,,B1116,revenue,6444,31000.0,Other Fees,7.0,31000.0,7.0,0.0,False
+2017,General Fund,,B1117,expense,7114,37996.0,Staff,20.0,37996.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7121,2907.0,Fica,20.0,2907.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7122,3241.0,Retirement,20.0,3241.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7123,141.0,Life Insurance,20.0,141.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7127,59.0,Unemployment Comp,20.0,59.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7128,186.0,Worker's Comp,20.0,186.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7131,10400.0,Capital BlueCross,20.0,10400.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7132,260.0,Dental,20.0,260.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7133,55.0,Vision,20.0,55.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7215,3000.0,Office Supplies,20.0,3000.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7221,4200.0,Food,20.0,4200.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7321,589.0,Telephone & Telegraph,20.0,589.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7322,27000.0,Postage,20.0,27000.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7328,3000.0,Staff Development,20.0,3000.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7329,300.0,Transportation,20.0,300.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7331,474.0,Insurance,20.0,474.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7332,7286.0,Printing,20.0,7286.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7334,61560.0,Rent,20.0,61560.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7336,16289.0,Equipment Maintenance & Repair,20.0,16289.0,18.0,0.0,False
+2017,General Fund,,B1117,expense,7371,80400.0,Jury Pay & Expense,20.0,80400.0,18.0,0.0,False
+2017,General Fund,,B1117,revenue,6323,15000.0,State Direct,7.0,15000.0,7.0,0.0,False
+2017,General Fund,,B1117,revenue,6444,500.0,Other Fees,7.0,500.0,7.0,0.0,False
+2017,General Fund,,B1120,expense,7112,74309.0,Executive,20.0,74309.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7113,4275140.0,Professional,20.0,4275140.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7114,594108.0,Staff,20.0,594108.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7115,17942.0,Wages,20.0,17942.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7121,379555.0,Fica,20.0,379555.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7122,421685.0,Retirement,20.0,421685.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7123,18284.0,Life Insurance,20.0,18284.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7127,5724.0,Unemployment Comp,20.0,5724.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7128,24262.0,Worker's Comp,20.0,24262.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7131,998400.0,Capital BlueCross,20.0,998400.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7132,24960.0,Dental,20.0,24960.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7133,5280.0,Vision,20.0,5280.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7227,35929.0,Other Oper Supplies,20.0,35929.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7229,15400.0,Uniforms,20.0,15400.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7318,7810.0,Other Professional Services,20.0,7810.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7322,9000.0,Postage,20.0,9000.0,18.0,0.0,False
+2017,General Fund,,B1120,expense,7323,22680.0,Travel - Mileage Reimbursement,20.0,22680.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7328,6300.0,Staff Development,20.0,6300.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7331,58438.0,Insurance,20.0,58438.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7334,158593.0,Rent,20.0,158593.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7336,600.0,Equipment Maintenance & Repair,20.0,600.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7344,600.0,Travel - Other,20.0,600.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7345,256363.0,Other Contractual Services,20.0,256363.0,19.0,0.0,False
+2017,General Fund,,B1120,expense,7434,300.0,Recreation & Education,20.0,300.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7112,89227.0,Executive,21.0,89227.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7113,2508951.0,Professional,21.0,2508951.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7114,306862.0,Staff,21.0,306862.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7115,103024.0,Wages,21.0,103024.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7121,230117.0,Fica,21.0,230117.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7122,247800.0,Retirement,21.0,247800.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7123,10749.0,Life Insurance,21.0,10749.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7127,3393.0,Unemployment Comp,21.0,3393.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7128,14709.0,Worker's Comp,21.0,14709.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7131,561600.0,Capital BlueCross,21.0,561600.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7132,14040.0,Dental,21.0,14040.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7133,2970.0,Vision,21.0,2970.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7215,7000.0,Office Supplies,21.0,7000.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7228,2700.0,Other Equipment & Furniture,21.0,2700.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7244,5000.0,Equip & Motor Vehicle Supplies,21.0,5000.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7318,16800.0,Other Professional Services,21.0,16800.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7321,13200.0,Telephone & Telegraph,21.0,13200.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7322,8000.0,Postage,21.0,8000.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7323,33800.0,Travel - Mileage Reimbursement,21.0,33800.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7325,25500.0,State Aided Staff Development,21.0,25500.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7328,5430.0,Staff Development,21.0,5430.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7331,37187.0,Insurance,21.0,37187.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7332,6889.0,Printing,21.0,6889.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7334,42536.0,Rent,21.0,42536.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7336,443.0,Equipment Maintenance & Repair,21.0,443.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7337,4000.0,Auto/Vehicle Maint & Repair,21.0,4000.0,19.0,0.0,False
+2017,General Fund,,B1121,expense,7421,25895.0,Rehabilitation,21.0,25895.0,19.0,0.0,False
+2017,General Fund,,B1121,revenue,6311,100000.0,Federal Grants,7.0,100000.0,7.0,0.0,False
+2017,General Fund,,B1121,revenue,6321,735440.0,State Grants,7.0,735440.0,7.0,0.0,False
+2017,General Fund,,B1126,expense,7112,233376.0,Executive,21.0,233376.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7113,116818.0,Professional,21.0,116818.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7114,285481.0,Staff,21.0,285481.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7115,15444.0,Wages,21.0,15444.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7121,49811.0,Fica,21.0,49811.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7122,54223.0,Retirement,21.0,54223.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7123,2353.0,Life Insurance,21.0,2353.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7127,993.0,Unemployment Comp,21.0,993.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7128,3184.0,Worker's Comp,21.0,3184.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7131,166400.0,Capital BlueCross,21.0,166400.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7132,4160.0,Dental,21.0,4160.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7133,880.0,Vision,21.0,880.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7213,3950.0,"Books, Films, & Materials",21.0,3950.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7215,20100.0,Office Supplies,21.0,20100.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7227,37045.0,Other Oper Supplies,21.0,37045.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7244,6000.0,Equip & Motor Vehicle Supplies,21.0,6000.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7251,36310.0,Other Software,21.0,36310.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7318,1210.0,Other Professional Services,21.0,1210.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7321,54917.0,Telephone & Telegraph,21.0,54917.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7322,120.0,Postage,21.0,120.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7323,20972.0,Travel - Mileage Reimbursement,21.0,20972.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7326,1100.0,Advertising & Public Relations,21.0,1100.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7328,18979.0,Staff Development,21.0,18979.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7331,15261.0,Insurance,21.0,15261.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7332,4000.0,Printing,21.0,4000.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7334,92562.0,Rent,21.0,92562.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7336,19452.0,Equipment Maintenance & Repair,21.0,19452.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7337,3500.0,Auto/Vehicle Maint & Repair,21.0,3500.0,19.0,0.0,False
+2017,General Fund,,B1126,expense,7343,1002.0,Travel-Certification-Licenses,21.0,1002.0,19.0,0.0,False
+2017,General Fund,,B1126,revenue,6321,360000.0,State Grants,7.0,360000.0,7.0,0.0,False
+2017,General Fund,,B1126,revenue,6444,1485600.0,Other Fees,7.0,1485600.0,7.0,0.0,False
+2017,General Fund,,B1127,expense,7113,321614.0,Professional,21.0,321614.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7114,63535.0,Staff,21.0,63535.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7121,29464.0,Fica,21.0,29464.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7122,32853.0,Retirement,21.0,32853.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7123,1427.0,Life Insurance,21.0,1427.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7127,585.0,Unemployment Comp,21.0,585.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7128,1883.0,Worker's Comp,21.0,1883.0,19.0,0.0,False
+2017,General Fund,,B1127,expense,7131,104000.0,Capital BlueCross,22.0,104000.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7132,2600.0,Dental,22.0,2600.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7133,550.0,Vision,22.0,550.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7229,800.0,Uniforms,22.0,800.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7322,6500.0,Postage,22.0,6500.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7323,389.0,Travel - Mileage Reimbursement,22.0,389.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7331,4812.0,Insurance,22.0,4812.0,20.0,0.0,False
+2017,General Fund,,B1127,expense,7336,250.0,Equipment Maintenance & Repair,22.0,250.0,20.0,0.0,False
+2017,General Fund,,B1127,revenue,6444,571263.0,Other Fees,7.0,571263.0,7.0,0.0,False
+2017,General Fund,,B1131,expense,7115,21917.0,Wages,22.0,21917.0,20.0,0.0,False
+2017,General Fund,,B1131,expense,7121,1677.0,Fica,22.0,1677.0,20.0,0.0,False
+2017,General Fund,,B1131,expense,7127,131.0,Unemployment Comp,22.0,131.0,20.0,0.0,False
+2017,General Fund,,B1131,expense,7128,107.0,Worker's Comp,22.0,107.0,20.0,0.0,False
+2017,General Fund,,B1131,expense,7331,247.0,Insurance,22.0,247.0,20.0,0.0,False
+2017,General Fund,,B1131,revenue,6444,24079.0,Other Fees,7.0,24079.0,7.0,0.0,False
+2017,General Fund,,B1147,expense,7113,409052.0,Professional,22.0,409052.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7121,31292.0,Fica,22.0,31292.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7122,34892.0,Retirement,22.0,34892.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7123,1512.0,Life Insurance,22.0,1512.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7127,468.0,Unemployment Comp,22.0,468.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7128,2000.0,Worker's Comp,22.0,2000.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7131,83200.0,Capital BlueCross,22.0,83200.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7132,2080.0,Dental,22.0,2080.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7133,440.0,Vision,22.0,440.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7229,1400.0,Uniforms,22.0,1400.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7323,2041.0,Travel - Mileage Reimbursement,22.0,2041.0,20.0,0.0,False
+2017,General Fund,,B1147,expense,7331,4685.0,Insurance,22.0,4685.0,20.0,0.0,False
+2017,General Fund,,B1147,revenue,6444,573063.0,Other Fees,7.0,573063.0,7.0,0.0,False
+2017,General Fund,,B1148,expense,7113,269088.0,Professional,22.0,269088.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7121,20585.0,Fica,22.0,20585.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7122,22953.0,Retirement,22.0,22953.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7123,996.0,Life Insurance,22.0,996.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7127,293.0,Unemployment Comp,22.0,293.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7128,1316.0,Worker's Comp,22.0,1316.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7131,52000.0,Capital BlueCross,22.0,52000.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7132,1300.0,Dental,22.0,1300.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7133,275.0,Vision,22.0,275.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7229,800.0,Uniforms,22.0,800.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7322,500.0,Postage,22.0,500.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7323,972.0,Travel - Mileage Reimbursement,22.0,972.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7326,1500.0,Advertising & Public Relations,22.0,1500.0,20.0,0.0,False
+2017,General Fund,,B1148,expense,7331,3049.0,Insurance,22.0,3049.0,20.0,0.0,False
+2017,General Fund,,B1148,revenue,6444,375627.0,Other Fees,7.0,375627.0,7.0,0.0,False
+2017,General Fund,,B1149,expense,7114,47152.0,Staff,22.0,47152.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7121,3607.0,Fica,22.0,3607.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7122,4022.0,Retirement,22.0,4022.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7123,174.0,Life Insurance,22.0,174.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7127,59.0,Unemployment Comp,22.0,59.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7128,231.0,Worker's Comp,22.0,231.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7131,10400.0,Capital BlueCross,22.0,10400.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7132,260.0,Dental,22.0,260.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7133,55.0,Vision,22.0,55.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7229,200.0,Uniforms,22.0,200.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7318,10740.0,Other Professional Services,22.0,10740.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7322,100.0,Postage,22.0,100.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7323,648.0,Travel - Mileage Reimbursement,22.0,648.0,20.0,0.0,False
+2017,General Fund,,B1149,expense,7331,1076.0,Insurance,22.0,1076.0,20.0,0.0,False
+2017,General Fund,,B1149,revenue,6444,78724.0,Other Fees,7.0,78724.0,7.0,0.0,False
+2017,General Fund,,B1211,expense,7111,85459.0,Elected Officials,22.0,85459.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7112,61964.0,Executive,22.0,61964.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7114,494723.0,Staff,22.0,494723.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7115,73489.0,Wages,22.0,73489.0,21.0,0.0,False
+2017,General Fund,,B1211,expense,7121,54746.0,Fica,22.0,54746.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7122,54775.0,Retirement,22.0,54775.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7123,2374.0,Life Insurance,22.0,2374.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7127,1501.0,Unemployment Comp,23.0,1501.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7128,3499.0,Worker's Comp,23.0,3499.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7131,208000.0,Capital BlueCross,23.0,208000.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7132,5200.0,Dental,23.0,5200.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7133,1100.0,Vision,23.0,1100.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7213,400.0,"Books, Films, & Materials",23.0,400.0,21.0,0.0,False
+2017,General Fund,,B1211,expense,7215,11300.0,Office Supplies,23.0,11300.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7314,3000.0,Legal,23.0,3000.0,21.0,0.0,False
+2017,General Fund,,B1211,expense,7321,3500.0,Telephone & Telegraph,23.0,3500.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7322,23500.0,Postage,23.0,23500.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7328,700.0,Staff Development,23.0,700.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7331,8628.0,Insurance,23.0,8628.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7332,6000.0,Printing,23.0,6000.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7334,2000.0,Rent,23.0,2000.0,20.0,0.0,False
+2017,General Fund,,B1211,expense,7336,800.0,Equipment Maintenance & Repair,23.0,800.0,21.0,0.0,False
+2017,General Fund,,B1211,expense,7372,2000.0,Witness Expense,23.0,2000.0,21.0,0.0,False
+2017,General Fund,,B1211,revenue,6411,630000.0,County Costs,7.0,630000.0,7.0,0.0,False
+2017,General Fund,,B1211,revenue,6444,580000.0,Other Fees,7.0,580000.0,7.0,0.0,False
+2017,General Fund,,B1211,revenue,6711,1000.0,Interest,7.0,1000.0,7.0,0.0,False
+2017,General Fund,,B1300,expense,7111,175572.0,Elected Officials,23.0,175572.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7112,72625.0,Executive,23.0,72625.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7113,2310490.0,Professional,23.0,2310490.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7114,1969065.0,Staff,23.0,1969065.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7115,127224.0,Wages,23.0,127224.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7121,356106.0,Fica,23.0,356106.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7122,392505.0,Retirement,23.0,392505.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7123,16753.0,Life Insurance,23.0,16753.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7127,4946.0,Unemployment Comp,23.0,4946.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7128,22763.0,Worker's Comp,23.0,22763.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7131,832000.0,Capital BlueCross,23.0,832000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7132,20800.0,Dental,23.0,20800.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7133,4400.0,Vision,23.0,4400.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7213,20200.0,"Books, Films, & Materials",23.0,20200.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7215,29000.0,Office Supplies,23.0,29000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7221,500.0,Food,23.0,500.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7227,1000.0,Other Oper Supplies,23.0,1000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7228,40379.0,Other Equipment & Furniture,23.0,40379.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7244,15000.0,Equip & Motor Vehicle Supplies,23.0,15000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7251,23400.0,Other Software,23.0,23400.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7252,14260.0,Other Hardware,23.0,14260.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7314,5000.0,Legal,23.0,5000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7318,190338.0,Other Professional Services,23.0,190338.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7321,29387.0,Telephone & Telegraph,23.0,29387.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7322,23000.0,Postage,23.0,23000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7323,26716.0,Travel - Mileage Reimbursement,23.0,26716.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7328,79832.0,Staff Development,23.0,79832.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7331,61965.0,Insurance,23.0,61965.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7332,14000.0,Printing,23.0,14000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7334,80902.0,Rent,23.0,80902.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7336,17953.0,Equipment Maintenance & Repair,23.0,17953.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7337,10000.0,Auto/Vehicle Maint & Repair,23.0,10000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7343,11520.0,Travel-Certification-Licenses,23.0,11520.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7345,74227.0,Other Contractual Services,23.0,74227.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7361,100000.0,Program Support Payment,23.0,100000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7372,22900.0,Witness Expense,23.0,22900.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7375,15000.0,Rep Typ Interpreter,23.0,15000.0,21.0,0.0,False
+2017,General Fund,,B1300,expense,7533,0.0,Vehicles,23.0,0.0,,0.0,False
+2017,General Fund,,B1300,expense,7536,1700.0,Computer Hardware,23.0,1700.0,21.0,0.0,False
+2017,General Fund,,B1300,revenue,6311,304571.0,Federal Grants,7.0,304571.0,7.0,0.0,False
+2017,General Fund,,B1300,revenue,6321,465257.0,State Grants,7.0,465257.0,7.0,0.0,False
+2017,General Fund,,B1300,revenue,6351,35979.0,Other Governmental,7.0,35979.0,7.0,0.0,False
+2017,General Fund,,B1300,revenue,6421,85966.0,Administrative Fee,7.0,85966.0,7.0,0.0,False
+2017,General Fund,,B1300,revenue,6444,701001.0,Other Fees,7.0,701001.0,7.0,0.0,False
+2017,General Fund,,B1411,expense,7111,87459.0,Elected Officials,23.0,87459.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7112,37445.0,Executive,23.0,37445.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7114,123412.0,Staff,23.0,123412.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7115,14604.0,Wages,23.0,14604.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7121,20113.0,Fica,23.0,20113.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7122,21181.0,Retirement,23.0,21181.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7123,919.0,Life Insurance,23.0,919.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7127,439.0,Unemployment Comp,23.0,439.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7128,1286.0,Worker's Comp,23.0,1286.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7131,72800.0,Capital BlueCross,24.0,72800.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7132,1820.0,Dental,24.0,1820.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7133,385.0,Vision,24.0,385.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7215,3000.0,Office Supplies,24.0,3000.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7317,2400.0,Solicitor,24.0,2400.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7321,1700.0,Telephone & Telegraph,24.0,1700.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7322,2600.0,Postage,24.0,2600.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7323,400.0,Travel - Mileage Reimbursement,24.0,400.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7326,9500.0,Advertising & Public Relations,24.0,9500.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7328,4170.0,Staff Development,24.0,4170.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7331,3400.0,Insurance,24.0,3400.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7332,2200.0,Printing,24.0,2200.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7334,9100.0,Rent,24.0,9100.0,21.0,0.0,False
+2017,General Fund,,B1411,expense,7336,17200.0,Equipment Maintenance & Repair,24.0,17200.0,21.0,0.0,False
+2017,General Fund,,B1411,revenue,6217,490000.0,Writs,7.0,490000.0,7.0,0.0,False
+2017,General Fund,,B1411,revenue,6218,80000.0,Marriage Licenses,7.0,80000.0,7.0,0.0,False
+2017,General Fund,,B1411,revenue,6323,185000.0,State Direct,7.0,185000.0,7.0,0.0,False
+2017,General Fund,,B1411,revenue,6412,145000.0,Record Legal Instruments,8.0,145000.0,7.0,0.0,False
+2017,General Fund,,B1411,revenue,6444,100000.0,Other Fees,8.0,100000.0,7.0,0.0,False
+2017,General Fund,,B1511,expense,7111,85459.0,Elected Officials,24.0,85459.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7112,122858.0,Executive,24.0,122858.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7114,389515.0,Staff,24.0,389515.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7115,146359.0,Wages,24.0,146359.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7121,56931.0,Fica,24.0,56931.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7122,61992.0,Retirement,24.0,61992.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7123,2213.0,Life Insurance,24.0,2213.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7127,1578.0,Unemployment Comp,24.0,1578.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7128,3639.0,Worker's Comp,24.0,3639.0,21.0,0.0,False
+2017,General Fund,,B1511,expense,7131,187200.0,Capital BlueCross,24.0,187200.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7132,4680.0,Dental,24.0,4680.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7133,990.0,Vision,24.0,990.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7215,18350.0,Office Supplies,24.0,18350.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7251,0.0,,,0.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7252,5974.0,Other Hardware,24.0,5974.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7317,1300.0,Solicitor,24.0,1300.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7318,700.0,Other Professional Services,24.0,700.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7321,4800.0,Telephone & Telegraph,24.0,4800.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7322,26000.0,Postage,24.0,26000.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7323,3400.0,Travel - Mileage Reimbursement,24.0,3400.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7326,1300.0,Advertising & Public Relations,24.0,1300.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7328,2599.0,Staff Development,24.0,2599.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7331,8575.0,Insurance,24.0,8575.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7332,3250.0,Printing,24.0,3250.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7334,2780.0,Rent,24.0,2780.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7336,59650.0,Equipment Maintenance & Repair,24.0,59650.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7346,1000.0,Misc Services,24.0,1000.0,22.0,0.0,False
+2017,General Fund,,B1511,expense,7367,795.0,Association Dues,24.0,795.0,22.0,0.0,False
+2017,General Fund,,B1511,revenue,6436,1100000.0,Prothonotary Fee,8.0,1100000.0,7.0,0.0,False
+2017,General Fund,,B1511,revenue,6444,32499.0,Other Fees,8.0,32499.0,7.0,0.0,False
+2017,General Fund,,B1600,expense,7114,2225796.0,Staff,24.0,2225796.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7115,215135.0,Wages,24.0,215135.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7121,186731.0,Fica,24.0,186731.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7122,195113.0,Retirement,24.0,195113.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7123,8235.0,Life Insurance,24.0,8235.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7127,5453.0,Unemployment Comp,24.0,5453.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7128,11936.0,Worker's Comp,24.0,11936.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7131,769600.0,Capital BlueCross,24.0,769600.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7132,19240.0,Dental,24.0,19240.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7133,4070.0,Vision,24.0,4070.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7212,2025.0,Forms & Documents,24.0,2025.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7213,5217.0,"Books, Films, & Materials",24.0,5217.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7215,73546.0,Office Supplies,24.0,73546.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7228,2500.0,Other Equipment & Furniture,24.0,2500.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7321,62219.0,Telephone & Telegraph,24.0,62219.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7322,266000.0,Postage,24.0,266000.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7323,14000.0,Travel - Mileage Reimbursement,24.0,14000.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7326,600.0,Advertising & Public Relations,24.0,600.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7328,3425.0,Staff Development,24.0,3425.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7331,30373.0,Insurance,24.0,30373.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7332,13850.0,Printing,24.0,13850.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7334,537420.0,Rent,24.0,537420.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7335,22120.0,Electric,24.0,22120.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7336,8650.0,Equipment Maintenance & Repair,25.0,8650.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7338,1250.0,Heat,25.0,1250.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7345,15032.0,Other Contractual Services,25.0,15032.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7532,4000.0,Machnry & Equipment,25.0,4000.0,22.0,0.0,False
+2017,General Fund,,B1600,expense,7952,6600.0,Bank Charges,25.0,6600.0,22.0,0.0,False
+2017,General Fund,,B1600,revenue,6411,2543600.0,County Costs,8.0,2543600.0,7.0,0.0,False
+2017,General Fund,,B1711,expense,7111,85459.0,Elected Officials,25.0,85459.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7114,2904728.0,Staff,25.0,2904728.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7115,231045.0,Wages,25.0,231045.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7121,246424.0,Fica,25.0,246424.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7122,263374.0,Retirement,25.0,263374.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7123,11071.0,Life Insurance,25.0,11071.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7127,4659.0,Unemployment Comp,25.0,4659.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7128,15752.0,Worker's Comp,25.0,15752.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7131,707200.0,Capital BlueCross,25.0,707200.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7132,17680.0,Dental,25.0,17680.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7133,3740.0,Vision,25.0,3740.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7213,34258.0,"Books, Films, & Materials",25.0,34258.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7215,9330.0,Office Supplies,25.0,9330.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7216,13000.0,Printing Supplies,25.0,13000.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7227,69000.0,Other Oper Supplies,25.0,69000.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7228,1400.0,Other Equipment & Furniture,25.0,1400.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7229,58100.0,Uniforms,25.0,58100.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7232,3900.0,Medical & Dental Supplies,25.0,3900.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7244,40500.0,Equip & Motor Vehicle Supplies,25.0,40500.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7314,1500.0,Legal,25.0,1500.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7317,18000.0,Solicitor,25.0,18000.0,23.0,0.0,False
+2017,General Fund,,B1711,expense,7318,1030.0,Other Professional Services,25.0,1030.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7321,30020.0,Telephone & Telegraph,25.0,30020.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7322,54000.0,Postage,25.0,54000.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7323,65200.0,Travel - Mileage Reimbursement,25.0,65200.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7326,2431.0,Advertising & Public Relations,25.0,2431.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7328,5925.0,Staff Development,25.0,5925.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7329,4500.0,Transportation,25.0,4500.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7331,44735.0,Insurance,25.0,44735.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7332,8500.0,Printing,25.0,8500.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7334,72325.0,Rent,25.0,72325.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7336,118275.0,Equipment Maintenance & Repair,25.0,118275.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7337,24500.0,Auto/Vehicle Maint & Repair,25.0,24500.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7347,7000.0,Refunds,25.0,7000.0,22.0,0.0,False
+2017,General Fund,,B1711,expense,7533,0.0,Vehicles,25.0,0.0,,0.0,False
+2017,General Fund,,B1711,revenue,6251,220000.0,Firearms Licenses,8.0,220000.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6323,102860.0,State Direct,8.0,102860.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6438,340000.0,Writ Fees,8.0,340000.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6442,585000.0,Real Estate Fee,8.0,585000.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6443,85000.0,Personal Property Fees,8.0,85000.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6444,417200.0,Other Fees,8.0,417200.0,7.0,0.0,False
+2017,General Fund,,B1711,revenue,6456,0.0,Act 66 PFA Fees,8.0,0.0,,0.0,False
+2017,General Fund,,B1811,expense,7111,85459.0,Elected Officials,25.0,85459.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7112,74189.0,Executive,25.0,74189.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7113,140354.0,Professional,25.0,140354.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7114,42653.0,Staff,25.0,42653.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7121,26213.0,Fica,25.0,26213.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7122,29229.0,Retirement,25.0,29229.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7123,1269.0,Life Insurance,25.0,1269.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7127,293.0,Unemployment Comp,25.0,293.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7128,1676.0,Worker's Comp,25.0,1676.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7131,62400.0,Capital BlueCross,25.0,62400.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7132,1560.0,Dental,25.0,1560.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7133,330.0,Vision,25.0,330.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7215,1250.0,Office Supplies,25.0,1250.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7227,5500.0,Other Oper Supplies,25.0,5500.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7229,1000.0,Uniforms,25.0,1000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7232,20000.0,Medical & Dental Supplies,25.0,20000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7244,5000.0,Equip & Motor Vehicle Supplies,25.0,5000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7314,5000.0,Legal,25.0,5000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7315,435799.0,Medical & Dental,25.0,435799.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7318,109200.0,Other Professional Services,25.0,109200.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7321,17400.0,Telephone & Telegraph,25.0,17400.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7322,700.0,Postage,25.0,700.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7323,1000.0,Travel - Mileage Reimbursement,25.0,1000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7328,6190.0,Staff Development,25.0,6190.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7329,25200.0,Transportation,26.0,25200.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7331,5017.0,Insurance,26.0,5017.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7332,1000.0,Printing,26.0,1000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7334,12133.0,Rent,26.0,12133.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7336,10850.0,Equipment Maintenance & Repair,26.0,10850.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7337,1250.0,Auto/Vehicle Maint & Repair,26.0,1250.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7342,15264.0,Laundry & Sanitation,26.0,15264.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7345,72425.0,Other Contractual Services,26.0,72425.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7354,10000.0,Payment For Local Services,26.0,10000.0,23.0,0.0,False
+2017,General Fund,,B1811,expense,7532,0.0,,,0.0,23.0,0.0,False
+2017,General Fund,,B1811,revenue,6444,142000.0,Other Fees,8.0,142000.0,7.0,0.0,False
+2017,General Fund,,C1200,expense,7112,0.0,Executive,26.0,0.0,,0.0,False
+2017,General Fund,,C1200,expense,7113,781266.0,Professional,26.0,781266.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7114,12993720.0,Staff,26.0,12993720.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7115,122703.0,Wages,26.0,122703.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7121,1063173.0,Fica,26.0,1063173.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7122,1182318.0,Retirement,26.0,1182318.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7123,50940.0,Life Insurance,26.0,50940.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7127,17199.0,Unemployment Comp,26.0,17199.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7128,98812.0,Worker's Comp,26.0,98812.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7131,2974400.0,Capital BlueCross,26.0,2974400.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7132,74360.0,Dental,26.0,74360.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7133,15730.0,Vision,26.0,15730.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7212,14000.0,Forms & Documents,26.0,14000.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7213,42000.0,"Books, Films, & Materials",26.0,42000.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7215,27100.0,Office Supplies,26.0,27100.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7222,152000.0,Cleaning Supplies,26.0,152000.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7225,41500.0,Clothing,26.0,41500.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7227,216800.0,Other Oper Supplies,26.0,216800.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7228,82450.0,Other Equipment & Furniture,26.0,82450.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7229,99846.0,Uniforms,26.0,99846.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7232,5000.0,Medical & Dental Supplies,26.0,5000.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7233,35000.0,Linens,26.0,35000.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7235,11518.0,Kitchenware,26.0,11518.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7241,0.0,Building & Bridge Supplies,26.0,0.0,,0.0,False
+2017,General Fund,,C1200,expense,7244,3500.0,Equip & Motor Vehicle Supplies,26.0,3500.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7251,1500.0,Other Software,26.0,1500.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7252,3000.0,Other Hardware,26.0,3000.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7316,0.0,Hospital Services,26.0,0.0,,0.0,False
+2017,General Fund,,C1200,expense,7318,4025350.0,Other Professional Services,26.0,4025350.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7321,649030.0,Telephone & Telegraph,26.0,649030.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7322,6500.0,Postage,26.0,6500.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7323,3450.0,Travel - Mileage Reimbursement,26.0,3450.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7324,250.0,Freight & Messenger,26.0,250.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7326,2500.0,Advertising & Public Relations,26.0,2500.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7328,28100.0,Staff Development,26.0,28100.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7331,165318.0,Insurance,26.0,165318.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7332,3300.0,Printing,26.0,3300.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7334,69375.0,Rent,26.0,69375.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7336,185064.0,Equipment Maintenance & Repair,26.0,185064.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7337,10000.0,Auto/Vehicle Maint & Repair,26.0,10000.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7343,2550.0,Travel-Certification-Licenses,26.0,2550.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7344,2000.0,Travel - Other,26.0,2000.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7345,1421950.0,Other Contractual Services,26.0,1421950.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7346,80000.0,Misc Services,26.0,80000.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7367,2470.0,Association Dues,26.0,2470.0,23.0,0.0,False
+2017,General Fund,,C1200,expense,7532,163735.0,Machnry & Equipment,26.0,163735.0,24.0,0.0,False
+2017,General Fund,,C1200,expense,7536,2000.0,Computer Hardware,26.0,2000.0,24.0,0.0,False
+2017,General Fund,,C1200,revenue,6215,50000.0,Office Comm/Notary,8.0,50000.0,7.0,0.0,False
+2017,General Fund,,C1200,revenue,6311,32000.0,Federal Grants,8.0,32000.0,8.0,0.0,False
+2017,General Fund,,C1200,revenue,6321,230000.0,State Grants,8.0,230000.0,7.0,0.0,False
+2017,General Fund,,C1200,revenue,6444,1226000.0,Other Fees,8.0,1226000.0,7.0,0.0,False
+2017,General Fund,,C1200,revenue,6446,40000.0,Weekender Fee-Prison,8.0,40000.0,8.0,0.0,False
+2017,General Fund,,C1200,revenue,6478,15000.0,Bail Processing Fee,8.0,15000.0,8.0,0.0,False
+2017,General Fund,,C1200,revenue,6721,130000.0,Rent & Royalty,8.0,130000.0,7.0,0.0,False

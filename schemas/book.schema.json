@@ -103,6 +103,7 @@
     "book_year": {"$ref": "#/$defs/year", "description": "The budget year of the book (County books, pde2028 forms). A July-June year is stored as the year it ends in: a 2026-2027 form has book_year 2027.", "examples": [2026]},
     "fiscal_year": {"$ref": "#/$defs/year", "description": "The year an audited report covers.", "examples": [2025]},
     "years": {"type": "array", "items": {"$ref": "#/$defs/year"}, "description": "Every year the book prints figures for.", "examples": [[2025, 2026]]},
+    "column_years": {"type": "array", "items": {"$ref": "#/$defs/year"}, "minItems": 2, "maxItems": 2, "description": "xposition_rows text books only: the years of the two budget columns, left to right, where the printed column header names the wrong years (a stale header). Replaces the header's years; the column positions still come from the header.", "examples": [[2022, 2021]]},
     "capital": {
       "type": "object",
       "additionalProperties": false,

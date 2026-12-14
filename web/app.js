@@ -7131,10 +7131,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const financing = scen.length ? `${note(N.financing.note)}
       ${pub.length ? `<figure class="prj-fig"><ul class="trend-legend prj-legend">${pub.map((s, i) => `<li><i class="ln" style="border-top-color:${prjColors()[i % prjColors().length]}"></i>${esc(`Scenario ${s.n}: ${s.title}`)}</li>`).join('')}${D2 ? `<li><i class="sw" style="background:${CMP}"></i>${esc(P.debt_text?.title || '')}</li>` : ''}</ul><div class="chart-box"><canvas id="prj-fin-c" role="img" aria-label="${esc(`Total debt service by year, ${yl(chartYears[0])} to ${yl(chartYears[chartYears.length - 1])}: the existing schedule as bars and each scenario as a line. ${pub.map((s) => `Scenario ${s.n}: ${s.years.map((y) => `${yl(y.y)} ${money(y.v)}`).join(', ')}`).join('. ')}. The values are in the tables on this page.`)}"></canvas></div>
         <figcaption class="draw-note">${chartEnd}${T(N.financing.caption)}${deck ? ` ${esc(deck.title)}${deck.note ? `: ${esc(deck.note)}` : ''}${deck.url ? ` <a href="${esc(deck.url)}" target="_blank" rel="noopener">The published copy</a>.` : ''}` : ''}</figcaption></figure>` : ''}
-      ${constant}<div class="table-scroll"><table class="table prj-t prj-scen" aria-label="${esc(N.financing.title)}">
+      ${constant}${note(N.financing.cost_note)}${N.financing.scroll_hint ? `<p class="prj-scroll-hint draw-note">${esc(N.financing.scroll_hint)}</p>` : ''}<div class="table-scroll"><table class="table prj-t prj-scen" aria-label="${esc(N.financing.title)}">
         <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Estimated total cost</th><th scope="col" class="num">Financings</th><th scope="col" class="num">Phase-in years</th><th scope="col" class="num">Level payments</th>${showMaturity ? '<th scope="col" class="num">Final maturity</th>' : ''}<th scope="col">Restructuring</th><th scope="col">Capitalized interest</th><th scope="col">Use of reserves</th>${showFinanced ? '<th scope="col" class="num">Total financed</th>' : ''}</tr></thead>
         <tbody>${scen.map(scenRow).join('')}</tbody></table></div>
-      ${note(N.financing.cost_note)}${note(N.financing.preferences)}` : '';
+      ${note(N.financing.preferences)}` : '';
 
     // The equivalents: each published scenario year from the budget year on, in that year's terms. Computed here and
     // labelled calculated; the inputs link to their pages. Never a tax estimate: the words come from projects.yaml.

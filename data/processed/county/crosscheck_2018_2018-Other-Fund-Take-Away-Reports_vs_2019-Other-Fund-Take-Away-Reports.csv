@@ -1,0 +1,465 @@
+fiscal_year,section,fund,department_code,side,account,older,account_name,older_page,newer,newer_page,diff,differs
+2018,Other Funds,B,A1300,expense,7215,100.0,Office Supplies,4.0,100.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7226,600.0,Agricultrl Supplies,4.0,600.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7228,600.0,Other Equipment & Furniture,4.0,600.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7241,30000.0,Building & Bridge Supplies,4.0,30000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7244,4000.0,Equip & Motor Vehicle Supplies,4.0,4000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7313,100000.0,Engineer & Architect,4.0,100000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7314,1500.0,Legal,4.0,1500.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7318,1000.0,Other Professional Services,4.0,1000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7323,100.0,Travel - Mileage Reimbursement,4.0,100.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7326,3000.0,Advertising & Public Relations,4.0,3000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7334,5000.0,Rent,4.0,5000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7335,1000.0,Electric,4.0,1000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7336,1000.0,Equipment Maintenance & Repair,4.0,1000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7337,1500.0,Auto/Vehicle Maint & Repair,4.0,1500.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7345,195000.0,Other Contractual Services,4.0,195000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7351,125000.0,Building Maintenance & Repair,4.0,125000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7373,500.0,Viewers,4.0,500.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7523,4420000.0,Bridge & Road Improvements,4.0,4420000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,expense,7964,17000.0,Indirect Expense,4.0,17000.0,4.0,0.0,False
+2018,Other Funds,B,A1300,revenue,6311,980000.0,Federal Grants,2.0,980000.0,2.0,0.0,False
+2018,Other Funds,B,A1300,revenue,6321,1179500.0,State Grants,2.0,1179500.0,2.0,0.0,False
+2018,Other Funds,B,A1300,revenue,6711,1200.0,Interest,2.0,1200.0,2.0,0.0,False
+2018,Other Funds,E,D1700,expense,7111,0.0,Elected Officials,4.0,0.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7112,117681.0,Executive,4.0,117681.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7113,84532.0,Professional,4.0,84532.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7114,194345.0,Staff,4.0,194345.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7115,47720.0,Wages,4.0,47720.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7119,0.0,Tax Collectors,4.0,0.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7121,33987.0,Fica,4.0,33987.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7122,37897.0,Retirement,4.0,37897.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7123,1467.0,Life Insurance,4.0,1467.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7127,600.0,Unemployment Comp,4.0,600.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7128,5020.0,Worker's Comp,4.0,5020.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7131,84800.0,Capital BlueCross,4.0,84800.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7132,2080.0,Dental,4.0,2080.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7133,440.0,Vision,4.0,440.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7213,1500.0,"Books, Films, & Materials",4.0,1500.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7215,2710.0,Office Supplies,4.0,2710.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7228,2250.0,Other Equipment & Furniture,4.0,2250.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7251,2770.0,Other Software,4.0,2770.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7312,38000.0,Management Consulting,4.0,38000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7318,1440000.0,Other Professional Services,4.0,1440000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7319,1600.0,Advisory Council,4.0,1600.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7321,2600.0,Telephone & Telegraph,4.0,2600.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7322,2240.0,Postage,4.0,2240.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7323,9000.0,Travel - Mileage Reimbursement,4.0,9000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7328,680.0,Staff Development,4.0,680.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7331,5353.0,Insurance,4.0,5353.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7332,4500.0,Printing,4.0,4500.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7334,5460.0,Rent,4.0,5460.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7336,800.0,Equipment Maintenance & Repair,4.0,800.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7345,18800.0,Other Contractual Services,4.0,18800.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7346,1200.0,Misc Services,4.0,1200.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7367,5000.0,Association Dues,4.0,5000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7421,3943367.0,Rehabilitation,4.0,3943367.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7424,10000.0,Crisis Intervention,4.0,10000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7536,1000.0,Computer Hardware,4.0,1000.0,4.0,0.0,False
+2018,Other Funds,E,D1700,expense,7964,145075.0,Indirect Expense,4.0,145075.0,4.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6311,2174887.0,Federal Grants,2.0,2174887.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6321,3019287.0,State Grants,2.0,3019287.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6444,472.0,Other Fees,2.0,472.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6471,633904.0,Act 198 Revenue,2.0,633904.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6472,675.0,Title 42 Revenue,2.0,675.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6473,180000.0,Health Choice Revenues,2.0,180000.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6711,1250.0,Interest,2.0,1250.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6751,0.0,Contributions,2.0,0.0,,0.0,False
+2018,Other Funds,E,D1700,revenue,6965,160000.0,Transfer From Other Funds,2.0,160000.0,2.0,0.0,False
+2018,Other Funds,E,D1700,revenue,6967,84000.0,HSDF,2.0,84000.0,2.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7111,0.0,Elected Officials,4.0,0.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7112,0.0,Executive,4.0,0.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7113,1044868.0,Professional,4.0,1044868.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7114,20493.0,Staff,4.0,20493.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7115,26184.0,Wages,4.0,26184.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7119,0.0,Tax Collectors,4.0,0.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7121,83503.0,Fica,4.0,83503.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7122,90875.0,Retirement,4.0,90875.0,4.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7123,3942.0,Life Insurance,4.0,3942.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7127,1740.0,Unemployment Comp,4.0,1740.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7128,12334.0,Worker's Comp,4.0,12334.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7131,296800.0,Capital BlueCross,4.0,296800.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7132,7280.0,Dental,4.0,7280.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7133,1540.0,Vision,4.0,1540.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7213,5000.0,"Books, Films, & Materials",4.0,5000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7215,5000.0,Office Supplies,4.0,5000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7221,0.0,Food,5.0,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7228,0.0,,,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7251,11000.0,Other Software,5.0,11000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7252,8000.0,Other Hardware,5.0,8000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7311,0.0,Accounting & Auditing,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7314,0.0,Legal,5.0,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7318,106000.0,Other Professional Services,5.0,106000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7321,21200.0,Telephone & Telegraph,5.0,21200.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7322,12400.0,Postage,5.0,12400.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7323,34800.0,Travel - Mileage Reimbursement,5.0,34800.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7326,0.0,Advertising & Public Relations,5.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,expense,7328,19000.0,Staff Development,5.0,19000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7331,15478.0,Insurance,5.0,15478.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7332,6000.0,Printing,5.0,6000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7334,206480.0,Rent,5.0,206480.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7336,4000.0,Equipment Maintenance & Repair,5.0,4000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7344,0.0,Travel - Other,5.0,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7345,19600.0,Other Contractual Services,5.0,19600.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7346,0.0,Misc Services,5.0,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7367,0.0,,,0.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7399,12000.0,Other Services,5.0,12000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7401,2110965.0,MASTRR Claims,5.0,2110965.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7534,53200.0,Computer Software,5.0,53200.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,expense,7964,86000.0,Indirect Expense,5.0,86000.0,5.0,0.0,False
+2018,Other Funds,EI,D2100,revenue,6311,427924.0,Federal Grants,2.0,427924.0,2.0,0.0,False
+2018,Other Funds,EI,D2100,revenue,6321,2643158.0,State Grants,2.0,2643158.0,2.0,0.0,False
+2018,Other Funds,EI,D2100,revenue,6327,900000.0,Medical Assistance,2.0,900000.0,2.0,0.0,False
+2018,Other Funds,EI,D2100,revenue,6444,14600.0,Other Fees,2.0,14600.0,2.0,0.0,False
+2018,Other Funds,EI,D2100,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,EI,D2100,revenue,6965,340000.0,Transfer From Other Funds,2.0,340000.0,2.0,0.0,False
+2018,Other Funds,F,B1118,expense,7111,0.0,Elected Officials,5.0,0.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7112,112491.0,Executive,5.0,112491.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7113,2434430.0,Professional,5.0,2434430.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7114,1304555.0,Staff,5.0,1304555.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7115,131014.0,Wages,5.0,131014.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7119,0.0,Tax Collectors,5.0,0.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7121,304661.0,Fica,5.0,304661.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7122,335980.0,Retirement,5.0,335980.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7123,14249.0,Life Insurance,5.0,14249.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7127,6120.0,Unemployment Comp,5.0,6120.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7128,16025.0,Worker's Comp,5.0,16025.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7131,1017600.0,Capital BlueCross,5.0,1017600.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7132,24960.0,Dental,5.0,24960.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7133,5280.0,Vision,5.0,5280.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7213,3410.0,"Books, Films, & Materials",5.0,3410.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7215,51000.0,Office Supplies,5.0,51000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7228,1944.0,Other Equipment & Furniture,5.0,1944.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7251,1000.0,Other Software,5.0,1000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7252,5000.0,Other Hardware,5.0,5000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7311,15000.0,Accounting & Auditing,5.0,15000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7314,1500.0,Legal,5.0,1500.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7316,15000.0,Hospital Services,5.0,15000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7318,24315.0,Other Professional Services,5.0,24315.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7321,24480.0,Telephone & Telegraph,5.0,24480.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7322,165000.0,Postage,5.0,165000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7323,1000.0,Travel - Mileage Reimbursement,5.0,1000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7324,400.0,Freight & Messenger,5.0,400.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7326,1000.0,Advertising & Public Relations,5.0,1000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7328,16925.0,Staff Development,5.0,16925.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7331,47987.0,Insurance,5.0,47987.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7332,6970.0,Printing,5.0,6970.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7334,18550.0,Rent,5.0,18550.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7336,8500.0,Equipment Maintenance & Repair,5.0,8500.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7343,3000.0,Travel-Certification-Licenses,5.0,3000.0,5.0,0.0,False
+2018,Other Funds,F,B1118,expense,7344,13950.0,Travel - Other,5.0,13950.0,6.0,0.0,False
+2018,Other Funds,F,B1118,expense,7532,4000.0,Machnry & Equipment,5.0,4000.0,6.0,0.0,False
+2018,Other Funds,F,B1118,expense,7952,500.0,Bank Charges,5.0,500.0,6.0,0.0,False
+2018,Other Funds,F,B1118,expense,7964,684536.0,Indirect Expense,5.0,684536.0,6.0,0.0,False
+2018,Other Funds,F,B1118,revenue,6313,4322446.0,Federal Direct,2.0,4322446.0,2.0,0.0,False
+2018,Other Funds,F,B1118,revenue,6444,58500.0,Other Fees,2.0,58500.0,2.0,0.0,False
+2018,Other Funds,F,B1118,revenue,6445,10000.0,Blood Test Fees,2.0,10000.0,2.0,0.0,False
+2018,Other Funds,F,B1118,revenue,6711,20000.0,Interest,2.0,20000.0,2.0,0.0,False
+2018,Other Funds,F,B1118,revenue,6965,2411385.0,Transfer From Other Funds,2.0,2411385.0,2.0,0.0,False
+2018,Other Funds,G,D1600,expense,7111,0.0,Elected Officials,5.0,0.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7112,0.0,Executive,5.0,0.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7113,207149.0,Professional,5.0,207149.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7114,2822192.0,Staff,5.0,2822192.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7115,491300.0,Wages,5.0,491300.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7119,0.0,Tax Collectors,5.0,0.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7121,269329.0,Fica,5.0,269329.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7122,286809.0,Retirement,5.0,286809.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7123,11210.0,Life Insurance,5.0,11210.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7127,5019.0,Unemployment Comp,5.0,5019.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7128,37211.0,Worker's Comp,5.0,37211.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7131,731400.0,Capital BlueCross,5.0,731400.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7132,17940.0,Dental,6.0,17940.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7133,3795.0,Vision,6.0,3795.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7215,16918.0,Office Supplies,6.0,16918.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7221,401500.0,Food,6.0,401500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7227,8000.0,Other Oper Supplies,6.0,8000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7228,10000.0,Other Equipment & Furniture,6.0,10000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7232,175000.0,Medical & Dental Supplies,6.0,175000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7244,1000.0,Equip & Motor Vehicle Supplies,6.0,1000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7251,21053.0,Other Software,6.0,21053.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7314,55000.0,Legal,6.0,55000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7318,73200.0,Other Professional Services,6.0,73200.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7319,1000.0,Advisory Council,6.0,1000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7321,50360.0,Telephone & Telegraph,6.0,50360.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7322,16075.0,Postage,6.0,16075.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7323,83300.0,Travel - Mileage Reimbursement,6.0,83300.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7326,17600.0,Advertising & Public Relations,6.0,17600.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7328,7600.0,Staff Development,6.0,7600.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7329,290000.0,Transportation,6.0,290000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7331,43033.0,Insurance,6.0,43033.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7332,20500.0,Printing,6.0,20500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7334,36260.0,Rent,6.0,36260.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7336,500.0,Equipment Maintenance & Repair,6.0,500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7337,2500.0,Auto/Vehicle Maint & Repair,6.0,2500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7345,2055241.0,Other Contractual Services,6.0,2055241.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7346,300.0,Misc Services,6.0,300.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7353,422020.0,Payment To State,6.0,422020.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7367,13300.0,Association Dues,6.0,13300.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7375,1500.0,Rep Typ Interpreter,6.0,1500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7385,500.0,Moving Expense,6.0,500.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7434,20000.0,Recreation & Education,6.0,20000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7438,530000.0,Home Delivered Meals,6.0,530000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7443,2357809.0,Homemaker,6.0,2357809.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7447,105000.0,Outreach,6.0,105000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7451,75000.0,Transportation (N),6.0,75000.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7536,0.0,,,0.0,6.0,0.0,False
+2018,Other Funds,G,D1600,expense,7964,691209.0,Indirect Expense,6.0,691209.0,6.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6311,2246136.0,Federal Grants,2.0,2246136.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6321,7918789.0,State Grants,2.0,7918789.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6323,968000.0,State Direct,2.0,968000.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6444,362275.0,Other Fees,2.0,362275.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6751,134224.0,Contributions,2.0,134224.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6964,691209.0,Indirect Revenue,2.0,691209.0,2.0,0.0,False
+2018,Other Funds,G,D1600,revenue,6965,165000.0,Transfer From Other Funds,2.0,165000.0,2.0,0.0,False
+2018,Other Funds,H,D1800,expense,7111,0.0,Elected Officials,6.0,0.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7112,0.0,Executive,6.0,0.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7113,3862515.0,Professional,6.0,3862515.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7114,437630.0,Staff,6.0,437630.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7115,120833.0,Wages,6.0,120833.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7119,0.0,Tax Collectors,6.0,0.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7121,338205.0,Fica,6.0,338205.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7122,368632.0,Retirement,6.0,368632.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7123,15916.0,Life Insurance,6.0,15916.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7127,6540.0,Unemployment Comp,6.0,6540.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7128,47249.0,Worker's Comp,6.0,47249.0,6.0,0.0,False
+2018,Other Funds,H,D1800,expense,7131,1070600.0,Capital BlueCross,6.0,1070600.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7132,26260.0,Dental,6.0,26260.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7133,5555.0,Vision,6.0,5555.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7213,250.0,"Books, Films, & Materials",6.0,250.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7215,9500.0,Office Supplies,6.0,9500.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7221,500.0,Food,6.0,500.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7228,900.0,Other Equipment & Furniture,6.0,900.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7231,400.0,Drugs & Medicine,7.0,400.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7232,500.0,Medical & Dental Supplies,6.0,500.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7251,50000.0,Other Software,6.0,50000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7252,2500.0,Other Hardware,6.0,2500.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7311,0.0,Accounting & Auditing,6.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,expense,7314,91000.0,Legal,6.0,91000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7318,56000.0,Other Professional Services,6.0,56000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7321,69600.0,Telephone & Telegraph,6.0,69600.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7322,10000.0,Postage,6.0,10000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7323,120000.0,Travel - Mileage Reimbursement,6.0,120000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7326,750.0,Advertising & Public Relations,6.0,750.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7328,9000.0,Staff Development,6.0,9000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7331,46984.0,Insurance,6.0,46984.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7332,4000.0,Printing,6.0,4000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7334,635904.0,Rent,6.0,635904.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7336,4050.0,Equipment Maintenance & Repair,6.0,4050.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7341,38000.0,Administrative Cost,7.0,38000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7345,20000.0,Other Contractual Services,6.0,20000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7346,5000.0,Misc Services,6.0,5000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7367,4500.0,Association Dues,6.0,4500.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7369,48000.0,Micro-media Reproduction,7.0,48000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7399,35000.0,Other Services,6.0,35000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7401,6436927.0,MASTRR Claims,7.0,6436927.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7446,44000.0,Legal Hearing,7.0,44000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7451,600.0,Transportation (N),7.0,600.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7470,823000.0,MH/MR Base Funded Svcs-Non-SSR,7.0,823000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7534,42000.0,Computer Software,6.0,42000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,expense,7964,290000.0,Indirect Expense,7.0,290000.0,7.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6311,826000.0,Federal Grants,2.0,826000.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6314,180000.0,Title Xx,2.0,180000.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6321,11358600.0,State Grants,2.0,11358600.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6327,139800.0,Medical Assistance,2.0,139800.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6444,220000.0,Other Fees,2.0,220000.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6463,400.0,Concessions,2.0,400.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6473,1959000.0,Health Choice Revenues,2.0,1959000.0,2.0,0.0,False
+2018,Other Funds,H,D1800,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,H,D1800,revenue,6965,515000.0,Transfer From Other Funds,2.0,515000.0,2.0,0.0,False
+2018,Other Funds,R,D1900,expense,7111,0.0,Elected Officials,7.0,0.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7112,0.0,Executive,7.0,0.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7113,1959260.0,Professional,7.0,1959260.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7114,69111.0,Staff,7.0,69111.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7115,33317.0,Wages,7.0,33317.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7119,0.0,Tax Collectors,7.0,0.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7121,157719.0,Fica,7.0,157719.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7122,173020.0,Retirement,7.0,173020.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7123,7502.0,Life Insurance,7.0,7502.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7127,3357.0,Unemployment Comp,7.0,3357.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7128,21692.0,Worker's Comp,7.0,21692.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7131,572400.0,Capital BlueCross,7.0,572400.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7132,14040.0,Dental,7.0,14040.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7133,2970.0,Vision,7.0,2970.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7213,2200.0,"Books, Films, & Materials",7.0,2200.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7215,5500.0,Office Supplies,7.0,5500.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7221,150.0,Food,7.0,150.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7228,16000.0,Other Equipment & Furniture,7.0,16000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7251,17000.0,Other Software,7.0,17000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7252,6000.0,Other Hardware,7.0,6000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7311,0.0,Accounting & Auditing,7.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,expense,7318,26000.0,Other Professional Services,7.0,26000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7321,41000.0,Telephone & Telegraph,7.0,41000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7322,20800.0,Postage,7.0,20800.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7323,70000.0,Travel - Mileage Reimbursement,7.0,70000.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7326,900.0,Advertising & Public Relations,7.0,900.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7328,4500.0,Staff Development,7.0,4500.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7331,28804.0,Insurance,7.0,28804.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7332,4200.0,Printing,7.0,4200.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7334,322160.0,Rent,7.0,322160.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7336,10300.0,Equipment Maintenance & Repair,7.0,10300.0,7.0,0.0,False
+2018,Other Funds,R,D1900,expense,7344,2000.0,Travel - Other,7.0,2000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7345,8500.0,Other Contractual Services,7.0,8500.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7346,5000.0,Misc Services,7.0,5000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7367,2500.0,Association Dues,7.0,2500.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7399,24000.0,Other Services,7.0,24000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7401,3000913.0,MASTRR Claims,7.0,3000913.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7470,682520.0,MH/MR Base Funded Svcs-Non-SSR,7.0,682520.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7534,30000.0,Computer Software,7.0,30000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7536,10000.0,Computer Hardware,7.0,10000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,expense,7964,130000.0,Indirect Expense,7.0,130000.0,8.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6311,691953.0,Federal Grants,2.0,691953.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6314,153522.0,Title Xx,2.0,153522.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6321,3490860.0,State Grants,2.0,3490860.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6327,3000000.0,Medical Assistance,2.0,3000000.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6351,125000.0,Other Governmental,2.0,125000.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6444,24000.0,Other Fees,2.0,24000.0,2.0,0.0,False
+2018,Other Funds,R,D1900,revenue,6711,0.0,Interest,2.0,0.0,,0.0,False
+2018,Other Funds,R,D1900,revenue,6965,0.0,Transfer From Other Funds,2.0,0.0,,0.0,False
+2018,Other Funds,Y,A3100,expense,7111,0.0,Elected Officials,7.0,0.0,8.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7112,0.0,Executive,7.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7113,0.0,Professional,7.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7114,95396.0,Staff,7.0,95396.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7115,0.0,Wages,7.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7119,0.0,Tax Collectors,7.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7121,7298.0,Fica,7.0,7298.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7122,8137.0,Retirement,7.0,8137.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7123,353.0,Life Insurance,7.0,353.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7127,120.0,Unemployment Comp,7.0,120.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7128,382.0,Worker's Comp,7.0,382.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7131,21200.0,Capital BlueCross,7.0,21200.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7132,520.0,Dental,7.0,520.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7133,110.0,Vision,7.0,110.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7222,120.0,Cleaning Supplies,7.0,120.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7226,400.0,Agricultrl Supplies,7.0,400.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7241,22610.0,Building & Bridge Supplies,7.0,22610.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7244,1320.0,Equip & Motor Vehicle Supplies,7.0,1320.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7331,1150.0,Insurance,7.0,1150.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7335,138500.0,Electric,7.0,138500.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7336,14500.0,Equipment Maintenance & Repair,7.0,14500.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7337,0.0,,,0.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7338,58000.0,Heat,7.0,58000.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7339,34455.0,Water & Sewage,7.0,34455.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7342,7045.0,Laundry & Sanitation,8.0,7045.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7345,96456.0,Other Contractual Services,8.0,96456.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7351,39710.0,Building Maintenance & Repair,8.0,39710.0,9.0,0.0,False
+2018,Other Funds,Y,A3100,expense,7353,0.0,,,0.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7225,10900.0,Clothing,8.0,10900.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7231,1700.0,Drugs & Medicine,8.0,1700.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7315,3000.0,Medical & Dental,8.0,3000.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7329,4000.0,Transportation,8.0,4000.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7345,1364602.0,Other Contractual Services,8.0,1364602.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7347,12500.0,Refunds,8.0,12500.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7437,1688240.0,Group Homes,8.0,1688240.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,expense,7442,2224659.0,Board,8.0,2224659.0,9.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6311,668935.0,Federal Grants,2.0,668935.0,3.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6321,60400.0,State Grants,2.0,60400.0,3.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6323,3160852.0,State Direct,2.0,3160852.0,3.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6452,6353.0,Social Security,2.0,6353.0,3.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6453,125106.0,,2.0,125106.0,3.0,0.0,False
+2018,Other Funds,Y,C1300,revenue,6965,1287955.0,Transfer From Other Funds,2.0,1287955.0,3.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7111,0.0,Elected Officials,8.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7112,91689.0,Executive,8.0,91689.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7113,0.0,Professional,8.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7114,2807553.0,Staff,8.0,2807553.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7115,1094307.0,Wages,8.0,1094307.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7119,0.0,Tax Collectors,8.0,0.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7121,305507.0,Fica,8.0,305507.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7122,339462.0,Retirement,8.0,339462.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7123,10725.0,Life Insurance,8.0,10725.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7127,7500.0,Unemployment Comp,8.0,7500.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7128,44725.0,Worker's Comp,8.0,44725.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7131,784400.0,Capital BlueCross,8.0,784400.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7132,19240.0,Dental,8.0,19240.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7133,4070.0,Vision,8.0,4070.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7215,23000.0,Office Supplies,8.0,23000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7222,23000.0,Cleaning Supplies,8.0,23000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7225,15000.0,Clothing,8.0,15000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7227,114750.0,Other Oper Supplies,8.0,114750.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7233,10000.0,Linens,8.0,10000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7241,40000.0,Building & Bridge Supplies,8.0,40000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7244,76200.0,Equip & Motor Vehicle Supplies,8.0,76200.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7251,51364.0,Other Software,8.0,51364.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7314,30000.0,Legal,8.0,30000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7321,10000.0,Telephone & Telegraph,8.0,10000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7322,5000.0,Postage,8.0,5000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7323,11000.0,Travel - Mileage Reimbursement,8.0,11000.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7326,450.0,Advertising & Public Relations,8.0,450.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7328,30500.0,Staff Development,8.0,30500.0,9.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7331,49346.0,Insurance,8.0,49346.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7332,750.0,Printing,8.0,750.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7334,11000.0,Rent,8.0,11000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7342,11000.0,Laundry & Sanitation,8.0,11000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7344,10000.0,Travel - Other,8.0,10000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7345,924618.0,Other Contractual Services,8.0,924618.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7367,17000.0,Association Dues,8.0,17000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7522,287500.0,Building Improvements,8.0,287500.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7531,0.0,Furniture & Fixtures,8.0,0.0,,0.0,False
+2018,Other Funds,Y,C1411,expense,7533,6000.0,Vehicles,8.0,6000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7536,9000.0,Computer Hardware,8.0,9000.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,expense,7964,237478.0,Indirect Expense,8.0,237478.0,10.0,0.0,False
+2018,Other Funds,Y,C1411,revenue,6313,122552.0,Federal Direct,2.0,122552.0,3.0,0.0,False
+2018,Other Funds,Y,C1411,revenue,6323,4429209.0,State Direct,2.0,4429209.0,3.0,0.0,False
+2018,Other Funds,Y,C1411,revenue,6447,929836.0,Services To Other Counties,2.0,929836.0,3.0,0.0,False
+2018,Other Funds,Y,C1411,revenue,6965,2545186.0,Transfer From Other Funds,2.0,2545186.0,3.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7111,0.0,Elected Officials,8.0,0.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7112,101293.0,Executive,8.0,101293.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7113,4538890.0,Professional,8.0,4538890.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7114,1081183.0,Staff,8.0,1081183.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7115,102870.0,Wages,8.0,102870.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7119,0.0,Tax Collectors,8.0,0.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7121,445554.0,Fica,8.0,445554.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7122,494632.0,Retirement,8.0,494632.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7123,21166.0,Life Insurance,8.0,21166.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7127,8400.0,Unemployment Comp,8.0,8400.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7128,65814.0,Worker's Comp,8.0,65814.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7131,1452200.0,Capital BlueCross,8.0,1452200.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7132,35620.0,Dental,8.0,35620.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7133,7535.0,Vision,8.0,7535.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7213,1170.0,"Books, Films, & Materials",8.0,1170.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7215,15033.0,Office Supplies,8.0,15033.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7222,1079.0,Cleaning Supplies,8.0,1079.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7225,50774.0,Clothing,8.0,50774.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7227,1598.0,Other Oper Supplies,8.0,1598.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7228,7965.0,Other Equipment & Furniture,8.0,7965.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7231,1986.0,Drugs & Medicine,9.0,1986.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7232,0.0,,,0.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7244,800.0,Equip & Motor Vehicle Supplies,9.0,800.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7251,67200.0,Other Software,9.0,67200.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7252,20760.0,Other Hardware,9.0,20760.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7311,0.0,Accounting & Auditing,9.0,0.0,,0.0,False
+2018,Other Funds,Y,D1400,expense,7314,584620.0,Legal,9.0,584620.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7315,16783.0,Medical & Dental,9.0,16783.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7318,336818.0,Other Professional Services,9.0,336818.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7319,475.0,Advisory Council,9.0,475.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7321,84372.0,Telephone & Telegraph,9.0,84372.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7322,47896.0,Postage,9.0,47896.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7323,401930.0,Travel - Mileage Reimbursement,9.0,401930.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7326,92329.0,Advertising & Public Relations,9.0,92329.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7328,34538.0,Staff Development,9.0,34538.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7329,81961.0,Transportation,9.0,81961.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7331,88726.0,Insurance,9.0,88726.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7332,6697.0,Printing,9.0,6697.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7334,528964.0,Rent,9.0,528964.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7336,10893.0,Equipment Maintenance & Repair,9.0,10893.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7337,7500.0,Auto/Vehicle Maint & Repair,9.0,7500.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7342,4038.0,Laundry & Sanitation,9.0,4038.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7344,9704.0,Travel - Other,9.0,9704.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7345,4145813.0,Other Contractual Services,9.0,4145813.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7364,5418938.0,Subsidies,9.0,5418938.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7399,1604310.0,Other Services,9.0,1604310.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7421,191337.0,Rehabilitation,9.0,191337.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7431,151497.0,Day Care,9.0,151497.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7434,19178.0,Recreation & Education,9.0,19178.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7442,11092318.0,Board,9.0,11092318.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7536,1600.0,Computer Hardware,9.0,1600.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7952,0.0,,,0.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,expense,7964,736680.0,Indirect Expense,9.0,736680.0,8.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6311,766609.0,Federal Grants,2.0,766609.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6313,7573795.0,Federal Direct,2.0,7573795.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6314,291070.0,Title Xx,3.0,291070.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6321,1049019.0,State Grants,2.0,1049019.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6323,18022927.0,State Direct,3.0,18022927.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6452,476545.0,Social Security,3.0,476545.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6453,502011.0,,3.0,502011.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6711,85.0,Interest,2.0,85.0,2.0,0.0,False
+2018,Other Funds,Y,D1400,revenue,6965,5575508.0,Transfer From Other Funds,3.0,5575508.0,3.0,0.0,False

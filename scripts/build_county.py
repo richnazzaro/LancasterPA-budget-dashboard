@@ -9,6 +9,9 @@ two budget columns (the prior year and its own year), so e.g. 2025 comes from th
 "2025 BUDGET" column, not the 2025 book's own. Where an older book prints a different figure for the
 same line and year, the newer book is still used and the difference goes to conflicts.json. Two
 editions of one book year: an "adopted" edition wins, else the later file name (as for the City).
+One book year printed as several files, each with its own sections (the pre-2023 County books: a
+General Fund report and an Other Funds report), is read as one book: the year's figures come from all
+of its files, and the series carries a document per line (`doc` is a list) instead of one.
 
 Lines are keyed by (fund, account_code, nth), because a department can print the same account in more
 than one fund (A3100 Facilities Management appears in the General Fund and Funds Y and H).
@@ -137,33 +140,59 @@ def load_books(processed: Path) -> dict:
     return books
 
 
+def sections_of(book: dict) -> set:
+    """The sections a book prints lines for (the primary fund, Other Funds)."""
+    return {r["section"] for r in book["rows"]}
+
+
 def designate(books: dict, conflicts: list) -> tuple[list, dict]:
-    """(live books, {fiscal year: book}) under the newest-book-that-prints-it rule."""
+    """(live books, {fiscal year: [books]}) under the newest-book-that-prints-it rule.
+
+    A book year can be printed as several files that each cover their own sections (a primary-fund report and an
+    Other Funds report): they are read together as that year's book, and a year's figures come from every file of the
+    newest book year that prints it. Files of one book year that print the same section are editions of one book: the
+    adopted one (else the last by name) is used and the others are listed as duplicate_book conflicts."""
     by_year = defaultdict(list)
     for b in books.values():
         by_year[b["year"]].append(b)
-    live = []
+    live, parts = [], {}
     for year, group in sorted(by_year.items()):
         group.sort(key=lambda b: ("adopt" in b["doc"].lower(), b["doc"]))
-        live.append(group[-1])
-        if len(group) > 1:
-            conflicts.append({"kind": "duplicate_book", "book_year": year, "used": group[-1]["doc"],
-                              "ignored": [b["doc"] for b in group[:-1]]})
+        chosen, ignored = [], defaultdict(list)
+        for b in reversed(group):   # the preferred edition first
+            clash = next((c for c in chosen if sections_of(b) & sections_of(c)), None)
+            if clash is None:
+                chosen.append(b)
+            else:
+                ignored[clash["doc"]].append(b["doc"])
+        chosen.sort(key=lambda b: b["doc"])
+        live.extend(chosen)
+        parts[year] = chosen
+        for used, docs_ in sorted(ignored.items()):
+            conflicts.append({"kind": "duplicate_book", "book_year": year, "used": used, "ignored": sorted(docs_)})
     fig_book = {}
     for fy in sorted({y for b in live for y in b["years"]}):
-        fig_book[fy] = max((b for b in live if fy in b["years"]), key=lambda b: b["year"])
+        newest = max(year for year, ps in parts.items() if any(fy in b["years"] for b in ps))
+        fig_book[fy] = [b for b in parts[newest] if fy in b["years"]]
     return live, fig_book
 
 
-def lines_of(book: dict, fy: int) -> dict:
-    """{(fund, account_code, nth): row} for one book's column of one year, zero lines included."""
+def uses(fig_book: dict, fy: int, book: dict) -> bool:
+    """Whether `book` is one of the files a year's figures come from."""
+    return any(b is book for b in fig_book.get(fy, ()))
+
+
+def lines_of(book: dict | list, fy: int) -> dict:
+    """{(fund, account_code, nth): row} for one book's column of one year, zero lines included. A list of books (the
+    files of one book year) gives their lines together; each file prints its own funds, so the keys do not meet."""
     out, seen = {}, defaultdict(int)
-    for r in book["rows"]:
-        if int(r["fiscal_year"]) != fy or r["doc_type"] != MEASURE:
-            continue
-        k = (r["fund"], r["account_code"])
-        out[(*k, seen[k])] = r
-        seen[k] += 1
+    for b in (book if isinstance(book, list) else [book]):
+        for r in b["rows"]:
+            if int(r["fiscal_year"]) != fy or r["doc_type"] != MEASURE:
+                continue
+            k = (r["fund"], r["account_code"])
+            out[(*k, seen[k])] = r
+            seen[k] += 1
     return out
 
 
@@ -330,7 +359,9 @@ def build_org_flat(rows: list, shown_codes: set, printed_names: dict, descs: dic
                       "code": c, "aliases": [old] if old != sl else [], "chart_page": None, "desc": _desc, "bureaus": False})
         units.append({"name": name, "printed": printed, "slug": sl, "dept": len(depts) - 1, "kind": "bureau",
                       "division": r["book_section"], "chart_page": None, "desc": _desc, "code": c,
-                      "page": int(r["department_page"]), "section_page": int(r["section_page"]), "doc": r["source_doc"]})
+                      "page": int(r["department_page"]) if r["department_page"] else None,
+                      "section_page": int(r["section_page"]) if r["section_page"] else None,
+                      "doc": r["source_doc"]})
     attach_elected(units, codes)
     for i, u in enumerate(units):
         depts[i]["elected"] = u.get("elected")
@@ -402,10 +433,12 @@ def build_org(shown_codes: set, printed_names: dict) -> dict:
 
 
 def closing_fund(book: dict, fy: int, department: str, side: str, page: int) -> str | None:
-    """The Other Funds fund whose lines for this department end closest before the printed total's page."""
+    """The Other Funds fund whose lines for this department end closest before the printed total's page. Lines of
+    either year the book prints count: a fund new in the book's year has no lines in the prior year's column (the
+    2020 Other Funds report's Fund H for A3100), and the page layout is the same for both columns."""
     last = defaultdict(int)
     for r in book["rows"]:
-        if (int(r["fiscal_year"]) == fy and r["section"] == "Other Funds" and r["department"] == department
+        if (r["section"] == "Other Funds" and r["department"] == department
                 and r["side"] == side and int(r["source_page"]) <= page):
             last[r["fund"]] = max(last[r["fund"]], int(r["source_page"]))
     return max(last, key=lambda f: (last[f], f)) if last else None
@@ -438,7 +471,7 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
             amt = parse_amount(r["printed"])
             if fm and fcol and amt is not None and fm.group(1) != PRIMARY:
                 key = f"{int(fcol.group(1))}|{MEASURE}"
-                if fig_book.get(int(fcol.group(1))) is book and key in shown:
+                if uses(fig_book, int(fcol.group(1)), book) and key in shown:
                     item = funds.setdefault(r["label"], {
                         "level": "fund", "label": r["label"], "page": int(r["source_page"]), "doc": docs(book["doc"]),
                         "values": {}, "passed": True, "fund": fm.group(1), "kind": fm.group(2)})
@@ -454,7 +487,7 @@ def printed_totals(processed: Path, live: list, fig_book: dict, docs, shown: set
                 continue
             fy = int(m.group(1))
             key = f"{fy}|{MEASURE}"
-            if fig_book.get(fy) is not book or key not in shown:
+            if not uses(fig_book, fy, book) or key not in shown:
                 continue
             item = items.setdefault((level, r["label"], r["source_page"]), {
                 "level": level, "label": r["label"], "page": int(r["source_page"]), "doc": docs(book["doc"]),
@@ -522,15 +555,24 @@ def flag_printed(printed: list, fig_book: dict, known: list, docs) -> None:
                    and norm(k["label"]) == norm(item["label"])), None)
         for key, pv in item["values"].items():
             fy = int(key.split("|")[0])
-            rows = [r for r in fig_book[fy]["rows"] if int(r["fiscal_year"]) == fy and r["doc_type"] == MEASURE and members(item, r)]
+            year_rows = [r for b in fig_book[fy] for r in b["rows"]]   # every file the year's figures come from
+            rows = [r for r in year_rows if int(r["fiscal_year"]) == fy and r["doc_type"] == MEASURE and members(item, r)]
             vals = [parse_amount(r["amount"]) or 0 for r in rows]
             total, n = sum(vals), sum(1 for x in vals if x)
             if "account" in item or "account_group" in item:
                 # name from the book's lines in either of its years (an account can print 0 in the year shown)
-                names = [r["account_name"] if "account" in item else r["category"] for r in fig_book[fy]["rows"]
+                names = [r["account_name"] if "account" in item else r["category"] for r in year_rows
                          if r["doc_type"] == MEASURE and members(item, r)]
                 if names and "name" not in item:
                     item["name"] = max(sorted(set(names)), key=names.count)  # sorted: a tie must not depend on the hash seed
+                elif not names and "name" not in item:
+                    # the book prints the account's total but none of its lines (the 2019 take-away report omits
+                    # 6111): take the name the other books print for it
+                    seen = {id(b): b for bs in fig_book.values() for b in bs}
+                    names = [r["account_name"] if "account" in item else r["category"]
+                             for b in seen.values() for r in b["rows"] if r["doc_type"] == MEASURE and members(item, r)]
+                    if names:
+                        item["name"] = max(sorted(set(names)), key=names.count)
             gap = round(pv - total, 2)
             allowance = max(ROUNDING_CELL, ROUNDING_PER_LINE * n)
             if abs(gap) > allowance:
@@ -583,15 +625,17 @@ def build_actuals(processed: Path, docs, known: list, fig_book: dict) -> dict | 
             if flags:
                 f["flags"] = [{"known_issue": i, "kind": known[i].get("kind", "")} for i in flags]
             figures.append(f)
-        # The books' totals for the same year and fund, from the book the budget series uses.
-        b = fig_book.get(y)
-        if b:
+        # The books' totals for the same year and fund, from the files the budget series uses: the first file (by
+        # name) that prints any of the schedule's funds is cited.
+        parts = fig_book.get(y) or []
+        if parts:
             tot = defaultdict(float)
-            for r in b["rows"]:
+            for r in (r for b in parts for r in b["rows"]):
                 if int(r["fiscal_year"]) == y and r["doc_type"] == MEASURE:
                     tot[(r["fund"], "revenue" if r["side"] == "revenue" else "expense")] += parse_amount(r["amount"]) or 0
             for sched in cfg["schedules"]:
-                book.append({"year": y, "fund": sched["fund"], "book_funds": sched["book_funds"], "doc": docs(b["doc"]),
+                src = next((b for b in parts if any(r["fund"] in sched["book_funds"] for r in b["rows"])), parts[0])
+                book.append({"year": y, "fund": sched["fund"], "book_funds": sched["book_funds"], "doc": docs(src["doc"]),
                              "revenue": round(sum(tot[(bf, "revenue")] for bf in sched["book_funds"])),
                              "expense": round(sum(tot[(bf, "expense")] for bf in sched["book_funds"]))})
     funds = []
@@ -866,30 +910,44 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
 
     docs, funds, depts, bureaus, cats, accounts = (Interner() for _ in range(6))
     series, views = {}, {}
-    for fy, book in sorted(fig_book.items()):
+    by_year = defaultdict(list)          # book year -> its live files (one book can be several files)
+    for b in live:
+        by_year[b["year"]].append(b)
+
+    def cover(parts: list, section: str) -> str:
+        """The file of a book year that prints a section (the first file when none does)."""
+        return next((b["doc"] for b in parts if section in sections_of(b)), parts[0]["doc"])
+
+    for fy, parts in sorted(fig_book.items()):
         key = f"{fy}|{MEASURE}"
-        s = {"a": [], "v": [], "p": []}
+        s = {"a": [], "v": [], "p": [], "d": []}
         covered, view = set(), {}
-        d = docs(book["doc"])
-        for k, r in sorted(lines_of(book, fy).items(), key=lambda kv: (kv[1]["section"] != PRIMARY, kv[0])):
+        for b in parts:
+            docs(b["doc"])   # each file is listed in the year's order even when none of its lines is shown
+        for k, r in sorted(lines_of(parts, fy).items(), key=lambda kv: (kv[1]["section"] != PRIMARY, kv[0])):
             covered.add(funds(r["fund"]))
             amount = parse_amount(r["amount"])
             if not amount:
                 continue  # zero lines add size without adding information (as for the City)
             a = accounts(account_tuple(r, funds, depts, bureaus, cats))
+            d = docs(r["source_doc"])
             s["a"].append(a)
             s["v"].append(amount)
             s["p"].append(int(r["source_page"]))
+            s["d"].append(d)
             view[k] = (a, amount, d, int(r["source_page"]))
+        # one file: its document; several files (one book year printed as a report per section): a document per line
+        doc = docs(parts[0]["doc"]) if len(parts) == 1 else s["d"]
         series[key] = {"year": fy, "measure": MEASURE, "funds": sorted(covered), "a": s["a"], "v": s["v"], "p": s["p"],
-                       "doc": d, "column": MEASURE, "book_year": book["year"]}
+                       "doc": doc, "column": MEASURE, "book_year": parts[0]["year"]}
         views[key] = view
-        # Older books that print the same year: every line where they disagree.
-        mine = lines_of(book, fy)
-        for other in live:
-            if other is book or fy not in other["years"]:
+        # Older books that print the same year: every line where they disagree (a book year's files together).
+        mine = lines_of(parts, fy)
+        for year, others in sorted(by_year.items()):
+            others = [b for b in others if fy in b["years"]]
+            if year == parts[0]["year"] or not others:
                 continue
-            theirs = lines_of(other, fy)
+            theirs = lines_of(others, fy)
             for k in sorted(set(mine) | set(theirs)):
                 u, o = mine.get(k), theirs.get(k)
                 uv, ov = (parse_amount(u["amount"]) or 0) if u else 0, (parse_amount(o["amount"]) or 0) if o else 0
@@ -898,11 +956,13 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
                 if abs(uv - ov) <= ROUNDING_PER_LINE:
                     continue
                 acct = k[1].split("-", 1)[1]
+                used_doc = u["source_doc"] if u else cover(parts, o["section"])
+                other_doc = o["source_doc"] if o else cover(others, u["section"])
                 c = {"kind": "value", "account_code": k[1], "fund": k[0], "fiscal_year": fy, "measure": MEASURE,
-                     "account_name": (u or o)["account_name"], "used": uv, "used_doc": book["doc"],
-                     "used_page": int(u["source_page"]) if u else None, "other": ov, "other_doc": other["doc"],
+                     "account_name": (u or o)["account_name"], "used": uv, "used_doc": used_doc,
+                     "used_page": int(u["source_page"]) if u else None, "other": ov, "other_doc": other_doc,
                      "other_page": int(o["source_page"]) if o else None, "other_column": MEASURE}
-                why = [i for i, rule in enumerate(rules) if rule["first_book"] == book["doc"] and (acct in rule["from"] or acct == rule["to"])]
+                why = [i for i, rule in enumerate(rules) if rule["first_book"] == used_doc and (acct in rule["from"] or acct == rule["to"])]
                 if why:
                     c["account_change"] = why
                 conflicts.append(c)
@@ -1000,7 +1060,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
 
     for b in live:
         docs(b["doc"])
-    used = {b["doc"] for b in fig_book.values()}
+    used = {b["doc"] for parts in fig_book.values() for b in parts}
     actuals = build_actuals(processed, docs, known, fig_book)
     reserve = build_fund_balance(processed, docs, known)
     # Whether the newest year is a proposal comes from its adopting document, not from the book's title: the
@@ -1022,7 +1082,7 @@ def build(processed: Path = PROCESSED, out: Path = OUT) -> dict:
                  **({ACTUAL: {"source": "County ACFR, budget-vs-actual schedules (budgetary basis)", "years": actuals["years"],
                               "block": "actuals"}} if actuals else {})},
         "books": [{"doc": b["doc"], "year": b["year"], "years": b["years"], "csv": b["csv"], "used": b["doc"] in used,
-                   "figures": [fy for fy, fb in sorted(fig_book.items()) if fb is b]} for b in live],
+                   "figures": [fy for fy in sorted(fig_book) if uses(fig_book, fy, b)]} for b in live],
         "docs": docs.items,
         "funds": funds.items,
         "departments": depts.items,

@@ -1,0 +1,1416 @@
+fiscal_year,section,fund,department_code,side,account,older,account_name,older_page,newer,newer_page,diff,differs
+2021,General Fund,,A1100,expense,7361,2983866.0,Program Support Payment,9.0,2983866.0,9.0,0.0,False
+2021,General Fund,,A1100,revenue,6444,0.0,,,0.0,6.0,0.0,False
+2021,General Fund,,A1111,expense,7111,299230.0,Elected Officials,9.0,299230.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7112,0.0,Executive,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7113,110251.0,Professional,9.0,110251.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7114,211429.0,Staff,9.0,211429.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7115,0.0,Wages,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7119,0.0,Tax Collectors,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7121,47500.0,Fica,9.0,47500.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7122,54019.0,Retirement,9.0,54019.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7123,2298.0,Life Insurance,9.0,2298.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7127,360.0,Unemployment Comp,9.0,360.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7128,2484.0,Worker's Comp,9.0,2484.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7131,93907.0,Capital BlueCross,9.0,93907.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7132,2410.0,Dental,9.0,2410.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7133,510.0,Vision,9.0,510.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7199,0.0,,,0.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7215,2875.0,Office Supplies,9.0,2875.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7216,3400.0,Printing Supplies,9.0,3400.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7221,500.0,Food,9.0,500.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7228,500.0,Other Equipment & Furniture,9.0,500.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7318,56950.0,Other Professional Services,9.0,56950.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7321,8174.0,Telephone & Telegraph,9.0,8174.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7322,1000.0,Postage,9.0,1000.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7323,2500.0,Travel - Mileage Reimbursement,9.0,2500.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7326,9195.0,Advertising & Public Relations,9.0,9195.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7328,5000.0,Staff Development,9.0,5000.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7331,12513.0,Insurance,9.0,12513.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7332,3500.0,Printing,9.0,3500.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7334,2400.0,Rent,9.0,2400.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7336,625.0,Equipment Maintenance & Repair,9.0,625.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7344,5700.0,Travel - Other,9.0,5700.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7361,5000.0,Program Support Payment,9.0,5000.0,9.0,0.0,False
+2021,General Fund,,A1111,expense,7367,40613.0,Association Dues,9.0,40613.0,9.0,0.0,False
+2021,General Fund,,A1111,revenue,6444,558877.0,Other Fees,6.0,558877.0,6.0,0.0,False
+2021,General Fund,,A1111,revenue,6721,8640.0,Rent & Royalty,6.0,8640.0,6.0,0.0,False
+2021,General Fund,,A1112,expense,7111,0.0,Elected Officials,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7112,80743.0,Executive,9.0,80743.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7113,0.0,Professional,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7114,371482.0,Staff,9.0,371482.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7115,0.0,Wages,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7119,0.0,Tax Collectors,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7121,34595.0,Fica,9.0,34595.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7122,39344.0,Retirement,9.0,39344.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7123,1674.0,Life Insurance,9.0,1674.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7127,660.0,Unemployment Comp,9.0,660.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7128,1809.0,Worker's Comp,9.0,1809.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7131,114775.0,Capital BlueCross,9.0,114775.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7132,2946.0,Dental,9.0,2946.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7133,623.0,Vision,9.0,623.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7199,0.0,,,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7215,3500.0,Office Supplies,9.0,3500.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7244,3500.0,Equip & Motor Vehicle Supplies,9.0,3500.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7318,6019.0,Other Professional Services,9.0,6019.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7321,4209.0,Telephone & Telegraph,9.0,4209.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7322,2000.0,Postage,9.0,2000.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7323,705.0,Travel - Mileage Reimbursement,9.0,705.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7326,5600.0,Advertising & Public Relations,9.0,5600.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7331,6133.0,Insurance,9.0,6133.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7332,720.0,Printing,9.0,720.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7334,22823.0,Rent,9.0,22823.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7336,0.0,,,0.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7337,2300.0,Auto/Vehicle Maint & Repair,9.0,2300.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7367,850.0,Association Dues,9.0,850.0,9.0,0.0,False
+2021,General Fund,,A1112,expense,7534,0.0,,,0.0,9.0,0.0,False
+2021,General Fund,,A1112,revenue,6741,40000.0,Sale Of Assets,6.0,40000.0,6.0,0.0,False
+2021,General Fund,,A1113,expense,7111,0.0,Elected Officials,9.0,0.0,9.0,0.0,False
+2021,General Fund,,A1113,expense,7112,89595.0,Executive,9.0,89595.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7113,233327.0,Professional,9.0,233327.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7114,138074.0,Staff,9.0,138074.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7115,0.0,Wages,9.0,0.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7119,0.0,Tax Collectors,10.0,0.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7121,35266.0,Fica,10.0,35266.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7122,40107.0,Retirement,10.0,40107.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7123,1706.0,Life Insurance,10.0,1706.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7127,480.0,Unemployment Comp,10.0,480.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7128,1844.0,Worker's Comp,10.0,1844.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7131,83473.0,Capital BlueCross,10.0,83473.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7132,2142.0,Dental,10.0,2142.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7133,453.0,Vision,10.0,453.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7199,0.0,,,0.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7215,7500.0,Office Supplies,10.0,7500.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7251,343.0,Other Software,10.0,343.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7318,53107.0,Other Professional Services,10.0,53107.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7321,3500.0,Telephone & Telegraph,10.0,3500.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7322,850.0,Postage,10.0,850.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7323,1000.0,Travel - Mileage Reimbursement,10.0,1000.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7326,3000.0,Advertising & Public Relations,10.0,3000.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7328,7471.0,Staff Development,10.0,7471.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7329,15000.0,Transportation,10.0,15000.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7331,5324.0,Insurance,10.0,5324.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7332,850.0,Printing,10.0,850.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7334,840.0,Rent,10.0,840.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7336,2400.0,Equipment Maintenance & Repair,10.0,2400.0,10.0,0.0,False
+2021,General Fund,,A1113,expense,7387,44000.0,Wellness,10.0,44000.0,10.0,0.0,False
+2021,General Fund,,A1113,revenue,6321,132134.0,State Grants,6.0,132134.0,6.0,0.0,False
+2021,General Fund,,A1113,revenue,6444,8198.0,Other Fees,6.0,8198.0,6.0,0.0,False
+2021,General Fund,,A1114,expense,7312,14400.0,Management Consulting,10.0,14400.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7326,4896.0,Advertising & Public Relations,10.0,4896.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7328,19800.0,Staff Development,10.0,19800.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7334,2224868.0,Rent,10.0,2224868.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7336,492045.0,Equipment Maintenance & Repair,10.0,492045.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7344,0.0,Travel - Other,10.0,0.0,,0.0,False
+2021,General Fund,,A1114,expense,7345,150000.0,Other Contractual Services,10.0,150000.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7347,25000.0,Refunds,10.0,25000.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7376,550000.0,Constable Costs,10.0,550000.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7377,350000.0,Sheriff Constables,10.0,350000.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7951,7675222.0,Interest Expense,10.0,7675222.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7952,83245.0,Bank Charges,10.0,83245.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7953,14391600.0,Bond Redemption,10.0,14391600.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7955,450000.0,Loan,10.0,450000.0,10.0,0.0,False
+2021,General Fund,,A1114,expense,7965,13851119.0,Transfers To Other Funds,10.0,13851119.0,10.0,0.0,False
+2021,General Fund,,A1114,revenue,6444,730428.0,Other Fees,6.0,730428.0,6.0,0.0,False
+2021,General Fund,,A1114,revenue,6711,200000.0,Interest,6.0,200000.0,6.0,0.0,False
+2021,General Fund,,A1114,revenue,6721,1009081.0,Rent & Royalty,6.0,1009081.0,6.0,0.0,False
+2021,General Fund,,A1114,revenue,6725,0.0,Tax Credit Subsidy,6.0,0.0,,0.0,False
+2021,General Fund,,A1114,revenue,6964,2878523.0,Indirect Revenue,6.0,2878523.0,6.0,0.0,False
+2021,General Fund,,A1120,expense,7111,0.0,Elected Officials,10.0,0.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7112,91080.0,Executive,10.0,91080.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7113,42389.0,Professional,10.0,42389.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7114,59515.0,Staff,10.0,59515.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7115,0.0,Wages,10.0,0.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7119,0.0,Tax Collectors,10.0,0.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7121,14763.0,Fica,10.0,14763.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7122,16790.0,Retirement,10.0,16790.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7123,714.0,Life Insurance,10.0,714.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7127,180.0,Unemployment Comp,10.0,180.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7128,772.0,Worker's Comp,10.0,772.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7131,31302.0,Capital BlueCross,10.0,31302.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7132,803.0,Dental,10.0,803.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7133,170.0,Vision,10.0,170.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7215,0.0,,,0.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7228,0.0,Other Equipment & Furniture,10.0,0.0,,0.0,False
+2021,General Fund,,A1120,expense,7321,750.0,Telephone & Telegraph,10.0,750.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7328,2800.0,Staff Development,10.0,2800.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7331,2001.0,Insurance,10.0,2001.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7334,840.0,Rent,10.0,840.0,10.0,0.0,False
+2021,General Fund,,A1120,expense,7336,0.0,,,0.0,10.0,0.0,False
+2021,General Fund,,A1120,revenue,6444,533789.0,Other Fees,6.0,533789.0,6.0,0.0,False
+2021,General Fund,,A1150,expense,7361,44455.0,Program Support Payment,10.0,44455.0,10.0,0.0,False
+2021,General Fund,,A1212,expense,7111,0.0,Elected Officials,10.0,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7112,0.0,Executive,10.0,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7113,0.0,Professional,10.0,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7114,885598.0,Staff,10.0,885598.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7115,13536.0,Wages,11.0,13536.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7119,0.0,Tax Collectors,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7121,68784.0,Fica,11.0,68784.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7122,77047.0,Retirement,11.0,77047.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7123,3277.0,Life Insurance,11.0,3277.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7127,1320.0,Unemployment Comp,11.0,1320.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7128,3597.0,Worker's Comp,11.0,3597.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7131,219115.0,Capital BlueCross,11.0,219115.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7132,5624.0,Dental,11.0,5624.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7133,1190.0,Vision,11.0,1190.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7199,0.0,,,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7215,6000.0,Office Supplies,11.0,6000.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7318,60355.0,Other Professional Services,11.0,60355.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7321,4848.0,Telephone & Telegraph,11.0,4848.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7322,15700.0,Postage,11.0,15700.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7323,22180.0,Travel - Mileage Reimbursement,11.0,22180.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7326,704.0,Advertising & Public Relations,11.0,704.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7328,18375.0,Staff Development,11.0,18375.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7331,11206.0,Insurance,11.0,11206.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7332,1200.0,Printing,11.0,1200.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7334,0.0,,,0.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7336,2000.0,Equipment Maintenance & Repair,11.0,2000.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7343,6296.0,Travel-Certification-Licenses,11.0,6296.0,11.0,0.0,False
+2021,General Fund,,A1212,expense,7367,4575.0,Association Dues,11.0,4575.0,11.0,0.0,False
+2021,General Fund,,A1212,revenue,6323,1000.0,State Direct,6.0,1000.0,6.0,0.0,False
+2021,General Fund,,A1212,revenue,6439,300.0,Mapping & Publication,6.0,300.0,6.0,0.0,False
+2021,General Fund,,A1212,revenue,6444,8500.0,Other Fees,6.0,8500.0,6.0,0.0,False
+2021,General Fund,,A1212,revenue,6477,18000.0,Assessment Appeals,6.0,18000.0,6.0,0.0,False
+2021,General Fund,,A1218,expense,7111,0.0,Elected Officials,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7112,64684.0,Executive,11.0,64684.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7113,0.0,Professional,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7114,98244.0,Staff,11.0,98244.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7115,0.0,Wages,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7119,0.0,Tax Collectors,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7121,12464.0,Fica,11.0,12464.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7122,14175.0,Retirement,11.0,14175.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7123,603.0,Life Insurance,11.0,603.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7127,240.0,Unemployment Comp,11.0,240.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7128,652.0,Worker's Comp,11.0,652.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7131,41736.0,Capital BlueCross,11.0,41736.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7132,1071.0,Dental,11.0,1071.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7133,227.0,Vision,11.0,227.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7199,0.0,,,0.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7215,3500.0,Office Supplies,11.0,3500.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7244,5000.0,Equip & Motor Vehicle Supplies,11.0,5000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7321,2390.0,Telephone & Telegraph,11.0,2390.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7322,2000.0,Postage,11.0,2000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7323,2000.0,Travel - Mileage Reimbursement,11.0,2000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7326,500.0,Advertising & Public Relations,11.0,500.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7328,4000.0,Staff Development,11.0,4000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7331,2056.0,Insurance,11.0,2056.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7332,500.0,Printing,11.0,500.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7334,7482.0,Rent,11.0,7482.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7336,1850.0,Equipment Maintenance & Repair,11.0,1850.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7361,2200.0,Program Support Payment,11.0,2200.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7381,12000.0,Headstones,11.0,12000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7382,82000.0,Burials,11.0,82000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7383,27000.0,Flags & Markers,11.0,27000.0,11.0,0.0,False
+2021,General Fund,,A1218,expense,7384,9000.0,Maintenance Of Graves,11.0,9000.0,11.0,0.0,False
+2021,General Fund,,A1218,revenue,6444,200.0,Other Fees,6.0,200.0,6.0,0.0,False
+2021,General Fund,,A1219,expense,7111,0.0,Elected Officials,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1219,expense,7112,0.0,Executive,11.0,0.0,11.0,0.0,False
+2021,General Fund,,A1219,expense,7113,480166.0,Professional,11.0,480166.0,11.0,0.0,False
+2021,General Fund,,A1219,expense,7114,56240.0,Staff,11.0,56240.0,11.0,0.0,False
+2021,General Fund,,A1219,expense,7115,0.0,Wages,11.0,0.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7119,0.0,Tax Collectors,11.0,0.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7121,41035.0,Fica,11.0,41035.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7122,46667.0,Retirement,11.0,46667.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7123,1984.0,Life Insurance,11.0,1984.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7127,420.0,Unemployment Comp,11.0,420.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7128,2146.0,Worker's Comp,11.0,2146.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7131,73038.0,Capital BlueCross,11.0,73038.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7132,1875.0,Dental,12.0,1875.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7133,397.0,Vision,12.0,397.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7199,0.0,,,0.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7215,1000.0,Office Supplies,12.0,1000.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7216,200.0,Printing Supplies,12.0,200.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7314,530000.0,Legal,12.0,530000.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7321,950.0,Telephone & Telegraph,12.0,950.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7322,3000.0,Postage,12.0,3000.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7323,600.0,Travel - Mileage Reimbursement,12.0,600.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7328,13179.0,Staff Development,12.0,13179.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7331,5688.0,Insurance,12.0,5688.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7332,1400.0,Printing,12.0,1400.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7336,1440.0,Equipment Maintenance & Repair,12.0,1440.0,12.0,0.0,False
+2021,General Fund,,A1219,expense,7534,0.0,,,0.0,12.0,0.0,False
+2021,General Fund,,A1219,revenue,6444,262666.0,Other Fees,6.0,262666.0,6.0,0.0,False
+2021,General Fund,,A1220,expense,7111,0.0,Elected Officials,12.0,0.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7112,87591.0,Executive,12.0,87591.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7113,0.0,Professional,12.0,0.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7114,230023.0,Staff,12.0,230023.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7115,177892.0,Wages,12.0,177892.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7119,0.0,Tax Collectors,12.0,0.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7121,37906.0,Fica,12.0,37906.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7122,29443.0,Retirement,12.0,29443.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7123,1176.0,Life Insurance,12.0,1176.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7127,1200.0,Unemployment Comp,12.0,1200.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7128,1982.0,Worker's Comp,12.0,1982.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7131,83473.0,Capital BlueCross,12.0,83473.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7132,2142.0,Dental,12.0,2142.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7133,453.0,Vision,12.0,453.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7199,0.0,,,0.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7213,300.0,"Books, Films, & Materials",12.0,300.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7215,13000.0,Office Supplies,12.0,13000.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7221,1200.0,Food,12.0,1200.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7228,10500.0,Other Equipment & Furniture,12.0,10500.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7244,1200.0,Equip & Motor Vehicle Supplies,12.0,1200.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7318,433550.0,Other Professional Services,12.0,433550.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7321,5475.0,Telephone & Telegraph,12.0,5475.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7322,148382.0,Postage,12.0,148382.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7323,8100.0,Travel - Mileage Reimbursement,12.0,8100.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7324,18000.0,Freight & Messenger,12.0,18000.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7326,31790.0,Advertising & Public Relations,12.0,31790.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7328,1667.0,Staff Development,12.0,1667.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7331,4642.0,Insurance,12.0,4642.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7332,538780.0,Printing,12.0,538780.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7333,200.0,Bonding Premium,12.0,200.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7334,604052.0,Rent,12.0,604052.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7335,3500.0,Electric,12.0,3500.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7336,149352.0,Equipment Maintenance & Repair,12.0,149352.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7338,3700.0,Heat,12.0,3700.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7344,900.0,Travel - Other,12.0,900.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7345,10500.0,Other Contractual Services,12.0,10500.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7346,100.0,Misc Services,12.0,100.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7376,10000.0,Constable Costs,12.0,10000.0,12.0,0.0,False
+2021,General Fund,,A1220,expense,7534,0.0,Computer Software,12.0,0.0,,0.0,False
+2021,General Fund,,A1220,expense,7951,70365.0,Interest Expense,12.0,70365.0,12.0,0.0,False
+2021,General Fund,,A1220,revenue,6311,0.0,Federal Grants,6.0,0.0,,0.0,False
+2021,General Fund,,A1220,revenue,6323,595258.0,State Direct,6.0,595258.0,6.0,0.0,False
+2021,General Fund,,A1220,revenue,6418,800.0,Filing Fees,6.0,800.0,6.0,0.0,False
+2021,General Fund,,A1220,revenue,6444,2000.0,Other Fees,6.0,2000.0,6.0,0.0,False
+2021,General Fund,,A1220,revenue,6463,800.0,Concessions,6.0,800.0,6.0,0.0,False
+2021,General Fund,,A1400,expense,7111,86527.0,Elected Officials,12.0,86527.0,12.0,0.0,False
+2021,General Fund,,A1400,expense,7112,58439.0,Executive,12.0,58439.0,12.0,0.0,False
+2021,General Fund,,A1400,expense,7113,133037.0,Professional,12.0,133037.0,12.0,0.0,False
+2021,General Fund,,A1400,expense,7114,198229.0,Staff,12.0,198229.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7115,14025.0,Wages,12.0,14025.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7119,0.0,Tax Collectors,12.0,0.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7121,37505.0,Fica,12.0,37505.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7122,41432.0,Retirement,12.0,41432.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7123,1761.0,Life Insurance,12.0,1761.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7127,564.0,Unemployment Comp,12.0,564.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7128,1961.0,Worker's Comp,12.0,1961.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7131,93907.0,Capital BlueCross,12.0,93907.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7132,2410.0,Dental,12.0,2410.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7133,510.0,Vision,13.0,510.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7199,0.0,,,0.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7212,5235.0,Forms & Documents,13.0,5235.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7213,0.0,"Books, Films, & Materials",13.0,0.0,,0.0,False
+2021,General Fund,,A1400,expense,7215,4098.0,Office Supplies,13.0,4098.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7228,1590.0,Other Equipment & Furniture,13.0,1590.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7314,1422.0,Legal,13.0,1422.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7321,3388.0,Telephone & Telegraph,13.0,3388.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7322,15353.0,Postage,13.0,15353.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7323,1517.0,Travel - Mileage Reimbursement,13.0,1517.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7326,225.0,Advertising & Public Relations,13.0,225.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7328,4395.0,Staff Development,13.0,4395.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7331,5384.0,Insurance,13.0,5384.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7332,3576.0,Printing,13.0,3576.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7334,4051.0,Rent,13.0,4051.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7336,3989.0,Equipment Maintenance & Repair,13.0,3989.0,13.0,0.0,False
+2021,General Fund,,A1400,expense,7952,42280.0,Bank Charges,13.0,42280.0,13.0,0.0,False
+2021,General Fund,,A1400,revenue,6163,1950000.0,Delinquent Tax,6.0,1950000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6164,125000.0,Delinquent Tax/Interest,6.0,125000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6211,65000.0,Dog Licenses,6.0,65000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6212,110.0,Fish Licenses,6.0,110.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6213,30000.0,Hunting Licenses,6.0,30000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6251,330.0,Firearms Licenses,6.0,330.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6252,37000.0,Bingo Licenses,6.0,37000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6415,180000.0,Delinquent Tax Fees,6.0,180000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6442,800000.0,Real Estate Fee,6.0,800000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6444,155000.0,Other Fees,6.0,155000.0,6.0,0.0,False
+2021,General Fund,,A1400,revenue,6467,75000.0,Excise Tax Reimbursement,6.0,75000.0,6.0,0.0,False
+2021,General Fund,,A1511,expense,7111,86527.0,Elected Officials,13.0,86527.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7112,0.0,Executive,13.0,0.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7113,609894.0,Professional,13.0,609894.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7114,524575.0,Staff,13.0,524575.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7115,10719.0,Wages,13.0,10719.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7119,0.0,Tax Collectors,13.0,0.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7121,94226.0,Fica,13.0,94226.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7122,106227.0,Retirement,13.0,106227.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7123,4518.0,Life Insurance,13.0,4518.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7127,1380.0,Unemployment Comp,13.0,1380.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7128,4927.0,Worker's Comp,13.0,4927.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7131,239984.0,Capital BlueCross,13.0,239984.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7132,6159.0,Dental,13.0,6159.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7133,1303.0,Vision,13.0,1303.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7199,0.0,,,0.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7212,1500.0,Forms & Documents,13.0,1500.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7215,3500.0,Office Supplies,13.0,3500.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7228,300.0,Other Equipment & Furniture,13.0,300.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7251,1500.0,Other Software,13.0,1500.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7252,1000.0,Other Hardware,13.0,1000.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7311,111150.0,Accounting & Auditing,13.0,111150.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7314,500.0,Legal,13.0,500.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7317,16000.0,Solicitor,13.0,16000.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7321,6000.0,Telephone & Telegraph,13.0,6000.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7322,20000.0,Postage,13.0,20000.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7323,750.0,Travel - Mileage Reimbursement,13.0,750.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7326,1750.0,Advertising & Public Relations,13.0,1750.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7328,10270.0,Staff Development,13.0,10270.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7331,13866.0,Insurance,13.0,13866.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7332,6000.0,Printing,13.0,6000.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7334,10506.0,Rent,13.0,10506.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7336,1033.0,Equipment Maintenance & Repair,13.0,1033.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7343,2032.0,Travel-Certification-Licenses,13.0,2032.0,13.0,0.0,False
+2021,General Fund,,A1511,expense,7344,1320.0,Travel - Other,13.0,1320.0,13.0,0.0,False
+2021,General Fund,,A1511,revenue,6444,46277.0,Other Fees,6.0,46277.0,6.0,0.0,False
+2021,General Fund,,A1611,expense,7111,86527.0,Elected Officials,13.0,86527.0,13.0,0.0,False
+2021,General Fund,,A1611,expense,7112,0.0,Executive,13.0,0.0,13.0,0.0,False
+2021,General Fund,,A1611,expense,7113,0.0,Professional,13.0,0.0,13.0,0.0,False
+2021,General Fund,,A1611,expense,7114,244798.0,Staff,13.0,244798.0,13.0,0.0,False
+2021,General Fund,,A1611,expense,7115,0.0,Wages,13.0,0.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7119,0.0,Tax Collectors,13.0,0.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7121,25346.0,Fica,13.0,25346.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7122,28825.0,Retirement,13.0,28825.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7123,1227.0,Life Insurance,13.0,1227.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7127,417.0,Unemployment Comp,13.0,417.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7128,1325.0,Worker's Comp,13.0,1325.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7131,83473.0,Capital BlueCross,13.0,83473.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7132,2142.0,Dental,13.0,2142.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7133,453.0,Vision,13.0,453.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7199,0.0,,,0.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7213,100.0,"Books, Films, & Materials",13.0,100.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7215,4000.0,Office Supplies,14.0,4000.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7216,1580.0,Printing Supplies,14.0,1580.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7251,0.0,Other Software,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7317,5700.0,Solicitor,14.0,5700.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7318,124500.0,Other Professional Services,14.0,124500.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7321,3290.0,Telephone & Telegraph,14.0,3290.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7322,508.0,Postage,14.0,508.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7323,3450.0,Travel - Mileage Reimbursement,14.0,3450.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7328,3495.0,Staff Development,14.0,3495.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7331,4084.0,Insurance,14.0,4084.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7332,1785.0,Printing,14.0,1785.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7334,10462.0,Rent,14.0,10462.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7336,1120.0,Equipment Maintenance & Repair,14.0,1120.0,14.0,0.0,False
+2021,General Fund,,A1611,expense,7346,250.0,Misc Services,14.0,250.0,14.0,0.0,False
+2021,General Fund,,A1611,revenue,6215,1050.0,Office Comm/Notary,6.0,1050.0,6.0,0.0,False
+2021,General Fund,,A1611,revenue,6216,210000.0,Pa Stamps,6.0,210000.0,6.0,0.0,False
+2021,General Fund,,A1611,revenue,6231,415000.0,Local Realty Tax,6.0,415000.0,6.0,0.0,False
+2021,General Fund,,A1611,revenue,6412,1400000.0,Record Legal Instruments,6.0,1400000.0,6.0,0.0,False
+2021,General Fund,,A1611,revenue,6441,50000.0,Secured Tranasaction,6.0,50000.0,6.0,0.0,False
+2021,General Fund,,A1611,revenue,6444,321950.0,Other Fees,6.0,321950.0,6.0,0.0,False
+2021,General Fund,,A1700,expense,7111,0.0,Elected Officials,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7112,0.0,Executive,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7113,0.0,Professional,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7114,0.0,Staff,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7115,0.0,Wages,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7119,31553.0,Tax Collectors,14.0,31553.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7121,2413.0,Fica,14.0,2413.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7122,0.0,Retirement,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7123,0.0,Life Insurance,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7127,0.0,Unemployment Comp,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7128,0.0,Worker's Comp,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7131,0.0,Capital BlueCross,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7132,0.0,Dental,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7133,0.0,Vision,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7215,100.0,Office Supplies,14.0,100.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7322,69500.0,Postage,14.0,69500.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7331,364.0,Insurance,14.0,364.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7332,100.0,Printing,14.0,100.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7333,5710.0,Bonding Premium,14.0,5710.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7346,5000.0,Misc Services,14.0,5000.0,14.0,0.0,False
+2021,General Fund,,A1700,expense,7356,9544.0,Commission To Tax Collectors,14.0,9544.0,14.0,0.0,False
+2021,General Fund,,A1700,revenue,6111,122205605.0,Real Estate At Discount,6.0,122205605.0,6.0,0.0,False
+2021,General Fund,,A1800,expense,7111,0.0,Elected Officials,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7112,0.0,Executive,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7113,254230.0,Professional,14.0,254230.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7114,382387.0,Staff,14.0,382387.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7115,165101.0,Wages,14.0,165101.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7119,0.0,Tax Collectors,14.0,0.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7121,61331.0,Fica,14.0,61331.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7122,57226.0,Retirement,14.0,57226.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7123,2356.0,Life Insurance,14.0,2356.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7127,1702.0,Unemployment Comp,14.0,1702.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7128,4009.0,Worker's Comp,14.0,4009.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7131,135643.0,Capital BlueCross,14.0,135643.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7132,3481.0,Dental,14.0,3481.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7133,736.0,Vision,14.0,736.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7199,0.0,,,0.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7215,2526.0,Office Supplies,14.0,2526.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7227,7403.0,Other Oper Supplies,14.0,7403.0,14.0,0.0,False
+2021,General Fund,,A1800,expense,7228,2366.0,Other Equipment & Furniture,14.0,2366.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7229,2870.0,Uniforms,14.0,2870.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7232,1439.0,Medical & Dental Supplies,14.0,1439.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7241,700.0,Building & Bridge Supplies,14.0,700.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7244,8500.0,Equip & Motor Vehicle Supplies,14.0,8500.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7318,930.0,Other Professional Services,14.0,930.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7321,9388.0,Telephone & Telegraph,14.0,9388.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7322,550.0,Postage,14.0,550.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7323,7686.0,Travel - Mileage Reimbursement,14.0,7686.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7326,35.0,Advertising & Public Relations,14.0,35.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7328,5911.0,Staff Development,14.0,5911.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7331,15383.0,Insurance,14.0,15383.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7332,40.0,Printing,14.0,40.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7334,13240.0,Rent,15.0,13240.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7336,1914.0,Equipment Maintenance & Repair,15.0,1914.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7337,3900.0,Auto/Vehicle Maint & Repair,15.0,3900.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7345,12888.0,Other Contractual Services,15.0,12888.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7354,21669.0,Payment For Local Services,15.0,21669.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7522,0.0,Building Improvements,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A1800,expense,7952,14775.0,Bank Charges,15.0,14775.0,15.0,0.0,False
+2021,General Fund,,A1800,revenue,6413,850.0,County Fines,6.0,850.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6461,41500.0,Season Pass Collections,6.0,41500.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6462,124167.0,Admission Fees,6.0,124167.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6463,400.0,Concessions,6.0,400.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6464,94009.0,Recreation & Education Fees,6.0,94009.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6465,79500.0,Pavilion Fees,6.0,79500.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6721,97536.0,Rent & Royalty,6.0,97536.0,6.0,0.0,False
+2021,General Fund,,A1800,revenue,6753,625.0,Reimbursement For Damage,6.0,625.0,6.0,0.0,False
+2021,General Fund,,A2100,expense,7111,0.0,Elected Officials,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7112,0.0,Executive,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7113,0.0,Professional,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7114,148997.0,Staff,15.0,148997.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7115,83825.0,Wages,15.0,83825.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7119,0.0,Tax Collectors,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7121,17811.0,Fica,15.0,17811.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7122,14668.0,Retirement,15.0,14668.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7123,551.0,Life Insurance,15.0,551.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7127,557.0,Unemployment Comp,15.0,557.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7128,931.0,Worker's Comp,15.0,931.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7131,31302.0,Capital BlueCross,15.0,31302.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7132,803.0,Dental,15.0,803.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7133,170.0,Vision,15.0,170.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7199,0.0,,,0.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7213,28000.0,"Books, Films, & Materials",15.0,28000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7215,3525.0,Office Supplies,15.0,3525.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7221,67500.0,Food,15.0,67500.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7222,750.0,Cleaning Supplies,15.0,750.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7225,0.0,Clothing,15.0,0.0,,0.0,False
+2021,General Fund,,A2100,expense,7227,27600.0,Other Oper Supplies,15.0,27600.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7228,4225.0,Other Equipment & Furniture,15.0,4225.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7229,2000.0,Uniforms,15.0,2000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7232,2750.0,Medical & Dental Supplies,15.0,2750.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7244,10500.0,Equip & Motor Vehicle Supplies,15.0,10500.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7318,22900.0,Other Professional Services,15.0,22900.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7321,16000.0,Telephone & Telegraph,15.0,16000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7322,1400.0,Postage,15.0,1400.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7323,250.0,Travel - Mileage Reimbursement,15.0,250.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7326,0.0,Advertising & Public Relations,15.0,0.0,,0.0,False
+2021,General Fund,,A2100,expense,7331,11743.0,Insurance,15.0,11743.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7332,500.0,Printing,15.0,500.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7334,16128.0,Rent,15.0,16128.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7336,114223.0,Equipment Maintenance & Repair,15.0,114223.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7337,8250.0,Auto/Vehicle Maint & Repair,15.0,8250.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7338,9000.0,Heat,15.0,9000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7344,6375.0,Travel - Other,15.0,6375.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7395,3000.0,Tuition Program,15.0,3000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7522,119000.0,Building Improvements,15.0,119000.0,15.0,0.0,False
+2021,General Fund,,A2100,expense,7952,525.0,Bank Charges,15.0,525.0,15.0,0.0,False
+2021,General Fund,,A2100,revenue,6444,100000.0,Other Fees,7.0,100000.0,7.0,0.0,False
+2021,General Fund,,A2100,revenue,6465,170000.0,Pavilion Fees,7.0,170000.0,7.0,0.0,False
+2021,General Fund,,A2100,revenue,6469,128000.0,Training Fees,7.0,128000.0,7.0,0.0,False
+2021,General Fund,,A2311,expense,7111,0.0,Elected Officials,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7112,0.0,Executive,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7113,1739051.0,Professional,15.0,1739051.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7114,647773.0,Staff,15.0,647773.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7115,69528.0,Wages,15.0,69528.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7119,0.0,Tax Collectors,15.0,0.0,15.0,0.0,False
+2021,General Fund,,A2311,expense,7121,187911.0,Fica,15.0,187911.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7122,213703.0,Retirement,15.0,213703.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7123,8829.0,Life Insurance,15.0,8829.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7127,2457.0,Unemployment Comp,15.0,2457.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7128,9825.0,Worker's Comp,15.0,9825.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7131,417363.0,Capital BlueCross,15.0,417363.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7132,10712.0,Dental,15.0,10712.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7133,2266.0,Vision,15.0,2266.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7199,0.0,,,0.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7213,37409.0,"Books, Films, & Materials",15.0,37409.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7215,8000.0,Office Supplies,15.0,8000.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7251,790.0,Other Software,15.0,790.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7252,800.0,Other Hardware,15.0,800.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7318,161261.0,Other Professional Services,16.0,161261.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7321,9096.0,Telephone & Telegraph,16.0,9096.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7322,4000.0,Postage,16.0,4000.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7323,7999.0,Travel - Mileage Reimbursement,16.0,7999.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7328,19966.0,Staff Development,16.0,19966.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7331,24022.0,Insurance,16.0,24022.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7332,1200.0,Printing,16.0,1200.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7334,8219.0,Rent,16.0,8219.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7336,266.0,Equipment Maintenance & Repair,16.0,266.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7343,1110.0,Travel-Certification-Licenses,16.0,1110.0,16.0,0.0,False
+2021,General Fund,,A2311,expense,7345,17118.0,Other Contractual Services,16.0,17118.0,16.0,0.0,False
+2021,General Fund,,A2311,revenue,6321,39999.0,State Grants,7.0,39999.0,7.0,0.0,False
+2021,General Fund,,A2311,revenue,6444,35510.0,Other Fees,7.0,35510.0,7.0,0.0,False
+2021,General Fund,,A2400,expense,7111,0.0,Elected Officials,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7112,0.0,Executive,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7113,0.0,Professional,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7114,443025.0,Staff,16.0,443025.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7115,0.0,Wages,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7119,0.0,Tax Collectors,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7121,33891.0,Fica,16.0,33891.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7122,38543.0,Retirement,16.0,38543.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7123,1640.0,Life Insurance,16.0,1640.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7127,480.0,Unemployment Comp,16.0,480.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7128,1772.0,Worker's Comp,16.0,1772.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7131,83473.0,Capital BlueCross,16.0,83473.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7132,2142.0,Dental,16.0,2142.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7133,453.0,Vision,16.0,453.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7199,0.0,,,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7213,3350.0,"Books, Films, & Materials",16.0,3350.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7215,5600.0,Office Supplies,16.0,5600.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7221,2960.0,Food,16.0,2960.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7225,400.0,Clothing,16.0,400.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7228,41344.0,Other Equipment & Furniture,16.0,41344.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7241,12500.0,Building & Bridge Supplies,16.0,12500.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7244,1000.0,Equip & Motor Vehicle Supplies,16.0,1000.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7318,63524.0,Other Professional Services,16.0,63524.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7321,50000.0,Telephone & Telegraph,16.0,50000.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7322,500.0,Postage,16.0,500.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7323,5100.0,Travel - Mileage Reimbursement,16.0,5100.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7328,11820.0,Staff Development,16.0,11820.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7331,22036.0,Insurance,16.0,22036.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7332,1200.0,Printing,16.0,1200.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7334,181870.0,Rent,16.0,181870.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7335,15000.0,Electric,16.0,15000.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7336,3000.0,Equipment Maintenance & Repair,16.0,3000.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7337,0.0,,,0.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7354,71640.0,Payment For Local Services,16.0,71640.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7367,2420.0,Association Dues,16.0,2420.0,16.0,0.0,False
+2021,General Fund,,A2400,expense,7395,0.0,,,0.0,16.0,0.0,False
+2021,General Fund,,A2400,revenue,6311,107354.0,Federal Grants,7.0,107354.0,7.0,0.0,False
+2021,General Fund,,A2400,revenue,6321,103973.0,State Grants,7.0,103973.0,7.0,0.0,False
+2021,General Fund,,A2400,revenue,6444,204834.0,Other Fees,7.0,204834.0,7.0,0.0,False
+2021,General Fund,,A2400,revenue,6454,70248.0,Other Support,7.0,70248.0,7.0,0.0,False
+2021,General Fund,,A2413,expense,7111,0.0,Elected Officials,16.0,0.0,16.0,0.0,False
+2021,General Fund,,A2413,expense,7112,125131.0,Executive,16.0,125131.0,16.0,0.0,False
+2021,General Fund,,A2413,expense,7113,104125.0,Professional,16.0,104125.0,16.0,0.0,False
+2021,General Fund,,A2413,expense,7114,5385704.0,Staff,16.0,5385704.0,16.0,0.0,False
+2021,General Fund,,A2413,expense,7115,188837.0,Wages,16.0,188837.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7119,0.0,Tax Collectors,16.0,0.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7121,443991.0,Fica,16.0,443991.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7122,496437.0,Retirement,16.0,496437.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7123,20775.0,Life Insurance,16.0,20775.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7127,6414.0,Unemployment Comp,16.0,6414.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7128,23215.0,Worker's Comp,16.0,23215.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7131,1012105.0,Capital BlueCross,16.0,1012105.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7132,25977.0,Dental,16.0,25977.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7133,5495.0,Vision,16.0,5495.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7199,0.0,,,0.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7213,898.0,"Books, Films, & Materials",16.0,898.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7215,12500.0,Office Supplies,16.0,12500.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7221,4500.0,Food,16.0,4500.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7222,8500.0,Cleaning Supplies,16.0,8500.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7226,700.0,Agricultrl Supplies,16.0,700.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7228,11000.0,Other Equipment & Furniture,16.0,11000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7241,8000.0,Building & Bridge Supplies,17.0,8000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7244,20000.0,Equip & Motor Vehicle Supplies,17.0,20000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7251,13400.0,Other Software,17.0,13400.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7252,8000.0,Other Hardware,17.0,8000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7318,489261.0,Other Professional Services,17.0,489261.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7321,910613.0,Telephone & Telegraph,17.0,910613.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7322,1000.0,Postage,17.0,1000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7323,5000.0,Travel - Mileage Reimbursement,17.0,5000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7324,500.0,Freight & Messenger,17.0,500.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7326,6000.0,Advertising & Public Relations,17.0,6000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7328,31993.0,Staff Development,17.0,31993.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7331,82221.0,Insurance,17.0,82221.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7332,1000.0,Printing,17.0,1000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7334,521786.0,Rent,17.0,521786.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7335,50000.0,Electric,17.0,50000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7336,1436977.0,Equipment Maintenance & Repair,17.0,1436977.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7337,8000.0,Auto/Vehicle Maint & Repair,17.0,8000.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7343,0.0,Travel-Certification-Licenses,17.0,0.0,,0.0,False
+2021,General Fund,,A2413,expense,7344,15800.0,Travel - Other,17.0,15800.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7346,2250.0,Misc Services,17.0,2250.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7531,0.0,Furniture & Fixtures,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7532,0.0,Machnry & Equipment,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2413,expense,7534,0.0,Computer Software,17.0,0.0,,0.0,False
+2021,General Fund,,A2413,expense,7536,0.0,Computer Hardware,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2413,revenue,6444,9979070.0,Other Fees,7.0,9979070.0,7.0,0.0,False
+2021,General Fund,,A2413,revenue,6734,145635.0,Refunds,7.0,145635.0,7.0,0.0,False
+2021,General Fund,,A2600,expense,7111,0.0,Elected Officials,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7112,0.0,Executive,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7113,1347826.0,Professional,17.0,1347826.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7114,244390.0,Staff,17.0,244390.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7115,22949.0,Wages,17.0,22949.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7119,0.0,Tax Collectors,17.0,0.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7121,123560.0,Fica,17.0,123560.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7122,138523.0,Retirement,17.0,138523.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7123,5891.0,Life Insurance,17.0,5891.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7127,1844.0,Unemployment Comp,17.0,1844.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7128,6461.0,Worker's Comp,17.0,6461.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7131,302588.0,Capital BlueCross,17.0,302588.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7132,7766.0,Dental,17.0,7766.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7133,1643.0,Vision,17.0,1643.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7199,0.0,,,0.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7213,150.0,"Books, Films, & Materials",17.0,150.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7215,12000.0,Office Supplies,17.0,12000.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7227,600.0,Other Oper Supplies,17.0,600.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7228,2600.0,Other Equipment & Furniture,17.0,2600.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7244,650.0,Equip & Motor Vehicle Supplies,17.0,650.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7252,1000.0,Other Hardware,17.0,1000.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7317,2500.0,Solicitor,17.0,2500.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7318,61400.0,Other Professional Services,17.0,61400.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7321,6912.0,Telephone & Telegraph,17.0,6912.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7322,5200.0,Postage,17.0,5200.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7323,10450.0,Travel - Mileage Reimbursement,17.0,10450.0,17.0,0.0,False
+2021,General Fund,,A2600,expense,7326,13150.0,Advertising & Public Relations,17.0,13150.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7328,28430.0,Staff Development,17.0,28430.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7331,19234.0,Insurance,17.0,19234.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7332,6000.0,Printing,17.0,6000.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7334,18677.0,Rent,17.0,18677.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7336,30589.0,Equipment Maintenance & Repair,17.0,30589.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7337,200.0,Auto/Vehicle Maint & Repair,17.0,200.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7344,2850.0,Travel - Other,17.0,2850.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7345,20000.0,Other Contractual Services,17.0,20000.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7354,57200.0,Payment For Local Services,17.0,57200.0,18.0,0.0,False
+2021,General Fund,,A2600,expense,7536,0.0,,,0.0,18.0,0.0,False
+2021,General Fund,,A2600,revenue,6311,729000.0,Federal Grants,7.0,729000.0,7.0,0.0,False
+2021,General Fund,,A2600,revenue,6321,82000.0,State Grants,7.0,82000.0,7.0,0.0,False
+2021,General Fund,,A2600,revenue,6417,115000.0,Zoning & Subdivision Fees,7.0,115000.0,7.0,0.0,False
+2021,General Fund,,A2600,revenue,6444,702.0,Other Fees,7.0,702.0,7.0,0.0,False
+2021,General Fund,,A2700,expense,7111,0.0,Elected Officials,17.0,0.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7112,0.0,Executive,17.0,0.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7113,287711.0,Professional,17.0,287711.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7114,25085.0,Staff,17.0,25085.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7115,0.0,Wages,17.0,0.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7119,0.0,Tax Collectors,18.0,0.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7121,23929.0,Fica,18.0,23929.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7122,27213.0,Retirement,18.0,27213.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7123,1157.0,Life Insurance,18.0,1157.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7127,360.0,Unemployment Comp,18.0,360.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7128,1251.0,Worker's Comp,18.0,1251.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7131,62604.0,Capital BlueCross,18.0,62604.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7132,1607.0,Dental,18.0,1607.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7133,340.0,Vision,18.0,340.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7199,0.0,,,0.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7215,6000.0,Office Supplies,18.0,6000.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7319,1240.0,Advisory Council,18.0,1240.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7321,2160.0,Telephone & Telegraph,18.0,2160.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7322,4463.0,Postage,18.0,4463.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7323,2175.0,Travel - Mileage Reimbursement,18.0,2175.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7326,2000.0,Advertising & Public Relations,18.0,2000.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7328,1530.0,Staff Development,18.0,1530.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7331,3705.0,Insurance,18.0,3705.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7332,2100.0,Printing,18.0,2100.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7334,1140.0,Rent,18.0,1140.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7344,600.0,Travel - Other,18.0,600.0,18.0,0.0,False
+2021,General Fund,,A2700,expense,7345,3400.0,Other Contractual Services,18.0,3400.0,18.0,0.0,False
+2021,General Fund,,A2700,revenue,6323,301500.0,State Direct,7.0,301500.0,7.0,0.0,False
+2021,General Fund,,A2700,revenue,6351,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,A2700,revenue,6444,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,A2800,expense,7111,0.0,Elected Officials,18.0,0.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7112,120976.0,Executive,18.0,120976.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7113,1822530.0,Professional,18.0,1822530.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7114,761882.0,Staff,18.0,761882.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7115,0.0,Wages,18.0,0.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7119,0.0,Tax Collectors,18.0,0.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7121,206962.0,Fica,18.0,206962.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7122,235369.0,Retirement,18.0,235369.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7123,10009.0,Life Insurance,18.0,10009.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7127,2757.0,Unemployment Comp,18.0,2757.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7128,10822.0,Worker's Comp,18.0,10822.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7131,479967.0,Capital BlueCross,18.0,479967.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7132,12319.0,Dental,18.0,12319.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7133,2606.0,Vision,18.0,2606.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7199,0.0,,,0.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7215,9500.0,Office Supplies,18.0,9500.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7216,2950.0,Printing Supplies,18.0,2950.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7228,800.0,Other Equipment & Furniture,18.0,800.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7244,1000.0,Equip & Motor Vehicle Supplies,18.0,1000.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7251,2000.0,Other Software,18.0,2000.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7252,27000.0,Other Hardware,18.0,27000.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7318,163750.0,Other Professional Services,18.0,163750.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7321,197400.0,Telephone & Telegraph,18.0,197400.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7322,1775.0,Postage,18.0,1775.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7323,4650.0,Travel - Mileage Reimbursement,18.0,4650.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7324,500.0,Freight & Messenger,18.0,500.0,18.0,0.0,False
+2021,General Fund,,A2800,expense,7326,600.0,Advertising & Public Relations,18.0,600.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7328,19645.0,Staff Development,18.0,19645.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7331,30787.0,Insurance,18.0,30787.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7332,375.0,Printing,18.0,375.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7334,10474.0,Rent,18.0,10474.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7336,1554971.0,Equipment Maintenance & Repair,18.0,1554971.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7337,600.0,Auto/Vehicle Maint & Repair,18.0,600.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7344,900.0,Travel - Other,18.0,900.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7522,0.0,Building Improvements,18.0,0.0,,0.0,False
+2021,General Fund,,A2800,expense,7531,0.0,Furniture & Fixtures,18.0,0.0,,0.0,False
+2021,General Fund,,A2800,expense,7534,135510.0,Computer Software,18.0,135510.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7536,205000.0,Computer Hardware,18.0,205000.0,19.0,0.0,False
+2021,General Fund,,A2800,expense,7952,800.0,Bank Charges,18.0,800.0,19.0,0.0,False
+2021,General Fund,,A2800,revenue,6416,91912.0,Service Fees,7.0,91912.0,7.0,0.0,False
+2021,General Fund,,A2800,revenue,6439,11500.0,Mapping & Publication,7.0,11500.0,7.0,0.0,False
+2021,General Fund,,A2800,revenue,6444,504285.0,Other Fees,7.0,504285.0,7.0,0.0,False
+2021,General Fund,,A3100,expense,7111,0.0,Elected Officials,18.0,0.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7112,0.0,Executive,18.0,0.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7113,140801.0,Professional,18.0,140801.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7114,1094936.0,Staff,18.0,1094936.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7115,141458.0,Wages,18.0,141458.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7119,0.0,Tax Collectors,19.0,0.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7121,105355.0,Fica,19.0,105355.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7122,111497.0,Retirement,19.0,111497.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7123,4572.0,Life Insurance,19.0,4572.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7127,2361.0,Unemployment Comp,19.0,2361.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7128,5509.0,Worker's Comp,19.0,5509.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7131,281720.0,Capital BlueCross,19.0,281720.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7132,7231.0,Dental,19.0,7231.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7133,1530.0,Vision,19.0,1530.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7199,0.0,,,0.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7213,100.0,"Books, Films, & Materials",19.0,100.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7215,2500.0,Office Supplies,19.0,2500.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7221,450.0,Food,19.0,450.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7222,65180.0,Cleaning Supplies,19.0,65180.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7225,3855.0,Clothing,19.0,3855.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7226,12029.0,Agricultrl Supplies,19.0,12029.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7227,3800.0,Other Oper Supplies,19.0,3800.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7228,6230.0,Other Equipment & Furniture,19.0,6230.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7229,5675.0,Uniforms,19.0,5675.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7241,254695.0,Building & Bridge Supplies,19.0,254695.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7244,38430.0,Equip & Motor Vehicle Supplies,19.0,38430.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7318,61000.0,Other Professional Services,19.0,61000.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7321,27487.0,Telephone & Telegraph,19.0,27487.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7322,300.0,Postage,19.0,300.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7323,429.0,Travel - Mileage Reimbursement,19.0,429.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7326,600.0,Advertising & Public Relations,19.0,600.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7328,2530.0,Staff Development,19.0,2530.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7331,31345.0,Insurance,19.0,31345.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7332,800.0,Printing,19.0,800.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7334,61564.0,Rent,19.0,61564.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7335,860620.0,Electric,19.0,860620.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7336,42650.0,Equipment Maintenance & Repair,19.0,42650.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7337,50600.0,Auto/Vehicle Maint & Repair,19.0,50600.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7338,266800.0,Heat,19.0,266800.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7339,384200.0,Water & Sewage,19.0,384200.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7342,93020.0,Laundry & Sanitation,19.0,93020.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7345,1426099.0,Other Contractual Services,19.0,1426099.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7351,205705.0,Building Maintenance & Repair,19.0,205705.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7353,3488.0,Payment To State,19.0,3488.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7354,4480.0,Payment For Local Services,19.0,4480.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7515,0.0,,,0.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7522,80000.0,Building Improvements,19.0,80000.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7531,200000.0,Furniture & Fixtures,19.0,200000.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7532,414500.0,Machnry & Equipment,19.0,414500.0,19.0,0.0,False
+2021,General Fund,,A3100,expense,7533,0.0,Vehicles,19.0,0.0,19.0,0.0,False
+2021,General Fund,,A3100,revenue,6321,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,A3100,revenue,6444,26944.0,Other Fees,7.0,26944.0,7.0,0.0,False
+2021,General Fund,,B1111,expense,7111,0.0,Elected Officials,19.0,0.0,19.0,0.0,False
+2021,General Fund,,B1111,expense,7112,0.0,Executive,19.0,0.0,19.0,0.0,False
+2021,General Fund,,B1111,expense,7113,302822.0,Professional,19.0,302822.0,19.0,0.0,False
+2021,General Fund,,B1111,expense,7114,508026.0,Staff,19.0,508026.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7115,5262.0,Wages,19.0,5262.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7119,0.0,Tax Collectors,19.0,0.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7121,62432.0,Fica,19.0,62432.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7122,70544.0,Retirement,19.0,70544.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7123,2999.0,Life Insurance,19.0,2999.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7127,1172.0,Unemployment Comp,19.0,1172.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7128,3264.0,Worker's Comp,19.0,3264.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7131,198247.0,Capital BlueCross,19.0,198247.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7132,5088.0,Dental,19.0,5088.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7133,1076.0,Vision,19.0,1076.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7199,0.0,,,0.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7213,551.0,"Books, Films, & Materials",19.0,551.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7215,5500.0,Office Supplies,19.0,5500.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7221,800.0,Food,19.0,800.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7251,196.0,Other Software,19.0,196.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7314,2437.0,Legal,19.0,2437.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7317,20000.0,Solicitor,19.0,20000.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7318,12111.0,Other Professional Services,19.0,12111.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7321,9915.0,Telephone & Telegraph,19.0,9915.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7322,9218.0,Postage,20.0,9218.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7323,3185.0,Travel - Mileage Reimbursement,20.0,3185.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7328,9100.0,Staff Development,20.0,9100.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7331,8973.0,Insurance,20.0,8973.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7332,3000.0,Printing,20.0,3000.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7334,25560.0,Rent,20.0,25560.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7336,5336.0,Equipment Maintenance & Repair,20.0,5336.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7344,2650.0,Travel - Other,20.0,2650.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7345,22185.0,Other Contractual Services,20.0,22185.0,20.0,0.0,False
+2021,General Fund,,B1111,expense,7367,1389.0,Association Dues,20.0,1389.0,20.0,0.0,False
+2021,General Fund,,B1111,revenue,6444,10000.0,Other Fees,7.0,10000.0,7.0,0.0,False
+2021,General Fund,,B1112,expense,7111,0.0,Elected Officials,20.0,0.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7112,74829.0,Executive,20.0,74829.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7113,0.0,Professional,20.0,0.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7114,0.0,Staff,20.0,0.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7115,26538.0,Wages,20.0,26538.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7119,0.0,Tax Collectors,20.0,0.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7121,7755.0,Fica,20.0,7755.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7122,7889.0,Retirement,20.0,7889.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7123,277.0,Life Insurance,20.0,277.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7127,180.0,Unemployment Comp,20.0,180.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7128,405.0,Worker's Comp,20.0,405.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7131,10434.0,Capital BlueCross,20.0,10434.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7132,268.0,Dental,20.0,268.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7133,57.0,Vision,20.0,57.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7199,0.0,,,0.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7213,289989.0,"Books, Films, & Materials",20.0,289989.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7215,450.0,Office Supplies,20.0,450.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7251,495.0,Other Software,20.0,495.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7318,2000.0,Other Professional Services,20.0,2000.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7321,644.0,Telephone & Telegraph,20.0,644.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7322,60.0,Postage,20.0,60.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7323,300.0,Travel - Mileage Reimbursement,20.0,300.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7326,400.0,Advertising & Public Relations,20.0,400.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7328,666.0,Staff Development,20.0,666.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7331,1228.0,Insurance,20.0,1228.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7332,2800.0,Printing,20.0,2800.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7336,540.0,Equipment Maintenance & Repair,20.0,540.0,20.0,0.0,False
+2021,General Fund,,B1112,expense,7375,650.0,Rep Typ Interpreter,20.0,650.0,20.0,0.0,False
+2021,General Fund,,B1112,revenue,6413,200.0,County Fines,7.0,200.0,7.0,0.0,False
+2021,General Fund,,B1112,revenue,6444,50.0,Other Fees,7.0,50.0,7.0,0.0,False
+2021,General Fund,,B1112,revenue,6463,9000.0,Concessions,7.0,9000.0,7.0,0.0,False
+2021,General Fund,,B1113,expense,7314,482596.0,Legal,20.0,482596.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7318,115560.0,Other Professional Services,20.0,115560.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7345,44000.0,Other Contractual Services,20.0,44000.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7346,49152.0,Misc Services,20.0,49152.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7373,4020.0,Viewers,20.0,4020.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7374,25200.0,Arbitrators,20.0,25200.0,20.0,0.0,False
+2021,General Fund,,B1113,expense,7375,211059.0,Rep Typ Interpreter,20.0,211059.0,21.0,0.0,False
+2021,General Fund,,B1113,expense,7399,802706.0,Other Services,20.0,802706.0,21.0,0.0,False
+2021,General Fund,,B1113,revenue,6323,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,B1113,revenue,6351,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,B1113,revenue,6411,100000.0,County Costs,7.0,100000.0,7.0,0.0,False
+2021,General Fund,,B1113,revenue,6418,6000.0,Filing Fees,7.0,6000.0,7.0,0.0,False
+2021,General Fund,,B1113,revenue,6444,60000.0,Other Fees,7.0,60000.0,7.0,0.0,False
+2021,General Fund,,B1113,revenue,6456,600.0,Act 66 PFA Fees,7.0,600.0,7.0,0.0,False
+2021,General Fund,,B1115,expense,7111,0.0,Elected Officials,20.0,0.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7112,0.0,Executive,20.0,0.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7113,839208.0,Professional,20.0,839208.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7114,668163.0,Staff,20.0,668163.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7115,265790.0,Wages,20.0,265790.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7119,0.0,Tax Collectors,20.0,0.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7121,135647.0,Fica,20.0,135647.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7122,132252.0,Retirement,20.0,132252.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7123,5576.0,Life Insurance,20.0,5576.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7127,3402.0,Unemployment Comp,20.0,3402.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7128,7093.0,Worker's Comp,20.0,7093.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7131,333890.0,Capital BlueCross,20.0,333890.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7132,8570.0,Dental,20.0,8570.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7133,1813.0,Vision,20.0,1813.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7199,0.0,,,0.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7213,104985.0,"Books, Films, & Materials",20.0,104985.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7215,7500.0,Office Supplies,20.0,7500.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7251,5400.0,Other Software,20.0,5400.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7321,16507.0,Telephone & Telegraph,20.0,16507.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7322,4276.0,Postage,21.0,4276.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7323,500.0,Travel - Mileage Reimbursement,21.0,500.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7328,17275.0,Staff Development,21.0,17275.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7331,20845.0,Insurance,21.0,20845.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7332,1500.0,Printing,21.0,1500.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7336,2970.0,Equipment Maintenance & Repair,21.0,2970.0,21.0,0.0,False
+2021,General Fund,,B1115,expense,7367,11218.0,Association Dues,21.0,11218.0,21.0,0.0,False
+2021,General Fund,,B1115,revenue,6323,861290.0,State Direct,7.0,861290.0,7.0,0.0,False
+2021,General Fund,,B1115,revenue,6444,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,B1115,revenue,6734,1050.0,Refunds,7.0,1050.0,7.0,0.0,False
+2021,General Fund,,B1116,expense,7111,0.0,Elected Officials,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7112,85049.0,Executive,21.0,85049.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7113,937546.0,Professional,21.0,937546.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7114,69724.0,Staff,21.0,69724.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7115,0.0,Wages,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7119,0.0,Tax Collectors,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7121,83562.0,Fica,21.0,83562.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7122,95032.0,Retirement,21.0,95032.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7123,4039.0,Life Insurance,21.0,4039.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7127,1140.0,Unemployment Comp,21.0,1140.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7128,4369.0,Worker's Comp,21.0,4369.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7131,198247.0,Capital BlueCross,21.0,198247.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7132,5088.0,Dental,21.0,5088.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7133,1076.0,Vision,21.0,1076.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7199,0.0,,,0.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7213,200.0,"Books, Films, & Materials",21.0,200.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7215,12696.0,Office Supplies,21.0,12696.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7251,5850.0,Other Software,21.0,5850.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7318,20000.0,Other Professional Services,21.0,20000.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7321,5173.0,Telephone & Telegraph,21.0,5173.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7322,100.0,Postage,21.0,100.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7323,2230.0,Travel - Mileage Reimbursement,21.0,2230.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7328,5985.0,Staff Development,21.0,5985.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7331,13255.0,Insurance,21.0,13255.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7332,150.0,Printing,21.0,150.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7334,0.0,Rent,21.0,0.0,,0.0,False
+2021,General Fund,,B1116,expense,7336,1566.0,Equipment Maintenance & Repair,21.0,1566.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7343,4616.0,Travel-Certification-Licenses,21.0,4616.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7345,68400.0,Other Contractual Services,21.0,68400.0,21.0,0.0,False
+2021,General Fund,,B1116,expense,7367,6795.0,Association Dues,21.0,6795.0,21.0,0.0,False
+2021,General Fund,,B1116,revenue,6444,125000.0,Other Fees,7.0,125000.0,7.0,0.0,False
+2021,General Fund,,B1116,revenue,6476,0.0,,,0.0,7.0,0.0,False
+2021,General Fund,,B1117,expense,7111,0.0,Elected Officials,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7112,0.0,Executive,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7113,0.0,Professional,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7114,27213.0,Staff,21.0,27213.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7115,0.0,Wages,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7119,0.0,Tax Collectors,21.0,0.0,21.0,0.0,False
+2021,General Fund,,B1117,expense,7121,2082.0,Fica,21.0,2082.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7122,2368.0,Retirement,21.0,2368.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7123,101.0,Life Insurance,21.0,101.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7127,60.0,Unemployment Comp,21.0,60.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7128,109.0,Worker's Comp,21.0,109.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7131,10434.0,Capital BlueCross,21.0,10434.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7132,268.0,Dental,21.0,268.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7133,57.0,Vision,21.0,57.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7199,0.0,,,0.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7215,3000.0,Office Supplies,21.0,3000.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7221,7500.0,Food,21.0,7500.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7321,2032.0,Telephone & Telegraph,21.0,2032.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7322,27000.0,Postage,21.0,27000.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7328,3000.0,Staff Development,21.0,3000.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7329,300.0,Transportation,21.0,300.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7331,295.0,Insurance,21.0,295.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7332,7336.0,Printing,21.0,7336.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7334,67765.0,Rent,21.0,67765.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7336,16634.0,Equipment Maintenance & Repair,21.0,16634.0,22.0,0.0,False
+2021,General Fund,,B1117,expense,7371,94092.0,Jury Pay & Expense,21.0,94092.0,22.0,0.0,False
+2021,General Fund,,B1117,revenue,6323,15000.0,State Direct,7.0,15000.0,7.0,0.0,False
+2021,General Fund,,B1117,revenue,6444,500.0,Other Fees,7.0,500.0,7.0,0.0,False
+2021,General Fund,,B1120,expense,7111,0.0,Elected Officials,21.0,0.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7112,279050.0,Executive,21.0,279050.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7113,5275756.0,Professional,22.0,5275756.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7114,1093573.0,Staff,22.0,1093573.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7115,0.0,Wages,22.0,0.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7119,0.0,Tax Collectors,22.0,0.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7121,508601.0,Fica,22.0,508601.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7122,578409.0,Retirement,22.0,578409.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7123,24588.0,Life Insurance,22.0,24588.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7127,7320.0,Unemployment Comp,22.0,7320.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7128,26593.0,Worker's Comp,22.0,26593.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7131,1272957.0,Capital BlueCross,22.0,1272957.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7132,32672.0,Dental,22.0,32672.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7133,6911.0,Vision,22.0,6911.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7199,0.0,,,0.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7213,750.0,"Books, Films, & Materials",22.0,750.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7215,19436.0,Office Supplies,22.0,19436.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7227,110599.0,Other Oper Supplies,22.0,110599.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7229,14175.0,Uniforms,22.0,14175.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7244,6000.0,Equip & Motor Vehicle Supplies,22.0,6000.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7251,62908.0,Other Software,22.0,62908.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7318,12320.0,Other Professional Services,22.0,12320.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7321,73911.0,Telephone & Telegraph,22.0,73911.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7322,13100.0,Postage,22.0,13100.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7323,52492.0,Travel - Mileage Reimbursement,22.0,52492.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7326,2100.0,Advertising & Public Relations,22.0,2100.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7328,23930.0,Staff Development,22.0,23930.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7331,82259.0,Insurance,22.0,82259.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7332,2000.0,Printing,22.0,2000.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7334,283581.0,Rent,22.0,283581.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7336,5385.0,Equipment Maintenance & Repair,22.0,5385.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7337,3000.0,Auto/Vehicle Maint & Repair,22.0,3000.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7343,981.0,Travel-Certification-Licenses,22.0,981.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7344,600.0,Travel - Other,22.0,600.0,22.0,0.0,False
+2021,General Fund,,B1120,expense,7345,247768.0,Other Contractual Services,22.0,247768.0,22.0,0.0,False
+2021,General Fund,,B1120,revenue,6321,360000.0,State Grants,7.0,360000.0,7.0,0.0,False
+2021,General Fund,,B1120,revenue,6444,2181124.0,Other Fees,7.0,2181124.0,7.0,0.0,False
+2021,General Fund,,B1121,expense,7111,0.0,Elected Officials,22.0,0.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7112,0.0,Executive,22.0,0.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7113,2651488.0,Professional,22.0,2651488.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7114,282963.0,Staff,22.0,282963.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7115,84909.0,Wages,22.0,84909.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7119,0.0,Tax Collectors,22.0,0.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7121,230981.0,Fica,22.0,230981.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7122,260302.0,Retirement,22.0,260302.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7123,10852.0,Life Insurance,22.0,10852.0,22.0,0.0,False
+2021,General Fund,,B1121,expense,7127,3300.0,Unemployment Comp,22.0,3300.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7128,12077.0,Worker's Comp,22.0,12077.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7131,542572.0,Capital BlueCross,22.0,542572.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7132,13926.0,Dental,22.0,13926.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7133,2946.0,Vision,22.0,2946.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7199,0.0,,,0.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7215,6473.0,Office Supplies,22.0,6473.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7228,2700.0,Other Equipment & Furniture,22.0,2700.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7229,6075.0,Uniforms,22.0,6075.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7244,6000.0,Equip & Motor Vehicle Supplies,22.0,6000.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7318,20700.0,Other Professional Services,22.0,20700.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7321,18644.0,Telephone & Telegraph,22.0,18644.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7322,7000.0,Postage,22.0,7000.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7323,37680.0,Travel - Mileage Reimbursement,22.0,37680.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7325,24000.0,State Aided Staff Development,22.0,24000.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7328,6310.0,Staff Development,22.0,6310.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7331,36040.0,Insurance,22.0,36040.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7332,3000.0,Printing,22.0,3000.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7334,49878.0,Rent,22.0,49878.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7336,443.0,Equipment Maintenance & Repair,22.0,443.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7337,419.0,Auto/Vehicle Maint & Repair,22.0,419.0,23.0,0.0,False
+2021,General Fund,,B1121,expense,7421,16980.0,Rehabilitation,22.0,16980.0,23.0,0.0,False
+2021,General Fund,,B1121,revenue,6311,100000.0,Federal Grants,7.0,100000.0,7.0,0.0,False
+2021,General Fund,,B1121,revenue,6321,735440.0,State Grants,7.0,735440.0,7.0,0.0,False
+2021,General Fund,,B1127,expense,7111,0.0,Elected Officials,22.0,0.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7112,0.0,Executive,22.0,0.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7113,385943.0,Professional,23.0,385943.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7114,70880.0,Staff,23.0,70880.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7115,0.0,Wages,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7119,0.0,Tax Collectors,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7121,34947.0,Fica,23.0,34947.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7122,39744.0,Retirement,23.0,39744.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7123,1689.0,Life Insurance,23.0,1689.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7127,600.0,Unemployment Comp,23.0,600.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7128,1827.0,Worker's Comp,23.0,1827.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7131,104341.0,Capital BlueCross,23.0,104341.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7132,2678.0,Dental,23.0,2678.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7133,567.0,Vision,23.0,567.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7199,0.0,,,0.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7229,900.0,Uniforms,23.0,900.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7322,0.0,Postage,23.0,0.0,,0.0,False
+2021,General Fund,,B1127,expense,7323,348.0,Travel - Mileage Reimbursement,23.0,348.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7331,5170.0,Insurance,23.0,5170.0,23.0,0.0,False
+2021,General Fund,,B1127,expense,7336,250.0,Equipment Maintenance & Repair,23.0,250.0,23.0,0.0,False
+2021,General Fund,,B1127,revenue,6444,649883.0,Other Fees,7.0,649883.0,7.0,0.0,False
+2021,General Fund,,B1131,expense,7111,0.0,Elected Officials,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7112,0.0,Executive,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7113,0.0,Professional,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7114,0.0,Staff,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7115,20983.0,Wages,23.0,20983.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7119,0.0,Tax Collectors,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7121,1605.0,Fica,23.0,1605.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7122,0.0,Retirement,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7123,0.0,Life Insurance,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7127,126.0,Unemployment Comp,23.0,126.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7128,84.0,Worker's Comp,23.0,84.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7131,0.0,Capital BlueCross,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7132,0.0,Dental,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7133,0.0,Vision,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7199,0.0,,,0.0,23.0,0.0,False
+2021,General Fund,,B1131,expense,7331,316.0,Insurance,23.0,316.0,23.0,0.0,False
+2021,General Fund,,B1131,revenue,6444,23114.0,Other Fees,7.0,23114.0,8.0,0.0,False
+2021,General Fund,,B1148,expense,7111,0.0,Elected Officials,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7112,0.0,Executive,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7113,305533.0,Professional,23.0,305533.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7114,0.0,Staff,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7115,0.0,Wages,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7119,0.0,Tax Collectors,23.0,0.0,23.0,0.0,False
+2021,General Fund,,B1148,expense,7121,23373.0,Fica,23.0,23373.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7122,26581.0,Retirement,23.0,26581.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7123,1130.0,Life Insurance,23.0,1130.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7127,300.0,Unemployment Comp,23.0,300.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7128,1222.0,Worker's Comp,23.0,1222.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7131,52170.0,Capital BlueCross,23.0,52170.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7132,1339.0,Dental,23.0,1339.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7133,283.0,Vision,23.0,283.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7199,0.0,,,0.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7229,900.0,Uniforms,23.0,900.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7322,0.0,Postage,23.0,0.0,,0.0,False
+2021,General Fund,,B1148,expense,7323,1044.0,Travel - Mileage Reimbursement,23.0,1044.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7326,1500.0,Advertising & Public Relations,23.0,1500.0,24.0,0.0,False
+2021,General Fund,,B1148,expense,7331,3413.0,Insurance,23.0,3413.0,24.0,0.0,False
+2021,General Fund,,B1148,revenue,6444,418790.0,Other Fees,7.0,418790.0,8.0,0.0,False
+2021,General Fund,,B1149,expense,7111,0.0,Elected Officials,23.0,0.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7112,0.0,Executive,23.0,0.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7113,0.0,Professional,23.0,0.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7114,52788.0,Staff,23.0,52788.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7115,0.0,Wages,23.0,0.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7119,0.0,Tax Collectors,23.0,0.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7121,4038.0,Fica,23.0,4038.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7122,4593.0,Retirement,23.0,4593.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7123,195.0,Life Insurance,23.0,195.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7127,60.0,Unemployment Comp,23.0,60.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7128,211.0,Worker's Comp,23.0,211.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7131,10434.0,Capital BlueCross,23.0,10434.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7132,268.0,Dental,24.0,268.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7133,57.0,Vision,24.0,57.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7229,225.0,Uniforms,24.0,225.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7318,8208.0,Other Professional Services,24.0,8208.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7322,0.0,Postage,24.0,0.0,,0.0,False
+2021,General Fund,,B1149,expense,7323,696.0,Travel - Mileage Reimbursement,24.0,696.0,24.0,0.0,False
+2021,General Fund,,B1149,expense,7331,585.0,Insurance,24.0,585.0,24.0,0.0,False
+2021,General Fund,,B1149,revenue,6444,82357.0,Other Fees,7.0,82357.0,8.0,0.0,False
+2021,General Fund,,B1211,expense,7111,86527.0,Elected Officials,24.0,86527.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7112,0.0,Executive,24.0,0.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7113,0.0,Professional,24.0,0.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7114,494233.0,Staff,24.0,494233.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7115,8782.0,Wages,24.0,8782.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7119,0.0,Tax Collectors,24.0,0.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7121,45100.0,Fica,24.0,45100.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7122,50610.0,Retirement,24.0,50610.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7123,2149.0,Life Insurance,24.0,2149.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7127,1073.0,Unemployment Comp,24.0,1073.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7128,2358.0,Worker's Comp,24.0,2358.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7131,187813.0,Capital BlueCross,24.0,187813.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7132,4820.0,Dental,24.0,4820.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7133,1020.0,Vision,24.0,1020.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7199,0.0,,,0.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7213,400.0,"Books, Films, & Materials",24.0,400.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7215,11300.0,Office Supplies,24.0,11300.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7314,2200.0,Legal,24.0,2200.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7321,4311.0,Telephone & Telegraph,24.0,4311.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7322,23500.0,Postage,24.0,23500.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7328,700.0,Staff Development,24.0,700.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7331,7433.0,Insurance,24.0,7433.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7332,6000.0,Printing,24.0,6000.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7334,2000.0,Rent,24.0,2000.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7336,800.0,Equipment Maintenance & Repair,24.0,800.0,24.0,0.0,False
+2021,General Fund,,B1211,expense,7372,2000.0,Witness Expense,24.0,2000.0,24.0,0.0,False
+2021,General Fund,,B1211,revenue,6411,630000.0,County Costs,8.0,630000.0,8.0,0.0,False
+2021,General Fund,,B1211,revenue,6444,417154.0,Other Fees,8.0,417154.0,8.0,0.0,False
+2021,General Fund,,B1300,expense,7111,182184.0,Elected Officials,24.0,182184.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7112,275049.0,Executive,24.0,275049.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7113,2782380.0,Professional,24.0,2782380.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7114,1814385.0,Staff,24.0,1814385.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7115,111389.0,Wages,24.0,111389.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7119,0.0,Tax Collectors,24.0,0.0,24.0,0.0,False
+2021,General Fund,,B1300,expense,7121,395152.0,Fica,24.0,395152.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7122,448667.0,Retirement,24.0,448667.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7123,18700.0,Life Insurance,24.0,18700.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7127,5150.0,Unemployment Comp,24.0,5150.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7128,20662.0,Worker's Comp,24.0,20662.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7131,866028.0,Capital BlueCross,24.0,866028.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7132,22227.0,Dental,24.0,22227.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7133,4702.0,Vision,24.0,4702.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7199,0.0,,,0.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7213,18482.0,"Books, Films, & Materials",24.0,18482.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7215,27700.0,Office Supplies,24.0,27700.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7221,750.0,Food,24.0,750.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7227,10448.0,Other Oper Supplies,24.0,10448.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7228,62537.0,Other Equipment & Furniture,24.0,62537.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7244,12000.0,Equip & Motor Vehicle Supplies,24.0,12000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7251,2000.0,Other Software,24.0,2000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7252,3500.0,Other Hardware,24.0,3500.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7314,1000.0,Legal,24.0,1000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7318,208748.0,Other Professional Services,24.0,208748.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7321,42660.0,Telephone & Telegraph,24.0,42660.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7322,20800.0,Postage,24.0,20800.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7323,23200.0,Travel - Mileage Reimbursement,24.0,23200.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7328,69082.0,Staff Development,24.0,69082.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7331,69320.0,Insurance,24.0,69320.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7332,16000.0,Printing,24.0,16000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7334,114717.0,Rent,24.0,114717.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7336,98500.0,Equipment Maintenance & Repair,24.0,98500.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7337,8800.0,Auto/Vehicle Maint & Repair,25.0,8800.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7343,6500.0,Travel-Certification-Licenses,25.0,6500.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7345,141958.0,Other Contractual Services,25.0,141958.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7361,100000.0,Program Support Payment,25.0,100000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7372,26900.0,Witness Expense,25.0,26900.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7375,25000.0,Rep Typ Interpreter,25.0,25000.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7532,0.0,,,0.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7534,6700.0,Computer Software,25.0,6700.0,25.0,0.0,False
+2021,General Fund,,B1300,expense,7536,12000.0,Computer Hardware,25.0,12000.0,25.0,0.0,False
+2021,General Fund,,B1300,revenue,6311,529961.0,Federal Grants,8.0,529961.0,8.0,0.0,False
+2021,General Fund,,B1300,revenue,6321,118585.0,State Grants,8.0,118585.0,8.0,0.0,False
+2021,General Fund,,B1300,revenue,6351,20760.0,Other Governmental,8.0,20760.0,8.0,0.0,False
+2021,General Fund,,B1300,revenue,6421,75000.0,Administrative Fee,8.0,75000.0,8.0,0.0,False
+2021,General Fund,,B1300,revenue,6444,587043.0,Other Fees,8.0,587043.0,8.0,0.0,False
+2021,General Fund,,B1411,expense,7111,88527.0,Elected Officials,25.0,88527.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7112,48665.0,Executive,25.0,48665.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7113,0.0,Professional,25.0,0.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7114,156129.0,Staff,25.0,156129.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7115,9793.0,Wages,25.0,9793.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7119,0.0,Tax Collectors,25.0,0.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7121,23188.0,Fica,25.0,23188.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7122,25519.0,Retirement,25.0,25519.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7123,1086.0,Life Insurance,25.0,1086.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7127,479.0,Unemployment Comp,25.0,479.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7128,1212.0,Worker's Comp,25.0,1212.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7131,83473.0,Capital BlueCross,25.0,83473.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7132,2142.0,Dental,25.0,2142.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7133,453.0,Vision,25.0,453.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7199,0.0,,,0.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7215,4000.0,Office Supplies,25.0,4000.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7317,2400.0,Solicitor,25.0,2400.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7318,900.0,Other Professional Services,25.0,900.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7321,2400.0,Telephone & Telegraph,25.0,2400.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7322,2400.0,Postage,25.0,2400.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7323,450.0,Travel - Mileage Reimbursement,25.0,450.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7326,7400.0,Advertising & Public Relations,25.0,7400.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7328,3800.0,Staff Development,25.0,3800.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7331,3200.0,Insurance,25.0,3200.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7332,2500.0,Printing,25.0,2500.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7334,19000.0,Rent,25.0,19000.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7336,23000.0,Equipment Maintenance & Repair,25.0,23000.0,25.0,0.0,False
+2021,General Fund,,B1411,expense,7344,925.0,Travel - Other,25.0,925.0,25.0,0.0,False
+2021,General Fund,,B1411,revenue,6217,735000.0,Writs,8.0,735000.0,8.0,0.0,False
+2021,General Fund,,B1411,revenue,6218,115000.0,Marriage Licenses,8.0,115000.0,8.0,0.0,False
+2021,General Fund,,B1411,revenue,6323,225000.0,State Direct,8.0,225000.0,8.0,0.0,False
+2021,General Fund,,B1411,revenue,6412,175000.0,Record Legal Instruments,8.0,175000.0,8.0,0.0,False
+2021,General Fund,,B1411,revenue,6444,189600.0,Other Fees,8.0,189600.0,8.0,0.0,False
+2021,General Fund,,B1511,expense,7111,173102.0,Elected Officials,25.0,173102.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7112,147815.0,Executive,25.0,147815.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7113,0.0,Professional,25.0,0.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7114,426972.0,Staff,25.0,426972.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7115,98881.0,Wages,25.0,98881.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7119,0.0,Tax Collectors,25.0,0.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7121,58155.0,Fica,25.0,58155.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7122,59207.0,Retirement,25.0,59207.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7123,2444.0,Life Insurance,25.0,2444.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7127,1544.0,Unemployment Comp,25.0,1544.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7128,3041.0,Worker's Comp,25.0,3041.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7131,208681.0,Capital BlueCross,25.0,208681.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7132,5356.0,Dental,25.0,5356.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7133,1133.0,Vision,25.0,1133.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7199,0.0,,,0.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7215,24000.0,Office Supplies,25.0,24000.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7252,9000.0,Other Hardware,25.0,9000.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7317,1300.0,Solicitor,25.0,1300.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7318,900.0,Other Professional Services,25.0,900.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7321,4800.0,Telephone & Telegraph,25.0,4800.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7322,26000.0,Postage,25.0,26000.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7323,3900.0,Travel - Mileage Reimbursement,25.0,3900.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7328,3280.0,Staff Development,25.0,3280.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7331,8966.0,Insurance,25.0,8966.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7332,10500.0,Printing,25.0,10500.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7334,3850.0,Rent,25.0,3850.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7336,37750.0,Equipment Maintenance & Repair,25.0,37750.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7346,250.0,Misc Services,25.0,250.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7367,1200.0,Association Dues,25.0,1200.0,26.0,0.0,False
+2021,General Fund,,B1511,expense,7522,20000.0,Building Improvements,25.0,20000.0,26.0,0.0,False
+2021,General Fund,,B1511,revenue,6436,1100000.0,Prothonotary Fee,8.0,1100000.0,8.0,0.0,False
+2021,General Fund,,B1600,expense,7111,0.0,Elected Officials,26.0,0.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7112,0.0,Executive,26.0,0.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7113,0.0,Professional,26.0,0.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7114,2357760.0,Staff,26.0,2357760.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7115,205223.0,Wages,26.0,205223.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7119,0.0,Tax Collectors,26.0,0.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7121,196068.0,Fica,26.0,196068.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7122,212664.0,Retirement,26.0,212664.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7123,8718.0,Life Insurance,26.0,8718.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7127,5488.0,Unemployment Comp,26.0,5488.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7128,10252.0,Worker's Comp,26.0,10252.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7131,792989.0,Capital BlueCross,26.0,792989.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7132,20353.0,Dental,26.0,20353.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7133,4305.0,Vision,26.0,4305.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7199,0.0,,,0.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7212,2025.0,Forms & Documents,26.0,2025.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7213,7217.0,"Books, Films, & Materials",26.0,7217.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7215,71546.0,Office Supplies,26.0,71546.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7228,2500.0,Other Equipment & Furniture,26.0,2500.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7321,62440.0,Telephone & Telegraph,26.0,62440.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7322,273000.0,Postage,26.0,273000.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7323,12000.0,Travel - Mileage Reimbursement,26.0,12000.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7326,600.0,Advertising & Public Relations,26.0,600.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7328,4425.0,Staff Development,26.0,4425.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7331,29439.0,Insurance,26.0,29439.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7332,13850.0,Printing,26.0,13850.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7334,638111.0,Rent,26.0,638111.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7335,22320.0,Electric,26.0,22320.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7336,12644.0,Equipment Maintenance & Repair,26.0,12644.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7338,1250.0,Heat,26.0,1250.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7345,16524.0,Other Contractual Services,26.0,16524.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7532,4000.0,Machnry & Equipment,26.0,4000.0,26.0,0.0,False
+2021,General Fund,,B1600,expense,7952,8000.0,Bank Charges,26.0,8000.0,26.0,0.0,False
+2021,General Fund,,B1600,revenue,6411,2543600.0,County Costs,8.0,2543600.0,8.0,0.0,False
+2021,General Fund,,B1711,expense,7111,86527.0,Elected Officials,26.0,86527.0,26.0,0.0,False
+2021,General Fund,,B1711,expense,7112,0.0,Executive,26.0,0.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7113,0.0,Professional,26.0,0.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7114,3042944.0,Staff,26.0,3042944.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7115,224519.0,Wages,26.0,224519.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7119,0.0,Tax Collectors,26.0,0.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7121,256580.0,Fica,26.0,256580.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7122,285174.0,Retirement,26.0,285174.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7123,11581.0,Life Insurance,26.0,11581.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7127,4797.0,Unemployment Comp,26.0,4797.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7128,13416.0,Worker's Comp,26.0,13416.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7131,709517.0,Capital BlueCross,26.0,709517.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7132,18210.0,Dental,26.0,18210.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7133,3852.0,Vision,26.0,3852.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7199,0.0,,,0.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7213,2238.0,"Books, Films, & Materials",26.0,2238.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7215,12750.0,Office Supplies,26.0,12750.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7216,15000.0,Printing Supplies,26.0,15000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7221,1250.0,Food,26.0,1250.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7222,1000.0,Cleaning Supplies,26.0,1000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7227,76675.0,Other Oper Supplies,26.0,76675.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7228,7000.0,Other Equipment & Furniture,26.0,7000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7229,59500.0,Uniforms,26.0,59500.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7232,4550.0,Medical & Dental Supplies,26.0,4550.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7244,30500.0,Equip & Motor Vehicle Supplies,26.0,30500.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7314,21000.0,Legal,26.0,21000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7317,0.0,Solicitor,26.0,0.0,,0.0,False
+2021,General Fund,,B1711,expense,7318,18612.0,Other Professional Services,26.0,18612.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7321,31260.0,Telephone & Telegraph,26.0,31260.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7322,45000.0,Postage,26.0,45000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7323,38500.0,Travel - Mileage Reimbursement,26.0,38500.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7326,8000.0,Advertising & Public Relations,26.0,8000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7328,18925.0,Staff Development,26.0,18925.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7329,93500.0,Transportation,27.0,93500.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7331,44805.0,Insurance,27.0,44805.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7332,15000.0,Printing,27.0,15000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7334,303861.0,Rent,27.0,303861.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7336,129389.0,Equipment Maintenance & Repair,27.0,129389.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7337,27500.0,Auto/Vehicle Maint & Repair,27.0,27500.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7342,1000.0,Laundry & Sanitation,27.0,1000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7343,2000.0,Travel-Certification-Licenses,27.0,2000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7347,5000.0,Refunds,27.0,5000.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7532,3600.0,Machnry & Equipment,27.0,3600.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7534,117432.0,Computer Software,27.0,117432.0,27.0,0.0,False
+2021,General Fund,,B1711,expense,7536,70500.0,Computer Hardware,27.0,70500.0,27.0,0.0,False
+2021,General Fund,,B1711,revenue,6251,240000.0,Firearms Licenses,8.0,240000.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6321,0.0,State Grants,8.0,0.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6323,0.0,State Direct,8.0,0.0,,0.0,False
+2021,General Fund,,B1711,revenue,6411,550000.0,County Costs,8.0,550000.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6438,340000.0,Writ Fees,8.0,340000.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6442,1050000.0,Real Estate Fee,8.0,1050000.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6443,85000.0,Personal Property Fees,8.0,85000.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6444,184250.0,Other Fees,8.0,184250.0,8.0,0.0,False
+2021,General Fund,,B1711,revenue,6456,1500.0,Act 66 PFA Fees,8.0,1500.0,8.0,0.0,False
+2021,General Fund,,B1811,expense,7111,86527.0,Elected Officials,27.0,86527.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7112,86824.0,Executive,27.0,86824.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7113,308333.0,Professional,27.0,308333.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7114,40290.0,Staff,27.0,40290.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7115,4306.0,Wages,27.0,4306.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7119,0.0,Tax Collectors,27.0,0.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7121,40260.0,Fica,27.0,40260.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7122,45412.0,Retirement,27.0,45412.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7123,1930.0,Life Insurance,27.0,1930.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7127,506.0,Unemployment Comp,27.0,506.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7128,2105.0,Worker's Comp,27.0,2105.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7131,93907.0,Capital BlueCross,27.0,93907.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7132,2410.0,Dental,27.0,2410.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7133,510.0,Vision,27.0,510.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7215,1250.0,Office Supplies,27.0,1250.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7227,8500.0,Other Oper Supplies,27.0,8500.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7229,1750.0,Uniforms,27.0,1750.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7232,20000.0,Medical & Dental Supplies,27.0,20000.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7244,4500.0,Equip & Motor Vehicle Supplies,27.0,4500.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7314,5000.0,Legal,27.0,5000.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7315,459040.0,Medical & Dental,27.0,459040.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7318,96420.0,Other Professional Services,27.0,96420.0,27.0,0.0,False
+2021,General Fund,,B1811,expense,7321,25716.0,Telephone & Telegraph,27.0,25716.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7322,500.0,Postage,27.0,500.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7323,1000.0,Travel - Mileage Reimbursement,27.0,1000.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7328,8750.0,Staff Development,27.0,8750.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7329,36000.0,Transportation,27.0,36000.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7331,7672.0,Insurance,27.0,7672.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7332,1000.0,Printing,27.0,1000.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7334,41682.0,Rent,27.0,41682.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7336,22204.0,Equipment Maintenance & Repair,27.0,22204.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7337,3000.0,Auto/Vehicle Maint & Repair,27.0,3000.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7342,18060.0,Laundry & Sanitation,27.0,18060.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7345,70166.0,Other Contractual Services,27.0,70166.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7354,8000.0,Payment For Local Services,27.0,8000.0,28.0,0.0,False
+2021,General Fund,,B1811,expense,7532,0.0,,,0.0,28.0,0.0,False
+2021,General Fund,,B1811,revenue,6444,148000.0,Other Fees,8.0,148000.0,8.0,0.0,False
+2021,General Fund,,C1200,expense,7111,0.0,Elected Officials,27.0,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7112,0.0,Executive,27.0,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7113,505605.0,Professional,27.0,505605.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7114,15347108.0,Staff,27.0,15347108.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7115,46106.0,Wages,27.0,46106.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7119,0.0,Tax Collectors,27.0,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7121,1216259.0,Fica,27.0,1216259.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7122,1383197.0,Retirement,27.0,1383197.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7123,58649.0,Life Insurance,27.0,58649.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7127,17433.0,Unemployment Comp,27.0,17433.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7128,179656.0,Worker's Comp,27.0,179656.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7131,3015446.0,Capital BlueCross,27.0,3015446.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7132,77394.0,Dental,27.0,77394.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7133,16372.0,Vision,27.0,16372.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7199,0.0,,,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7212,1700.0,Forms & Documents,27.0,1700.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7213,750.0,"Books, Films, & Materials",27.0,750.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7215,19500.0,Office Supplies,27.0,19500.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7221,0.0,,,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7222,71000.0,Cleaning Supplies,28.0,71000.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7225,40000.0,Clothing,28.0,40000.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7227,321600.0,Other Oper Supplies,28.0,321600.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7228,65705.0,Other Equipment & Furniture,28.0,65705.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7229,10500.0,Uniforms,28.0,10500.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7232,63750.0,Medical & Dental Supplies,28.0,63750.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7233,16400.0,Linens,28.0,16400.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7235,4800.0,Kitchenware,28.0,4800.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7244,4000.0,Equip & Motor Vehicle Supplies,28.0,4000.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7251,3750.0,Other Software,28.0,3750.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7318,4417420.0,Other Professional Services,28.0,4417420.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7321,665370.0,Telephone & Telegraph,28.0,665370.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7322,5000.0,Postage,28.0,5000.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7323,800.0,Travel - Mileage Reimbursement,28.0,800.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7326,550.0,Advertising & Public Relations,28.0,550.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7328,33800.0,Staff Development,28.0,33800.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7331,186648.0,Insurance,28.0,186648.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7332,4400.0,Printing,28.0,4400.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7334,199145.0,Rent,28.0,199145.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7336,214018.0,Equipment Maintenance & Repair,28.0,214018.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7337,2500.0,Auto/Vehicle Maint & Repair,28.0,2500.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7343,100.0,Travel-Certification-Licenses,28.0,100.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7345,1789650.0,Other Contractual Services,28.0,1789650.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7367,1820.0,Association Dues,28.0,1820.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7522,0.0,Building Improvements,28.0,0.0,28.0,0.0,False
+2021,General Fund,,C1200,expense,7532,6600.0,Machnry & Equipment,28.0,6600.0,28.0,0.0,False
+2021,General Fund,,C1200,revenue,6215,25000.0,Office Comm/Notary,8.0,25000.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6321,125000.0,State Grants,8.0,125000.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6444,1382750.0,Other Fees,8.0,1382750.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6446,25000.0,Weekender Fee-Prison,8.0,25000.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6475,100000.0,Booking Center Fees,8.0,100000.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6478,23000.0,Bail Processing Fee,8.0,23000.0,8.0,0.0,False
+2021,General Fund,,C1200,revenue,6721,25000.0,Rent & Royalty,8.0,25000.0,8.0,0.0,False

@@ -1,0 +1,17 @@
+# Resolution-No-102-of-2017.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked the one-page PDF text: resolution number, 2018 budget year, page 1 and title match the printed page (2.911 mills; General Fund receipts 159,906,769 equals the 2018 take-away Grand Total; expenditures 159,448,896 vs take-away 159,448,894; Other Funds 105,073,109 vs Other Fund Grand Total 105,073,108). Added folder, url, saved_from, copies ([]) by hand."
+_review_notes:
+- the PDF is not in the government's sources folder yet; folder (its subfolder there) not set
+- url, saved_from and copies (reprints of this page in other documents) are not printed on the page; add them by hand
+source_doc: Resolution-No-102-of-2017.pdf
+layout_family: budget_resolution
+folder: Resolutions
+resolution: Resolution No. 102 of 2017
+budget_year: 2018
+title: 'Resolution No. 102 of 2017: the County of Lancaster''s 2018 budget'
+page: 1
+url: https://lancastercountypa.gov/DocumentCenter/View/9000/Resolution-No-102-of-2017
+saved_from: Resolution-No-102-of-2017.pdf
+copies: []

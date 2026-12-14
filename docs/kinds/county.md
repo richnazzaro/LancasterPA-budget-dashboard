@@ -9,6 +9,7 @@ A County year is a **family of documents**, not one book:
 | Document | What it is | Layout family | Where it lives |
 |---|---|---|---|
 | Budget book, 2024–2026 | the County's adopted book; each prints the year before as well; 2024 is a scanned photocopy | `xposition_rows` | `sources/` |
+| Take Away Reports, 2017–2022 | the years before the books: a **General Fund** report and an **Other Fund** report, two PDFs per year with the same Department Account pages as the books (new year printed first). Each PDF is a book YAML of its own with the same `book_year`; the build reads a year's files together as that year's book | `xposition_rows` | `sources/` |
 | Budget resolution | one page: receipts, expenditures, fund balance, the tax rate, the assessed value | `budget_resolution` | `sources/Resolutions/` |
 | Audited annual report (ACFR) | the budget-versus-actual schedules and the GAAP fund balances, 2023–2025 | `audited_report` | `sources/ACFR/` |
 | Revenue and Expense Summary reports | the County's 2027 OpenBook reports: every fund's revenue and expense by department (totals only) and by account (fund-wide), the 2026 and 2027 columns with the variance | `variance_rows` | `sources/Reports/` |
@@ -19,7 +20,7 @@ The budget presentation is named in `government.yaml` `context.presentation` and
 
 ## The figures a County shows
 
-- **Budget**, one figure per year, from the newest book that prints that year (2023–2027).
+- **Budget**, one figure per year, from the newest book that prints that year (2023–2027). A book year printed as several files (one per section, as the Take Away Reports are) counts as one book: the year's lines come from all of its files, each line citing its own file. Two files of one year that print the same section are editions: the adopted one is used and the other is listed as a `duplicate_book` conflict.
 - **Actual**, audited, for 2023–2025, from the ACFRs: fund totals, General Fund revenue by source and spending by function. Actuals sit beside the Budget, never combined, and no variance is shown because the bases differ.
 - **Proposed**, while the newest book's year awaits adoption. The 2027 book is on the site as that year, with Resolution No. 78 of 2026 on record: the stamp reads "2027: Proposed, not adopted" until the adopted resolution replaces it, and the resolution stays the source of the General Fund draw.
 - `features.staffing` stays **off** — no book prints a staffing schedule — but `features.staff_counts` is **on**: the Staff section shows the three measures the County does print (`mapping/staff_counts.csv` → `staff_counts.json`). `features.projections` and `features.tax_limit` are **off**: no projections book, no home-rule charter. `features.actuals`, `context_facts` and elected offices are on.

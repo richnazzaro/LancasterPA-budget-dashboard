@@ -1784,6 +1784,9 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 /* What each scenario's total includes wraps under the amount instead of widening the column. */
 .prj-scen td.num .cap-paid-note { white-space: normal; min-width: 11rem; max-width: 14rem; margin-left: auto; text-align: right; }
 .prj-docs-fold { margin-top: 20px; }
+/* Said only where the scenario table is wider than the screen. */
+.prj-scroll-hint { display: none; }
+@media (max-width: 639px) { .prj-scroll-hint { display: block; margin: 0 0 6px; } }
 .prj-fig + .panel-note { margin-top: 20px; }
 /* Budget Projection (/<route>/budget-projection): the newest budget's row opens each model table */
 .pjn-t tr.pjn-base > * { font-weight: 600; border-bottom: 2px solid var(--rule, currentColor); }
