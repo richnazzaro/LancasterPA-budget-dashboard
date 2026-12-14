@@ -208,6 +208,8 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .panel { background: transparent; border: 0; border-top: 3px double var(--fg); border-radius: 0; padding: 20px 0 0; margin: 0 0 56px; }
 .panel-title, .panel-title-left, .total-label { text-transform: uppercase; letter-spacing: .16em; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg); border: 0; padding: 0; margin: 0 0 18px; text-align: left; }
 .panel-note { margin: -6px 0 20px; text-align: left; color: var(--muted); font-size: 15px; }
+/* Visuals first: a note that sits below its chart or table, not under the title. */
+.panel-note.after { margin: 14px 0 0; }
 /* A panel's heading row with the page it opens: the title on the left, one plain link on the right, wrapping at narrow
    widths so nothing is cut (the Fund Balance and Debt panel's route to the Fund balance page). */
 .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
@@ -1028,7 +1030,7 @@ a.src { white-space: nowrap; }
 .trend-spike, .wc-spike { margin: 10px 0 0; font-size: 14px; line-height: 20px; }
 .wc-spike { margin: 0 0 16px; }
 /* Positions on What changed: the budgeted count leads the section ("How this is counted" lands here). */
-.wc-pos-count { margin: 0 0 12px; line-height: 1.5; scroll-margin-top: 16px; }
+.wc-pos-count { margin: 16px 0 12px; line-height: 1.5; scroll-margin-top: 16px; }
 #wc-inc { scroll-margin-top: 16px; }
 .wc-pos-count:focus { outline: none; }
 .wc-pos-count:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 4px; }
@@ -1712,6 +1714,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
    and a project's row opens into its years. One fund control, no budget-year bar: a capital plan is not an operating
    measure. */
 .cap-fact { margin: -.35rem 0 1.6rem; font-size: .95rem; color: var(--muted); }
+.panel-note.after + .cap-fact { margin-top: 12px; }
 .cap-fact strong { color: var(--fg); }
 .cap-summary th[scope="row"] { white-space: normal; }
 .cap-summary .cap-paid, .cap-summary .cap-n { display: block; font-weight: 400; font-size: .76rem; line-height: 1.3; color: var(--muted); }
@@ -1791,7 +1794,7 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 /* Budget Projection (/<route>/budget-projection): the newest budget's row opens each model table */
 .pjn-t tr.pjn-base > * { font-weight: 600; border-bottom: 2px solid var(--rule, currentColor); }
 .pjn-t .num { white-space: nowrap; }
-[id^="sec-pjn-"] .table-scroll + .panel-note { margin-top: 14px; }
+[id^="sec-pjn-"] .table-scroll + .panel-note, [id^="sec-pjn-"] .scroll-hint + .panel-note { margin-top: 14px; }
 /* On a phone the projection tables keep their columns and .table-scroll carries them; the year column stays in view so a
    row never loses its year, and the hint under a table that overflows says there is more (web/app.js tableScrollHints). */
 @media (max-width: 639px) {
