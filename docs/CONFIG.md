@@ -15,6 +15,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
 - [`About page`](#about-page)
 - [`content/projects.yaml`](#contentprojectsyaml)
+- [`content/projection.yaml`](#contentprojectionyaml)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [`governments/<id>/mapping/state_staff.yaml`](#governmentsidmappingstate_staffyaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
@@ -546,6 +547,63 @@ Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's 
 | `projects[].panels.unpublished.docs_fold` | text | no | The summary line of the fold that lists the documents on the page; {n} is their number. | `The {n} documents on this page` |
 | `projects[].not_published` | list of text | yes | One bullet per thing the government has not published about the project. | `["A construction contract or guaranteed maximum price"]` |
 | `projects[].closing` | text | no | A sentence after the list (what the page will do when the record changes). | `This page will replace the advisors' scenarios with the bonds' actu...` |
+
+## `content/projection.yaml`
+
+The Budget Projection page: which budget lines the model treats as the property tax, interest earnings and debt service, the debt scenario it carries, the documents its figures open, and the page's words. scripts/build_projections.py reads it with the built budget.json and mapping/assessed_values.csv, inflation_forecast.csv, inflation.csv, tax_rates.csv and financing_scenario_years.csv, and writes projection.json. The page is a model, never a budget: its years never become budget years and its figures appear on no other page.
+
+Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a government's Budget Projection page: the budget lines the model reads, the debt scenario it carries, the figures its documents print, and the page's words.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `nav` | text | yes | The header entry's words. | `Budget Projection` |
+| `title` | text | yes | The page heading and the browser tab title. | `Budget Projection` |
+| `model` | group of fields | yes | What the arithmetic reads. Account codes are budget.json's, in the primary fund. |  |
+| `model.horizon` | whole number | yes | Years projected after the newest budget. | `5` |
+| `model.property_tax` | list of text | yes | The current real-estate tax line(s): grown only by assessed-value growth. | `["A1700-6111"]` |
+| `model.interest` | list of text | yes | Interest-earnings line(s): held at the newest budget's amount. | `["A1114-6711"]` |
+| `model.debt_service` | list of text | yes | The debt-service spending lines the scenario replaces. Empty: debt stays inside spending. | `["A1114-7951"]` |
+| `model.debt_scenario` | whole number or empty | yes | The option in mapping/financing_scenario_years.csv the projection carries; null for none. | `3` |
+| `model.compare_scenarios` | list of whole number | no | Other published options shown beside it, never added in. | `[1, 2, 4]` |
+| `model.rate_shown` | true/false | yes | true when the newest rate is on the same valuation base as the projected years, so mills and dollars per $100,000 are shown; false shows the percentage only. | `true` |
+| `model.act1` | group of fields | no | A school district's Act 1 index for the first projected year, with its source. |  |
+| `model.act1.year` | whole number | yes |  |  |
+| `model.act1.index_pct` | number | yes |  |  |
+| `model.act1.source_url` | text | yes |  |  |
+| `model.act1.evidence` | text | yes |  |  |
+| `documents` | map of name → group of fields | yes | Every file a figure on the page opens, keyed by its file name or its path inside sources/. |  |
+| `documents.<name>.title` | text | yes |  |  |
+| `documents.<name>.url` | text | no |  |  |
+| `documents.<name>.note` | text | no |  |  |
+| `base_printed` | group of fields | no | Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar. |  |
+| `base_printed.property_tax` | group of fields | no |  |  |
+| `base_printed.property_tax.doc` | text | yes | The file's name or path inside sources/. |  |
+| `base_printed.property_tax.page` | whole number | yes |  |  |
+| `base_printed.property_tax.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.interest` | group of fields | no |  |  |
+| `base_printed.interest.doc` | text | yes | The file's name or path inside sources/. |  |
+| `base_printed.interest.page` | whole number | yes |  |  |
+| `base_printed.interest.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.debt` | group of fields | no |  |  |
+| `base_printed.debt.doc` | text | yes | The file's name or path inside sources/. |  |
+| `base_printed.debt.page` | whole number | yes |  |  |
+| `base_printed.debt.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.financing` | group of fields | no |  |  |
+| `base_printed.financing.doc` | text | yes | The file's name or path inside sources/. |  |
+| `base_printed.financing.page` | whole number | yes |  |  |
+| `base_printed.financing.value` | number | yes | The figure as printed, in dollars. |  |
+| `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
+| `text.lede` | text | yes |  |  |
+| `text.base` | text | yes |  |  |
+| `text.balance` | text | yes |  |  |
+| `text.balance_lasts` | text | yes |  |  |
+| `text.balance_none` | text | yes |  |  |
+| `text.tax` | text | yes |  |  |
+| `text.per_value` | text | yes |  |  |
+| `text.debt` | text | yes |  |  |
+| `text.reassessment` | text | no | Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment. |  |
+| `text.stage_note` | text | no | Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is. |  |
+| `text.limits` | list of text | yes |  |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
 
