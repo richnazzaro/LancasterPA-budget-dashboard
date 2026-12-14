@@ -1,6 +1,6 @@
 # The Budget Projection page (/county/budget-projection). scripts/build_projections.py reads this file with the built
 # budget.json and the government's mapping/assessed_values.csv, inflation_forecast.csv, inflation.csv, tax_rates.csv
-# and financing_scenario_years.csv, and writes web/data/county/projection.json. The page computes nothing.
+# and financing_scenario_years.csv, and writes web/data/county/projection.json. The page computes no model figure.
 #
 # This is a model, not a County figure. Every sentence says what the arithmetic does and what it leaves out; none
 # says what the County should do. {slots} are filled by the builder from the data; an unknown slot fails the build.
@@ -11,7 +11,12 @@ title: Budget Projection
 model:
   horizon: 5                                 # years after the newest budget
   property_tax: ["A1700-6111"]               # the current real-estate tax line (Real Estate At Discount)
-  interest: ["A1114-6711"]                   # interest earnings: held at the newest budget's amount
+  interest: ["A1114-6711"]                   # interest earnings: on pooled cash, per interest_balance below
+  interest_balance:                          # the County pools most funds' cash; interest is booked to the General Fund
+    as_of: "2025-12-31"                      # (ACFR 2025 note 1, p. 57). Governmental funds' operating cash, p. 42:
+    note:        {doc: ACFR/County-ACFR-2025.pdf, page: 57}                     # Pooled Cash and Temporary Investments
+    fund_cash:   {doc: ACFR/County-ACFR-2025.pdf, page: 42, value: 69165633}    # General Fund
+    pooled_cash: {doc: ACFR/County-ACFR-2025.pdf, page: 42, value: 112107291}   # Total Governmental Funds
   debt_service: ["A1114-7951", "A1114-7953"] # the budget's debt-service lines, replaced forward by the scenario below
   debt_scenario: 3                           # mapping/financing_scenario_years.csv: the option the projection carries
   compare_scenarios: [1, 2, 4]               # the other published options, shown beside it, never added in
@@ -38,6 +43,8 @@ documents:                                   # every file a figure on the page o
     title: Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026
     url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
     note: Copy published by LNP | LancasterOnline; the County has not posted it.
+  ACFR/County-ACFR-2025.pdf:
+    title: County of Lancaster Annual Comprehensive Financial Report, 2025 (the cash the interest is earned on)
   2018-General-Fund-Take-Away-Reports.pdf:
     title: 2018 General Fund budget report (the 2018 real-estate tax line the 2019 report leaves out)
 
@@ -65,7 +72,7 @@ base_printed:                                # base-year figures a document prin
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
   interest:     {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 4250000}     # Interest Earnings--2027
   debt:         {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 19248186}    # Debt Service
-  financing:    {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
+  charges:      {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
 
 text:
   lede: >-
@@ -76,9 +83,9 @@ text:
   stage_note: >-
     {base}: proposed, not adopted. The County's final adoption date is Wednesday, December 23, 2026.
   base: >-
-    The {base} {stage}budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It covers
-    {financing} of that with other funds' payments to the General Fund and the rest, {draw}, from the {reserve}. The
-    projection starts from that gap and does not assume the payments recur.
+    The {base} {stage}budget spends {spending} and expects {recurring} in recurring income, including {charges} of
+    indirect/intra-county revenue from the County's other funds: a gap of {gap}, which it covers from the {reserve}.
+    The projection starts from that gap.
   balance: >-
     The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
     out in {runs_out}.

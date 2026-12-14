@@ -21,6 +21,16 @@
         "debt_service": {"type": "array", "items": {"type": "string"}, "description": "The debt-service spending lines the scenario replaces. Empty: debt stays inside spending.", "examples": [["A1114-7951"]]},
         "debt_scenario": {"type": ["integer", "null"], "description": "The option in mapping/financing_scenario_years.csv the projection carries; null for none.", "examples": [3]},
         "compare_scenarios": {"type": "array", "items": {"type": "integer"}, "description": "Other published options shown beside it, never added in.", "examples": [[1, 2, 4]]},
+        "interest_balance": {
+          "type": "object", "additionalProperties": false, "required": ["as_of", "note", "fund_cash", "pooled_cash"],
+          "description": "Interest earned on pooled cash instead of held flat: the fund's share of the pooled cash (fund_cash ÷ pooled_cash) moves with its balance at the start of each projected year, the rest is held, at the rate the newest budget implies (its interest × the share ÷ its beginning balance). Omit to hold interest at the newest budget's amount.",
+          "properties": {
+            "as_of": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The balance-sheet date both cash figures are as of.", "examples": ["2025-12-31"]},
+            "note": {"type": "object", "additionalProperties": false, "required": ["doc", "page"], "description": "The page that says the cash is pooled and its interest booked to this fund (an audited report's note on cash).", "properties": {"doc": {"type": "string", "minLength": 1, "description": "The file's path inside sources/; it must also be listed under documents."}, "page": {"type": "integer", "minimum": 1, "description": "The PDF page."}}},
+            "fund_cash": {"type": "object", "additionalProperties": false, "required": ["doc", "page", "value"], "description": "The fund's own operating cash and investments, as an audited balance sheet prints it.", "properties": {"doc": {"type": "string", "minLength": 1, "description": "The file's path inside sources/; it must also be listed under documents."}, "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."}, "value": {"type": "number", "exclusiveMinimum": 0, "description": "The figure as printed, in dollars."}}},
+            "pooled_cash": {"type": "object", "additionalProperties": false, "required": ["doc", "page", "value"], "description": "Operating cash and investments of all the funds whose cash is pooled with it, on the same page.", "properties": {"doc": {"type": "string", "minLength": 1, "description": "The file's path inside sources/; it must also be listed under documents."}, "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."}, "value": {"type": "number", "exclusiveMinimum": 0, "description": "The figure as printed, in dollars."}}}
+          }
+        },
         "rate_shown": {"type": "boolean", "description": "true when the newest rate is on the same valuation base as the projected years, so mills and dollars per $100,000 are shown; false shows the percentage only.", "examples": [true]},
         "act1": {
           "type": "object",
@@ -84,7 +94,16 @@
         },
         "financing": {
           "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
-          "description": "The revenue from other funds that covers part of the gap, as printed, in dollars (the County's Indirect/Intra-County Revenue, presentation p. 8).",
+          "description": "The one-time money that covers part of the gap — transfers in and borrowing (budget.json not_income kinds transfer and borrowing) — as printed, in dollars, where a document prints it as one line.",
+          "properties": {
+            "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
+            "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
+            "value": {"type": "number", "description": "The figure as printed, in dollars."}
+          }
+        },
+        "charges": {
+          "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
+          "description": "Charges the government's other funds pay this fund (budget.json not_income kind charge), as printed, in dollars: recurring income the projection carries forward (the County's Indirect/Intra-County Revenue, presentation p. 8).",
           "properties": {
             "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
             "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
@@ -118,7 +137,7 @@
       "description": "The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build.",
       "properties": {
         "lede": {"type": "string", "description": "The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is \"proposed \" or empty."},
-        "base": {"type": "string", "description": "The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve."},
+        "base": {"type": "string", "description": "The newest budget's spending, recurring income (with any charges other funds pay this fund, {charges}), gap, the one-time money covering part of it ({financing}), and the draw on the reserve."},
         "balance": {"type": "string", "description": "The reserve at year end and the year that drawing every shortfall would exhaust it."},
         "balance_lasts": {"type": "string", "description": "The same sentence where the reserve lasts through the last projected year."},
         "balance_none": {"type": "string", "description": "The sentence shown instead where the reserve starts at or below zero: there is nothing to draw on."},
