@@ -13,7 +13,7 @@ text:
     <p>Years appear as soon as the form that reports them has been processed.</p>
   reserve: |
     <h2 class="about-h">{0}</h2>
-    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the Fund Balance Summary pages of the budget forms. Each form estimates the balance at the start of its school year (June 30 of the year before) and at its end (June 30), with the revenues and expenditures between them. The form for one year's budget makes its own estimate of the year before, so two forms can give different figures for the same June 30; both are shown side by side, and the site never uses one in place of the other.</p>
+    <p>The <strong>{0}</strong> entry in the Fund selector is the {1}'s balance, from the Fund Balance Summary pages of the budget forms. Each form estimates the balance at the start of its school year (June 30 of the year before) and at its end (June 30), with the revenues and spending between them. The form for one year's budget makes its own estimate of the year before, so two forms can give different figures for the same June 30; both are shown side by side, and the site never uses one in place of the other.</p>
   books: |
     <p>Forms in use:</p><ul>{0}{1}</ul>
     <p>Not sure what a word or fund means? See <a href="{2}">Funds and terms</a>.</p>
