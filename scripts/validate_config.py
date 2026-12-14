@@ -40,6 +40,9 @@ GOVERNMENT_CSV = {
     "mapping/income_sources.csv": "income_sources",
     "mapping/audit_lines.csv": "audit_lines",
     "mapping/tax_rates.csv": "tax_rates",
+    "mapping/inflation.csv": "inflation",
+    "mapping/inflation_forecast.csv": "inflation_forecast",
+    "mapping/assessed_values.csv": "assessed_values",
     "mapping/debt.csv": "debt",
     "mapping/audited_debt.csv": "audited_debt",
     "mapping/fund_net_position.csv": "fund_net_position",
@@ -113,6 +116,8 @@ def yaml_targets() -> list[tuple[Path, str]]:
             out.append((g / "content" / "terms.yaml", "terms"))
         if (g / "content" / "projects.yaml").exists():
             out.append((g / "content" / "projects.yaml", "projects"))
+        if (g / "content" / "projection.yaml").exists():
+            out.append((g / "content" / "projection.yaml", "projection"))
         out += [(p, "tax_limit") for p in sorted((g / "content" / "rules").glob("tax_limit.yaml"))]
         out += [(p, "rule?") for p in sorted((g / "content" / "rules").glob("*.yaml")) if p.name != "tax_limit.yaml"]
     return out
@@ -202,6 +207,8 @@ def guess_kind(path: Path) -> str | None:
         return "terms"
     if name.startswith("projects"):
         return "projects"
+    if name.startswith("projection"):
+        return "projection"
     if name.startswith("calendar"):
         return "calendar"
     if name.startswith("about"):

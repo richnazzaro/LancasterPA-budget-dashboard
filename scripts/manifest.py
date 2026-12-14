@@ -119,6 +119,8 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "capital": (data / "capital.json").exists(),
         # Project pages are their own file (scripts/build_projects.py): a page per project where the build wrote one.
         "projects": (data / "projects.json").exists(),
+        # The Budget Projection page is its own file (scripts/build_projections.py): shown where the build wrote one.
+        "budget_projection": (data / "projection.json").exists(),
         # The government's own debt schedule (scripts/build_debt.py): the Overview's debt panel shows it where written.
         "debt_schedule": (data / "debt.json").exists(),
         # Staff roles are their own file (scripts/build_roles.py): the page shows where the build wrote one.
@@ -293,6 +295,10 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         pj = _read_json(gov.web_data / "projects.json") or {}
         entry["projects"] = [{"slug": p["slug"], "title": p["title"], "links": p.get("links") or {}}
                              for p in pj.get("projects") or []]
+    # The Budget Projection page's header label and title (content/projection.yaml); the page loads its file when opened.
+    if entry["features"].get("budget_projection"):
+        pr = _read_json(gov.web_data / "projection.json") or {}
+        entry["projection"] = {"nav": pr.get("nav") or pr.get("title"), "title": pr.get("title") or pr.get("nav")}
     return entry
 
 

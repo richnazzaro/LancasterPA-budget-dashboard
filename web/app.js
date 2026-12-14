@@ -367,6 +367,7 @@
     else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
     else if (parts[0] === 'project' && parts[1] && !parts[2] && (GOV(ent)?.projects || []).some((p) => p.slug === parts[1])) r = { name: 'project', slug: parts[1] }; // a page per project in projects.json (manifest `projects`)
     else if (parts[0] === 'staff-roles' && GOV(ent)?.features?.roles) r = { name: 'staff-roles' }; // not in the header: the Overview's Staff section links to it
+    else if (parts[0] === 'budget-projection' && GOV(ent)?.features?.budget_projection) r = { name: 'projection' }; // projection.json (manifest features.budget_projection)
     else if (parts[0] === 'budget-calendar') r = { name: 'calendar' };
     else if (parts[0] === 'home-rule' && GOV(ent)?.calendar?.home_rule) r = { name: 'home-rule' }; // no block: not a page
     else if (parts[0] === 'fund-balance') r = { name: 'balance' };
@@ -5517,6 +5518,7 @@
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'capital') page = await capitalPage();
     else if (route.name === 'project') page = await projectPage(route);
+    else if (route.name === 'projection') page = await projectionPage();
     else if (route.name === 'staff-roles') page = await staffRolesPage();
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
@@ -5534,7 +5536,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -7220,6 +7222,171 @@ ${L.columns.map((keys) => `        <div class="about-col">
     }
   }
 
+  /* ---------- Budget Projection (/<route>/budget-projection) ----------
+     This site's five-year model of the primary fund, from projection.json (scripts/build_projections.py): the newest
+     budget carried forward at forecast prices, the property tax on assessed value growing as it has, other income on its
+     own history, and (where content/projection.yaml names one) a debt scenario. The page computes nothing; every model
+     column carries a "model" tag (modelHead) and every input links to its page or its published source. Its years are never budget
+     years: no other page reads the file. In the header above the budget calendar (manifest `projection.nav`). */
+  let PJN;                                     // data_path -> projection.json (null: none)
+  const PJN_CACHE = new Map();
+  const modelHead = (label) => `${esc(label)}<span class="calc-tag calc-head">model</span>`;
+  async function projectionPage() {
+    if (!PJN_CACHE.has(CFG.data_path)) {
+      PJN_CACHE.set(CFG.data_path, await fetch(`${CFG.data_path}projection.json`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null));
+    }
+    PJN = PJN_CACHE.get(CFG.data_path);
+    const P = PJN;
+    if (!P) return notFound('Page');
+    document.title = pageTitle(P.title);
+    const X = P.text, B = P.base, ys = P.years, rows = P.projection;
+    const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+    const pct = (x, d = 2) => `${x < 0 ? MINUS : ''}${Math.abs(x * 100).toFixed(d)}%`;
+    const pctS = (x, d = 2) => `${x < 0 ? MINUS : '+'}${Math.abs(x * 100).toFixed(d)}%`;
+    const start = P.starting_balance;
+    // A base-year figure a document prints: link the page it is printed on. A sum of printed lines keeps the house
+    // "calculated" link (calcLink), which is what that link means.
+    const bs = (k, text) => (B.printed && B.printed[k] ? prjSrc(P, text, B.printed[k]) : calcLink(text));
+    const slots = {
+      first: yl(ys[0]), last: yl(ys[ys.length - 1]), base: yl(P.base_year), stage: P.stage || '',
+      spending: prjSrc(P, money(Math.abs(B.printed.expenditures.v)), B.printed.expenditures),
+      recurring: calcLink(money(B.recurring)), gap: calcLink(money(B.gap)),
+      financing: bs('financing', money(B.financing)),
+      draw: calcLink(money(B.draw)), reserve: esc(CFG.reserve_name || 'fund balance'),
+      balance: prjSrc(P, money(start.v), start), runs_out: P.runs_out ? yl(P.runs_out) : '',
+      rate: prjSrc(P, String(P.rate.mills), P.rate),
+      scenario: P.debt ? String(P.debt.use.n) : '', scenario_title: P.debt ? esc(P.debt.use.title) : '',
+      act1_year: P.act1 ? yl(P.act1.year) : '', act1: P.act1 ? out(P.act1.source_url, `${P.act1.index_pct.toFixed(1)}%`) : '',
+      r_year: P.reassess ? yl(P.reassess.year) : '', r_prev: P.reassess ? yl(P.reassess.prev) : '',
+      r_rate: P.reassess ? String(P.reassess.rate) : '', r_rate_prev: P.reassess ? String(P.reassess.rate_prev) : '',
+      r_av_now: P.reassess ? money(P.reassess.av_now) : '', r_av_pct: P.reassess ? pct(P.reassess.av_pct) : '',
+      r_levy: P.reassess ? money(P.reassess.levy) : '',
+      r_levy_prev: P.reassess ? money(P.reassess.levy_prev) : '',
+      r_growth: P.reassess ? money(P.reassess.growth) : '',
+      r_av_factor: P.reassess ? money(100000 * (P.reassess.av_now / P.reassess.av_prev)) : '',
+    };
+    const fill = (t) => esc(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in slots ? slots[k] : m));
+    const panel = (id, title, body) => `<section class="panel" id="sec-pjn-${id}" tabindex="-1" aria-labelledby="pjn-${id}-t">
+        <h2 class="panel-title" id="pjn-${id}-t">${esc(title)}</h2>${body}</section>`;
+    const note = (h) => `<p class="panel-note">${h}</p>`;
+    const showBal = start.v > 0;
+
+    // Where it starts: the newest budget's printed totals and the gap the model carries forward.
+    const balText = start.v <= 0 ? X.balance_none : P.runs_out ? X.balance : X.balance_lasts;
+    const startP = `${note(fill(X.base))}${note(fill(balText))}`;
+
+    // The five years: spending, income by kind, shortfall and the balance after each year's draw.
+    const chartLabel = `General Fund income and spending, budget ${yl(P.history[0].y)} to ${yl(P.base_year)} and this site's model ${yl(ys[0])} to ${yl(ys[ys.length - 1])}. ${rows.map((r) => `${yl(r.y)}: spending ${money(r.spending)}, income ${money(r.prop + r.other + r.interest)}`).join('; ')}.`;
+    // A past year's line the shown book leaves out, added from the book that prints it: say so under the chart.
+    const histNotes = (P.history_lines || []).map((h) => ` ${esc(h.note).replace(/\{(year|value)\}/g, (m, k) => (k === 'year' ? esc(yl(h.y)) : prjSrc(P, money(h.v), h)))}`).join('');
+    const table = `<figure class="prj-fig"><ul class="trend-legend prj-legend"><li><i class="ln" style="border-top-color:${CMP}"></i>Spending</li><li><i class="ln" style="border-top-color:${SEL}"></i>Recurring income</li><li><i class="ln dashed pjn-dash"></i>After ${esc(yl(P.base_year))}: this site's model</li></ul>
+        <div class="chart-box"><canvas id="pjn-c" role="img" aria-label="${esc(chartLabel)}"></canvas></div><p class="trend-axis" id="pjn-axis"></p>
+        <figcaption class="draw-note">Budget years are each year's budget, ${esc(fn(primFund()))} only, without transfers, charges to other funds or borrowing. The table below starts at the ${esc(yl(P.base_year))} budget; each earlier year's budget is on that year's Overview.${histNotes}</figcaption></figure>
+      <div class="table-scroll"><table class="table prj-t pjn-t" aria-label="The next five years">
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Spending')}</th><th scope="col" class="num">${modelHead('Property tax')}</th><th scope="col" class="num">${modelHead('Other income')}</th><th scope="col" class="num">Interest</th><th scope="col" class="num">${modelHead('Shortfall')}</th>${showBal ? `<th scope="col" class="num">${modelHead(`${CFG.reserve_name || 'Balance'} after the draw`)}</th>` : ''}</tr></thead>
+        <tbody><tr class="pjn-base"><th scope="row">${esc(yl(P.base_year))}${P.stage ? ' proposed' : ' budget'}</th><td class="num">${prjSrc(P, money(B.spending), B.printed.expenditures)}${B.debt ? `<span class="cap-paid-note">debt ${bs('debt', money(B.debt))}</span>` : ''}</td><td class="num">${bs('property_tax', money(B.property_tax))}</td><td class="num">${calcLink(money(B.other))}</td><td class="num">${bs('interest', money(B.interest))}</td><td class="num">${calcLink(money(B.gap))}</td>${showBal ? `<td class="num">${prjSrc(P, money(start.v), start)}</td>` : ''}</tr>
+        ${rows.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${money(r.spending)}${r.debt ? `<span class="cap-paid-note">debt ${money(r.debt)}</span>` : ''}</td><td class="num">${money(r.prop)}</td><td class="num">${money(r.other)}</td><td class="num">${money(r.interest)}</td><td class="num">${money(r.shortfall)}</td>${showBal ? `<td class="num${r.balance < 0 ? ' neg' : ''}">${money(r.balance)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+
+    // Where the money would come from: the rate rise that closes each year's shortfall from the property tax alone.
+    const rateCols = P.rate_shown;
+    const tax = `${note(fill(X.tax))}<div class="table-scroll"><table class="table prj-t pjn-t" aria-label="Rate rise to close each year's shortfall">
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Shortfall')}</th><th scope="col" class="num">${modelHead('Rate rise to close it')}</th>${rateCols ? `<th scope="col" class="num">${modelHead('Rate, in mills')}</th><th scope="col" class="num">${modelHead('Added tax per $100,000')}</th>` : ''}</tr></thead>
+        <tbody>${rows.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${money(r.shortfall)}</td><td class="num">${pctS(r.rise)}${P.act1 && r.y === P.act1.year && r.rise * 100 > P.act1.index_pct ? `<span class="cap-paid-note">above the ${esc(P.act1.index_pct.toFixed(1))}% index</span>` : ''}</td>${rateCols ? `<td class="num">${r.mills.toFixed(4)}</td><td class="num">$${r.per_100k.toFixed(2)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+      ${note(fill(X.per_value))}${P.reassess && X.reassessment ? note(fill(X.reassessment)) : ''}`;
+
+    // The debt the projection carries, beside the other published options.
+    let debt = note(fill(X.debt));
+    if (P.debt) {
+      const S = [P.debt.use, ...P.debt.compare];
+      debt += `<div class="table-scroll"><table class="table prj-t pjn-t" aria-label="Debt service by option">
+        <thead><tr><th scope="col">Year</th>${S.map((s, i) => `<th scope="col" class="num">Option ${s.n}${i === 0 ? '<span class="cap-paid-note">in the projection</span>' : '<span class="cap-paid-note">not modelled</span>'}</th>`).join('')}</tr></thead>
+        <tbody>${ys.map((y, k) => `<tr><th scope="row">${esc(yl(y))}</th>${S.map((s) => `<td class="num">${prjSrc(P, money(s.years[k].v), s.years[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+
+    // How it is made: each assumption with the figures it rests on.
+    const av = P.assessed_value, og = P.other_growth, inf = P.inflation;
+    const infList = andList(inf.map((x) => `${(x.pct * 100).toFixed(2)}% in ${yl(x.y)}`));
+    const fcSrc = inf[0];
+    const method = `<ul class="prj-list">
+        <li>Spending other than debt starts at the ${esc(yl(P.base_year))} budget and rises by forecast inflation: ${esc(infList)} (${out(fcSrc.url, 'Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters')}, published ${esc(longDate(fcSrc.released))}${inf.some((x) => x.basis === 'ten_year_average') ? `; after ${esc(yl(inf.filter((x) => x.basis !== 'ten_year_average').slice(-1)[0]?.y ?? ys[0]))} the survey prints only its ten-year average, used for each later year` : ''}).</li>
+        <li>${P.debt ? `Debt service follows option ${P.debt.use.n} above; it replaces the budget's own debt-service lines.` : 'Debt service is inside spending and grows with it.'}</li>
+        <li>Property tax stays at today's rate and grows only as fast as taxable assessed value grew, ${calcLink(pct(av.growth, 3))} a year on average (${av.steps.map(([a, c]) => `${yl(a)} to ${yl(c)}`).join(', ')})${av.years.some((v) => v.reassessment) ? '; the reassessment year is not counted' : ''}.</li>
+        <li>Other income (everything except the property tax and interest) grew ${calcLink(pctS(og.nominal))} a year on average over the ${og.n} yearly changes from ${esc(yl(og.first - 1))} to ${esc(yl(og.last))}, and the projection keeps that rate whatever prices do. How firm is this? shows the result if it instead kept its past gap to prices. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${bs('interest', money(B.interest))}.</li>
+        <li>Transfers, charges to other funds, borrowing and draws on the ${esc(CFG.reserve_name || 'fund balance')} are not counted as income in any projected year.</li></ul>
+      <details class="values"><summary>The figures behind these</summary>
+        <div class="table-scroll"><table class="table prj-t" aria-label="Taxable assessed value"><caption class="prj-cap">Taxable assessed value, as printed</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">Assessed value</th></tr></thead>
+          <tbody>${av.years.map((v) => `<tr><th scope="row">${esc(yl(v.y))}${v.reassessment ? '<span class="cap-paid-note">reassessment: not counted</span>' : ''}</th><td class="num">${prjSrc(P, money(v.v), v)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="table-scroll"><table class="table prj-t" aria-label="Other income growth"><caption class="prj-cap">Other recurring income, year to year</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Budget change')}</th><th scope="col" class="num">Consumer prices</th><th scope="col" class="num">${modelHead('After inflation')}</th></tr></thead>
+          <tbody>${og.years.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${pctS(r.nominal)}</td><td class="num">${r.cpi == null ? '–' : `${pctS(r.cpi)}${r.cpi_months < 12 ? `<span class="cap-paid-note">${r.cpi_months} months</span>` : ''}`}</td><td class="num">${r.real == null ? '–' : pctS(r.real)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="draw-note">The projection uses the budget change; the change after inflation is used only for one row of the next section. Consumer prices: the annual average of the ${P.cpi.url ? out(P.cpi.url, esc(P.cpi.series)) : esc(P.cpi.series)}; a year the Bureau did not publish every month for is the average of the months it did.</p>
+      </details>`;
+
+    // How firm: one assumption changed at a time.
+    const firm = `<div class="table-scroll"><table class="table prj-t pjn-t" aria-label="How firm is this?">
+        <thead><tr><th scope="col">Assumption changed</th><th scope="col" class="num">${modelHead(`Shortfall, ${yl(ys[0])}`)}</th><th scope="col" class="num">${modelHead(`Shortfall, ${yl(ys[ys.length - 1])}`)}</th></tr></thead>
+        <tbody><tr class="pjn-base"><th scope="row">None: the projection above</th><td class="num">${money(rows[0].shortfall)}<span class="cap-paid-note">${pctS(rows[0].rise, 1)} rate</span></td><td class="num">${money(rows[rows.length - 1].shortfall)}<span class="cap-paid-note">${pctS(rows[rows.length - 1].rise, 1)} rate</span></td></tr>
+        ${P.sensitivity.map((s) => `<tr><th scope="row">${esc(s.label)}</th><td class="num">${money(s.first.shortfall)}<span class="cap-paid-note">${pctS(s.first.rise, 1)} rate</span></td><td class="num">${money(s.last.shortfall)}<span class="cap-paid-note">${pctS(s.last.rise, 1)} rate</span></td></tr>`).join('')}</tbody></table></div>`;
+
+    const limits = `<ul class="prj-list">${X.limits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <details class="values prj-docs-fold"><summary>The ${P.docs.length} documents on this page</summary>
+      <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (${out(d.url, 'published here')})` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul></details>`;
+
+    const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(P.title)}</h1>
+        <p class="lede-sm">${fill(X.lede)}</p>${P.stage && X.stage_note ? `<p class="lede-sm prj-status">${fill(X.stage_note)}</p>` : ''}</header>
+      ${panel('start', 'Where it starts', startP)}
+      ${panel('next', 'The next five years', table)}
+      ${panel('tax', 'If the tax closed the gap', tax)}
+      ${panel('debt', P.debt ? 'The prison debt in the projection' : 'Debt in the projection', debt)}
+      ${panel('method', 'How the projection is made', method)}
+      ${panel('firm', 'How firm is this?', `${note('Each row changes one assumption and leaves the rest as above.')}${firm}`)}
+      ${panel('limits', 'What this does not do', limits)}`;
+    return { html, after: () => { drawProjection(P); tableScrollHints(); } };
+  }
+  /* A table wider than its box says so — on a phone the projection tables lose their money columns off the right edge and
+     nothing told the reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. */
+  function tableScrollHints() {
+    document.querySelectorAll('#view .table-scroll').forEach((box) => {
+      if (box.dataset.hinted) return;
+      box.dataset.hinted = '1';
+      const hint = document.createElement('p');
+      hint.className = 'scroll-hint';
+      hint.textContent = 'Scroll sideways to see every column.';
+      box.after(hint);
+      const sync = () => { hint.hidden = box.scrollWidth <= box.clientWidth + 2; };
+      sync();
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
+      box.addEventListener('scroll', () => {
+        if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) hint.hidden = true;
+      }, { passive: true });
+    });
+  }
+  function drawProjection(P) {
+    if (!window.Chart) return;
+    const c = $('pjn-c');
+    if (!c) return;
+    const th = chartTheme();
+    let tickFmt = null, tickSource = null;
+    const tickText = (n, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(n); };
+    const H = P.history, R = P.projection;
+    const labels = [...H.map((h) => yl(h.y)), ...R.map((r) => yl(r.y))];
+    const cut = H.length - 1;   // the last budget year: the line is dashed after it
+    const spend = [...H.map((h) => h.spend), ...R.map((r) => r.spending)];
+    const income = [...H.map((h) => h.prop + h.other + h.interest), ...R.map((r) => r.prop + r.other + r.interest)];
+    const seg = { borderDash: (ctx) => (ctx.p0DataIndex >= cut ? [6, 4] : undefined) };
+    const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, tension: 0, segment: seg,
+      pointRadius: (ctx) => (ctx.dataIndex > cut ? 2 : 3), pointHoverRadius: 5, pointHitRadius: 8 });
+    const ch = new Chart(c, { type: 'line', data: { labels, datasets: [line('Spending', spend, CMP), line('Recurring income', income, SEL)] },
+      options: { responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (x) => `${x.dataset.label}${x.dataIndex > cut ? ' (model)' : ''}: ${money(x.raw)}` } } },
+        scales: { x: { ticks: { color: INK }, grid: { display: false } }, y: { ticks: { color: th.tick, callback: (n, j, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } } } });
+    charts.push(ch);
+    // A line shows movement, not size, so the axis says where it starts.
+    const axisEl = $('pjn-axis'), min = ch.scales.y.min;
+    if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${short(min)}, not zero.` : '';
+  }
+
   /* ---------- Staff roles (/<route>/staff-roles) ----------
      A role-transparency page: every professional role a government reports to the state, with its people, its pay as a
      median and a range, and where the people work. It owns its file (roles.json, scripts/build_roles.py), fetched once per
@@ -7800,12 +7967,16 @@ ${L.columns.map((keys) => `        <div class="about-col">
     // A government with exactly one project page (manifest `projects`, from scripts/build_projects.py) lists it in the
     // header, under its own project's name; two projects would need a page that lists them first, so the entry stays hidden.
     const oneProject = (CFG.projects || []).length === 1 ? CFG.projects[0] : null;
-    const nav = { home: eh(''), changes: eh('changes'), capital: eh('capital'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance'), project: oneProject ? eh(`project/${oneProject.slug}`) : eh('') };
+    const nav = { home: eh(''), changes: eh('changes'), capital: eh('capital'), tax: eh('tax'), about: eh('about'), terms: eh('terms'), projection: eh('budget-projection'), calendar: eh('budget-calendar'), 'home-rule': eh('home-rule'), balance: eh('fund-balance'), project: oneProject ? eh(`project/${oneProject.slug}`) : eh('') };
     document.querySelectorAll('#site-nav a[data-nav]').forEach((a) => {
       a.setAttribute('href', nav[a.dataset.nav]);
       if (a.dataset.nav === 'calendar') { // only a government with a budget calendar, under the name its calendar gives itself
         a.closest('li').hidden = !has('budget_calendar');
         a.textContent = CFG.calendar?.nav_label || '';
+      }
+      if (a.dataset.nav === 'projection') { // only a government whose build wrote projection.json, under content/projection.yaml `nav`
+        a.closest('li').hidden = !has('budget_projection');
+        a.textContent = CFG.projection?.nav || '';
       }
       if (a.dataset.nav === 'home-rule') { // only a calendar file that has the second page; under the name it gives itself
         a.closest('li').hidden = !CFG.calendar?.home_rule;

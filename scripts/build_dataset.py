@@ -76,6 +76,7 @@ from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_capital
 import build_debt
+import build_projections
 import build_projects
 import build_roles
 import build_staff_counts
@@ -809,6 +810,15 @@ def write_json(path: Path, data) -> None:
                     encoding="utf-8")
 
 
+def write_projection(gov, out: Path) -> None:
+    """The Budget Projection page's file (scripts/build_projections.py), read only by that page. A government with no
+    content/projection.yaml writes nothing. A base that does not reproduce the printed totals stops the build."""
+    try:
+        build_projections.write(gov, out)
+    except build_projections.ProjectionError as e:
+        sys.exit(f"projection: {e}")
+
+
 def build_one(gov, processed: Path | None = None, out: Path | None = None) -> None:
     """Build one government's site JSON. A government whose budget books are read by a layout family with its own
     builder module (FAMILY_BUILDERS) is built by that module; every other government by build() here."""
@@ -822,6 +832,7 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
         # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel. A government
         # with no mapping/debt_schedule.csv writes nothing here.
         build_debt.write(gov, out)
+        write_projection(gov, out)
         return
     processed = processed or gov.processed
     out = out or gov.web_data
@@ -831,6 +842,7 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
     build_projects.write(gov, out)
     # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel.
     build_debt.write(gov, out)
+    write_projection(gov, out)
     import tax_rates  # the tax estimate page's rates (every government's mapping/tax_rates.csv)
     tax_rates.write(out / "tax_rates.json")
     print(f"Books: " + ", ".join(f"{b['year']}={b['doc']}{'' if b['used'] else ' (ignored)'}"

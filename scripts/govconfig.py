@@ -57,6 +57,7 @@ SCHEMA_FOR = {
     "projects": "projects.schema.json",
     "tax_limit": "tax_limit.schema.json",
     "state_staff": "state_staff.schema.json",
+    "projection": "projection.schema.json",
 }
 
 

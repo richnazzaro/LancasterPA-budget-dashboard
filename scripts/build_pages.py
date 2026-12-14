@@ -107,6 +107,9 @@ def government_pages(entry: dict) -> list[str]:
     # A page per project where the build wrote projects.json (manifest features.projects and its `projects` list).
     if (entry.get("features") or {}).get("projects"):
         pages += [f"project/{p['slug']}" for p in entry.get("projects") or []]
+    # The Budget Projection page exists where the build wrote projection.json (manifest features.budget_projection).
+    if (entry.get("features") or {}).get("budget_projection"):
+        pages.append("budget-projection")
     # The staff roles page exists where the government's build wrote roles.json (manifest features.roles).
     if (entry.get("features") or {}).get("roles"):
         pages.append("staff-roles")

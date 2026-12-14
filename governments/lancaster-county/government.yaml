@@ -70,6 +70,7 @@ features:
   projections: "off"                       # no County projections book
   tax_limit: "off"                         # the 6% test is City only (web/app.js TLIM: !isCounty())
   tax_estimate: auto                     # mapping/tax_rates.csv has County rows
+  budget_projection: auto                 # content/projection.yaml: the five-year model (scripts/build_projections.py)
   budget_calendar: auto                   # governments/lancaster-county/content/calendar.yaml: "How the County budget is made"
   context_facts: auto                    # governments/lancaster-county/notes/context_facts.csv
   unit_descriptions: auto                 # content/org_descriptions.csv: the budget book's department descriptions, one row per department

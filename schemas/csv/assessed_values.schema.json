@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/assessed_values.schema.json",
+  "title": "assessed_values.csv",
+  "description": "The taxable assessed value the Budget Projection grows the property tax by: one row per budget year, the figure the government's own tax-rate document prints (the County's budget resolution, page 1, \"TAXABLE ASSESSED VALUE\"; a school district's Real Estate Tax Rate report, line d \"Assessed Value\"). Hand-kept. scripts/build_projections.py averages the yearly growth and never measures it across a reassessment: a year on a new valuation base is marked reassessment=yes and starts a new run. Not a budget figure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "year",
+    "assessed_value",
+    "reassessment",
+    "source_doc",
+    "source_page",
+    "evidence"
+  ],
+  "properties": {
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The budget year the value is printed for.",
+      "examples": [
+        "2026"
+      ],
+      "pattern": "^\\d{4}$"
+    },
+    "assessed_value": {
+      "type": "string",
+      "x-type": "money",
+      "description": "The taxable assessed value in whole dollars, as printed, without commas.",
+      "examples": [
+        "45286188100"
+      ],
+      "pattern": "^\\d+$"
+    },
+    "reassessment": {
+      "type": "string",
+      "x-type": "yes-no",
+      "description": "yes when this year is on a new valuation base (a countywide reassessment); its change from the year before is never counted.",
+      "examples": [
+        "no"
+      ],
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The document that prints the value: a file name, or a path inside the government's sources/ folder.",
+      "examples": [
+        "County-Resolution-79-of-2025.pdf"
+      ],
+      "minLength": 1
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The PDF page (not the printed page number).",
+      "examples": [
+        "1"
+      ],
+      "pattern": "^[1-9]\\d*$"
+    },
+    "evidence": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The printed line, quoted, so the row can be found again.",
+      "examples": [
+        "\"TAXABLE ASSESSED VALUE = $45,286,188,100\""
+      ],
+      "minLength": 1
+    }
+  }
+}

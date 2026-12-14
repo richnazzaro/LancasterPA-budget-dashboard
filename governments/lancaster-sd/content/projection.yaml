@@ -1,0 +1,67 @@
+# The Budget Projection page (/school/budget-projection). Same model and builder as the County's
+# (scripts/build_projections.py); see governments/lancaster-county/content/projection.yaml.
+
+nav: Budget Projection
+title: Budget Projection
+
+model:
+  horizon: 5
+  property_tax: ["6111"]                     # Current Real Estate Taxes
+  interest: ["6500"]                         # Earnings on Investments: held at the newest budget's amount
+  debt_service: []                           # the form's debt service is inside spending; no payment schedule is kept
+  debt_scenario: null
+  compare_scenarios: []
+  # The County's 2027 reassessment reaches the District's 2027-28 levy, so a millage on today's values says nothing
+  # about the projected years: the page shows the percentage only (never apply a rate across valuation bases).
+  rate_shown: false
+  act1:                                      # the cap on a rate increase for the first projected year
+    year: 2028
+    index_pct: 5.0
+    source_url: https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/act1index/ssact1%20adjindexhistory%202027-28.xlsx
+    evidence: "Pennsylvania Department of Education, Act 1 adjusted index history, 2027-28 column, AUN 113364002 Lancaster SD: 5.0%"
+
+documents:
+  "2021-22 gfb lancaster sd.pdf": {title: 2021-2022 Final General Fund Budget}
+  "2022-23 gfb lancaster sd.pdf": {title: 2022-2023 Final General Fund Budget}
+  "2023-24 gfb lancaster sd.pdf": {title: 2023-2024 Final General Fund Budget}
+  "2024-25 gfb lancaster sd.pdf": {title: 2024-2025 Final General Fund Budget}
+  "25-26 budget.pdf": {title: 2025-2026 Final General Fund Budget}
+  "2026-27 gfb lancaster sd.pdf": {title: 2026-2027 Final General Fund Budget}
+
+base_printed:                                # base-year figures the form prints (the build checks each)
+  property_tax: {doc: "2026-27 gfb lancaster sd.pdf", page: 6, value: 85734805}     # 6111 Current Real Estate Taxes
+  interest:     {doc: "2026-27 gfb lancaster sd.pdf", page: 6, value: 400000}       # 6500 Earnings on Investments
+
+text:
+  lede: >-
+    What the School District's General Fund would need from {first} to {last} to keep paying for what its {base}
+    budget pays for, if prices rise as forecast and the tax rate stays where it is. This is this site's arithmetic on
+    the District's published figures, not a District forecast: the District prints no multi-year projection of its
+    own.
+  base: >-
+    The {base} budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It also budgets
+    {financing} from an intrafund transfer and borrowing, more than the gap, and the projection does not assume either
+    will recur.
+  balance: >-
+    The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
+    out in {runs_out}.
+  balance_lasts: >-
+    The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would last
+    through {last}.
+  balance_none: >-
+    The {reserve} is estimated at {balance} at the end of {base}, so there is nothing to draw on.
+  tax: >-
+    If the real-estate tax alone closed each year's shortfall, the rate would have to rise by the percentage shown:
+    the shortfall divided by that year's projected real-estate tax line. The {base} rate is {rate} mills. Under Act 1
+    of 2006 an increase larger than the index needs a voter referendum or an exception the Department of Education
+    grants; the index for {act1_year} is {act1}. This is arithmetic, not a proposal.
+  per_value: >-
+    No millage or dollar figure is shown for the projected years: the County's 2027 reassessment changes the values
+    the District's {act1_year} rate is set on, and a rate is never applied across two valuation bases.
+  debt: >-
+    The District's debt service is inside its spending and grows with it; this site holds no payment schedule for it.
+  limits:
+    - It does not predict a recession, a new labor contract, a change in state funding, the reassessment's effect or any decision the District has not made.
+    - It assumes the share of tax collected and the mix of income stay as budgeted, and that one-time money does not recur.
+    - It covers the General Fund only.
+    - Where a District document prints a figure for a year, the rest of this site shows the document's figure, never this model's.

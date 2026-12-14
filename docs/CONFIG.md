@@ -15,11 +15,13 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
 - [`governments/<id>/content/calendar.yaml`](#governmentsidcontentcalendaryaml)
 - [`About page`](#about-page)
 - [`content/projects.yaml`](#contentprojectsyaml)
+- [`content/projection.yaml`](#contentprojectionyaml)
 - [`governments/<id>/content/rules/tax_limit.yaml`](#governmentsidcontentrulestax_limityaml)
 - [`governments/<id>/mapping/state_staff.yaml`](#governmentsidmappingstate_staffyaml)
 - [Hand-kept CSV files](#hand-kept-csv-files)
   - [mapping/account_changes.csv](#mappingaccount_changescsv)
   - [actuals.csv](#actualscsv)
+  - [assessed_values.csv](#assessed_valuescsv)
   - [audit_lines.csv](#audit_linescsv)
   - [audited_debt.csv](#audited_debtcsv)
   - [capital_bonds.csv](#capital_bondscsv)
@@ -36,6 +38,8 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [funds.csv](#fundscsv)
   - [income_rules.csv](#income_rulescsv)
   - [income_sources.csv](#income_sourcescsv)
+  - [inflation.csv](#inflationcsv)
+  - [inflation_forecast.csv](#inflation_forecastcsv)
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
@@ -194,6 +198,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.income_sources` | one of: `auto`, `on`, `off` | yes | The Income Sources breakdown (taxes one by one, grants...). auto, on or off. | `auto` |
 | `features.capital` | one of: `auto`, `on`, `off` | no | The capital plan page (a printed capital improvement plan: projects, plan years, printed section totals). auto = shown when the government's build wrote capital.json. A plan is not an operating measure and never enters the operating pages. | `auto` |
 | `features.projects` | one of: `auto`, `on`, `off` | no | Project pages (/&lt;route&gt;/project/&lt;slug&gt;): one per project in content/projects.yaml, from hand-kept CSVs in mapping/ that carry each figure's document (estimates, decisions, budget-book lines, the existing debt schedule, the financing scenarios an advisor presented). auto = shown when the build wrote projects.json. In the header for a government with exactly one project (text.project_nav), and linked from the Overview's debt panel and the named department pages. A scenario's years are never budget years. | `auto` |
+| `features.budget_projection` | one of: `auto`, `on`, `off` | no | The Budget Projection page (/&lt;route&gt;/budget-projection): this site's five-year model of the primary fund from content/projection.yaml and the hand-kept assessed values, price forecast and debt scenario in mapping/ (scripts/build_projections.py). auto = shown when the build wrote projection.json. Listed in the header above the budget calendar under content/projection.yaml `nav`. Its years are never budget years and its figures never appear on any other page. | `auto` |
 | `features.debt_schedule` | one of: `auto`, `on`, `off` | no | The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them. | `auto` |
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
@@ -545,6 +550,71 @@ Schema: `schemas/projects.schema.json`. Edited by: whoever keeps a government's 
 | `projects[].not_published` | list of text | yes | One bullet per thing the government has not published about the project. | `["A construction contract or guaranteed maximum price"]` |
 | `projects[].closing` | text | no | A sentence after the list (what the page will do when the record changes). | `This page will replace the advisors' scenarios with the bonds' actu...` |
 
+## `content/projection.yaml`
+
+The Budget Projection page: which budget lines the model treats as the property tax, interest earnings and debt service, the debt scenario it carries, the documents its figures open, and the page's words. scripts/build_projections.py reads it with the built budget.json and mapping/assessed_values.csv, inflation_forecast.csv, inflation.csv, tax_rates.csv and financing_scenario_years.csv, and writes projection.json. The page is a model, never a budget: its years never become budget years and its figures appear on no other page.
+
+Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a government's Budget Projection page: the budget lines the model reads, the debt scenario it carries, the figures its documents print, and the page's words.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `nav` | text | yes | The header entry's words. | `Budget Projection` |
+| `title` | text | yes | The page heading and the browser tab title. | `Budget Projection` |
+| `model` | group of fields | yes | What the arithmetic reads. Account codes are budget.json's, in the primary fund. |  |
+| `model.horizon` | whole number | yes | Years projected after the newest budget. | `5` |
+| `model.property_tax` | list of text | yes | The current real-estate tax line(s): grown only by assessed-value growth. | `["A1700-6111"]` |
+| `model.interest` | list of text | yes | Interest-earnings line(s): held at the newest budget's amount. | `["A1114-6711"]` |
+| `model.debt_service` | list of text | yes | The debt-service spending lines the scenario replaces. Empty: debt stays inside spending. | `["A1114-7951"]` |
+| `model.debt_scenario` | whole number or empty | yes | The option in mapping/financing_scenario_years.csv the projection carries; null for none. | `3` |
+| `model.compare_scenarios` | list of whole number | no | Other published options shown beside it, never added in. | `[1, 2, 4]` |
+| `model.rate_shown` | true/false | yes | true when the newest rate is on the same valuation base as the projected years, so mills and dollars per $100,000 are shown; false shows the percentage only. | `true` |
+| `model.act1` | group of fields | no | A school district's Act 1 index for the first projected year, with its source: the cap on how much the rate may rise without a referendum or an exception. |  |
+| `model.act1.year` | whole number | yes | The first projected year the index applies to (the District's 2028, for 2027-28). |  |
+| `model.act1.index_pct` | number | yes | The district's Act 1 adjusted index for that year, in percent, as the Department of Education publishes it. |  |
+| `model.act1.source_url` | text | yes | The Department of Education file the index is read from. |  |
+| `model.act1.evidence` | text | yes | In words, the cell the figure came from (file, column, AUN and district), so the next reader can check it. |  |
+| `documents` | map of name → group of fields | yes | Every file a figure on the page opens, keyed by its file name or its path inside sources/. |  |
+| `documents.<name>.title` | text | yes | The document's name as the page shows it. |  |
+| `documents.<name>.url` | text | no | Where the government publishes it, when the site links the government's own copy. |  |
+| `documents.<name>.note` | text | no | A caveat shown after the title, for example that the copy came from a newspaper because the government has not posted it. |  |
+| `base_printed` | group of fields | no | Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar. A figure that is only a sum of printed lines is left out, and keeps the calculated link. |  |
+| `base_printed.property_tax` | group of fields | no | The property-tax line as printed, in dollars (the County's 2027 book p. 39; the District's form p. 6). |  |
+| `base_printed.property_tax.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.property_tax.page` | whole number | yes | The PDF page the figure is printed on. |  |
+| `base_printed.property_tax.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.interest` | group of fields | no | Interest earnings as printed, in dollars, where the budget prints them as one line. |  |
+| `base_printed.interest.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.interest.page` | whole number | yes | The PDF page the figure is printed on. |  |
+| `base_printed.interest.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.debt` | group of fields | no | The budget's debt-service total as printed, in dollars, where a document prints it as one line (the County's Resolution 78 p. 1). |  |
+| `base_printed.debt.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.debt.page` | whole number | yes | The PDF page the figure is printed on. |  |
+| `base_printed.debt.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.financing` | group of fields | no | The revenue from other funds that covers part of the gap, as printed, in dollars (the County's Indirect/Intra-County Revenue, presentation p. 8). |  |
+| `base_printed.financing.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.financing.page` | whole number | yes | The PDF page the figure is printed on. |  |
+| `base_printed.financing.value` | number | yes | The figure as printed, in dollars. |  |
+| `history_lines` | list | no | Lines a past year's shown book leaves out although it prints them in a total, taken from another book that prints the line for the same year. The model's history adds each one; the build stops unless the line is absent from that year's budget and present, at this value, in the named book's processed rows on that page. The page prints each note under the chart. |  |
+| `history_lines[].year` | whole number | yes | The budget year the line belongs to (a past year, never the newest). |  |
+| `history_lines[].slot` | one of: `property_tax`, `interest`, `other` | yes | Which part of recurring income the line counts in; property_tax and interest must be one of the model's lines for that slot. |  |
+| `history_lines[].account` | text | yes | The account code as budget.json spells it (e.g. A1700-6111). |  |
+| `history_lines[].doc` | text | yes | The book that prints the line: a file name or path inside sources/; it must also be listed under documents. |  |
+| `history_lines[].page` | whole number | yes | The PDF page the line is printed on. |  |
+| `history_lines[].value` | number | yes | The line as printed, in dollars. |  |
+| `history_lines[].note` | text | yes | The sentence under the chart; {year} and {value} (linked to the page) are filled in. |  |
+| `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
+| `text.lede` | text | yes | The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is "proposed " or empty. |  |
+| `text.base` | text | yes | The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve. |  |
+| `text.balance` | text | yes | The reserve at year end and the year that drawing every shortfall would exhaust it. |  |
+| `text.balance_lasts` | text | yes | The same sentence where the reserve lasts through the last projected year. |  |
+| `text.balance_none` | text | yes | The sentence shown instead where the reserve starts at or below zero: there is nothing to draw on. |  |
+| `text.tax` | text | yes | The rate rise that would close each year's shortfall from the property tax alone, and that it is arithmetic, not a proposal. |  |
+| `text.per_value` | text | yes | What the dollars-per-$100,000 column is: the added tax on a property assessed at $100,000, on the newest year's values. |  |
+| `text.debt` | text | yes | The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold. |  |
+| `text.reassessment` | text | no | Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment. |  |
+| `text.stage_note` | text | no | Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is. |  |
+| `text.limits` | list of text | yes | What the page does not predict or cover, one short sentence each. |  |
+
 ## `governments/<id>/content/rules/tax_limit.yaml`
 
 A legal limit on how fast tax revenue may grow, tested against each budget (today the City's Home Rule Charter § 8.08 6% test, in config/tax_limit.json). Which lines count as tax revenue is listed in a separate CSV (today data/tax_limit_lines.csv). Keys starting with an underscore are comments.
@@ -631,6 +701,21 @@ Schema: `schemas/csv/actuals.schema.json`. Today's file(s): `governments/lancast
 | `source_doc` | text | yes | The audited report's file name, as in sources/. | `ACFR-2024.pdf` |
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the statement. | `43` |
 | `evidence` | text | yes | The statement's heading and the line's own words. | `Budgetary Comparison Statement - General Fund: Total revenues, Actu...` |
+
+### assessed_values.csv
+
+The taxable assessed value the Budget Projection grows the property tax by: one row per budget year, the figure the government's own tax-rate document prints (the County's budget resolution, page 1, "TAXABLE ASSESSED VALUE"; a school district's Real Estate Tax Rate report, line d "Assessed Value"). Hand-kept. scripts/build_projections.py averages the yearly growth and never measures it across a reassessment: a year on a new valuation base is marked reassessment=yes and starts a new run. Not a budget figure.
+
+Schema: `schemas/csv/assessed_values.schema.json`. Today's file(s): `governments/lancaster-county/mapping/assessed_values.csv`, `governments/lancaster-sd/mapping/assessed_values.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | column yes, value may be empty | The budget year the value is printed for. | `2026` |
+| `assessed_value` | money | column yes, value may be empty | The taxable assessed value in whole dollars, as printed, without commas. | `45286188100` |
+| `reassessment` | yes-no: `yes`, `no` | yes | yes when this year is on a new valuation base (a countywide reassessment); its change from the year before is never counted. | `no` |
+| `source_doc` | text | yes | The document that prints the value: a file name, or a path inside the government's sources/ folder. | `County-Resolution-79-of-2025.pdf` |
+| `source_page` | number | column yes, value may be empty | The PDF page (not the printed page number). | `1` |
+| `evidence` | text | yes | The printed line, quoted, so the row can be found again. | `"TAXABLE ASSESSED VALUE = $45,286,188,100"` |
 
 ### audit_lines.csv
 
@@ -927,6 +1012,34 @@ Schema: `schemas/csv/income_sources.schema.json`. Today's file(s): `governments/
 | `fund` | text | column yes, value may be empty | Only for this fund; empty = every fund. |  |
 | `source` | text | yes | The income source name shown on the site. | `Real estate tax` |
 | `evidence` | text | yes | Where the book prints the line, quoting its exact name. | `Line "City Real Estate Taxes" in Tax Revenue.` |
+
+### inflation.csv
+
+The price index the projection model deflates a government's own budget history by, one row per published month and nothing derived: the annual average, the annual change and the newest 12-month change are all computed from these rows by scripts/build_projections.py, so no hand-entered percentage can disagree with the index it came from. From the U.S. Bureau of Labor Statistics, series CUUR0000SA0 — the Consumer Price Index for All Urban Consumers, U.S. city average, all items, not seasonally adjusted. A month the Bureau did not publish has no row; a year with fewer than twelve rows is a partial year and the model says so on the page rather than filling the gap. Not a budget figure and never shown as one.
+
+Schema: `schemas/csv/inflation.schema.json`. Today's file(s): `governments/lancaster-county/mapping/inflation.csv`, `governments/lancaster-sd/mapping/inflation.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `month` | text | column yes, value may be empty | The month the index is for, YYYY-MM, as the Bureau publishes it. | `2026-11` |
+| `cpi_u` | number | column yes, value may be empty | The index value for that month, as published, three decimals. 1982-84 = 100. Never a percentage. | `336.040` |
+| `source_url` | text | column yes, value may be empty | The address the value was read from: the Bureau's series page for CUUR0000SA0. Every row carries one; the index is never a figure the repository holds a document for. | `https://data.bls.gov/timeseries/CUUR0000SA0` |
+| `evidence` | text | yes | Which series and which month's cell the value is, in the publisher's own words, so the row can be found again. | `Series CUUR0000SA0 (CPI-U, U.S. city average, all items, not season...` |
+
+### inflation_forecast.csv
+
+The price change the Budget Projection grows costs by, one row per projected year, each a figure a named forecaster published (the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters: its Q4/Q4 headline CPI projection where it prints one for the year, otherwise its ten-year annual-average projection, said in `basis`). Hand-kept; refreshed when a newer survey is out. A projected year with no row stops scripts/build_projections.py. Not a budget figure.
+
+Schema: `schemas/csv/inflation_forecast.schema.json`. Today's file(s): `governments/lancaster-county/mapping/inflation_forecast.csv`, `governments/lancaster-sd/mapping/inflation_forecast.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | column yes, value may be empty | The projected year. | `2028` |
+| `cpi_change_pct` | number | column yes, value may be empty | The headline CPI change in percent, as published (2.3 means 2.3%). | `2.3` |
+| `basis` | choice: `q4_over_q4`, `ten_year_average` | yes | q4_over_q4: the survey's projection for that year; ten_year_average: its annual-average projection over ten years, used for a year it prints no single figure for. | `q4_over_q4` |
+| `released` | date | column yes, value may be empty | The date the forecast was published, YYYY-MM-DD. | `2026-11-16` |
+| `source_url` | text | column yes, value may be empty | The address of the published forecast. | `https://www.philadelphiafed.org/surveys-and-data/real-time-data-res...` |
+| `evidence` | text | yes | The table and row the figure is in, quoted. | `Headline CPI, Q4/Q4 Annual Averages: "2028 \| 2.3 \| 2.3"` |
 
 ### known_issues.csv
 
