@@ -1794,6 +1794,7 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .pjn-t tr.pjn-sum > * { font-weight: 600; border-top: 1px solid var(--rule, currentColor); }
 .pjn-work td:nth-child(2) { color: var(--muted); font-size: .85rem; min-width: 11rem; }
 .pjn-code { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.pjn-callout { margin: .75rem 0; padding-left: .75rem; border-left: 3px solid var(--rule); max-width: 46rem; }
 .pjn-fold-note { color: var(--muted); font-weight: 400; }
 .pjn-lines { margin-left: 0; }
 .pjn-lines .pjn-lines { margin-left: 1rem; }

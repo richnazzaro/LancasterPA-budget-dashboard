@@ -7284,13 +7284,16 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <div class="chart-box"><canvas id="pjn-c" role="img" aria-label="${esc(chartLabel)}"></canvas></div><p class="trend-axis" id="pjn-axis"></p>
         <figcaption class="draw-note">Budget years are each year's budget, ${esc(fn(primFund()))} only, without transfers or borrowing. The table below starts at the ${esc(yl(P.base_year))} budget; each earlier year's budget is on that year's Overview.${histNotes}</figcaption></figure>
       <div class="table-scroll"><table class="table prj-t pjn-t" aria-label="The next five years">
-        <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Spending')}</th><th scope="col" class="num">${modelHead('Property tax')}</th><th scope="col" class="num">${modelHead('Other income')}</th><th scope="col" class="num">Interest</th>${hasChg ? `<th scope="col" class="num">${modelHead('From other funds')}</th>` : ''}<th scope="col" class="num">${modelHead('Shortfall')}</th>${showBal ? `<th scope="col" class="num">${modelHead(`${CFG.reserve_name || 'Balance'} after the draw`)}</th>` : ''}</tr></thead>
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Spending')}</th><th scope="col" class="num">${modelHead('Property tax')}</th><th scope="col" class="num">${modelHead('Other income')}</th><th scope="col" class="num">${P.interest_balance ? modelHead('Interest') : 'Interest'}</th>${hasChg ? `<th scope="col" class="num">${modelHead('From other funds')}</th>` : ''}<th scope="col" class="num">${modelHead('Shortfall')}</th>${showBal ? `<th scope="col" class="num">${modelHead(`${CFG.reserve_name || 'Balance'} after the draw`)}</th>` : ''}</tr></thead>
         <tbody><tr class="pjn-base"><th scope="row">${esc(yl(P.base_year))}${P.stage ? ' proposed' : ' budget'}</th><td class="num">${prjSrc(P, money(B.spending), B.printed.expenditures)}${B.debt ? `<span class="cap-paid-note">debt ${bs('debt', money(B.debt))}</span>` : ''}</td><td class="num">${bs('property_tax', money(B.property_tax))}</td><td class="num">${calcLink(money(B.other))}</td><td class="num">${bs('interest', money(B.interest))}</td>${hasChg ? `<td class="num">${bs('charges', money(B.charges))}</td>` : ''}<td class="num">${calcLink(money(B.gap))}</td>${showBal ? `<td class="num">${prjSrc(P, money(start.v), start)}</td>` : ''}</tr>
         ${rows.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${money(r.spending)}${r.debt ? `<span class="cap-paid-note">debt ${money(r.debt)}</span>` : ''}</td><td class="num">${money(r.prop)}</td><td class="num">${money(r.other)}</td><td class="num">${money(r.interest)}</td>${hasChg ? `<td class="num">${money(r.charge)}</td>` : ''}<td class="num">${money(r.shortfall)}</td>${showBal ? `<td class="num${r.balance < 0 ? ' neg' : ''}">${money(r.balance)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 
     // Show the work: each model line year by year with the rule that moves it, then the base budget's own lines behind
     // each starting figure, every one linked to its page (projection.json `parts`: positions in budget.json's series).
-    const work = projectionWork(P, { bs, pctS });
+    const work = projectionWork(P, { bs, pctS, pct });
+    // Interest earned on pooled cash falls as the fund's balance is spent: say so where the numbers are.
+    const IB = P.interest_balance, lastR = rows[rows.length - 1];
+    const interestNote = IB ? `<p class="pjn-callout"><strong>Interest falls as the balance is spent.</strong> Interest earnings go from ${bs('interest', money(B.interest))} in ${esc(yl(P.base_year))} to ${money(lastR.interest)} in ${esc(yl(lastR.y))} in this model, because part of the cash they are earned on is the ${esc(fn(primFund()))} balance the shortfalls draw down. The rate is this site's estimate worked back from the ${esc(yl(P.base_year))} budget, not a published one; How the projection is made explains it.</p>` : '';
 
     // Where the money would come from: the rate rise that closes each year's shortfall from the property tax alone.
     const rateCols = P.rate_shown;
@@ -7318,6 +7321,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <li>Property tax stays at today's rate and grows only as fast as taxable assessed value grew, ${calcLink(pct(av.growth, 3))} a year on average (${av.steps.map(([a, c]) => `${yl(a)} to ${yl(c)}`).join(', ')})${av.years.some((v) => v.reassessment) ? '; the reassessment year is not counted' : ''}.</li>
         <li>Other income (everything except the property tax${cg ? ', interest and charges paid by other funds' : ' and interest'}) grew ${calcLink(pctS(og.nominal))} a year on average over the ${og.n} yearly changes from ${esc(yl(og.first - 1))} to ${esc(yl(og.last))}, and the projection keeps that rate whatever prices do. How firm is this? shows the result if it instead kept its past gap to prices. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${bs('interest', money(B.interest))}.</li>
         ${cg ? `<li>Charges the ${esc(fn(primFund()))} receives from the government's other funds are counted as its income, as the rest of this site counts them. They grew ${calcLink(pctS(cg.nominal))} a year on average over the ${cg.n} yearly changes from ${esc(yl(cg.first - 1))} to ${esc(yl(cg.last))}, and the projection keeps that rate.</li>` : ''}
+        ${IB ? `<li>Interest is earned on cash pooled from most of the government's funds and booked to the ${esc(fn(primFund()))} (${prjSrc(P, 'audited report', IB.note)}). On ${esc(longDate(IB.as_of))}, the ${esc(fn(primFund()))} held ${prjSrc(P, money(IB.fund_cash.v), IB.fund_cash)} of the ${prjSrc(P, money(IB.pooled_cash.v), IB.pooled_cash)} in pooled operating cash, ${calcLink(pct(IB.share))}. Worked back from the ${esc(yl(P.base_year))} budget, ${bs('interest', money(B.interest))} of interest on a beginning balance of ${prjSrc(P, money(IB.begin.v), IB.begin)} with that share is ${calcLink(pct(IB.rate))} a year on all the pooled cash. The projection keeps that rate and the other funds' cash, and moves the ${esc(fn(primFund()))}'s part with its balance at the start of each year; that part stops at zero once the balance is gone. How firm is this? shows interest held at the budget's amount, and interest following the ${esc(fn(primFund()))} balance alone.</li>` : ''}
         <li>Transfers, borrowing and draws on the ${esc(CFG.reserve_name || 'fund balance')} are not counted as income in any projected year.</li></ul>
       <details class="values"><summary>The figures behind these</summary>
         <div class="table-scroll"><table class="table prj-t" aria-label="Taxable assessed value"><caption class="prj-cap">Taxable assessed value, as printed</caption>
@@ -7345,7 +7349,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(P.title)}</h1>
         <p class="lede-sm">${fill(X.lede)}</p>${P.stage && X.stage_note ? `<p class="lede-sm prj-status">${fill(X.stage_note)}</p>` : ''}</header>
       ${panel('start', 'Where it starts', startP)}
-      ${panel('next', 'The next five years', table + work)}
+      ${panel('next', 'The next five years', table + interestNote + work)}
       ${panel('tax', 'If the tax closed the gap', tax)}
       ${panel('debt', P.debt ? 'The prison debt in the projection' : 'Debt in the projection', debt)}
       ${panel('method', 'How the projection is made', method)}
@@ -7354,7 +7358,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     return { html, after: () => { drawProjection(P); tableScrollHints(); } };
   }
   /* The Budget Projection's "show the work" fold: the arithmetic line by line, then the budget lines it starts from. */
-  function projectionWork(P, { bs, pctS }) {
+  function projectionWork(P, { bs, pctS, pct }) {
     const B = P.base, R = P.projection, ys = P.years, k = P.parts && P.parts.key;
     if (!k || !series(k)) return '';
     const all = rows(k);
@@ -7372,7 +7376,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         : line('Spending', 'Rises by forecast inflation each year; debt service is inside it', prjSrc(P, money(B.spending), B.printed.expenditures), R.map((r) => r.spending), 'pjn-sum'),
       line('Property tax', `${calcLink(pctS(av.growth, 3))} a year, as assessed value grew`, bs('property_tax', money(B.property_tax)), R.map((r) => r.prop)),
       line('Other income', `${calcLink(pctS(og.nominal))} a year, its own history`, calcLink(money(B.other)), R.map((r) => r.other)),
-      line('Interest', 'Held', bs('interest', money(B.interest)), R.map((r) => r.interest)),
+      line('Interest', P.interest_balance ? `${calcLink(pct(P.interest_balance.rate))} on pooled cash; the ${esc(fn(primFund()))}'s ${calcLink(pct(P.interest_balance.share))} moves with its balance` : 'Held', bs('interest', money(B.interest)), R.map((r) => r.interest)),
       cg ? line('From other funds', `${calcLink(pctS(cg.nominal))} a year, its own history`, bs('charges', money(B.charges)), R.map((r) => r.charge)) : '',
       line('Recurring income', 'The lines above', calcLink(money(B.recurring)), inc, 'pjn-sum'),
       line('Shortfall', 'Spending less recurring income', calcLink(money(B.gap)), R.map((r) => r.shortfall), 'pjn-sum'),

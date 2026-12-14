@@ -16,7 +16,11 @@ The model ("current services, current law"), for each year after the newest budg
                               site holds (its history alone: fees, grants and state payments are set in dollars, not
                               repriced with inflation); its growth after inflation (mapping/inflation.csv) plus the
                               forecast price change is a comparison row
-  interest earnings         = held at the newest budget's line
+  interest earnings         = held at the newest budget's line; or, with `model.interest_balance`, earned on pooled
+                              cash: the fund's share of that cash (an audited balance sheet's operating cash, fund ÷ all)
+                              moves with the fund's balance at the start of each year, the rest is held, at the rate the
+                              newest budget implies (its interest ÷ (its beginning balance ÷ the share)); the fund's part
+                              stops at zero once the balance is gone
   charges from other funds  = budget.json `not_income` kind `charge` (the site counts them as the paid fund's income):
                               the newest budget's, grown by their own mean yearly change over every budget year
   transfers, borrowing and draws (the other `not_income` kinds) = none forward
@@ -336,9 +340,30 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     prop_doc = B.get("proposed") or {}
     stage = "proposed " if prop_doc.get("proposal") is True and int(prop_doc.get("year", -1)) == base_y else ""
 
-    def run(shift=0.0, other_rule="nominal", interest_trend=False, charges=True):
+    # Interest on pooled cash (model.interest_balance): back-solve the rate from the newest budget, then let the fund's
+    # share move with its balance at the start of each projected year.
+    ib = m.get("interest_balance")
+    ib_out = None
+    if ib:
+        fc, pc = float(ib["fund_cash"]["value"]), float(ib["pooled_cash"]["value"])
+        if not 0 < fc <= pc:
+            raise ProjectionError(f"{where}: interest_balance needs 0 < fund_cash <= pooled_cash")
+        b0 = (line.get("beginning") or {}).get("v")
+        if not b0 or b0 <= 0:
+            raise ProjectionError(f"{gov.id}: interest_balance needs a positive {base_y} beginning balance in the reserve chain")
+        share = fc / pc
+        ib_out = {"share": share, "begin": {"v": b0, **ref(rdoc, line["beginning"]["p"])},
+                  "fund_cash": {"v": fc, **ref(ib["fund_cash"]["doc"], ib["fund_cash"]["page"])},
+                  "pooled_cash": {"v": pc, **ref(ib["pooled_cash"]["doc"], ib["pooled_cash"]["page"])},
+                  "note": ref(ib["note"]["doc"], ib["note"]["page"]),
+                  "as_of": ib["as_of"], "rate": b["interest"] * share / b0}
+
+    def run(shift=0.0, other_rule="nominal", interest_rule=None, charges=True, share=None, debt_years=None):
+        interest_rule = interest_rule or ("balance" if ib else "held")
+        s = ib_out["share"] if share is None and ib else share
         nd, prop, oth = b["spend"] - b["debt"], b["prop"], b["other"]
         intr, chg = b["interest"], b["charge"] if charges else 0.0
+        bal = line["ending"]["v"]
         out = []
         for k, y in enumerate(years):
             pi = infl[k]["pct"] + shift
@@ -346,11 +371,14 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
             prop *= 1 + g_av
             step = (1 + r_real) * (1 + pi) if other_rule == "real" else (1 + r_nom)
             oth *= step
-            if interest_trend:
+            if interest_rule == "trend":
                 intr *= step
+            elif interest_rule == "balance":
+                intr = b["interest"] * ((1 - s) + s * max(0.0, bal) / ib_out["begin"]["v"])
             chg *= 1 + r_chg
-            d = debt["use"]["years"][k]["v"] if debt else 0.0
+            d = (debt_years or debt["use"]["years"])[k]["v"] if debt else 0.0
             short = nd + d - prop - oth - intr - chg
+            bal -= short
             out.append({"y": y, "inflation": pi, "spending": nd + d, "debt": d, "prop": prop, "other": oth,
                         "interest": intr, "charge": chg, "shortfall": short, "rise": short / prop})
         return out
@@ -375,16 +403,14 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                    *([sens(f"Other income keeps its past gap to prices ({'+' if r_real >= 0 else '−'}{abs(r_real) * 100:.2f}% a year "
                                 "after inflation) while prices rise as forecast",
                                 run(other_rule="real"))] if used else []),
-                   sens("Interest earnings grow with other income", run(interest_trend=True)),
+                   *([sens("Interest held at the budget's amount", run(interest_rule="held")),
+                      sens(f"Interest follows the {fund} balance alone (no other funds' cash)", run(share=1.0))]
+                     if ib else [sens("Interest earnings grow with other income", run(interest_rule="trend"))]),
                    *([sens("Charges paid by other funds stop after the budget year", run(charges=False))]
                      if b["charge"] else [])]
     if debt:
         for s in debt["compare"]:
-            alt = run()
-            for k, p in enumerate(alt):
-                d = s["years"][k]["v"]
-                p["shortfall"] += d - p["debt"]
-                p["rise"] = p["shortfall"] / p["prop"]
+            alt = run(debt_years=s["years"])
             sensitivity.append(sens(f"Debt follows option {s['n']} instead", alt))
 
     rnd = lambda x: round(x)  # noqa: E731  whole dollars on the page
@@ -413,6 +439,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                          "real": r_real, "n_real": len(used)},
         "charge_growth": ({"years": charge_rows, "nominal": r_chg, "n": len(charge_rows),
                            "first": charge_rows[0]["y"], "last": charge_rows[-1]["y"]} if b["charge"] else None),
+        "interest_balance": ib_out,
         "rate": rate, "rate_shown": bool(m.get("rate_shown")), "act1": m.get("act1"),
         "stage": stage, "reassess": reassess,
         "debt": debt,
