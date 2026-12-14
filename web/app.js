@@ -686,7 +686,7 @@
       const gf = D.funds.indexOf(DEFAULT_FUND), nk = key(D.newest_year, defaultMeasure(D.newest_year));
       const dr = fi === gf && D.reserve && S.k !== 'revenue' ? reserveDraw(nk, gf) : null; // the draw is not income
       if (dr && !ys.some((y) => reserveDraw(key(y, 'projection'), gf))) {
-        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from the ${esc(reserveFund())}, which is not income; the projections plan no draw.`;
+        extra += ` The ${esc(seriesLabel(nk))} budget is balanced with ${src(millions(dr.v), nk, dr.d, dr.p)} drawn from the ${esc(reserveFund())}. That draw is not income. The projections plan no draw.`;
       }
     }
     const groups = [];
@@ -1124,7 +1124,7 @@
     const trV = sum(tr), gap = Math.round(rev.v - gfT.v);
     if (Math.abs(gap) <= 5) return '';
     const fp = firstPage(tr), ties = tr.length && Math.abs(rev.v - gfT.v - trV) <= 5;
-    const why = ties ? ` The difference is the ${src(mny(trV), k, fp.d, fp.p)} transferred in from the utility funds: the projection counts it as revenue, and this site does not count transfers as income.`
+    const why = ties ? ` The difference is the ${src(mny(trV), k, fp.d, fp.p)} transferred in from the utility funds. The projection counts it as revenue. This site does not count transfers as income.`
       : ` The difference, ${money(Math.abs(gap))}, is not explained by the budget's lines.`;
     return `<p class="hint tie-note">The ${esc(DEFAULT_FUND)} pages show ${fig(gfT)} of income for ${esc(resLabel(e))}, not the ${srcDoc(money(rev.v), e.doc, rev.p)} on the Revenues line above.${why} <a href="${esc(homeHash({ f: DEFAULT_FUND, k: 'revenue', y: e.year, m: e.measure }))}">See ${esc(DEFAULT_FUND)} income</a></p>`;
   }
@@ -1473,7 +1473,7 @@
     }
     if (!out.length) return '';
     const ki = e.lines.some((l) => l.known_issue != null);
-    return `<p class="draw-note">${out.join(' ')} Budget balances are the County's estimates on its budget basis; audited balances are counted on its accounting basis, so the two are not expected to match.${ki ? ` ${knownLink()}` : ''}</p>`;
+    return `<p class="draw-note">${out.join(' ')} Budget balances are the County's estimates on its budget basis. Audited balances are counted on its accounting basis. So the two are not expected to match.${ki ? ` ${knownLink()}` : ''}</p>`;
   }
   function countyBalanceView() {
     const name = D.reserve.name, ys = cbYears(), y = ys.includes(S.y) ? S.y : ys[ys.length - 1];
@@ -1508,14 +1508,14 @@
       const d = Math.round(st.v - pe.v);
       if (!d || Math.abs(d) <= 5) return '';
       const what = (e) => `${yl(e.year)} ${e.proposed ? 'proposed budget' : 'budget'}`;
-      return `<tr class="res-note-row"><td colspan="5"><div class="res-note-text"><span class="res-flag">Two estimates for ${usDate(st.as_of)}.</span> ${esc(cbRes(pb))}, the ${what(pb)}, ends that year at ${srcDoc(money(pe.v), pb.doc, pe.p)}; ${esc(cbRes(xb))}, the ${what(xb)}, opens the next year at ${srcDoc(money(st.v), xb.doc, st.p)}, ${money(Math.abs(d))} ${d > 0 ? 'more' : 'less'}. Both are ${esc(V('self_possessive'))} own estimates on its budget basis, and neither resolution explains the difference: the site shows each as printed and never adds them.</div></td></tr>`;
+      return `<tr class="res-note-row"><td colspan="5"><div class="res-note-text"><span class="res-flag">Two estimates for ${usDate(st.as_of)}.</span> ${esc(cbRes(pb))}, the ${what(pb)}, ends that year at ${srcDoc(money(pe.v), pb.doc, pe.p)}. ${esc(cbRes(xb))}, the ${what(xb)}, opens the next year at ${srcDoc(money(st.v), xb.doc, st.p)}, ${money(Math.abs(d))} ${d > 0 ? 'more' : 'less'}. Both are ${esc(V('self_possessive'))} own estimates on its budget basis. Neither resolution explains the difference. The site shows each as printed and never adds them.</div></td></tr>`;
     };
     const yrRows = ys.map((x) => { const xb = cbFind(x, 'budget'), xa = cbFind(x, 'actual'); return `<tr${x === y ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x }))}">${x}</a></th><td class="num">${cell(xb, 'beginning')}</td><td class="num">${cell(xb, 'surplus')}</td><td class="num">${cell(xb, 'ending')}</td><td class="num">${cell(xa, 'ending')}</td></tr>${x === y ? stepNote(x) : ''}`; }).join('');
     const label = (x, m) => { const l = cbLine(cbFind(x, m), 'ending'); return l ? `${x} ${LABEL[m]} ${money(l.v)}` : null; };
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${yl(y)}</h1>${big}
         ${deck ? `<p class="deck">${deck}</p>` : ''}</header>
       ${filtersHTML()}
-      <p class="hint" style="margin-top:0">The ${pfName()}'s accumulated balance, carried from year to year. <strong>Budget</strong> figures are the County's plan, from the budget resolution for each year's budget (the proposed resolution until the adopted one is published). <strong>Actual</strong> figures are audited year-end balances from the County's annual financial reports. They are counted differently and are shown side by side, never combined. ${knownLink()}</p>
+      <p class="hint" style="margin-top:0">The ${pfName()}'s accumulated balance, carried from year to year. <strong>Budget</strong> figures are the County's plan. They come from the budget resolution for each year's budget (the proposed resolution until the adopted one is published). <strong>Actual</strong> figures are audited year-end balances from the County's annual financial reports. The two are counted differently. They are shown side by side, never combined. ${knownLink()}</p>
       <section class="panel" aria-labelledby="rb-t"><h2 class="panel-title" id="rb-t">Balance at Year-End, ${yl(ys[0])}–${yl(ys[ys.length - 1])}</h2>
         <ul class="trend-legend" aria-hidden="true"><li><i class="sw hatched" style="--c:${PALETTE[0]}"></i>Budget: planned</li><li><i class="sw"></i>Actual: audited</li></ul>
         <div class="chart-box"><canvas id="res-chart" role="img" aria-label="${pfName()} balance at year-end: ${esc(ys.flatMap((x) => [label(x, 'budget'), label(x, 'actual')]).filter(Boolean).join(', '))}. The table below has the values."></canvas></div></section>
@@ -1565,7 +1565,7 @@
     const beg = ln(e, 'beginning'), end = ln(e, 'ending'), sur = ln(e, 'surplus');
     document.title = pageTitle(`${name} ${yl(y)}`);
     const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
-    const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `: it plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
+    const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `. It plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
     // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
     // and what actually pays for the year's spending (a form's revenues plus its other financing sources).
@@ -1574,7 +1574,7 @@
       const bits = f ? [f.borrowing > 0.5 ? `${mny(f.borrowing)} borrowed` : '', f.transfer > 0.5 ? `${mny(f.transfer)} moved in from ${esc(V('self_possessive'))} own funds` : ''].filter(Boolean) : [];
       const pays = bits.length ? ` The year's spending is paid for by its own income and by ${andList(bits)}, which this site does not count as income.` : '';
       const moves = sur && sur.v > 0 ? `This budget's ${mny(sur.v)} surplus reduces the deficit but does not clear it.` : sur && sur.v < 0 ? `This budget adds ${mny(-sur.v)} to the deficit.` : 'This budget neither reduces the deficit nor adds to it.';
-      return `<p class="draw-note">A balance below zero is a deficit carried into the year, not money in the bank: the district's unreserved fund balance is under zero, so earlier years spent more than they took in. ${moves}${pays}</p>`;
+      return `<p class="draw-note">A balance below zero is a deficit carried into the year, not money in the bank. The district's unreserved fund balance is under zero. So earlier years spent more than they took in. ${moves}${pays}</p>`;
     })() : '';
     // What the balances are made of, as the form prints them: the start, then the end and its total with the budgetary reserve.
     const partRows = (t) => e.parts.filter((p) => p.t === t);
@@ -1585,7 +1585,7 @@
         ${partTable(begParts[0] ? `At the start (${longDate(begParts[0].as_of)})` : '', begParts)}${partTable(endParts[0] ? `At the end (${longDate(endParts[0].as_of)})` : '', endParts)}</section>` : '';
     // Two estimates of the same date, side by side.
     const pairs = R.same_date.map((x) => `<tr><th scope="row">${longDate(x.as_of)}</th><td class="num">${balAmt(x.ending.v, x.ending.doc, x.ending.p)}<span class="tx-sub">${esc(formWord(x.ending.year))}: balance at the end</span></td><td class="num">${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}<span class="tx-sub">${esc(formWord(x.beginning.year))}: balance at the start</span></td><td class="num">${x.difference < 0 ? `<span class="neg nb">${money(x.difference)}</span>` : `<span class="nb">${x.difference > 0 ? '+' : ''}${money(x.difference)}</span>`} <span class="calc-tag">calculated</span></td></tr>`).join('');
-    const pairNotes = R.same_date.map((x) => `<p class="draw-note">The ${esc(formWord(x.ending.year))} estimated the balance at ${longDate(x.as_of)} at ${balAmt(x.ending.v, x.ending.doc, x.ending.p)}. The ${esc(formWord(x.beginning.year))}, made a year later, estimates the same date at ${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}, ${mny(Math.abs(x.difference))} ${x.difference < 0 ? 'lower' : 'higher'}. These are two estimates of one date, made at different times: this site shows both and does not join them or correct one with the other.</p>`).join('');
+    const pairNotes = R.same_date.map((x) => `<p class="draw-note">The ${esc(formWord(x.ending.year))} estimated the balance at ${longDate(x.as_of)} at ${balAmt(x.ending.v, x.ending.doc, x.ending.p)}. The ${esc(formWord(x.beginning.year))}, made a year later, estimates the same date at ${balAmt(x.beginning.v, x.beginning.doc, x.beginning.p)}, ${mny(Math.abs(x.difference))} ${x.difference < 0 ? 'lower' : 'higher'}. These are two estimates of one date, made at different times. This site shows both. It does not join them or correct one with the other.</p>`).join('');
     const same = R.same_date.length ? `<section class="panel" aria-labelledby="rs-t"><h2 class="total-label" id="rs-t">Two Estimates for the Same Date</h2>
         <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Date</th><th scope="col" class="num">${SENT('form_earlier')}</th><th scope="col" class="num">${SENT('form_later')}</th><th scope="col" class="num">Difference</th></tr></thead><tbody>${pairs}</tbody></table></div>${pairNotes}</section>` : '';
     const yrRows = ents.map((x) => { const b = ln(x, 'beginning'), n = ln(x, 'ending'); return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year }))}">${esc(yl(x.year))}</a></th><td class="num">${b ? balAmt(b.v, x.doc, b.p) : '—'}<span class="tx-sub">${b ? longDate(b.as_of) : ''}</span></td><td class="num">${n ? balAmt(n.v, x.doc, n.p) : '—'}<span class="tx-sub">${n ? longDate(n.as_of) : ''}</span></td></tr>`; }).join('');
@@ -1600,7 +1600,7 @@
       if (!r98) return '';
       const side = r93 ? ` ${src(money(r93.v), key(y, 'budget'), r93.d, r93.p)} more comes from ${esc(V('self_possessive'))} enterprise funds (9350).` : '';
       const said = SENT('intrafund_note');
-      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In — its code for money moved between programs inside one fund — but the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only), so on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years — $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year.</p>${said}`;
+      return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In. That is its code for money moved between programs inside one fund. But the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only). So on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years: $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year.</p>${said}`;
     })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
         ${deck}</header>
@@ -1658,7 +1658,7 @@
     }).filter(Boolean);
     return `<section class="panel" aria-labelledby="audit-t"><h2 class="panel-title" id="audit-t">What the Audits Show</h2>
       <div class="table-scroll"><table class="table tight" aria-label="Final budget and actual, by year"><thead><tr><th scope="col">Year</th><th scope="col">Line</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">Actual</th></tr></thead><tbody>${body}</tbody></table></div>
-      <p class="panel-note after">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The auditor's opinion covers this statement, so its actual column is audited; the budget forms' figures are estimates. The report counts transfers to other funds and borrowed money as other financing, not as expenditures, so its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''}</p>
+      <p class="panel-note after">The audited report's own Budgetary Comparison Statement: the final budget beside the actual, in the report's lines. The auditor's opinion covers this statement, so its actual column is audited. The budget forms' figures are estimates. The report counts transfers to other funds and borrowed money as other financing, not as spending. So its spending runs lower than the budget form's. Transfers out are the difference worth watching: ${tout.length ? tout.join('; ') + '.' : ''}</p>
       ${against.length ? `<p class="draw-note">Each audited year-end beside the budget forms' forecasts for the same 30 June — audit first, then the forms' figures: ${against.join('; ')}. The audit is what the year left; the forms are estimates made before it closed. Both are shown, never added together and never used to correct one another.</p>` : ''}</section>`;
   }
 
@@ -1716,12 +1716,12 @@
       }
       if (later && goEnd && here) {
         const gap = later.v - goEnd.v, step = later.v - here.v;
-        cmp.push(`The newest form's figure for ${longDate(laterDate)} is ${money(later.v)}, ${money(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} the audited ${longDate(asOf)} figure, so the ${money(step)} step the schedule shows between the two dates is its earlier estimate catching up with debt the audit already reports, not ${money(step)} borrowed in the year between.`);
+        cmp.push(`The newest form's figure for ${longDate(laterDate)} is ${money(later.v)}, ${money(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} the audited ${longDate(asOf)} figure. So the ${money(step)} step the schedule shows between the two dates is its earlier estimate catching up with debt the audit already reports. It is not ${money(step)} borrowed in the year between.`);
       }
       return `<h3 class="wc-h3">The Audit's Figure for ${esc(longDate(asOf))}</h3>
-        <p class="panel-note">From the report's note on long-term liabilities: the debt is at face value, and the premium and discount the report carries with it are the other two lines (the discount is carried as a negative amount). The beginning balance is at the 30 June before; amounts printed in parentheses in the report are negative here.</p>
+        <p class="panel-note">From the report's note on long-term liabilities. The debt is at face value. The premium and discount the report carries with it are the other two lines. The discount is carried as a negative amount. The beginning balance is at the 30 June before. Amounts printed in parentheses in the report are negative here.</p>
         <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${COLS.map(([, t]) => `<th scope="col" class="num">${t}</th>`).join('')}<th scope="col" class="num">${esc(longDate(asOf))}</th></tr></thead><tbody>${body}</tbody></table></div>
-        <p class="draw-note">The audit's figure covers the district's whole general-obligation debt; the form's schedule covers the fund block it prints, so the two are set side by side and never added. ${cmp.join(' ')}</p>`;
+        <p class="draw-note">The audit's figure covers the district's whole general-obligation debt. The form's schedule covers the fund block it prints. So the two are set side by side and never added. ${cmp.join(' ')}</p>`;
     }).join('');
   }
 
@@ -1755,7 +1755,7 @@
       ${lineRow('Short-term payables', (d) => find(d, 'short_term'))}
       ${lineRow('Total indebtedness', (d) => find(d, 'total_indebtedness'))}
       </tbody></table></div>
-      <p class="panel-note after">The form's own Schedule of Indebtedness: the debt the form's schedule lists on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints — bonds, extended-term financing, leases and other right-to-use arrangements, compensated absences; short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>${notes}${auditedDebt({ at, dates })}</section>`;
+      <p class="panel-note after">The form's own Schedule of Indebtedness. It lists the debt on each 30 June, as the newest form printing that date sets it out. Long-term debt is the 05xx lines the form prints: bonds, extended-term financing, leases and other right-to-use arrangements, and compensated absences. Short-term payables are its cash-flow borrowing. A line the form leaves blank is left out. Amounts open the page they come from.</p>${notes}${auditedDebt({ at, dates })}</section>`;
   }
 
   function drawFormBalance() {
@@ -1931,7 +1931,7 @@
     const { bits, rest, name } = financingParts(p);
     if (!bits.length) return '';
     return rest > 0.5
-      ? `covered by ${mny(p.other)} of other financing sources (${andList(bits)}), not income here; the ${mny(rest)} over the gap goes to the ${name}`
+      ? `covered by ${mny(p.other)} of other financing sources, not income here. They are ${andList(bits)}. The ${mny(rest)} over the gap goes to the ${name}`
       : `${mny(p.other)} of it from other financing sources (${andList(bits)}), not income here${-rest > 0.5 ? `, and ${mny(-rest)} from the ${name}` : ''}`;
   }
   function financingSentence(k) {
@@ -1943,8 +1943,8 @@
     let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends`;
     if (p.other > 0.5) {
       s += rest > 0.5
-        ? `. That is covered by ${mny(p.other)} of other financing sources — ${andList(bits)} — which this site does not count as income; the ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
-        : `; ${mny(p.other)} of it is other financing sources — ${andList(bits)} — which this site does not count as income, and ${mny(-rest)} comes out of the ${name}${endTxt}.`;
+        ? `. That is covered by ${mny(p.other)} of other financing sources: ${andList(bits)}. This site does not count them as income. The ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
+        : `. ${mny(p.other)} of that gap is other financing sources: ${andList(bits)}. This site does not count them as income. ${mny(-rest)} comes out of the ${name}${endTxt}.`;
       return s;
     }
     s += '.';
@@ -2102,7 +2102,7 @@
     const fundTag = sch.fund !== A.fund ? `: ${esc(fn(sch.fund))}` : '';
     const knownCount = rowsY.filter((r) => r.flags && r.flags.length).length;
     const bookNote = withBook
-      ? 'The budget book\'s own Actual column is unaudited: where the two differ, both figures are shown, the difference is marked, and the site does not say why.'
+      ? 'The budget book\'s own Actual column is unaudited. Where the two differ, both figures are shown and the difference is marked. The site does not say why.'
       : `${esc(V('self_possessive', 'its').replace(/^./, (c) => c.toUpperCase()))} budget books print no actual column, so no book figure stands beside these.`;
     const spendHTML = `<h3 class="wc-h3">Spending</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
@@ -2319,7 +2319,7 @@
         </div>
         ${opts.hideGap ? '' : gap > 0 ? `<p class="mv-gapnote">${cap}.</p>` : `<p class="mv-gapnote">Income covers spending, with ${money(-gap)} left over.</p>`}
       </div>
-      <p class="panel-note mv-note after">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income; spending past it is ${gapWhy}.`}</p>
+      <p class="panel-note mv-note after">${opts.note || `Both bars are drawn on one scale, so their ends can be compared. The dashed rule is the fund’s income. Spending past it is ${gapWhy}.`}</p>
       ${opts.split || ''}
       <div class="mv-ledgers mv-flow">
           <section class="mv-led" aria-label="Income">${mvLedgerHead('Income', opts.inNoun ? `${inAll.length} ${one(opts.inNoun, inAll.length)}` : `${inAll.length} source${inAll.length === 1 ? '' : 's'}`, 'in')}${mvLedger(inG, inAll, 'in', inc, k, incCmp)}</section>
@@ -2616,7 +2616,7 @@
         const all = [...seen.values()].sort((x, z) => x.doc - z.doc);
         return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The line shows the newer one.</p>`;
       })()
-      : `<p class="draw-note">${dupes.length} dates have two estimates — ${andList(dupes.map((d) => longDate(d)))} — because each form estimates the date it opens with as well as the one it closes. The line shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
+      : `<p class="draw-note">${dupes.length} dates have two estimates: ${andList(dupes.map((d) => longDate(d)))}. That is because each form estimates the date it opens with as well as the one it closes. The line shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
     // What the panel's charts announce: each line, date by date, since the lines themselves are painted on a canvas.
     return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
       <div class="panel-head">
@@ -2631,8 +2631,8 @@
           <div class="chart-box short"><canvas id="yend-debt" role="img" aria-label="${esc(`Total indebtedness at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.w ? money(p.w.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-debt-axis"></p></figure>
       </div>
-      <p class="panel-note after">At each 30 June: the Fund Balance the budget form estimates, and the total indebtedness on its Schedule of Indebtedness — bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date the newer figure is shown.</p>
-      <p class="panel-note">Each line has its own scale — the balance is about a tenth of the debt — so both shapes can be read against the years; the amounts are in the table below.</p>
+      <p class="panel-note after">At each 30 June, this shows two figures. One is the Fund Balance the budget form estimates. The other is the total debt on its Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
+      <p class="panel-note">Each line has its own scale, because the balance is about a tenth of the debt. This lets both shapes be read against the years. The amounts are in the table below.</p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
   }
   /* The Fund Balance and Debt charts: one line each over the same 30 June dates, each on its own dollar scale. The
@@ -3193,20 +3193,20 @@
   function ownBalanceNote(k, fundNames) {
     const lead = 'A fund whose budget prints no draw or borrowing line for its gap takes the difference out of its own balance';
     const N = D.fund_net_position;
-    if (!N || !N.rows.length) return `${lead}; the audited statements report those balances, and this site does not carry them yet.`;
+    if (!N || !N.rows.length) return `${lead}. The audited statements report those balances. This site does not carry them yet.`;
     const cutoff = `${parseKey(k).y - 1}-12-31`;
     const date = N.dates.filter((d) => d <= cutoff).pop();
-    if (!date) return `${lead}; the audited statements report those balances, and the earliest this site carries is at ${longDate(N.dates[0])}.`;
+    if (!date) return `${lead}. The audited statements report those balances. The earliest this site carries is at ${longDate(N.dates[0])}.`;
     const at = N.rows.filter((r) => r.as_of === date && r.funds.some((f) => fundNames.includes(f)));
     const cols = [...new Set(at.map((r) => r.column))];
     if (!cols.length) return `${lead}.`;
     const npFig = (r) => src(money(r.v), k, r.doc, r.p);
     const parts = cols.map((c) => {
       const L = at.filter((r) => r.column === c), tot = L.find((r) => r.kind === 'total'), unr = L.find((r) => r.line === 'unrestricted');
-      const who = L[0].funds.length > 1 ? `the ${andList(L[0].funds.map((f) => esc(fn(f)).replace(/ Fund$/, '')))} funds, which the statement combines${L[0].also ? ` with a fund this site does not show, ${esc(L[0].also)}` : ''},` : `the ${esc(fn(L[0].funds[0]))}`;
-      return `${who} ${tot ? npFig(tot) : '—'}${unr ? `, of it ${npFig(unr)} unrestricted` : ''}`;
+      const who = L[0].funds.length > 1 ? `the ${andList(L[0].funds.map((f) => esc(fn(f)).replace(/ Fund$/, '')))} funds (the statement combines them${L[0].also ? ` with a fund this site does not show, ${esc(L[0].also)}` : ''})` : `the ${esc(fn(L[0].funds[0]))}`;
+      return `${who}: ${tot ? npFig(tot) : '—'}${unr ? `, of it ${npFig(unr)} unrestricted` : ''}`.replace(/^the /, 'The ');
     });
-    return `${lead}. The audited statements report each utility fund's net position at ${longDate(date)}: ${parts.join('; ')}. The unrestricted part is what is left after the statement's “net investment in capital assets” and its restricted amounts.`;
+    return `${lead}. The audited statements report each utility fund's net position at ${longDate(date)}. ${parts.join('. ')}. The unrestricted part is what is left after the statement's “net investment in capital assets” and its restricted amounts.`;
   }
 
   function revExpAfter() {
@@ -3321,15 +3321,15 @@
       const byFund = new Map();
       tr.forEach((r) => byFund.set(r.fund, (byFund.get(r.fund) || 0) + r.v));
       const [bf, bv] = [...byFund].sort((a, b) => b[1] - a[1])[0];
-      reNote = `<p class="panel-note" style="margin-top:12px">Each fund is shown as its own summary page prints it. A fund's revenue includes money moved to it from ${ownFunds()} other funds — ${fig(totalOf(tr, k), { text: mny(sum(tr)) })} across these funds, ${money(bv)} of it for ${esc(fn(D.funds[bf]))} — which is a transfer, not income, and is left out of the income figures above. The All funds row adds the funds up, so such a transfer is counted once as the paying fund's spending and once as the receiving fund's revenue; its difference is what the budget takes out of the ${esc(reserveFund())}. <a href="${termHref('term-income')}">What counts as income</a></p>`;
+      reNote = `<p class="panel-note" style="margin-top:12px">Each fund is shown as its own summary page prints it. A fund's revenue includes money moved to it from ${ownFunds()} other funds: ${fig(totalOf(tr, k), { text: mny(sum(tr)) })} across these funds, ${money(bv)} of it for ${esc(fn(D.funds[bf]))}. A transfer is not income, so the income figures above leave it out. The All funds row adds the funds up. Such a transfer counts once as the paying fund's spending and once as the receiving fund's revenue. The row's difference is what the budget takes out of the ${esc(reserveFund())}. <a href="${termHref('term-income')}">What counts as income</a></p>`;
     } else {
-      const takes = `its difference is what the funds ${Math.round(gapAll) >= 0 ? 'add to' : 'take from'} their own balances`;
+      const takes = `Its difference is what the funds ${Math.round(gapAll) >= 0 ? 'add to' : 'take from'} their own balances`;
       const base = chg.length
-        ? `Each fund's income includes what it charges ${ownFunds()} other funds for services — ${fig(totalOf(chg, k), { text: mny(sum(chg)) })} in all. That money is also in the paying funds' spending, so it cancels: the All funds row adds the funds up, and ${takes}.${S.f ? '' : ' The income figure at the top of the page leaves those charges out.'}`
-        : `The All funds row adds the funds up, and ${takes}.`;
+        ? `Each fund's income includes what it charges ${ownFunds()} other funds for services: ${fig(totalOf(chg, k), { text: mny(sum(chg)) })} in all. That money is also in the paying funds' spending, so it cancels. The All funds row adds the funds up. ${takes}.${S.f ? '' : ' The income figure at the top of the page leaves those charges out.'}`
+        : `The All funds row adds the funds up. ${takes}.`;
       /* Transfers in, said in words: not income, and counted on both sides. */
       const trNote = tTr
-        ? ` ${trHead} are money moved to a fund from another of ${ownFunds()} funds — ${fig(tTr, { text: mny(tTr.v), tag: false })} — which is not income; the paying fund's spending carries the same money, so it cancels in All funds too.`
+        ? ` ${trHead} are money moved to a fund from another of ${ownFunds()} funds: ${fig(tTr, { text: mny(tTr.v), tag: false })}. That money is not income. The paying fund's spending carries the same money, so it cancels in All funds too.`
         : '';
       /* Where each gap's money comes from: a draw is a line the book prints; a fund's own balance is not. Only the
          primary fund's draw is the reserve; the citation opens its page when every line shares one document and page. */
@@ -3338,7 +3338,7 @@
       if (dr.length) {
         const same = dr.every((r) => r.d === dr[0].d && r.p === dr[0].p);
         const dv = same ? src(money(sum(dr)), k, dr[0].d, dr[0].p) : calcLink(money(sum(dr)));
-        pay.push(`The ${pfName()} pays its gap out of the ${esc(reserveFund())} — the book prints that draw as a revenue line, ${esc(D.accounts[dr[0].ai][1])}, ${dv}${same && dr.length > 1 ? ` across ${dr.length} lines on that page` : ''}.`);
+        pay.push(`The ${pfName()} pays its gap out of the ${esc(reserveFund())}. The book prints that draw as a revenue line, ${esc(D.accounts[dr[0].ai][1])}, ${dv}${same && dr.length > 1 ? ` across ${dr.length} lines on that page` : ''}.`);
       }
       const rbk = !dr.length && countyGapCover(k), rbs = rbk && cbLine(rbk, 'surplus');
       if (rbs && rbs.v < -0.5) {
@@ -3623,13 +3623,13 @@
     return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
       <h3 class="wc-h3">Budgeted positions${where}</h3>
       ${staffPts.has('scope') ? staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart') : ''}
-      ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
+      ${multi && posIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page. Select the arrow beside it to see its positions year by year.</p>' : ''}
       ${posTable}
-      <p class="panel-note after">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). Counts open the schedule page in the budget book.</p>
+      <p class="panel-note after">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. A fraction is a position shared with other bureaus or funds. For an Actual or Projected year, the figure is that year's budgeted positions. The books print no actual headcount. Counts open the schedule page in the budget book.</p>
       <h3 class="wc-h3">Salaries and wages${where}</h3>
-      ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page, or the arrow beside it to see its salaries and wages year by year.</p>' : ''}
+      ${multi && salIds.length > 1 ? '<p class="hint li-hint">Select a bureau to open its page. Select the arrow beside it to see its salaries and wages year by year.</p>' : ''}
       ${salTable}
-      <p class="panel-note after">The “Salaries &amp; Wages” budget lines (salaries, overtime and temporary wages; benefits are separate): Actual through ${yl(D.newest_year - 2)}, Projected for ${yl(D.newest_year - 1)}, Proposed and Revised for ${yl(D.newest_year)}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p></section>`;
+      <p class="panel-note after">These are the “Salaries &amp; Wages” budget lines: salaries, overtime and temporary wages. Benefits are separate. Figures are Actual through ${yl(D.newest_year - 2)}, Projected for ${yl(D.newest_year - 1)}, Proposed and Revised for ${yl(D.newest_year)}${projectionYears().length ? `, then the city's projections for ${projectionYears().join(' and ')}` : ''}.</p></section>`;
   }
   /* Home page Staff panel: budgeted positions by department and year, city-wide (or in the selected fund), with a chart
      of the total and a toggle on each department. Positions whose account number in that year's book matches no office
@@ -3678,10 +3678,10 @@
     return `<section class="panel" id="sec-staff" tabindex="-1" aria-labelledby="st-t"><h2 class="panel-title" id="st-t">Staff</h2>
       <h3 class="wc-h3">Budgeted positions${where}</h3>
       ${staffHistoryHTML(scopeName, staffPts.get('scope').pts, 'staff-chart')}
-      ${rows.length > 1 ? '<p class="hint li-hint">Select a department to open its page, or the arrow beside it to see its positions year by year.</p>' : ''}
+      ${rows.length > 1 ? '<p class="hint li-hint">Select a department to open its page. Select the arrow beside it to see its positions year by year.</p>' : ''}
       ${table}
-      <p class="panel-note after">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Departments follow the ${CFG.org_as_of} organizational chart in every year. Fractions are positions shared with other bureaus or funds. For an Actual or Projected year the figure is that year's budgeted positions (the books print no actual headcount). The totals are this site's sums of the schedules' lines.</p>
-      ${off.size ? `<p class="panel-note">“Not placed in a department”: positions whose account number in that year\'s book matches no office on the ${CFG.org_as_of} organizational chart.</p>` : ''}
+      <p class="panel-note after">From each year's staffing schedule. The city publishes budgeted positions, not how many people were actually employed. Every year groups departments by the ${CFG.org_as_of} org chart. A fraction is a position shared with other bureaus or funds. For an Actual or Projected year, the figure is that year's budgeted positions. The books print no actual headcount. The totals are this site's sums of the schedules' lines.</p>
+      ${off.size ? `<p class="panel-note">“Not placed in a department”: positions in that year\'s book whose account number matches no office on the ${CFG.org_as_of} org chart.</p>` : ''}
       <p class="panel-note">Where a book's schedule pages are missing or printed twice, the note is under <a href="${eh('about?s=about-issues')}">Known problems in the source books</a>.</p>${rolesLinkHTML()}</section>`;
   }
   /* The Overview's one Staff slot. A government can hold more than one staff source, so the order is explicit rather
@@ -3806,7 +3806,7 @@
     const allFunds = !S.f;
     // The kind's sentence describes grouping by the printed revenue groups, which is what an unmapped government shows
     // (`income_sources` empty); a government that names its sources gets the account-number sentence, as the City does.
-    const srcDefault = `Sources follow the ${bookWord()}s' account numbers: taxes are shown one by one, and other lines are grouped as the newest ${bookWord()} that prints them does, so a group renamed over the years stays one row.`;
+    const srcDefault = `Sources follow the ${bookWord()}s' account numbers. Each tax has its own row. Other lines are grouped as the newest ${bookWord()} that prints them does. A group renamed over the years stays one row.`;
     const srcNote = D.income_sources && D.income_sources.names && D.income_sources.names.length ? srcDefault : SENT('income_sources_note', srcDefault);
     // Borrowing is only named where the government has it: a book that lists money it borrowed (the school form's
     // other financing sources) says so, and every one of them leaves it out of income.
@@ -3816,7 +3816,7 @@
       ${pie ? '<div class="with-pie">' : ''}<div class="table-scroll"><table class="table ledger" aria-label="Income by source">
         <thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>${pie ? `${pie}</div>` : ''}
       ${gapNotes(notes)}
-      <p class="panel-note after">Income${where} by source, in the same columns as the line items: the budget year, the comparison year, the change and each source's share. ${srcNote} Draws from the ${esc(reserveFund())}${borrowed ? ', borrowing' : ''} and transfers between funds are not income and are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p></section>`;
+      <p class="panel-note after">Income${where}, by source. The columns match the line items: the budget year, the year it is compared with, the change and each source's share. ${srcNote} Draws from the ${esc(reserveFund())}${borrowed ? ', borrowing' : ''} and transfers between funds are not income. They are left out.${allFunds ? ' In All funds, charges to other funds are left out too.' : ''} The All row is the income total shown at the top of the page. <a href="${termHref('term-income')}">What counts as income</a></p></section>`;
   }
   // After the page is drawn: a source's name opens its chart and values under the table; one is open at a time.
   function mountIncomeSources() {
@@ -3879,7 +3879,7 @@
       const dd = (d, p2) => (d == null || Math.round(d) === 0 || !cmpLbl ? '' : `<span class="mv-delta"><i class="mv-arrow" aria-hidden="true">${d > 0 ? '▲' : '▼'}</i> ${d > 0 ? 'up' : 'down'} ${mny(Math.abs(d))} on ${cmpLbl}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`}<span class="sr-only"> ${d > 0 ? 'higher' : 'lower'}</span></span>`);
       const clause = (d, p2, noun) => `${mny(Math.abs(d))}${p2 == null ? '' : ` (${fmtPct(Math.abs(p2))})`} ${d > 0 ? 'more' : 'less'} on ${noun}`;
       const deck = both.outCmp && both.incCmp && dSp != null && Math.round(dSp) !== 0
-        ? `In ${esc(seriesLabel(k))}, ${esc(title)} spends ${money(both.out.v)} and takes in ${money(both.inc.v)} — ${clause(dSp, pSp, 'spending')} and ${clause(dIn, pIn, 'income')} than in ${cmpLbl}.`
+        ? `In ${esc(seriesLabel(k))}, ${esc(title)} spends ${money(both.out.v)} and takes in ${money(both.inc.v)}. That is ${clause(dSp, pSp, 'spending')} and ${clause(dIn, pIn, 'income')} than in ${cmpLbl}.`
         : '';
       html += `<header class="page-head mv-head"><h1 class="dept-name" id="page-h" tabindex="-1">${esc(title)}</h1>
         <p class="mv-status dept-sub">${subtitle}</p>
@@ -4917,7 +4917,7 @@
     const notes = s.evidence.map((e) => `<li><q>${esc(e.t)}</q> ${srcDoc('City\'s note', e.d, e.p)}${e.n > 1 ? `<span class="muted"> (on ${e.n} lines)</span>` : ''}</li>`).join('');
     let to = '';
     if (s.to?.values) to = `<p><strong>Now:</strong> ${lnk(tv)} in ${esc(seriesLabel(c.to))}, ${esc(s.to_fund)}, ${unitName(s.to.unit)}${s.to.orgs.length ? ` (org ${s.to.orgs.join(', ')})` : ''}.</p>`;
-    else if (s.to) to = `<p><strong>Now:</strong> done by the ${unitName(s.to.unit)} in the ${esc(s.to_fund)}; its cost there is not on separate lines.</p>`;
+    else if (s.to) to = `<p><strong>Now:</strong> done by the ${unitName(s.to.unit)} in the ${esc(s.to_fund)}. Its cost there is not on separate lines.</p>`;
     const billed = s.billed ? `<p>The ${esc(s.from_fund)} now pays it back: ${lnk(s.billed.values[c.to])} in ${esc(seriesLabel(c.to))}${s.billed.reimb ? `, received by the ${esc(s.to_fund)} as “${esc(s.billed.reimb.name)}” (${lnk(s.billed.reimb.values[c.to])})` : ''}.</p>` : '';
     const left = s.from.values[c.to] && vOf(s.from.values[c.to]) ? ` ${lnk(s.from.values[c.to])} stays there in ${esc(seriesLabel(c.to))}.` : '';
     const mism = s.note_org_mismatch ? `<p class="muted">The city's note names org ${esc(s.note_orgs.join(', '))}; the matching new lines are in org ${esc(s.to.orgs.join(', '))}.</p>` : '';
@@ -5031,8 +5031,8 @@
       const moved = [mv.into && `${fmtN(mv.into)} moved in from other funds with their work`, mv.out && `${fmtN(mv.out)} moved out to other funds`].filter(Boolean);
       const between = mv.between ? ` ${fmtN(mv.between)} moved between funds with their work, which changes no total across all funds.` : '';
       explain = `<p class="wc-pos-count" id="wc-pos-how" tabindex="-1"><strong>${main === 'FT' ? 'Full-time positions' : 'Positions'} budgeted${fund ? `, ${esc(fund)}` : ', all funds'}:</strong> ${count(main)}.${moved.length ? ` Of the change, ${listWords(moved)}.` : ''}${between}${P.classes.includes('PT') && (T?.PT?.t || T?.PT?.f) ? ` Part-time: ${fmtN(T.PT.t)}, against ${fmtN(T.PT.f)}.` : ''}</p>
-        <p class="wc-note"><strong>How positions are counted.</strong> Each budget book has a position schedule: pages listing every job title the budget pays for, office by office. Each line there counts as one position, or as the share of one paid from that office's budget, so a job split between two offices or funds counts as part of a position in each (for example 0.5). Full-time and part-time are as the schedule marks them. These are positions the budget pays for, not a count of people employed.</p>
-        <p class="wc-note">“Schedule change” is the difference between the two schedules, line for line. “Real change” leaves out what is not a real change: positions that moved between funds with their work (counted as moved, not added in one fund and cut in the other), positions marked full-time in one book and part-time in the other, and offices a book has no schedule page for. Each is listed in the notes under the table.</p>`;
+        <p class="wc-note"><strong>How positions are counted.</strong> Each budget book has a position schedule. It is a set of pages listing every job title the budget pays for, office by office. Each line counts as one position, or as the share of one paid from that office's budget. A job split between two offices or funds counts as part of a position in each (for example 0.5). Full-time and part-time are as the schedule marks them. These are positions the budget pays for, not a count of people employed.</p>
+        <p class="wc-note">“Schedule change” is the difference between the two schedules, line for line. “Real change” leaves out three things that are not a real change. One: positions that moved between funds with their work (counted as moved, not added in one fund and cut in the other). Two: positions marked full-time in one book and part-time in the other. Three: offices a book has no schedule page for. Each is listed in the notes under the table.</p>`;
     }
     return `${tables}${notes ? `<ol class="wc-notes">${notes}</ol>` : ''}${explain}`;
   }
@@ -5115,7 +5115,7 @@
     // The newest column's own starting balance can differ from where the comparison ends (the book prints two 12/31/2025 balances).
     const tb = to.lines.find((l) => l.t === 'beginning');
     const start = tb && Math.abs(tb.v - fe.v) > 5 && tb.fy === from.year
-      ? `<p class="hint wc-fundnote">The ${esc(resLabel(to))} column starts ${yl(to.year)} from ${srcDoc(money(tb.v), to.doc, tb.p)}, not the ${srcDoc(money(fe.v), from.doc, fe.p)} that ${esc(resLabel(from))} ends with: the city's book prints two different balances for the start of the year. ${knownLink()}</p>` : '';
+      ? `<p class="hint wc-fundnote">The ${esc(resLabel(to))} column starts ${yl(to.year)} from ${srcDoc(money(tb.v), to.doc, tb.p)}, not the ${srcDoc(money(fe.v), from.doc, fe.p)} that ${esc(resLabel(from))} ends with. The city's book prints two different balances for the start of the year. ${knownLink()}</p>` : '';
     // Lines matched by kind (adjustments in the order printed); the label is the newest figure's own.
     const kinds = ['beginning', 'revenues', 'expenditures', 'surplus'];
     const pick = (e, t, i = 0) => e.lines.filter((l) => l.t === t)[i];
@@ -5992,7 +5992,7 @@
       <div class="table-scroll"><table class="table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">${y} Proposed</th><th scope="col" class="num">Change on ${yb}</th></tr></thead>
       <tbody>${rows.map((r) => row(r)).join('')}</tbody>
       <tfoot>${row(all)}</tfoot></table></div>
-      <p class="panel-note after">Income in the ${esc(fn(gf.fund))} by source, as the ${y} reports print it: the account groups the report prints, in the same columns as the line items — the year, the year before, and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income and are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}${S.f ? '' : ' The other funds\' income is in Income vs. Spending by Fund below; the Income and spending section above adds all the funds together.'}</p></section>`;
+      <p class="panel-note after">Income in the ${esc(fn(gf.fund))} by source, as the ${y} reports print it. The rows are the account groups the report prints. The columns match the line items: the year, the year before and the change. Draws from the ${esc(reserveFund())} and transfers between funds are not income. They are left out. Every figure is on the ${y} report.${anyHist ? ' A source the books have printed for longer opens its history.' : ''}${S.f ? '' : ' The other funds\' income is in Income vs. Spending by Fund below; the Income and spending section above adds all the funds together.'}</p></section>`;
   }
   // Income vs. Spending by Fund: the section a book year gets, filled by revExpAfter() from the same series. The
   // proposed year's per-fund totals are printed entries (budget.json `printed`, level "proposed"), so no fund is
@@ -6012,7 +6012,7 @@
     document.title = pageTitle(`What changed: ${y}${S.f ? ' · ' + fn(S.f) : ''}`);
     return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">What changed in ${y}</h1>
       <p class="wc-lede">Spending ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'} ${mny(Math.abs(d))}${p == null ? '' : ` (${fmtPct(Math.abs(p))})`} on the ${esc(seriesLabel(key(P.year_before, 'budget')))}${S.c && S.c !== key(P.year_before, 'budget') ? ` (compared with ${esc(seriesLabel(S.c))})` : ''}, from ${src(money(t.f.spending[0]), pk, t.f.doc, page)} to ${src(money(t.f.spending[1]), pk, t.f.doc, page)}.</p>
-      <p class="panel-note">The proposed reports print department totals and account groups; the line items behind them are not in the reports, so the ${y} budget can be compared with ${yb} at these levels only. Every figure links to its report page.</p></header>
+      <p class="panel-note">The proposed reports print department totals and account groups. The line items behind them are not in the reports. So the ${y} budget can be compared with ${yb} at these levels only. Every figure links to its report page.</p></header>
       ${filtersHTML()}
       ${tileListHTML(thinTiles())}
       ${changeSummaryHTML(noteItems('changes', '', { hideTax: taxTileShown(pk) }))}
@@ -6188,7 +6188,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
   /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
-  const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another, so a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
+  const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
   /* The government's own sentences about its figures and its main fund's balance: content/terms.yaml, converted from
      Markdown at build time and carried in the manifest. {{slots}} are filled here with values only the page knows. */
   const fill = (html, vars) => String(html == null ? '' : html).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -6232,7 +6232,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const ns = CFG.terms?.not_shown;
     const notShown = ns ? `<dt id="term-${ns.id}" tabindex="-1">${esc(ns.title)}</dt><dd>${fill(ns.text, { newest_year: yl(D.newest_year), adopted_text: CFG.adopted && CFG.adopted.year === D.newest_year ? ` (${esc(CFG.adopted.text)})` : '', adopted_sentence: adoptedSentence(), adopted_years: '' })}</dd>` : '';
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">Funds and terms</h1>
-        <p class="lede-sm">Which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not, and what each figure word on this site means.</p></header>
+        <p class="lede-sm">This page shows which of ${esc(CFG.possessive)} funds are paid for by taxes and which are not. It also says what each figure word on this site means.</p></header>
       <section class="panel" id="terms-funds" tabindex="-1" aria-labelledby="tf-t"><h2 class="panel-title" id="tf-t">Funds</h2>
         <p class="hint" style="margin-top:0">${FUND_INTRO()}</p>
         <div class="table-scroll"><table class="table terms-table"><thead><tr><th scope="col">Fund</th><th scope="col">Paid for by</th><th scope="col">What it is</th></tr></thead><tbody>${fundRows}</tbody></table></div>
@@ -6339,11 +6339,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yrs = rangeText([...new Set(T.tests.map((t) => t.year))]);
     return `<div class="tl-test" id="cal-limit-test" tabindex="-1">
         <h3 class="cal-h3">The City's budgets against the limit</h3>
-        <p>Each budget made under the charter (${yrs}), its ${pfName()} tax revenue against the year before as printed in the same budget book: ${counted.length === 4 ? 'the four' : 'the'} taxes the City levies, ${andList(counted.map((l) => esc(l[1])))}.</p>
+        <p>Each budget made under the charter (${yrs}): its ${pfName()} tax revenue against the year before, as printed in the same budget book. The taxes are ${counted.length === 4 ? 'the four' : 'the'} taxes the City levies: ${andList(counted.map((l) => esc(l[1])))}.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="The City's budgets against the 6% limit, scrollable"><table class="table tl-table" aria-label="The City's budgets against the ${T.limit_pct}% tax revenue limit">
           <thead><tr><th scope="col">Budget</th><th scope="col" class="num">Tax revenue<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Year before<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Change</th><th scope="col">Against the ${T.limit_pct}% limit</th></tr></thead>
           <tbody>${rowsH}</tbody></table></div>
-        <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one), the figure this site compares a new budget with. Amounts open the page of the budget book that prints the lines.${T.calendar_note ? ` ${tlFill(T.calendar_note, { cite: cites(T.section) })}` : ''}${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § ${esc(T.transition.section)} above.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
+        <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one). This site compares a new budget with that figure. Amounts open the page of the budget book that prints the lines.${T.calendar_note ? ` ${tlFill(T.calendar_note, { cite: cites(T.section) })}` : ''}${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § ${esc(T.transition.section)} above.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
         <details class="values tl-lines"><summary>Which lines count</summary><ul>${counted.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): counted. ${esc(l[3])}</li>`).join('')}${left.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): not counted. ${esc(l[3])}</li>`).join('')}</ul></details>
       </div>`;
   }
@@ -6432,8 +6432,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (!schoolRatesListed()) left.unshift('school district taxes');
     const cityIn = govs.some((g) => govByRoute(g)?.kind === 'city');
     const municipal = cityIn ? "your township's or borough's taxes outside the City" : "your township's or borough's taxes";
-    const lst = cityIn ? ', the Local Services Tax for people who work in the City' : '';
-    return `${left.length ? `${left.join(', ')}, ` : ''}${municipal}${lst}, homestead and farmstead exclusions, and discounts and penalties`;
+    const items = [...left, municipal, ...(cityIn ? ['the Local Services Tax for people who work in the City'] : [])];
+    return `${andList(items)}. Also not included: homestead and farmstead exclusions, and discounts and penalties`;
   }
   // The governments among `govs` whose next-year rate sits on the reassessed roll: the next row names an assessment year
   // at or past the reassessment, the current row one before it. A rate still levied on the current assessment — the
@@ -6452,9 +6452,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
   function taxPropNoteHTML(govs) {
     const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
     const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.${mill ? ` ${esc(mill)}` : ''}`;
-    if (!reval.length) return `${head} The same assessed value is used for both years: the rate applies to your current assessment, so the change shows only the rate.`;
+    if (!reval.length) return `${head} The same assessed value is used for both years. The rate applies to your current assessment, so the change shows only the rate.`;
     const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
-    return `${head} This year (${now}) uses your ${now} value; next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
+    return `${head} This year (${now}) uses your ${now} value. Next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
   }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
@@ -6492,7 +6492,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <tbody>${rows}</tbody></table></div>`;
     }).join('');
     const rates = changing.map(([g, rn, rx]) => `${esc(govShort(g))} ${rateText(rn)} → ${rateText({ rate: rx.rate, unit: rn.unit })}`).join('; ');
-    return { on: true, html: `${tables}<p class="draw-note">This is this site's arithmetic — the rate change applied to each income, not a figure a document prints — and it counts earned income only. The rates: ${esc(rates)}.</p>` };
+    return { on: true, html: `${tables}<p class="draw-note">This is this site's arithmetic: the rate change applied to each income. No document prints this figure. It counts earned income only. The rates: ${esc(rates)}.</p>` };
   }
 
   function taxPage() {
@@ -6541,7 +6541,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
-          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill; the ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total, because the comparison would then show the rate change only, not your bill — which reads as a cut when your new value is in fact higher.</li>
+          <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill. The ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total. The comparison would then show the rate change only, not your bill. That reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
           <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${esc(yl(next))} shows this year only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
@@ -6559,7 +6559,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (!L.length) return '';
     const fld = (id, label, note, attrs = '') => `<div class="field tx-find-field"><label class="field-label" for="${id}">${label}</label><input class="tx-text" id="${id}" type="text" autocomplete="off"${attrs}${note ? ` aria-describedby="${id}-note"` : ''}>${note ? `<p class="field-note" id="${id}-note">${note}</p>` : ''}</div>`;
     return `<section class="panel tx-find" id="tx-find" tabindex="-1" aria-labelledby="tx-find-t"><h2 class="panel-title" id="tx-find-t">Find your assessed values</h2>
-      <p class="tx-find-lede">Don't have your assessment notice? Search the County's property records by address or parcel number. Each button opens the County's site in a new tab; only the address or parcel number goes to the County, and this site does not see it.</p>
+      <p class="tx-find-lede">Don't have your assessment notice? Search the County's property records by address or parcel number. Each button opens the County's site in a new tab. Only the address or parcel number goes to the County. This site does not see it.</p>
       <div class="tx-find-fields">
         ${fld('tx-f-num', 'House number', '', ' inputmode="numeric"')}
         ${fld('tx-f-street', 'Street name', 'With its direction, like S Duke or E James.', ' autocapitalize="characters"')}
@@ -6770,11 +6770,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
-      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue, so the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones, the revenue-neutral rate. Whether your property tax goes up or down depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue. So the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones. That is the revenue-neutral rate: the rate that brings in the same tax money as last year. Your property tax may go up or down. That depends on how your value changed compared with other properties, and on any rate change in the budget.`);
       // The levy the source prints for both rolls (tax_rates.csv `levied` and `prior_levied`): revenue-neutral in dollars.
       if (nx?.levied && nx?.prior_levied) {
         const gap = Math.abs(nx.levied - nx.prior_levied);
-        notes.push(`<strong>Revenue-neutral in dollars:</strong> ${rateText(nx)} on the ${R || next} roll levies ${money(nx.levied)}, ${gap ? `within ${money(gap)} of` : 'the same as'} the ${money(nx.prior_levied)} that ${rateText(cn)} levied on the ${now} roll. Both are the tax levied, before the share that goes uncollected.`);
+        notes.push(`<strong>Revenue-neutral in dollars:</strong> ${rateText(nx)} on the ${R || next} roll levies ${money(nx.levied)}. That is ${gap ? `within ${money(gap)} of` : 'the same as'} the ${money(nx.prior_levied)} that ${rateText(cn)} levied on the ${now} roll. Both are the tax levied, before the share that goes uncollected.`);
       }
     }
     const calcL = M.lines.find((L) => L.rx?.calculated), calc = calcL?.rx;
@@ -7175,7 +7175,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <thead><tr><th scope="col">Year</th><th scope="col" class="num">Total debt service</th><th scope="col" class="num">${calcHead(`Change from ${yl(base0.y)}`)}</th>
             <th scope="col" class="num">${calcHead(`Share of ${yl(E.year)} ${fund} spending`)}</th><th scope="col" class="num">${calcHead('Mill equivalent')}</th><th scope="col" class="num">${calcHead('Per $100,000 of assessed value')}</th></tr></thead>
           <tbody>${rowsE.join('')}</tbody></table></div>
-        <p class="draw-note">Share: the change divided by ${esc(fund)} spending in the ${yl(E.year)} budget, ${prjSrc(P, money(E.spending.v), E.spending)} (${esc(E.spending.label)}). Mill equivalent: the change divided by ${calcLink(money(mill))} ${CALC_TAG}, what one mill raised in ${yl(E.year)} (the budget's ${prjSrc(P, money(E.tax_line.v), E.tax_line)} ${esc(E.tax_line.label)} line at ${prjSrc(P, `${E.rate.v} ${esc(E.rate.unit)}`, E.rate)}). Per $100,000 of assessed value: the mill equivalent times 100.</p></details>`;
+        <p class="draw-note">Share: the change divided by ${esc(fund)} spending in the ${yl(E.year)} budget, ${prjSrc(P, money(E.spending.v), E.spending)} (${esc(E.spending.label)}). Mill equivalent: the change divided by ${calcLink(money(mill))} ${CALC_TAG}. That is what one mill raised in ${yl(E.year)} (the budget's ${prjSrc(P, money(E.tax_line.v), E.tax_line)} ${esc(E.tax_line.label)} line at ${prjSrc(P, `${E.rate.v} ${esc(E.rate.unit)}`, E.rate)}). Per $100,000 of assessed value: the mill equivalent times 100.</p></details>`;
     }
 
     const unpublished = `<ul class="prj-list">${p.not_published.map((x) => `<li>${T(x)}</li>`).join('')}</ul>${p.closing ? `<p class="panel-note">${T(p.closing)}</p>` : ''}
@@ -7295,7 +7295,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const work = projectionWork(P, { bs, pctS, pct });
     // Interest earned on pooled cash falls as the fund's balance is spent: say so where the numbers are.
     const IB = P.interest_balance, lastR = rows[rows.length - 1];
-    const interestNote = IB ? `<p class="pjn-callout"><strong>Interest falls as the balance is spent.</strong> Interest earnings go from ${bs('interest', money(B.interest))} in ${esc(yl(P.base_year))} to ${money(lastR.interest)} in ${esc(yl(lastR.y))} in this model, because part of the cash they are earned on is the ${esc(fn(primFund()))} balance the shortfalls draw down. The rate is this site's estimate worked back from the ${esc(yl(P.base_year))} budget, not a published one; How the projection is made explains it.</p>` : '';
+    const interestNote = IB ? `<p class="pjn-callout"><strong>Interest falls as the balance is spent.</strong> Interest earnings go from ${bs('interest', money(B.interest))} in ${esc(yl(P.base_year))} to ${money(lastR.interest)} in ${esc(yl(lastR.y))} in this model. That is because part of the cash they are earned on is the ${esc(fn(primFund()))} balance the shortfalls draw down. The rate is this site's estimate worked back from the ${esc(yl(P.base_year))} budget, not a published one. How the projection is made explains it.</p>` : '';
 
     // Where the money would come from: the rate rise that closes each year's shortfall from the property tax alone.
     const rateCols = P.rate_shown;
@@ -7319,12 +7319,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const infList = andList(inf.map((x) => `${(x.pct * 100).toFixed(2)}% in ${yl(x.y)}`));
     const fcSrc = inf[0];
     const method = `<ul class="prj-list">
-        <li>Spending other than debt starts at the ${esc(yl(P.base_year))} budget and rises by forecast inflation: ${esc(infList)} (${out(fcSrc.url, 'Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters')}, published ${esc(longDate(fcSrc.released))}${inf.some((x) => x.basis === 'ten_year_average') ? `; after ${esc(yl(inf.filter((x) => x.basis !== 'ten_year_average').slice(-1)[0]?.y ?? ys[0]))} the survey prints only its ten-year average, used for each later year` : ''}).</li>
-        <li>${P.debt ? `Debt service follows option ${P.debt.use.n} above; it replaces the budget's own debt-service lines.` : 'Debt service is inside spending and grows with it.'}</li>
-        <li>Property tax stays at today's rate and grows only as fast as taxable assessed value grew, ${calcLink(pct(av.growth, 3))} a year on average (${av.steps.map(([a, c]) => `${yl(a)} to ${yl(c)}`).join(', ')})${av.years.some((v) => v.reassessment) ? '; the reassessment year is not counted' : ''}.</li>
-        <li>Other income (everything except the property tax${cg ? ', interest and charges paid by other funds' : ' and interest'}) grew ${calcLink(pctS(og.nominal))} a year on average over the ${og.n} yearly changes from ${esc(yl(og.first - 1))} to ${esc(yl(og.last))}, and the projection keeps that rate whatever prices do. How firm is this? shows the result if it instead kept its past gap to prices. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${bs('interest', money(B.interest))}.</li>
+        <li>Spending other than debt starts at the ${esc(yl(P.base_year))} budget. It rises by forecast inflation: ${esc(infList)}. The forecast is from ${out(fcSrc.url, 'Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters')}, published ${esc(longDate(fcSrc.released))}${inf.some((x) => x.basis === 'ten_year_average') ? `. After ${esc(yl(inf.filter((x) => x.basis !== 'ten_year_average').slice(-1)[0]?.y ?? ys[0]))} the survey prints only its ten-year average. That average is used for each later year` : ''}.</li>
+        <li>${P.debt ? `Debt service follows option ${P.debt.use.n} above. It replaces the budget's own debt-service lines.` : 'Debt service is inside spending and grows with it.'}</li>
+        <li>Property tax stays at today's rate. It grows at the rate taxable assessed value grew: ${calcLink(pct(av.growth, 3))} a year on average. The yearly changes used are ${av.steps.map(([a, c]) => `${yl(a)} to ${yl(c)}`).join(', ')}${av.years.some((v) => v.reassessment) ? '. The reassessment year is not counted' : ''}.</li>
+        <li>Other income is everything except the property tax${cg ? ', interest and charges paid by other funds' : ' and interest'}. It grew ${calcLink(pctS(og.nominal))} a year on average over the ${og.n} yearly changes from ${esc(yl(og.first - 1))} to ${esc(yl(og.last))}. The projection keeps that rate whatever prices do. How firm is this? shows the result if it instead kept its past gap to prices. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${bs('interest', money(B.interest))}.</li>
         ${cg ? `<li>Charges the ${esc(fn(primFund()))} receives from the government's other funds are counted as its income, as the rest of this site counts them. They grew ${calcLink(pctS(cg.nominal))} a year on average over the ${cg.n} yearly changes from ${esc(yl(cg.first - 1))} to ${esc(yl(cg.last))}, and the projection keeps that rate.</li>` : ''}
-        ${IB ? `<li>Interest is earned on cash pooled from most of the government's funds and booked to the ${esc(fn(primFund()))} (${prjSrc(P, 'audited report', IB.note)}). On ${esc(longDate(IB.as_of))}, the ${esc(fn(primFund()))} held ${prjSrc(P, money(IB.fund_cash.v), IB.fund_cash)} of the ${prjSrc(P, money(IB.pooled_cash.v), IB.pooled_cash)} in pooled operating cash, ${calcLink(pct(IB.share))}. Worked back from the ${esc(yl(P.base_year))} budget, ${bs('interest', money(B.interest))} of interest on a beginning balance of ${prjSrc(P, money(IB.begin.v), IB.begin)} with that share is ${calcLink(pct(IB.rate))} a year on all the pooled cash. The projection keeps that rate and the other funds' cash, and moves the ${esc(fn(primFund()))}'s part with its balance at the start of each year; that part stops at zero once the balance is gone. How firm is this? shows interest held at the budget's amount, and interest following the ${esc(fn(primFund()))} balance alone.</li>` : ''}
+        ${IB ? `<li>Interest is earned on cash pooled from most of the government's funds and booked to the ${esc(fn(primFund()))} (${prjSrc(P, 'audited report', IB.note)}). On ${esc(longDate(IB.as_of))}, the ${esc(fn(primFund()))} held ${prjSrc(P, money(IB.fund_cash.v), IB.fund_cash)} of the ${prjSrc(P, money(IB.pooled_cash.v), IB.pooled_cash)} in pooled operating cash, ${calcLink(pct(IB.share))}. Worked back from the ${esc(yl(P.base_year))} budget: ${bs('interest', money(B.interest))} of interest on a beginning balance of ${prjSrc(P, money(IB.begin.v), IB.begin)}. With that share, that works out to ${calcLink(pct(IB.rate))} a year on all the pooled cash. The projection keeps that rate and the other funds' cash. It moves the ${esc(fn(primFund()))}'s part with its balance at the start of each year. That part stops at zero once the balance is gone. How firm is this? shows interest held at the budget's amount, and interest following the ${esc(fn(primFund()))} balance alone.</li>` : ''}
         <li>Transfers, borrowing and draws on the ${esc(CFG.reserve_name || 'fund balance')} are not counted as income in any projected year.</li></ul>
       <details class="values"><summary>The figures behind these</summary>
         <div class="table-scroll"><table class="table prj-t" aria-label="Taxable assessed value"><caption class="prj-cap">Taxable assessed value, as printed</caption>
@@ -7336,7 +7336,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         ${cg ? `<div class="table-scroll"><table class="table prj-t" aria-label="Charges from other funds, year to year"><caption class="prj-cap">Charges paid by other funds, year to year</caption>
           <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Budget change')}</th></tr></thead>
           <tbody>${cg.years.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${pctS(r.nominal)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-        <p class="draw-note">The projection uses the budget change; the change after inflation is used only for one row of the next section. Consumer prices: the annual average of the ${P.cpi.url ? out(P.cpi.url, esc(P.cpi.series)) : esc(P.cpi.series)}; a year the Bureau did not publish every month for is the average of the months it did.</p>
+        <p class="draw-note">The projection uses the budget change. The change after inflation is used in one row of the next section and nowhere else. Consumer prices: the annual average of the ${P.cpi.url ? out(P.cpi.url, esc(P.cpi.series)) : esc(P.cpi.series)}. In a year the Bureau did not publish every month, the figure is the average of the months it did.</p>
       </details>`;
 
     // How firm: one assumption changed at a time.
