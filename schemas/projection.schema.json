@@ -26,12 +26,12 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["year", "index_pct", "source_url", "evidence"],
-          "description": "A school district's Act 1 index for the first projected year, with its source.",
+          "description": "A school district's Act 1 index for the first projected year, with its source: the cap on how much the rate may rise without a referendum or an exception.",
           "properties": {
-            "year": {"type": "integer"},
-            "index_pct": {"type": "number", "minimum": 0, "maximum": 20},
-            "source_url": {"type": "string", "pattern": "^https?://"},
-            "evidence": {"type": "string", "minLength": 1}
+            "year": {"type": "integer", "description": "The first projected year the index applies to (the District's 2028, for 2027-28)."},
+            "index_pct": {"type": "number", "minimum": 0, "maximum": 20, "description": "The district's Act 1 adjusted index for that year, in percent, as the Department of Education publishes it."},
+            "source_url": {"type": "string", "pattern": "^https?://", "description": "The Department of Education file the index is read from."},
+            "evidence": {"type": "string", "minLength": 1, "description": "In words, the cell the figure came from (file, column, AUN and district), so the next reader can check it."}
           }
         }
       }
@@ -44,47 +44,72 @@
         "additionalProperties": false,
         "required": ["title"],
         "properties": {
-          "title": {"type": "string", "minLength": 1},
-          "url": {"type": "string", "pattern": "^https?://"},
-          "note": {"type": "string"}
+          "title": {"type": "string", "minLength": 1, "description": "The document's name as the page shows it."},
+          "url": {"type": "string", "pattern": "^https?://", "description": "Where the government publishes it, when the site links the government's own copy."},
+          "note": {"type": "string", "description": "A caveat shown after the title, for example that the copy came from a newspaper because the government has not posted it."}
         }
       }
     },
     "base_printed": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar.",
+      "description": "Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar. A figure that is only a sum of printed lines is left out, and keeps the calculated link.",
       "properties": {
-        "property_tax": {"$ref": "#/$defs/printed"},
-        "interest": {"$ref": "#/$defs/printed"},
-        "debt": {"$ref": "#/$defs/printed"},
-        "financing": {"$ref": "#/$defs/printed"}
+        "property_tax": {
+          "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
+          "description": "The property-tax line as printed, in dollars (the County's 2027 book p. 39; the District's form p. 6).",
+          "properties": {
+            "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
+            "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
+            "value": {"type": "number", "description": "The figure as printed, in dollars."}
+          }
+        },
+        "interest": {
+          "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
+          "description": "Interest earnings as printed, in dollars, where the budget prints them as one line.",
+          "properties": {
+            "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
+            "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
+            "value": {"type": "number", "description": "The figure as printed, in dollars."}
+          }
+        },
+        "debt": {
+          "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
+          "description": "The budget's debt-service total as printed, in dollars, where a document prints it as one line (the County's Resolution 78 p. 1).",
+          "properties": {
+            "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
+            "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
+            "value": {"type": "number", "description": "The figure as printed, in dollars."}
+          }
+        },
+        "financing": {
+          "type": "object", "additionalProperties": false, "required": ["doc", "page", "value"],
+          "description": "The revenue from other funds that covers part of the gap, as printed, in dollars (the County's Indirect/Intra-County Revenue, presentation p. 8).",
+          "properties": {
+            "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/; it must also be listed under documents."},
+            "page": {"type": "integer", "minimum": 1, "description": "The PDF page the figure is printed on."},
+            "value": {"type": "number", "description": "The figure as printed, in dollars."}
+          }
+        }
       }
     },
     "text": {
       "type": "object",
       "additionalProperties": false,
       "required": ["lede", "base", "balance", "balance_lasts", "balance_none", "tax", "per_value", "debt", "limits"],
-      "description": "The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build.",
+      "description": "The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build.",
       "properties": {
-        "lede": {"type": "string"}, "base": {"type": "string"}, "balance": {"type": "string"},
-        "balance_lasts": {"type": "string"}, "balance_none": {"type": "string"}, "tax": {"type": "string"},
-        "per_value": {"type": "string"}, "debt": {"type": "string"},
+        "lede": {"type": "string", "description": "The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is \"proposed \" or empty."},
+        "base": {"type": "string", "description": "The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve."},
+        "balance": {"type": "string", "description": "The reserve at year end and the year that drawing every shortfall would exhaust it."},
+        "balance_lasts": {"type": "string", "description": "The same sentence where the reserve lasts through the last projected year."},
+        "balance_none": {"type": "string", "description": "The sentence shown instead where the reserve starts at or below zero: there is nothing to draw on."},
+        "tax": {"type": "string", "description": "The rate rise that would close each year's shortfall from the property tax alone, and that it is arithmetic, not a proposal."},
+        "per_value": {"type": "string", "description": "What the dollars-per-$100,000 column is: the added tax on a property assessed at $100,000, on the newest year's values."},
+        "debt": {"type": "string", "description": "The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold."},
         "reassessment": {"type": "string", "description": "Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment."},
         "stage_note": {"type": "string", "description": "Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is."},
-        "limits": {"type": "array", "items": {"type": "string"}, "minItems": 1}
-      }
-    }
-  },
-  "$defs": {
-    "printed": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["doc", "page", "value"],
-      "properties": {
-        "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/."},
-        "page": {"type": "integer", "minimum": 1},
-        "value": {"type": "number", "description": "The figure as printed, in dollars."}
+        "limits": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "What the page does not predict or cover, one short sentence each."}
       }
     }
   }

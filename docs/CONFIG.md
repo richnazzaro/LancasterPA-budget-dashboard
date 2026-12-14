@@ -566,44 +566,44 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `model.debt_scenario` | whole number or empty | yes | The option in mapping/financing_scenario_years.csv the projection carries; null for none. | `3` |
 | `model.compare_scenarios` | list of whole number | no | Other published options shown beside it, never added in. | `[1, 2, 4]` |
 | `model.rate_shown` | true/false | yes | true when the newest rate is on the same valuation base as the projected years, so mills and dollars per $100,000 are shown; false shows the percentage only. | `true` |
-| `model.act1` | group of fields | no | A school district's Act 1 index for the first projected year, with its source. |  |
-| `model.act1.year` | whole number | yes |  |  |
-| `model.act1.index_pct` | number | yes |  |  |
-| `model.act1.source_url` | text | yes |  |  |
-| `model.act1.evidence` | text | yes |  |  |
+| `model.act1` | group of fields | no | A school district's Act 1 index for the first projected year, with its source: the cap on how much the rate may rise without a referendum or an exception. |  |
+| `model.act1.year` | whole number | yes | The first projected year the index applies to (the District's 2028, for 2027-28). |  |
+| `model.act1.index_pct` | number | yes | The district's Act 1 adjusted index for that year, in percent, as the Department of Education publishes it. |  |
+| `model.act1.source_url` | text | yes | The Department of Education file the index is read from. |  |
+| `model.act1.evidence` | text | yes | In words, the cell the figure came from (file, column, AUN and district), so the next reader can check it. |  |
 | `documents` | map of name → group of fields | yes | Every file a figure on the page opens, keyed by its file name or its path inside sources/. |  |
-| `documents.<name>.title` | text | yes |  |  |
-| `documents.<name>.url` | text | no |  |  |
-| `documents.<name>.note` | text | no |  |  |
-| `base_printed` | group of fields | no | Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar. |  |
-| `base_printed.property_tax` | group of fields | no |  |  |
-| `base_printed.property_tax.doc` | text | yes | The file's name or path inside sources/. |  |
-| `base_printed.property_tax.page` | whole number | yes |  |  |
+| `documents.<name>.title` | text | yes | The document's name as the page shows it. |  |
+| `documents.<name>.url` | text | no | Where the government publishes it, when the site links the government's own copy. |  |
+| `documents.<name>.note` | text | no | A caveat shown after the title, for example that the copy came from a newspaper because the government has not posted it. |  |
+| `base_printed` | group of fields | no | Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar. A figure that is only a sum of printed lines is left out, and keeps the calculated link. |  |
+| `base_printed.property_tax` | group of fields | no | The property-tax line as printed, in dollars (the County's 2027 book p. 39; the District's form p. 6). |  |
+| `base_printed.property_tax.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.property_tax.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.property_tax.value` | number | yes | The figure as printed, in dollars. |  |
-| `base_printed.interest` | group of fields | no |  |  |
-| `base_printed.interest.doc` | text | yes | The file's name or path inside sources/. |  |
-| `base_printed.interest.page` | whole number | yes |  |  |
+| `base_printed.interest` | group of fields | no | Interest earnings as printed, in dollars, where the budget prints them as one line. |  |
+| `base_printed.interest.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.interest.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.interest.value` | number | yes | The figure as printed, in dollars. |  |
-| `base_printed.debt` | group of fields | no |  |  |
-| `base_printed.debt.doc` | text | yes | The file's name or path inside sources/. |  |
-| `base_printed.debt.page` | whole number | yes |  |  |
+| `base_printed.debt` | group of fields | no | The budget's debt-service total as printed, in dollars, where a document prints it as one line (the County's Resolution 78 p. 1). |  |
+| `base_printed.debt.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.debt.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.debt.value` | number | yes | The figure as printed, in dollars. |  |
-| `base_printed.financing` | group of fields | no |  |  |
-| `base_printed.financing.doc` | text | yes | The file's name or path inside sources/. |  |
-| `base_printed.financing.page` | whole number | yes |  |  |
+| `base_printed.financing` | group of fields | no | The revenue from other funds that covers part of the gap, as printed, in dollars (the County's Indirect/Intra-County Revenue, presentation p. 8). |  |
+| `base_printed.financing.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.financing.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.financing.value` | number | yes | The figure as printed, in dollars. |  |
-| `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
-| `text.lede` | text | yes |  |  |
-| `text.base` | text | yes |  |  |
-| `text.balance` | text | yes |  |  |
-| `text.balance_lasts` | text | yes |  |  |
-| `text.balance_none` | text | yes |  |  |
-| `text.tax` | text | yes |  |  |
-| `text.per_value` | text | yes |  |  |
-| `text.debt` | text | yes |  |  |
+| `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
+| `text.lede` | text | yes | The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is "proposed " or empty. |  |
+| `text.base` | text | yes | The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve. |  |
+| `text.balance` | text | yes | The reserve at year end and the year that drawing every shortfall would exhaust it. |  |
+| `text.balance_lasts` | text | yes | The same sentence where the reserve lasts through the last projected year. |  |
+| `text.balance_none` | text | yes | The sentence shown instead where the reserve starts at or below zero: there is nothing to draw on. |  |
+| `text.tax` | text | yes | The rate rise that would close each year's shortfall from the property tax alone, and that it is arithmetic, not a proposal. |  |
+| `text.per_value` | text | yes | What the dollars-per-$100,000 column is: the added tax on a property assessed at $100,000, on the newest year's values. |  |
+| `text.debt` | text | yes | The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold. |  |
 | `text.reassessment` | text | no | Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment. |  |
 | `text.stage_note` | text | no | Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is. |  |
-| `text.limits` | list of text | yes |  |  |
+| `text.limits` | list of text | yes | What the page does not predict or cover, one short sentence each. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
 
