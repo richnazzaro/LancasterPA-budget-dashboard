@@ -12,8 +12,10 @@ The model ("current services, current law"), for each year after the newest budg
                               scenario, debt stays inside spending and grows with it
   property tax              = the newest budget's real-estate line, grown only by the mean yearly growth of the printed
                               taxable assessed value (mapping/assessed_values.csv), never across a reassessment
-  other recurring income    = the newest budget's, grown by its own mean growth after inflation over every budget year
-                              with a published CPI year (mapping/inflation.csv), plus the forecast price change
+  other recurring income    = the newest budget's, grown by its own mean yearly change over every budget year the
+                              site holds (its history alone: fees, grants and state payments are set in dollars, not
+                              repriced with inflation); its growth after inflation (mapping/inflation.csv) plus the
+                              forecast price change is a comparison row
   interest earnings         = held at the newest budget's line
   transfers, charges to other funds and borrowing (budget.json `not_income`) = none forward
   shortfall                 = spending + debt - property tax - other income - interest
@@ -222,7 +224,8 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         raise ProjectionError(f"{gov.id}: mapping/assessed_values.csv needs two years on one valuation base")
     g_av = statistics.mean(c["v"] / a["v"] - 1 for a, c in steps)
 
-    # Other recurring income: its own growth after inflation, every year the CPI covers.
+    # Other recurring income: its mean yearly change over every year the site holds. Its growth after inflation, over
+    # the years the CPI covers, is kept for the comparison row.
     cpi = _cpi_change(gov)
     ys = sorted(hist)
     other_rows = []
@@ -232,11 +235,11 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         other_rows.append({"y": c, "nominal": nom, "cpi": pi["pct"] if pi else None,
                            "cpi_months": pi["months"] if pi else None,
                            "real": (1 + nom) / (1 + pi["pct"]) - 1 if pi else None})
+    if not other_rows:
+        raise ProjectionError(f"{gov.id}: the projection needs at least two budget years to measure other income's growth")
     used = [r for r in other_rows if r["real"] is not None]
-    if not used:
-        raise ProjectionError(f"{gov.id}: no budget year has a published CPI year (mapping/inflation.csv)")
-    r_real = statistics.mean(r["real"] for r in used)
-    r_nom = statistics.mean(r["nominal"] for r in used)
+    r_nom = statistics.mean(r["nominal"] for r in other_rows)
+    r_real = statistics.mean(r["real"] for r in used) if used else None
 
     # The forecast price change, one published figure per projected year.
     years = list(range(base_y + 1, base_y + 1 + int(m["horizon"])))
@@ -297,7 +300,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     prop_doc = B.get("proposed") or {}
     stage = "proposed " if prop_doc.get("proposal") is True and int(prop_doc.get("year", -1)) == base_y else ""
 
-    def run(shift=0.0, other_rule="real", interest_trend=False):
+    def run(shift=0.0, other_rule="nominal", interest_trend=False):
         nd, prop, oth = b["spend"] - b["debt"], b["prop"], b["other"]
         intr = b["interest"]
         out = []
@@ -330,9 +333,11 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     def sens(label, rows):
         return {"label": label, "first": {"shortfall": rows[0]["shortfall"], "rise": rows[0]["rise"]},
                 "last": {"shortfall": rows[-1]["shortfall"], "rise": rows[-1]["rise"]}}
-    sensitivity = [sens("Inflation 1 point lower each year", run(shift=-0.01)),
-                   sens("Inflation 1 point higher each year", run(shift=0.01)),
-                   sens("Other income grows at its history before inflation", run(other_rule="nominal")),
+    sensitivity = [sens("Inflation 1 point lower each year (spending only)", run(shift=-0.01)),
+                   sens("Inflation 1 point higher each year (spending only)", run(shift=0.01)),
+                   *([sens(f"Other income keeps its past gap to prices ({'+' if r_real >= 0 else '−'}{abs(r_real) * 100:.2f}% a year "
+                                "after inflation) while prices rise as forecast",
+                                run(other_rule="real"))] if used else []),
                    sens("Interest earnings grow with other income", run(interest_trend=True))]
     if debt:
         for s in debt["compare"]:
@@ -362,7 +367,9 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         "cpi": {"url": (_rows(gov.mapping / "inflation.csv") or [{}])[0].get("source_url"),
                 "series": "CPI-U, U.S. city average, all items (BLS CUUR0000SA0)"},
         "assessed_value": {"years": av, "growth": g_av, "steps": [[a["y"], c["y"]] for a, c in steps]},
-        "other_growth": {"years": other_rows, "real": r_real, "nominal": r_nom, "n": len(used)},
+        "other_growth": {"years": other_rows, "nominal": r_nom, "n": len(other_rows),
+                         "first": other_rows[0]["y"], "last": other_rows[-1]["y"],
+                         "real": r_real, "n_real": len(used)},
         "rate": rate, "rate_shown": bool(m.get("rate_shown")), "act1": m.get("act1"),
         "stage": stage, "reassess": reassess,
         "debt": debt,

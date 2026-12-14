@@ -51,6 +51,15 @@ history_lines:                               # a past year's line the book the s
     note: >-
       The {year} property tax in the chart is {value}, as the {year} report prints it. The 2019 report, which this
       site uses for {year}, leaves that line out of its list, though its tax collectors' total includes it.
+  - year: 2018
+    slot: other
+    account: A1611-6444
+    doc: 2018-General-Fund-Take-Away-Reports.pdf
+    page: 6
+    value: 142300
+    note: >-
+      The {year} other income includes the Recorder of Deeds' other fees, {value}, as the {year} report prints them;
+      the 2019 report leaves that line out too.
 
 base_printed:                                # base-year figures a document prints as one line (the build checks each)
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
