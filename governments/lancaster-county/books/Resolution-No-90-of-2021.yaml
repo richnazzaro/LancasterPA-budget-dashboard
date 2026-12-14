@@ -1,0 +1,17 @@
+# Resolution-No-90-of-2021.yaml: one City/County/School PDF, how to read it. Written as a DRAFT by scripts/detect_cover.py; a person reviews it and sets status: reviewed.
+# Schema: schemas/book.schema.json.
+status: reviewed
+_reviewed: "Checked the one-page PDF text: resolution number, 2022 budget year, page 1, title all match the printed page (adopted 2022 budget; 2.911 mills; General Fund receipts 168,800,700 and expenditures 168,700,700 equal the 2022 General Fund take-away Grand Totals). Added folder, url, saved_from, copies (copies: [] since no reprint was looked for) by hand as the docs say."
+_review_notes:
+- the PDF is not in the government's sources folder yet; folder (its subfolder there) not set
+- url, saved_from and copies (reprints of this page in other documents) are not printed on the page; add them by hand
+source_doc: Resolution-No-90-of-2021.pdf
+layout_family: budget_resolution
+folder: Resolutions
+resolution: Resolution No. 90 of 2021
+budget_year: 2022
+title: 'Resolution No. 90 of 2021: the County of Lancaster''s 2022 budget'
+page: 1
+url: https://lancastercountypa.gov/DocumentCenter/View/13457/Resolution-No-90-of-2021
+saved_from: Resolution-No-90-of-2021.pdf
+copies: []

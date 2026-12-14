@@ -54,8 +54,21 @@ LONG_COLUMNS = ["fiscal_year", "doc_type", "fund", "section", "department_code",
                 "category", "amount", "source_doc", "source_page"]
 
 
+FOOTER_RE = re.compile(r"^(\d{1,2}/\d{1,2}/\d{4}\s*)?Page\b")
+FOOTER_DATE_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}$")
+FOOTER_OF_RE = re.compile(r"^\d+ of \d+$")                        # '14 of 26'
+FOOTER_CREATED_RE = re.compile(r"^Created \d{1,2}/\d{1,2}/\d{4}$")  # 'Created 12/9/2016'
+
+
 def is_footer(label_words):
-    return bool(label_words) and label_words[0][0] == "Page"
+    """A page footer: 'Page N of M' (the books), '11/24/2021 Page 10 of 28', or the two lines '14 of 26' and
+    'Created 12/9/2016' (the pre-2023 take-away reports). Read as a row, a footer's date would become a department
+    name carried onto the next page's lines."""
+    if not label_words:
+        return False
+    text = " ".join(t for t, _ in label_words)
+    return bool(FOOTER_RE.match(text) or FOOTER_DATE_RE.match(text) or FOOTER_OF_RE.match(text)
+                or FOOTER_CREATED_RE.match(text))
 
 
 def num(cell):
@@ -156,10 +169,12 @@ class Book:
         read from its OCR words (scripts/ocr_pages.py, cached)."""
         ocr = self.cfg.get("ocr")
         if not ocr:
+            # column_years: the printed amount columns' years, left to right, where a header prints the wrong ones
+            column_years = self.cfg.get("column_years")
             with open_pdf(self.pdf) as pdf:
                 for page_no, page in enumerate(pdf.pages, 1):
                     text = (page.extract_text() or "").strip().splitlines()
-                    yield page_no, text, partial(read_page, page)
+                    yield page_no, text, partial(read_page, page, column_years=column_years)
             return
         dpi, clean, years = ocr["dpi"], ocr.get("clean", False), ocr["column_years"]
         ocr_document(self.pdf, dpi, fallback_rotate=ocr.get("fallback_rotate", 90), clean=clean)
@@ -231,7 +246,8 @@ class Book:
             if is_footer(r["label_words"]) or not r["label_words"]:
                 continue
             fund, dept, acct, name = split_label(r["label_words"], b["label"])
-            if fund == "Grand Total" or dept == "Grand Total":
+            # 'Grand Total' can straddle the fund and department columns (the 2017 Other Funds report)
+            if fund == "Grand Total" or dept == "Grand Total" or (not acct and f"{fund} {dept}" == "Grand Total"):
                 y1, y2 = self._values(page_no, f"{section} {side} Grand Total", r["cells"])
                 self.grand.append(dict(section=section, side=side, page=page_no, y1=y1, y2=y2))
                 continue
@@ -270,7 +286,13 @@ class Book:
                 continue
             if r["text"].startswith("Department ") and "BUDGET" in r["text"]:
                 continue
-            label = " ".join(t for t, _ in r["label_words"])
+            words = r["label_words"]
+            # A header that prints a Fund column after the department (the 2017 Other Funds report: 'A1300
+            # Engineers Office B') puts the fund letter in the label: leave it out of the department name.
+            fx, dx = b["label"].get("fund"), b["label"].get("department")
+            if fx is not None and dx is not None and fx > dx:
+                words = [(t, x) for t, x in words if x < fx - 12]
+            label = " ".join(t for t, _ in words)
             y1, y2 = self._values(page_no, label, r["cells"])
             parts = label.split(" ", 1)
             code = parts[0] if DEPT_CODE_RE.match(parts[0]) else None
@@ -295,14 +317,26 @@ class Book:
                 self.byaccount.append(dict(section=section, side=side, kind="grand",
                                            group=None, account=None, page=page_no, y1=y1, y2=y2))
                 continue
-            m = re.fullmatch(r"(\d\d) ?Total", label)
+            m = re.fullmatch(r"(\d\d) ?(?:(\D+?) )?Total", label)
             if m:
+                # '61 Total' (the books) or '61 Taxes Total' (the 2017-2018 take-away reports name the group)
+                if m.group(2):
+                    self.groups.setdefault(m.group(1), m.group(2))
                 self.byaccount.append(dict(section=section, side=side, kind="group",
                                            group=m.group(1), account=None, page=page_no,
                                            y1=y1, y2=y2))
                 continue
             i = next((i for i, t in enumerate(words) if re.match(r"^\d{4}", t)), None)
+            pending, self._pending_group_total = getattr(self, "_pending_group_total", None), None
             if i is None:
+                # The 2022 take-away report prints a group's "64 Total" label beside its last account line and the
+                # total's amounts one line lower, on the next group's heading ("67 Other Revenue" + 64's total).
+                hm = re.fullmatch(r"(\d\d) (\D+)", label)
+                if pending and hm and y1 is not None:
+                    self.groups.setdefault(hm.group(1), hm.group(2))
+                    self.byaccount.append(dict(section=section, side=side, kind="group", group=pending,
+                                               account=None, page=page_no, y1=y1, y2=y2))
+                    continue
                 self.unparsed.append((page_no, label))
                 continue
             acct = words[i][:4]
@@ -312,7 +346,9 @@ class Book:
                 if len(head[0]) == 2 and head[0] != group:
                     self.unparsed.append((page_no, f"{label}: group {head[0]} vs account {acct}"))
                 head = head[1:]
-            if head:
+            if head == ["Total"]:   # "64 Total" printed beside an account line: its amounts come on the next line
+                self._pending_group_total = group
+            elif head:
                 self.groups[group] = " ".join(head)
             self.byaccount.append(dict(section=section, side=side, kind="account", group=group,
                                        account=acct, page=page_no, y1=y1, y2=y2))
