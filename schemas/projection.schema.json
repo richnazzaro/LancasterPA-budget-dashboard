@@ -50,16 +50,41 @@
         }
       }
     },
+    "base_printed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Base-year figures a document prints as one line, so the page links the page it is printed on instead of calling it calculated. The build compares each value with the one it computed and stops if they differ by more than a dollar.",
+      "properties": {
+        "property_tax": {"$ref": "#/$defs/printed"},
+        "interest": {"$ref": "#/$defs/printed"},
+        "debt": {"$ref": "#/$defs/printed"},
+        "financing": {"$ref": "#/$defs/printed"}
+      }
+    },
     "text": {
       "type": "object",
       "additionalProperties": false,
       "required": ["lede", "base", "balance", "balance_lasts", "balance_none", "tax", "per_value", "debt", "limits"],
-      "description": "The page's sentences. {slots} are filled from the data: first, last, base, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1. An unknown slot stops the build.",
+      "description": "The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build.",
       "properties": {
         "lede": {"type": "string"}, "base": {"type": "string"}, "balance": {"type": "string"},
         "balance_lasts": {"type": "string"}, "balance_none": {"type": "string"}, "tax": {"type": "string"},
         "per_value": {"type": "string"}, "debt": {"type": "string"},
+        "reassessment": {"type": "string", "description": "Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment."},
+        "stage_note": {"type": "string", "description": "Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is."},
         "limits": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    }
+  },
+  "$defs": {
+    "printed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc", "page", "value"],
+      "properties": {
+        "doc": {"type": "string", "minLength": 1, "description": "The file's name or path inside sources/."},
+        "page": {"type": "integer", "minimum": 1},
+        "value": {"type": "number", "description": "The figure as printed, in dollars."}
       }
     }
   }

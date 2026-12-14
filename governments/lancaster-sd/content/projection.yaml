@@ -28,11 +28,16 @@ documents:
   "25-26 budget.pdf": {title: 2025-2026 Final General Fund Budget}
   "2026-27 gfb lancaster sd.pdf": {title: 2026-2027 Final General Fund Budget}
 
+base_printed:                                # base-year figures the form prints (the build checks each)
+  property_tax: {doc: "2026-27 gfb lancaster sd.pdf", page: 6, value: 85734805}     # 6111 Current Real Estate Taxes
+  interest:     {doc: "2026-27 gfb lancaster sd.pdf", page: 6, value: 400000}       # 6500 Earnings on Investments
+
 text:
   lede: >-
     What the School District's General Fund would need from {first} to {last} to keep paying for what its {base}
     budget pays for, if prices rise as forecast and the tax rate stays where it is. This is this site's arithmetic on
-    the District's published figures, not a District forecast; the District publishes none.
+    the District's published figures, not a District forecast: the District prints no multi-year projection of its
+    own.
   base: >-
     The {base} budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It also budgets
     {financing} from an intrafund transfer and borrowing, more than the gap, and the projection does not assume either

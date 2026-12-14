@@ -48,7 +48,9 @@ from build_projects import doc_path  # noqa: E402
 REVENUE = "Revenue"   # the category app.js and the builders read as income (build_county.py / build_school.py REVENUE)
 NOT_RECURRING = ("transfer", "charge", "draw", "borrowing")   # budget.json `not_income` kinds: never carried forward
 SLOTS = {"first", "last", "base", "spending", "recurring", "gap", "financing", "draw", "reserve", "balance",
-         "runs_out", "rate", "scenario", "scenario_title", "act1_year", "act1"}
+         "runs_out", "rate", "scenario", "scenario_title", "act1_year", "act1",
+         "stage", "r_year", "r_prev", "r_rate", "r_rate_prev", "r_av_now", "r_av_pct", "r_levy", "r_levy_prev",
+         "r_growth", "r_av_factor"}
 TOLERANCE = 1.0       # dollars: the model's base against the printed totals (rounding of cents only)
 
 
@@ -165,6 +167,18 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     line = {ln["t"]: ln for ln in entry["lines"]}
     rdoc = B["docs"][entry["doc"]]
     rdoc = rdoc if isinstance(rdoc, str) else rdoc.get("file")
+
+    # Figures the base year's documents print as one line: cite them instead of calling them calculated, and never
+    # take the content file's word for the value — the build compares it with the figure it read.
+    computed = {"property_tax": b["prop"], "interest": b["interest"], "debt": b["debt"], "financing": b["fin"]}
+    printed = {}
+    for slot, spec in (cfg.get("base_printed") or {}).items():
+        if slot not in computed:
+            raise ProjectionError(f"{where}: base_printed has no slot {slot!r}; it fills {sorted(computed)}")
+        if abs(float(spec["value"]) - computed[slot]) > TOLERANCE:
+            raise ProjectionError(f"{gov.id}: base_printed.{slot} says {float(spec['value']):,.2f} but the {base_y} "
+                                  f"budget reads {computed[slot]:,.2f}; fix the figure or its page, not the check")
+        printed[slot] = {"v": float(spec["value"]), **ref(spec["doc"], spec["page"])}
     income_all = b["prop"] + b["other"] + b["interest"] + b["fin"]
     for t, ours in (("revenues", income_all), ("expenditures", -b["spend"])):
         if abs(line[t]["v"] - ours) > TOLERANCE:
@@ -230,6 +244,31 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         raise ProjectionError(f"{gov.id}: mapping/tax_rates.csv has no real_estate rate for {base_y}")
     rate = {"mills": float(rate_row["rate"]), **ref(*_src(rate_row["source"]))}
 
+    # The newest year is a reassessment year: its rate stands on values the year before's did not, so the page says so
+    # rather than letting a projected rate be read against the rate before it.
+    reassess = None
+    if av[-1]["reassessment"] and bool(m.get("rate_shown")):
+        prev = av[-2]
+        prev_y = int(prev["y"])
+        prev_rate_row = next((r for r in _rows(gov.mapping / "tax_rates.csv")
+                              if r["tax"] == "real_estate" and int(r["year"]) == prev_y), None)
+        reassess = {"year": base_y, "prev": prev_y, "rate": rate["mills"],
+                    "rate_prev": float(prev_rate_row["rate"]) if prev_rate_row else None,
+                    "av_now": av[-1]["v"], "av_prev": prev["v"], "av_pct": av[-1]["v"] / prev["v"] - 1,
+                    "levy_prev": round(hist[prev_y]["prop"]), "levy": round(b["prop"]),
+                    "growth": round(b["prop"] - hist[prev_y]["prop"])}
+    used_r = {s for s in slots(cfg["text"]) if s.startswith("r_")}
+    if used_r and not reassess:
+        raise ProjectionError(f"{where}: the text uses {sorted(used_r)}, but {base_y} is not a reassessment year "
+                              "with a rate on the same valuation base")
+    if reassess and reassess["rate_prev"] is None:
+        raise ProjectionError(f"{gov.id}: the text describes a reassessment, but mapping/tax_rates.csv has no "
+                              f"{reassess['prev']} real_estate rate to contrast it with")
+
+    # The newest budget's stage, from budget.json: a proposal the page must say is not adopted yet.
+    prop_doc = B.get("proposed") or {}
+    stage = "proposed " if prop_doc.get("proposal") is True and int(prop_doc.get("year", -1)) == base_y else ""
+
     def run(shift=0.0, other_rule="real", interest_trend=False):
         nd, prop, oth = b["spend"] - b["debt"], b["prop"], b["other"]
         intr = b["interest"]
@@ -285,7 +324,8 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                  "other": rnd(b["other"]), "interest": rnd(b["interest"]), "financing": rnd(b["fin"]),
                  "recurring": rnd(b["prop"] + b["other"] + b["interest"]),
                  "gap": rnd(b["spend"] - b["prop"] - b["other"] - b["interest"]),
-                 "printed": {t: {"v": line[t]["v"], **ref(rdoc, line[t]["p"])} for t in ("revenues", "expenditures", "ending")},
+                 "printed": {t: {"v": line[t]["v"], **ref(rdoc, line[t]["p"])} for t in ("revenues", "expenditures", "ending")}
+                            | printed,
                  "draw": rnd(-line["surplus"]["v"]) if line["surplus"]["v"] < 0 else 0},
         "history": [{"y": y, **{k: rnd(v) for k, v in r.items()}} for y, r in hist.items()],
         "inflation": infl,
@@ -294,6 +334,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         "assessed_value": {"years": av, "growth": g_av, "steps": [[a["y"], c["y"]] for a, c in steps]},
         "other_growth": {"years": other_rows, "real": r_real, "nominal": r_nom, "n": len(used)},
         "rate": rate, "rate_shown": bool(m.get("rate_shown")), "act1": m.get("act1"),
+        "stage": stage, "reassess": reassess,
         "debt": debt,
         "projection": [{**p, **{k: rnd(p[k]) for k in ("spending", "debt", "prop", "other", "interest", "shortfall", "balance")}}
                        for p in proj],

@@ -21,6 +21,10 @@ documents:                                   # every file a figure on the page o
   County-Resolution-78-of-2026.pdf:
     title: "Resolution No. 78 of 2026: the County of Lancaster's proposed 2027 budget"
     url: https://www.lancastercountypa.gov/DocumentCenter/View/23090/Resolution-No-78-of-2026--2027-Proposed-Budget
+  County-2027-Budget-Book.pdf:
+    title: 2027 Budget Book, General Fund (the real-estate tax line the projection grows)
+  County-2027-Budget-Presentation.pdf:
+    title: 2027 Budget presentation (the indirect/intra-county revenue line and the 2026 forecast)
   County-Resolution-79-of-2025.pdf:
     title: "Resolution No. 79 of 2025: the County of Lancaster's 2026 budget"
     url: https://lancastercountypa.gov/DocumentCenter/View/18652/Resolution-No-79-of-2025
@@ -35,15 +39,24 @@ documents:                                   # every file a figure on the page o
     url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
     note: Copy published by LNP | LancasterOnline; the County has not posted it.
 
+base_printed:                                # base-year figures a document prints as one line (the build checks each)
+  property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
+  interest:     {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 4250000}     # Interest Earnings--2027
+  debt:         {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 19248186}    # Debt Service
+  financing:    {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
+
 text:
   lede: >-
     What the County's General Fund would need from {first} to {last} to keep paying for what its {base} budget pays
     for, with the new prison's debt, if prices rise as forecast and the tax rate stays where it is. This is this
-    site's arithmetic on the County's published figures, not a County forecast; the County publishes none.
+    site's arithmetic on the County's published figures, not a County forecast: the County prints no multi-year
+    projection of its own.
+  stage_note: >-
+    {base}: proposed, not adopted. The County's final adoption date is Wednesday, December 23, 2026.
   base: >-
-    The {base} budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It covers
-    {financing} of that with transfers and charges to other funds, and the rest, {draw}, from the {reserve}. The
-    projection starts from that gap and does not assume the transfers recur.
+    The {base} {stage}budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It covers
+    {financing} of that with other funds' payments to the General Fund and the rest, {draw}, from the {reserve}. The
+    projection starts from that gap and does not assume the payments recur.
   balance: >-
     The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
     out in {runs_out}.
@@ -58,6 +71,11 @@ text:
     uncollected. The {base} rate is {rate} mills. This is arithmetic, not a proposal: spending less, other income and
     the {reserve} are other ways a shortfall can be met, and none is modelled.
   per_value: The dollar column is the added tax a year on a property assessed at $100,000 on the {base} values.
+  reassessment: >-
+    Do not compare these rates with {r_rate_prev} mills. {base} is a reassessment year: taxable value rose
+    {r_av_pct} to {r_av_now}, and the real-estate tax stayed at {r_levy_prev} — this year's {r_levy} adds
+    {r_growth} of natural growth. Every rate and dollar figure above is on the {base} values, so a property
+    assessed at $100,000 in {r_prev} is billed on about {r_av_factor} now.
   debt: >-
     Every projected year carries option {scenario}, "{scenario_title}", from the County's financial advisors. Their
     totals include the County's existing debt and are rounded to the nearest $1 million. No bonds have been sold and

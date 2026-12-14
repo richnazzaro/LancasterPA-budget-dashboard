@@ -1789,6 +1789,15 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .pjn-t tr.pjn-base > * { font-weight: 600; border-bottom: 2px solid var(--rule, currentColor); }
 .pjn-t .num { white-space: nowrap; }
 [id^="sec-pjn-"] .table-scroll + .panel-note { margin-top: 14px; }
+/* On a phone the projection tables keep their columns and .table-scroll carries them; the year column stays in view so a
+   row never loses its year, and the hint under a table that overflows says there is more (web/app.js tableScrollHints). */
+@media (max-width: 639px) {
+  .pjn-t { min-width: 30rem; }
+  .pjn-t:has(> thead th:nth-child(7)) { min-width: 42rem; }
+  .pjn-t tbody th[scope="row"], .pjn-t thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+}
+.scroll-hint { margin: 6px 0 0; font-size: .8rem; line-height: 1.35; color: var(--muted); }
+.scroll-hint::before { content: "\2192  "; }
 
 /* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
    a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page

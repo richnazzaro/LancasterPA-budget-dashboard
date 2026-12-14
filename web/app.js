@@ -7244,15 +7244,26 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const pct = (x, d = 2) => `${x < 0 ? MINUS : ''}${Math.abs(x * 100).toFixed(d)}%`;
     const pctS = (x, d = 2) => `${x < 0 ? MINUS : '+'}${Math.abs(x * 100).toFixed(d)}%`;
     const start = P.starting_balance;
+    // A base-year figure a document prints: link the page it is printed on. A sum of printed lines keeps the house
+    // "calculated" link (calcLink), which is what that link means.
+    const bs = (k, text) => (B.printed && B.printed[k] ? prjSrc(P, text, B.printed[k]) : calcLink(text));
     const slots = {
-      first: yl(ys[0]), last: yl(ys[ys.length - 1]), base: yl(P.base_year),
+      first: yl(ys[0]), last: yl(ys[ys.length - 1]), base: yl(P.base_year), stage: P.stage || '',
       spending: prjSrc(P, money(Math.abs(B.printed.expenditures.v)), B.printed.expenditures),
-      recurring: calcLink(money(B.recurring)), gap: calcLink(money(B.gap)), financing: calcLink(money(B.financing)),
+      recurring: calcLink(money(B.recurring)), gap: calcLink(money(B.gap)),
+      financing: bs('financing', money(B.financing)),
       draw: calcLink(money(B.draw)), reserve: esc(CFG.reserve_name || 'fund balance'),
       balance: prjSrc(P, money(start.v), start), runs_out: P.runs_out ? yl(P.runs_out) : '',
       rate: prjSrc(P, String(P.rate.mills), P.rate),
       scenario: P.debt ? String(P.debt.use.n) : '', scenario_title: P.debt ? esc(P.debt.use.title) : '',
       act1_year: P.act1 ? yl(P.act1.year) : '', act1: P.act1 ? out(P.act1.source_url, `${P.act1.index_pct.toFixed(1)}%`) : '',
+      r_year: P.reassess ? yl(P.reassess.year) : '', r_prev: P.reassess ? yl(P.reassess.prev) : '',
+      r_rate: P.reassess ? String(P.reassess.rate) : '', r_rate_prev: P.reassess ? String(P.reassess.rate_prev) : '',
+      r_av_now: P.reassess ? money(P.reassess.av_now) : '', r_av_pct: P.reassess ? pct(P.reassess.av_pct) : '',
+      r_levy: P.reassess ? money(P.reassess.levy) : '',
+      r_levy_prev: P.reassess ? money(P.reassess.levy_prev) : '',
+      r_growth: P.reassess ? money(P.reassess.growth) : '',
+      r_av_factor: P.reassess ? money(100000 * (P.reassess.av_now / P.reassess.av_prev)) : '',
     };
     const fill = (t) => esc(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in slots ? slots[k] : m));
     const panel = (id, title, body) => `<section class="panel" id="sec-pjn-${id}" tabindex="-1" aria-labelledby="pjn-${id}-t">
@@ -7271,7 +7282,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <figcaption class="draw-note">Budget years are each year's budget, ${esc(fn(primFund()))} only, without transfers, charges to other funds or borrowing. The values are in the table below.</figcaption></figure>
       <div class="table-scroll"><table class="table prj-t pjn-t" aria-label="The next five years">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Spending')}</th><th scope="col" class="num">${modelHead('Property tax')}</th><th scope="col" class="num">${modelHead('Other income')}</th><th scope="col" class="num">Interest</th><th scope="col" class="num">${modelHead('Shortfall')}</th>${showBal ? `<th scope="col" class="num">${modelHead(`${CFG.reserve_name || 'Balance'} after the draw`)}</th>` : ''}</tr></thead>
-        <tbody><tr class="pjn-base"><th scope="row">${esc(yl(P.base_year))} budget</th><td class="num">${prjSrc(P, money(B.spending), B.printed.expenditures)}${B.debt ? `<span class="cap-paid-note">debt ${calcLink(money(B.debt))}</span>` : ''}</td><td class="num">${calcLink(money(B.property_tax))}</td><td class="num">${calcLink(money(B.other))}</td><td class="num">${calcLink(money(B.interest))}</td><td class="num">${calcLink(money(B.gap))}</td>${showBal ? `<td class="num">${prjSrc(P, money(start.v), start)}</td>` : ''}</tr>
+        <tbody><tr class="pjn-base"><th scope="row">${esc(yl(P.base_year))}${P.stage ? ' proposed' : ' budget'}</th><td class="num">${prjSrc(P, money(B.spending), B.printed.expenditures)}${B.debt ? `<span class="cap-paid-note">debt ${bs('debt', money(B.debt))}</span>` : ''}</td><td class="num">${bs('property_tax', money(B.property_tax))}</td><td class="num">${calcLink(money(B.other))}</td><td class="num">${bs('interest', money(B.interest))}</td><td class="num">${calcLink(money(B.gap))}</td>${showBal ? `<td class="num">${prjSrc(P, money(start.v), start)}</td>` : ''}</tr>
         ${rows.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${money(r.spending)}${r.debt ? `<span class="cap-paid-note">debt ${money(r.debt)}</span>` : ''}</td><td class="num">${money(r.prop)}</td><td class="num">${money(r.other)}</td><td class="num">${money(r.interest)}</td><td class="num">${money(r.shortfall)}</td>${showBal ? `<td class="num${r.balance < 0 ? ' neg' : ''}">${money(r.balance)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 
     // Where the money would come from: the rate rise that closes each year's shortfall from the property tax alone.
@@ -7279,7 +7290,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const tax = `${note(fill(X.tax))}<div class="table-scroll"><table class="table prj-t pjn-t" aria-label="Rate rise to close each year's shortfall">
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">${modelHead('Shortfall')}</th><th scope="col" class="num">${modelHead('Rate rise to close it')}</th>${rateCols ? `<th scope="col" class="num">${modelHead('Rate, in mills')}</th><th scope="col" class="num">${modelHead('Added tax per $100,000')}</th>` : ''}</tr></thead>
         <tbody>${rows.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${money(r.shortfall)}</td><td class="num">${pctS(r.rise)}${P.act1 && r.y === P.act1.year && r.rise * 100 > P.act1.index_pct ? `<span class="cap-paid-note">above the ${esc(P.act1.index_pct.toFixed(1))}% index</span>` : ''}</td>${rateCols ? `<td class="num">${r.mills.toFixed(4)}</td><td class="num">$${r.per_100k.toFixed(2)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
-      ${note(fill(X.per_value))}`;
+      ${note(fill(X.per_value))}${P.reassess && X.reassessment ? note(fill(X.reassessment)) : ''}`;
 
     // The debt the projection carries, beside the other published options.
     let debt = note(fill(X.debt));
@@ -7298,7 +7309,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <li>Spending other than debt starts at the ${esc(yl(P.base_year))} budget and rises by forecast inflation: ${esc(infList)} (${out(fcSrc.url, 'Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters')}, published ${esc(longDate(fcSrc.released))}${inf.some((x) => x.basis === 'ten_year_average') ? `; after ${esc(yl(inf.filter((x) => x.basis !== 'ten_year_average').slice(-1)[0]?.y ?? ys[0]))} the survey prints only its ten-year average, used for each later year` : ''}).</li>
         <li>${P.debt ? `Debt service follows option ${P.debt.use.n} below; it replaces the budget's own debt-service lines.` : 'Debt service is inside spending and grows with it.'}</li>
         <li>Property tax stays at today's rate and grows only as fast as taxable assessed value grew, ${calcLink(pct(av.growth, 3))} a year on average (${av.steps.map(([a, c]) => `${yl(a)} to ${yl(c)}`).join(', ')})${av.years.some((v) => v.reassessment) ? '; the reassessment year is not counted' : ''}.</li>
-        <li>Other income grows at its own average after inflation, ${calcLink(pctS(og.real))} a year over ${og.n} budget years, plus forecast inflation. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${calcLink(money(B.interest))}.</li>
+        <li>Other income grows at its own average after inflation, ${calcLink(pctS(og.real))} a year over ${og.n} budget years, plus forecast inflation. Interest earnings stay at the ${esc(yl(P.base_year))} budget's ${bs('interest', money(B.interest))}.</li>
         <li>Transfers, charges to other funds, borrowing and draws on the ${esc(CFG.reserve_name || 'fund balance')} are not counted as income in any projected year.</li></ul>
       <details class="values"><summary>The figures behind these</summary>
         <div class="table-scroll"><table class="table prj-t" aria-label="Taxable assessed value"><caption class="prj-cap">Taxable assessed value, as printed</caption>
@@ -7321,7 +7332,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (${out(d.url, 'published here')})` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul></details>`;
 
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(P.title)}</h1>
-        <p class="lede-sm">${fill(X.lede)}</p></header>
+        <p class="lede-sm">${fill(X.lede)}</p>${P.stage && X.stage_note ? `<p class="lede-sm prj-status">${fill(X.stage_note)}</p>` : ''}</header>
       ${panel('start', 'Where it starts', startP)}
       ${panel('next', 'The next five years', table)}
       ${panel('tax', 'If the tax closed the gap', tax)}
@@ -7329,7 +7340,25 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${panel('method', 'How the projection is made', method)}
       ${panel('firm', 'How firm is this?', `${note('Each row changes one assumption and leaves the rest as above.')}${firm}`)}
       ${panel('limits', 'What this does not do', limits)}`;
-    return { html, after: () => drawProjection(P) };
+    return { html, after: () => { drawProjection(P); tableScrollHints(); } };
+  }
+  /* A table wider than its box says so — on a phone the projection tables lose their money columns off the right edge and
+     nothing told the reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. */
+  function tableScrollHints() {
+    document.querySelectorAll('#view .table-scroll').forEach((box) => {
+      if (box.dataset.hinted) return;
+      box.dataset.hinted = '1';
+      const hint = document.createElement('p');
+      hint.className = 'scroll-hint';
+      hint.textContent = 'Scroll sideways to see every column.';
+      box.after(hint);
+      const sync = () => { hint.hidden = box.scrollWidth <= box.clientWidth + 2; };
+      sync();
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
+      box.addEventListener('scroll', () => {
+        if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) hint.hidden = true;
+      }, { passive: true });
+    });
   }
   function drawProjection(P) {
     if (!window.Chart) return;
