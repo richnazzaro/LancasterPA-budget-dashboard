@@ -65,7 +65,7 @@ base_printed:                                # base-year figures a document prin
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
   interest:     {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 4250000}     # Interest Earnings--2027
   debt:         {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 19248186}    # Debt Service
-  financing:    {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
+  charges:      {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
 
 text:
   lede: >-
@@ -76,9 +76,9 @@ text:
   stage_note: >-
     {base}: proposed, not adopted. The County's final adoption date is Wednesday, December 23, 2026.
   base: >-
-    The {base} {stage}budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It covers
-    {financing} of that with other funds' payments to the General Fund and the rest, {draw}, from the {reserve}. The
-    projection starts from that gap and does not assume the payments recur.
+    The {base} {stage}budget spends {spending} and expects {recurring} in recurring income, including {charges} of
+    indirect/intra-county revenue from the County's other funds: a gap of {gap}, which it covers from the {reserve}.
+    The projection starts from that gap.
   balance: >-
     The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
     out in {runs_out}.

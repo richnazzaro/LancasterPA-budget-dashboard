@@ -17,8 +17,10 @@ The model ("current services, current law"), for each year after the newest budg
                               repriced with inflation); its growth after inflation (mapping/inflation.csv) plus the
                               forecast price change is a comparison row
   interest earnings         = held at the newest budget's line
-  transfers, charges to other funds and borrowing (budget.json `not_income`) = none forward
-  shortfall                 = spending + debt - property tax - other income - interest
+  charges from other funds  = budget.json `not_income` kind `charge` (the site counts them as the paid fund's income):
+                              the newest budget's, grown by their own mean yearly change over every budget year
+  transfers, borrowing and draws (the other `not_income` kinds) = none forward
+  shortfall                 = spending + debt - property tax - other income - interest - charges
   rate rise to close it     = shortfall / the projected real-estate line
 
 Inputs: budget.json (the built budget: its series, accounts, not_income and reserve), content/projection.yaml (which
@@ -48,8 +50,9 @@ import govconfig  # noqa: E402
 from build_projects import doc_path  # noqa: E402
 
 REVENUE = "Revenue"   # the category app.js and the builders read as income (build_county.py / build_school.py REVENUE)
-NOT_RECURRING = ("transfer", "charge", "draw", "borrowing")   # budget.json `not_income` kinds: never carried forward
-SLOTS = {"first", "last", "base", "spending", "recurring", "gap", "financing", "draw", "reserve", "balance",
+NOT_RECURRING = ("transfer", "draw", "borrowing")   # budget.json `not_income` kinds: never carried forward
+CHARGE = "charge"   # a charge between the government's own funds: the paid fund's income (AGENTS.md), carried forward
+SLOTS = {"first", "last", "base", "spending", "recurring", "gap", "financing", "charges", "draw", "reserve", "balance",
          "runs_out", "rate", "scenario", "scenario_title", "act1_year", "act1",
          "stage", "r_year", "r_prev", "r_rate", "r_rate_prev", "r_av_now", "r_av_pct", "r_levy", "r_levy_prev",
          "r_growth", "r_av_factor"}
@@ -136,13 +139,15 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         y, measure = key.split("|")
         if measure != "budget":
             continue
-        r = dict(prop=0.0, other=0.0, interest=0.0, fin=0.0, spend=0.0, debt=0.0)
+        r = dict(prop=0.0, other=0.0, interest=0.0, charge=0.0, fin=0.0, spend=0.0, debt=0.0)
         for i, ai in enumerate(s["a"]):
             a, v = acc[ai], s["v"][i]
             if not v or funds[a[2]] != fund:
                 continue
             if cats[a[5]] == REVENUE:
-                if ni.get(str(ai)) in NOT_RECURRING:
+                if ni.get(str(ai)) == CHARGE:
+                    r["charge"] += v
+                elif ni.get(str(ai)) in NOT_RECURRING:
                     r["fin"] += v
                 elif a[0] in prop_codes:
                     r["prop"] += v
@@ -200,7 +205,8 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
 
     # Figures the base year's documents print as one line: cite them instead of calling them calculated, and never
     # take the content file's word for the value — the build compares it with the figure it read.
-    computed = {"property_tax": b["prop"], "interest": b["interest"], "debt": b["debt"], "financing": b["fin"]}
+    computed = {"property_tax": b["prop"], "interest": b["interest"], "debt": b["debt"], "financing": b["fin"],
+                "charges": b["charge"]}
     printed = {}
     for slot, spec in (cfg.get("base_printed") or {}).items():
         if slot not in computed:
@@ -209,7 +215,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
             raise ProjectionError(f"{gov.id}: base_printed.{slot} says {float(spec['value']):,.2f} but the {base_y} "
                                   f"budget reads {computed[slot]:,.2f}; fix the figure or its page, not the check")
         printed[slot] = {"v": float(spec["value"]), **ref(spec["doc"], spec["page"])}
-    income_all = b["prop"] + b["other"] + b["interest"] + b["fin"]
+    income_all = b["prop"] + b["other"] + b["interest"] + b["charge"] + b["fin"]
     for t, ours in (("revenues", income_all), ("expenditures", -b["spend"])):
         if abs(line[t]["v"] - ours) > TOLERANCE:
             raise ProjectionError(f"{gov.id}: the model's {base_y} {t} {ours:,.2f} do not equal the printed "
@@ -239,6 +245,13 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         raise ProjectionError(f"{gov.id}: the projection needs at least two budget years to measure other income's growth")
     used = [r for r in other_rows if r["real"] is not None]
     r_nom = statistics.mean(r["nominal"] for r in other_rows)
+
+    # Charges from the government's other funds: their own mean yearly change over every year both budgets carry them.
+    charge_rows = [{"y": c, "nominal": hist[c]["charge"] / hist[a]["charge"] - 1}
+                   for a, c in zip(ys, ys[1:]) if hist[a]["charge"] and hist[c]["charge"]]
+    if b["charge"] and not charge_rows:
+        raise ProjectionError(f"{gov.id}: the {base_y} budget has charges from other funds but no earlier year to grow them from")
+    r_chg = statistics.mean(r["nominal"] for r in charge_rows) if b["charge"] else 0.0
     r_real = statistics.mean(r["real"] for r in used) if used else None
 
     # The forecast price change, one published figure per projected year.
@@ -300,9 +313,9 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     prop_doc = B.get("proposed") or {}
     stage = "proposed " if prop_doc.get("proposal") is True and int(prop_doc.get("year", -1)) == base_y else ""
 
-    def run(shift=0.0, other_rule="nominal", interest_trend=False):
+    def run(shift=0.0, other_rule="nominal", interest_trend=False, charges=True):
         nd, prop, oth = b["spend"] - b["debt"], b["prop"], b["other"]
-        intr = b["interest"]
+        intr, chg = b["interest"], b["charge"] if charges else 0.0
         out = []
         for k, y in enumerate(years):
             pi = infl[k]["pct"] + shift
@@ -312,10 +325,11 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
             oth *= step
             if interest_trend:
                 intr *= step
+            chg *= 1 + r_chg
             d = debt["use"]["years"][k]["v"] if debt else 0.0
-            short = nd + d - prop - oth - intr
+            short = nd + d - prop - oth - intr - chg
             out.append({"y": y, "inflation": pi, "spending": nd + d, "debt": d, "prop": prop, "other": oth,
-                        "interest": intr, "shortfall": short, "rise": short / prop})
+                        "interest": intr, "charge": chg, "shortfall": short, "rise": short / prop})
         return out
 
     proj = run()
@@ -338,7 +352,9 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                    *([sens(f"Other income keeps its past gap to prices ({'+' if r_real >= 0 else '−'}{abs(r_real) * 100:.2f}% a year "
                                 "after inflation) while prices rise as forecast",
                                 run(other_rule="real"))] if used else []),
-                   sens("Interest earnings grow with other income", run(interest_trend=True))]
+                   sens("Interest earnings grow with other income", run(interest_trend=True)),
+                   *([sens("Charges paid by other funds stop after the budget year", run(charges=False))]
+                     if b["charge"] else [])]
     if debt:
         for s in debt["compare"]:
             alt = run()
@@ -354,9 +370,10 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         "nav": cfg.get("nav"), "title": cfg.get("title"),
         "docs": docs, "base_year": base_y, "years": years,
         "base": {"spending": rnd(b["spend"]), "debt": rnd(b["debt"]), "property_tax": rnd(b["prop"]),
-                 "other": rnd(b["other"]), "interest": rnd(b["interest"]), "financing": rnd(b["fin"]),
-                 "recurring": rnd(b["prop"] + b["other"] + b["interest"]),
-                 "gap": rnd(b["spend"] - b["prop"] - b["other"] - b["interest"]),
+                 "other": rnd(b["other"]), "interest": rnd(b["interest"]), "charges": rnd(b["charge"]),
+                 "financing": rnd(b["fin"]),
+                 "recurring": rnd(b["prop"] + b["other"] + b["interest"] + b["charge"]),
+                 "gap": rnd(b["spend"] - b["prop"] - b["other"] - b["interest"] - b["charge"]),
                  "printed": {t: {"v": line[t]["v"], **ref(rdoc, line[t]["p"])} for t in ("revenues", "expenditures", "ending")}
                             | printed,
                  "draw": rnd(-line["surplus"]["v"]) if line["surplus"]["v"] < 0 else 0},
@@ -370,10 +387,12 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         "other_growth": {"years": other_rows, "nominal": r_nom, "n": len(other_rows),
                          "first": other_rows[0]["y"], "last": other_rows[-1]["y"],
                          "real": r_real, "n_real": len(used)},
+        "charge_growth": ({"years": charge_rows, "nominal": r_chg, "n": len(charge_rows),
+                           "first": charge_rows[0]["y"], "last": charge_rows[-1]["y"]} if b["charge"] else None),
         "rate": rate, "rate_shown": bool(m.get("rate_shown")), "act1": m.get("act1"),
         "stage": stage, "reassess": reassess,
         "debt": debt,
-        "projection": [{**p, **{k: rnd(p[k]) for k in ("spending", "debt", "prop", "other", "interest", "shortfall", "balance")}}
+        "projection": [{**p, **{k: rnd(p[k]) for k in ("spending", "debt", "prop", "other", "interest", "charge", "shortfall", "balance")}}
                        for p in proj],
         "starting_balance": {"v": line["ending"]["v"], **ref(rdoc, line["ending"]["p"])},
         "runs_out": runs_out,

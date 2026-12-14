@@ -590,10 +590,14 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `base_printed.debt.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
 | `base_printed.debt.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.debt.value` | number | yes | The figure as printed, in dollars. |  |
-| `base_printed.financing` | group of fields | no | The revenue from other funds that covers part of the gap, as printed, in dollars (the County's Indirect/Intra-County Revenue, presentation p. 8). |  |
+| `base_printed.financing` | group of fields | no | The one-time money that covers part of the gap — transfers in and borrowing (budget.json not_income kinds transfer and borrowing) — as printed, in dollars, where a document prints it as one line. |  |
 | `base_printed.financing.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
 | `base_printed.financing.page` | whole number | yes | The PDF page the figure is printed on. |  |
 | `base_printed.financing.value` | number | yes | The figure as printed, in dollars. |  |
+| `base_printed.charges` | group of fields | no | Charges the government's other funds pay this fund (budget.json not_income kind charge), as printed, in dollars: recurring income the projection carries forward (the County's Indirect/Intra-County Revenue, presentation p. 8). |  |
+| `base_printed.charges.doc` | text | yes | The file's name or path inside sources/; it must also be listed under documents. |  |
+| `base_printed.charges.page` | whole number | yes | The PDF page the figure is printed on. |  |
+| `base_printed.charges.value` | number | yes | The figure as printed, in dollars. |  |
 | `history_lines` | list | no | Lines a past year's shown book leaves out although it prints them in a total, taken from another book that prints the line for the same year. The model's history adds each one; the build stops unless the line is absent from that year's budget and present, at this value, in the named book's processed rows on that page. The page prints each note under the chart. |  |
 | `history_lines[].year` | whole number | yes | The budget year the line belongs to (a past year, never the newest). |  |
 | `history_lines[].slot` | one of: `property_tax`, `interest`, `other` | yes | Which part of recurring income the line counts in; property_tax and interest must be one of the model's lines for that slot. |  |
@@ -604,7 +608,7 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `history_lines[].note` | text | yes | The sentence under the chart; {year} and {value} (linked to the page) are filled in. |  |
 | `text` | group of fields | yes | The page's sentences. {slots} are filled from the data: first, last, base, stage, spending, recurring, gap, financing, draw, reserve, balance, runs_out, rate, scenario, scenario_title, act1_year, act1, and (only where the newest year is a reassessment) r_year, r_prev, r_rate, r_rate_prev, r_av_now, r_av_pct, r_levy, r_levy_prev, r_growth, r_av_factor. An unknown slot, or a reassessment slot in a government without one, stops the build. |  |
 | `text.lede` | text | yes | The opening paragraph: what the page asks, that it is this site's arithmetic, and that the government prints no multi-year projection. {stage} is "proposed " or empty. |  |
-| `text.base` | text | yes | The newest budget's spending, recurring income, gap, the revenue from other funds covering part of it, and the draw on the reserve. |  |
+| `text.base` | text | yes | The newest budget's spending, recurring income (with any charges other funds pay this fund, {charges}), gap, the one-time money covering part of it ({financing}), and the draw on the reserve. |  |
 | `text.balance` | text | yes | The reserve at year end and the year that drawing every shortfall would exhaust it. |  |
 | `text.balance_lasts` | text | yes | The same sentence where the reserve lasts through the last projected year. |  |
 | `text.balance_none` | text | yes | The sentence shown instead where the reserve starts at or below zero: there is nothing to draw on. |  |
