@@ -194,6 +194,29 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     if not b["prop"]:
         raise ProjectionError(f"{where}: no {fund} line {sorted(prop_codes)} in the {base_y} budget")
 
+    # The base year's budget lines behind each figure, as positions in budget.json's series, so the page can list them
+    # with their own pages (the "show the work" fold). The groups must add up to the figures the model starts from.
+    base_key = f"{base_y}|budget"
+    parts = {g: [] for g in ("spend", "debt", "prop", "other", "interest", "charge", "fin")}
+    sb = B["series"][base_key]
+    for i, (ai, v) in enumerate(zip(sb["a"], sb["v"])):
+        a = acc[ai]
+        if not v or funds[a[2]] != fund:
+            continue
+        if cats[a[5]] == REVENUE:
+            kind = ni.get(str(ai))
+            g = ("charge" if kind == CHARGE else "fin" if kind in NOT_RECURRING else "prop" if a[0] in prop_codes
+                 else "interest" if a[0] in int_codes else "other")
+        else:
+            g = "debt" if a[0] in debt_codes else "spend"
+        parts[g].append(i)
+    want = {"spend": b["spend"] - b["debt"], "debt": b["debt"], "prop": b["prop"], "other": b["other"],
+            "interest": b["interest"], "charge": b["charge"], "fin": b["fin"]}
+    for g, idx in parts.items():
+        got = sum(sb["v"][i] for i in idx)
+        if abs(got - want[g]) > TOLERANCE:
+            raise ProjectionError(f"{gov.id}: the {base_y} {g} lines add to {got:,.2f}, not the model's {want[g]:,.2f}")
+
     # The base must be the government's own printed totals: its reserve chain for the newest year.
     entry = next((e for e in (B.get("reserve") or {}).get("entries") or []
                   if int(e["year"]) == base_y and e.get("measure") == "budget"), None)
@@ -378,6 +401,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                             | printed,
                  "draw": rnd(-line["surplus"]["v"]) if line["surplus"]["v"] < 0 else 0},
         "history": [{"y": y, **{k: rnd(v) for k, v in r.items()}} for y, r in hist.items()],
+        "parts": {"key": base_key, "groups": parts},
         "history_lines": [{"y": f["y"], "slot": f["slot"], "v": rnd(f["v"]), "note": f["note"], **ref(f["doc"], f["page"])}
                           for f in fills],
         "inflation": infl,

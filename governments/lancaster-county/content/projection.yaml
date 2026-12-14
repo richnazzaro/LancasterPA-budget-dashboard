@@ -1,6 +1,6 @@
 # The Budget Projection page (/county/budget-projection). scripts/build_projections.py reads this file with the built
 # budget.json and the government's mapping/assessed_values.csv, inflation_forecast.csv, inflation.csv, tax_rates.csv
-# and financing_scenario_years.csv, and writes web/data/county/projection.json. The page computes nothing.
+# and financing_scenario_years.csv, and writes web/data/county/projection.json. The page computes no model figure.
 #
 # This is a model, not a County figure. Every sentence says what the arithmetic does and what it leaves out; none
 # says what the County should do. {slots} are filled by the builder from the data; an unknown slot fails the build.

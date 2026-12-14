@@ -1791,6 +1791,12 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 /* Budget Projection (/<route>/budget-projection): the newest budget's row opens each model table */
 .pjn-t tr.pjn-base > * { font-weight: 600; border-bottom: 2px solid var(--rule, currentColor); }
 .pjn-t .num { white-space: nowrap; }
+.pjn-t tr.pjn-sum > * { font-weight: 600; border-top: 1px solid var(--rule, currentColor); }
+.pjn-work td:nth-child(2) { color: var(--muted); font-size: .85rem; min-width: 11rem; }
+.pjn-code { color: var(--muted); font-size: .78rem; font-weight: 400; }
+.pjn-fold-note { color: var(--muted); font-weight: 400; }
+.pjn-lines { margin-left: 0; }
+.pjn-lines .pjn-lines { margin-left: 1rem; }
 [id^="sec-pjn-"] .table-scroll + .panel-note { margin-top: 14px; }
 /* On a phone the projection tables keep their columns and .table-scroll carries them; the year column stays in view so a
    row never loses its year, and the hint under a table that overflows says there is more (web/app.js tableScrollHints). */
