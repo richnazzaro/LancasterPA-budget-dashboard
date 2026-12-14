@@ -34,14 +34,14 @@ base_printed:                                # base-year figures the form prints
 
 text:
   lede: >-
-    What the School District's General Fund would need from {first} to {last} to keep paying for what its {base}
-    budget pays for, if prices rise as forecast and the tax rate stays where it is. This is this site's arithmetic on
-    the District's published figures, not a District forecast: the District prints no multi-year projection of its
-    own.
+    What the School District's General Fund would need from {first} to {last}. It needs that much to keep paying
+    for what its {base} budget pays for. That holds if prices rise as forecast and the tax rate stays where it
+    is. This is this site's arithmetic on the District's published figures, not a District forecast. The
+    District prints no multi-year projection of its own.
   base: >-
-    The {base} budget spends {spending} and expects {recurring} in recurring income: a gap of {gap}. It also budgets
-    {financing} from an intrafund transfer and borrowing, more than the gap, and the projection does not assume either
-    will recur.
+    The {base} budget spends {spending} and expects {recurring} in recurring income. That leaves a gap of {gap}.
+    It also budgets {financing} from an intrafund transfer and borrowing, which is more than the gap. The
+    projection does not assume either will recur.
   balance: >-
     The {reserve} is estimated at {balance} at the end of {base}. Drawn on for each year's shortfall, it would run
     out in {runs_out}.
@@ -51,17 +51,19 @@ text:
   balance_none: >-
     The {reserve} is estimated at {balance} at the end of {base}, so there is nothing to draw on.
   tax: >-
-    If the real-estate tax alone closed each year's shortfall, the rate would have to rise by the percentage shown:
-    the shortfall divided by that year's projected real-estate tax line. The {base} rate is {rate} mills. Under Act 1
-    of 2006 an increase larger than the index needs a voter referendum or an exception the Department of Education
-    grants; the index for {act1_year} is {act1}. This is arithmetic, not a proposal.
+    If the real-estate tax alone closed each year's shortfall, the rate would have to rise by the percentage
+    shown. That percentage is the shortfall divided by that year's projected real-estate tax line. The {base}
+    rate is {rate} mills. Under Act 1 of 2006, an increase larger than the index needs a voter referendum. The
+    other route is an exception the Department of Education grants. The index for {act1_year} is {act1}. This is
+    arithmetic, not a proposal.
   per_value: >-
-    No millage or dollar figure is shown for the projected years: the County's 2027 reassessment changes the values
-    the District's {act1_year} rate is set on, and a rate is never applied across two valuation bases.
+    No millage or dollar figure is shown for the projected years. The County's 2027 reassessment changes the
+    values the District's {act1_year} rate is set on. A rate is never applied across two valuation bases.
   debt: >-
-    The District's debt service is inside its spending and grows with it; this site holds no payment schedule for it.
+    The District's debt service is inside its spending and grows with it. This site holds no payment schedule for
+    it.
   limits:
-    - It does not predict a recession, a new labor contract, a change in state funding, the reassessment's effect or any decision the District has not made.
-    - It assumes the share of tax collected and the mix of income stay as budgeted, and that one-time money does not recur.
+    - It does not predict a recession or a new labor contract. It does not predict a change in state funding or the reassessment's effect. It does not predict any decision the District has not made.
+    - It assumes the share of tax collected stays as budgeted. It assumes the mix of income stays as budgeted too. It also assumes one-time money does not recur.
     - It covers the General Fund only.
-    - Where a District document prints a figure for a year, the rest of this site shows the document's figure, never this model's.
+    - A District document may print a figure for a year. The rest of this site then shows the document's figure. It never shows this model's figure for that year.
