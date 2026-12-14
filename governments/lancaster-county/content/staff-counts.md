@@ -1,11 +1,15 @@
 <!-- block: staff_counts_lede -->
-The County counts its staff three ways, in three documents, and this section keeps them apart: full-time employees by function at fiscal year end, from the annual financial report; employees by department on December 31, from the budget presentation; and funded positions from the budget. A funded position is a slot the budget pays for, whether or not someone is in it yet. The three count different things over different periods, so they are never added together and never share one chart.
+The County counts its staff three ways, in three documents, and this section keeps them apart. The first is full-time
+employees by function at fiscal year end, from the annual financial report. The second is employees by department on
+December 31, from the budget presentation. The third is funded positions from the budget. A funded position is a slot
+the budget pays for, whether or not someone is in it yet. The three count different things over different periods.
+They are never added together and never share one chart.
 
 <!-- block: staff_counts_time -->
 Full-time employees by function
 
 <!-- block: staff_counts_time_note -->
-Each year is the County's fiscal year-end count of full-time employees by function, from Table 15 of the Annual Comprehensive Financial Report's statistical section; the report credits the Controller's Office. The statistical section is unaudited.
+Each year is the County's fiscal year-end count of full-time employees by function. It comes from Table 15 of the Annual Comprehensive Financial Report's statistical section. The report credits the Controller's Office. The statistical section is unaudited.
 
 <!-- block: staff_counts_series -->
 Full-time employees
@@ -80,13 +84,13 @@ Funded positions
 Each year's budget says how many positions it funds. The 2025, 2026 and 2027 presentations print only the total, not the departments.
 
 <!-- block: staff_counts_funded_2027 -->
-The 2027 presentation words its figure as 1,922 staffing positions "in 2027 complement" rather than "funded", and prints no split by department or fund. {{source}}
+The 2027 presentation words its figure as 1,922 staffing positions "in 2027 complement". It does not say "funded", and it prints no split by department or fund. {{source}}
 
 <!-- block: staff_counts_funded_2025 -->
-The 2025 presentation says 317 vacant and/or no longer necessary positions were removed, and that no staffing layoffs or cuts are proposed to active positions. {{source}}
+The 2025 presentation says 317 positions were removed. They were vacant and/or no longer necessary. It says no staffing layoffs or cuts are proposed to active positions. {{source}}
 
 <!-- block: staff_counts_source_link -->
 View the presentation page
 
 <!-- block: staff_counts_notes -->
-These are three different measures: full-time employees by function at fiscal year end, employees by department on December 31, and funded positions from the budget. They are never added together or put on one axis. The site's County figures begin in {{first}}, while the staffing table in the report runs back to {{oldest}}. The County prints no year-by-year staffing schedule by department; that count would need a request under Pennsylvania's Right-to-Know Law.
+These are three different measures: full-time employees by function at fiscal year end, employees by department on December 31, and funded positions from the budget. They are never added together or put on one axis. The site's County figures begin in {{first}}. The staffing table in the report runs back to {{oldest}}. The County prints no year-by-year staffing schedule by department. That count would need a request under Pennsylvania's Right-to-Know Law.

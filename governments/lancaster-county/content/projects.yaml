@@ -8,12 +8,12 @@ documents:
     path: Projects/LCCF-Financing-Discussion-2026-03-31.pdf
     title: "Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026"
     url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
-    note: "Copy published by LNP | LancasterOnline; the County has not posted it."
+    note: "Copy published by LNP | LancasterOnline. The County has not posted it."
   debt:
     path: Projects/County-Debt-Schedule-2026.pdf
     title: County debt schedule, 2026
     url: https://www.lancastercountypa.gov/DocumentCenter/View/23120
-    note: Posted by the County as an image scan; every figure on this page was read from it.
+    note: Posted by the County as an image scan. Every figure on this page was read from it.
   design:
     path: Projects/LCCF-Design-Development-2026-01-06.pdf
     title: "Design development presentation, January 6, 2026"
@@ -70,7 +70,7 @@ documents:
 
 debt:
   title: The County's existing debt
-  note: "What the County pays each year on the bonds and notes it already owes, before any borrowing for the new prison, as its debt schedule prints it."
+  note: "What the County pays each year on the bonds and notes it already owes. No borrowing for the new prison is included. The figures are as the debt schedule prints them."
 
 equivalents:
   year: 2027
@@ -87,15 +87,15 @@ projects:
   - id: lccf
     slug: lccf
     title: New County prison (Lancaster County Correctional Facility)
-    description: "The County plans to replace Lancaster County Prison with a new facility on a site in Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/)). The design-development plans call for [1,046 beds in 22 housing units](doc:design#16). The County expects to borrow for it by issuing bonds; its 2027 budget [anticipates the first bond issue in 2027](doc:book2027#150)."
-    status: "No construction contract, bond issue or debt ordinance has been approved. On June 24, 2026 the commissioners [approved the design development phase](doc:cm0624#6), which lets construction and bid documents proceed but not bidding or construction."
+    description: "The County plans to replace Lancaster County Prison with a new facility. The site is in Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/)). The design-development plans call for [1,046 beds in 22 housing units](doc:design#16). The County expects to borrow for it by issuing bonds. Its 2027 budget [anticipates the first bond issue in 2027](doc:book2027#150)."
+    status: "No construction contract, bond issue or debt ordinance has been approved. On June 24, 2026 the commissioners [approved the design development phase](doc:cm0624#6). That lets the construction and bid documents proceed. It does not allow bidding or construction."
     facts:
       - label: Beds
-        text: "[1,046 in 22 housing units](doc:design#16), in the design-development plans"
+        text: "In the design-development plans: [1,046 in 22 housing units](doc:design#16)"
       - label: Site
         text: "Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/))"
       - label: Estimated opening
-        text: "[The County's project site gives 2029 as the estimated opening](https://lccf-pa.com/timeline-and-schedule/)"
+        text: "[The County's project site](https://lccf-pa.com/timeline-and-schedule/) gives 2029. It is the estimated opening."
       - label: Cost estimate
         text: "[$434.5 million to $497.3 million](doc:design#23) at design development (Skanska USA, January 6, 2026)"
       - label: Amount the advisors' scenarios finance
@@ -103,43 +103,43 @@ projects:
       - label: Bonds
         text: "None issued; no debt ordinance adopted"
       - label: Construction contract
-        text: "None approved. A $556,235 contract for the site enabling package (utility access, access roads, staging areas) is on the [December 15, 2026 work session agenda](doc:ag1215#46)"
+        text: "None approved. A $556,235 contract is on the [December 15, 2026 work session agenda](doc:ag1215#46). It covers the site enabling package: utility access, access roads and staging areas."
     financing: true
     links:
-      overview: "The County expects to issue bonds for a new prison; [its project page]({href}) shows the financing options presented so far and what has not been published."
+      overview: "The County expects to issue bonds for a new prison. [Its project page]({href}) shows the financing options presented so far, and what has not been published."
       departments:
         - code: C1200
-          text: "The County plans to replace the prison with a new facility; [the project page]({href}) has the decisions, cost estimates and financing options so far."
+          text: "The County plans to replace the prison with a new facility. [The project page]({href}) has the decisions so far. It also has the cost estimates and the ways to borrow."
     panels:
       glance:
         title: At a glance
       decisions:
         title: Decisions so far
-        note: "Votes and presentations, oldest first, as the commissioners' minutes and budget book record them. Each date opens the page that records it."
+        note: "Votes and presentations, oldest first. The commissioners' minutes and the budget book record them. Each date opens the page that records it."
         vote: "Vote: {vote}"
         presentation: Presentation
         decision: Decision
       estimates:
         title: Cost estimates
-        note: "Two figures from two documents: the opinion of probable cost at design development, and the planning figure the financial advisors used in every scenario. They are different measures and are not added."
+        note: "Two figures from two documents. One is the opinion of probable cost at design development. The other is the advisors' planning figure, used in every scenario. They are not the same measure. They are not added."
       budget:
         title: In the proposed 2027 budget
-        lead: "The proposed {year} budget, [scheduled for adoption on December 23, 2026](doc:res78#1), sets aside {budget} for debt service. That is exactly $3,000,000 more (calculated) than the {year} payments on the bonds and notes outstanding at the end of 2025 in the County's audited financial report, [$16,248,186](doc:acfr25#87). The County's 2026 debt schedule puts {year} at {existing}; the advisors' scenarios put it at {scenarios}. The County has not published what the $3,000,000 is for."
+        lead: "The proposed {year} budget, [scheduled for adoption on December 23, 2026](doc:res78#1), sets aside {budget} for debt service. That is exactly $3,000,000 more (calculated) than the {year} payments on the bonds and notes outstanding at the end of 2025. Those payments are in the County's audited financial report, [$16,248,186](doc:acfr25#87). The County's 2026 debt schedule puts {year} at {existing}. The advisors' scenarios put it at {scenarios}. The County has not published what the $3,000,000 is for."
         lines_note: "The 2027 budget book's Capital Reserve Fund lines for the project, as printed."
       financing:
         title: Financing options presented
-        note: "The County's financial advisors presented four ways to borrow for the facility on [March 31, 2026](doc:ws0331#2) and a fifth on [June 23, 2026](doc:ws0623#2). Each line is the County's total debt service in a year: its existing debt plus the new borrowing."
-        chart_end: "The chart ends when each scenario's payments level off; level payments continue to {maturity} (table below)."
-        caption: "Estimated – subject to change and for illustrative purposes (the advisors' words). Bars rounded to $1 million by the advisors. The grey bars are the existing debt from the chart above."
-        constant_note: "In every scenario the advisors' \"Total Project Financed\" is {financed}, repaid by {maturity}."
-        cost_note: "Each estimated total cost is the advisors' total over the life of the borrowing (principal and interest, plus other items in some scenarios), not the price of the building. The totals do not count the same things: under each is what the advisors' slide says it includes."
+        note: "The County's financial advisors presented four ways to borrow for the facility on [March 31, 2026](doc:ws0331#2). They presented a fifth on [June 23, 2026](doc:ws0623#2). Each line is the County's total debt service in a year. That is its existing debt plus the new borrowing."
+        chart_end: "The chart ends when each scenario's payments level off. Level payments continue to {maturity} (table below)."
+        caption: "Estimated – subject to change and for illustrative purposes (the advisors' words). The advisors rounded the bars to $1 million. The grey bars are the existing debt."
+        constant_note: "In every scenario the advisors' \"Total Project Financed\" is {financed}. The loan is repaid by {maturity}."
+        cost_note: "Each estimated total cost is the advisors' total over the life of the borrowing, not the price of the building. It counts principal and interest, and other items in some scenarios. The totals do not count the same things. Under each one is what the advisors' slide says it includes."
         unpublished_row: "Presented {date} under the same title as Scenario 4; its figures have not been published"
         scroll_hint: "Swipe the table sideways for the other columns."
         preferences: "Each commissioner's stated preference is in the [minutes](doc:ws0623#3)."
       equivalents:
         title: What the equivalents mean
         heading: "At 2027 values — an equivalent, not a forecast"
-        note: "These rows translate the advisors' illustrative totals into 2027 terms. They keep the tax base, the rest of the budget and prices at 2027 levels. They are not a tax estimate: the County has not decided how it will pay the added debt service. The advisors named reserves, interest earned on bond proceeds and restructuring existing debt [as ways to phase it in](doc:deck#4)."
+        note: "These rows translate the advisors' illustrative totals into 2027 terms. They keep the tax base, the rest of the budget and prices at 2027 levels. They are not a tax estimate. The County has not decided how it will pay the added debt service. The advisors named reserves, interest earned on bond proceeds and restructuring existing debt [as ways to phase it in](doc:deck#4)."
         summary_note: "Each change is that year's total minus the advisors' {base_year} figure, {base}, which their slides label \"2026 (Actual)\". The County's audited financial report schedules [$15,540,278](doc:acfr25#87) for 2026. For a property assessed at $250,000, multiply the per-$100,000 figure by 2.5."
         level_head: When payments level off
         fold: "Show all {n} years"
@@ -153,4 +153,4 @@ projects:
       - A construction contract or guaranteed maximum price
       - An estimate of what it will cost to run the new facility each year
       - A County statement of how it will pay the added debt service
-    closing: "This page will replace the advisors' scenarios with the bonds' actual repayment schedule once bonds are sold."
+    closing: "Once the bonds are sold, this page will show their actual repayment schedule. That replaces the advisors' scenarios."
