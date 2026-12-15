@@ -6730,11 +6730,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
         </form>
         <p class="panel-note tx-privacy">Your assessed values and income stay in this page: they are not sent anywhere or saved in the address.</p>
       </section>
-      <section class="panel" id="tx-chg" tabindex="-1" aria-labelledby="tx-chg-t"><h2 class="panel-title" id="tx-chg-t">How your taxes change</h2>
-        ${changeSummaryHTML(noteItems('tax'))}
-        <div id="tx-summary"></div>
-      </section>
       <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>
+        ${changeSummaryHTML(noteItems('tax'))}
         <div id="tx-result"></div>
       </section>
       ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">Earned income tax change</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
@@ -6818,7 +6815,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
         el.setAttribute('aria-describedby', bad ? `${el.id}-err ${el.id}-note` : `${el.id}-note`);
         if (err) { err.hidden = !bad; err.textContent = bad ? 'Type a dollar amount, such as 185000, 185,000 or 185k.' : ''; }
       });
-      $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
       const bi = taxByIncomeHTML(govs);
       if ($('tx-byinc')) { $('tx-byinc').hidden = !bi.on; railScroll?.(); } // the rail lists it only while it shows
@@ -6891,46 +6887,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // A change that rounds to $0 reads "No change", the words the rest of the site uses, with no percentage.
   const taxChgHTML = (d, base) => (Math.round(d) === 0 ? '<span>No change</span>'
     : `<span class="${d > 0.5 ? 'up' : d < -0.5 ? 'down' : ''}">${signMoney(d)}</span>${base ? `<span class="tx-pct">${signPct(d, base)}</span>` : ''}`);
-  // How your taxes change: one line per tax (this year → next year, and the change), then the total.
-  function taxSummaryHTML(M) {
-    const { now, next, col, all } = M;
-    const row = (name, from, to, chg, cls = '') => `<li class="tx-sum-row${cls}"><span class="tx-sum-name">${name}</span><span class="tx-sum-span">${from} → ${to}</span><span class="tx-sum-chg">${chg}</span></li>`;
-    const T = BASE.site.tax_estimate || {}, R = T.reassessment_year;
-    const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
-    // What a property line waits for, in the reader's words: the reassessment notice or the current bill.
-    const needsText = (L) => taxFill(L.needs.length > 1 ? T.needs_both_values : R && L.needs[0] >= R ? T.needs_reassessed_value : T.needs_current_value);
-    const items = M.lines.map((L) => {
-      const name = esc(taxLineName(L, M));
-      if (typed && L.needs.length && needsText(L)) return `<li class="tx-sum-row tx-sum-unset"><span class="tx-sum-name">${name}:</span><span class="tx-sum-span">${needsText(L)}</span><span class="tx-sum-chg"></span></li>`;
-      if (!L.rx) return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), `<span class="muted">${esc(taxColHead(M.next))} rate not set yet</span>`, `<span class="muted">${M.all.withNext.length ? 'Not in the total' : '—'}</span>`, ' tx-sum-unset');
-      return row(name, L.cn.amt == null ? '—' : money(L.cn.amt), L.cx.amt == null ? '—' : money(L.cx.amt), L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt));
-    });
-    let total = '', samePrompt = '';
-    if (all.same) samePrompt = `<p class="tx-deck tx-same" role="status">${taxFill(BASE.site.tax_estimate?.same_value_prompt)}</p>`;
-    else if (all.needsValue && typed) {
-      // The taxes with both values, in words; a total would be built from one side of the change.
-      const part = all.counted.map((L) => {
-        const dd = L.d, nm = taxLineName(L, M);
-        return Math.round(dd) === 0 ? `${nm} does not change, at ${money(L.cn.amt)}` : `${nm} goes ${dd > 0 ? 'up' : 'down'} by ${money(Math.abs(dd))} a year, from ${money(L.cn.amt)} to ${money(L.cx.amt)}`;
-      });
-      samePrompt = `<p class="tx-deck tx-partial" role="status">${part.length ? `${esc(part.join('. '))}. ` : ''}${taxFill(T.no_total_note)}</p>`;
-    } else if (all.withNext.length && all.counted.length) {
-      const d = all.ok ? all.to - all.from : null;
-      const word = d == null ? 'Total change' : d > 0.5 ? 'Total increase' : d < -0.5 ? 'Total decrease' : 'Total change';
-      // What the total leaves out: governments with no rate yet, and taxes still waiting for a value to apply to.
-      const scope = [];
-      if (all.unset.length) scope.push(`${all.withNext.map(govShort).join(' and ')} taxes`);
-      if (all.ok && all.missing.length) scope.push(`${andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))])} only`);
-      const who = scope.length ? ` <span class="tx-sum-who">(${esc(scope.join(', '))})</span>` : '';
-      total = row(`${word}${who}`, all.ok ? money(all.from) : '—', all.ok ? money(all.to) : '—', d == null ? '—' : taxChgHTML(d, all.from), ' tx-sum-total');
-    }
-    const head = `<p class="tx-sum-head"><span>${esc(taxColHead(now))} → ${esc(taxColHead(next, col))}</span></p>`;
-    const empty = M.lines.every((L) => L.cn.amt == null) ? '<p class="tx-deck">Type in your values above to see how your taxes change.</p>' : '';
-    const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${taxColHead(M.next)} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
-    const miss = all.needsValue ? all.missing.filter((L) => !L.needs.length) : all.missing;  // a property line waiting for a value says so on its own line
-    const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
-    return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
-  }
   // This year and next year: one table, and every bill in it written as the sum it is. Each tax a row, its rate beside
   // the value it applies to (this year's rate on this year's value, next year's on next year's — never across bases), the
   // bill closing the sum, and the change in a column of its own. Then each government's total and one total of them all,
@@ -6982,6 +6938,24 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
     else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
 
+    // The states in which a total would be wrong, in the page's own words: nothing typed yet, the same value in both years,
+    // a government with no next-year rate, a tax still waiting for a value. The table stands aside; these say why.
+    const T = BASE.site.tax_estimate || {};
+    const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
+    const empty = M.lines.every((L) => L.cn.amt == null);
+    let status = '';
+    if (all.same) status = `<p class="tx-deck tx-same" role="status">${taxFill(T.same_value_prompt)}</p>`;
+    else if (all.needsValue && typed) {
+      const part = all.counted.map((L) => {
+        const dd = L.d, nm = taxLineName(L, M);
+        return Math.round(dd) === 0 ? `${nm} does not change, at ${money(L.cn.amt)}` : `${nm} goes ${dd > 0 ? 'up' : 'down'} by ${money(Math.abs(dd))} a year, from ${money(L.cn.amt)} to ${money(L.cx.amt)}`;
+      });
+      status = `<p class="tx-deck tx-partial" role="status">${part.length ? `${esc(part.join('. '))}. ` : ''}${taxFill(T.no_total_note)}</p>`;
+    }
+    const emptyNote = empty ? '<p class="tx-deck">Type in your values above to see what each tax comes to.</p>' : '';
+    const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${taxColHead(M.next)} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
+    const miss = all.needsValue ? all.missing.filter((L) => !L.needs.length) : all.missing;
+    const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
     const rs = BASE.site.tax_estimate?.reassessment_source;
@@ -7004,11 +6978,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!unprinted.includes(t)) unprinted.push(t);
     }
     if (unprinted.length) notes.push(`Not printed in the budget book, so not linked: the ${esc(andList(unprinted))}.`);
-    return `<div class="table-scroll"><table class="table tx-table"><caption class="sr-only">Your taxes in ${esc(hNow)} and ${esc(hNext)}</caption>
+    return `${emptyNote}<div class="table-scroll"><table class="table tx-table"><caption class="sr-only">Your taxes in ${esc(hNow)} and ${esc(hNext)}</caption>
         <thead><tr><th scope="col">Tax</th><th scope="col" class="num">${esc(hNow)}</th><th scope="col" class="num">${esc(hNext)}</th><th scope="col" class="num">Change</th></tr></thead>
         <tbody>${body.join('')}</tbody>
         <tfoot>${foot.join('')}</tfoot></table></div>
-      ${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
+      ${status}${unsetNote}${missNote}${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
   }
 
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
