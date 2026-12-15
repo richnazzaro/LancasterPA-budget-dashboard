@@ -4931,9 +4931,41 @@
     if (!list.length) return '';
     const into = fund ? list.filter((s) => s.to_fund === fund) : [], out = fund ? list.filter((s) => s.from_fund === fund) : [];
     const block = (title, l, id) => (l.length ? `<section class="panel wc-moved" aria-labelledby="${id}"><h2 class="total-label" id="${id}">${title}</h2>
-      ${fund === DEFAULT_FUND || !fund ? defineMoved() : ''}<ul class="wc-shifts">${l.map((s) => shiftCard(s, c)).join('')}</ul></section>` : '');
+      ${fund === DEFAULT_FUND || !fund ? defineMoved() : ''}${id === 'wc-in' || id === 'wc-out' ? shiftFlowHTML(l, c, fund, id === 'wc-in') : ''}<ul class="wc-shifts">${l.map((s) => shiftCard(s, c)).join('')}</ul></section>` : '');
     if (!fund) return block('Moved between funds', list, 'wc-mv');
     return block(`Moved into the ${esc(fund)}`, into, 'wc-in') + block(`Moved out of the ${esc(fund)}`, out, 'wc-out');
+  }
+  /* The moves above the cards as one ruled line each: the fund the work came from, the count that moved with it (linked to
+     the position schedule that prints it) over an arrow with the work's name under it, and the fund it went to. A move the
+     pair names no positions for is drawn in dollars, with a dashed arrow, rather than as a count of nought. The total is
+     this site's own sum of the counts in view. The cards keep the dollars, the org numbers and the notes they quote. */
+  function shiftFlowHTML(list, c, fund, inOut) {
+    const arts = (c.positions?.artifacts || []).filter((a) => a.kind === 'moved');
+    const lines = [], counts = [], classes = new Set();
+    for (const s of list) {
+      const pos = s.positions?.[c.id] || null;
+      if (pos) {
+        const cls = pos.FT != null ? 'FT' : Object.keys(pos)[0], n = pos[cls];
+        // The same book page the cards' "Positions" line comes from: matched by unit and fund, since one note prints its
+        // org number with a digit too many.
+        const a = arts.find((x) => x.from_unit === s.from.unit && x.from_fund === s.from_fund && (!s.to_fund || x.fund === s.to_fund));
+        counts.push(n); classes.add(cls);
+        lines.push(`<li class="fl-line"><span class="fl-fund">${esc(s.from_fund)}</span>
+          <span class="fl-mid"><span class="fl-count">${a ? srcDoc(fmtN(n), a.d, a.p) : fmtN(n)}<small> ${clsWord(cls)}</small></span><span class="fl-arrow" aria-hidden="true"></span><span class="fl-work">${esc(s.from.label)}</span></span>
+          <span class="fl-fund to">${esc(s.to_fund)}</span></li>`);
+      } else {
+        const fv = s.from.values?.[c.from], tv = s.to?.values?.[c.to];
+        if (!fv && !tv) continue;
+        lines.push(`<li class="fl-line"><span class="fl-fund">${esc(s.from_fund)}</span>
+          <span class="fl-mid"><span class="fl-count fl-money">${lnk(fv)} → ${lnk(tv)}</span><span class="fl-arrow dash" aria-hidden="true"></span><span class="fl-work">${esc(s.from.label)} · dollars, no positions named</span></span>
+          <span class="fl-fund to fl-out">${esc(s.to_fund)}</span></li>`);
+      }
+    }
+    if (!lines.length) return '';
+    const cls = classes.has('FT') ? 'FT' : [...classes][0] || 'FT', tot = counts.reduce((a, b) => a + b, 0);
+    const head = `${clsWord(cls)} moved ${inOut ? 'into' : 'out of'} the ${fund}, ${seriesLabel(c.to)} against ${seriesLabel(c.from)}`;
+    return `<ul class="fl-lines" aria-label="${esc(head)}">${lines.join('')}</ul>
+      ${counts.length ? `<p class="fl-sum"><b>${fmtN(tot)}</b> ${clsWord(cls, tot !== 1)} moved ${inOut ? 'in' : 'out'} ${CALC_TAG}: ${counts.map(fmtN).join(' + ')}.</p>` : ''}`;
   }
   const defineMoved = () => (SENT('moved_definition') ? `<details class="define"><summary>Why this matters</summary><p>${SENT('moved_definition').replace(/\{primary\}/g, () => pfName())}</p><p class="define-more"><a href="${termHref('terms-funds')}">Every fund, and which are paid for by taxes →</a></p></details>` : '');
 
@@ -6407,6 +6439,43 @@ ${L.columns.map((keys) => `        <div class="about-col">
   let calPrintOpened = [];
   window.addEventListener('beforeprint', () => { calPrintOpened = [...document.querySelectorAll('details.cal-rules:not([open])')]; calPrintOpened.forEach((d) => { d.open = true; }); });
   window.addEventListener('afterprint', () => { calPrintOpened.forEach((d) => { d.open = false; }); calPrintOpened = []; });
+  /* The 6% test's own sums as a picture: one bar per budget, from $0 — the year before, the growth the limit allows, and
+     either the part over the limit (ink hatching) or the room left (outlined), with a tick where the limit falls. The
+     dollars are in each bar's header and its own sums under it; the bar itself is the link to the book page that prints
+     the lines, and says its budget, change and status in words. The table below stays as the text equivalent. */
+  function limitBarsHTML(T) {
+    const tests = T.tests.slice().sort((a, b) => a.year - b.year || ORDER.indexOf(a.measure) - ORDER.indexOf(b.measure));
+    const top = Math.max(...tests.map((t) => Math.max(t.value, t.limit)));
+    const step = [1, 2, 2.5, 5, 10].map((s) => s * 10 ** Math.floor(Math.log10(top / 4))).find((s) => s >= top / 4) || top;
+    const mx = Math.ceil(top / step) * step;
+    const pc = (v) => +((v / mx) * 100).toFixed(3);
+    const ticks = [];
+    for (let v = 0; v <= mx + step / 2; v += step) ticks.push(v);
+    const rows = tests.map((t) => {
+      const base = t.base.value, grow = Math.min(t.value, t.limit) - base, over = t.value - t.limit;
+      const status = t.over ? '<span class="tl-sign" aria-hidden="true">▲</span> <strong>Exceeds</strong>: needs a waiver' : 'Within';
+      const tail = t.over ? `Above the limit by ${money(over)}` : `Room left under the limit: ${money(-over)}`;
+      const parts = `<i class="lm-base" style="width:${pc(base)}%"></i><i class="lm-allow" style="width:${pc(grow)}%"></i>`
+        + (t.over ? `<i class="lm-over" style="width:${pc(over)}%"></i>` : `<i class="lm-room" style="width:${pc(-over)}%"></i>`);
+      const say = `${tlLabel(t)}: tax revenue ${money(t.value)}, ${money(base)} the year before, ${fmtPct(t.change_pct, true)} — ${t.over ? `over the ${T.limit_pct}% limit, so it needs a waiver` : `within the ${T.limit_pct}% limit`}. Opens the source page in the ${docTitle(t.doc)}.`;
+      return `<div class="lm-trow">
+        <div class="lm-t-h"><span><b>${esc(tlLabel(t))}</b> · ${money(t.value)}</span><span class="lm-t-s"><b>${fmtPct(t.change_pct, true)}</b> · ${status}</span></div>
+        <a class="lm-link" href="${pdfHref(t.doc, Math.min(...t.lines.map((l) => l[3])))}" target="_blank" rel="noopener" aria-label="${esc(say)}"><span class="lm-track" aria-hidden="true">${parts}<span class="lm-tick" style="left:${pc(t.limit)}%"></span></span></a>
+        <p class="lm-n">${esc(tlBase(t))} ${money(base)} · limit with +${T.limit_pct}%: ${money(t.limit)} ${CALC_TAG} · ${esc(tail)}</p></div>`;
+    }).join('');
+    const scale = ticks.map((v) => `<span style="left:${pc(v)}%">$${(v / 1e6).toLocaleString('en-US')}M</span>`).join('');
+    return `<div class="lm-test" role="group" aria-label="Each budget's tax revenue against the year before and the ${T.limit_pct}% limit">
+        <p class="lm-cap">Tax revenue against the limit ${CALC_TAG}</p>
+        <div class="lm-scale" aria-hidden="true">${scale}</div>
+        ${rows}
+        <ul class="lm-lg">
+          <li><i class="lm-base" aria-hidden="true"></i>Year before</li><li><i class="lm-allow" aria-hidden="true"></i>Growth within ${T.limit_pct}%</li>
+          <li><i class="lm-over" aria-hidden="true"></i>Growth above ${T.limit_pct}%</li><li><i class="lm-room" aria-hidden="true"></i>Room left</li>
+          <li><i class="lm-tick" aria-hidden="true"></i>The limit (year before + ${T.limit_pct}%)</li>
+        </ul>
+        <p class="lm-note-p">Each bar opens the ${esc(bookWord())} page that prints the tax lines; the table below has the dollars. Bars start at $0, so a ${T.limit_pct}% allowance is a short stretch of the bar.</p>
+      </div>`;
+  }
   /* The 6% test for each City budget made under the charter (budget.json `tax_limit`, scripts/tax_limit.py): the budget
    * and its General Fund tax revenue, the same book's figure for the year before, the change and the status. The sums
      are this site's own (calculated); each links to the book page that prints its lines. */
@@ -6422,6 +6491,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yrs = rangeText([...new Set(T.tests.map((t) => t.year))]);
     return `<div class="tl-test" id="cal-limit-test" tabindex="-1">
         <h3 class="cal-h3">The City's budgets against the limit</h3>
+        ${limitBarsHTML(T)}
         <div class="table-scroll" tabindex="0" role="region" aria-label="The City's budgets against the 6% limit, scrollable"><table class="table tl-table" aria-label="The City's budgets against the ${T.limit_pct}% tax revenue limit">
           <thead><tr><th scope="col">Budget</th><th scope="col" class="num">Tax revenue<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Year before<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Change</th><th scope="col">Against the ${T.limit_pct}% limit</th></tr></thead>
           <tbody>${rowsH}</tbody></table></div>
@@ -6429,6 +6499,34 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one). This site compares a new budget with that figure. Amounts open the page of the budget book that prints the lines.${T.calendar_note ? ` ${tlFill(T.calendar_note, { cite: cites(T.section) })}` : ''}${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § ${esc(T.transition.section)} below.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
         <details class="values tl-lines"><summary>Which lines count</summary><ul>${counted.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): counted. ${esc(l[3])}</li>`).join('')}${left.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): not counted. ${esc(l[3])}</li>`).join('')}</ul></details>
       </div>`;
+  }
+  /* The made-up example in the limit section, drawn as one anatomy bar in the parts the real tests use: last year, the
+     allowance, and the part a waiver adds. The five-line list stays as the words and the numbers — the bar takes its
+     figures from that list and marks which part each line names — so the page reads the same without JavaScript and a
+     screen reader has the whole example. Nothing is drawn unless the list is the chain it describes (last year + the
+     limit = the most without a waiver; a waiver adds what is left out above it). */
+  function mountLimitExample() {
+    const T = TLIM();
+    if (!T) return;
+    document.querySelectorAll('dl.cal-example').forEach((dl) => {
+      const rows = [...dl.querySelectorAll('dt')].map((dt) => {
+        const dd = dt.parentElement.querySelector('dd'), m = /^\$([\d.]+)M$/.exec((dd?.textContent || '').trim());
+        return dd && m ? { dt, v: Number(m[1]) } : null;
+      });
+      if (rows.length !== 5 || rows.some((r) => !r)) return;
+      const v = rows.map((r) => r.v), [last, allow, most, waived, left] = v;
+      if (Math.abs(last + allow - most) > 0.05 || Math.abs(waived - most - left) > 0.05 || Math.abs(allow - (last * T.limit_pct) / 100) > 0.05) return;
+      const mx = waived || most, pc = (x) => +((x / mx) * 100).toFixed(3);
+      const bar = document.createElement('div');
+      bar.className = 'lm-ex';
+      bar.setAttribute('aria-hidden', 'true');  // the list under it is the text: every figure and every label
+      bar.innerHTML = `<span class="lm-track lm-ex-track"><i class="lm-base" style="width:${pc(last)}%"></i><i class="lm-allow" style="width:${pc(allow)}%"></i><i class="lm-over" style="width:${pc(left)}%"></i><span class="lm-tick" style="left:${pc(most)}%"></span></span>`;
+      dl.parentElement.insertBefore(bar, dl);
+      // Each line of the list names its part of the bar: last year, the allowance, the limit (sic), a waiver (the whole bar), what is left out.
+      ['lm-base', 'lm-allow', 'lm-tick', '', 'lm-over'].forEach((k, i) => {
+        if (k) rows[i].dt.insertAdjacentHTML('afterbegin', `<i class="lm-key ${k}" aria-hidden="true"></i>`);
+      });
+    });
   }
   /* ---------- What would you pay? (/<route>/tax) ----------
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
@@ -6531,10 +6629,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
     });
   }
   // The property tax note, worded for the combination: a reassessment gives two values and two fields; without one the
-  // same value carries both years, and the change is the rate alone.
+  // same value carries both years, and the change is the rate alone. The formula itself is the graphic above (taxFormulaHTML).
   function taxPropNoteHTML(govs) {
     const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
-    const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax</strong> is your assessed value ÷ 1,000 × the rate in mills.${mill ? ` ${esc(mill)}` : ''}`;
+    const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax.</strong>${mill ? ` ${esc(mill)}` : ''}`;
     if (!reval.length) return `${head} The same assessed value is used for both years. The rate applies to your current assessment, so the change shows only the rate.`;
     const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
     return `${head} This year (${now}) uses your ${now} value. Next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
@@ -6622,6 +6720,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       </section>
       ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">Earned income tax change</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
+        <div id="tx-formula"></div>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
           <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill. The ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total. The comparison would then show the rate change only, not your bill. That reads as a cut when your new value is in fact higher.</li>
@@ -6703,6 +6802,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       });
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
+      const fx = $('tx-formula'); if (fx) fx.innerHTML = taxFormulaHTML(M);
       const bi = taxByIncomeHTML(govs);
       if ($('tx-byinc')) { $('tx-byinc').hidden = !bi.on; railScroll?.(); } // the rail lists it only while it shows
       if ($('tx-byinc-body')) $('tx-byinc-body').innerHTML = bi.html;
@@ -6874,6 +6974,74 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <tbody>${body.join('')}</tbody>
         <tfoot>${foot.join('')}</tfoot></table></div>
       ${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
+  }
+  /* The bills above as equations, at the top of "How this is worked out": one row per tax, each rate beside the value it
+     applies to (this year's rate on this year's value, next year's on next year's — never a rate across bases), the two
+     bills with the change under next year's, then each government's total and one total of them all. It keeps the table's
+     own states: a value not typed is a dash, a rate with no next year says so, and the same value in both years shows the
+     page's prompt instead of a total. Refilled by mountTax's sync(), beside the table it repeats. */
+  function taxFormulaHTML(M) {
+    const { now, next, col, gs, G, all } = M, R = BASE.site.tax_estimate?.reassessment_year;
+    const hNow = taxColHead(now), hNext = taxColHead(next, col);
+    const prop = M.lines.filter((L) => L.tax === 'real_estate');
+    const nextAy = (L) => taxRow(L.g, L.tax, next)?.assessed_year ?? L.rn.assessed_year;
+    const ayNow = [...new Set(prop.map((L) => L.rn.assessed_year))], ayNext = [...new Set(prop.map(nextAy))];
+    const reval = taxRevalGovs(gs).length > 0, mixed = reval && ayNext.some((y) => ayNow.includes(y));
+    const subNow = ayNow.length === 1 ? `on your ${esc(yl(ayNow[0]))} value` : '';
+    const subNext = !prop.length ? '' : !reval ? 'on the same value'
+      : mixed ? `on your ${esc(yl(R))} reassessed value, or the value the rate still applies to` : `on your ${esc(yl(R))} reassessed value`;
+    // A term: the number, and under it what the number is (the value's year, the unit of the rate, the bill).
+    const term = (n, cap, cls = '') => `<span class="gx-t${cls ? ` ${cls}` : ''}"><b class="gx-n">${n}</b><i class="gx-c">${cap}</i></span>`;
+    // A rate as the number alone (its unit is the caption under it), linked to the page that prints it as rateHTML links it.
+    const rateTerm = (r, unit) => {
+      const t = esc(rateNum(r.rate)), lab = esc(rateText({ rate: r.rate, unit }));
+      const n = r.calculated ? `${t}${CALC_TAG}`
+        : r.href ? `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${lab}: open the source">${t}</a>`
+          : `${t}<span class="gx-unc">not in the budget book</span>`;
+      return `<span class="gx-t"><span class="gx-n">${n}</span><i class="gx-c">${unit === 'mills' ? 'mills' : 'rate'}</i></span>`;
+    };
+    // One side of a row: value ÷ 1,000 × rate = bill, or income × rate = bill.
+    const eq = (L, which) => {
+      const isProp = L.tax === 'real_estate', c = which === 'now' ? L.cn : L.cx, r = which === 'now' ? L.rn : L.rx;
+      const val = term(c && c.base != null ? money(c.base) : '—', isProp ? `${esc(yl(which === 'now' ? L.rn.assessed_year : nextAy(L)))} value` : 'earned income', c && c.base == null ? ' gx-empty' : '');
+      if (!r) return `<div class="gx-eq">${val}<span class="gx-op">=</span><span class="gx-t gx-empty"><b class="gx-n">—</b><i class="gx-c">${esc(taxColHead(next))} rate not set yet</i></span></div>`;
+      const bill = term(c && c.amt != null ? money(c.amt) : '—', `tax a year${c && c.amt != null ? ` ${CALC_TAG}` : ''}`, c && c.amt != null ? ' gx-bill' : ' gx-empty');
+      return `<div class="gx-eq">${val}<span class="gx-op">${isProp ? '÷ 1,000 ×' : '×'}</span>${rateTerm(r, L.rn.unit)}<span class="gx-op">=</span>${bill}</div>`;
+    };
+    const rows = [];
+    const fx = (v, ok) => (ok ? money(v) : '—');
+    const totRow = (name, nowTxt, nextTxt, chg, cls = '') => `<div class="gx-tot${cls}"><div class="gx-name"><b>${name}</b></div>
+      <div class="gx-now${nowTxt === '—' ? ' gx-empty' : ''}"><span class="gx-yl">${esc(hNow)}</span><b class="gx-n">${nowTxt}</b>${nowTxt === '—' ? '' : CALC_TAG}</div>
+      <div class="gx-next${nextTxt === '—' ? ' gx-empty' : ''}"><span class="gx-yl">${esc(hNext)}</span><b class="gx-n gx-sum">${nextTxt}</b>${nextTxt === '—' ? '' : CALC_TAG}<div class="gx-chg">${chg}</div></div></div>`;
+    for (const g of gs) {
+      rows.push(`<h3 class="gx-gov">${esc(govName(g))}</h3>`);
+      for (const L of M.lines.filter((x) => x.g === g)) {
+        rows.push(`<div class="gx-row"><div class="gx-name"><b>${TAX_NAME[L.tax]}</b><span>${L.tax === 'earned_income' ? 'On your income' : 'On your assessed value'}</span></div>
+          <div class="gx-now"><span class="gx-yl">${esc(hNow)}${L.tax === 'real_estate' && subNow ? ` · ${subNow}` : ''}</span>${eq(L, 'now')}</div>
+          <div class="gx-next"><span class="gx-yl">${esc(hNext)}${L.tax === 'real_estate' ? ` · on your ${esc(yl(nextAy(L)))} value` : ''}</span>${eq(L, 'next')}<div class="gx-chg">${L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt)}</div></div></div>`);
+      }
+      if (gs.length > 1) {
+        const Gg = G[g], set = Gg.set, ok = Gg.nowOk && set && Gg.nextOk;
+        rows.push(totRow(`${esc(govShort(g))} total`, fx(Gg.now, Gg.nowOk), fx(Gg.next, set && Gg.nextOk), ok ? taxChgHTML(Gg.next - Gg.now, Gg.now) : '—'));
+      }
+    }
+    // The one total of them all, on the table's own rule: it adds the taxes whose inputs are known, and stands aside while a
+    // property value is missing or the same value is in both years (the page's own prompt then says why).
+    const grandName = gs.length > 1 ? 'Total<span class="gx-sub">of the taxes above</span>' : `${esc(govShort(gs[0]))} total`;
+    if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) {
+      rows.push(totRow(grandName, money(all.from), money(all.to), taxChgHTML(all.to - all.from, all.from), ' gx-grand'));
+    } else {
+      const nOk = gs.every((g) => G[g].nowOk), xOk = gs.every((g) => G[g].set) && gs.every((g) => G[g].nextOk);
+      rows.push(totRow(grandName, nOk ? money(all.now) : '—', xOk ? money(gs.reduce((s, g) => s + G[g].next, 0)) : '—', nOk && xOk ? taxChgHTML(all.next - all.now, all.now) : '—', ' gx-grand'));
+    }
+    const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
+    const T = BASE.site.tax_estimate || {};
+    const hold = all.same ? taxFill(T.same_value_prompt) : all.needsValue && typed ? taxFill(T.no_total_note) : '';
+    return `<div class="gx" role="group" aria-label="Your taxes this year and next year, worked out tax by tax">
+      <div class="gx-head"><div><span class="sr-only">Tax</span></div><div>${esc(hNow)}<span class="gx-hs">${subNow}</span></div><div>${esc(hNext)}<span class="gx-hs">${subNext}</span></div></div>
+      ${rows.join('')}${hold ? `<p class="gx-hold" role="status">${hold}</p>` : ''}
+      <p class="gx-note">Every bill and total here is this site's own arithmetic ${CALC_TAG}: the assessed value ÷ 1,000 × the rate in mills, or the earned income × the rate, as each line above shows it. Each rate opens the page that prints it. An estimate, not a tax bill.</p>
+    </div>`;
   }
 
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
@@ -8025,7 +8193,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const body = panels.map((x) => fill(x.html)).join('\n      ');
     return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(meta.title)}</h1>
         <p class="lede-sm">${fill(meta.intro || '')}</p></header>
-      ${body}${meta.footer ? '\n' + fill(meta.footer) : ''}` };
+      ${body}${meta.footer ? '\n' + fill(meta.footer) : ''}`, after: mountLimitExample };
   }
 
 

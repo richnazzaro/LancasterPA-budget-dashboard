@@ -1872,3 +1872,124 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .debt-sched-years th, .debt-sched-years td { padding-left: 8px; padding-right: 8px; }
 .debt-sched-years thead th { vertical-align: bottom; }
 @media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }
+
+/* ---------------------------------------------------------------------------------------------------------
+   The tax bill as equations (the tax page's "How this is worked out", web/app.js taxFormulaHTML).
+   One row per tax: the value, the rate that applies to it (beside it, so no rate crosses value bases), the
+   bill; this year on the left, next year on the right with the change under its bill. Then the totals. Terms
+   are real text, so a screen reader reads the sum; only the rules and the type carry the layout. Next year's
+   figure is the banknote green of every selected figure on the site; a dash is a value not typed yet.
+   --------------------------------------------------------------------------------------------------------- */
+.gx { margin: 0 0 22px; }
+.gx-head, .gx-row, .gx-tot { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+.gx-head { padding: 0 0 6px; border-bottom: 2px solid var(--fg); font: 600 14px/20px var(--font); }
+.gx-head .gx-hs { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.gx-gov { margin: 22px 0 0; font: 700 16px/22px var(--font); text-transform: uppercase; letter-spacing: .08em; }
+.gx-row { padding: 12px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.gx-name b { display: block; font-size: 16px; line-height: 22px; }
+.gx-name span { font-size: 13px; line-height: 18px; color: var(--muted); }
+/* The year a term belongs to, shown under it only where the two columns stack (phones). */
+.gx-yl { display: none; margin: 0 0 2px; font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.gx-eq { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 7px; min-width: 0; }
+.gx-t { display: inline-flex; flex-direction: column; }
+.gx-n { font: 700 19px/26px var(--serif); color: var(--fg); }
+.gx-c { font: normal 11px/15px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.gx-op { font: 400 15px/26px var(--serif); color: var(--muted); white-space: nowrap; }
+.gx-next .gx-bill .gx-n { color: var(--sel-ink); }
+.gx-empty .gx-n { color: var(--muted); }
+.gx-unc { font-size: 12px; font-weight: 400; color: var(--muted); }
+.gx-chg { margin: 6px 0 0; font: 600 15px/20px var(--font); white-space: nowrap; }
+.gx-tot { padding: 10px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+.gx-tot .gx-name b { font-size: 15px; }
+.gx-tot .gx-sub { display: block; font-size: 13px; color: var(--muted); }
+.gx-tot .gx-n { font-size: 20px; }
+.gx-next .gx-n.gx-sum { color: var(--sel-ink); }
+.gx-tot .gx-empty .gx-n { color: var(--muted); }
+.gx-grand { border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); margin-top: 18px; padding: 12px 0; }
+.gx-grand .gx-n { font-size: 24px; line-height: 32px; }
+/* The page's own prompt, in place of a total it would be wrong to print (a value missing, the same value in both years). */
+.gx-hold { margin: 12px 0 0; font-weight: 600; }
+.gx-note { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.gx .calc-tag { font-size: 11px; letter-spacing: .05em; }
+.gx-tot .calc-tag { margin-left: 6px; }
+@media (max-width: 760px) {
+  .gx-head { display: none; }
+  .gx-row, .gx-tot { grid-template-columns: minmax(0, 1fr); gap: 8px 0; }
+  .gx-yl { display: block; }
+  .gx-chg { line-height: 22px; }
+  .gx-n { font-size: 18px; }
+  .gx-eq { gap: 0 5px; }
+  .gx-op { font-size: 14px; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+   The 6% tax revenue limit as anatomy bars (/city/home-rule, web/app.js limitBarsHTML and mountLimitExample).
+   One bar per budget from $0: the year before in the comparison gray, the growth the limit allows in banknote
+   green, then the part over the limit in ink hatching (a threshold passed, not a shortfall, so never ledger red)
+   or the room left outlined, with a tick where the limit falls. Each bar is a link to the book page that prints
+   the lines, and its status is words. The made-up example is the same bar in one strip.
+   --------------------------------------------------------------------------------------------------------- */
+.lm-test { position: relative; max-width: 860px; margin: 0 0 8px; }
+.lm-cap { margin: 0 0 8px; font: 700 16px/22px var(--font); }
+.lm-scale { position: relative; height: 18px; margin: 0 0 4px; font: 12px/16px var(--font); color: var(--muted); }
+.lm-scale span { position: absolute; transform: translateX(-50%); }
+.lm-scale span:first-child { transform: none; }
+.lm-trow { margin: 0 0 16px; }
+.lm-t-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 15px; line-height: 21px; }
+.lm-t-h b { font-weight: 700; }
+.lm-t-h .lm-t-s { font-size: 14px; }
+.lm-link { display: block; color: inherit; text-decoration: none; }
+.lm-link:hover .lm-track, .lm-link:focus-visible .lm-track { box-shadow: 0 0 0 1px var(--fg); }
+.lm-track { position: relative; display: flex; height: 18px; margin: 4px 0 2px; background: var(--track); }
+.lm-track > i { display: block; height: 100%; flex: none; }
+.lm-base { background: var(--cmp); }
+.lm-allow { background: var(--sel); }
+.lm-over { background: repeating-linear-gradient(135deg, var(--fg) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--fg); }
+.lm-room { background: transparent; box-shadow: inset 0 0 0 1px var(--sel); }
+.lm-tick { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px solid var(--fg); z-index: 1; }
+.lm-n { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+.lm-lg { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; color: var(--muted); }
+.lm-lg li { display: inline-flex; align-items: center; gap: 6px; max-width: none; }
+.lm-lg i { display: inline-block; width: 18px; height: 10px; flex: none; }
+.lm-lg i.lm-tick { position: static; width: 0; height: 14px; top: auto; bottom: auto; }
+.lm-note-p { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+/* The made-up example: one strip in the same parts, with a swatch on the list line that names each part. */
+.lm-ex { margin: 4px 0 14px; max-width: 560px; }
+.lm-ex-track { height: 22px; margin: 0; }
+.lm-key { display: inline-block; width: 12px; height: 10px; margin-right: 8px; flex: none; }
+.lm-key.lm-tick { position: static; width: 0; height: 13px; top: auto; bottom: auto; vertical-align: -2px; }
+@media (max-width: 640px) {
+  .lm-t-h { font-size: 14px; }
+  .lm-lg { gap: 6px 14px; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+   Positions moved between funds, above the cards (What changed, web/app.js shiftFlowHTML).
+   One ruled line per move: from-fund · the count over an arrow, with the work's name under it · to-fund.
+   The count is a link to the position schedule that prints it, and the total under the lines is this site's
+   own sum (calculated). A move the pair names no positions for is a dashed dollars line, never a count of 0.
+   Green marks the fund the work arrived in (the selected figure); the line says the rest in words.
+   --------------------------------------------------------------------------------------------------------- */
+.fl-lines { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--fg); max-width: 860px; }
+.fl-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .8fr); gap: 0 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); max-width: none; }
+.fl-fund { font: 600 15px/20px var(--font); }
+.fl-fund.to { text-align: right; color: var(--sel-ink); font-weight: 700; }
+.fl-fund.to.fl-out { color: var(--fg); }
+.fl-mid { position: relative; text-align: center; min-width: 0; }
+.fl-count { display: block; font: 700 20px/26px var(--serif); }
+.fl-count small { font: 400 13px/16px var(--font); color: var(--muted); }
+.fl-count.fl-money { font: 600 16px/22px var(--font); }
+.fl-arrow { position: relative; display: block; height: 2px; margin: 4px 8px 6px 0; background: var(--fg); }
+.fl-arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 9px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.fl-arrow.dash { background: repeating-linear-gradient(90deg, var(--fg) 0 6px, transparent 6px 10px); }
+.fl-work { display: block; font-size: 13px; line-height: 17px; color: var(--muted); }
+.fl-sum { margin: 0 0 20px; padding: 10px 0; border-bottom: 2px solid var(--fg); font-size: 15px; line-height: 22px; max-width: 860px; }
+.fl-sum b { font: 700 18px/24px var(--serif); }
+@media (max-width: 640px) {
+  .fl-fund { font-size: 13px; line-height: 17px; }
+  .fl-count { font-size: 18px; line-height: 22px; }
+  .fl-count small { font-size: 12px; }
+  .fl-count.fl-money { font-size: 14px; line-height: 20px; }
+  .fl-work { font-size: 12px; line-height: 16px; }
+}
+
