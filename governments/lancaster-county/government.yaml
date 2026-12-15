@@ -79,6 +79,7 @@ features:
   projects: auto                         # content/projects.yaml + the project CSVs in mapping/ -> web/data/county/projects.json (scripts/build_projects.py): the page /county/project/lccf
   debt_schedule: auto                    # mapping/debt_schedule.csv + `debt_schedule.document` below -> web/data/county/debt.json (scripts/build_debt.py): the bond-by-bond schedule inside the Overview's What the County owes panel
   staff_counts: auto                     # mapping/staff_counts.csv: the County's printed head counts and funded positions (scripts/build_staff_counts.py -> staff_counts.json)
+  meeting_refs: auto                     # mapping/meetings.csv + mapping/meeting_videos.csv + notes/meeting_refs.csv -> web/data/county/meetings.json (scripts/build_meetings.py): every cited moment links into the recording
 
 debt_schedule:                           # the County's own bond and note schedule (scripts/build_debt.py; web/app.js debtScheduleHTML)
   document:                              # what every figure on the block opens: the schedule (one page)

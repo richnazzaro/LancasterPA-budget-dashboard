@@ -21,6 +21,9 @@ checked each value against its schema; this checks the files against each other 
        (`confirms`), and only a staff or official row may confirm, and only a resident's statement;
     9. checked (when set) is not in the future and not before the meeting. A row with no checked date is a draft:
        counted and listed, never a failure, and never shown on the site.
+   10. the site's file (web/<data_path>/meetings.json, written by scripts/build_meetings.py) lists every meeting
+       and every video row once and exactly the checked moments, carries the times and dates the CSVs do, and holds
+       no key named like a person's. A government whose feature is off has no file to check.
 
 Returns the failure count; prints "no meeting references" and returns 0 for a government that keeps none of the
 files. Needs pypdfium2 (the build's own dependency) for the page checks.
@@ -34,6 +37,8 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,6 +48,14 @@ import govconfig
 MEETINGS, VIDEOS, REFS = "meetings.csv", "meeting_videos.csv", "meeting_refs.csv"
 MAX_WINDOW_S = 120
 SPEAKERS_WHO_CONFIRM = ("staff", "official")
+# The site's file and the feature that writes it (scripts/build_meetings.py).
+SITE_FILE = "meetings.json"
+FEATURE = "meeting_refs"
+# A key named like one of these is a person's detail, which no file the site reads may carry. Copied from
+# check_staff_counts.py on purpose: the two modules check the same thing and neither should break with the other.
+PERSONAL = ("name", "firstname", "lastname", "fullname", "middlename", "publicid", "personid", "employeeid",
+            "gender", "sex", "race", "ethnicity", "age", "birthdate", "dateofbirth", "dob", "address", "street",
+            "email", "phone", "ssn", "salary")
 
 _pages: dict = {}
 
@@ -56,6 +69,32 @@ def read(path: Path) -> list[dict]:
         return []
     with path.open(newline="", encoding="utf-8-sig") as f:
         return [r for r in csv.DictReader(f) if any((v or "").strip() for v in r.values())]
+
+
+def norm(name: str) -> str:
+    return re.sub(r"[^a-z]", "", str(name).lower())
+
+
+def personal_keys(node, path: str = "") -> list[str]:
+    """Every JSON key under `node` that is named like a person's, with where it sits."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            here = f"{path}.{k}" if path else k
+            if norm(k) in PERSONAL:
+                out.append(f"{here} (key {k!r})")
+            elif isinstance(v, (dict, list)):
+                out += personal_keys(v, here)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += personal_keys(v, f"{path}[{i}]")
+    return out
+
+
+def describe(ids: list[str]) -> str:
+    """A list of ids for a failure message: how many, and which when there are few."""
+    shown = ", ".join(ids[:6]) + (", …" if len(ids) > 6 else "")
+    return f"{len(ids)} ({shown})" if ids else "0"
 
 
 def page_count(gov, doc: str) -> int | None:
@@ -208,6 +247,81 @@ def check(gov) -> int:
             fail(f"{where}: checked {r['checked']} is in the future")
         if c and meeting_day and c < meeting_day:
             fail(f"{where}: checked {r['checked']} is before the meeting ({meeting_day})")
+
+    # 10. the site's file (scripts/build_meetings.py): every meeting and video row once, exactly the checked
+    # moments, the times and dates the CSVs carry, and no key named like a person's.
+    mode = (gov["features"] or {}).get(FEATURE) or "off"
+    site = gov.web_data / SITE_FILE
+    if mode == "off":
+        if site.exists():
+            fail(f"{govconfig.rel(site)}: exists, but features.{FEATURE} is off (the build writes no file)")
+    elif not site.exists():
+        fail(f"{govconfig.rel(site)}: no file, but features.{FEATURE} is {mode}; the build writes it")
+    else:
+        try:
+            built = json.loads(site.read_text(encoding="utf-8"))
+        except ValueError as e:
+            built = None
+            fail(f"{govconfig.rel(site)}: not valid JSON ({e})")
+        if built is not None and not isinstance(built, dict):
+            fail(f"{govconfig.rel(site)}: not a JSON object")
+        elif isinstance(built, dict):
+            missing = [k for k in ("meetings", "videos", "refs") if not isinstance(built.get(k), dict)]
+            if missing:
+                fail(f"{govconfig.rel(site)}: no {', '.join(missing)} object (the file holds meetings, videos and refs)")
+            else:
+                listed = sorted(built["meetings"])
+                hand = sorted((r.get("meeting_id") or "").strip() for r in meetings)
+                if listed != hand:
+                    fail(f"{govconfig.rel(site)}: lists meetings {describe(listed)}, but "
+                         f"{govconfig.rel(gov.mapping / MEETINGS)} has {describe(hand)}")
+                for r in meetings:
+                    e = built["meetings"].get((r.get("meeting_id") or "").strip())
+                    if e is not None and str(e.get("date") or "") != (r.get("date") or "").strip():
+                        fail(f"{govconfig.rel(site)}: meeting {r.get('meeting_id')} is dated {e.get('date')!r}, but "
+                             f"{govconfig.rel(gov.mapping / MEETINGS)} says {(r.get('date') or '').strip()!r} "
+                             f"(the file was built before the CSV changed)")
+                listed = sorted(built["videos"])
+                hand = sorted((r.get("video_id") or "").strip() for r in videos)
+                if listed != hand:
+                    fail(f"{govconfig.rel(site)}: lists videos {describe(listed)}, but "
+                         f"{govconfig.rel(gov.mapping / VIDEOS)} has {describe(hand)}")
+                for r in videos:
+                    vid = (r.get("video_id") or "").strip()
+                    e = built["videos"].get(vid)
+                    if e is None:
+                        continue
+                    for field, column in (("meeting", "meeting_id"), ("part", "part"),
+                                          ("duration_s", "duration_s")):
+                        if str(e.get(field) or "") != (r.get(column) or "").strip():
+                            fail(f"{govconfig.rel(site)}: video {vid} {field} {e.get(field)!r}, but "
+                                 f"{govconfig.rel(gov.mapping / VIDEOS)} says {(r.get(column) or '').strip()!r}")
+                checked = [r for r in refs if (r.get("checked") or "").strip()]
+                listed = sorted(built["refs"])
+                hand = sorted((r.get("ref_id") or "").strip() for r in checked)
+                if listed != hand:
+                    fail(f"{govconfig.rel(site)}: holds {describe(listed)} cited moments, but "
+                         f"{govconfig.rel(gov.notes / REFS)} has {describe(hand)} checked ones "
+                         f"(drafts are never written)")
+                for r in checked:
+                    rid = (r.get("ref_id") or "").strip()
+                    e = built["refs"].get(rid)
+                    if e is None:
+                        continue
+                    for field, column in (("meeting", "meeting_id"), ("video", "video_id"),
+                                          ("start", "start_s"), ("end", "end_s")):
+                        if str(e.get(field) if e.get(field) is not None else "") != (r.get(column) or "").strip():
+                            fail(f"{govconfig.rel(site)}: moment {rid} {field} {e.get(field)!r}, but "
+                                 f"{govconfig.rel(gov.notes / REFS)} says {(r.get(column) or '').strip()!r}")
+                    relation = (r.get("relation") or "").strip()
+                    if (e.get("relation") or "") != relation:
+                        fail(f"{govconfig.rel(site)}: moment {rid} is a {e.get('relation')!r} moment, but "
+                             f"{govconfig.rel(gov.notes / REFS)} says {relation!r}")
+                    elif (e.get("about") is None) != (relation == "standalone"):
+                        fail(f"{govconfig.rel(site)}: moment {rid} holds about {e.get('about')!r} for a "
+                             f"{relation} moment (only a standalone statement has no document)")
+                for where_key in personal_keys(built):
+                    fail(f"{govconfig.rel(site)}: {where_key} is named like a person's detail")
 
     print(f"{mark(not bad)} {len(meetings)} meetings, {len(videos)} videos, {len(refs)} cited moments "
           f"({len(refs) - len(drafts)} checked, {len(drafts)} drafts)")
