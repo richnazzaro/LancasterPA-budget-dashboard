@@ -366,6 +366,12 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 /* Source links: the amount is the link; quiet until hovered or focused. */
 a.src { color: inherit; text-decoration: none; border-bottom: 1px dotted transparent; }
 a.src:hover, a.src:focus-visible { border-bottom-color: currentColor; }
+/* A link to a moment in a meeting video: the source-link style plus a small play mark after the text. The mark is generated
+   content (hidden from screen readers; the link's aria-label says what it opens), takes the text colour, and is a shape,
+   never colour alone. The time lives in the tooltip. */
+a.src-video::after { content: "\25B6\FE0E" / ""; display: inline-block; margin-left: .35em; font-size: .7em; line-height: 1; vertical-align: .08em; text-decoration: none; }
+.mt-statement { overflow-wrap: anywhere; }
+.mt-statement a.src { white-space: normal; }
 
 .notice { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--fg); border-radius: 2px; color: var(--muted); font-size: 14px; line-height: 20px; text-align: left; }
 details.values { margin-top: 12px; }
@@ -523,6 +529,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
   .table { font-size: 13px; line-height: 18px; }
   .table.tight { font-size: 13px; }
   .table .sub, .table .code { font-size: 13px; }
+  .table td a.src-video { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; border-bottom: 0; }
   .table td.num a.src { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; border-bottom: 0; }
   .table td.num { padding-top: 0; padding-bottom: 0; vertical-align: middle; }
   .table td.num .chg-sm { display: block; font-size: 13px; line-height: 18px; margin-top: -8px; padding-bottom: 8px; }
@@ -814,7 +821,7 @@ a.src { white-space: nowrap; }
   /* Amount links in prose and cards: an invisible 44px hit area around the text, nothing visible changes. */
   a.src { position: relative; }
   .table td.num a.src { position: static; }
-  a.src:not(.table td.num a.src)::after { content: ""; position: absolute; inset: -12px -6px; }
+  a.src:not(.src-video):not(.table td.num a.src)::after, a.src-video::before { content: ""; position: absolute; inset: -12px -6px; }   /* a video link keeps its ▶ in ::after, so its hit area is ::before */
 }
 
 /* ---------------------------------------------------------------------------------------------------------
