@@ -42,6 +42,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [inflation_forecast.csv](#inflation_forecastcsv)
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
+  - [meeting_refs.csv](#meeting_refscsv)
+  - [meeting_videos.csv](#meeting_videoscsv)
+  - [meetings.csv](#meetingscsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
   - [org_descriptions.csv](#org_descriptionscsv)
   - [org_structure_2027.csv](#org_structure_2027csv)
@@ -329,6 +332,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `downloaded` | text | no | The date the copy was downloaded (YYYY-MM-DD). | `2026-11-21` |
 | `saved_from` | text | no | The file name the document was saved from. | `Resolution%20No.%2079%20of%202025.pdf` |
 | `dated` | text or empty | no | The date the document carries, with where it is printed; empty when none is printed. | `transmittal letter dated June 30, 2025` |
+| `dated_on` | text or empty | no | The date `dated` names, as YYYY-MM-DD; empty when none is printed. A meeting moment (notes/meeting_refs.csv) about this book carries the same date in about_dated, so the check can tell whether the book was printed before or after the meeting. | `2026-11-17` |
 | `pdf_pages` | whole number | no | How many pages the PDF has. | `152` |
 | `page_note` | text | no | How page numbers in this file relate to the printed page numbers. | `All pages are PDF page numbers (the printed page number is 9-10 low...` |
 | `page` | whole number | no | The page that holds the figures (one-page documents such as a resolution). | `1` |
@@ -1088,6 +1092,69 @@ Schema: `schemas/csv/line_notes.schema.json`. Today's file(s): `governments/lanc
 | `account` | account code | yes | The line's account code (org-object). | `1601001-401700` |
 | `text` | text | yes | The note as the site shows it. | `The 2027 book says the city used data center building permit revenu...` |
 | `source` | PDF link | yes | Where the book says it: &lt;PDF file name&gt;#page=N. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf#page=7` |
+
+### meeting_refs.csv
+
+Moments in a meeting video that the site cites, one row per moment: something said, or something shown on screen. Hand-kept. A row with no checked date is a draft (a drafter may fill the time and caption excerpt); the person who plays the moment types the quote and sets checked. The printed record comes first: a moment explains or questions a printed figure, never replaces it.
+
+Schema: `schemas/csv/meeting_refs.schema.json`. Today's file(s): `governments/lancaster-city/notes/meeting_refs.csv`, `governments/lancaster-county/notes/meeting_refs.csv`, `governments/lancaster-sd/notes/meeting_refs.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `ref_id` | id | yes | The moment's id, used by any other file that cites it (a source_ref). | `city-2026-11-17-re-projection` |
+| `meeting_id` | id | yes | The meeting's id in mapping/meetings.csv. | `2026-11-17-city-council-committee` |
+| `video_id` | code | yes | The video in mapping/meeting_videos.csv that carries the moment; it must belong to the meeting. | `HScK_J3p29A` |
+| `start_s` | whole number | yes | Where the moment starts, in whole seconds from the start of the video (the link opens there). | `5400` |
+| `end_s` | whole number | yes | Where the moment ends, in whole seconds. At most 120 seconds after start_s and never past the video's length. | `5460` |
+| `kind` | choice: `said`, `shown` | yes | said = something a person said; shown = something put on screen (a slide, an exhibit) that no published document carries. | `said` |
+| `speaker_kind` | choice: (empty), `official`, `staff`, `resident` | optional column | Who spoke: an elected official, the government's staff, or a resident in public comment. A resident's statement is cited only when a staff row confirms it (confirms). Needed for said. | `staff` |
+| `speaker_role` | text | optional column | The speaker's title, never a name ("City finance director"). For a resident, exactly "resident". | `City finance director` |
+| `quote` | text | optional column | What was said or shown, typed by a person who played the moment. Never pasted from auto-captions. Needed once checked is set. | `(the words as spoken, typed from the recording)` |
+| `basis` | choice: (empty), `listened`, `document` | optional column | How the quote was confirmed: listened = a person played the moment; document = the minutes or a published deck print it too (confirm_doc, confirm_page). Needed once checked is set. | `listened` |
+| `confirm_doc` | file name | optional column | With basis document: the PDF under sources/ that prints the same thing. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf` |
+| `confirm_page` | page number | optional column | The page of confirm_doc. | `4` |
+| `confirms` | id | optional column | On a staff or official row: the ref_id of the resident's statement this row confirms. The staff row is the citation; the resident is never named. | (empty) |
+| `relation` | choice: `standalone`, `context`, `questions` | yes | How the moment stands against the printed record. standalone = no document addresses it (the site shows it as a dated statement with its link); context = it explains a printed figure; questions = it calls into question a printed figure dated before the meeting. A statement never replaces a printed figure, and a document dated on or after the meeting wins: questioning it is refused. | `context` |
+| `about_doc` | file name | optional column | With context or questions: the PDF under sources/ that prints the figure the moment is about. | `2026-Adopted-Budget-2026.pdf` |
+| `about_page` | page number | optional column | The page of about_doc. | `39` |
+| `about_dated` | date | optional column | With context or questions: the date about_doc carries, YYYY-MM-DD. When about_doc is a book whose YAML sets dated_on, the two must agree. | `2025-12-09` |
+| `about_key` | account code | optional column | The account (org-object) or measure the moment is about, when it is one line. | `1000001-400000` |
+| `still` | file name | optional column | With shown: a JPEG of the screen at the moment, cropped to what was shown, as a path inside the government's sources/ folder under Meetings/. | `Meetings/2026-10-20-admin-services.jpg` |
+| `caption_excerpt` | text | optional column | The auto-caption text at start_s, kept only so a checker can find the moment again if the video is edited. Never shown on the site. | `(the caption text at the start time)` |
+| `checked` | date | column yes, value may be empty | The date a person last played the moment and confirmed the quote. Empty = a draft row: the site shows nothing from it. | `2026-12-15` |
+
+### meeting_videos.csv
+
+The recordings of each meeting in mapping/meetings.csv, one row per video. Hand-kept. A meeting published in two parts has two rows. The site links to a moment in a video (notes/meeting_refs.csv) and never hosts the video.
+
+Schema: `schemas/csv/meeting_videos.schema.json`. Today's file(s): `governments/lancaster-city/mapping/meeting_videos.csv`, `governments/lancaster-county/mapping/meeting_videos.csv`, `governments/lancaster-sd/mapping/meeting_videos.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `meeting_id` | id | yes | The meeting's id in mapping/meetings.csv. | `2026-10-20-city-council-committee` |
+| `part` | whole number | yes | 1 for the first (or only) video of the meeting, 2 for the second, and so on. | `1` |
+| `platform` | choice: `youtube`, `vimeo` | yes | Where the video is published. | `youtube` |
+| `video_id` | code | yes | The platform's id for the video: 11 characters for YouTube (watch?v=&lt;id&gt;), digits for Vimeo (vimeo.com/&lt;id&gt;). | `KouQzpgo6F8` |
+| `published_title` | text | yes | The video's title as the platform shows it. It may name the meeting differently from the minutes; that is why the meeting has its own row. | `2027 Budget Hearing - Part 1 (October 20, 2026)` |
+| `duration_s` | whole number | yes | The video's length in whole seconds, from the platform (yt-dlp for YouTube, oEmbed for Vimeo) on the checked date. A changed length means the video was edited and every time mark in it must be re-checked. | `14469` |
+| `checked` | date | yes | The date the video was last confirmed online with this length. | `2026-12-15` |
+
+### meetings.csv
+
+The government's public meetings that the site cites, one row per meeting. Hand-kept. One meeting is one row even when it is published under two names (a City "Budget Hearing — Part 1" video and its "City Council Committee Meeting — Budget Meeting" minutes) or as several videos (mapping/meeting_videos.csv lists them).
+
+Schema: `schemas/csv/meetings.schema.json`. Today's file(s): `governments/lancaster-city/mapping/meetings.csv`, `governments/lancaster-county/mapping/meetings.csv`, `governments/lancaster-sd/mapping/meetings.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `meeting_id` | id | yes | The meeting's id: its date, then its board, then an optional suffix when one board meets twice in a day. scripts/check_meeting_refs.py fails an id that does not start with &lt;date&gt;-&lt;board&gt;. | `2026-10-20-city-council-committee` |
+| `date` | date | yes | The date the meeting was held, YYYY-MM-DD (from the agenda or minutes, never a video's upload date, which can be weeks earlier). | `2026-10-20` |
+| `board` | code | yes | The board's slug, from one vocabulary for the whole government (the slug the minutes use). | `city-council-committee` |
+| `title` | text | yes | The meeting's name as the government publishes it on the minutes or the agenda. | `City Council Committee Meeting — Budget Meeting` |
+| `minutes_doc` | file name | optional column | The minutes PDF when the repository keeps a copy, as a path inside the government's sources/ folder. | `Projects/Work-Session-Minutes-2026-06-23.pdf` |
+| `minutes_page` | page number | optional column | The first page of the minutes in minutes_doc; needed when minutes_doc is set. | `1` |
+| `minutes_url` | PDF link | optional column | The address where the government publishes the minutes. Empty when none are published yet. | `https://ecode360.com/LA1674/document/753306282.pdf` |
+| `agenda_url` | PDF link | optional column | The address of the meeting's agenda, when published. | `https://co.lancaster.pa.us/AgendaCenter` |
 
 ### ocr_corrections.csv
 

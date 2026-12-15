@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/meeting_refs.schema.json",
+  "title": "meeting_refs.csv",
+  "description": "Moments in a meeting video that the site cites, one row per moment: something said, or something shown on screen. Hand-kept. A row with no checked date is a draft (a drafter may fill the time and caption excerpt); the person who plays the moment types the quote and sets checked. The printed record comes first: a moment explains or questions a printed figure, never replaces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ref_id",
+    "meeting_id",
+    "video_id",
+    "start_s",
+    "end_s",
+    "kind",
+    "relation",
+    "checked"
+  ],
+  "properties": {
+    "ref_id": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The moment's id, used by any other file that cites it (a source_ref).",
+      "examples": [
+        "city-2026-11-17-re-projection"
+      ],
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "meeting_id": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The meeting's id in mapping/meetings.csv.",
+      "examples": [
+        "2026-11-17-city-council-committee"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "video_id": {
+      "type": "string",
+      "x-type": "code",
+      "description": "The video in mapping/meeting_videos.csv that carries the moment; it must belong to the meeting.",
+      "examples": [
+        "HScK_J3p29A"
+      ],
+      "minLength": 1
+    },
+    "start_s": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "Where the moment starts, in whole seconds from the start of the video (the link opens there).",
+      "examples": [
+        "5400"
+      ],
+      "minLength": 1,
+      "pattern": "^(0|[1-9]\\d*)$"
+    },
+    "end_s": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "Where the moment ends, in whole seconds. At most 120 seconds after start_s and never past the video's length.",
+      "examples": [
+        "5460"
+      ],
+      "minLength": 1,
+      "pattern": "^(0|[1-9]\\d*)$"
+    },
+    "kind": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "said",
+        "shown"
+      ],
+      "description": "said = something a person said; shown = something put on screen (a slide, an exhibit) that no published document carries.",
+      "examples": [
+        "said"
+      ]
+    },
+    "speaker_kind": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "",
+        "official",
+        "staff",
+        "resident"
+      ],
+      "description": "Who spoke: an elected official, the government's staff, or a resident in public comment. A resident's statement is cited only when a staff row confirms it (confirms). Needed for said.",
+      "examples": [
+        "staff"
+      ]
+    },
+    "speaker_role": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The speaker's title, never a name (\"City finance director\"). For a resident, exactly \"resident\".",
+      "examples": [
+        "City finance director"
+      ]
+    },
+    "quote": {
+      "type": "string",
+      "x-type": "text",
+      "description": "What was said or shown, typed by a person who played the moment. Never pasted from auto-captions. Needed once checked is set.",
+      "examples": [
+        "(the words as spoken, typed from the recording)"
+      ]
+    },
+    "basis": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "",
+        "listened",
+        "document"
+      ],
+      "description": "How the quote was confirmed: listened = a person played the moment; document = the minutes or a published deck print it too (confirm_doc, confirm_page). Needed once checked is set.",
+      "examples": [
+        "listened"
+      ]
+    },
+    "confirm_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "With basis document: the PDF under sources/ that prints the same thing.",
+      "examples": [
+        "2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf"
+      ],
+      "pattern": "^$|^[^/].*\\.pdf$"
+    },
+    "confirm_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of confirm_doc.",
+      "examples": [
+        "4"
+      ],
+      "pattern": "^$|^[1-9]\\d*$"
+    },
+    "confirms": {
+      "type": "string",
+      "x-type": "id",
+      "description": "On a staff or official row: the ref_id of the resident's statement this row confirms. The staff row is the citation; the resident is never named.",
+      "examples": [
+        ""
+      ],
+      "pattern": "^$|[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "relation": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "standalone",
+        "context",
+        "questions"
+      ],
+      "description": "How the moment stands against the printed record. standalone = no document addresses it (the site shows it as a dated statement with its link); context = it explains a printed figure; questions = it calls into question a printed figure dated before the meeting. A statement never replaces a printed figure, and a document dated on or after the meeting wins: questioning it is refused.",
+      "examples": [
+        "context"
+      ]
+    },
+    "about_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "With context or questions: the PDF under sources/ that prints the figure the moment is about.",
+      "examples": [
+        "2026-Adopted-Budget-2026.pdf"
+      ],
+      "pattern": "^$|^[^/].*\\.pdf$"
+    },
+    "about_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of about_doc.",
+      "examples": [
+        "39"
+      ],
+      "pattern": "^$|^[1-9]\\d*$"
+    },
+    "about_dated": {
+      "type": "string",
+      "x-type": "date",
+      "description": "With context or questions: the date about_doc carries, YYYY-MM-DD. When about_doc is a book whose YAML sets dated_on, the two must agree.",
+      "examples": [
+        "2025-12-09"
+      ],
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "about_key": {
+      "type": "string",
+      "x-type": "account code",
+      "description": "The account (org-object) or measure the moment is about, when it is one line.",
+      "examples": [
+        "1000001-400000"
+      ]
+    },
+    "still": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "With shown: a JPEG of the screen at the moment, cropped to what was shown, as a path inside the government's sources/ folder under Meetings/.",
+      "examples": [
+        "Meetings/2026-10-20-admin-services.jpg"
+      ],
+      "pattern": "^$|^Meetings/[^/]+\\.jpe?g$"
+    },
+    "caption_excerpt": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The auto-caption text at start_s, kept only so a checker can find the moment again if the video is edited. Never shown on the site.",
+      "examples": [
+        "(the caption text at the start time)"
+      ]
+    },
+    "checked": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date a person last played the moment and confirmed the quote. Empty = a draft row: the site shows nothing from it.",
+      "examples": [
+        "2026-12-15"
+      ],
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "said"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "speaker_kind": {
+            "minLength": 1
+          },
+          "speaker_role": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "checked"
+        ],
+        "properties": {
+          "checked": {
+            "minLength": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quote": {
+            "minLength": 1
+          },
+          "basis": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "speaker_kind"
+        ],
+        "properties": {
+          "speaker_kind": {
+            "const": "resident"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "speaker_role": {
+            "const": "resident"
+          },
+          "confirms": {
+            "const": ""
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "basis"
+        ],
+        "properties": {
+          "basis": {
+            "const": "document"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confirm_doc": {
+            "minLength": 1
+          },
+          "confirm_page": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "relation"
+        ],
+        "properties": {
+          "relation": {
+            "const": "context"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "about_doc": {
+            "minLength": 1
+          },
+          "about_page": {
+            "minLength": 1
+          },
+          "about_dated": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "relation"
+        ],
+        "properties": {
+          "relation": {
+            "const": "questions"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "about_doc": {
+            "minLength": 1
+          },
+          "about_page": {
+            "minLength": 1
+          },
+          "about_dated": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "relation"
+        ],
+        "properties": {
+          "relation": {
+            "const": "standalone"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "about_doc": {
+            "const": ""
+          },
+          "about_page": {
+            "const": ""
+          },
+          "about_dated": {
+            "const": ""
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kind",
+          "checked",
+          "still"
+        ],
+        "properties": {
+          "kind": {
+            "const": "shown"
+          },
+          "checked": {
+            "minLength": 1
+          },
+          "still": {
+            "const": ""
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confirm_doc": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

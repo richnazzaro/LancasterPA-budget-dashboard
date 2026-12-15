@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/meeting_videos.schema.json",
+  "title": "meeting_videos.csv",
+  "description": "The recordings of each meeting in mapping/meetings.csv, one row per video. Hand-kept. A meeting published in two parts has two rows. The site links to a moment in a video (notes/meeting_refs.csv) and never hosts the video.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meeting_id",
+    "part",
+    "platform",
+    "video_id",
+    "published_title",
+    "duration_s",
+    "checked"
+  ],
+  "properties": {
+    "meeting_id": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The meeting's id in mapping/meetings.csv.",
+      "examples": [
+        "2026-10-20-city-council-committee"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "part": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "1 for the first (or only) video of the meeting, 2 for the second, and so on.",
+      "examples": [
+        "1"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    },
+    "platform": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": [
+        "youtube",
+        "vimeo"
+      ],
+      "description": "Where the video is published.",
+      "examples": [
+        "youtube"
+      ]
+    },
+    "video_id": {
+      "type": "string",
+      "x-type": "code",
+      "description": "The platform's id for the video: 11 characters for YouTube (watch?v=<id>), digits for Vimeo (vimeo.com/<id>).",
+      "examples": [
+        "KouQzpgo6F8"
+      ],
+      "minLength": 1
+    },
+    "published_title": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The video's title as the platform shows it. It may name the meeting differently from the minutes; that is why the meeting has its own row.",
+      "examples": [
+        "2027 Budget Hearing - Part 1 (October 20, 2026)"
+      ],
+      "minLength": 1
+    },
+    "duration_s": {
+      "type": "string",
+      "x-type": "whole number",
+      "description": "The video's length in whole seconds, from the platform (yt-dlp for YouTube, oEmbed for Vimeo) on the checked date. A changed length means the video was edited and every time mark in it must be re-checked.",
+      "examples": [
+        "14469"
+      ],
+      "minLength": 1,
+      "pattern": "^[1-9]\\d*$"
+    },
+    "checked": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date the video was last confirmed online with this length.",
+      "examples": [
+        "2026-12-15"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "platform"
+        ],
+        "properties": {
+          "platform": {
+            "const": "youtube"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "video_id": {
+            "pattern": "^[A-Za-z0-9_-]{11}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "platform"
+        ],
+        "properties": {
+          "platform": {
+            "const": "vimeo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "video_id": {
+            "pattern": "^[1-9]\\d*$"
+          }
+        }
+      }
+    }
+  ]
+}
