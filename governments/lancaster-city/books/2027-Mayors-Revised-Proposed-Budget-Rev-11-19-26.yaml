@@ -8,6 +8,8 @@
 source_doc: 2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf
 layout_family: lineitem_columns
 status: reviewed
+dated: "Budget Address pages dated November 17, 2026"
+dated_on: "2026-11-17"
 source: text
 budget_year: 2027
 staffing:                               # one (count, salary) pair per printed column, left to right
