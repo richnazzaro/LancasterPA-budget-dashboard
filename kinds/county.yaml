@@ -54,6 +54,8 @@ text:                            # sentences that differ by kind (inline Markdow
   owes_schedule_year_head: Year
   owes_schedule_total_head: Total
   owes_schedule_totals: TOTALS   # the schedule's own total row and column
+  balance_all_funds_title: "All Governmental Funds: Balance at Year-End"   # web/app.js countyBalanceView: the section under Balance by Year, shown where fund_balance_gaap.json exists
+  balance_all_funds_note: "From the County's annual financial reports (Table 3, Fund Balances of Governmental Funds), at each December 31, on the accounting (modified accrual) basis. Unassigned is the part of the General Fund's balance not set aside for a particular purpose."
   owes_schedule_basis: "This schedule is the County's own, as of its dates. The balances above come from the audited statements at each December 31. The two are not added."
   pension_title: County pension plan   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
   pension_note: "The County's pension plan, from its audited financial statements. A plan is funded to the extent its investments cover what it owes its members. At 100% it holds as much as it owes. Below that, the County owes the difference (the net pension liability). Above it, the plan holds a surplus. Each year's figures are labelled with where the report prints them. The report's extra tables (the supplementary schedules) are not audited."

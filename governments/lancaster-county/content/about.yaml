@@ -22,14 +22,13 @@
 #
 # layout names the sections in the order they appear: `columns` is the two-column block at the top
 # (a list of columns, each a list of section keys), `after` the full-width sections below it
-# (`balance_table` is the audited fund-balance table). A key whose data the government lacks
 # renders as nothing.
 
 layout:
   columns:
     - [sources]
     - [actuals]
-  after: [departments, elected, funds, balance, balance_table, validation, merges, totals, income, known, corrections, data, who, contact]
+  after: [departments, elected, funds, balance, validation, merges, totals, income, known, corrections, data, who, contact]
 
 text:
   sources: |
@@ -68,7 +67,7 @@ text:
     <li><strong>Actual</strong>: the audited balance at December 31 from {4} audited annual reports, on its accounting (modified accrual) basis.</li></ul>
     <p>The two are counted differently and do not tie, so they are never combined. Under each Budget year the page gives the audited balance for the same date. {5} budget books themselves print no {7} balance page.</p>
     <p>Budget resolutions in use:</p><ul>{6}</ul>
-    <p>All audited fund balances ({7}, other governmental funds and the total):</p>
+    <p>The {0} page also shows the year-end balances of all the County's governmental funds, from the annual financial reports.</p>
 
   balance_absent: |
     <h2 class="about-h" id="about-balance" tabindex="-1">{0} balance</h2>
@@ -105,7 +104,7 @@ text:
 
   data: |
     <h2 class="about-h">Get the data</h2>
-    <p>The file <a href="{0}budget.json">budget.json</a> has every figure shown here, including the Actual figures. The file <a href="{0}changes.json">changes.json</a> has what changed in {2}. The file <a href="{0}conflicts.json">conflicts.json</a> lists the figures where two books disagree. The file <a href="{0}fund_balance_gaap.json">fund_balance_gaap.json</a> holds the audited year-end balances. The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
+    <p>The file <a href="{0}budget.json">budget.json</a> has every figure shown here, including the Actual figures. The file <a href="{0}changes.json">changes.json</a> has what changed in {2}. The file <a href="{0}conflicts.json">conflicts.json</a> lists the figures where two books disagree. The file <a href="{0}fund_balance_gaap.json">fund_balance_gaap.json</a> holds the year-end balances of the governmental funds. The extraction scripts and tables are in the project <a href="{3}">repository</a>.</p>
 
   who: |
     <h2 class="about-h" id="about-who">Who runs this site</h2>
