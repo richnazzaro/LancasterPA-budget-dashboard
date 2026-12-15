@@ -7914,6 +7914,59 @@ ${L.columns.map((keys) => `        <div class="about-col">
     };
   }
 
+  /* ---------- Meeting moments (a statement in a recorded meeting, linked at the second it is said) ----------
+     meetings.json (scripts/build_meetings.py; written only where the government has cited moments) holds `meetings`,
+     `videos` and `refs`. mtLink() turns a ref_id into a link to the platform at that moment, the way src() turns a
+     document and page into a PDF link; a ref the file does not hold, or a video on a platform not listed here, is plain
+     text. The link opens the platform in a new tab (no embedded player); the time is in the tooltip, never in the text.
+     Words: kinds/<kind>.yaml `text.meeting_*`. A page that shows a moment awaits loadMeetings() before it renders. */
+  const MT = new Map();                       // data_path -> meetings.json, or null when the build wrote none
+  async function loadMeetings() {
+    const p = CFG.data_path;
+    if (!MT.has(p)) MT.set(p, await fetch(`${p}meetings.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return MT.get(p);
+  }
+  const MT_LINKS = {                          // the two platform deep-link templates; {id} the video, {t} the start second
+    youtube: 'https://www.youtube.com/watch?v={id}&t={t}s',
+    vimeo: 'https://vimeo.com/{id}#t={t}s' };
+  const mtClock = (s) => { const n = Math.max(0, Math.floor(Number(s) || 0)), p2 = (x) => String(x).padStart(2, '0'); return `${Math.floor(n / 3600)}:${p2(Math.floor((n % 3600) / 60))}:${p2(n % 60)}`; };
+  // A ref's meeting, video and deep link, or null when any is missing.
+  function mtRef(refId) {
+    const M = MT.get(CFG.data_path), ref = M && M.refs && M.refs[refId];
+    if (!ref) return null;
+    const meeting = M.meetings && M.meetings[ref.meeting], vid = M.videos && M.videos[ref.video];
+    const tpl = vid && MT_LINKS[vid.platform];
+    if (!meeting || !tpl || !Number.isFinite(Number(ref.start))) return null;
+    return { ref, meeting, href: tpl.replace('{id}', encodeURIComponent(ref.video)).replace('{t}', String(Math.floor(Number(ref.start)))) };
+  }
+  // Template words (HTML from kinds/content) with {{slot}} values filled; `raw` slots are HTML, the rest are escaped text.
+  const mtFill = (k, slots, raw = []) => SENT(k).replace(/^\s*<p>([\s\S]*?)<\/p>\s*$/, '$1')
+    .replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] == null ? '' : raw.includes(n) ? String(slots[n]) : esc(slots[n])));
+  const mtPlainFill = (k, slots) => SENT(k).replace(/<[^>]+>/g, '').replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] == null ? '' : String(slots[n])));
+  function mtLink(text, refId) {
+    const r = mtRef(refId);
+    if (!r) return text;
+    const slots = { time: mtClock(r.ref.start), meeting: r.meeting.title, date: longDate(r.meeting.date), text: String(text).replace(/<[^>]+>/g, '') };
+    return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_watch_title', slots))}" aria-label="${esc(mtPlainFill('meeting_watch_aria', slots))}">${text}</a>`;
+  }
+  /* A dated statement: who said it (by title), at which meeting, on what date (the date is the link), and the words. A
+     `questions` or `context` ref adds one sentence naming the printed document it concerns, whose page opens like any
+     other source page. A `standalone` ref has no document. '' when the moment is not in the file. */
+  function mtStatement(refId) {
+    const r = mtRef(refId);
+    if (!r) return '';
+    const ref = r.ref, a = ref.about;
+    const say = mtFill('meeting_statement', { role: ref.role, meeting: r.meeting.title, date: mtLink(esc(longDate(r.meeting.date)), refId), quote: ref.quote }, ['date']);
+    let rel = '';
+    if (a && a.path && (ref.relation === 'questions' || ref.relation === 'context')) {
+      const name = (D.docs || []).includes(a.path.split('/').pop()) ? docLabel(D.docs.indexOf(a.path.split('/').pop())) : a.path.split('/').pop().replace(/\.pdf$/i, '');
+      const href = `${CFG.pdf_path}${a.path.split('/').map(encodeURIComponent).join('/')}${a.page ? `#page=${encodeURIComponent(a.page)}` : ''}`;
+      const doc = `<a class="src" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_doc_title', { document: name }))}" aria-label="${esc(mtPlainFill('meeting_doc_aria', { document: name }))}">${esc(name)}</a>`;
+      rel = ` <span class="mt-about">${mtFill(ref.relation === 'questions' ? 'meeting_questions' : 'meeting_context', { document: doc, dated: a.dated ? longDate(a.dated) : '' }, ['document'])}</span>`;
+    }
+    return `<p class="mt-statement">${say}${rel}</p>`;
+  }
+
   /* ---------- Staff counts (the Overview's Staff section where a government prints staff as counts) ----------
      staff_counts.json holds measures from different documents: full-time employees by function at fiscal year end (the
      audit's statistical table), employees by department at December 31 and funded positions (the budget presentation).

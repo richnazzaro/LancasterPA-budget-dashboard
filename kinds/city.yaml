@@ -22,6 +22,13 @@ vocabulary:
   unit_plural: Bureaus
   levels: [Department, Bureau, Line item]   # the drill-down levels, widest first (JT() in web/app.js)
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  meeting_watch_title: "Watch at {{time}} — {{meeting}}, {{date}}"   # web/app.js mtLink(): the tooltip; {{time}} is H:MM:SS into the video
+  meeting_watch_aria: "{{text}}: watch this moment of the {{meeting}} video, {{date}}, at {{time}}"   # web/app.js mtLink(): the accessible name
+  meeting_statement: "{{role}}, at the {{meeting}} on {{date}}: “{{quote}}”"   # web/app.js mtStatement(): a dated statement; {{date}} is the link to the moment
+  meeting_questions: "This calls into question what the {{document}} (dated {{dated}}) prints. The printed figure stands."   # mtStatement(): the document is dated before the meeting
+  meeting_context: "This explains what the {{document}} (dated {{dated}}) prints."   # mtStatement(): the document is dated on or after the meeting
+  meeting_doc_title: "Open the {{document}}"   # mtStatement(): the tooltip on the printed document's link
+  meeting_doc_aria: "{{document}}: open the page this statement is about"   # mtStatement(): its accessible name
   changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Departments
   departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.
