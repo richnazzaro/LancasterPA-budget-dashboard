@@ -1354,7 +1354,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-sum-note { margin: 12px 0 0; font-size: 14px; }
 
 /* This year and next year: a compact table */
-.tx-table { max-width: 860px; font-variant-numeric: tabular-nums; }
+.tx-table { max-width: 1010px; font-variant-numeric: tabular-nums; }
 .tx-table th, .tx-table td { padding: 8px 12px; vertical-align: top; }
 .tx-table th:first-child, .tx-table td:first-child { padding-left: 0; }
 .tx-table th:last-child, .tx-table td:last-child { padding-right: 0; }
@@ -1880,52 +1880,30 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 @media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }
 
 /* ---------------------------------------------------------------------------------------------------------
-   The tax bill as equations (the tax page's "How this is worked out", web/app.js taxFormulaHTML).
-   One row per tax: the value, the rate that applies to it (beside it, so no rate crosses value bases), the
-   bill; this year on the left, next year on the right with the change under its bill. Then the totals. Terms
-   are real text, so a screen reader reads the sum; only the rules and the type carry the layout. Next year's
-   figure is the banknote green of every selected figure on the site; a dash is a value not typed yet.
+   The tax table as sums (Your taxes, "This year and next year"; web/app.js taxTableHTML). Each amount cell
+   writes its bill out: the value with a caption giving the year it belongs to, the operator, the rate with
+   its unit, then the bill closed by "tax a year". The rate sits beside the value it applies to, so no rate
+   ever crosses a valuation base. Terms are real text, so a screen reader reads the sum; only the type
+   carries the layout. Next year's bill takes the selected green; a dash is a value not typed yet.
    --------------------------------------------------------------------------------------------------------- */
-.gx { margin: 0 0 22px; }
-.gx-head, .gx-row, .gx-tot { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
-.gx-head { padding: 0 0 6px; border-bottom: 2px solid var(--fg); font: 600 14px/20px var(--font); }
-.gx-head .gx-hs { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
-.gx-gov { margin: 22px 0 0; font: 700 16px/22px var(--font); text-transform: uppercase; letter-spacing: .08em; }
-.gx-row { padding: 12px 0; border-bottom: 1px solid var(--border); align-items: start; }
-.gx-name b { display: block; font-size: 16px; line-height: 22px; }
-.gx-name span { font-size: 13px; line-height: 18px; color: var(--muted); }
-/* The year a term belongs to, shown under it only where the two columns stack (phones). */
-.gx-yl { display: none; margin: 0 0 2px; font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.gx-eq { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 7px; min-width: 0; }
+.gx-eq { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 2px 7px; min-width: 0; }
 .gx-t { display: inline-flex; flex-direction: column; }
 .gx-n { font: 700 19px/26px var(--serif); color: var(--fg); }
 .gx-c { font: normal 11px/15px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .gx-op { font: 400 15px/26px var(--serif); color: var(--muted); white-space: nowrap; }
-.gx-next .gx-bill .gx-n { color: var(--sel-ink); }
+.gx-bill .gx-n { color: var(--sel-ink); }
 .gx-empty .gx-n { color: var(--muted); }
 .gx-unc { font-size: 12px; font-weight: 400; color: var(--muted); }
-.gx-chg { margin: 6px 0 0; font: 600 15px/20px var(--font); white-space: nowrap; }
-.gx-tot { padding: 10px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
-.gx-tot .gx-name b { font-size: 15px; }
-.gx-tot .gx-sub { display: block; font-size: 13px; color: var(--muted); }
-.gx-tot .gx-n { font-size: 20px; }
-.gx-next .gx-n.gx-sum { color: var(--sel-ink); }
-.gx-tot .gx-empty .gx-n { color: var(--muted); }
-.gx-grand { border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); margin-top: 18px; padding: 12px 0; }
-.gx-grand .gx-n { font-size: 24px; line-height: 32px; }
-/* The page's own prompt, in place of a total it would be wrong to print (a value missing, the same value in both years). */
-.gx-hold { margin: 12px 0 0; font-weight: 600; }
-.gx-note { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
-.gx .calc-tag { font-size: 11px; letter-spacing: .05em; }
-.gx-tot .calc-tag { margin-left: 6px; }
-@media (max-width: 760px) {
-  .gx-head { display: none; }
-  .gx-row, .gx-tot { grid-template-columns: minmax(0, 1fr); gap: 8px 0; }
-  .gx-yl { display: block; }
-  .gx-chg { line-height: 22px; }
-  .gx-n { font-size: 18px; }
-  .gx-eq { gap: 0 5px; }
-  .gx-op { font-size: 14px; }
+.gx-eq .calc-tag, .tx-table tfoot .calc-tag { font-size: 11px; letter-spacing: .05em; }
+@media (max-width: 767px) {
+  /* Phones: the sum takes the cell's right-hand column, and wraps inside it rather than pushing the table wide. */
+  .tx-table td .gx-eq { grid-column: 2; justify-content: flex-end; gap: 1px 6px; }
+  /* A cell holding a sum stacks its own way: the year above, then the sum, left to right from the cell's edge. */
+  .tx-table td.tx-eqc { display: block; text-align: left; padding-top: 4px; padding-bottom: 6px; }
+  .tx-table td.tx-eqc::before { display: block; margin-bottom: 2px; }
+  .tx-table td.tx-eqc .gx-eq { justify-content: flex-start; }
+  .gx-n { font-size: 17px; line-height: 24px; }
+  .gx-op { font-size: 14px; line-height: 24px; }
 }
 
 /* ---------------------------------------------------------------------------------------------------------

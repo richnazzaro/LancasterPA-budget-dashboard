@@ -6648,7 +6648,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     });
   }
   // The property tax note, worded for the combination: a reassessment gives two values and two fields; without one the
-  // same value carries both years, and the change is the rate alone. The formula itself is the graphic above (taxFormulaHTML).
+  // same value carries both years, and the change is the rate alone. The sum itself is in the table above (taxTableHTML).
   function taxPropNoteHTML(govs) {
     const { now, next } = taxYears(), R = BASE.site.tax_estimate?.reassessment_year;
     const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax.</strong>${mill ? ` ${esc(mill)}` : ''}`;
@@ -6739,7 +6739,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
       </section>
       ${(() => { const b = taxByIncomeHTML(taxGovs()); return `<section class="panel" id="tx-byinc" tabindex="-1" aria-labelledby="tx-byinc-t"${b.on ? '' : ' hidden'}><h2 class="panel-title" id="tx-byinc-t">Earned income tax change</h2><div id="tx-byinc-body">${b.html}</div></section>`; })()}
       <section class="panel" id="tx-how" tabindex="-1" aria-labelledby="tx-how-t"><h2 class="panel-title" id="tx-how-t">How this is worked out</h2>
-        <div id="tx-formula"></div>
         <ul class="tx-notes">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
           <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill. The ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total. The comparison would then show the rate change only, not your bill. That reads as a cut when your new value is in fact higher.</li>
@@ -6821,7 +6820,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
       });
       $('tx-summary').innerHTML = taxSummaryHTML(M);
       $('tx-result').innerHTML = taxTableHTML(M);
-      const fx = $('tx-formula'); if (fx) fx.innerHTML = taxFormulaHTML(M);
       const bi = taxByIncomeHTML(govs);
       if ($('tx-byinc')) { $('tx-byinc').hidden = !bi.on; railScroll?.(); } // the rail lists it only while it shows
       if ($('tx-byinc-body')) $('tx-byinc-body').innerHTML = bi.html;
@@ -6933,39 +6931,57 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
     return `${empty}${head}<ul class="tx-sum">${items.join('')}${total}</ul>${samePrompt}${unsetNote}${missNote}`;
   }
-  // This year and next year: the table (Tax · this year · next year · Change), the totals and the notes.
+  // This year and next year: one table, and every bill in it written as the sum it is. Each tax a row, its rate beside
+  // the value it applies to (this year's rate on this year's value, next year's on next year's — never across bases), the
+  // bill closing the sum, and the change in a column of its own. Then each government's total and one total of them all,
+  // then the notes on the reassessment. The same table is the page's text equivalent and its printed copy, so nothing here
+  // depends on CSS to be read.
   function taxTableHTML(M) {
     const { now, next, col, G, gs, all } = M, R = BASE.site.tax_estimate?.reassessment_year;
     const hNow = taxColHead(now), hNext = taxColHead(next, col);
-    const onText = (L) => {
-      if (L.tax === 'earned_income') return L.cn.base == null ? 'On your income' : `On ${money(L.cn.base)} income`;
-      const a = L.cn.base, b = L.cx?.base;
-      if (a == null && b == null) return 'On your assessed value';
-      if (!L.cx || L.rn.assessed_year === (taxRow(L.g, L.tax, next)?.assessed_year ?? L.rn.assessed_year)) return `On ${a == null ? 'your' : money(a)} value`;
-      return `On ${a == null ? '—' : money(a)} → ${b == null ? '—' : money(b)} value`;
+    const nextAy = (L) => taxRow(L.g, L.tax, next)?.assessed_year ?? L.rn.assessed_year;
+    // A term: the number, and under it what the number is (the year of the value, the unit of the rate, the bill).
+    const term = (n, cap, cls = '') => `<span class="gx-t${cls}"><b class="gx-n">${n}</b><i class="gx-c">${cap}</i></span>`;
+    // A rate alone (its unit is the caption under it), linked to the page that prints it, or marked calculated.
+    const rateTerm = (r, unit) => {
+      const t = esc(rateNum(r.rate)), lab = esc(rateText({ rate: r.rate, unit }));
+      const n = r.calculated ? `${t}${CALC_TAG}`
+        : r.href ? `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${lab}: open the source">${t}</a>`
+          : `${t}<span class="gx-unc">not in the budget book</span>`;
+      return `<span class="gx-t"><span class="gx-n">${n}</span><i class="gx-c">${unit === 'mills' ? 'mills' : 'rate'}</i></span>`;
     };
-    const amt = (c) => (c && c.amt != null ? money(c.amt) : '—');
+    // One side of a row: value ÷ 1,000 × rate = bill, or income × rate = bill.
+    const eq = (L, which) => {
+      const isProp = L.tax === 'real_estate', c = which === 'now' ? L.cn : L.cx, r = which === 'now' ? L.rn : L.rx;
+      if (!c) return `<span class="gx-eq">${term('—', 'not in this budget', 'gx-empty')}</span>`;
+      const val = term(c.base != null ? money(c.base) : '—', isProp ? `${esc(yl(which === 'now' ? L.rn.assessed_year : nextAy(L)))} value` : 'earned income', c.base == null ? ' gx-empty' : '');
+      if (!r) return `<span class="gx-eq">${val}<span class="gx-op">=</span>${term('—', `${esc(taxColHead(next))} rate not set yet`, 'gx-empty')}</span>`;
+      const bill = term(c.amt != null ? money(c.amt) : '—', c.amt != null ? `tax a year ${CALC_TAG}` : 'not worked out', c.amt != null ? ' gx-bill' : ' gx-empty');
+      return `<span class="gx-eq">${val}<span class="gx-op">${isProp ? '÷ 1,000 ×' : '×'}</span>${rateTerm(r, L.rn.unit)}<span class="gx-op">=</span>${bill}</span>`;
+    };
     const body = [];
     for (const g of gs) {
       body.push(`<tr class="tx-gov"><th colspan="4" scope="colgroup">${esc(govName(g))}</th></tr>`);
       for (const L of M.lines.filter((x) => x.g === g)) {
-        body.push(`<tr><th scope="row">${TAX_NAME[L.tax]}<span class="tx-sub">${onText(L)}</span></th>
-          <td class="num" data-label="${esc(hNow)}">${amt(L.cn)}<span class="tx-sub">${rateHTML(L.rn)}</span></td>
-          ${L.rx ? `<td class="num" data-label="${esc(hNext)}">${amt(L.cx)}<span class="tx-sub">${rateHTML(L.rx, L.rn.unit)}</span></td>
-          <td class="num" data-label="Change">${L.d == null ? '—' : `<span class="tx-chgv">${taxChgHTML(L.d, L.cn.amt)}</span>`}</td>`
-          : `<td class="num tx-notset" data-label="${esc(hNext)}"><span>—</span><span class="tx-sub">Rate not set yet</span></td><td class="num tx-notset" data-label="Change">—</td>`}</tr>`);
+        body.push(`<tr><th scope="row">${TAX_NAME[L.tax]}<span class="tx-sub">${L.tax === 'earned_income' ? 'On your earned income' : 'On your assessed value'}</span></th>
+          <td class="num tx-eqc" data-label="${esc(hNow)}">${eq(L, 'now')}</td>
+          <td class="num tx-eqc" data-label="${esc(hNext)}">${eq(L, 'next')}</td>
+          <td class="num" data-label="Change">${L.d == null ? '—' : `<span class="tx-chgv">${taxChgHTML(L.d, L.cn.amt)}</span>`}</td></tr>`);
       }
     }
+    // A total is a sum of bills, not an equation: the money, with the calculated tag, and its own change in the Change column.
+    const tot = (v, ok) => (ok && v != null ? `${money(v)}${CALC_TAG}` : '—');
     const foot = [];
     const totRow = (name, nowV, nowOk, nextV, nextOk, set, cls = '') => `<tr${cls}><th scope="row">${name}</th>
-      <td class="num" data-label="${esc(hNow)}">${nowOk ? money(nowV) : '—'}</td>
-      <td class="num" data-label="${esc(hNext)}">${set && nextOk ? money(nextV) : '—'}</td>
+      <td class="num" data-label="${esc(hNow)}">${tot(nowV, nowOk)}</td>
+      <td class="num" data-label="${esc(hNext)}">${tot(nextV, set && nextOk)}</td>
       <td class="num" data-label="Change">${set && nowOk && nextOk ? `<span class="tx-chgv">${taxChgHTML(nextV - nowV, nowV)}</span>` : '—'}</td></tr>`;
     if (gs.length > 1) for (const g of gs) foot.push(totRow(`${esc(govShort(g))} total`, G[g].now, G[g].nowOk, G[g].next, G[g].nextOk, G[g].set));
     const grandName = gs.length > 1 ? 'Total' : `${esc(govShort(gs[0]))} total`;
     // The grand total adds the taxes whose inputs are known, like the summary above it, and names what is still missing.
     if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
     else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
+
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
     const notes = [];
     const rs = BASE.site.tax_estimate?.reassessment_source;
@@ -6993,74 +7009,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <tbody>${body.join('')}</tbody>
         <tfoot>${foot.join('')}</tfoot></table></div>
       ${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
-  }
-  /* The bills above as equations, at the top of "How this is worked out": one row per tax, each rate beside the value it
-     applies to (this year's rate on this year's value, next year's on next year's — never a rate across bases), the two
-     bills with the change under next year's, then each government's total and one total of them all. It keeps the table's
-     own states: a value not typed is a dash, a rate with no next year says so, and the same value in both years shows the
-     page's prompt instead of a total. Refilled by mountTax's sync(), beside the table it repeats. */
-  function taxFormulaHTML(M) {
-    const { now, next, col, gs, G, all } = M, R = BASE.site.tax_estimate?.reassessment_year;
-    const hNow = taxColHead(now), hNext = taxColHead(next, col);
-    const prop = M.lines.filter((L) => L.tax === 'real_estate');
-    const nextAy = (L) => taxRow(L.g, L.tax, next)?.assessed_year ?? L.rn.assessed_year;
-    const ayNow = [...new Set(prop.map((L) => L.rn.assessed_year))], ayNext = [...new Set(prop.map(nextAy))];
-    const reval = taxRevalGovs(gs).length > 0, mixed = reval && ayNext.some((y) => ayNow.includes(y));
-    const subNow = ayNow.length === 1 ? `on your ${esc(yl(ayNow[0]))} value` : '';
-    const subNext = !prop.length ? '' : !reval ? 'on the same value'
-      : mixed ? `on your ${esc(yl(R))} reassessed value, or the value the rate still applies to` : `on your ${esc(yl(R))} reassessed value`;
-    // A term: the number, and under it what the number is (the value's year, the unit of the rate, the bill).
-    const term = (n, cap, cls = '') => `<span class="gx-t${cls ? ` ${cls}` : ''}"><b class="gx-n">${n}</b><i class="gx-c">${cap}</i></span>`;
-    // A rate as the number alone (its unit is the caption under it), linked to the page that prints it as rateHTML links it.
-    const rateTerm = (r, unit) => {
-      const t = esc(rateNum(r.rate)), lab = esc(rateText({ rate: r.rate, unit }));
-      const n = r.calculated ? `${t}${CALC_TAG}`
-        : r.href ? `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${lab}: open the source">${t}</a>`
-          : `${t}<span class="gx-unc">not in the budget book</span>`;
-      return `<span class="gx-t"><span class="gx-n">${n}</span><i class="gx-c">${unit === 'mills' ? 'mills' : 'rate'}</i></span>`;
-    };
-    // One side of a row: value ÷ 1,000 × rate = bill, or income × rate = bill.
-    const eq = (L, which) => {
-      const isProp = L.tax === 'real_estate', c = which === 'now' ? L.cn : L.cx, r = which === 'now' ? L.rn : L.rx;
-      const val = term(c && c.base != null ? money(c.base) : '—', isProp ? `${esc(yl(which === 'now' ? L.rn.assessed_year : nextAy(L)))} value` : 'earned income', c && c.base == null ? ' gx-empty' : '');
-      if (!r) return `<div class="gx-eq">${val}<span class="gx-op">=</span><span class="gx-t gx-empty"><b class="gx-n">—</b><i class="gx-c">${esc(taxColHead(next))} rate not set yet</i></span></div>`;
-      const bill = term(c && c.amt != null ? money(c.amt) : '—', `tax a year${c && c.amt != null ? ` ${CALC_TAG}` : ''}`, c && c.amt != null ? ' gx-bill' : ' gx-empty');
-      return `<div class="gx-eq">${val}<span class="gx-op">${isProp ? '÷ 1,000 ×' : '×'}</span>${rateTerm(r, L.rn.unit)}<span class="gx-op">=</span>${bill}</div>`;
-    };
-    const rows = [];
-    const fx = (v, ok) => (ok ? money(v) : '—');
-    const totRow = (name, nowTxt, nextTxt, chg, cls = '') => `<div class="gx-tot${cls}"><div class="gx-name"><b>${name}</b></div>
-      <div class="gx-now${nowTxt === '—' ? ' gx-empty' : ''}"><span class="gx-yl">${esc(hNow)}</span><b class="gx-n">${nowTxt}</b>${nowTxt === '—' ? '' : CALC_TAG}</div>
-      <div class="gx-next${nextTxt === '—' ? ' gx-empty' : ''}"><span class="gx-yl">${esc(hNext)}</span><b class="gx-n gx-sum">${nextTxt}</b>${nextTxt === '—' ? '' : CALC_TAG}<div class="gx-chg">${chg}</div></div></div>`;
-    for (const g of gs) {
-      rows.push(`<h3 class="gx-gov">${esc(govName(g))}</h3>`);
-      for (const L of M.lines.filter((x) => x.g === g)) {
-        rows.push(`<div class="gx-row"><div class="gx-name"><b>${TAX_NAME[L.tax]}</b><span>${L.tax === 'earned_income' ? 'On your income' : 'On your assessed value'}</span></div>
-          <div class="gx-now"><span class="gx-yl">${esc(hNow)}${L.tax === 'real_estate' && subNow ? ` · ${subNow}` : ''}</span>${eq(L, 'now')}</div>
-          <div class="gx-next"><span class="gx-yl">${esc(hNext)}${L.tax === 'real_estate' ? ` · on your ${esc(yl(nextAy(L)))} value` : ''}</span>${eq(L, 'next')}<div class="gx-chg">${L.d == null ? '—' : taxChgHTML(L.d, L.cn.amt)}</div></div></div>`);
-      }
-      if (gs.length > 1) {
-        const Gg = G[g], set = Gg.set, ok = Gg.nowOk && set && Gg.nextOk;
-        rows.push(totRow(`${esc(govShort(g))} total`, fx(Gg.now, Gg.nowOk), fx(Gg.next, set && Gg.nextOk), ok ? taxChgHTML(Gg.next - Gg.now, Gg.now) : '—'));
-      }
-    }
-    // The one total of them all, on the table's own rule: it adds the taxes whose inputs are known, and stands aside while a
-    // property value is missing or the same value is in both years (the page's own prompt then says why).
-    const grandName = gs.length > 1 ? 'Total<span class="gx-sub">of the taxes above</span>' : `${esc(govShort(gs[0]))} total`;
-    if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) {
-      rows.push(totRow(grandName, money(all.from), money(all.to), taxChgHTML(all.to - all.from, all.from), ' gx-grand'));
-    } else {
-      const nOk = gs.every((g) => G[g].nowOk), xOk = gs.every((g) => G[g].set) && gs.every((g) => G[g].nextOk);
-      rows.push(totRow(grandName, nOk ? money(all.now) : '—', xOk ? money(gs.reduce((s, g) => s + G[g].next, 0)) : '—', nOk && xOk ? taxChgHTML(all.next - all.now, all.now) : '—', ' gx-grand'));
-    }
-    const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
-    const T = BASE.site.tax_estimate || {};
-    const hold = all.same ? taxFill(T.same_value_prompt) : all.needsValue && typed ? taxFill(T.no_total_note) : '';
-    return `<div class="gx" role="group" aria-label="Your taxes this year and next year, worked out tax by tax">
-      <div class="gx-head"><div><span class="sr-only">Tax</span></div><div>${esc(hNow)}<span class="gx-hs">${subNow}</span></div><div>${esc(hNext)}<span class="gx-hs">${subNext}</span></div></div>
-      ${rows.join('')}${hold ? `<p class="gx-hold" role="status">${hold}</p>` : ''}
-      <p class="gx-note">Every bill and total here is this site's own arithmetic ${CALC_TAG}: the assessed value ÷ 1,000 × the rate in mills, or the earned income × the rate, as each line above shows it. Each rate opens the page that prints it. An estimate, not a tax bill.</p>
-    </div>`;
   }
 
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
