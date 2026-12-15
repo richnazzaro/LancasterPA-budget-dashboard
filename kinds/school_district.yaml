@@ -29,6 +29,8 @@ text:                            # sentences that differ by kind (inline Markdow
   meeting_context: "This explains what the {{document}} (dated {{dated}}) prints."   # mtStatement(): the document is dated on or after the meeting
   meeting_doc_title: "Open the {{document}}"   # mtStatement(): the tooltip on the printed document's link
   meeting_doc_aria: "{{document}}: open the page this statement is about"   # mtStatement(): its accessible name
+  meeting_link_word: "Meeting video"   # web/app.js mtNote(): the link text beside a change note or a project decision that cites a moment; the time is in its tooltip
+  meeting_standalone: "No published document prints this."   # mtStatement(): a statement no printed document addresses
   changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Spending by Area   # generic default; the heading of the areas list (web/app.js homeView)
   departments_note: Spending as the state budget form groups it, by area. Select an area to see its functions, or the arrow beside it to see it year by year.

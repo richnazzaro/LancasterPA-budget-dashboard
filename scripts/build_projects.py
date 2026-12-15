@@ -126,7 +126,8 @@ def build(gov) -> dict | None:
                           for r in rows(gov, "project_estimates") if r["project"] == pid],
             "milestones": [{"date": r["date"], "event": r["event"], "kind": r["kind"], "amount": _num(r.get("amount", "")),
                             "vote": r.get("vote") or None, "url": r.get("source_url") or None,
-                            **ref(r["source_doc"], r["source_page"], "project_milestones.csv")}
+                            "source_ref": r.get("source_ref") or None,
+                            **(ref(r["source_doc"], r["source_page"], "project_milestones.csv") if r.get("source_doc") else {})}
                            for r in sorted(rows(gov, "project_milestones"), key=lambda r: r["date"]) if r["project"] == pid],
             "budget_lines": [{"year": int(r["budget_year"]), "fund": r["fund"], "line": r["line"], "kind": r["kind"],
                               "v": float(r["amount"]), "note": r.get("note") or None,

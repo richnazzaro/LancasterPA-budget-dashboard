@@ -323,7 +323,7 @@ def main(extra_failures: int = 0, gov=None, data: Path | None = None) -> int:
     # Hand-kept change notes (notes/change_notes.csv): the same check the City and County run, so every
     # government prints it — a family check returns before check_dataset's shared tail.
     from check_dataset import check_change_notes
-    failures += check_change_notes(budget)
+    failures += check_change_notes(budget, gov=gov)
 
     print(f"\n{failures} series mismatches")
     return 1 if failures else 0

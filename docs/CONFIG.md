@@ -836,6 +836,7 @@ Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/la
 | `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
 | `text` | text | yes | The note as the site shows it. | `Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move.` |
 | `source` | PDF link | optional column | Where the book says it: &lt;PDF file name&gt;#page=N; blank means commentary shown without a link. | `2027-Budget-Reports-General-Fund.pdf#page=2` |
+| `source_ref` | id | optional column | A cited moment in a meeting video that says it: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The note's own text stays the site's sentence; the moment adds a link to the video at that second, beside the page link. A note may carry both `source` and `source_ref`. Blank means no moment. | `city-2026-11-17-re-tax-projection` |
 | `change_pct` | number | optional column | A tax note's change in percent, where the pair has one; 0 prints as "No change" in the tax tile. | `0` |
 
 ### notes/context_facts.csv
@@ -1372,9 +1373,10 @@ Schema: `schemas/csv/project_milestones.schema.json`. Today's file(s): `governme
 | `kind` | choice: `decision`, `presentation` | yes | decision = a vote or approval; presentation = something shown to the board without a vote. | `decision` |
 | `amount` | number | optional column | A dollar figure the event names (an estimate, a maximum), when it names one. | `50000000` |
 | `vote` | text | optional column | The vote as recorded (unanimous, 2-1); empty for a presentation or when not recorded. | `unanimous` |
-| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
-| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
-| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
+| `source_doc` | file name | column yes, value may be empty | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | column yes, value may be empty | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc and no source_ref must have one. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
+| `source_ref` | id | optional column | A cited moment in a meeting video that shows the row: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The decisions panel links it beside the page link. A row with a source_ref and no source_doc or source_url is a presentation with no vote: a vote and a decision come only from the minutes or the budget record. Blank means no moment. | `county-2026-12-02-work-session-prison-design` |
 
 ### sign_corrections.csv
 

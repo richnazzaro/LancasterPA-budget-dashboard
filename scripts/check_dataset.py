@@ -993,11 +993,50 @@ def check_spikes(budget: dict) -> int:
     return bad
 
 
-def check_change_notes(budget: dict) -> int:
+def checked_ref_ids(gov) -> set:
+    """The ref_ids of a government's meeting moments that carry a `checked` date (notes/meeting_refs.csv). A row with no
+    checked date is a draft, and nothing the site shows may rest on one: a `source_ref` in a hand file must name one of
+    these."""
+    return {r["ref_id"].strip() for r in check_meeting_refs.read(gov.notes / check_meeting_refs.REFS) if (r.get("checked") or "").strip()}
+
+
+def source_ref_problem(ref: str, checked: set, gov) -> str | None:
+    """Why a `source_ref` cannot stand (unknown id, or a draft), or None when it names a checked moment."""
+    if ref in checked:
+        return None
+    known = {r["ref_id"].strip() for r in check_meeting_refs.read(gov.notes / check_meeting_refs.REFS)}
+    return (f"source_ref {ref!r} is a draft (no checked date in notes/meeting_refs.csv): only a checked moment may be cited"
+            if ref in known else f"source_ref {ref!r} is not a ref_id in notes/meeting_refs.csv")
+
+
+def check_statements(gov) -> int:
+    """The dated statements a government lists on its Overview (content/*.md block `statements_refs`, the ref_ids shown
+    by web/app.js statementsHTML()): each must be a moment in notes/meeting_refs.csv with a `checked` date. An unknown id
+    or a draft fails, so nothing the site shows rests on an unchecked quote. A government with no such block passes."""
+    import markdown_lite
+    print("\nDated statements (content/*.md `statements_refs`):")
+    ids, bad = [], 0
+    for path in sorted(gov.content.glob("*.md")):
+        html = markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).get("statements_refs")
+        if html is not None:
+            ids += [x for x in re.split(r"[\s,]+", re.sub(r"<[^>]+>", " ", html)) if x]
+    checked = checked_ref_ids(gov)
+    for i in ids:
+        if (why := source_ref_problem(i, checked, gov)):
+            bad += 1
+            print(f"FAIL statements_refs: {why}")
+    print(f"ok   {len(ids)} statement(s) listed, all checked moments" if ids and not bad else (f"{len(ids)} statement(s) listed" if bad else "ok   no statements listed"))
+    return bad
+
+
+def check_change_notes(budget: dict, gov=None) -> int:
     """Hand-kept notes about one pair of figures (budget.json `change_notes`, notes/change_notes.csv): each note's
     pair of years and figures exists in `series` (a blank figure means any figure for that year), its placement's
     target resolves (a department slug, a department/bureau slug, or a fund name, and none for home/changes/tax),
-    and its source, where it has one, is a document in `docs` with a page from 1."""
+    and its source, where it has one, is a document in `docs` with a page from 1. A note's `source_ref` (`ref` in the
+    JSON) names a checked meeting moment of the same government: an unknown id or a draft fails."""
+    gov = gov or GOV
+    checked = checked_ref_ids(gov) if gov is not None else set()
     notes = budget.get("change_notes", [])
     series, funds, docs = budget["series"], budget["funds"], budget["docs"]
     dept_slugs = [d["slug"] for d in budget["org"]["departments"]]
@@ -1046,8 +1085,14 @@ def check_change_notes(budget: dict) -> int:
         if "d" in n or "p" in n:
             if not (0 <= n.get("d", -1) < len(docs)) or n.get("p", 0) < 1:
                 fail(f"{where}: source page {n.get('d')}/{n.get('p')} is outside docs")
+        if n.get("ref"):
+            if gov is None:
+                fail(f"{where}: source_ref {n['ref']!r} cannot be checked (no government)")
+            elif (why := source_ref_problem(n["ref"], checked, gov)):
+                fail(f"{where}: {why}")
     parts = [f"{counts[p]} {p}" for p in ("home", "changes", "tax", "department", "bureau", "fund") if counts[p]]
-    print(f"{len(notes)} change notes" + (": " + ", ".join(parts) if parts else ""))
+    cited = sum(1 for n in notes if n.get("ref"))
+    print(f"{len(notes)} change notes" + (": " + ", ".join(parts) if parts else "") + (f"; {cited} cite a meeting moment" if cited else ""))
     return bad
 
 
@@ -1448,19 +1493,25 @@ def check_projects(gov) -> int:
             fail(f"{where}: page {p} of document {d} ({docs[d]['path'] if 0 <= d < len(docs) else '?'}) does not exist")
     # Every CSV row: a document under sources/ with the page in range, or a source address.
     csvs = {name: build_projects.rows(gov, name) for name in build_projects.CSV_FILES}
+    checked = checked_ref_ids(gov)
     for name, rs in csvs.items():
         for i, r in enumerate(rs, start=2):
             doc = r.get("source_doc", "")
+            ref = (r.get("source_ref") or "").strip() if name == "project_milestones" else ""
+            if ref and (why := source_ref_problem(ref, checked, gov)):
+                fail(f"mapping/{name}.csv line {i}: {why}")
             if not doc:
-                if not r.get("source_url"):
-                    fail(f"mapping/{name}.csv line {i}: no source_doc and no source_url")
+                if not r.get("source_url") and not ref:
+                    fail(f"mapping/{name}.csv line {i}: no source_doc, no source_url and no source_ref")
+                elif ref and not r.get("source_url") and (r.get("vote") or r.get("kind") != "presentation"):
+                    fail(f"mapping/{name}.csv line {i}: a row whose only source is a meeting moment must be a presentation with no vote (a vote comes only from the minutes)")
                 continue
             rel_path = build_projects.doc_path(gov, doc)
             n = count(rel_path)
             if n is None:
                 fail(f"mapping/{name}.csv line {i}: {doc} is not under {gc.rel(gov.sources)}")
-            elif not 1 <= int(r["source_page"]) <= n:
-                fail(f"mapping/{name}.csv line {i}: page {r['source_page']} is past the last page of {doc} ({n})")
+            elif not r.get("source_page") or not 1 <= int(r["source_page"]) <= n:
+                fail(f"mapping/{name}.csv line {i}: page {r.get('source_page') or '(none)'} is past the last page of {doc} ({n})")
 
     # Row counts: the JSON lists every CSV row once.
     for key, name in (("estimates", "project_estimates"), ("milestones", "project_milestones"),
@@ -1793,7 +1844,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV) + check_meeting_refs.check(GOV)
+        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV) + check_meeting_refs.check(GOV) + check_statements(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -1868,6 +1919,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_capital(GOV)
     failures += check_projects(GOV)
     failures += check_meeting_refs.check(GOV)
+    failures += check_statements(GOV)
     failures += check_debt(GOV)
     failures += check_about(GOV)
     failures += check_printed(budget)
@@ -1879,7 +1931,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_changes(budget)
     failures += check_summaries(budget)
     failures += check_spikes(budget)
-    failures += check_change_notes(budget)
+    failures += check_change_notes(budget, gov=GOV)
     failures += check_projection(budget)
     failures += check_audited(budget)
     failures += check_audited_debt(budget, budget["docs"])

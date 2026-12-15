@@ -87,7 +87,7 @@ They work with a keyboard (Tab moves between them) and with screen readers, whic
 
 **Line items.** Search by name or account number, sort by any column, click a line's name to see that line across the years (with a link to the book page for each figure), and press **Export this view (CSV)** to download every matching line with its source page.
 
-**Meeting moments.** Where a statement made in a recorded public meeting is on file, its date links to that moment in the meeting video (YouTube or Vimeo, in a new tab), marked with a small ▶, so a reader can hear it for themselves.
+**Meeting moments.** Where a statement made in a recorded public meeting is on file, its date links to that moment in the meeting video (YouTube or Vimeo, in a new tab), marked with a small ▶, so a reader can hear it for themselves. A change note, a County project decision and the School District's statements section use it the same way, and show nothing until a moment has been listened to and checked.
 
 **What changed** (in the header) compares two budgets: pick one in Budget year and what to set it against in Compare with. It opens on the newest budget against the year before, and shows the change in spending and income, the largest line-item changes, money and staff **moved into or out of the General Fund** (the City's fees-paid funds and the tax-paid General Fund are kept apart, so every move between them is called out), budgeted positions (for any two budgets that have a position schedule, 2022 on), and what the revised proposal changed (moves between funds and the revision are shown for the newest budget's usual comparisons). Where one line is far above the years either side of it, the page names it and says what the change would be without it.
 

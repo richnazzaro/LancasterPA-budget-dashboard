@@ -1164,8 +1164,13 @@
   }
   function noteItems(placement, target = '', { hideTax = false } = {}) {
     return notesFor(placement, target).filter((n) => !(hideTax && n.kind === 'tax'))
-      .map((n) => `<li><strong>${esc(n.label || 'Note')}:</strong> ${esc(n.text)}`
-        + (n.d != null ? ` ${srcDoc('Source', n.d, n.p)}` : ' <span class="muted">(commentary)</span>') + '</li>');
+      .map((n) => `<li><strong>${esc(n.label || 'Note')}:</strong> ${esc(n.text)}${noteLinks(n, true)}</li>`);
+  }
+  // A note's links: its book page (`source`), and the moment in a meeting video it cites (`source_ref`, as `ref`), where
+  // the government's meetings.json holds it. A note with neither is commentary.
+  function noteLinks(n, commentary = false) {
+    const page = n.d != null ? srcDoc('Source', n.d, n.p) : '', vid = n.ref ? mtNote(n.ref) : '';
+    return (page ? ` ${page}` : '') + (vid ? ` ${vid}` : '') + (!page && !vid && commentary ? ' <span class="muted">(commentary)</span>' : '');
   }
   const taxNoteFor = () => [...notesFor('home'), ...notesFor('changes')].find((n) => n.kind === 'tax') || null;
   const taxTileShown = (k) => !!(taxNoteFor()?.change_pct != null || taxTiles(k).length);
@@ -1193,7 +1198,7 @@
     const n = taxNoteFor();
     if (n && n.change_pct != null) {
       return ['Tax change', deltaHTML(n.change_pct, 0, (x) => `${x}%`),
-        `${esc(n.text)}${n.d != null ? ' ' + srcDoc('Source', n.d, n.p) : ''}`];
+        `${esc(n.text)}${noteLinks(n)}`];
     }
     const tax = taxTiles(k);            // the government's own rate notes (City: policy_notes.csv)
     if (tax.length) {
@@ -3154,7 +3159,7 @@
       ${departmentsPanelHTML(k)}
       ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      ${yearEndHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -3165,7 +3170,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}${perResidentHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
   }
 
 
@@ -5549,6 +5554,7 @@
     notesShown = new Set();
     if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
     if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
+    if (has('meeting_refs')) await loadMeetings(); // change notes, project decisions and the Overview's statements link a moment (once per government)
     let page;
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
@@ -7256,8 +7262,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     // Two columns, so a phone needs no sideways swipe: the vote (or "Presentation") sits under the date it belongs to.
     const decisions = `${note(N.decisions.note)}<div class="table-scroll"><table class="table prj-t prj-dec" aria-label="${esc(N.decisions.title)}">
         <thead><tr><th scope="col">Date</th><th scope="col">What happened</th></tr></thead>
-        <tbody>${p.milestones.map((m) => `<tr><th scope="row">${prjSrc(P, esc(longDate(m.date)), m)}<span class="cap-paid-note">${esc(m.vote ? (N.decisions.vote || '{vote}').replace('{vote}', m.vote) : m.kind === 'decision' ? (N.decisions.decision || '') : (N.decisions.presentation || ''))}</span></th>
-          <td>${esc(m.event)}${m.url ? ` <a class="prj-origin" href="${esc(m.url)}" target="_blank" rel="noopener">Posted by the ${esc(V('self_reference', 'government').replace(/^the /i, ''))}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+        <tbody>${p.milestones.map((m) => `<tr><th scope="row">${m.d != null ? prjSrc(P, esc(longDate(m.date)), m) : esc(longDate(m.date))}<span class="cap-paid-note">${esc(m.vote ? (N.decisions.vote || '{vote}').replace('{vote}', m.vote) : m.kind === 'decision' ? (N.decisions.decision || '') : (N.decisions.presentation || ''))}</span></th>
+          <td>${esc(m.event)}${m.source_ref && mtNote(m.source_ref) ? ` ${mtNote(m.source_ref)}` : ''}${m.url ? ` <a class="prj-origin" href="${esc(m.url)}" target="_blank" rel="noopener">Posted by the ${esc(V('self_reference', 'government').replace(/^the /i, ''))}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 
     const estimates = `<div class="table-scroll"><table class="table prj-t" aria-label="${esc(N.estimates.title)}">
         <thead><tr><th scope="col">Estimate</th><th scope="col" class="num">Amount</th></tr></thead>
@@ -7957,7 +7963,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (!r) return '';
     const ref = r.ref, a = ref.about;
     const say = mtFill('meeting_statement', { role: ref.role, meeting: r.meeting.title, date: mtLink(esc(longDate(r.meeting.date)), refId), quote: ref.quote }, ['date']);
-    let rel = '';
+    let rel = ref.relation === 'standalone' ? ` <span class="mt-about">${mtFill('meeting_standalone', {})}</span>` : '';
     if (a && a.path && (ref.relation === 'questions' || ref.relation === 'context')) {
       const name = (D.docs || []).includes(a.path.split('/').pop()) ? docLabel(D.docs.indexOf(a.path.split('/').pop())) : a.path.split('/').pop().replace(/\.pdf$/i, '');
       const href = `${CFG.pdf_path}${a.path.split('/').map(encodeURIComponent).join('/')}${a.page ? `#page=${encodeURIComponent(a.page)}` : ''}`;
@@ -7965,6 +7971,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
       rel = ` <span class="mt-about">${mtFill(ref.relation === 'questions' ? 'meeting_questions' : 'meeting_context', { document: doc, dated: a.dated ? longDate(a.dated) : '' }, ['document'])}</span>`;
     }
     return `<p class="mt-statement">${say}${rel}</p>`;
+  }
+  // The small link a change note or a project decision carries for a moment it cites (source_ref): the kind's words
+  // (`meeting_link_word`) as the link text, the time in the tooltip. '' when the file does not hold the moment, so a
+  // government with no checked moment shows nothing extra.
+  function mtNote(refId) {
+    const word = mtPlainFill('meeting_link_word', {});
+    return word && mtRef(refId) ? mtLink(esc(word), refId) : '';
+  }
+  /* The Overview's dated statements: content `statements_refs` lists the ref_ids (spaces between), `statements_title`
+     and `statements_lead` are the words. Only moments the file holds are shown; with none, no heading and nothing. */
+  function statementsHTML() {
+    if (!has('meeting_refs')) return '';
+    const items = mtPlainFill('statements_refs', {}).split(/[\s,]+/).filter(Boolean).map((id) => mtStatement(id)).filter(Boolean);
+    if (!items.length) return '';
+    const title = mtPlainFill('statements_title', {}), lead = mtFill('statements_lead', {}, ['lead']);
+    return `<section class="panel" id="sec-statements" tabindex="-1" aria-labelledby="statements-t">
+      <h2 class="panel-title" id="statements-t">${esc(title)}</h2>${lead ? `<p class="panel-note">${lead}</p>` : ''}${items.join('')}</section>`;
   }
 
   /* ---------- Staff counts (the Overview's Staff section where a government prints staff as counts) ----------
