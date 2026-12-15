@@ -415,6 +415,7 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `documents.<name>.url` | text | yes | Its public address (a PDF). | `https://www.cityoflancasterpa.gov/wp-content/uploads/2025/01/Adopte...` |
 | `documents.<name>.section_pages` | map of name → whole number | no | Section number -&gt; PDF page, so a citation of a section opens the PDF at the right page. A sub-section such as 8.09(a) falls back to its section 8.09. | `{"8.02": 35, "8.08": 39}` |
 | `documents.<name>.link_text` | text | no | How the page names this document when it links to it, when that differs from its title. | `City's 2024 audited financial statements` |
+| `actors` | map of name → one of: `exec`, `board`, `public` | no | Which colour each name in a step's `who` takes on the year strip and beside the step: `exec` (an official or office that proposes, prepares or reports), `board` (the body that votes), `public` (residents). A name left out is drawn in the neutral muted colour. The strip colours a step by the first name in its `who`. | `{"Mayor": "exec", "Council": "board", "Public": "public"}` |
 | `steps` | list | yes | The steps, in time order. |  |
 | `steps[].month` | one of: `Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`, (empty) | no | The month band the step sits in (shown only when it changes from the step before). Empty for a step tied to another step rather than a date. | `Oct` |
 | `steps[].deadline` | true/false | no | true = a date the rules require. | `true` |
@@ -422,6 +423,8 @@ Schema: `schemas/calendar.schema.json`. Edited by: whoever writes the government
 | `steps[].when` | text | yes | The date or timing in words. | `By Dec 15` |
 | `steps[].date` | text | no | The date the page marks as next by the reader's own clock. MM-DD repeats every year, for a day the rules fix (Jan 1, Dec 31); YYYY-MM-DD is one year's date only, for a date a government posts for a single cycle, and stops being marked once it has passed. Omit for a step tied to a notice, a meeting or another step: a guessed date would put a deadline on the page that the rules do not set. | `12-15` |
 | `steps[].title` | text | yes | The step's short title. | `Council adopts the budget` |
+| `steps[].short` | text | no | The step's label on the year strip: 6 words or fewer. Shown instead of `title` on the strip; the list below it keeps the full `title`. Falls back to `title` when absent. scripts/validate_config.py fails a longer one. | `Council adopts the budget` |
+| `steps[].plain` | text | no | One plain line above the step's rules text: who does what by when, 15 words or fewer, the same day counts and dates as `body`, and nothing the cited rule does not say. The `body` stays as the legal layer, folded under it. Optional: a step without it shows its `body` open. scripts/validate_config.py fails a longer one. | `By December 15, Council adopts the budget and all budget-related ta...` |
 | `steps[].who` | list of text | yes | Who acts. | `["Council"]` |
 | `steps[].body` | text | yes | What happens (Markdown). Cite with a `cite:` target, for example `cite:charter` (the site renders it as a link). | `Council adopts the budget ordinance.` |
 | `steps[].missed` | text | no | What the rules say happens when the deadline is missed. | `The Mayor's proposed budget becomes the official budget for the year.` |

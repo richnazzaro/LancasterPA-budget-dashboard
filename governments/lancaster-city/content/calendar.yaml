@@ -30,8 +30,8 @@ home_rule:
   title: Home Rule
   nav_label: Home Rule
   intro: >-
-    What the City's {charter_title} requires of its budget: what the Mayor must send Council, the 6% limit on tax
-    revenue, the capital program, and the rules the City ran under before 2025.
+    What the City's {charter_title} requires of its budget. It sets what the Mayor must send Council, the 6% limit
+    on tax revenue and the capital program. It also covers the rules the City used before 2025.
   footer: >-
     <p class="hint">Every rule here is cited to the charter, and each citation opens the page that prints it. Words
     used on this site: <a href="/city/terms">Funds and terms</a>. Where the figures come from:
@@ -88,6 +88,10 @@ documents:
     section_pages:
       government: 42
       budget: 58
+actors:                          # who-acts colours: exec = an official or office that proposes, prepares or reports; board = votes; public = residents
+  Mayor: exec
+  Council: board
+  Public: public
 steps:
 - month: Jun
   deadline: true
@@ -97,9 +101,11 @@ steps:
     doc: charter
     section: 8.09(a)
   title: Capital program due
+  short: "Capital program due"
+  plain: "By June 30, the Mayor sends Council a five-year plan for major projects."
   who:
   - Mayor
-  body: 'The Mayor sends Council a five-year capital program: the major projects for City buildings, infrastructure and equipment. For each one it gives a cost estimate, how it would be financed and a recommended schedule, and it says why the work is needed, what the finished facility will cost to run each year and what any borrowing will cost to repay [[8.09(a), 8.09(b)]].'
+  body: 'The Mayor sends Council a five-year capital program: the major projects for City buildings, infrastructure and equipment. For each one it gives a cost estimate, how it would be financed and a recommended schedule. It also says why the work is needed. It says what the finished facility will cost to run each year and what any borrowing will cost to repay [[8.09(a), 8.09(b)]].'
 - month: Sep
   deadline: false
   when: Monday, September 14, 2026, 6:00 p.m.
@@ -108,10 +114,12 @@ steps:
     doc: charter
     section: 8.10(a)
   title: The hearing on the 2027–2031 capital program
+  short: "Capital program hearing"
+  plain: "On September 14, 2026, Council held a public hearing on the capital program."
   who:
   - Council
   - Public
-  body: 'The public hearing was held at a special meeting of Council in the Nelson M. Polite Sr. Council Chambers, 120 North Duke Street. <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">The notice</a> of September 9, 2026 said the program and its ordinance could be read at the City Clerk''s office and online, and asked for comment and testimony at the hearing [[8.10(a)]]. It said questions could be sent through the City''s website and the answers published on or before September 22, at least 7 days before adoption [[8.10(b)]].'
+  body: 'The public hearing was held at a special meeting of Council in the Nelson M. Polite Sr. Council Chambers, 120 North Duke Street. <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">The notice</a> of September 9, 2026 said the program and its ordinance could be read at the City Clerk''s office and online. It asked for comment and testimony at the hearing [[8.10(a)]]. It said questions could be sent through the City''s website. The answers would be published on or before September 22, at least 7 days before adoption [[8.10(b)]].'
 - month: Sep
   deadline: true
   when: By Sept 30
@@ -120,10 +128,12 @@ steps:
     doc: charter
     section: 8.10(d)
   title: Council adopts the capital program
+  short: "Council adopts capital program"
+  plain: "By September 30, Council adopts the capital program, with or without changes."
   who:
   - Council
   - Public
-  body: After a public hearing 15 to 30 days after its notice, with a public question period [[8.10(a)]], Council adopts the program, with or without changes [[8.10(c)]]. The <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">same notice</a> set adoption of the 2027–2031 program for a special meeting of Council on Wednesday, September 30, 2026, at 6:00 p.m., in the same chambers.
+  body: After a public hearing 15 to 30 days after its notice, with a public question period [[8.10(a)]], Council adopts the program. It may adopt it with or without changes [[8.10(c)]]. The <a class="src" href="https://www.cityoflancasterpa.gov/blog/notice-of-availability-of-capital-budget-public-hearing-and-action-on-capital-budget/" target="_blank" rel="noopener">same notice</a> set adoption of the 2027–2031 program for a special meeting of Council. It is on Wednesday, September 30, 2026, at 6:00 p.m., in the same chambers.
   missed: The Mayor's original capital program becomes the official one [[8.10(d)]].
 - month: Oct
   deadline: true
@@ -132,6 +142,8 @@ steps:
     doc: charter
     section: 8.02(b)
   title: The Mayor presents the budget
+  short: "Mayor presents the budget"
+  plain: "The Mayor's balanced budget is due by Council's last scheduled October meeting."
   who:
   - Mayor
   body: A balanced budget for the next year, the ordinance to enact it and a budget message [[8.02(b)]]. If it raises tax revenue more than 6%, it includes a proposed waiver [[8.02(c)]]. <a href="/city/home-rule?s=cal-mayor">What must be in it</a>
@@ -139,6 +151,8 @@ steps:
   deadline: false
   when: 7 to 30 days after the notice
   title: Public hearings and questions
+  short: "Hearings and questions"
+  plain: "Council publishes a notice. Hearings are held 7 to 30 days after it."
   who:
   - Council
   - Public
@@ -151,10 +165,12 @@ steps:
     doc: charter
     section: 8.05(a)
   title: The first hearing on the 2027 budget
+  short: "First budget hearing"
+  plain: "The first budget hearing was on October 20, 2026. Council's Finance Committee held it."
   who:
   - Council
   - Public
-  body: 'The Finance Committee of City Council held a special meeting in the Nelson M. Polite Sr. Council Chambers for the first of two public hearings on the proposed 2027 budget. <a class="src" href="https://lancasteronline.com/publicnotices/notice-of-action-by-the-city-of-lancaster-the-2027-lancaster-city-proposed-budget-and/article_2b1404b4-c8c2-55fe-9f55-f14df2d635a6.html" target="_blank" rel="noopener">The notice</a> of October 13 said the budget and the Mayor''s message could be read at the City Clerk''s office and on the City''s budget page from the next day, and that questions and comments would run through Engage Lancaster until December 1 [[8.05(a), 8.05(b)]].'
+  body: 'The Finance Committee of City Council held a special meeting in the Nelson M. Polite Sr. Council Chambers for the first of two public hearings on the proposed 2027 budget. <a class="src" href="https://lancasteronline.com/publicnotices/notice-of-action-by-the-city-of-lancaster-the-2027-lancaster-city-proposed-budget-and/article_2b1404b4-c8c2-55fe-9f55-f14df2d635a6.html" target="_blank" rel="noopener">The notice</a> of October 13 said the budget and the Mayor''s message could be read from the next day. Both could be read at the City Clerk''s office and on the City''s budget page. It said questions and comments would run through Engage Lancaster until December 1 [[8.05(a), 8.05(b)]].'
 - month: Nov
   deadline: true
   when: By the first Council meeting in November
@@ -162,6 +178,8 @@ steps:
     doc: charter
     section: 8.02(d)
   title: Vote on a 6% waiver, if one is proposed
+  short: "Vote on a 6% waiver"
+  plain: "Council considers any waiver of the 6% limit on tax revenue by November's first meeting."
   who:
   - Council
   body: Council considers it at a public meeting [[8.02(d)]]. It passes only with a majority of the whole Council plus one [[8.08]]. <a href="/city/home-rule?s=cal-limit">The 6% limit</a>
@@ -175,10 +193,12 @@ steps:
     doc: charter
     section: 8.05(a)
   title: The second hearing on the 2027 budget
+  short: "Second budget hearing"
+  plain: "Council's second public hearing on the budget was held on November 17, 2026."
   who:
   - Council
   - Public
-  body: 'The second public hearing was held in the same chambers, the day after the Mayor''s revised proposal went on view. <a class="src" href="https://lancasteronline.com/publicnotices/in-accordance-with-council-resolution-no-96-2026-adopted-on-november-10-2026-notice-is/article_64d97699-adf0-5a93-83e0-a1d61ec7f508.html" target="_blank" rel="noopener">The notice</a> of November 14 said the revised budget, with reductions of more than 10% in all or 25% on one line, could be read from Monday, November 16, under Council Resolution No. 96-2026 of November 10, and that questions would run through Engage Lancaster until November 20 [[8.05(a), 8.05(d)]].'
+  body: 'The second public hearing was held in the same chambers, the day after the Mayor''s revised proposal went on view. <a class="src" href="https://lancasteronline.com/publicnotices/in-accordance-with-council-resolution-no-96-2026-adopted-on-november-10-2026-notice-is/article_64d97699-adf0-5a93-83e0-a1d61ec7f508.html" target="_blank" rel="noopener">The notice</a> of November 14 said the revised budget could be read from Monday, November 16, under Council Resolution No. 96-2026 of November 10. The revised budget has reductions of more than 10% in all or 25% on one line. The notice said questions would run through Engage Lancaster until November 20 [[8.05(a), 8.05(d)]].'
 - month: Nov
   deadline: false
   when: Tuesday, November 24, 2026
@@ -187,6 +207,8 @@ steps:
     doc: charter
     section: '7.04'
   title: The budget and tax ordinances get their first reading
+  short: "First reading of ordinances"
+  plain: "On November 24, 2026, Council first read the budget and tax ordinances by title."
   who:
   - Council
   body: 'At the regular Council meeting the 2027 budget ordinance and its two tax ordinances were introduced and read by title: 5.71 mills on real estate, a revenue-neutral rate on the county''s new assessments, and the earned income tax raised from 1.1% to 1.3%. The second reading and vote may not come until at least 7 days after the first [[7.04(c)]].'
@@ -194,6 +216,8 @@ steps:
   deadline: false
   when: At least 7 days before adoption
   title: Answers published, changes made
+  short: "Answers to questions published"
+  plain: "At least 7 days before adoption, the Mayor publishes answers to the public's questions."
   who:
   - Mayor
   - Council
@@ -209,6 +233,8 @@ steps:
     doc: charter
     section: 7.04(a)
   title: The 2027 budget comes to a vote
+  short: "The 2027 budget vote"
+  plain: "On December 8, 2026, Council held the second reading and vote on the 2027 budget."
   who:
   - Council
   - Public
@@ -218,7 +244,7 @@ steps:
     source:
       label: the City's budget page
       url: https://www.cityoflancasterpa.gov/budget-documents/
-  body: '<a class="src" href="https://lancasteronline.com/publicnotices/notice-of-availability-of-budget-and-action-on-ordinances-by-the-city-of-lancaster-notice/article_1f8005cf-320c-5f56-b780-21793db26645.html" target="_blank" rel="noopener">The notice</a> of November 30, 2026 set the budget and tax ordinances for their second reading and vote at the regular Council meeting in the Nelson M. Polite Sr. Council Chambers. Full copies could be read at the City Clerk''s office and at the Lancaster County Law Library, and the notice said how to ask for an accommodation to attend or take part [[7.04(a)]].'
+  body: '<a class="src" href="https://lancasteronline.com/publicnotices/notice-of-availability-of-budget-and-action-on-ordinances-by-the-city-of-lancaster-notice/article_1f8005cf-320c-5f56-b780-21793db26645.html" target="_blank" rel="noopener">The notice</a> of November 30, 2026 set the budget and tax ordinances for their second reading and vote. The regular Council meeting was in the Nelson M. Polite Sr. Council Chambers. Full copies could be read at the City Clerk''s office and at the Lancaster County Law Library. The notice said how to ask for an accommodation to attend or take part [[7.04(a)]].'
 - month: Dec
   deadline: true
   when: By Dec 15
@@ -227,6 +253,8 @@ steps:
     doc: charter
     section: 8.05(e)
   title: Council adopts the budget
+  short: "Council adopts the budget"
+  plain: "By December 15, Council adopts the budget. It adopts every tax ordinance tied to it."
   who:
   - Council
   done:
@@ -244,6 +272,8 @@ steps:
     doc: charter
     section: 8.05(g)
   title: The Mayor signs or vetoes
+  short: "Mayor signs or vetoes"
+  plain: "Within 10 days the Mayor signs or vetoes. Council may override by December 31."
   who:
   - Mayor
   - Council
@@ -253,6 +283,8 @@ steps:
   when: Jan 1
   date: '01-01'
   title: The budget year begins
+  short: "Budget year begins"
+  plain: "The City's budget year runs January 1 to December 31."
   who:
   - Mayor
   - Council
@@ -265,10 +297,12 @@ steps:
     doc: charter
     section: 8.11(c)(i)
   title: Capital projects reported each quarter
+  short: "Quarterly capital project reports"
+  plain: "Each quarter, Council gets a report on every capital project in progress."
   who:
   - Mayor
   - Council
-  body: Every capital project in progress is reported to Council, with its cost, when it is due to finish and any change to what it will cost to run once it is open [[8.11(c)(i)]].
+  body: Every capital project in progress is reported to Council. The report gives its cost and when it is due to finish. It also gives any change to what it will cost to run once it is open [[8.11(c)(i)]].
 - month: null
   deadline: false
   when: Within a reasonable time after a project is finished
@@ -276,6 +310,8 @@ steps:
     doc: charter
     section: 8.11(c)(ii)
   title: A report on each finished project, published
+  short: "Finished project report"
+  plain: "After a project is finished, a report on its cost and financing is published."
   who:
   - Mayor
   body: A complete and detailed report of what the project cost and how it was financed, explaining any material difference from the estimates. The charter requires it to be published and made available to the public [[8.11(c)(ii)]].
@@ -286,31 +322,35 @@ steps:
     doc: charter
     section: 8.06(a)
   title: A revised budget, if any
+  short: "Revised budget, if any"
+  plain: "Year after a municipal election: Mayor or Council may revise the budget by Feb 15."
   who:
   - Mayor
   - Council
-  body: In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies; the revision replaces the budget then in effect [[8.06(a), 8.06(b)]].
+  body: In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies. The revision replaces the budget then in effect [[8.06(a), 8.06(b)]].
 sections:
 - id: cal-year
   title: The budget calendar
   html: |-
     <section class="panel" id="cal-year" tabindex="-1" aria-labelledby="cal-year-t"><h2 class="panel-title" id="cal-year-t">The budget calendar</h2>
-            <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[8.01]], so each year's budget is made during the year before it. The Mayor proposes; City Council changes and adopts; the public can read, ask and be heard along the way. A date that names a year is one the City has posted for its 2027 budget; the others are the charter's, and come round every year.</p>
+            <p class="cal-lead"><strong>The fiscal year is the calendar year,</strong> January 1 to December 31 [[8.01]]. Each year's budget is made during the year before it. The Mayor proposes. City Council changes and adopts. The public can read, ask and be heard along the way. A date that names a year is one the City has posted for its 2027 budget. The others are the charter's, and they come round every year.</p>
             <div class="cal-wrap">{{timeline}}</div>
             <ul class="cal-key">
               <li><span class="cal-deadline-tag">Deadline</span> A date the charter sets. Where it says what happens if the date is missed, the step says so.</li>
               <li><span class="cal-next-tag">Next</span> The date the calendar reaches next, by your own clock. Only a step the charter gives a fixed date, or one the City has posted for the 2027 cycle, can be marked.</li>
-              <li><span class="cal-who-tag">Mayor</span> <span class="cal-who-tag">Council</span> <span class="cal-who-tag">Public</span> Who acts at that step.</li>
-              <li>Steps with no month have no fixed date: the charter ties them to another step instead.</li>
-              <li>The 2027 dates and places are the City's own, from its legal notices: the two budget hearings at the Finance Committee's special meetings, the readings of the ordinances and the scheduled vote. Later cycles' dates go up in the notices Council publishes.</li>
+              <li><span class="cal-key-today"></span> Today, by your own clock. A step the City posted a date for, now behind it, is marked <span class="cal-passed-tag">Date passed</span>. A step the City says has happened is marked <span class="cal-done-tag">Done</span>.</li>
+              <li><span class="cal-sw w-exec"></span> <span class="cal-who-tag">Mayor</span> <span class="cal-sw w-board"></span> <span class="cal-who-tag">Council</span> <span class="cal-sw w-public"></span> <span class="cal-who-tag">Public</span> Who acts at that step. A step's number takes the colour of the first name listed.</li>
+              <li><span class="cal-sw is-tied"></span> Steps with no month have no fixed date: the charter ties them to another step instead.</li>
+              <li>The 2027 dates and places are the City's own, from its legal notices. They are the two budget hearings at the Finance Committee's special meetings, the readings of the ordinances and the scheduled vote. Later cycles' dates go up in the notices Council publishes.</li>
             </ul>
+            <div class="cal-wrap">{{timeline_steps}}</div>
           </section>
 - id: cal-mayor
   page: home-rule
   title: The Mayor's budget
   html: |-
     <section class="panel" id="cal-mayor" tabindex="-1" aria-labelledby="cal-mayor-t"><h2 class="panel-title" id="cal-mayor-t">The Mayor's budget</h2>
-            <p>The Mayor, with the Director of Administrative Services, prepares the budget each year [[8.02(a)]]. By Council's last scheduled meeting in October, the Mayor must send Council a <strong>balanced budget</strong> for the next year, the <strong>ordinance</strong> to enact it and a <strong>budget message</strong> [[8.02(b)]].</p>
+            <p>The Mayor, with the Director of Administrative Services, prepares the budget each year [[8.02(a)]]. By Council's last scheduled meeting in October, the Mayor must send Council a <strong>balanced budget</strong> for the next year. It comes with the <strong>ordinance</strong> to enact it and a <strong>budget message</strong> [[8.02(b)]].</p>
             <h3 class="cal-h3">The budget message must explain</h3>
             <ul class="cal-list">
               <li>The revenues and spending in the proposed budget, and the major changes from the current year and the year before [[8.03(a)]].</li>
@@ -320,7 +360,7 @@ sections:
             </ul>
             <h3 class="cal-h3">The budget must show</h3>
             <ul class="cal-list">
-              <li>A complete financial plan of every City fund (the General Fund, other governmental funds and proprietary funds), following generally accepted accounting principles [[8.04]].</li>
+              <li>A complete financial plan of every City fund. The funds are the General Fund, other governmental funds and proprietary funds. It follows generally accepted accounting principles [[8.04]].</li>
               <li>A general summary first [[8.04(a)]].</li>
               <li>Every fund's estimated revenues in detail, with the existing and proposed tax rates and levies, assessments, fees and charges [[8.04(b)]].</li>
               <li>All proposed spending, fund by fund, by office and department [[8.04(c)]].</li>
@@ -335,7 +375,7 @@ sections:
   title: The capital program
   html: |-
     <section class="panel" id="cal-capital" tabindex="-1" aria-labelledby="cal-capital-t"><h2 class="panel-title" id="cal-capital-t">The capital program</h2>
-            <p>Alongside the yearly budget, Council adopts by ordinance a <strong>five-year capital program</strong>: the plans and objectives for acquiring, repairing and providing the City's equipment and infrastructure [[8.09]]. The Mayor, with the Director of Administrative Services, sends Council the report by <strong>June 30</strong> each year [[8.09(a)]].</p>
+            <p>Alongside the yearly budget, Council adopts by ordinance a <strong>five-year capital program</strong>. It holds the plans and objectives for acquiring, repairing and providing the City's equipment and infrastructure [[8.09]]. The Mayor, with the Director of Administrative Services, sends Council the report by <strong>June 30</strong> each year [[8.09(a)]].</p>
             <h3 class="cal-h3">The report must contain</h3>
             <ul class="cal-list">
               <li>A clear general summary of its contents [[8.09(b)]].</li>
@@ -348,15 +388,15 @@ sections:
             <p class="cal-note">Because each project carries its own cost, financing and schedule, the program can be read project by project rather than as one total.</p>
             <h3 class="cal-h3">Reading it, and being heard</h3>
             <ul class="cal-list">
-              <li>Council publicizes the general summary and a notice saying where copies can be read, when the public hearing is and how to ask questions [[8.10(a)]].</li>
+              <li>Council publicizes the general summary and a notice. The notice says where copies can be read, when the public hearing is and how to ask questions [[8.10(a)]].</li>
               <li>The hearing is held 15 to 30 days after that notice [[8.10(a)]].</li>
               <li>The proposed program is available for public inspection at City Hall, and copies at no more than the cost of copying [[8.10(a)(iv)]].</li>
               <li>The Mayor publishes the public's questions with answers at least 7 days before adoption [[8.10(b)]].</li>
-              <li>Council adopts it by <strong>September 30</strong>, with or without changes: it may add or increase projects, and delete or decrease them, by majority vote [[8.10(c), 8.10(d)]].</li>
+              <li>Council adopts it by <strong>September 30</strong>, with or without changes. It may add or increase projects, and delete or decrease them, by majority vote [[8.10(c), 8.10(d)]].</li>
             </ul>
             <h3 class="cal-h3">After it is adopted</h3>
             <ul class="cal-list">
-              <li>Every capital project in progress is reported to Council each quarter, with its cost, its completion date and any revised operating cost [[8.11(c)(i)]].</li>
+              <li>Every capital project in progress is reported to Council each quarter. The report gives its cost, its completion date and any revised operating cost [[8.11(c)(i)]].</li>
               <li>When a project is finished, a complete and detailed report is published and made available to the public. It confirms the estimates of financing and cost and explains any material difference between them and what was actually spent [[8.11(c)(ii)]].</li>
             </ul>
           </section>
@@ -365,8 +405,9 @@ sections:
   title: The 6% limit on tax revenue
   html: |-
     <section class="panel" id="cal-limit" tabindex="-1" aria-labelledby="cal-limit-t"><h2 class="panel-title" id="cal-limit-t">The 6% limit on tax revenue</h2>
-            <p>The City may not raise its <strong>General Fund tax revenue</strong>, all sources together, by more than <strong>6%</strong> over the year before [[8.08]].</p>
-            <p><strong>What counts:</strong> all taxes the City is allowed to levy. <strong>What does not:</strong> fees, regular income, grants, one-time sources, money from borrowing or revenue set aside for debt payments, proceeds from selling assets, departmental and utility fees, and other restricted revenue [[8.08]].</p>
+            <p>The City may not raise its <strong>General Fund tax revenue</strong> by more than <strong>6%</strong> over the year before [[8.08]].</p>
+            {{limit_test}}
+            <p><strong>What counts:</strong> all taxes the City is allowed to levy, all sources together. <strong>What does not:</strong> fees, regular income, grants, one-time sources and money from borrowing. Revenue set aside for debt payments, proceeds from selling assets, departmental and utility fees, and other restricted revenue do not count either [[8.08]].</p>
             <h3 class="cal-h3">Going above it</h3>
             <ol class="cal-list">
               <li>The Mayor's proposed budget includes a proposed Council resolution to waive the limit [[8.02(c)]].</li>
@@ -385,12 +426,11 @@ sections:
             <p class="cal-note">An illustration only; these are not the City's figures. The City's own budgets are tested below.</p>
             <h3 class="cal-h3">The charter's first two years</h3>
             <blockquote class="cal-quote"><p>“For two (2) years following the effective date of this Charter, the revenue limitations established under § 8.08 of this Charter shall be waived upon enactment of the annual budget ordinance as approved by a majority vote of Council.”</p><footer>{{cite:13.14}}</footer></blockquote>
-            <p class="cal-note">The charter took effect on January 1, 2025 [[13.02]]. Section 13.14 does not name the budget years it covers, so this site does not say which they are.</p>
-            {{limit_test}}
+            <p class="cal-note">The charter took effect on January 1, 2025 [[13.02]]. Section 13.14 does not name the budget years it covers. So this site does not say which they are.</p>
             <h3 class="cal-h3">The 2027 budget and the limit</h3>
-            <p><strong>Council voted the resolution.</strong> By its first meeting in November — November 10, 2026 — Council adopted Resolution No. 96-2026, authorizing the Mayor to present a revised 2027 budget whose General Fund tax revenue rises more than 6% over 2026. It is the resolution the steps above require before such a budget can be presented; it does not approve a budget over the limit or set tax rates, and both versions of the 2027 budget were over the limit when tested (the table above) [[8.02(c), 8.02(d)]].</p>
+            <p><strong>Council voted the resolution.</strong> By its first meeting in November — November 10, 2026 — Council adopted Resolution No. 96-2026. It authorizes the Mayor to present a revised 2027 budget whose General Fund tax revenue rises more than 6% over 2026. It is the resolution the steps above require before such a budget can be presented. It does not approve a budget over the limit or set tax rates. Both versions of the 2027 budget were over the limit when tested (the table above) [[8.02(c), 8.02(d)]].</p>
             <p class="cal-note"><a class="src" href="https://lancasteronline.com/publicnotices/in-accordance-with-council-resolution-no-96-2026-adopted-on-november-10-2026-notice-is/article_64d97699-adf0-5a93-83e0-a1d61ec7f508.html" target="_blank" rel="noopener">The notice</a> of November 14, 2026, which set the second hearing, names the resolution as adopted on November 10.</p>
-            <p><strong>What staying under it would have cost.</strong> Council asked for a budget within the limit, and the City costed one: an earned income rate of 1.23% would have held the growth to 5.98%, and it would have meant cutting $1,630,050 more than the revised budget. The City names the consequences — pools and recreational programming, grants to community partners, Vision Zero, and the size of the workforce [[8.08]].</p>
+            <p><strong>What staying under it would have cost.</strong> Council asked for a budget within the limit. The City costed one: an earned income rate of 1.23% would have held the growth to 5.98%. It would have meant cutting $1,630,050 more than the revised budget. The City names the consequences: pools and recreational programming, grants to community partners, Vision Zero, and the size of the workforce [[8.08]].</p>
             <p class="cal-note"><a class="src" href="/pdfs/2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf#page=6" target="_blank" rel="noopener">The Mayor's revised budget address</a> sets out the rate, the growth and the amount to be cut.</p>
           </section>
 - id: cal-council
@@ -398,13 +438,13 @@ sections:
   html: |-
     <section class="panel" id="cal-council" tabindex="-1" aria-labelledby="cal-council-t"><h2 class="panel-title" id="cal-council-t">Council's deadlines</h2>
             <dl class="terms-dl cal-dl">
-              <dt>7 to 30 days after its notice</dt><dd>Council holds one or more public hearings on the budget, never on a regular Council meeting date, at times meant to let the most people take part, with a public question period [[8.05(a)]].</dd>
+              <dt>7 to 30 days after its notice</dt><dd>Council holds one or more public hearings on the budget. They are never on a regular Council meeting date. They are at times meant to let the most people take part, with a public question period [[8.05(a)]].</dd>
               <dt>At least 7 days before adoption</dt><dd>The Mayor or a designee publishes a summary of the public's questions with answers, grouped by topic [[8.05(c)]].</dd>
-              <dt>No earlier than 7 days after the hearings</dt><dd>Council may adopt the budget with or without changes. It may add, raise, cut or remove programs and line items, except spending required by law or for debt service, but no change may raise spending above total estimated revenue. If the changes move the Mayor's spending by more than 10% in total, or more than 25% on any one item, the changed budget must be published for public inspection for at least 10 days before it can be enacted [[8.05(d)]].</dd>
+              <dt>No earlier than 7 days after the hearings</dt><dd>Council may adopt the budget with or without changes. It may add, raise, cut or remove programs and line items, except spending required by law or for debt service. No change may raise spending above total estimated revenue. If the changes move the Mayor's spending by more than 10% in total or 25% on one item, the changed budget must be published. It must be open for public inspection for at least 10 days before it can be enacted [[8.05(d)]].</dd>
               <dt>By December 15</dt><dd>Council adopts the budget ordinance [[8.05(e)]] and all budget-related tax ordinances [[8.05(h)]]. <span class="cal-missed"><strong>If Council misses it:</strong> the budget the Mayor proposed becomes the City's official budget for the year [[8.05(e)]].</span></dd>
               <dt>Within 10 days of receiving them</dt><dd>The Mayor signs the budget and tax ordinances, or returns them to Council with objections. The Mayor may veto the whole amended budget or single line items [[8.05(f)]].</dd>
-              <dt>By December 31</dt><dd>From the third day after a veto, Council may override it by a vote of a majority plus one of its current members [[8.05(g)]].</dd>
-              <dt>By September 30 (capital program)</dt><dd>Council adopts the capital program and budget, after a hearing 15 to 30 days after its notice [[8.10(a), 8.10(d)]]. <span class="cal-missed"><strong>If Council misses it:</strong> the Mayor's original capital program becomes the official one, and its part for the next year goes into that year's budget [[8.10(d)]].</span></dd>
+              <dt>By December 31</dt><dd>Council may override a veto by a vote of a majority plus one of its current members. It can do so from the third day after the veto [[8.05(g)]].</dd>
+              <dt>By September 30 (capital program)</dt><dd>Council adopts the capital program and budget, after a hearing 15 to 30 days after its notice [[8.10(a), 8.10(d)]]. <span class="cal-missed"><strong>If Council misses it:</strong> the Mayor's original capital program becomes the official one. Its part for the next year goes into that year's budget [[8.10(d)]].</span></dd>
             </dl>
           </section>
 - id: cal-public
@@ -418,9 +458,9 @@ sections:
               <li><strong>Read the answers.</strong> The Mayor publishes them at least 7 days before Council adopts the budget [[8.05(c)]].</li>
               <li><strong>See big changes before they pass.</strong> Changes of more than 10% in total or 25% on one item are published for at least 10 days first [[8.05(d)]].</li>
               <li><strong>Watch a 6% waiver vote,</strong> held at a public meeting [[8.02(d)]].</li>
-              <li><strong>Speak on the capital program</strong> at its hearing, 15 to 30 days after its notice, with a question period [[8.10(a)]], and read the answers at least 7 days before it is adopted [[8.10(b)]].</li>
-              <li><strong>Read the capital program itself</strong> at City Hall before it is adopted, with copies at no more than the cost of copying [[8.10(a)(iv)]], and read why each project is proposed, what it would cost, how it would be financed and when it would happen [[8.09(b)]].</li>
-              <li><strong>Read what a finished project actually cost.</strong> The charter requires a published report on each completed project that confirms the estimates and explains any material difference from what was spent [[8.11(c)(ii)]].</li>
+              <li><strong>Speak on the capital program</strong> at its hearing, 15 to 30 days after its notice, with a question period [[8.10(a)]]. Read the answers at least 7 days before it is adopted [[8.10(b)]].</li>
+              <li><strong>Read the capital program itself</strong> at City Hall before it is adopted, with copies at no more than the cost of copying [[8.10(a)(iv)]]. Read why each project is proposed, what it would cost, how it would be financed and when it would happen [[8.09(b)]].</li>
+              <li><strong>Read what a finished project actually cost.</strong> The charter requires a published report on each completed project. It confirms the estimates and explains any material difference from what was spent [[8.11(c)(ii)]].</li>
               <li><strong>Follow the money during the year</strong> at the monthly reports and quarterly reviews, both at advertised public meetings [[8.11(a), 8.11(b)]].</li>
             </ul>
             <p class="cal-note">The 2027 cycle's dates and places are in the calendar above, from the City's own notices. Later cycles' are in the notices Council publishes, in the ways set by the City's Administrative Code [[8.05(a)]].</p>
@@ -430,11 +470,11 @@ sections:
   html: |-
     <section class="panel" id="cal-during" tabindex="-1" aria-labelledby="cal-during-t"><h2 class="panel-title" id="cal-during-t">During the budget year</h2>
             <ul class="cal-list">
-              <li><strong>Monthly reports.</strong> Within 21 days of each month's end, the Mayor gives Council, at an advertised public meeting, and makes public a cash flow report and a statement of revenues and spending by department, bureau and line item: the amount budgeted, the amount collected or spent so far and the percent [[8.11(a)]].</li>
+              <li><strong>Monthly reports.</strong> Within 21 days of each month's end, the Mayor gives Council two reports at an advertised public meeting, and makes them public. They are a cash flow report and a statement of revenues and spending by department, bureau and line item. The statement shows the amount budgeted, the amount collected or spent so far and the percent [[8.11(a)]].</li>
               <li><strong>Quarterly reviews.</strong> After each quarter the Mayor and department heads appear before Council at an advertised public meeting to review programs, revenues and spending [[8.11(b)]].</li>
               <li><strong>Capital projects, quarter by quarter.</strong> Every project in progress is reported to Council with its cost, its completion date and any revised operating cost [[8.11(c)(i)]]. When a project is finished, a report on what it cost and how it was financed is published [[8.11(c)(ii)]].</li>
-              <li><strong>Changes after adoption.</strong> Council may make emergency appropriations for a sudden danger to life or property [[8.07(a)]]; add spending when revenue comes in above the estimates [[8.07(b)]]; and cut appropriations, except debt service, when the Mayor reports that revenue will fall short [[8.07(c)]].</li>
-              <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies within 45 days of the year's start; it must be adopted by February 15 and replaces the budget then in effect [[8.06(a), 8.06(b)]]. This is not the <a href="/city/terms?s=term-revised">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
+              <li><strong>Changes after adoption.</strong> Council may make emergency appropriations for a sudden danger to life or property [[8.07(a)]]. It may add spending when revenue comes in above the estimates [[8.07(b)]]. It may cut appropriations, except debt service, when the Mayor reports that revenue will fall short [[8.07(c)]].</li>
+              <li><strong>A revised budget after an election.</strong> In the year after a municipal election, the Mayor and/or Council may revise the budget and tax levies. They may do so within 45 days of the year's start. The revision must be adopted by February 15 and replaces the budget then in effect [[8.06(a), 8.06(b)]]. This is not the <a href="/city/terms?s=term-revised">Revised</a> figure on this site, which is the Mayor's revised proposal before the budget is adopted.</li>
             </ul>
           </section>
 - id: cal-before
@@ -443,7 +483,7 @@ sections:
   html: |-
     <section class="panel" id="cal-before" tabindex="-1" aria-labelledby="cal-before-t"><h2 class="panel-title" id="cal-before-t">Before 2025</h2>
             <p>Voters approved the {charter_title} on [[cover|November 5, 2024]], and it took effect on January 1, 2025 [[13.02]].</p>
-            <p>Through 2024 the City ran under the Optional Third Class City Charter Law ({{old_link:government}}). Under those rules the proposed budget went to City Council before November 30, and Council had to approve it by the end of December ({{old_link:budget}}).</p>
+            <p>Through 2024 the City ran under the Optional Third Class City Charter Law ({{old_link:government}}). Under those rules the proposed budget went to City Council before November 30. Council had to approve it by the end of December ({{old_link:budget}}).</p>
             <p>The budget books on this site for 2022, 2023 and 2024 were made under those earlier rules.</p>
           </section>
 footer: '<p class="hint">The details of notices and hearings are set in the City''s Administrative Code, which this page does not cover. Words used on this site: <a href="/city/terms">Funds and terms</a>. Where the figures come from: <a href="/city/about">About the data</a>.</p>'

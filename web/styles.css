@@ -50,6 +50,9 @@
   --cal-next: #1a1d1b;      /* budget calendar: the header band and box on the step the calendar reaches next (ink, not the Deadline green, so the two do not blur) */
   --cal-next-fg: #fcfcfa;   /* text on that band */
   --cal-next-tint: #f0f2ee; /* the box behind that step */
+  --who-exec: var(--cat-7);   /* budget calendar: who acts, in the strip's chips and the step numbers: an official or office that proposes, prepares or reports */
+  --who-board: var(--cat-6);  /* ... the body that votes */
+  --who-public: #7a6b22;      /* ... residents (olive gold, darker than --cat-3 so white numbers keep 4.5:1; dark themes use --cat-3) */
   --font: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --rail-w: 260px;        /* left rail on wide screens (1100+): 194px of interior once the scrollbar gutter is reserved, which fits the 21px wordmark -- "Lancaster, PA Budget Dashboard" -- on two lines and the longest rail entries on one */
@@ -68,6 +71,7 @@
   --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
   --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
   --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
+  --who-public: var(--cat-3);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -83,6 +87,7 @@
     --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
     --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
     --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
+    --who-public: var(--cat-3);
   }
 }
 /* About section: grid layout with two columns for better readability */
@@ -1140,65 +1145,109 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
   /* phones: the amount link is a 44px target centred in its cell, so centre the year and figure with it */
   .li-hist .table th, .li-hist .table td { vertical-align: middle; padding-top: 0; padding-bottom: 0; }
 }
-/* How the City budget is made (#/budget-calendar): the charter's budget calendar as a timeline, after a printed
-   budget-process chart. One ordered list in time order (screen readers read it as a list); the month band, its
-   square month labels and the step markers are drawn in CSS and hidden from screen readers. Wide columns (container
-   880px and up): a horizontal band of five steps a row, wrapping the year into two rows, each row ending in an
-   arrowhead. Narrower (phones, tablets): a vertical band down the left. A date the charter sets carries a green rule,
-   a green "Deadline" label and its section; what happens if it is missed is plain ink text with a bold run-in label
-   (not ledger red: it is a consequence, not a shortfall). Who acts is a square 1px-ink tag. No boxes, no orange. */
-.cal-lead { margin: 0 0 28px; font-size: 18px; line-height: 27px; }
+/* The budget calendar (/<route>/budget-calendar), the owner's pick C, "Today's position" (2026-12-14). The panel opens
+   with one "Next:" sentence, then the year strip: a column per month (a 13th when a month comes round again), one chip
+   per step in the colour of the first name in its `who` (--who-exec / --who-board / --who-public), a dashed mark for
+   today in the current month, the next step outlined and flagged NEXT, steps whose one-cycle date has passed greyed and
+   flagged DATE PASSED, and a last column for the steps with no fixed month. Under it, the list: date and tags, title
+   and who acts, one plain line, and the rules text folded under "What the rules say". The strip is drawn by the
+   container, not the screen: below 960px (phones, tablets, a narrow window beside the rail) it turns vertical, one
+   labelled row per month with a "Today, <month> <day>" divider, so nothing scrolls sideways. A date the rules set
+   carries a green rule and a green "Deadline" label; what happens when it is missed is plain ink text (not ledger red:
+   it is a consequence, not a shortfall). No boxes, no orange; the only colour besides ink and green is the who-acts set. */
+.cal-lead { margin: 0 0 20px; font-size: 18px; line-height: 27px; }
 .cal-wrap { container-type: inline-size; }
-.cal-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
-.cal-step { position: relative; min-width: 0; padding: 0 0 28px 68px; }
-.cal-band { position: absolute; left: 0; top: 0; bottom: 0; width: 52px; }
-.cal-band::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; border-left: 2px solid var(--fg); }
-.cal-step:last-child .cal-band::before { bottom: auto; height: 14px; }
-.cal-band::after { content: ""; position: absolute; left: 20px; top: 6px; width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--fg); }
-.is-deadline .cal-band::after { background: var(--cal-deadline); border-color: var(--cal-deadline); }
-.has-month .cal-band::after { display: none; }
-.cal-month { position: relative; z-index: 1; display: block; width: 52px; padding: 5px 0; text-align: center; background: var(--fg); color: var(--bg); font: 700 12px/14px var(--font); letter-spacing: .1em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.is-new-year .cal-month { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--fg); } /* a ring marks the start of the budget year */
-.cal-when { margin: 0; padding-top: 6px; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
-.is-deadline .cal-when { border-top: 3px solid var(--cal-deadline); padding-top: 8px; }
+.cal-next-line { margin: 0 0 20px; font-size: 18px; line-height: 27px; }
+.cal-next-line a { font-weight: 600; }
+.cal-strip { min-width: 0; }
+.cal-strip-grid { position: relative; display: grid; grid-template-columns: var(--cols, repeat(var(--n), minmax(0, 1fr)) minmax(0, 1.2fr)); grid-template-rows: auto 14px auto; }
+.cal-mh { grid-row: 1; padding: 0 4px 0 0; overflow: hidden; }
+.cal-mh span { display: inline-block; padding: 4px 7px; background: var(--fg); color: var(--bg); font: 700 12px/14px var(--font); letter-spacing: .1em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-mh.is-empty span { padding: 4px 0 2px; background: none; color: var(--muted); font-size: 10px; letter-spacing: .02em; }
+.cal-mh.is-new-year span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--fg); } /* a ring marks the start of the budget year */
+.cal-mh-tied span { max-width: 100%; padding: 4px 0 4px 8px; background: none; color: var(--muted); border-left: 1px dashed var(--border-strong); font-size: 11px; line-height: 15px; letter-spacing: .04em; white-space: normal; }
+.cal-band { grid-row: 2; grid-column: 1 / span var(--n); align-self: center; border-top: 2px solid var(--fg); }
+.cal-month { grid-row: 3; position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 6px 6px 0 5px; border-left: 1px solid var(--border); }
+.cal-month.is-empty { border-left: 0; }
+.cal-month-tied { border-left: 1px dashed var(--border-strong); padding-left: 8px; }
+.cal-month.has-today { padding-top: 30px; }
+.cal-chip { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; min-width: 0; padding-top: 4px; border-top: 1px solid transparent; color: var(--fg); text-decoration: none; font-size: 12.5px; line-height: 16px; }
+.cal-chip.is-deadline { border-top: 3px solid var(--cal-deadline); padding-top: 3px; }
+.cal-chip:hover .cal-chip-t, .cal-chip:focus-visible .cal-chip-t { text-decoration: underline; }
+.cal-chip-tx { display: flex; flex-direction: column; min-width: 0; }
+.cal-chip-t { font-weight: 600; overflow-wrap: break-word; hyphens: manual; }
+.cal-chip-flag { width: fit-content; margin-bottom: 3px; padding: 0 4px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 10px/14px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-chip-flag.is-o { padding: 0 3px; background: none; color: var(--muted); border: 1px solid currentColor; font-weight: 600; }
+.cal-chip.is-past .cal-chip-t { color: var(--muted); font-weight: 400; }
+.cal-chip.is-past .cal-sw { opacity: .6; }
+.cal-chip.is-next { outline: 2px solid var(--cal-next); outline-offset: 2px; background: var(--cal-next-tint); }
+/* The step's number, in the who-acts colour of its first-named actor; dashed when it has no fixed month. The same
+   number sits beside the step in the list below. The colours are tokens (--who-*) and the names come from calendar.yaml `actors`. */
+.cal-sw { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 20px; height: 20px; padding: 0 3px; background: var(--muted); color: var(--bg); font: 700 12px/1 var(--font); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-sw.w-exec { background: var(--who-exec); }
+.cal-sw.w-board { background: var(--who-board); }
+.cal-sw.w-public { background: var(--who-public); }
+.cal-sw.is-tied { background: var(--bg); color: var(--fg); border: 2px dashed currentColor; }
+.cal-today-mark { position: absolute; top: 0; left: calc(var(--frac) * 100%); z-index: 2; height: 24px; border-left: 2px dashed var(--fg); pointer-events: none; }
+.cal-today-tab { position: absolute; top: 0; left: 3px; padding: 1px 4px; background: var(--fg); color: var(--bg); font: 700 10px/13px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.cal-today-div { display: none; }
+.cal-key-today { display: inline-block; height: 16px; vertical-align: -3px; border-left: 2px dashed var(--fg); }
+.cal-key .cal-sw { min-width: 14px; height: 14px; vertical-align: -2px; }
+/* The step list. */
+.cal-steps { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--fg); }
+.cal-step { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 20px; padding: 6px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 16px; }
+.cal-when { margin: 0; font-size: 14px; line-height: 20px; }
+.cal-step.is-deadline .cal-when { box-shadow: inset 0 3px 0 var(--cal-deadline); padding-top: 9px; }
 .cal-when-text { font-weight: 600; }
-.cal-when .cal-deadline-tag { display: block; width: fit-content; margin: 0 0 4px; }
-.cal-deadline-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-deadline); color: var(--cal-deadline-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.cal-next-tag { display: inline-block; margin-right: 4px; padding: 2px 6px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-/* A step that has happened this cycle (calendar.yaml `done`): an outlined tag in the text colour, no fill. */
-.cal-done-tag { display: inline-block; margin-right: 4px; padding: 1px 5px; border: 1px solid currentColor; font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; }
-/* The step the calendar reaches next, by the reader's clock: a ruled box with a filled header, so it is the
-   first thing the eye finds in a long list. Ink, not the Deadline green, so the two never blur together. */
-.cal-step.is-next .cal-in { border: 2px solid var(--cal-next); background: var(--cal-next-tint); padding: 0 20px 18px; }
-.cal-step.is-next .cal-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -20px 16px; padding: 12px 18px; border-top: 0; background: var(--cal-next); color: var(--cal-next-fg); }
-.cal-step.is-next .cal-when .cal-when-text, .cal-step.is-next .cal-when a { color: var(--cal-next-fg); }
-.cal-step.is-next .cal-when .cal-when-text { font-weight: 700; }
-.cal-step.is-next .cal-when .cal-next-tag { margin: 0; padding: 2px 6px; background: none; color: var(--cal-next-fg); border: 1px solid currentColor; }
-.cal-step.is-next .cal-when .cal-deadline-tag { display: inline-block; margin: 0; }
-.cal-step.is-next .cal-title { margin-top: 0; }
-.cal-step.is-next .cal-band::after, .cal-step.is-next .cal-month { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--cal-next); }
-.cal-title { margin: 8px 0 6px; font-family: var(--serif); font-size: 20px; line-height: 26px; font-weight: 700; text-wrap: balance; }
-.cal-who { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cal-in { min-width: 0; max-width: 74ch; }
+.cal-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cal-head .cal-sw { align-self: center; }
+.cal-deadline-tag { display: inline-block; margin: 0 4px 2px 0; padding: 2px 6px; background: var(--cal-deadline); color: var(--cal-deadline-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-next-tag { display: inline-block; margin: 0 4px 2px 0; padding: 2px 6px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-next-line .cal-next-tag { margin-bottom: 0; }
+/* A step that has happened this cycle (calendar.yaml `done`) or whose one-cycle date is behind the reader's clock:
+   an outlined tag in the text colour, no fill. */
+.cal-done-tag, .cal-passed-tag { display: inline-block; margin: 0 4px 2px 0; padding: 1px 5px; border: 1px solid currentColor; font: 700 12px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.cal-passed-tag { color: var(--muted); font-weight: 600; }
+.cal-title { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 24px; font-weight: 700; text-wrap: balance; }
+.cal-who { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
 .cal-who-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--fg); font: 600 12px/18px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--fg); }
+.cal-plain { margin: 4px 0 0; font-size: 16px; line-height: 24px; }
+.cal-rules { margin-top: 2px; }
+.cal-rules summary { width: fit-content; cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 600; }
+.cal-rules[open] summary { margin-bottom: 6px; }
+.cal-rules > p { padding-left: 14px; border-left: 1px solid var(--border); }
 .cal-body, .cal-missed, .cal-done { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: break-word; }
+.cal-rules > .cal-body + .cal-missed { margin-top: 8px; }
 .cal-missed, .cal-done { display: block; margin-top: 8px; }
 .cal-body a:not(.src) { white-space: nowrap; }
+.cal-step.is-next { padding-left: 12px; padding-right: 12px; background: var(--cal-next-tint); outline: 2px solid var(--cal-next); outline-offset: -2px; }
+.cal-step.is-past .cal-title, .cal-step.is-past .cal-plain { color: var(--muted); }
 .cites { color: var(--muted); font-size: 14px; }
 a.src.cite { border-bottom: 1px dotted var(--border-strong); }
 a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentColor; }
-@container (min-width: 880px) {
-  .cal-line { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 40px; }
-  .cal-step { padding: 0 24px 0 0; }
-  .cal-band { position: relative; left: auto; top: auto; bottom: auto; width: auto; height: 26px; margin: 0 -24px 14px 0; }
-  .cal-band::before, .cal-step:last-child .cal-band::before { left: 0; right: 0; top: 12px; bottom: auto; height: 0; border-left: 0; border-top: 2px solid var(--fg); }
-  .cal-band::after { left: 0; top: 7px; }
-  .cal-month { display: inline-block; width: auto; padding: 6px 10px; }
-  /* Each row's band ends in an arrowhead: the year runs on into the next row. */
-  .cal-step:nth-child(5n) .cal-band, .cal-step:last-child .cal-band { margin-right: 0; }
-  .cal-step:nth-child(5n) .cal-band::before, .cal-step:last-child .cal-band::before { right: 8px; }
-  .cal-step:nth-child(5n)::after, .cal-step:last-child::after { content: ""; position: absolute; top: 8px; right: 0; border-left: 10px solid var(--fg); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+/* Narrower than 960px of page: the strip turns vertical, a labelled row per month, with today's divider in its month. */
+@container (max-width: 959px) {
+  .cal-strip-grid { display: flex; flex-direction: column; }
+  .cal-band, .cal-mh, .cal-today-mark { display: none; }
+  .cal-month { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; min-height: 34px; padding: 6px 0 6px 58px; border-top: 1px solid var(--border); border-left: 0; }
+  .cal-month::before { content: attr(data-m); position: absolute; left: 0; top: 7px; padding: 3px 6px; background: var(--fg); color: var(--bg); font: 700 11px/14px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cal-month.is-new-year::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--fg); }
+  .cal-month.is-empty:not(.has-today), .cal-month-tied:empty { display: none; }
+  .cal-month.has-today { padding-top: 6px; }
+  .cal-month-tied { padding-left: 0; border-top: 1px dashed var(--border-strong); }
+  .cal-month-tied::before { content: "No fixed month"; position: static; flex: 1 1 100%; padding: 0; background: none; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+  .cal-chip { flex: 1 1 100%; flex-direction: row; gap: 5px; }
+  .cal-today-div { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; font: 700 11px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .cal-today-div::after { content: ""; flex: 1; border-top: 2px dashed var(--fg); }
 }
-.cal-key { list-style: none; margin: 28px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); display: grid; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+@container (max-width: 639px) {
+  .cal-step { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cal-title { font-size: 17px; }
+  .cal-rules summary { display: flex; align-items: center; min-height: 44px; }
+}
+.cal-key { list-style: none; margin: 20px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); display: grid; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+@media (min-width: 1200px) { .cal-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; } }
 .cal-key .cal-who-tag, .cal-key .cal-deadline-tag { margin-right: 2px; }
 .cal-h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 700; }
 .cal-list { margin: 0; padding-left: 1.3em; }
@@ -1228,6 +1277,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .wc-tiles + .tl-flag { margin: -16px 0 24px; }
 .tl-test { margin-top: 28px; }
 .tl-test > p { margin: 0 0 12px; }
+.tl-test .table-scroll + p { margin-top: 12px; }
 .tl-table th[scope="row"] { white-space: nowrap; }
 .tl-base-l { color: var(--muted); font-size: 14px; margin-right: 4px; }
 .tl-row-over td:last-child { color: var(--fg); }
@@ -1244,8 +1294,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .tl-table td::before { content: attr(data-label); color: var(--muted); font-size: 14px; text-align: left; font-weight: 400; }
 }
 @media (max-width: 767px) {
-  .cal-lead { font-size: 17px; line-height: 25px; }
-  .cal-step { padding-left: 64px; }
+  .cal-lead, .cal-next-line { font-size: 17px; line-height: 25px; }
 }
 
 /* What would you pay? (#/tax): How your taxes change (a ledger: one line per tax, then the total) and This year and
@@ -1349,16 +1398,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .calendar-page { display: block !important; }
   .calendar-page main.page { max-width: none; padding: 0; }
   .calendar-page .panel { break-inside: auto; }
-  .cal-step, .cal-dl dd, .cal-example { break-inside: avoid; }
-  .cal-band::before, .cal-band::after, .cal-step::after, .cal-who-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* "Next" is a position in time, not a rule: it means nothing on paper read later, so the box goes with it. */
-  .cal-step.is-next .cal-when .cal-next-tag { display: none; }
-  .cal-step.is-next .cal-in { border: 0; background: none; padding: 0; }
-  .cal-step.is-next .cal-when { display: block; margin: 0; padding: 6px 0 0; border-top: 1px solid var(--border); background: none; color: inherit; }
-  .cal-step.is-next.is-deadline .cal-when { padding-top: 8px; border-top: 3px solid var(--cal-deadline); }
-  .cal-step.is-next .cal-when .cal-when-text, .cal-step.is-next .cal-when a { color: inherit; }
-  .cal-step.is-next .cal-title { margin-top: 8px; }
-  .cal-step.is-next .cal-month, .cal-step.is-next .cal-band::after { box-shadow: none; }
+  .cal-step, .cal-dl dd, .cal-example, .cal-chip { break-inside: avoid; }
+  .cal-sw, .cal-who-tag, .cal-mh span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* "Next", "Date passed" and today are positions in time, not rules: they mean nothing on paper read later, so they go
+     with the box. The folded rules text is opened by app.js on `beforeprint`. */
+  .cal-next-line, .cal-today-mark, .cal-today-div, .cal-chip-flag, .cal-next-tag, .cal-passed-tag { display: none; }
+  .cal-chip.is-next { outline: 0; background: none; }
+  .cal-chip.is-past .cal-chip-t { color: inherit; font-weight: 600; }
+  .cal-chip.is-past .cal-sw { opacity: 1; }
+  .cal-step.is-next { padding-left: 0; padding-right: 0; background: none; outline: 0; }
+  .cal-step.is-past .cal-title, .cal-step.is-past .cal-plain { color: inherit; }
 }
 /* Printing the budget calendar always uses the light (paper and ink) tokens, whatever the screen theme. */
 @media print {
@@ -1368,6 +1417,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
     --fg: #1a1d1b; --muted: #4a524d; --sel: #1d5a3a; --sel-ink: #1d5a3a; --cmp-ink: #4a524d; --rule: #1a1d1b; --link: #1d5a3a;
     --cal-deadline: #1d5a3a; --cal-deadline-fg: #fff;
     --cal-next: #1a1d1b; --cal-next-fg: #fcfcfa; --cal-next-tint: #f0f2ee;
+    --who-exec: #8a5a44; --who-board: #4d6b86; --who-public: #7a6b22;
   }
 }
 

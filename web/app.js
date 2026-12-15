@@ -6302,28 +6302,111 @@ ${L.columns.map((keys) => `        <div class="about-col">
     return at;
   }
   const WHO_TAG = (w) => `<span class="cal-who-tag">${esc(w)}</span>`;
+  /* The who-acts colour: content/calendar.yaml `actors` maps each name in a step's `who` to exec, board or public
+     (the --who-* tokens); a name it leaves out is drawn neutral. The strip and the list colour a step by its first name. */
+  const calWho = (w) => { const g = (calB()?.actors || {})[w]; return g ? `w-${g}` : 'w-none'; };
+  const CAL_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const CAL_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /* The strip's month columns: from the first step's month, in time order. A month that comes round again once the
+     cycle has moved past it (the County's January revision, the School District's September report) opens a 13th
+     column instead of doubling up on the first. `col[i]` is step i's column, null for a step tied to another step. */
+  function calAxis(steps) {
+    const first = steps.find((s) => s.month);
+    if (!first) return null;
+    const start = CAL_MON.indexOf(first.month);
+    let last = -1;
+    const col = steps.map((s) => {
+      if (!s.month) return null;
+      let r = (CAL_MON.indexOf(s.month) - start + 12) % 12;
+      while (r < last) r += 12;
+      last = r;
+      return r;
+    });
+    const n = Math.max(12, last + 1), ny = steps.findIndex((s) => s.new_year);
+    return { cols: Array.from({ length: n }, (_, k) => (start + k) % 12), col, newYear: ny >= 0 ? col[ny] : -1 };
+  }
+  /* The step the strip, the list and the "Next:" line share. A step's id is `cal-s-N`, except the one the calendar
+     reaches next: `cal-next`, the marker `?s=cal-next` (the Overview's "Next:" line) opens on. */
+  const calStepId = (i, nextAt) => (i === nextAt ? 'cal-next' : `cal-s-${i + 1}`);
+  /* The reader's own clock, read the way calNextIndex() reads it, and what it says about one step: 'next' (the step
+     the calendar reaches next), 'done' (calendar.yaml `done`, in its own year), 'passed' (a date that names a year, once
+     it is behind the clock: a repeating MM-DD date never passes) or ''. */
+  function calClock() { const now = new Date(); return { y: now.getFullYear(), m0: now.getMonth(), d0: now.getDate(), today: now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate() }; }
+  function calKind(s, i, nextAt, clk) {
+    if (i === nextAt) return 'next';
+    if (s.done && s.done.year === clk.y) return 'done';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s.date || ''));
+    return m && Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) < clk.today ? 'passed' : '';
+  }
   function calTimeline() {
-    let prev = null;
-    const nextAt = calNextIndex();
-    const items = calSteps().map((s, i) => {
-      const showMonth = s.month && s.month !== prev; if (s.month) prev = s.month;
-      const isNext = i === nextAt;
-      const done = s.done && s.done.year === new Date().getFullYear() ? s.done : null; // shown in its own year only
-      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', s.new_year ? 'is-new-year' : '', showMonth ? 'has-month' : '', isNext ? 'is-next' : '', done ? 'is-done' : ''].filter(Boolean).join(' ');
-      return `<li${isNext ? ' id="cal-next" tabindex="-1"' : ''} class="${cls}">
-        <div class="cal-band" aria-hidden="true">${showMonth ? `<span class="cal-month">${s.month}</span>` : ''}</div>
+    const steps = calSteps(), nextAt = calNextIndex(), ax = calAxis(steps);
+    if (!steps.length || !ax) return '';
+    const clk = calClock(), { y, m0, d0 } = clk;
+    const swatch = (s, i) => `<span class="cal-sw ${calWho(s.who[0])}${s.month ? '' : ' is-tied'}" aria-hidden="true">${i + 1}</span>`;
+    const flag = (k) => (k === 'next' ? '<span class="cal-chip-flag">Next</span>' : k === 'done' ? '<span class="cal-chip-flag is-o">Done</span>' : k === 'passed' ? '<span class="cal-chip-flag is-o">Date passed</span>' : '');
+    const chip = (s, i) => {
+      const k = calKind(s, i, nextAt, clk);
+      return `<a class="cal-chip${s.deadline ? ' is-deadline' : ''}${k === 'next' ? ' is-next' : ''}${k === 'done' || k === 'passed' ? ' is-past' : ''}" href="${esc(selfHref())}" data-scroll="${calStepId(i, nextAt)}" title="${esc(s.when)}: ${esc(s.title)} (${esc(s.who.join(', '))})">${swatch(s, i)}<span class="cal-chip-tx">${flag(k)}<span class="cal-chip-t">${esc(s.short || s.title)}</span></span></a>`;
+    };
+    // Today's column: the current month's; where the month comes round twice, the one the next step is in or before.
+    const nextCol = nextAt >= 0 ? ax.col[nextAt] : null;
+    const hits = ax.cols.map((mi, k) => (mi === m0 ? k : -1)).filter((k) => k >= 0);
+    const todayCol = hits.length ? (nextCol != null ? hits.filter((k) => k <= nextCol).pop() ?? hits[0] : hits[0]) : -1;
+    const todayText = `Today, ${CAL_MONTH[m0]} ${d0}`;
+    // The phone view draws today as a divider before the first step in that month not dated earlier than today.
+    const earlier = (s) => { const m = /(\d{2})-(\d{2})$/.exec(String(s.date || '')); return !!m && Number(m[1]) === m0 + 1 && Number(m[2]) < d0; };
+    const cells = ax.cols.map(() => []), tied = [];
+    let divided = false;
+    steps.forEach((s, i) => {
+      const k = ax.col[i];
+      if (k == null) { tied.push(chip(s, i)); return; }
+      if (k === todayCol && !divided && !earlier(s)) { cells[k].push(`<span class="cal-today-div" aria-hidden="true">${todayText}</span>`); divided = true; }
+      cells[k].push(chip(s, i));
+    });
+    if (todayCol >= 0 && !divided) cells[todayCol].push(`<span class="cal-today-div" aria-hidden="true">${todayText}</span>`);
+    if (todayCol >= 0) cells[todayCol].unshift(`<span class="cal-today-mark" style="--frac:${((d0 - 0.5) / new Date(y, m0 + 1, 0).getDate()).toFixed(3)}" aria-hidden="true"><span class="cal-today-tab">Today</span></span>`);
+    // A month with several steps gets a wider column; one with none, a narrow one.
+    const used = cells.map((c, k) => steps.some((s, i) => ax.col[i] === k));
+    const weight = (k) => { const c = steps.filter((s, i) => ax.col[i] === k).length; return c ? `minmax(80px, ${(1 + 0.3 * (c - 1)).toFixed(2)}fr)` : 'minmax(28px, .24fr)'; };
+    const cols = `${ax.cols.map((mi, k) => weight(k)).join(' ')} minmax(110px, 1.2fr)`;
+    const head = ax.cols.map((mi, k) => `<div class="cal-mh${k === ax.newYear ? ' is-new-year' : ''}${used[k] ? '' : ' is-empty'}" aria-hidden="true"><span>${CAL_MON[mi]}</span></div>`).join('') + '<div class="cal-mh cal-mh-tied" aria-hidden="true"><span>No fixed month</span></div>';
+    const body = cells.map((c, k) => `<div class="cal-month${k === ax.newYear ? ' is-new-year' : ''}${used[k] ? '' : ' is-empty'}${k === todayCol ? ' has-today' : ''}" data-m="${CAL_MON[ax.cols[k]]}">${c.join('')}</div>`).join('') + `<div class="cal-month cal-month-tied">${tied.join('')}</div>`;
+    const strip = `<div class="cal-strip" role="group" aria-label="The year at a glance: ${steps.length} steps" style="--n:${ax.cols.length};--cols:${cols}"><div class="cal-strip-grid">${head}<div class="cal-band" aria-hidden="true"></div>${body}</div></div>`;
+    // "Next: …", the same step and the same wording as the Overview's line (overviewNextHTML).
+    let lead = '';
+    if (nextAt >= 0) {
+      const s = steps[nextAt], ds = s.date_source;
+      const source = ds ? `<a class="src cite" href="${esc(ds.url)}" target="_blank" rel="noopener" aria-label="${esc(s.title)}: open ${esc(ds.label)}">${esc(ds.label)}</a>` : s.cite ? cite(s.cite.section) : '';
+      lead = `<p class="cal-next-line"><span class="cal-next-tag">Next</span> <a href="${esc(selfHref())}" data-scroll="cal-next">${esc(s.title)}</a>, ${esc(s.when.replace(/^By /, 'by '))}${source ? ` <span class="cites">(${source})</span>` : ''}.</p>`;
+    }
+    return `${lead}${strip}`;
+  }
+  /* The step list under the strip: the date and its tags, the title and who acts, one plain line (`plain`), and the
+     rules text (`body`, `missed`) folded under "What the rules say". A step with no `plain` shows its text open. */
+  function calStepList() {
+    const steps = calSteps(), nextAt = calNextIndex(), clk = calClock();
+    const items = steps.map((s, i) => {
+      const k = calKind(s, i, nextAt, clk), isNext = k === 'next', isPassed = k === 'passed';
+      const done = s.done && s.done.year === clk.y ? s.done : null; // shown in its own year only (a Done step that is also next cannot be: calNextIndex skips it)
+      const cls = ['cal-step', s.deadline ? 'is-deadline' : '', isNext ? 'is-next' : '', done || isPassed ? 'is-past' : ''].filter(Boolean).join(' ');
+      const rules = `${s.body ? `<p class="cal-body">${s.body}</p>` : ''}${s.missed ? `<p class="cal-missed"><strong>${esc(s.missed_label || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}`;
+      return `<li id="${calStepId(i, nextAt)}" tabindex="-1" class="${cls}">
+        <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${done ? '<span class="cal-done-tag">Done</span>' : ''}${isPassed ? '<span class="cal-passed-tag">Date passed</span>' : ''}${s.deadline ? '<span class="cal-deadline-tag">Deadline</span>' : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
         <div class="cal-in">
-        <p class="cal-when">${isNext ? '<span class="cal-next-tag">Next</span>' : ''}${done ? '<span class="cal-done-tag">Done</span>' : ''}${s.deadline ? `<span class="cal-deadline-tag">Deadline</span>` : ''}<span class="cal-when-text">${esc(s.when)}</span>${s.cite ? ` ${cite(s.cite.section)}` : ''}</p>
-        <h3 class="cal-title">${esc(s.title)}</h3>
-        <p class="cal-who"><span class="sr-only">Who acts: </span>${s.who.map(WHO_TAG).join(' ')}</p>
-        <p class="cal-body">${s.body}</p>
+        <div class="cal-head"><span class="cal-sw ${calWho(s.who[0])}${s.month ? '' : ' is-tied'}" aria-hidden="true">${i + 1}</span><h3 class="cal-title">${esc(s.title)}</h3>
+        <p class="cal-who"><span class="sr-only">Who acts: </span>${s.who.map(WHO_TAG).join(' ')}</p></div>
+        ${s.plain ? `<p class="cal-plain">${esc(s.plain)}</p>` : ''}
         ${done ? `<p class="cal-done"><strong>Done:</strong> ${done.text} (<a class="src" href="${esc(done.source.url)}" target="_blank" rel="noopener">${esc(done.source.label)}</a>)</p>` : ''}
-        ${s.missed ? `<p class="cal-missed"><strong>${esc(s.missed_label || 'If it is missed')}:</strong> ${s.missed}</p>` : ''}
+        ${s.plain ? `<details class="cal-rules"${isNext ? ' open' : ''}><summary>What the rules say</summary>${rules}</details>` : rules}
         </div>
       </li>`;
     }).join('');
-    return `<ol class="cal-line" aria-label="The budget calendar, in time order">${items}</ol>`;
+    return `<ol class="cal-steps" aria-label="The budget calendar, in time order">${items}</ol>`;
   }
+  // On paper the folded rules text is part of the page: open it for printing, then fold it again.
+  let calPrintOpened = [];
+  window.addEventListener('beforeprint', () => { calPrintOpened = [...document.querySelectorAll('details.cal-rules:not([open])')]; calPrintOpened.forEach((d) => { d.open = true; }); });
+  window.addEventListener('afterprint', () => { calPrintOpened.forEach((d) => { d.open = false; }); calPrintOpened = []; });
   /* The 6% test for each City budget made under the charter (budget.json `tax_limit`, scripts/tax_limit.py): the budget
    * and its General Fund tax revenue, the same book's figure for the year before, the change and the status. The sums
      are this site's own (calculated); each links to the book page that prints its lines. */
@@ -6339,10 +6422,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const yrs = rangeText([...new Set(T.tests.map((t) => t.year))]);
     return `<div class="tl-test" id="cal-limit-test" tabindex="-1">
         <h3 class="cal-h3">The City's budgets against the limit</h3>
-        <p>Each budget made under the charter (${yrs}): its ${pfName()} tax revenue against the year before, as printed in the same budget book. The taxes are ${counted.length === 4 ? 'the four' : 'the'} taxes the City levies: ${andList(counted.map((l) => esc(l[1])))}.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="The City's budgets against the 6% limit, scrollable"><table class="table tl-table" aria-label="The City's budgets against the ${T.limit_pct}% tax revenue limit">
           <thead><tr><th scope="col">Budget</th><th scope="col" class="num">Tax revenue<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Year before<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Change</th><th scope="col">Against the ${T.limit_pct}% limit</th></tr></thead>
           <tbody>${rowsH}</tbody></table></div>
+        <p>This tests each budget made under the charter (${yrs}). It compares its ${pfName()} tax revenue with the year before, as printed in the same budget book. The taxes are ${counted.length === 4 ? 'the four' : 'the'} taxes the City levies: ${andList(counted.map((l) => esc(l[1])))}.</p>
         <p class="cal-note">Year before: the same book's Projected figure for that year (its revised projection where it prints one). This site compares a new budget with that figure. Amounts open the page of the budget book that prints the lines.${T.calendar_note ? ` ${tlFill(T.calendar_note, { cite: cites(T.section) })}` : ''}${T.transition ? ` For ${rangeText(T.transition.budget_years)}, see § ${esc(T.transition.section)} above.` : ''} Budgets before ${T.first_year} were made before the charter and are not tested.</p>
         <details class="values tl-lines"><summary>Which lines count</summary><ul>${counted.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): counted. ${esc(l[3])}</li>`).join('')}${left.map((l) => `<li><strong>${esc(l[1])}</strong> (${esc(l[0])}): not counted. ${esc(l[3])}</li>`).join('')}</ul></details>
       </div>`;
@@ -7922,6 +8005,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const proj = projectionYears();
     const slots = {
       timeline: () => calTimeline(),
+      timeline_steps: () => calStepList(),
       limit_test: () => calLimitTest(),
       projections_note: () => (proj.length ? ` This site shows ${esc(V('self_possessive'))} ${rangeText(proj)} estimates as <a href="${termHref('term-projection')}">Projection</a> at the end of its multi-year charts and tables.` : ''),
       cite: (s) => cite(s),
@@ -7929,7 +8013,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     };
     /* The page's markup is written in content/calendar.yaml with its data-driven parts marked:
        [[8.05(e)]] a citation, [[8.05(e)|link text]] with its own text, {charter_title} / {old_rules_title} a document's
-       title, {{timeline}}, {{limit_test}}, {{projections_note}}, {{old_link:government}}, {{old_link:budget}}. */
+       title, {{timeline}} (the "Next:" line and the year strip), {{timeline_steps}} (the step list), {{limit_test}}, {{projections_note}}, {{old_link:government}}, {{old_link:budget}}. */
     const fill = (html) => html
       .replace(/\{\{(\w+)(?::([\w.()]+))?\}\}/g, (m, k, arg) => (slots[k] ? slots[k](arg) : ''))
       .replace(/\{(\w+)_title\}/g, (m, k) => (doc(k) && doc(k).title ? esc(doc(k).title) : m))
