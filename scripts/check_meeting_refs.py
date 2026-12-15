@@ -14,16 +14,19 @@ checked each value against its schema; this checks the files against each other 
     5. 0 <= start_s < end_s <= the video's duration_s, and the moment is at most 120 seconds long;
     6. every document named (confirm_doc, about_doc) is under sources/ and its page exists; a still is a file
        under sources/Meetings/;
-    7. the printed record comes first. relation `questions` may question only a document dated before the meeting:
-       one dated on the meeting day or later wins, and the row is refused (use `context`). When about_doc is a book
-       whose YAML sets dated_on, about_dated must equal it;
+    7. the printed record comes first. relation `questions` may question only a document with a recorded date, dated
+       before the meeting: about_doc must be a book whose YAML sets dated_on and about_dated must equal it (a
+       statement may question only a document with a recorded date); one dated on the meeting day or later wins, and
+       the row is refused (use `context`). `context` may name any document; when it is a book whose YAML sets
+       dated_on, about_dated must equal it;
     8. a resident's statement is cited only when a staff or official row of the same meeting confirms it
        (`confirms`), and only a staff or official row may confirm, and only a resident's statement;
-    9. checked (when set) is not in the future and not before the meeting. A row with no checked date is a draft:
-       counted and listed, never a failure, and never shown on the site.
+    9. checked (when set) is not in the future and not before the meeting. A row with no checked date is a draft (its
+       quote may be drafted from captions, basis captions): counted and listed, never a failure, and never shown.
    10. the site's file (web/<data_path>/meetings.json, written by scripts/build_meetings.py) lists every meeting
-       and every video row once and exactly the checked moments, carries the times and dates the CSVs do, and holds
-       no key named like a person's. A government whose feature is off has no file to check.
+       and every video row once and exactly the checked moments, carries what the CSVs do (meeting titles and dates,
+       video platforms, parts and lengths, and each moment's times, quote, role, kind, relation and document), and
+       holds no key named like a person's. A government whose feature is off has no file to check.
 
 Returns the failure count; prints "no meeting references" and returns 0 for a government that keeps none of the
 files. Needs pypdfium2 (the build's own dependency) for the page checks.
@@ -215,6 +218,9 @@ def check(gov) -> int:
         if r["relation"] in ("context", "questions"):
             doc_page(where, r["about_doc"], r.get("about_page", ""))
             printed = Path(r["about_doc"]).name
+            if r["relation"] == "questions" and printed not in dated:
+                fail(f"{where}: questions {printed}, but a statement may question only a document with a recorded "
+                     f"date: {printed} is not a book whose YAML sets dated_on (use context, or record the date there)")
             if printed in dated and dated[printed] != r["about_dated"]:
                 fail(f"{where}: about_dated {r['about_dated']} but the book YAML of {printed} says dated_on "
                      f"{dated[printed]}")
@@ -281,6 +287,9 @@ def check(gov) -> int:
                         fail(f"{govconfig.rel(site)}: meeting {r.get('meeting_id')} is dated {e.get('date')!r}, but "
                              f"{govconfig.rel(gov.mapping / MEETINGS)} says {(r.get('date') or '').strip()!r} "
                              f"(the file was built before the CSV changed)")
+                    if e is not None and str(e.get("title") or "") != (r.get("title") or "").strip():
+                        fail(f"{govconfig.rel(site)}: meeting {r.get('meeting_id')} is titled {e.get('title')!r}, but "
+                             f"{govconfig.rel(gov.mapping / MEETINGS)} says {(r.get('title') or '').strip()!r}")
                 listed = sorted(built["videos"])
                 hand = sorted((r.get("video_id") or "").strip() for r in videos)
                 if listed != hand:
@@ -292,7 +301,7 @@ def check(gov) -> int:
                     if e is None:
                         continue
                     for field, column in (("meeting", "meeting_id"), ("part", "part"),
-                                          ("duration_s", "duration_s")):
+                                          ("duration_s", "duration_s"), ("platform", "platform")):
                         if str(e.get(field) or "") != (r.get(column) or "").strip():
                             fail(f"{govconfig.rel(site)}: video {vid} {field} {e.get(field)!r}, but "
                                  f"{govconfig.rel(gov.mapping / VIDEOS)} says {(r.get(column) or '').strip()!r}")
@@ -309,7 +318,8 @@ def check(gov) -> int:
                     if e is None:
                         continue
                     for field, column in (("meeting", "meeting_id"), ("video", "video_id"),
-                                          ("start", "start_s"), ("end", "end_s")):
+                                          ("start", "start_s"), ("end", "end_s"), ("kind", "kind"),
+                                          ("role", "speaker_role"), ("quote", "quote")):
                         if str(e.get(field) if e.get(field) is not None else "") != (r.get(column) or "").strip():
                             fail(f"{govconfig.rel(site)}: moment {rid} {field} {e.get(field)!r}, but "
                                  f"{govconfig.rel(gov.notes / REFS)} says {(r.get(column) or '').strip()!r}")
@@ -320,13 +330,22 @@ def check(gov) -> int:
                     elif (e.get("about") is None) != (relation == "standalone"):
                         fail(f"{govconfig.rel(site)}: moment {rid} holds about {e.get('about')!r} for a "
                              f"{relation} moment (only a standalone statement has no document)")
+                    elif e.get("about") is not None:
+                        for field, column in (("path", "about_doc"), ("page", "about_page"), ("dated", "about_dated")):
+                            if str(e["about"].get(field) if e["about"].get(field) is not None else "") != (r.get(column) or "").strip():
+                                fail(f"{govconfig.rel(site)}: moment {rid} about.{field} {e['about'].get(field)!r}, but "
+                                     f"{govconfig.rel(gov.notes / REFS)} says {(r.get(column) or '').strip()!r}")
                 for where_key in personal_keys(built):
                     fail(f"{govconfig.rel(site)}: {where_key} is named like a person's detail")
 
     print(f"{mark(not bad)} {len(meetings)} meetings, {len(videos)} videos, {len(refs)} cited moments "
           f"({len(refs) - len(drafts)} checked, {len(drafts)} drafts)")
-    if drafts:
-        print(f"     drafts (play the moment, type the quote, set checked): {', '.join(drafts)}")
+    cap = [r["ref_id"] for r in refs if not r["checked"] and r.get("basis") == "captions"]
+    plain = [i for i in drafts if i not in cap]
+    if plain:
+        print(f"     drafts (play the moment, type the quote, set checked): {', '.join(plain)}")
+    if cap:
+        print(f"     caption drafts (confirm the caption quote: play the moment, edit it, set basis listened, checked): {', '.join(cap)}")
     return bad
 
 

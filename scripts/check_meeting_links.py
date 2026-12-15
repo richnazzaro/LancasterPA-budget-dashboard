@@ -9,7 +9,8 @@ Monday cron. Neither run_gates.sh nor check_dataset.py calls it.
                                against the meetings and the cited moments; this checks it against the
                                platform that hosts the video)
     1. the platform's oEmbed endpoint answers 200, so the video is still online. 401, 403 and 404 mean it
-       is gone;
+       is gone, except YouTube's 401, which means the owner turned embedding off: the video is online and
+       plays at its address, so it is reported "ok (embedding disabled)" (the site never embeds);
     2. the length the platform reports must equal duration_s: a video that has been edited is shorter or
        longer than the length recorded on the checked date. Vimeo's oEmbed carries the length; YouTube's
        does not, so a YouTube length is read with yt-dlp. This project does not depend on yt-dlp: pass
@@ -20,7 +21,7 @@ Monday cron. Neither run_gates.sh nor check_dataset.py calls it.
 Nothing here writes a file: a person plays the moment and updates the CSV. Requests are one a second,
 with a 10-second timeout.
 
-One line per video (ok, GONE, LENGTH <csv> -> <live>, ERROR <reason>), then the to-do list. Exits 0
+One line per video (ok, ok (embedding disabled), GONE, LENGTH <csv> -> <live>, ERROR <reason>), then the to-do list. Exits 0
 unless --strict, which exits 1 when a video is gone or its length has changed. A network error (ERROR)
 is not a verdict about the video, so it never fails --strict.
 
@@ -158,12 +159,14 @@ def check(gov, yt_dlp: str | None) -> dict[str, int]:
             print(f"ERROR {where}: {why}")
             mark("error")
             continue
-        if status in GONE_STATUS:
+        embed_off = platform == "youtube" and status == 401   # embedding off: the video is online, the site only links it
+        if status in GONE_STATUS and not embed_off:
             print(f"GONE  {where}: oEmbed answered {status}, so the video is not online")
             mark("gone")
             todos.append((where, vid, f"video no longer online (oEmbed answered {status})"))
             continue
-        if status != 200:
+        tag = " (embedding disabled)" if embed_off else ""
+        if status != 200 and not embed_off:
             print(f"ERROR {where}: oEmbed answered {status}")
             mark("error")
             continue
@@ -176,7 +179,7 @@ def check(gov, yt_dlp: str | None) -> dict[str, int]:
                 mark("error")
                 continue
         elif yt_dlp is None:                       # a YouTube row: its oEmbed carries no length
-            print(f"ok    {where}: online, length not checked (no yt-dlp)")
+            print(f"ok{tag}    {where}: online, length not checked (no yt-dlp)")
             mark("ok")
             continue
         else:
@@ -192,7 +195,7 @@ def check(gov, yt_dlp: str | None) -> dict[str, int]:
             mark("error")
             continue
         if recorded == live:
-            print(f"ok    {where}: {live}s, matches the CSV")
+            print(f"ok{tag}    {where}: {live}s, matches the CSV")
             mark("ok")
         else:
             print(f"LENGTH {recorded} -> {live}  {where}")
