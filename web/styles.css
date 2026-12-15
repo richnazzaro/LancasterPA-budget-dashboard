@@ -369,7 +369,7 @@ a.src:hover, a.src:focus-visible { border-bottom-color: currentColor; }
 /* A link to a moment in a meeting video: the source-link style plus a small play mark after the text. The mark is generated
    content (hidden from screen readers; the link's aria-label says what it opens), takes the text colour, and is a shape,
    never colour alone. The time lives in the tooltip. */
-a.src-video::after { content: "\25B6\FE0E" / ""; display: inline-block; margin-left: .35em; font-size: .7em; line-height: 1; vertical-align: .08em; text-decoration: none; }
+a.src-video::after { content: "\25B6\FE0E"; content: "\25B6\FE0E" / ""; display: inline-block; margin-left: .35em; font-size: .7em; line-height: 1; vertical-align: .08em; text-decoration: none; }
 .mt-statement { overflow-wrap: anywhere; }
 .mt-statement a.src { white-space: normal; }
 

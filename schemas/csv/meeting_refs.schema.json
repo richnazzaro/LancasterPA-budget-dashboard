@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "csv/meeting_refs.schema.json",
   "title": "meeting_refs.csv",
-  "description": "Moments in a meeting video that the site cites, one row per moment: something said, or something shown on screen. Hand-kept. A row with no checked date is a draft (a drafter may fill the time and caption excerpt); the person who plays the moment types the quote and sets checked. The printed record comes first: a moment explains or questions a printed figure, never replaces it.",
+  "description": "Moments in a meeting video that the site cites, one row per moment: something said, or something shown on screen. Hand-kept. A row with no checked date is a draft (a drafter may fill the time and caption excerpt); the quote may be drafted from the captions (basis captions); the person who plays the moment confirms or edits it, sets basis listened and sets checked. The printed record comes first: a moment explains or questions a printed figure, never replaces it.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -102,7 +102,8 @@
     "quote": {
       "type": "string",
       "x-type": "text",
-      "description": "What was said or shown, typed by a person who played the moment. Never pasted from auto-captions. Needed once checked is set.",
+      "description": "What was said or shown, at most 300 characters. A draft row may carry a quote drafted from the auto-caption track (basis captions); the owner confirms or edits it by playing the moment, then sets basis listened and checked. A checked row's quote was typed or confirmed by a person who played the moment. Needed once checked is set.",
+      "maxLength": 300,
       "examples": [
         "(the words as spoken, typed from the recording)"
       ]
@@ -113,9 +114,10 @@
       "enum": [
         "",
         "listened",
-        "document"
+        "document",
+        "captions"
       ],
-      "description": "How the quote was confirmed: listened = a person played the moment; document = the minutes or a published deck print it too (confirm_doc, confirm_page). Needed once checked is set.",
+      "description": "How the quote was confirmed: captions = a draft quote taken from the caption track, not yet confirmed (checked must be empty; a caption quote is never checked); listened = a person played the moment and confirmed or edited the quote (required for a checked said row); document = the minutes or a published deck print it too (confirm_doc, confirm_page; for a shown row). Needed once checked is set.",
       "examples": [
         "listened"
       ]
@@ -145,7 +147,7 @@
       "examples": [
         ""
       ],
-      "pattern": "^$|[a-z0-9]+(-[a-z0-9]+)*$"
+      "pattern": "^$|^[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "relation": {
       "type": "string",
@@ -207,7 +209,7 @@
     "caption_excerpt": {
       "type": "string",
       "x-type": "text",
-      "description": "The auto-caption text at start_s, kept only so a checker can find the moment again if the video is edited. Never shown on the site.",
+      "description": "The auto-caption text at start_s, kept so a checker can find the moment again if the video is edited, and the source of a captions-basis draft quote. Never shown on the site.",
       "examples": [
         "(the caption text at the start time)"
       ]
@@ -215,7 +217,7 @@
     "checked": {
       "type": "string",
       "x-type": "date",
-      "description": "The date a person last played the moment and confirmed the quote. Empty = a draft row: the site shows nothing from it.",
+      "description": "The date a person last played the moment and confirmed the quote. Empty = a draft row (including one whose quote was drafted from captions, basis captions): the site shows nothing from it.",
       "examples": [
         "2026-12-15"
       ],
@@ -263,6 +265,50 @@
           },
           "basis": {
             "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "description": "A caption quote is never checked: a row with basis captions has no checked date until a person plays it and sets basis listened.",
+      "if": {
+        "required": [
+          "basis"
+        ],
+        "properties": {
+          "basis": {
+            "const": "captions"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checked": {
+            "const": ""
+          }
+        }
+      }
+    },
+    {
+      "description": "A checked said row was played by a person: basis is listened (document is for a slide, kind shown).",
+      "if": {
+        "required": [
+          "kind",
+          "checked"
+        ],
+        "properties": {
+          "kind": {
+            "const": "said"
+          },
+          "checked": {
+            "minLength": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "basis": {
+            "const": "listened"
           }
         }
       }

@@ -1001,12 +1001,29 @@ def checked_ref_ids(gov) -> set:
 
 
 def source_ref_problem(ref: str, checked: set, gov) -> str | None:
-    """Why a `source_ref` cannot stand (unknown id, or a draft), or None when it names a checked moment."""
-    if ref in checked:
-        return None
-    known = {r["ref_id"].strip() for r in check_meeting_refs.read(gov.notes / check_meeting_refs.REFS)}
-    return (f"source_ref {ref!r} is a draft (no checked date in notes/meeting_refs.csv): only a checked moment may be cited"
-            if ref in known else f"source_ref {ref!r} is not a ref_id in notes/meeting_refs.csv")
+    """Why a `source_ref` (or a `statements_refs` id) cannot stand, or None when it names a checked moment the site
+    will render. It cannot stand when: the government's meeting_refs feature resolves off (scripts/build_meetings.py
+    writes no meetings.json, so the front end would show a reference with no source); the id is unknown; the row is a
+    draft; or the row is a resident's statement (a resident is cited only through the staff or official row of the same
+    meeting that `confirms` it, and that row is the citation)."""
+    import build_meetings
+    if not build_meetings.writes_file(gov):
+        return (f"source_ref {ref!r} cannot be cited: features.meeting_refs is off or mapping/meetings.csv is missing, "
+                f"so no meetings.json is written and the reference would show with no source")
+    rows = check_meeting_refs.read(gov.notes / check_meeting_refs.REFS)
+    known = {r["ref_id"].strip() for r in rows}
+    if ref not in known:
+        return f"source_ref {ref!r} is not a ref_id in notes/meeting_refs.csv"
+    if ref not in checked:
+        return f"source_ref {ref!r} is a draft (no checked date in notes/meeting_refs.csv): only a checked moment may be cited"
+    row = next(r for r in rows if r["ref_id"].strip() == ref)
+    if (row.get("speaker_kind") or "").strip() == "resident":
+        by = [r["ref_id"].strip() for r in rows if (r.get("confirms") or "").strip() == ref
+              and (r.get("speaker_kind") or "").strip() in check_meeting_refs.SPEAKERS_WHO_CONFIRM]
+        by.sort(key=lambda i: i not in checked)
+        return (f"source_ref {ref!r} is a resident's statement: cite the staff or official row that confirms it "
+                + (f"({by[0]!r}) instead" if by else "(none exists yet in notes/meeting_refs.csv; add one with `confirms` set to this id)"))
+    return None
 
 
 def check_statements(gov) -> int:
@@ -1501,7 +1518,10 @@ def check_projects(gov) -> int:
             if ref and (why := source_ref_problem(ref, checked, gov)):
                 fail(f"mapping/{name}.csv line {i}: {why}")
             if not doc:
-                if not r.get("source_url") and not ref:
+                if name == "project_milestones" and not ref:
+                    # origin/main required source_doc + source_page on every milestone; a source_ref is the one new way out
+                    fail(f"mapping/{name}.csv line {i}: no source_doc and page, and no source_ref (a milestone needs a document page or a cited moment)")
+                elif not r.get("source_url") and not ref:
                     fail(f"mapping/{name}.csv line {i}: no source_doc, no source_url and no source_ref")
                 elif ref and not r.get("source_url") and (r.get("vote") or r.get("kind") != "presentation"):
                     fail(f"mapping/{name}.csv line {i}: a row whose only source is a meeting moment must be a presentation with no vote (a vote comes only from the minutes)")

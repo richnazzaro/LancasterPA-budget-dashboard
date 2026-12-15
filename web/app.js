@@ -7943,7 +7943,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const meeting = M.meetings && M.meetings[ref.meeting], vid = M.videos && M.videos[ref.video];
     const tpl = vid && MT_LINKS[vid.platform];
     if (!meeting || !tpl || !Number.isFinite(Number(ref.start))) return null;
-    return { ref, meeting, href: tpl.replace('{id}', encodeURIComponent(ref.video)).replace('{t}', String(Math.floor(Number(ref.start)))) };
+    const parts = Object.values(M.videos).filter((v) => v.meeting === ref.meeting).length;   // more than one video: the tooltip names the part
+    return { ref, meeting, part: parts > 1 ? vid.part : null, href: tpl.replace('{id}', encodeURIComponent(ref.video)).replace('{t}', String(Math.floor(Number(ref.start)))) };
   }
   // Template words (HTML from kinds/content) with {{slot}} values filled; `raw` slots are HTML, the rest are escaped text.
   const mtFill = (k, slots, raw = []) => SENT(k).replace(/^\s*<p>([\s\S]*?)<\/p>\s*$/, '$1')
@@ -7952,18 +7953,22 @@ ${L.columns.map((keys) => `        <div class="about-col">
   function mtLink(text, refId) {
     const r = mtRef(refId);
     if (!r) return text;
-    const slots = { time: mtClock(r.ref.start), meeting: r.meeting.title, date: longDate(r.meeting.date), text: String(text).replace(/<[^>]+>/g, '') };
-    return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_watch_title', slots))}" aria-label="${esc(mtPlainFill('meeting_watch_aria', slots))}">${text}</a>`;
+    const date = longDate(r.meeting.date), plain = String(text).replace(/<[^>]+>/g, '');
+    const slots = { time: mtClock(r.ref.start), meeting: r.meeting.title + (r.part != null ? `, ${mtPlainFill('meeting_part', { part: r.part })}` : ''), date, text: plain };
+    // a link whose text is the date already says it: the dated accessible name leaves the date out
+    const aria = mtPlainFill(plain === date ? 'meeting_watch_aria_dated' : 'meeting_watch_aria', slots);
+    return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_watch_title', slots))}" aria-label="${esc(aria)}">${text}</a>`;
   }
   /* A dated statement: who said it (by title), at which meeting, on what date (the date is the link), and the words. A
      `questions` or `context` ref adds one sentence naming the printed document it concerns, whose page opens like any
-     other source page. A `standalone` ref has no document. '' when the moment is not in the file. */
+     other source page. A `standalone` ref has no document. A `shown` ref (a slide) has no speaker and says so. '' when the moment is not in the file. */
   function mtStatement(refId) {
     const r = mtRef(refId);
     if (!r) return '';
     const ref = r.ref, a = ref.about;
-    const say = mtFill('meeting_statement', { role: ref.role, meeting: r.meeting.title, date: mtLink(esc(longDate(r.meeting.date)), refId), quote: ref.quote }, ['date']);
-    let rel = ref.relation === 'standalone' ? ` <span class="mt-about">${mtFill('meeting_standalone', {})}</span>` : '';
+    // a slide or exhibit (kind shown) has no speaker: its own sentence, never an empty role
+    const say = mtFill(ref.kind === 'shown' ? 'meeting_shown' : 'meeting_statement', { role: ref.role, meeting: r.meeting.title, date: mtLink(esc(longDate(r.meeting.date)), refId), quote: ref.quote }, ['date']);
+    let rel = ref.relation === 'standalone' && ref.kind !== 'shown' ? ` <span class="mt-about">${mtFill('meeting_standalone', {})}</span>` : '';
     if (a && a.path && (ref.relation === 'questions' || ref.relation === 'context')) {
       const name = (D.docs || []).includes(a.path.split('/').pop()) ? docLabel(D.docs.indexOf(a.path.split('/').pop())) : a.path.split('/').pop().replace(/\.pdf$/i, '');
       const href = `${CFG.pdf_path}${a.path.split('/').map(encodeURIComponent).join('/')}${a.page ? `#page=${encodeURIComponent(a.page)}` : ''}`;

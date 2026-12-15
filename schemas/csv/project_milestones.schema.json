@@ -92,7 +92,7 @@
     "source_url": {
       "type": "string",
       "x-type": "PDF link",
-      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc and no source_ref must have one.",
+      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy. Never the only source: a row needs a source_doc and page, or a source_ref.",
       "examples": [
         "https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-3635"
       ],
@@ -110,10 +110,9 @@
   },
   "allOf": [
     {
-      "description": "Every row has a source: a document and its page, or the address where the government publishes it, or a cited moment in a meeting video. A row with none of them fails.",
+      "description": "Every row has a source: a document and its page, or a cited moment in a meeting video (source_url alone is not a source; it sits beside one). A row with neither fails.",
       "anyOf": [
         {"required": ["source_doc", "source_page"], "properties": {"source_doc": {"minLength": 1}, "source_page": {"minLength": 1}}},
-        {"required": ["source_url"], "properties": {"source_url": {"minLength": 1}}},
         {"required": ["source_ref"], "properties": {"source_ref": {"minLength": 1}}}
       ]
     },

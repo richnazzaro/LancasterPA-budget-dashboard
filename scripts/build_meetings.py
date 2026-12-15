@@ -61,6 +61,13 @@ def whole(value: str, where: str, column: str) -> int:
         raise govconfig.ConfigError([f"{where}: {column} {value!r} is not a whole number"]) from None
 
 
+def writes_file(gov) -> bool:
+    """True when the build writes this government's meetings.json: the feature is not off and mapping/meetings.csv
+    exists. Without the file the site renders every source_ref as plain text, so a hand file may not cite one."""
+    mode = (gov["features"] or {}).get(FEATURE) or "off"
+    return mode != "off" and (gov.mapping / MEETINGS).exists()
+
+
 def build(gov) -> dict | None:
     """The government's meeting references JSON, or None when its feature is off or it keeps no meetings file."""
     mode = (gov["features"] or {}).get(FEATURE) or "off"
