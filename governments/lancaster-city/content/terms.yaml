@@ -4,9 +4,9 @@
 # {{fund}}, {{open}} (a link to the fund's page), {{repository}} (the project's GitHub address, from site.yaml).
 
 balance: >-
-  The balance the General Fund carries from year to year, not a separate fund with spending of its own.
-  When the General Fund spends more than it takes in, the difference is drawn from it. Because it belongs to the General
-  Fund, it is paid for by taxes in the same way. {{open}}
+  This is the General Fund's balance, carried from year to year. It is not a separate fund and has no
+  spending of its own. When the General Fund spends more than it takes in, the gap is drawn from this
+  balance. Because it belongs to the General Fund, taxes pay for it in the same way. {{open}}
 
 not_shown:
   id: not-shown
@@ -25,42 +25,46 @@ figures:
       The city's year-end estimate for a year that is not finished. The actual is not published yet.
   - id: proposed
     text: >-
-      The mayor's first budget proposal. It is a proposal, not an adopted budget.
+      The mayor's first budget plan. It is a proposal, not an adopted budget.
   - id: revised
     text: >-
-      A second presentation of a proposed budget, it is still a proposal and is not an adopted budget.
+      A second version of a proposed budget. It is still a proposal, not an adopted budget.
   - id: adopted
     text: >-
-      The budget City Council passed before the year began, as the next year's budget book prints it.{{adopted_years}}
+      The budget City Council passed before the year began. It is shown as the next year's budget book prints
+      it.{{adopted_years}}
   - id: amended
     text: >-
-      The adopted budget with the changes made to it during the year, as the next year's budget book prints it.
+      The adopted budget with the changes made during the year. It is shown as the next year's budget book
+      prints it.
   - id: projection
     text: >-
-      The city's own multi-year estimate for the years after the newest budget as required by Home Rule.
+      The city's own multi-year estimate for the years after the newest budget. Home Rule requires it.
   - id: income
     title: Income
     text: >-
-      Money coming in from outside the City: taxes, fees and charges for services, fines, grants, state and federal
-      payments, interest and rent. The budget books also list as revenue some money that is not coming in, and the site
-      leaves it out of income: **money drawn from the Reserve Fund** (the “Fund Balance Reserve” lines) and **transfers** from
-      the City's other funds. What the City's funds **charge one another** for services (administration, Treasury, IT and
-      similar) is income of the fund that is paid, and is marked on its lines, but is left out of the All funds total so
-      the same money is not counted twice. Spending is shown as printed, including transfers out. Each kept-out line is
+      Money coming in from outside the City. It includes taxes, fees and charges for services. Fines, grants,
+      state and federal payments, interest and rent count too. The budget books also count as revenue some money
+      that is not coming in. The site leaves it out of income: **money drawn from the Reserve Fund** (the
+      “Fund Balance Reserve” lines) and **transfers** from the City's other funds. What the City's funds **charge
+      one another** for services is income of the fund that is paid. It is marked on its lines, but left out of the
+      All funds total. That way the same money is not counted twice. The services include administration,
+      Treasury, IT and similar. Spending is shown as printed, including transfers out. Each kept-out line is
       listed, with the book's own explanation, in
       <a href="{{repository}}/blob/main/governments/lancaster-city/mapping/income_rules.csv" target="_blank" rel="noopener">the list of kept-out lines</a>.
   - id: calculated
     text: >-
-      This site's own sum of the figures it covers, shown where the government prints no total for exactly what you
-      are looking at (for example all funds together, or a group of departments). A total it does print is shown as
-      printed, with a link to its page. Details are under {{totals_link}} in About the data.
+      This site's own sum of the figures it covers. It is shown where the government prints no total for exactly
+      what you are looking at. That may be all funds together, or a group of departments. A total the government
+      does print is shown as printed, with a link to its page. Details are under {{totals_link}} in About the
+      data.
 
 # Words the pages use without explaining each time: their own panel, Other words, after the figure words (`term-<id>`).
 words:
   - id: mill
     title: Mill
     text: >-
-      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value, so a
+      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value. So a
       property assessed at $100,000 pays $100 at 1 mill.
   - id: bureau
     title: Bureau
@@ -73,21 +77,21 @@ funding:
   - id: bond
     title: Bond
     text: >-
-      Money the city borrows from investors, repaid with interest over decades, and spent on capital projects rather
-      than day-to-day costs. Councillors vote on each bond issue and on the list of projects it pays for, so a project
-      marked for a bond is not funded until that vote happens. Debt service — the yearly repayment — is a fixed cost in
-      the funds that carry it, which is why a large bond issue reduces what those funds can spend elsewhere.
+      Money the city borrows from investors. It is repaid with interest over decades and spent on capital projects,
+      not day-to-day costs. Councillors vote on each bond issue and on the list of projects it pays for. So a project
+      marked for a bond is not funded until that vote happens. Debt service is the yearly repayment. It is a fixed
+      cost in the funds that carry it, so a large bond issue cuts what those funds can spend elsewhere.
   - id: grant
     title: Grant
     text: >-
-      Money from another government or an agency for a named purpose, which does not have to be repaid but usually
-      carries conditions: a matching share the city must find, a deadline, and reporting. A grant the city has been
-      awarded is committed; one it may apply for is potential. One project can stack several grants, which is why the
-      plans print the committed grants as more than one column.
+      Money from another government or an agency for a named purpose. It does not have to be repaid, but it usually
+      carries conditions. These can be a matching share the city must find, a deadline, and reporting. A grant the
+      city has been awarded is committed. One it may apply for is potential. One project can stack several grants.
+      That is why the plans print the committed grants as more than one column.
   - id: pennvest
     title: PENNVEST
     text: >-
-      The Pennsylvania Infrastructure Investment Authority: a state lender that offers low-interest money — its
-      rates are set under a 1988 state law and can go as low as 1% — for drinking water, wastewater, stormwater
-      and non-point source pollution projects. An award must still be applied for and approved by its board,
-      takes time, and is repaid from the utility's own rates rather than from taxes.
+      The Pennsylvania Infrastructure Investment Authority. It is a state lender for drinking water, wastewater,
+      stormwater and non-point source pollution projects. It offers low-interest money. Its rates are set under a 1988
+      state law. They can go as low as 1%. An award must still be applied for and approved by its board. That takes
+      time. The utility repays it from its own rates, not from taxes.

@@ -31,18 +31,18 @@ documents:                                   # every file a figure on the page o
   County-2027-Budget-Presentation.pdf:
     title: 2027 Budget presentation (the indirect/intra-county revenue line and the 2026 forecast)
   County-Resolution-79-of-2025.pdf:
-    title: "Resolution No. 79 of 2025: the County of Lancaster's 2026 budget"
+    title: "Resolution No. 79 of 2025: the 2026 budget"
     url: https://lancastercountypa.gov/DocumentCenter/View/18652/Resolution-No-79-of-2025
   County-Resolution-83-of-2024.pdf:
-    title: "Resolution No. 83 of 2024: the County of Lancaster's 2025 budget"
+    title: "Resolution No. 83 of 2024: the 2025 budget"
     url: https://lancastercountypa.gov/DocumentCenter/View/17144/Resolution-No-83-of-2024
   County-Resolution-91-of-2023.pdf:
-    title: "Resolution No. 91 of 2023: the County of Lancaster's 2024 budget"
+    title: "Resolution No. 91 of 2023: the 2024 budget"
     url: https://lancastercountypa.gov/DocumentCenter/View/16142/Resolution-No-91-of-2023
   Projects/LCCF-Financing-Discussion-2026-03-31.pdf:
     title: Financing discussion for the correctional facility, PFM Financial Advisors, March 31, 2026
     url: https://bloximages.newyork1.vip.townnews.com/lancasteronline.com/content/tncms/assets/v3/editorial/4/1f/41f6b51b-a916-489b-84d4-d21f179bdc7f/69cc14be1173b.pdf.pdf
-    note: Copy published by LNP | LancasterOnline; the County has not posted it.
+    note: Copy published by LNP | LancasterOnline. The County has not posted it.
   ACFR/County-ACFR-2025.pdf:
     title: County of Lancaster Annual Comprehensive Financial Report, 2025 (the cash the interest is earned on)
   2018-General-Fund-Take-Away-Reports.pdf:
@@ -56,8 +56,9 @@ history_lines:                               # a past year's line the book the s
     page: 6
     value: 118001597
     note: >-
-      The {year} property tax in the chart is {value}, as the {year} report prints it. The 2019 report, which this
-      site uses for {year}, leaves that line out of its list, though its tax collectors' total includes it.
+      The {year} property tax in the chart is {value}, as the {year} report prints it. The 2019 report, which
+      this site uses for {year}, leaves that line out of its list. Its tax collectors' total includes it,
+      though.
   - year: 2018
     slot: other
     account: A1611-6444
@@ -65,8 +66,8 @@ history_lines:                               # a past year's line the book the s
     page: 6
     value: 142300
     note: >-
-      The {year} other income includes the Recorder of Deeds' other fees, {value}, as the {year} report prints them;
-      the 2019 report leaves that line out too.
+      The {year} other income includes the Recorder of Deeds' other fees, {value}, as the {year} report prints
+      them. The 2019 report leaves that line out too.
 
 base_printed:                                # base-year figures a document prints as one line (the build checks each)
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
@@ -76,10 +77,10 @@ base_printed:                                # base-year figures a document prin
 
 text:
   lede: >-
-    What the County's General Fund would need from {first} to {last} to keep paying for what its {base} budget pays
-    for, with the new prison's debt, if prices rise as forecast and the tax rate stays where it is. This is this
-    site's arithmetic on the County's published figures, not a County forecast: the County prints no multi-year
-    projection of its own.
+    What the County's General Fund would need from {first} to {last} to keep paying for what its {base} budget
+    pays for. That includes the new prison's debt. It assumes prices rise as forecast and the tax rate stays
+    where it is. This is this site's arithmetic on the County's published figures, not a County forecast. The
+    County prints no multi-year projection of its own.
   stage_note: >-
     {base}: proposed, not adopted. The County's final adoption date is Wednesday, December 23, 2026.
   base: >-
@@ -95,15 +96,15 @@ text:
   balance_none: >-
     The {reserve} is estimated at {balance} at the end of {base}, so there is nothing to draw on.
   tax: >-
-    If the property tax alone closed each year's shortfall, the rate would have to rise by the percentage shown: the
-    shortfall divided by that year's projected real-estate tax line, which already allows for tax that goes
-    uncollected. The {base} rate is {rate} mills. This is arithmetic, not a proposal: spending less, other income and
-    the {reserve} are other ways a shortfall can be met, and none is modelled.
+    If the property tax alone closed each year's shortfall, the rate would have to rise by the percentage
+    shown. That is the shortfall divided by that year's projected real-estate tax line. The line already
+    allows for tax that goes uncollected. The {base} rate is {rate} mills. This is arithmetic, not a proposal.
+    Spending less, other income and the {reserve} are other ways a shortfall can be met, and none is modelled.
   per_value: The dollar column is the added tax a year on a property assessed at $100,000 on the {base} values.
   reassessment: >-
     Do not compare these rates with {r_rate_prev} mills. {base} is a reassessment year: taxable value rose
-    {r_av_pct} to {r_av_now}, and the real-estate tax stayed at {r_levy_prev} — this year's {r_levy} adds
-    {r_growth} of natural growth. Every rate and dollar figure above is on the {base} values, so a property
+    {r_av_pct} to {r_av_now}. The real-estate tax stayed at {r_levy_prev}; this year's {r_levy} adds
+    {r_growth} of natural growth. Every rate and dollar figure above is on the {base} values. So a property
     assessed at $100,000 in {r_prev} is billed on about {r_av_factor} now.
   debt: >-
     Every projected year carries option {scenario}, "{scenario_title}", from the County's financial advisors. Their
@@ -111,7 +112,7 @@ text:
     no option has been chosen; when bonds are sold, their schedule replaces these figures. The other options are
     shown for comparison only.
   limits:
-    - It does not predict a recession, a new labor contract, a change in state funding, a reassessment or any decision the County has not made.
-    - It assumes the share of tax collected and the mix of income stay as budgeted, and that one-time money does not recur.
+    - It does not predict a recession, a new labor contract or a change in state funding. Nor does it predict a reassessment, or any decision the County has not made.
+    - It assumes the share of tax collected and the mix of income stay as budgeted. It also assumes one-time money does not recur.
     - It covers the General Fund only; the County's other funds are not projected.
-    - Where a County document prints a figure for a year, the rest of this site shows the document's figure, never this model's.
+    - Where a County document prints a figure for a year, the rest of this site shows that figure. It never shows this model's.

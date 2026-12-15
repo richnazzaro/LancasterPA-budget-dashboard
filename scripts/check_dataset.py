@@ -1755,7 +1755,7 @@ def check_about(gov) -> int:
     layout = ab.get("layout") or {}
     keys = [k for col in layout.get("columns", []) for k in col] + list(layout.get("after", []))
     # Sections with no words of their own (a table the page builds) or with two wordings (one is shown).
-    wordless, either = {"balance_table"}, {"balance": ("balance", "balance_absent")}
+    wordless, either = set(), {"balance": ("balance", "balance_absent")}
     for k in keys:
         if k not in wordless and not any(w in text for w in either.get(k, (k,))):
             fail(f"layout lists {k!r} but about.yaml `text` has no {k!r}: the section would be left out of the page")
@@ -1765,6 +1765,10 @@ def check_about(gov) -> int:
     rows = list(csv.DictReader(path.open(newline="", encoding="utf-8"))) if path.exists() else []
     if "corrections" in keys and not path.exists():
         fail("layout lists 'corrections' but notes/site_corrections.csv does not exist")
+    if "corrections" in keys:   # the Corrections page and the About summary read these; a missing one would blank the page
+        for k in ("corrections_title", "corrections_page", "corrections_empty", "corrections_one", "corrections_none"):
+            if k not in text:
+                fail(f"layout lists 'corrections' but about.yaml `text` has no {k!r}: the Corrections page would be left blank")
     for r in rows:
         try:
             if datetime.date.fromisoformat(r["date"]) > datetime.date.today():

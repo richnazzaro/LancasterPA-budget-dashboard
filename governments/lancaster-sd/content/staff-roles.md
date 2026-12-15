@@ -1,17 +1,17 @@
 <!-- block: roles_lede -->
-Every professional role the District reports to the state, with how many people hold it, what it pays and which schools they work in. This page shows roles, not people: it lists no names, though the state's file does. A role only one person holds, such as the superintendent, still shows that person's pay as the state reports it.
+Every professional role the District reports to the state. For each one, the page shows how many people hold it, what it pays and which schools they work in. This page shows roles, not people. It lists no names, though the state's file does. A role that only one person holds, such as the superintendent, still shows that person's pay as the state reports it.
 
 <!-- block: roles_asof -->
 Professional staff on {{date}}, as reported to the {{publisher}}. State file: {{file}}.
 
 <!-- block: roles_scope -->
-This covers professional staff only: teachers, counselors, nurses and administrators. Support staff such as aides, custodians, and bus and food-service staff are not in this file, and the state publishes them only as counts. Staff who work through a contractor are counted, but their pay is not reported.
+This covers professional staff only: teachers, counselors, nurses and administrators. Support staff are not in this file: aides, custodians, and bus and food-service staff. The state publishes them only as counts. Staff who work through a contractor are counted, but their pay is not reported.
 
 <!-- block: roles_pay -->
-Pay is the annual salary the District reported to the state. Each role shows its median, the pay of the person in the middle, and its range from lowest to highest, because an average can hide how far pay spreads.
+Pay is the annual salary the District reported to the state. Each role shows its median: the pay of the person in the middle. It also shows the range, from lowest to highest. An average can hide how far pay spreads.
 
 <!-- block: roles_sum_note -->
-The total salary is this site's own sum of the state's figures for each person; the state's file prints no total.
+The total salary is this site's own sum of the state's figures for each person. The state's file prints no total.
 
 <!-- block: roles_unpaid -->
 Pay is reported for {{paid}} of the {{people}} people.
@@ -47,13 +47,13 @@ differs by {{n}}
 This site has no staff roles for the School District yet.
 
 <!-- block: roles_staff -->
-For {{year}}, the District reported {{people}} professional staff on {{date}} — teachers, counselors, nurses and administrators — and support staff from a separate state file.
+For {{year}}, the District reported {{people}} professional staff on {{date}}. These are teachers, counselors, nurses and administrators. Support staff come from a separate state file.
 
 <!-- block: roles_staff_time -->
 Professional staff and support staff over time
 
 <!-- block: roles_staff_time_note -->
-Each year counts the people on the state's fall snapshot date: professional staff from the Individual Staff Report, support staff from the Public School Support Personnel file. Each person is counted once, even with more than one assignment. These are people, not budgeted positions or full-time equivalents.
+Each year counts the people on the state's fall snapshot date. Professional staff come from the Individual Staff Report. Support staff come from the Public School Support Personnel file. Each person is counted once, even with more than one assignment. These are people, not budgeted positions or full-time equivalents.
 
 <!-- block: roles_staff_prof -->
 Professional staff
@@ -71,7 +71,7 @@ All professional staff
 All support staff
 
 <!-- block: roles_staff_notes -->
-Professional staff are grouped by the state's categories, each the sum of the roles the file lists for the year; support staff by the groups their own file prints. The two files count staff separately, with their own counting rules, so each is shown on its own rows with its own subtotal and the two are never added into one headcount. Every group total is this site's own sum, marked calculated, not a figure the state prints.
+Professional staff are grouped by the state's categories. Each group is the sum of the roles the file lists for the year. Support staff are grouped by the groups their own file prints. The two files count staff separately, with their own counting rules. So each is shown on its own rows with its own subtotal. The two are never added into one headcount. Every group total is this site's own sum, marked calculated, not a figure the state prints.
 
 <!-- block: roles_staff_share -->
 Share of group

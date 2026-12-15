@@ -233,7 +233,25 @@ def run_one(path: Path, kind: str | None, csv_schema: str | None) -> list[str]:
     if kind not in govconfig.SCHEMA_FOR:
         return [f"{rel(path)}: cannot tell which schema checks this file; add --schema "
                 f"(one of: {', '.join(govconfig.SCHEMA_FOR)})"]
-    return govconfig.check_file(path, kind)[1] + unfilled(path)
+    found = govconfig.check_file(path, kind)[1]
+    return found + (calendar_caps(path) if kind == "calendar" and not found else []) + unfilled(path)
+
+
+SHORT_WORDS, PLAIN_WORDS = 6, 15  # the year strip's label and the plain line above a step's rules text
+
+
+def calendar_caps(path: Path) -> list[str]:
+    """A calendar step's `short` is at most 6 words and its `plain` at most 15. The schema cannot count words, and
+    without this the caps drift: the strip's chips and the one-line summaries stop fitting."""
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out = []
+    for i, step in enumerate(data.get("steps") or [], 1):
+        for key, cap in (("short", SHORT_WORDS), ("plain", PLAIN_WORDS)):
+            n = len(str(step.get(key) or "").split())
+            if n > cap:
+                out.append(f"{rel(path)}: steps[{i}] `{key}` has {n} words; the limit is {cap}: {step[key]}")
+    return out
 
 
 FILL = re.compile(r"<FILL:[^>]*>")

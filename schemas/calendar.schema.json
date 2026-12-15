@@ -35,11 +35,26 @@
   "take_part": {
    "type": "object",
    "additionalProperties": false,
-   "required": ["section", "label"],
+   "required": [
+    "section",
+    "label"
+   ],
    "description": "The Overview's \"Next:\" line links here as well: the panel of this page that says how a resident can take part (speak, send a comment). Leave out when the page has no such panel.",
    "properties": {
-    "section": {"type": "string", "description": "The id of that panel in sections.", "examples": ["cal-public"]},
-    "label": {"type": "string", "description": "The link's words.", "examples": ["How to take part"]}
+    "section": {
+     "type": "string",
+     "description": "The id of that panel in sections.",
+     "examples": [
+      "cal-public"
+     ]
+    },
+    "label": {
+     "type": "string",
+     "description": "The link's words.",
+     "examples": [
+      "How to take part"
+     ]
+    }
    }
   },
   "home_rule": {
@@ -129,6 +144,25 @@
     }
    }
   },
+  "actors": {
+   "type": "object",
+   "description": "Which colour each name in a step's `who` takes on the year strip and beside the step: `exec` (an official or office that proposes, prepares or reports), `board` (the body that votes), `public` (residents). A name left out is drawn in the neutral muted colour. The strip colours a step by the first name in its `who`.",
+   "additionalProperties": {
+    "type": "string",
+    "enum": [
+     "exec",
+     "board",
+     "public"
+    ]
+   },
+   "examples": [
+    {
+     "Mayor": "exec",
+     "Council": "board",
+     "Public": "public"
+    }
+   ]
+  },
   "steps": {
    "type": "array",
    "minItems": 1,
@@ -205,6 +239,20 @@
        "Council adopts the budget"
       ]
      },
+     "short": {
+      "type": "string",
+      "description": "The step's label on the year strip: 6 words or fewer. Shown instead of `title` on the strip; the list below it keeps the full `title`. Falls back to `title` when absent. scripts/validate_config.py fails a longer one.",
+      "examples": [
+       "Council adopts the budget"
+      ]
+     },
+     "plain": {
+      "type": "string",
+      "description": "One plain line above the step's rules text: who does what by when, 15 words or fewer, the same day counts and dates as `body`, and nothing the cited rule does not say. The `body` stays as the legal layer, folded under it. Optional: a step without it shows its `body` open. scripts/validate_config.py fails a longer one.",
+      "examples": [
+       "By December 15, Council adopts the budget and all budget-related tax ordinances."
+      ]
+     },
      "who": {
       "type": "array",
       "minItems": 1,
@@ -242,29 +290,73 @@
      "date_source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "url"],
+      "required": [
+       "label",
+       "url"
+      ],
       "description": "Where the date of this step was posted (a legal notice, an agenda), for the Overview's \"Next:\" line. Without it the line links the step's `cite` section; with neither it carries no source link.",
       "properties": {
-       "label": {"type": "string", "description": "The link's words.", "examples": ["the notice"]},
-       "url": {"type": "string", "pattern": "^https://", "description": "The notice's address."}
+       "label": {
+        "type": "string",
+        "description": "The link's words.",
+        "examples": [
+         "the notice"
+        ]
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://",
+        "description": "The notice's address."
+       }
       }
      },
      "done": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["year", "text", "source"],
+      "required": [
+       "year",
+       "text",
+       "source"
+      ],
       "description": "The step has happened for one year's cycle: in that calendar year the step is tagged Done with this sentence and its source, and the Overview's \"Next:\" line skips it. Other years are not affected.",
       "properties": {
-       "year": {"type": "integer", "minimum": 1900, "maximum": 2100, "description": "The calendar year in which the step happened.", "examples": [2026]},
-       "text": {"type": "string", "description": "What happened, in one sentence.", "examples": ["City Council adopted the 2027 budget on December 8, 2026."]},
+       "year": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2100,
+        "description": "The calendar year in which the step happened.",
+        "examples": [
+         2026
+        ]
+       },
+       "text": {
+        "type": "string",
+        "description": "What happened, in one sentence.",
+        "examples": [
+         "City Council adopted the 2027 budget on December 8, 2026."
+        ]
+       },
        "source": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["label", "url"],
+        "required": [
+         "label",
+         "url"
+        ],
         "description": "Where it is posted.",
         "properties": {
-         "label": {"type": "string", "description": "The link's words.", "examples": ["the City's budget page"]},
-         "url": {"type": "string", "pattern": "^https://", "description": "Its address."}
+         "label": {
+          "type": "string",
+          "description": "The link's words.",
+          "examples": [
+           "the City's budget page"
+          ]
+         },
+         "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Its address."
+         }
         }
        }
       }

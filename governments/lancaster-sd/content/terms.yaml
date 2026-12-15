@@ -4,41 +4,42 @@
 # {{fund}}, {{open}} (a link to the fund's page), {{repository}} (the project's GitHub address, from site.yaml).
 
 balance: >-
-  The General Fund's balance carried from one June 30 to the next: what the district has set aside, less what it has
-  committed or owes. Because it belongs to the General Fund, it is paid for by taxes in the same way, and a balance
-  below zero is a deficit carried into the year. Each form estimates the balance at the start and at the end of its
-  school year. {{open}}
+  The General Fund's balance carried from one June 30 to the next. It is the money the district has set aside,
+  less what it has committed or owes. It belongs to the General Fund, which is paid for by taxes. A balance below zero is a
+  deficit, and the district carries it into the next year. Each form estimates the balance at the start and at
+  the end of its school year. {{open}}
 
 figures:
   - id: budget
     text: >-
-      The district's budget for the school year, from the General Fund budget form it files with the Pennsylvania
-      Department of Education (PDE-2028). Each form prints one year, July 1 to June 30, and the site shows the figure
-      that form reports. It is the district's plan for the year, not what it went on to spend.
+      The district's budget for the school year. It comes from the General Fund budget form the district files
+      with the Pennsylvania Department of Education (PDE-2028). Each form prints one year, July 1 to June 30.
+      The site shows the figure that form reports. It is the district's plan for the year, not what it went on
+      to spend.
   - id: income
     title: Income
     text: >-
-      Money coming in from outside the district: its local, state and federal revenue — taxes, state and federal
-      payments, tuition and interest. The form also lists, beside its revenues, **money the district borrows**
-      (extended-term financing and leases) and **money moved between its own funds**; the site leaves both out of
-      income; each kept-out line is listed, with the form's own explanation, in
+      Money coming in from outside the district: its local, state and federal revenue. That is taxes, state
+      and federal payments, tuition and interest. The form also lists **money the district borrows** beside its
+      revenues (extended-term financing and leases). It lists **money moved between its own funds** too. The
+      site leaves both out of income. Each kept-out line is listed with the form's own explanation. See
       <a href="{{repository}}/blob/main/governments/lancaster-sd/mapping/income_rules.csv" target="_blank" rel="noopener">the list of kept-out lines</a>.
   - id: calculated
     text: >-
-      This site's own sum of the figures it covers, shown where the district prints no total for exactly what you are
-      looking at (for example an income total that leaves out borrowing and transfers, or an area regrouped from the
-      form's functions). A total it does print is shown as printed, with a link to its page. Details are under
-      {{totals_link}} in About the data.
+      This site's own sum of the figures it covers. It is shown where the district prints no total for exactly
+      what you are looking at. One example is an income total that leaves out borrowing and transfers. Another
+      is an area regrouped from the form's functions. A total it does print is shown as printed, with a link to
+      its page. Details are under {{totals_link}} in About the data.
 
 # Words the pages use without explaining each time: their own panel, Other words, after the figure words (`term-<id>`).
 words:
   - id: mill
     title: Mill
     text: >-
-      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value, so a
+      How a property tax rate is stated. A rate of 1 mill is $1 of tax for every $1,000 of assessed value. So a
       property assessed at $100,000 pays $100 at 1 mill.
   - id: function
     title: Function
     text: >-
-      A kind of spending the state budget form lists by number, such as 1100 Regular Programs or 1200 Special Programs.
-      Each line item belongs to one function, and the site groups functions into areas.
+      A kind of spending the state budget form lists by number. Examples are 1100 Regular Programs or 1200
+      Special Programs. Each line item belongs to one function. The site groups functions into areas.
