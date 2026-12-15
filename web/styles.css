@@ -998,6 +998,7 @@ a.src { white-space: nowrap; }
 .about-page #about-title { display: none; }
 .about-page .about { margin-top: 0; border-top: 0; padding-top: 0; }
 .about-page #site-footer { margin-top: 0; }
+.about.corrections-page { margin-top: 0; }   /* the Corrections page reuses About's list type, without About's top gap */
 
 /* Phone outline under the page heading */
 .phone-toc { margin: -16px 0 28px; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); }

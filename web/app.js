@@ -364,6 +364,7 @@
     if (parts[0] === 'changes') r = { name: 'changes' };
     else if (parts[0] === 'about') r = { name: 'about' };
     else if (parts[0] === 'terms') r = { name: 'terms' };
+    else if (parts[0] === 'corrections') r = { name: 'corrections' }; // not in the header: About links to it
     else if (parts[0] === 'capital' && has('capital')) r = { name: 'capital' };
     else if (parts[0] === 'project' && parts[1] && !parts[2] && (GOV(ent)?.projects || []).some((p) => p.slug === parts[1])) r = { name: 'project', slug: parts[1] }; // a page per project in projects.json (manifest `projects`)
     else if (parts[0] === 'staff-roles' && GOV(ent)?.features?.roles) r = { name: 'staff-roles' }; // not in the header: the Overview's Staff section links to it
@@ -5514,6 +5515,7 @@
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };
     else if (route.name === 'terms') page = termsPage(q);
+    else if (route.name === 'corrections') page = correctionsPage();
     else if (route.name === 'calendar' || route.name === 'home-rule') page = calendarPage(route);
     else if (route.name === 'tax') page = taxPage();
     else if (route.name === 'capital') page = await capitalPage();
@@ -5536,7 +5538,7 @@
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
     // Mark where the reader is in the contents.
-    const here = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
+    const here = route.name === 'changes' ? 'changes' : route.name === 'about' || route.name === 'corrections' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
@@ -6067,6 +6069,22 @@
      "the city" / "the City's" for the City, "the County" / "the County's" for the County). */
   const selfWord = (k, cap) => { const w = V(k); return esc(cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); };
   const selfRef = (cap) => selfWord('self_reference', cap), selfPos = (cap) => selfWord('self_possessive', cap);
+  /* Corrections to the site itself (notes/site_corrections.csv -> manifest about.corrections, newest first): what was wrong,
+     then what it says now. About keeps one short section (the count, the newest date, a link); the list is the page at
+     /<route>/corrections. All words are content/about.yaml `text.corrections*`. */
+  const correctionRows = () => CFG.about?.corrections || [];
+  function correctionsSummary() {
+    const rows = correctionRows();
+    if (!rows.length) return AT('corrections_none');
+    const newest = rows.map((c) => c.date).sort().pop();
+    return AT(rows.length === 1 ? 'corrections_one' : 'corrections', [rows.length, esc(longDate(newest)), eh('corrections')]);
+  }
+  function correctionsPage() {
+    document.title = pageTitle(AT('corrections_title'));
+    const items = correctionRows().map((c) => `<li><strong>${esc(longDate(c.date))}${c.page ? `, ${esc(c.page)}` : ''}.</strong> ${esc(c.what_was_wrong)} <em>Now:</em> ${esc(c.what_changed)}</li>`).join('');
+    return { html: `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(AT('corrections_title'))}</h1></header>
+      <div class="about corrections-page">${AT('corrections_page', [items ? `<ul>${items}</ul>` : AT('corrections_empty'), eh('about')])}</div>` };
+  }
   /* The About page: one body for every government. The sections shown, and their order, are the government's own
      `layout` in content/about.yaml (manifest `about.layout`); each section's words are its `text`. A section's slot
      values come from the data, and a section whose data the government lacks renders as nothing. */
@@ -6099,9 +6117,6 @@
     const tidy = A ? cleanNote : scrubPages;
     const shownIssues = A ? D.known_issues.filter((i) => !noOriginal(i.note)) : D.known_issues, nOrig = D.known_issues.length - shownIssues.length;
     const issues = shownIssues.map((i) => `<li>${esc(nameOf[i.source_doc] || i.source_doc.replace(/\.pdf$/i, ''))}: ${esc(tidy(i.note))}</li>`).join('') + (nOrig ? `<li>${nOrig} further notes compare the audited report's own “original budget” column with the budget books. That column is not used on this site, so they are kept in the project <a href="${CFG.repository}">repository</a> and not listed here.</li>` : '');
-    // Corrections to the site itself (notes/site_corrections.csv, newest first): what was wrong, then what it says now.
-    const corrections = (CFG.about?.corrections || []).map((c) => `<li><strong>${esc(longDate(c.date))}${c.page ? `, ${esc(c.page)}` : ''}.</strong> ${esc(c.what_was_wrong)} <em>Now:</em> ${esc(c.what_changed)}</li>`).join('');
-    const correctionsHTML = corrections ? `<ul>${corrections}</ul>` : '<p>No corrections yet.</p>';
     // One level (County): the departments as printed, no letter beside them; the letter is an account-code prefix, not a heading.
     // A government whose departments carry no letter (the School District's areas) shows the plain name.
     const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
@@ -6144,7 +6159,7 @@
       totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
       income: () => AT('income', [ownFunds(), termHref('term-income'), resv]),
       known: () => AT('known', [selfPos(), shownIssues.length + (nOrig ? 1 : 0), issues || '<li>None recorded.</li>']),
-      corrections: () => AT('corrections', [correctionsHTML]),
+      corrections: () => correctionsSummary(),
       limits: () => AT('limits'),
       who: () => (CFG.contact_email ? AT('who', [esc(CFG.contact_email)]) : ''),
       data: () => AT('data', [CFG.data_path, P ? ', with the projections in its <code>projection</code> block' : '', yl(D.newest_year), CFG.repository]),
@@ -8164,7 +8179,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'corrections' ? 'corrections' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's

@@ -91,7 +91,7 @@ def government_pages(entry: dict) -> list[str]:
     # budget-calendar is an address for every government: the switch link on a calendar page points at another
     # government's calendar, and one without the feature draws its "no calendar yet" view (renderCalendar), so the
     # address must exist for that direct open to work.
-    pages = ["", "changes", "about", "terms", "tax", "budget-calendar"]
+    pages = ["", "changes", "about", "corrections", "terms", "tax", "budget-calendar"]   # corrections: the list moved off About; linked from About, never the header
     # The Home Rule page is a second page from the same calendar file (its `home_rule` block): only a government whose
     # file has one gets the address.
     if (entry.get("calendar") or {}).get("home_rule"):

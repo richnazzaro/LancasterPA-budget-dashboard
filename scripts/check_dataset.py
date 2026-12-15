@@ -1765,6 +1765,10 @@ def check_about(gov) -> int:
     rows = list(csv.DictReader(path.open(newline="", encoding="utf-8"))) if path.exists() else []
     if "corrections" in keys and not path.exists():
         fail("layout lists 'corrections' but notes/site_corrections.csv does not exist")
+    if "corrections" in keys:   # the Corrections page and the About summary read these; a missing one would blank the page
+        for k in ("corrections_title", "corrections_page", "corrections_empty", "corrections_one", "corrections_none"):
+            if k not in text:
+                fail(f"layout lists 'corrections' but about.yaml `text` has no {k!r}: the Corrections page would be left blank")
     for r in rows:
         try:
             if datetime.date.fromisoformat(r["date"]) > datetime.date.today():

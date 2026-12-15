@@ -36,8 +36,19 @@ text:
     <p>Income is money coming in: taxes, state and federal payments, tuition, interest and the like. The form also lists money the district <strong>borrows</strong> (extended-term financing and leases) beside its revenues. It lists money <strong>moved between its own funds</strong> too. The site leaves both out of income. So an income total is this site's own sum of the revenue lines, labelled calculated. It is not the form's printed total of revenues and other sources. Spending is shown as printed. The gap between income and spending is filled by those other financing lines. The site's pages say how much borrowed money and how much transfers make it up. <a href="{1}">More on what counts as income</a></p>
   corrections: |
     <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>This site lists its own mistakes that could have misled a reader, newest first. <a href="{2}">See the {0} corrections, newest {1}</a>.</p>
+  corrections_one: |
+    <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>This site lists its own mistakes that could have misled a reader. <a href="{2}">See the {0} correction, dated {1}</a>.</p>
+  corrections_none: |
+    <h2 class="about-h" id="about-corrections">Corrections to this site</h2>
+    <p>This site lists its own mistakes that could have misled a reader. None so far.</p>
+  corrections_title: Corrections to this site
+  corrections_empty: <p>No corrections yet.</p>
+  corrections_page: |
     <p>Mistakes in this site itself that could have misled a reader, newest first.</p>
     {0}
+    <p><a href="{1}?s=about-corrections">Back to About the data</a></p>
 
   data: |
     <h2 class="about-h">Get the data</h2>
@@ -45,7 +56,7 @@ text:
   who: |
     <h2 class="about-h" id="about-who">Who runs this site</h2>
     <p>This site is run by Rich Nazzaro, a Lancaster City resident, as an independent, unpaid project. It is not affiliated with or funded by the City of Lancaster, Lancaster County or the School District of Lancaster.</p>
-    <p>The figures are read by scripts from the governments' own published budget documents and checked against the totals those documents print. Every figure links to the page it comes from. Corrections go to <a href="mailto:{0}">{0}</a> and are listed on this page.</p>
+    <p>The figures are read by scripts from the governments' own published budget documents and checked against the totals those documents print. Every figure links to the page it comes from. Corrections go to <a href="mailto:{0}">{0}</a> and are listed on the Corrections page, linked from this one.</p>
 
   contact: |
     <h2 class="about-h">Contact</h2>
