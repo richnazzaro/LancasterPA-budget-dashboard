@@ -145,7 +145,7 @@ A restrained money palette: near-white paper, green-black ink, one green, one re
 - **Banknote Green** (#1d5a3a; dark theme #7fc99b): the selected figure, the headline total, selected bars and the selected state (current rail page, selected underline tab), primary buttons, links in running prose, the focus ring. Section labels, department names, crumbs and ledger links are ink, not green. Fill and text versions are the same value here (7.4:1 on paper).
 
 ### Secondary
-- **Ledger Red** (#a12626; dark #ef7b6f): shortfalls and negative numbers only, always paired with a minus sign or arrow (7.0:1).
+- **Ledger Red** (#a12626; dark #ef7b6f): a fall, a shortfall, and any negative number, always paired with a minus sign or a ▼ (7.0:1).
 
 ### Neutral
 - **Paper** (#fcfcfa; dark #101512): page ground and header.
@@ -157,7 +157,7 @@ A restrained money palette: near-white paper, green-black ink, one green, one re
 - **Category set**, for chart series, legends and the side pies (the category breakdown is a ruled table, not a pie): ink, sage (#6b7770), olive gold (#8a7a2c), stone (#938f80, 3.15:1 on paper; dark #b8b09a), steel (#5f7f8f), slate (#4d6b86), umber (#8a5a44), deep ink (#3b4a42). Ink and sage also mark Proposed (a hollow diamond) on trends; Revised is drawn in the selected green.
 
 ### Named Rules
-**The Money Colors Rule.** Green means the figure being read: the total, selected bars, the selected state. Red means a shortfall; gray means the thing compared against. Labels, names and crumbs are ink. Direction of change (more or less spending) is not good or bad, so up and down use ink with an arrow, never green or red.
+**The Money Colors Rule.** Green means the figure being read: the total, selected bars, the selected state. Red means a shortfall; gray means the thing compared against. Labels, names and crumbs are ink. A change is colored by its sign and by nothing else: a rise is green with a ▲ and a plus, a fall is ledger red with a ▼ and a minus, in every table and on every page, so the same direction never prints in two colors. The sign and the arrow carry the same message as the color, so the color is never the only mark.
 **The Contrast Rule.** Body text 4.5:1 and non-text (chart marks, focus ring, borders that identify a control, category colors) 3:1, in both themes; every pair in `:root` and its dark blocks is checked (2026-11-22: all pass; changed that day: dark border-strong #55645b to #6d7d73, light cat-stone #b8b09a to #938f80, dark select chevron drawn in Ink Muted).
 **The Never-Color-Alone Rule.** Every color distinction also carries a second cue: a sign, an arrow, line dash, hollow diamond versus solid dot marker, or bar thickness.
 **The Tokens-In-:root Rule.** All colors live in the `:root` blocks of styles.css (light, dark explicit, dark by device); charts read them from there.

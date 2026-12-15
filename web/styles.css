@@ -294,11 +294,13 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .table .sub { display: block; font-size: 13px; color: var(--muted); }
 .table .num .sub { white-space: normal; max-width: 36ch; margin-left: auto; } /* a note under an amount breaks at its own <br> and still wraps inside a cap, so it cannot squeeze the amount columns */
 .table .code { color: var(--muted); font-size: 13px; white-space: nowrap; }
-/* Changes: arrows and signs carry the direction; color stays neutral, since more or less spending is not good or bad by itself. */
-.up, .down { color: var(--fg); font-weight: 600; }
+/* Changes: green for a rise, ledger red for a fall, and the arrow and the sign say the same thing in words, so colour is
+   never the only mark. */
+.up { color: var(--sel-ink); font-weight: 600; }
+.down { color: var(--red); font-weight: 600; }
 .neg { color: var(--red); font-weight: 600; }
-.up::before { content: "\25B2\00A0"; content: "\25B2\00A0" / ""; font-size: .75em; color: var(--muted); }
-.down::before { content: "\25BC\00A0"; content: "\25BC\00A0" / ""; font-size: .75em; color: var(--muted); }
+.up::before { content: "\25B2\00A0"; content: "\25B2\00A0" / ""; font-size: .75em; }
+.down::before { content: "\25BC\00A0"; content: "\25BC\00A0" / ""; font-size: .75em; }
 .flat { color: var(--muted); }
 .table-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 16px; }
 .table-tools input { flex: 1 1 260px; height: 40px; background: var(--card); color: var(--fg); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 12px; font: 14px/20px var(--font); }
@@ -563,7 +565,8 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 /* ==========================================================================
    What changed (#/changes and the compact section on department pages).
    Uses only the theme tokens above, so light and dark both work. Bars are neutral (--cat-8): direction is
-   shown by side and arrow, since more or less spending is not good or bad by itself.
+   shown by side and arrow, since more or less spending is not good or bad by itself. The figures beside them
+   follow the Money Colors Rule and carry their sign in green or red.
    ========================================================================== */
 .wc-head { margin-bottom: 32px; }
 .wc-lede { margin: 0; font-size: 20px; line-height: 1.5; text-align: left; }
@@ -654,6 +657,8 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
   .wc-track { grid-area: t; height: 10px; }
   .wc-shifts { grid-template-columns: minmax(0, 1fr); }
   .wc-sm { display: block; font-size: 13px; color: var(--muted); }
+  .wc-sm.up { color: var(--sel-ink); }
+  .wc-sm.down { color: var(--red); }
   .header-actions { gap: 6px; }
   .header-actions .btn:not(.theme-toggle) { padding-left: 10px; padding-right: 10px; }
 }
@@ -978,7 +983,7 @@ a.src { white-space: nowrap; }
 /* The deck: what changed, set in ink under the title. The total below is evidence, not the headline. */
 .deck { margin: 0 0 18px; font-family: var(--serif); font-size: 26px; line-height: 32px; font-weight: 600; color: var(--fg); }
 .deck .up, .deck .down { font-weight: 700; }
-.deck .up::before, .deck .down::before { font-size: .55em; color: var(--fg); vertical-align: .25em; }
+.deck .up::before, .deck .down::before { font-size: .55em; vertical-align: .25em; }
 .deck .deck-link { font-family: var(--font); font-size: 16px; font-weight: 600; white-space: nowrap; }
 .big-total { font-size: 44px; line-height: 48px; margin: 0 0 14px; }
 .big-total .big-label { display: block; font-family: var(--font); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -1343,7 +1348,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-sum-total { border-top: 1px solid var(--fg); border-bottom: 3px double var(--fg); padding: 16px 0; }
 .tx-sum-total .tx-sum-name { font-family: var(--serif); font-size: 22px; font-weight: 700; }
 .tx-sum-total .tx-sum-chg { font-size: 34px; line-height: 40px; color: var(--sel-ink); }
-.tx-sum-total .tx-sum-chg .up, .tx-sum-total .tx-sum-chg .down { color: var(--sel-ink); }
+.tx-sum-total .tx-sum-chg .up { color: var(--sel-ink); }
 .tx-sum-who { font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--muted); }
 .tx-sum-note { margin: 12px 0 0; font-size: 14px; }
 
