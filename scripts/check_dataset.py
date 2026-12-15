@@ -1755,7 +1755,7 @@ def check_about(gov) -> int:
     layout = ab.get("layout") or {}
     keys = [k for col in layout.get("columns", []) for k in col] + list(layout.get("after", []))
     # Sections with no words of their own (a table the page builds) or with two wordings (one is shown).
-    wordless, either = {"balance_table"}, {"balance": ("balance", "balance_absent")}
+    wordless, either = set(), {"balance": ("balance", "balance_absent")}
     for k in keys:
         if k not in wordless and not any(w in text for w in either.get(k, (k,))):
             fail(f"layout lists {k!r} but about.yaml `text` has no {k!r}: the section would be left out of the page")

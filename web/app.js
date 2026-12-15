@@ -1523,7 +1523,8 @@
       <section class="panel" aria-labelledby="rd-t"><h2 class="total-label" id="rd-t">${yl(y)} ${b.proposed ? 'Proposed' : 'Budget'}: How the Balance Changes</h2>${detail}</section>
       <section class="panel" aria-labelledby="ra-t"><h2 class="total-label" id="ra-t">${yl(y)} Actual: Audited Balance</h2>${audited}</section>
       <section class="panel" aria-labelledby="ry-t"><h2 class="total-label" id="ry-t">Balance by Year</h2><div class="table-scroll"><table class="table tight">
-        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Budget: at the start</th><th scope="col" class="num">Budget: planned change <span class="calc-tag">calculated</span></th><th scope="col" class="num">Budget: remaining at year-end</th><th scope="col" class="num">Actual: audited at year-end</th></tr></thead><tbody>${yrRows}</tbody></table></div>${SENT('balance_forecast_note')}</section>`;
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Budget: at the start</th><th scope="col" class="num">Budget: planned change <span class="calc-tag">calculated</span></th><th scope="col" class="num">Budget: remaining at year-end</th><th scope="col" class="num">Actual: audited at year-end</th></tr></thead><tbody>${yrRows}</tbody></table></div>${SENT('balance_forecast_note')}</section>
+      ${GB && SENT('balance_all_funds_title') ? `<section class="panel" aria-labelledby="rg-t"><h2 class="total-label" id="rg-t">${esc(SENT('balance_all_funds_title'))}</h2>${gbTableHTML()}${SENT('balance_all_funds_note') ? `<p class="draw-note">${SENT('balance_all_funds_note')}</p>` : ''}</section>` : ''}`;
   }
   function drawCountyBalance() {
     const cv = $('res-chart');
@@ -2007,6 +2008,13 @@
   const noOriginal = (t) => /original/i.test(t);
   const gbHref = (r) => `${CFG.pdf_path}ACFR/${encodeURIComponent(r.doc)}#page=${r.p}`;
   const gbLink = (text, r) => `<a class="src" href="${gbHref(r)}" target="_blank" rel="noopener" title="View in the County's audited report" aria-label="${esc(text)}: open source page in the ${r.year} audited annual report">${text}</a>`;
+  /* The audited balances of every governmental fund (fund_balance_gaap.json), one column per year, each figure linked to
+     its page. Shown on the primary fund's balance page under Balance by Year. */
+  function gbTableHTML() {
+    if (!GB) return '';
+    const years = [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b), lines = [...new Set(GB.rows.map((r) => r.line))];
+    return `<div class="table-scroll"><table class="table ledger" aria-label="Fund balances of governmental funds at December 31"><thead><tr><th scope="col">At December 31</th>${years.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}</tr></thead><tbody>${lines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${years.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
 
   /* ---------- The audit report's own figures (budget.json `audited`) ----------
      The auditor's Budgetary Comparison Schedule prints the primary fund's spending by bureau and its income by source
@@ -6121,9 +6129,6 @@
     // A government whose departments carry no letter (the School District's areas) shows the plain name.
     const groups = (O.departments || []).map((g) => (O.flat || !g.letter ? esc(g.name) : `${esc(g.name)} (${g.letter})`)).join(', ');
     const fundList = (CFG.fund_names || []).filter(([k]) => D.funds.includes(k)).map(([k, v]) => `<li>${esc(v)}</li>`).join('');
-    const gbYears = GB ? [...new Set(GB.rows.map((r) => r.year))].sort((a, b) => a - b) : [];
-    const gbLines = GB ? [...new Set(GB.rows.map((r) => r.line))] : [];
-    const gbTable = GB ? `<div class="table-scroll"><table class="table ledger" aria-label="Audited fund balances at December 31"><thead><tr><th scope="col">At December 31</th>${gbYears.map((y) => `<th scope="col" class="num">${yl(y)}</th>`).join('')}</tr></thead><tbody>${gbLines.map((ln) => `<tr><th scope="row">${esc(ln)}</th>${gbYears.map((y) => { const r = GB.rows.find((x) => x.year === y && x.line === ln); return `<td class="num">${r ? gbLink(money(r.v), r) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const PR = D.context?.presentation;
     const merges = (CH?.account_changes || []).map((m) => `<li>${esc(m.from.join(' and '))} → ${esc(m.to)} ${esc(m.to_name)}: ${esc(m.evidence)}</li>`).join('');
     const part = {
@@ -6153,7 +6158,6 @@
       funds: () => AT('funds', [selfPos(true), selfPos(), fundList]),
       balance: () => (D.reserve ? AT('balance', [esc(D.reserve.name), primePos, esc(V('governing_body')), selfRef(), selfPos(), selfPos(true), resols, prime])
         : AT('balance_absent', [prime, selfPos(true), selfPos()])),
-      balance_table: () => gbTable,
       validation: () => AT('validation', [D.conflict_count]),
       merges: () => AT('merges', [selfRef(), merges || '<li>None recorded.</li>']),
       totals: () => AT('totals', [selfRef(), selfPos(), GAP_SIGN]),
