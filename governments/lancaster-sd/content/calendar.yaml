@@ -109,7 +109,7 @@ steps:
     section: 311(d)(1)
   title: The district publishes a preliminary budget, or promises to stay within the index
   short: "Draft budget or index promise"
-  plain: "Jan 28: the Board publishes a draft budget or promises to stay within the index."
+  plain: "Jan 28: Board publishes a first draft budget or promises to stay within the index."
   who:
   - School Board
   body: 'One hundred and ten days before the primary election the board must do one of two things [[311(c), 311(d)(1)]]. It makes its proposed preliminary budget available for public inspection. Or it adopts a resolution saying that it will not raise any tax rate for the coming school year by more than its index. A board that adopts the resolution does not prepare a preliminary budget. It also may not ask the state for an exception that year [[311(d)(3)]]. It reports the resolution and its proposed rates to the department within five days [[311(d)(2)]].'

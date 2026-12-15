@@ -41,7 +41,7 @@ text:                            # sentences that differ by kind (inline Markdow
   per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
   pension_title: Pensions (PSERS)   # the Overview's pension panel and its contents-rail entry (web/app.js pensionsHTML); <= 34 characters; a kind without it has no panel
   pension_note: "The District does not run its own pension plan. It pays into the Public School Employees' Retirement System (PSERS), the statewide teachers' plan. The District also carries its share of the plan's net pension liability: what the plan owes its members beyond what it holds. These figures come from the report's supplementary schedule. That is an extra table in the audit report that is not audited."
-  pension_basis_rsi: "From an extra table in the audit report, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)
+  pension_basis_rsi: "From an extra table (supplementary schedule) in the audit report, not audited"   # a row's label where the figure is from the report's required supplementary information (pensions.csv basis rsi)
   pension_basis_note: "From the notes to the audited statements"
   pension_chart_caption: "The District's share of the plan's net pension liability, at each date it was measured"
   pension_chart_label: "District's share of net pension liability"
@@ -64,7 +64,7 @@ text:                            # sentences that differ by kind (inline Markdow
   form_balance_stamp: Budget estimates of the balance   # generic default; the controls' stamp on the Fund Balance page (web/app.js balStamp)
   form_balance_hint: The {fund}'s balance as each year's {document} estimates it, at the start and at the end of that school year. Each year's form makes its own estimates; where two forms give a balance for the same date, both are shown side by side.   # generic default; the Fund Balance page's note; {fund} is the primary fund's name, {document} vocabulary.reserve_document
   form_revenues_line: Revenues and other financing sources   # generic default; the form's revenue line on the Fund Balance page
-  form_expenditures_line: Spending and other financing uses   # generic default; the form's expenditure line on the Fund Balance page
+  form_expenditures_line: Expenditures and other financing uses   # generic default; the form's expenditure line on the Fund Balance page
   form_earlier: The earlier form   # generic default; the column head for the earlier of two forms estimating one date
   form_later: The later form       # generic default; the column head for the later of two forms estimating one date
   form_surplus_label: Revenues minus spending   # generic default; written into budget.json reserve lines by scripts/build_school.py

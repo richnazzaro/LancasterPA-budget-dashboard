@@ -323,7 +323,7 @@ steps:
     section: 8.06(a)
   title: A revised budget, if any
   short: "Revised budget, if any"
-  plain: "Year after a municipal election: Mayor or Council may revise the budget by Feb 15."
+  plain: "After a municipal election, Mayor or Council may revise the budget, adopted by Feb 15."
   who:
   - Mayor
   - Council
@@ -423,7 +423,7 @@ sections:
               <div><dt>With a waiver, say</dt><dd>$33.0M</dd></div>
               <div><dt>Left out when next year's limit is worked out</dt><dd>$1.2M</dd></div>
             </dl>
-            <p class="cal-note">An illustration only; these are not the City's figures. The City's own budgets are tested below.</p>
+            <p class="cal-note">An illustration only; these are not the City's figures. The City's own budgets are tested above.</p>
             <h3 class="cal-h3">The charter's first two years</h3>
             <blockquote class="cal-quote"><p>“For two (2) years following the effective date of this Charter, the revenue limitations established under § 8.08 of this Charter shall be waived upon enactment of the annual budget ordinance as approved by a majority vote of Council.”</p><footer>{{cite:13.14}}</footer></blockquote>
             <p class="cal-note">The charter took effect on January 1, 2025 [[13.02]]. Section 13.14 does not name the budget years it covers. So this site does not say which they are.</p>
