@@ -74,6 +74,7 @@ from check_net_position import check_net_position
 from check_population import check_population
 from check_pensions import check_pensions
 import check_roles
+import check_meeting_refs
 import check_staff_counts
 from crosscheck_audit import LINE_SECTIONS, applies, codes_of, load_mapping
 
@@ -992,11 +993,343 @@ def check_spikes(budget: dict) -> int:
     return bad
 
 
-def check_change_notes(budget: dict) -> int:
+def checked_ref_ids(gov) -> set:
+    """The ref_ids of a government's meeting moments that carry a `checked` date (notes/meeting_refs.csv). A row with no
+    checked date is a draft, and nothing the site shows may rest on one: a `source_ref` in a hand file must name one of
+    these."""
+    return {r["ref_id"].strip() for r in check_meeting_refs.read(gov.notes / check_meeting_refs.REFS) if (r.get("checked") or "").strip()}
+
+
+def source_ref_problem(ref: str, checked: set, gov) -> str | None:
+    """Why a `source_ref` cannot stand, or None when it names a checked moment the site will render. It cannot stand when: the government's meeting_refs feature resolves off (scripts/build_meetings.py
+    writes no meetings.json, so the front end would show a reference with no source); the id is unknown; the row is a
+    draft; or the row is a resident's statement (a resident is cited only through the staff or official row of the same
+    meeting that `confirms` it, and that row is the citation)."""
+    import build_meetings
+    if not build_meetings.writes_file(gov):
+        return (f"source_ref {ref!r} cannot be cited: features.meeting_refs is off or mapping/meetings.csv is missing, "
+                f"so no meetings.json is written and the reference would show with no source")
+    rows = check_meeting_refs.read(gov.notes / check_meeting_refs.REFS)
+    known = {r["ref_id"].strip() for r in rows}
+    if ref not in known:
+        return f"source_ref {ref!r} is not a ref_id in notes/meeting_refs.csv"
+    if ref not in checked:
+        return f"source_ref {ref!r} is a draft (no checked date in notes/meeting_refs.csv): only a checked moment may be cited"
+    row = next(r for r in rows if r["ref_id"].strip() == ref)
+    if (row.get("speaker_kind") or "").strip() == "resident":
+        by = [r["ref_id"].strip() for r in rows if (r.get("confirms") or "").strip() == ref
+              and (r.get("speaker_kind") or "").strip() in check_meeting_refs.SPEAKERS_WHO_CONFIRM]
+        by.sort(key=lambda i: i not in checked)
+        return (f"source_ref {ref!r} is a resident's statement: cite the staff or official row that confirms it "
+                + (f"({by[0]!r}) instead" if by else "(none exists yet in notes/meeting_refs.csv; add one with `confirms` set to this id)"))
+    return None
+
+
+def json_diffs(got, want, path: str = "", out: list[str] | None = None) -> list[str]:
+    """Where a built file differs from the JSON its hand CSV implies, as `where: JSON x, CSV y` lines (at most 8)."""
+    out = [] if out is None else out
+    if len(out) >= 8:
+        return out
+    if isinstance(got, dict) and isinstance(want, dict):
+        for k in sorted(set(got) | set(want)):
+            json_diffs(got.get(k), want.get(k), f"{path}.{k}" if path else k, out)
+    elif isinstance(got, list) and isinstance(want, list):
+        if len(got) != len(want):
+            out.append(f"{path}: {len(got)} in the JSON, {len(want)} from the CSV")
+        else:
+            for i, (g, w) in enumerate(zip(got, want)):
+                json_diffs(g, w, f"{path}[{i}]", out)
+    elif got != want:
+        out.append(f"{path}: JSON {got!r}, CSV {want!r}")
+    return out
+
+
+def check_presented_projection(gov) -> int:
+    """The government's own presented forecast (scripts/build_presented_projection.py) against notes/presented_projection.csv.
+
+    The years run strictly increasing and consecutive (a forecast with a hole in it would draw a line across a year
+    the presentation never showed); every row's printed revenue minus its printed expenditures equals its printed net;
+    every row cites one moment, a `kind: shown` row of notes/meeting_refs.csv with a `checked` date (a forecast rests
+    on a slide, so an unchecked one — or a spoken statement, which is not a printed forecast — cannot carry it), and
+    the government's meeting_refs feature is on (scripts/build_meetings.py writes meetings.json, so the link renders);
+    and web/<data_path>/presented_projection.json holds exactly what the builder reads from the CSV. A government with
+    no notes/presented_projection.csv passes with nothing to check: the feature is optional, and a file left behind
+    for a government that dropped its CSV fails."""
+    import build_presented_projection as bpp
+    import govconfig as gc
+    path = gov.web_data / bpp.OUT
+    print("\nPresented forecast (notes/presented_projection.csv, web/<data_path>/presented_projection.json):")
+    rows = bpp.read(gov.notes / bpp.CSV)
+    if not rows:
+        if path.exists():
+            print(f"FAIL presented forecast: {gc.rel(path)} exists, but the government keeps no "
+                  f"{gc.rel(gov.notes / bpp.CSV)}")
+            return 1
+        print("ok   no presented forecast")
+        return 0
+    bad = 0
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL presented forecast: {msg}")
+
+    mode = (gov["features"] or {}).get(bpp.FEATURE) or "off"
+    if mode == "off":
+        if path.exists():
+            fail(f"{gc.rel(path)} exists, but features.{bpp.FEATURE} is off (the build writes no file)")
+        else:
+            print(f"ok   features.{bpp.FEATURE} is off: the {len(rows)} row(s) in {gc.rel(gov.notes / bpp.CSV)} are "
+                  f"not shown")
+        return bad
+
+    parsed = []
+    for i, r in enumerate(rows, start=2):
+        where = f"notes/{bpp.CSV} line {i}"
+        try:
+            parsed.append((where, int(r["year"]), int(r["revenue"]), int(r["expenditures"]), int(r["net"]),
+                           (r.get("source_ref") or "").strip()))
+        except (KeyError, ValueError):
+            fail(f"{where}: a figure is not a whole number ({r.get('year')!r}, {r.get('revenue')!r}, "
+                 f"{r.get('expenditures')!r}, {r.get('net')!r})")
+    if not parsed:
+        return bad
+
+    # The years: strictly increasing, consecutive, and one row each.
+    for i, (where, y, *_rest) in enumerate(parsed):
+        if i:
+            before = parsed[i - 1][1]
+            if y == before:
+                fail(f"{where}: {y} is listed twice")
+            elif y != before + 1:
+                fail(f"{where}: {y} does not follow {before}; the forecast's years run consecutively")
+    if len(parsed) > 1:
+        print(f"ok   years {parsed[0][1]}-{parsed[-1][1]}, {len(parsed)} in a row"
+              if all(b[1] == a[1] + 1 for a, b in zip(parsed, parsed[1:])) else
+              f"     years {', '.join(str(p[1]) for p in parsed)}")
+
+    # The arithmetic the presentation printed: revenue - expenditures = net.
+    for where, y, rev, exp, net, _ref in parsed:
+        ok = rev - exp == net
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {y}: revenue {rev:>14,} - expenditures {exp:>14,} = {rev - exp:>14,}, "
+              f"printed net {net:>14,}" + ("" if ok else f"  ({where})"))
+
+    # The moment: one, a checked slide, in a government whose meetings.json the build writes.
+    refs = {p[5] for p in parsed}
+    if len(refs) != 1:
+        fail(f"the rows cite {len(refs)} meeting moments ({', '.join(sorted(refs)) or 'none'}); one forecast was "
+             f"shown at one moment")
+    else:
+        ref = next(iter(refs))
+        why = source_ref_problem(ref, checked_ref_ids(gov), gov)
+        if why:
+            fail(why)
+        else:
+            row = next(r for r in check_meeting_refs.read(gov.notes / check_meeting_refs.REFS)
+                       if (r.get("ref_id") or "").strip() == ref)
+            if (row.get("kind") or "").strip() != "shown":
+                fail(f"source_ref {ref!r} is a {(row.get('kind') or 'no kind')!r} moment, but a presented forecast "
+                     f"was on screen: it must name a `kind: shown` row")
+            else:
+                print(f"ok   source_ref {ref}: a checked slide ({row.get('checked')})")
+
+    # The site's file: exactly what the builder reads from the CSV. (features.presented_projection is not off here: the
+    # block above returned for that.)
+    try:
+        want = bpp.build(gov)
+    except govconfig.ConfigError as e:   # a file the builder refuses (a year twice, two moments): say it, don't crash
+        fail(f"the builder cannot read the CSV: {e}")
+        want = None
+    if want is None:
+        return bad
+    if not path.exists():
+        fail(f"the build wrote no {gc.rel(path)} (run scripts/build_dataset.py, or "
+             f"scripts/build_presented_projection.py --gov)")
+    else:
+        diffs = json_diffs(json.loads(path.read_text(encoding="utf-8")), want)
+        for d in diffs:
+            fail(f"presented_projection.json differs from the CSV, {d}")
+        if not diffs:
+            print(f"ok   presented_projection.json: {len(want['years'])} years, every figure the CSV holds")
+    return bad
+
+
+def page_numbers(gov, doc: str, page: int) -> set[str]:
+    """The comma-formatted whole-dollar figures a page of a PDF prints (whitespace removed), so a check can see that a
+    printed total is the one the page shows."""
+    import pypdfium2 as pdfium
+    with pdfium.PdfDocument(str(gov.source_path(doc))) as pdf:
+        text = pdf[page - 1].get_textpage().get_text_range()
+    return set(re.findall(r"\d{1,3}(?:,\d{3})+", text))
+
+
+def check_bond_schedule(gov) -> int:
+    """The government's audited bond schedule (scripts/build_bond_schedule.py) against notes/bond_schedule.csv.
+
+    The periods run in ascending order — a single year, a band of years as `YYYY-YYYY`, then the report's own TOTAL
+    row last — and no period overlaps the one before it; every row's printed principal plus its printed interest
+    equals its printed total; the period rows add to the TOTAL row in all three columns, and the TOTAL row reads as
+    printed on the page the rows cite (its three figures appear there); the cited report is under the government's
+    sources/ and the cited page is one of its pages; and web/<data_path>/bond_schedule.json holds exactly what the
+    builder reads from the CSV. A government with no notes/bond_schedule.csv passes with nothing to check."""
+    import build_bond_schedule as bbs
+    import govconfig as gc
+    path = gov.web_data / bbs.OUT
+    print("\nBond schedule (notes/bond_schedule.csv, web/<data_path>/bond_schedule.json):")
+    rows = bbs.read(gov.notes / bbs.CSV)
+    if not rows:
+        if path.exists():
+            print(f"FAIL bond schedule: {gc.rel(path)} exists, but the government keeps no "
+                  f"{gc.rel(gov.notes / bbs.CSV)}")
+            return 1
+        print("ok   no bond schedule")
+        return 0
+    bad = 0
+
+    def fail(msg):
+        nonlocal bad
+        bad += 1
+        print(f"FAIL bond schedule: {msg}")
+
+    mode = (gov["features"] or {}).get(bbs.FEATURE) or "off"
+    if mode == "off":
+        if path.exists():
+            fail(f"{gc.rel(path)} exists, but features.{bbs.FEATURE} is off (the build writes no file)")
+        else:
+            print(f"ok   features.{bbs.FEATURE} is off: the {len(rows)} row(s) in {gc.rel(gov.notes / bbs.CSV)} are "
+                  f"not shown")
+        return bad
+
+    periods, total, docs, pages = [], None, set(), set()
+    sinking_total = None
+    for i, r in enumerate(rows, start=2):
+        where = f"notes/{bbs.CSV} line {i}"
+        doc, page = (r.get("source_doc") or "").strip(), (r.get("source_page") or "").strip()
+        docs.add(doc)
+        pages.add(page)
+        try:
+            figures = {c: int(r[c]) for c in bbs.COLUMNS}
+        except (KeyError, ValueError):
+            fail(f"{where}: a figure is not a whole number ({r.get('principal')!r}, {r.get('interest')!r}, "
+                 f"{r.get('total')!r})")
+            continue
+        period = (r.get("period") or "").strip()
+        if period == bbs.TOTAL:
+            if total is not None:
+                fail(f"{where}: a second TOTAL row (the report prints one)")
+            total = figures
+            sink = (r.get("sinking") or "").strip()
+            if sink:
+                try:
+                    sinking_total = int(sink)
+                except ValueError:
+                    fail(f"{where}: sinking {sink!r} is not a whole number")
+            continue
+        if (r.get("sinking") or "").strip():
+            fail(f"{where}: {period} carries a sinking-fund deposit; the report prints it once, under the TOTAL row")
+        if total is not None:
+            fail(f"{where}: {period} follows the TOTAL row; the TOTAL row is the last row")
+        match = re.fullmatch(r"(\d{4})(?:-(\d{4}))?", period)
+        if not match:
+            fail(f"{where}: period {period!r} is not a year, a band of years (YYYY-YYYY) or TOTAL")
+            continue
+        first, last = int(match.group(1)), int(match.group(2) or match.group(1))
+        if last < first:
+            fail(f"{where}: period {period!r} ends ({last}) before it starts ({first})")
+        periods.append((where, period, first, last, figures))
+        ok = figures["principal"] + figures["interest"] == figures["total"]
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {period:>10s}: principal {figures['principal']:>14,} + interest "
+              f"{figures['interest']:>14,} = {figures['principal'] + figures['interest']:>14,}, printed total "
+              f"{figures['total']:>14,}")
+
+    # Ascending, and no period runs into the one before it.
+    for i in range(1, len(periods)):
+        where, period, first, _last, _f = periods[i]
+        _w, before, _bf, blast, _bfig = periods[i - 1]
+        if first <= blast:
+            fail(f"{where}: {period} starts at {first}, but {before} runs through {blast} (the periods ascend without "
+                 f"overlapping)")
+
+    if total is None:
+        fail(f"notes/{bbs.CSV}: no TOTAL row (the report's own total is carried in `total`)")
+    else:
+        ok = total["principal"] + total["interest"] == total["total"]
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {'TOTAL':>10s}: principal {total['principal']:>14,} + interest "
+              f"{total['interest']:>14,} = {total['principal'] + total['interest']:>14,}, printed total "
+              f"{total['total']:>14,}")
+    if total is not None and periods:
+        for c in bbs.COLUMNS:
+            got = sum(p[4][c] for p in periods)
+            ok = got == total[c]
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {len(periods)} periods add to {got:>14,} {c}, printed TOTAL "
+                  f"{total[c]:>14,}")
+    if sinking_total is not None:
+        # The deposit into sinking funds the report prints under its TOTAL line: a separate figure, held to repay
+        # bonds, never added to the principal or the interest above.
+        print(f"ok   {'SINKING':>10s}: deposits into sinking funds {sinking_total:>14,} (not part of the debt service "
+              f"above)")
+
+    # The report and its page, and the TOTAL row as the page prints it.
+    if len(docs) != 1 or not next(iter(docs), ""):
+        fail(f"the rows cite {len(docs)} documents ({', '.join(sorted(docs)) or 'none'}); one report prints the "
+             f"schedule")
+    if len(pages) != 1 or not next(iter(pages), "").isdigit():
+        fail(f"the rows cite {len(pages)} pages ({', '.join(sorted(pages)) or 'none'}); the schedule prints on "
+             f"one page")
+    if len(docs) == 1 and len(pages) == 1 and next(iter(pages), "").isdigit():
+        doc, page = next(iter(docs)), int(next(iter(pages)))
+        n = check_meeting_refs.page_count(gov, doc)
+        if n is None:
+            fail(f"{doc} is not under {gc.rel(gov.sources)}")
+        elif not 1 <= page <= n:
+            fail(f"page {page} is not a page of {doc} ({n} pages)")
+        elif total is not None:
+            printed = page_numbers(gov, doc, page)
+            missing = [f"${total[c]:,}" for c in bbs.COLUMNS if f"{total[c]:,}" not in printed]
+            ok = not missing
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {doc} p.{page}: the TOTAL row prints there"
+                  + ("" if ok else f" — not found: {', '.join(missing)}"))
+            if sinking_total is not None:
+                ok = f"{sinking_total:,}" in printed
+                bad += not ok
+                print(f"{'ok  ' if ok else 'FAIL'} {doc} p.{page}: the sinking-fund line prints there"
+                      + ("" if ok else f" — not found: ${sinking_total:,}"))
+
+    # The site's file: exactly what the builder reads from the CSV. (features.bond_schedule is not off here: the block
+    # above returned for that.)
+    try:
+        want = bbs.build(gov)
+    except Exception as e:      # a file the builder refuses (two TOTAL rows, two documents): say it, don't crash
+        fail(f"the builder cannot read the CSV: {e}")
+        want = None
+    if want is None:
+        return bad
+    if not path.exists():
+        fail(f"the build wrote no {gc.rel(path)} (run scripts/build_dataset.py, or "
+             f"scripts/build_bond_schedule.py --gov)")
+    else:
+        diffs = json_diffs(json.loads(path.read_text(encoding="utf-8")), want)
+        for d in diffs:
+            fail(f"bond_schedule.json differs from the CSV, {d}")
+        if not diffs:
+            print(f"ok   bond_schedule.json: {len(want['years'])} periods and the TOTAL row, every figure the CSV "
+                  f"holds")
+    return bad
+
+
+def check_change_notes(budget: dict, gov=None) -> int:
     """Hand-kept notes about one pair of figures (budget.json `change_notes`, notes/change_notes.csv): each note's
     pair of years and figures exists in `series` (a blank figure means any figure for that year), its placement's
     target resolves (a department slug, a department/bureau slug, or a fund name, and none for home/changes/tax),
-    and its source, where it has one, is a document in `docs` with a page from 1."""
+    and its source, where it has one, is a document in `docs` with a page from 1. A note's `source_ref` (`ref` in the
+    JSON) names a checked meeting moment of the same government: an unknown id or a draft fails."""
+    gov = gov or GOV
+    checked = checked_ref_ids(gov) if gov is not None else set()
     notes = budget.get("change_notes", [])
     series, funds, docs = budget["series"], budget["funds"], budget["docs"]
     dept_slugs = [d["slug"] for d in budget["org"]["departments"]]
@@ -1045,8 +1378,14 @@ def check_change_notes(budget: dict) -> int:
         if "d" in n or "p" in n:
             if not (0 <= n.get("d", -1) < len(docs)) or n.get("p", 0) < 1:
                 fail(f"{where}: source page {n.get('d')}/{n.get('p')} is outside docs")
+        if n.get("ref"):
+            if gov is None:
+                fail(f"{where}: source_ref {n['ref']!r} cannot be checked (no government)")
+            elif (why := source_ref_problem(n["ref"], checked, gov)):
+                fail(f"{where}: {why}")
     parts = [f"{counts[p]} {p}" for p in ("home", "changes", "tax", "department", "bureau", "fund") if counts[p]]
-    print(f"{len(notes)} change notes" + (": " + ", ".join(parts) if parts else ""))
+    cited = sum(1 for n in notes if n.get("ref"))
+    print(f"{len(notes)} change notes" + (": " + ", ".join(parts) if parts else "") + (f"; {cited} cite a meeting moment" if cited else ""))
     return bad
 
 
@@ -1447,19 +1786,28 @@ def check_projects(gov) -> int:
             fail(f"{where}: page {p} of document {d} ({docs[d]['path'] if 0 <= d < len(docs) else '?'}) does not exist")
     # Every CSV row: a document under sources/ with the page in range, or a source address.
     csvs = {name: build_projects.rows(gov, name) for name in build_projects.CSV_FILES}
+    checked = checked_ref_ids(gov)
     for name, rs in csvs.items():
         for i, r in enumerate(rs, start=2):
             doc = r.get("source_doc", "")
+            ref = (r.get("source_ref") or "").strip() if name == "project_milestones" else ""
+            if ref and (why := source_ref_problem(ref, checked, gov)):
+                fail(f"mapping/{name}.csv line {i}: {why}")
             if not doc:
-                if not r.get("source_url"):
-                    fail(f"mapping/{name}.csv line {i}: no source_doc and no source_url")
+                if name == "project_milestones" and not ref:
+                    # origin/main required source_doc + source_page on every milestone; a source_ref is the one new way out
+                    fail(f"mapping/{name}.csv line {i}: no source_doc and page, and no source_ref (a milestone needs a document page or a cited moment)")
+                elif not r.get("source_url") and not ref:
+                    fail(f"mapping/{name}.csv line {i}: no source_doc, no source_url and no source_ref")
+                elif ref and not r.get("source_url") and (r.get("vote") or r.get("kind") != "presentation"):
+                    fail(f"mapping/{name}.csv line {i}: a row whose only source is a meeting moment must be a presentation with no vote (a vote comes only from the minutes)")
                 continue
             rel_path = build_projects.doc_path(gov, doc)
             n = count(rel_path)
             if n is None:
                 fail(f"mapping/{name}.csv line {i}: {doc} is not under {gc.rel(gov.sources)}")
-            elif not 1 <= int(r["source_page"]) <= n:
-                fail(f"mapping/{name}.csv line {i}: page {r['source_page']} is past the last page of {doc} ({n})")
+            elif not r.get("source_page") or not 1 <= int(r["source_page"]) <= n:
+                fail(f"mapping/{name}.csv line {i}: page {r.get('source_page') or '(none)'} is past the last page of {doc} ({n})")
 
     # Row counts: the JSON lists every CSV row once.
     for key, name in (("estimates", "project_estimates"), ("milestones", "project_milestones"),
@@ -1792,7 +2140,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV)
+        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV) + check_meeting_refs.check(GOV) + check_presented_projection(GOV) + check_bond_schedule(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -1866,6 +2214,9 @@ def check_one(gov, data: Path | None = None) -> int:
 
     failures += check_capital(GOV)
     failures += check_projects(GOV)
+    failures += check_meeting_refs.check(GOV)
+    failures += check_presented_projection(GOV)
+    failures += check_bond_schedule(GOV)
     failures += check_debt(GOV)
     failures += check_about(GOV)
     failures += check_printed(budget)
@@ -1877,7 +2228,7 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_changes(budget)
     failures += check_summaries(budget)
     failures += check_spikes(budget)
-    failures += check_change_notes(budget)
+    failures += check_change_notes(budget, gov=GOV)
     failures += check_projection(budget)
     failures += check_audited(budget)
     failures += check_audited_debt(budget, budget["docs"])

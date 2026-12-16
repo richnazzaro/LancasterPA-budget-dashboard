@@ -136,6 +136,15 @@
         "2027-Budget-Reports-General-Fund.pdf#page=2"
       ]
     },
+    "source_ref": {
+      "type": "string",
+      "x-type": "id",
+      "description": "A cited moment in a meeting video that says it: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The note's own text stays the site's sentence; the moment adds a link to the video at that second, beside the page link. A note may carry both `source` and `source_ref`. Blank means no moment.",
+      "pattern": "^$|^[a-z0-9]+(-[a-z0-9]+)*$",
+      "examples": [
+        "city-2026-11-17-re-tax-projection"
+      ]
+    },
     "change_pct": {
       "type": "string",
       "x-type": "number",

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/meetings.schema.json",
+  "title": "meetings.csv",
+  "description": "The government's public meetings that the site cites, one row per meeting. Hand-kept. One meeting is one row even when it is published under two names (a City \"Budget Hearing — Part 1\" video and its \"City Council Committee Meeting — Budget Meeting\" minutes) or as several videos (mapping/meeting_videos.csv lists them).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meeting_id",
+    "date",
+    "board",
+    "title"
+  ],
+  "properties": {
+    "meeting_id": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The meeting's id: its date, then its board, then an optional suffix when one board meets twice in a day. scripts/check_meeting_refs.py fails an id that does not start with <date>-<board>.",
+      "examples": [
+        "2026-10-20-city-council-committee"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "date": {
+      "type": "string",
+      "x-type": "date",
+      "description": "The date the meeting was held, YYYY-MM-DD (from the agenda or minutes, never a video's upload date, which can be weeks earlier).",
+      "examples": [
+        "2026-10-20"
+      ],
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "board": {
+      "type": "string",
+      "x-type": "code",
+      "description": "The board's slug, from one vocabulary for the whole government (the slug the minutes use).",
+      "examples": [
+        "city-council-committee"
+      ],
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The meeting's name as the government publishes it on the minutes or the agenda.",
+      "examples": [
+        "City Council Committee Meeting — Budget Meeting"
+      ],
+      "minLength": 1
+    },
+    "minutes_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The minutes PDF when the repository keeps a copy, as a path inside the government's sources/ folder.",
+      "examples": [
+        "Projects/Work-Session-Minutes-2026-06-23.pdf"
+      ],
+      "pattern": "^$|^[^/].*\\.pdf$"
+    },
+    "minutes_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The first page of the minutes in minutes_doc; needed when minutes_doc is set.",
+      "examples": [
+        "1"
+      ],
+      "pattern": "^$|^[1-9]\\d*$"
+    },
+    "minutes_url": {
+      "type": "string",
+      "x-type": "PDF link",
+      "description": "The address where the government publishes the minutes. Empty when none are published yet.",
+      "examples": [
+        "https://ecode360.com/LA1674/document/753306282.pdf"
+      ],
+      "pattern": "^$|^https?://\\S+$"
+    },
+    "agenda_url": {
+      "type": "string",
+      "x-type": "PDF link",
+      "description": "The address of the meeting's agenda, when published.",
+      "examples": [
+        "https://co.lancaster.pa.us/AgendaCenter"
+      ],
+      "pattern": "^$|^https?://\\S+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "minutes_doc"
+        ],
+        "properties": {
+          "minutes_doc": {
+            "minLength": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "minutes_page": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

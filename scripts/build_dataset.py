@@ -74,8 +74,11 @@ from build_net_position import build_fund_net_position
 from build_population import build_population
 from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
+import build_bond_schedule
 import build_capital
 import build_debt
+import build_meetings
+import build_presented_projection
 import build_projections
 import build_projects
 import build_roles
@@ -832,6 +835,13 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
         # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel. A government
         # with no mapping/debt_schedule.csv writes nothing here.
         build_debt.write(gov, out)
+        # The meetings and the moments the site cites in their videos (scripts/build_meetings.py): its own file,
+        # read only by the source links. A government with no mapping/meetings.csv writes nothing here.
+        build_meetings.write(gov, out)
+        # The government's own presented forecast and its audited bond schedule (scripts/build_presented_projection.py,
+        # scripts/build_bond_schedule.py): their own files, each shown only where the build wrote one.
+        build_presented_projection.write(gov, out)
+        build_bond_schedule.write(gov, out)
         write_projection(gov, out)
         return
     processed = processed or gov.processed
@@ -842,6 +852,13 @@ def build_one(gov, processed: Path | None = None, out: Path | None = None) -> No
     build_projects.write(gov, out)
     # The debt schedule (scripts/build_debt.py): its own file, read only by the Overview's debt panel.
     build_debt.write(gov, out)
+    # The meetings and the moments the site cites in their videos (scripts/build_meetings.py): its own file, read
+    # only by the source links. A government with no mapping/meetings.csv writes nothing here.
+    build_meetings.write(gov, out)
+    # The government's own presented forecast and its audited bond schedule (scripts/build_presented_projection.py,
+    # scripts/build_bond_schedule.py): their own files, each shown only where the build wrote one.
+    build_presented_projection.write(gov, out)
+    build_bond_schedule.write(gov, out)
     write_projection(gov, out)
     import tax_rates  # the tax estimate page's rates (every government's mapping/tax_rates.csv)
     tax_rates.write(out / "tax_rates.json")

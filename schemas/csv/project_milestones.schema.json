@@ -78,8 +78,7 @@
       "examples": [
         "Projects/County-Debt-Schedule-2026.pdf"
       ],
-      "minLength": 1,
-      "pattern": "^[^/].*\\.pdf$"
+      "pattern": "^$|^[^/].*\\.pdf$"
     },
     "source_page": {
       "type": "string",
@@ -88,17 +87,52 @@
       "examples": [
         "1"
       ],
-      "minLength": 1,
-      "pattern": "^[1-9]\\d*$"
+      "pattern": "^$|^[1-9]\\d*$"
     },
     "source_url": {
       "type": "string",
       "x-type": "PDF link",
-      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one.",
+      "description": "The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy. Never the only source: a row needs a source_doc and page, or a source_ref.",
       "examples": [
         "https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-3635"
       ],
       "pattern": "^$|^https?://\\S+$"
+    },
+    "source_ref": {
+      "type": "string",
+      "x-type": "id",
+      "description": "A cited moment in a meeting video that shows the row: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The decisions panel links it beside the page link. A row with a source_ref and no source_doc or source_url is a presentation with no vote: a vote and a decision come only from the minutes or the budget record. Blank means no moment.",
+      "pattern": "^$|^[a-z0-9]+(-[a-z0-9]+)*$",
+      "examples": [
+        "county-2026-12-02-work-session-prison-design"
+      ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "description": "Every row has a source: a document and its page, or a cited moment in a meeting video (source_url alone is not a source; it sits beside one). A row with neither fails.",
+      "anyOf": [
+        {"required": ["source_doc", "source_page"], "properties": {"source_doc": {"minLength": 1}, "source_page": {"minLength": 1}}},
+        {"required": ["source_ref"], "properties": {"source_ref": {"minLength": 1}}}
+      ]
+    },
+    {
+      "description": "A document and its page go together.",
+      "if": {"required": ["source_doc"], "properties": {"source_doc": {"minLength": 1}}},
+      "then": {"required": ["source_page"], "properties": {"source_page": {"minLength": 1}}}
+    },
+    {
+      "description": "A page without its document is a half-filled row.",
+      "if": {"required": ["source_page"], "properties": {"source_page": {"minLength": 1}}},
+      "then": {"required": ["source_doc"], "properties": {"source_doc": {"minLength": 1}}}
+    },
+    {
+      "description": "A video is not a record of a vote: a row whose only source is a cited moment is a presentation with no vote.",
+      "if": {
+        "properties": {"source_doc": {"maxLength": 0}, "source_url": {"maxLength": 0}, "source_ref": {"minLength": 1}},
+        "required": ["source_ref"]
+      },
+      "then": {"properties": {"kind": {"const": "presentation"}, "vote": {"maxLength": 0}}}
+    }
+  ]
 }

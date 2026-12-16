@@ -366,6 +366,16 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 /* Source links: the amount is the link; quiet until hovered or focused. */
 a.src { color: inherit; text-decoration: none; border-bottom: 1px dotted transparent; }
 a.src:hover, a.src:focus-visible { border-bottom-color: currentColor; }
+/* A link to a moment in a meeting video: the source-link style plus a small play mark after the text. The mark is generated
+   content (hidden from screen readers; the link's aria-label says what it opens), takes the text colour, and is a shape,
+   never colour alone. The time lives in the tooltip. */
+a.src-video::after { content: "\25B6\FE0E"; content: "\25B6\FE0E" / ""; display: inline-block; margin-left: .35em; font-size: .7em; line-height: 1; vertical-align: .08em; text-decoration: none; }
+.mt-statement { overflow-wrap: anywhere; }
+.mt-statement a.src { white-space: normal; }
+/* The screen still of a slide shown at a meeting, under its sentence: a hairline-framed image the width of the column,
+   never wider (no sideways scroll at 375px), opening the moment it was shown. No box, no shadow, no colour of its own. */
+.mt-slide { margin: 16px 0 0; }
+.mt-slide img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 2px; }
 
 .notice { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--fg); border-radius: 2px; color: var(--muted); font-size: 14px; line-height: 20px; text-align: left; }
 details.values { margin-top: 12px; }
@@ -376,6 +386,9 @@ details.values summary:hover { color: var(--fg); }
 .trend-legend { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-end; font-size: 13px; color: var(--fg); }
 .trend-revision { margin: 0 0 8px; text-align: right; font-size: 14px; line-height: 20px; color: var(--muted); }
 .trend-legend li { display: inline-flex; align-items: center; gap: 8px; }
+/* Totals by Year draws two lines, the money out and the money in: one legend row per series, its name first. */
+.trend-legend .lg-series { font-weight: 600; }
+.trend-legend + .trend-legend { margin-top: -2px; }
 .trend-legend .ln { width: 24px; height: 0; border-top: 2px solid var(--sel); display: inline-block; }
 .trend-legend .ln.dashed { border-top-style: dashed; }
 .trend-legend .ln.pjn-dash { border-top-color: var(--muted); } /* Budget Projection: the model's years are dashed */
@@ -523,6 +536,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
   .table { font-size: 13px; line-height: 18px; }
   .table.tight { font-size: 13px; }
   .table .sub, .table .code { font-size: 13px; }
+  .table td a.src-video { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; border-bottom: 0; }
   .table td.num a.src { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; border-bottom: 0; }
   .table td.num { padding-top: 0; padding-bottom: 0; vertical-align: middle; }
   .table td.num .chg-sm { display: block; font-size: 13px; line-height: 18px; margin-top: -8px; padding-bottom: 8px; }
@@ -814,7 +828,7 @@ a.src { white-space: nowrap; }
   /* Amount links in prose and cards: an invisible 44px hit area around the text, nothing visible changes. */
   a.src { position: relative; }
   .table td.num a.src { position: static; }
-  a.src:not(.table td.num a.src)::after { content: ""; position: absolute; inset: -12px -6px; }
+  a.src:not(.src-video):not(.table td.num a.src)::after, a.src-video::before { content: ""; position: absolute; inset: -12px -6px; }   /* a video link keeps its ▶ in ::after, so its hit area is ::before */
 }
 
 /* ---------------------------------------------------------------------------------------------------------
@@ -1857,6 +1871,15 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .debt-sched td:nth-child(3) { white-space: nowrap; }
 .debt-sched th.num, .debt-sched td.num { white-space: nowrap; }
 .debt-sched tr.sched-all th, .debt-sched tr.sched-all td { font-weight: 600; border-top: 2px solid var(--fg); }
+/* The Overview bond schedule (app.js bondScheduleHTML): one bar per printed period over the table that splits each
+   period into principal and interest, ending on the audit's own Total line. On a phone the four columns narrow to fit
+   the screen (the period head wraps), so the Total column stays in view without a sideways scroll. */
+.bond-fig { margin: 0 0 20px; }
+.bond-sched tfoot th, .bond-sched tfoot td { font-weight: 700; border-top: 2px solid var(--fg); }
+@media (max-width: 639px) {
+  .bond-sched th, .bond-sched td { padding-left: 8px; padding-right: 8px; }
+  .bond-sched thead th:first-child { white-space: normal; }
+}
 .debt-sched-years th, .debt-sched-years td { padding-left: 8px; padding-right: 8px; }
 .debt-sched-years thead th { vertical-align: bottom; }
 @media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }

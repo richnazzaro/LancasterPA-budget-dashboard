@@ -127,6 +127,14 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "roles": (data / "roles.json").exists(),
         # Staff counts are their own file (scripts/build_staff_counts.py): the section shows where the build wrote one.
         "staff_counts": (data / "staff_counts.json").exists(),
+        # The meetings and cited moments are their own file (scripts/build_meetings.py): every source link that points
+        # into a recording reads it, and with no file each stays plain text.
+        "meeting_refs": (data / "meetings.json").exists(),
+        # The government's own forecast as presented at a meeting (scripts/build_presented_projection.py): the
+        # Overview's panel shows it where the build wrote one, beside this site's model and never mixed with it.
+        "presented_projection": (data / "presented_projection.json").exists(),
+        # Its audited bond schedule (scripts/build_bond_schedule.py): the Overview's debt panel shows it where written.
+        "bond_schedule": (data / "bond_schedule.json").exists(),
         # The What changed page either offers every pair of figures the site has (more than one comparison in the
         # changes data) or only the pairs the government's data holds.
         "changes_any_pair": len(changes.get("comparisons") or {}) > 1,

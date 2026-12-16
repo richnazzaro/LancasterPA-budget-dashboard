@@ -4,6 +4,8 @@
 # against the PDF.
 # Schema: schemas/book.schema.json. The PDF is in sources/.
 source_doc: ACFR-2025.pdf
+dated: "Letter of Transmittal dated March 17, 2026"
+dated_on: "2026-03-17"
 layout_family: audited_report
 status: reviewed
 title: School District of Lancaster, Annual Comprehensive Financial Report for the year ended June 30, 2025

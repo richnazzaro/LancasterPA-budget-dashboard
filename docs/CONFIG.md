@@ -24,6 +24,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [assessed_values.csv](#assessed_valuescsv)
   - [audit_lines.csv](#audit_linescsv)
   - [audited_debt.csv](#audited_debtcsv)
+  - [bond_schedule.csv](#bond_schedulecsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
@@ -42,6 +43,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [inflation_forecast.csv](#inflation_forecastcsv)
   - [known_issues.csv](#known_issuescsv)
   - [line_notes.csv](#line_notescsv)
+  - [meeting_refs.csv](#meeting_refscsv)
+  - [meeting_videos.csv](#meeting_videoscsv)
+  - [meetings.csv](#meetingscsv)
   - [ocr_corrections.csv](#ocr_correctionscsv)
   - [org_descriptions.csv](#org_descriptionscsv)
   - [org_structure_2027.csv](#org_structure_2027csv)
@@ -52,6 +56,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pensions.csv](#pensionscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [population.csv](#populationcsv)
+  - [presented_projection.csv](#presented_projectioncsv)
   - [project_budget_lines.csv](#project_budget_linescsv)
   - [project_estimates.csv](#project_estimatescsv)
   - [project_milestones.csv](#project_milestonescsv)
@@ -202,6 +207,9 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.debt_schedule` | one of: `auto`, `on`, `off` | no | The government's own bond-and-note schedule (mapping/debt_schedule.csv) inside the Overview's debt panel: every series, its principal outstanding and its payments by year, each figure opening the schedule's page. auto = shown when the build wrote debt.json. Not the audited statements' balances, and never added to them. | `auto` |
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
+| `features.meeting_refs` | one of: `auto`, `on`, `off` | no | The source links that point into the meeting recordings: each cited moment opens the video at the minute it was said or shown (mapping/meetings.csv, mapping/meeting_videos.csv, notes/meeting_refs.csv; scripts/build_meetings.py). auto = shown when the government's build wrote meetings.json. A moment comes from a person who played the recording, names a speaker by title and never replaces a printed figure; with no file every source reference stays plain text. | `auto` |
+| `features.presented_projection` | one of: `auto`, `on`, `off` | no | The government's own multi-year forecast as it presented it at a public meeting (notes/presented_projection.csv; scripts/build_presented_projection.py): the revenue, expenditure and net totals it printed for each year. It extends the government's Totals by Year the way a printed projections book does (dotted line, hollow points, a Projection row per year), and each figure links the meeting moment it was presented at. auto = shown when the build wrote presented_projection.json. These are the government's figures, never this site's model, and nothing in the file enters projection.json or any budget year. | `auto` |
+| `features.bond_schedule` | one of: `auto`, `on`, `off` | no | The government's bond schedule as its audited report prints it (notes/bond_schedule.csv; scripts/build_bond_schedule.py): principal, interest and total debt service per year or band of years, then the report's printed total, every figure opening the page that prints it. auto = shown when the build wrote bond_schedule.json. It is the debt the audit reports still owed at its balance-sheet date: not mapping/debt_schedule.csv's bond-by-bond detail, and never added to the audited statements' balances. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -329,6 +337,7 @@ Schema: `schemas/book.schema.json`. Edited by: the reviewer of each new PDF (dra
 | `downloaded` | text | no | The date the copy was downloaded (YYYY-MM-DD). | `2026-11-21` |
 | `saved_from` | text | no | The file name the document was saved from. | `Resolution%20No.%2079%20of%202025.pdf` |
 | `dated` | text or empty | no | The date the document carries, with where it is printed; empty when none is printed. | `transmittal letter dated June 30, 2025` |
+| `dated_on` | text or empty | no | The date `dated` names, as YYYY-MM-DD; empty when none is printed. A meeting moment (notes/meeting_refs.csv) about this book carries the same date in about_dated, so the check can tell whether the book was printed before or after the meeting. | `2026-11-17` |
 | `pdf_pages` | whole number | no | How many pages the PDF has. | `152` |
 | `page_note` | text | no | How page numbers in this file relate to the printed page numbers. | `All pages are PDF page numbers (the printed page number is 9-10 low...` |
 | `page` | whole number | no | The page that holds the figures (one-page documents such as a resolution). | `1` |
@@ -633,6 +642,9 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `text.debt` | text | yes | The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold. |  |
 | `text.reassessment` | text | no | Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment. |  |
 | `text.stage_note` | text | no | Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is. |  |
+| `text.forecast_ref` | text | no | The meeting moment (a ref_id in notes/meeting_refs.csv, a `kind: shown` slide) where the government presented its own multi-year projection. With forecast_note and forecast_link, the page adds one sentence under the lede qualifying its "prints no multi-year projection" line, and only once that moment is checked (it is in meetings.json): a government whose presentation is not published as a document still has one, shown on screen at that meeting. |  |
+| `text.forecast_note` | text | no | The sentence under the lede: the government's own projection is the one it presented at that meeting, on its own assumptions, and is not this page's arithmetic. Plain text, no {slots}. |  |
+| `text.forecast_link` | text | no | The link text that closes that sentence, opening the moment in the meeting video (a full stop is added after it). Plain text, no {slots}. |  |
 | `text.limits` | list of text | yes | What the page does not predict or cover, one short sentence each. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
@@ -772,6 +784,22 @@ Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/la
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the line. | `70` |
 | `evidence` | text | yes | The printed note, heading and line the row comes from. | `Note 8 General Long-Term Liabilities: General Obligation Debt, Endi...` |
 
+### bond_schedule.csv
+
+A government's bond schedule exactly as its audited report prints it (a note's annual debt service requirements to maturity): one row per printed year or band of years, then the report's TOTAL row. Hand-kept. Principal and interest are the report's two columns and total is its debt service column, so every row adds up; the rows add to the TOTAL row, which must also read as printed on the page the row cites. This is the debt still owed at the audit's balance-sheet date, not another government's schedule (mapping/debt_schedule.csv is a government's own bond-by-bond detail) and never added to the audited balances.
+
+Schema: `schemas/csv/bond_schedule.schema.json`. Today's file(s): `governments/lancaster-sd/notes/bond_schedule.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `period` | choice | yes | What the row's figures cover: a single year (a 4-digit year), a band of years as the report prints it (`YYYY-YYYY`, first and last year of the band), or the report's own `TOTAL` row, which is written exactly TOTAL and sits last. | `2031-2035` |
+| `principal` | number | yes | Principal due in the period, in whole dollars, as the report prints it. | `11520000` |
+| `interest` | number | yes | Interest due in the period, in whole dollars, as the report prints it. | `12273079` |
+| `total` | number | yes | The period's debt service as the report prints it, in whole dollars: principal plus interest. | `23793079` |
+| `sinking` | number | optional column | The deposit into sinking funds the report prints under the schedule's TOTAL line, in whole dollars, on the TOTAL row only (blank on every period row). It is held to repay bonds and is not part of the year-by-year debt service: it is carried so the page can print the line, and it is never added to the principal or the interest above it. | `30590000` |
+| `source_doc` | file name | yes | The report as a path inside the government's sources/ folder, without a leading slash (the same form the other hand files use for a document). Every row names the same report. | `ACFR-2025.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the schedule; it must be a page of that report. | `73` |
+
 ### capital_bonds.csv
 
 The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.
@@ -831,6 +859,7 @@ Schema: `schemas/csv/change_notes.schema.json`. Today's file(s): `governments/la
 | `label` | text | optional column | A short heading for the note; blank means none. | `Largest move` |
 | `text` | text | yes | The note as the site shows it. | `Fiscal Affairs rises $4.4M (12.1%), the largest General Fund move.` |
 | `source` | PDF link | optional column | Where the book says it: &lt;PDF file name&gt;#page=N; blank means commentary shown without a link. | `2027-Budget-Reports-General-Fund.pdf#page=2` |
+| `source_ref` | id | optional column | A cited moment in a meeting video that says it: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The note's own text stays the site's sentence; the moment adds a link to the video at that second, beside the page link. A note may carry both `source` and `source_ref`. Blank means no moment. | `city-2026-11-17-re-tax-projection` |
 | `change_pct` | number | optional column | A tax note's change in percent, where the pair has one; 0 prints as "No change" in the tax tile. | `0` |
 
 ### notes/context_facts.csv
@@ -1089,6 +1118,69 @@ Schema: `schemas/csv/line_notes.schema.json`. Today's file(s): `governments/lanc
 | `text` | text | yes | The note as the site shows it. | `The 2027 book says the city used data center building permit revenu...` |
 | `source` | PDF link | yes | Where the book says it: &lt;PDF file name&gt;#page=N. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf#page=7` |
 
+### meeting_refs.csv
+
+Moments in a meeting video that the site cites, one row per moment: something said, or something shown on screen. Hand-kept. A row with no checked date is a draft (a drafter may fill the time and caption excerpt); the quote may be drafted from the captions (basis captions); the person who plays the moment confirms or edits it, sets basis listened and sets checked. The printed record comes first: a moment explains or questions a printed figure, never replaces it.
+
+Schema: `schemas/csv/meeting_refs.schema.json`. Today's file(s): `governments/lancaster-city/notes/meeting_refs.csv`, `governments/lancaster-county/notes/meeting_refs.csv`, `governments/lancaster-sd/notes/meeting_refs.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `ref_id` | id | yes | The moment's id, used by any other file that cites it (a source_ref). | `city-2026-11-17-re-projection` |
+| `meeting_id` | id | yes | The meeting's id in mapping/meetings.csv. | `2026-11-17-city-council-committee` |
+| `video_id` | code | yes | The video in mapping/meeting_videos.csv that carries the moment; it must belong to the meeting. | `HScK_J3p29A` |
+| `start_s` | whole number | yes | Where the moment starts, in whole seconds from the start of the video (the link opens there). | `5400` |
+| `end_s` | whole number | yes | Where the moment ends, in whole seconds. At most 120 seconds after start_s and never past the video's length. | `5460` |
+| `kind` | choice: `said`, `shown` | yes | said = something a person said; shown = something put on screen (a slide, an exhibit) that no published document carries. | `said` |
+| `speaker_kind` | choice: (empty), `official`, `staff`, `resident` | optional column | Who spoke: an elected official, the government's staff, or a resident in public comment. A resident's statement is cited only when a staff row confirms it (confirms). Needed for said. | `staff` |
+| `speaker_role` | text | optional column | The speaker's title, never a name ("City finance director"). For a resident, exactly "resident". | `City finance director` |
+| `quote` | text | optional column | What was said or shown, at most 300 characters. A draft row may carry a quote drafted from the auto-caption track (basis captions); the owner confirms or edits it by playing the moment, then sets basis listened and checked. A checked row's quote was typed or confirmed by a person who played the moment. Needed once checked is set. | `(the words as spoken, typed from the recording)` |
+| `basis` | choice: (empty), `listened`, `document`, `captions`, `slide` | optional column | How the quote was confirmed: captions = a draft quote taken from the caption track, not yet confirmed (checked must be empty; a caption quote is never checked); listened = a person played the moment and confirmed or edited the quote (required for a checked said row); document = the minutes or a published deck print it too (confirm_doc, confirm_page; for a shown row); slide = a person typed the description from the slide shown on screen, which no printed document this site cites carries (for a shown row). Needed once checked is set. | `listened` |
+| `confirm_doc` | file name | optional column | With basis document: the PDF under sources/ that prints the same thing. | `2027-Mayors-Revised-Proposed-Budget-Rev-11-19-26.pdf` |
+| `confirm_page` | page number | optional column | The page of confirm_doc. | `4` |
+| `confirms` | id | optional column | On a staff or official row: the ref_id of the resident's statement this row confirms. The staff row is the citation; the resident is never named. | (empty) |
+| `relation` | choice: `standalone`, `context`, `questions` | yes | How the moment stands against the printed record. standalone = no document addresses it (the site shows it as a dated statement with its link); context = it explains a printed figure; questions = it calls into question a printed figure dated before the meeting. A statement never replaces a printed figure, and a document dated on or after the meeting wins: questioning it is refused. | `context` |
+| `about_doc` | file name | optional column | With context or questions: the PDF under sources/ that prints the figure the moment is about. | `2026-Adopted-Budget-2026.pdf` |
+| `about_page` | page number | optional column | The page of about_doc. | `39` |
+| `about_dated` | date | optional column | With context or questions: the date about_doc carries, YYYY-MM-DD. When about_doc is a book whose YAML sets dated_on, the two must agree. | `2025-12-09` |
+| `about_key` | account code | optional column | The account (org-object) or measure the moment is about, when it is one line. | `1000001-400000` |
+| `still` | file name | optional column | With shown: a JPEG of the screen at the moment, cropped to what was shown, as a path inside the government's sources/ folder under Meetings/. | `Meetings/2026-10-20-admin-services.jpg` |
+| `caption_excerpt` | text | optional column | The auto-caption text at start_s, kept so a checker can find the moment again if the video is edited, and the source of a captions-basis draft quote. Never shown on the site. | `(the caption text at the start time)` |
+| `checked` | date | column yes, value may be empty | The date a person last played the moment and confirmed the quote. Empty = a draft row (including one whose quote was drafted from captions, basis captions): the site shows nothing from it. | `2026-12-15` |
+
+### meeting_videos.csv
+
+The recordings of each meeting in mapping/meetings.csv, one row per video. Hand-kept. A meeting published in two parts has two rows. The site links to a moment in a video (notes/meeting_refs.csv) and never hosts the video.
+
+Schema: `schemas/csv/meeting_videos.schema.json`. Today's file(s): `governments/lancaster-city/mapping/meeting_videos.csv`, `governments/lancaster-county/mapping/meeting_videos.csv`, `governments/lancaster-sd/mapping/meeting_videos.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `meeting_id` | id | yes | The meeting's id in mapping/meetings.csv. | `2026-10-20-city-council-committee` |
+| `part` | whole number | yes | 1 for the first (or only) video of the meeting, 2 for the second, and so on. | `1` |
+| `platform` | choice: `youtube`, `vimeo` | yes | Where the video is published. | `youtube` |
+| `video_id` | code | yes | The platform's id for the video: 11 characters for YouTube (watch?v=&lt;id&gt;), digits for Vimeo (vimeo.com/&lt;id&gt;). | `KouQzpgo6F8` |
+| `published_title` | text | yes | The video's title as the platform shows it. It may name the meeting differently from the minutes; that is why the meeting has its own row. | `2027 Budget Hearing - Part 1 (October 20, 2026)` |
+| `duration_s` | whole number | yes | The video's length in whole seconds, from the platform (yt-dlp for YouTube, oEmbed for Vimeo) on the checked date. A changed length means the video was edited and every time mark in it must be re-checked. | `14469` |
+| `checked` | date | yes | The date the video was last confirmed online with this length. | `2026-12-15` |
+
+### meetings.csv
+
+The government's public meetings that the site cites, one row per meeting. Hand-kept. One meeting is one row even when it is published under two names (a City "Budget Hearing — Part 1" video and its "City Council Committee Meeting — Budget Meeting" minutes) or as several videos (mapping/meeting_videos.csv lists them).
+
+Schema: `schemas/csv/meetings.schema.json`. Today's file(s): `governments/lancaster-city/mapping/meetings.csv`, `governments/lancaster-county/mapping/meetings.csv`, `governments/lancaster-sd/mapping/meetings.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `meeting_id` | id | yes | The meeting's id: its date, then its board, then an optional suffix when one board meets twice in a day. scripts/check_meeting_refs.py fails an id that does not start with &lt;date&gt;-&lt;board&gt;. | `2026-10-20-city-council-committee` |
+| `date` | date | yes | The date the meeting was held, YYYY-MM-DD (from the agenda or minutes, never a video's upload date, which can be weeks earlier). | `2026-10-20` |
+| `board` | code | yes | The board's slug, from one vocabulary for the whole government (the slug the minutes use). | `city-council-committee` |
+| `title` | text | yes | The meeting's name as the government publishes it on the minutes or the agenda. | `City Council Committee Meeting — Budget Meeting` |
+| `minutes_doc` | file name | optional column | The minutes PDF when the repository keeps a copy, as a path inside the government's sources/ folder. | `Projects/Work-Session-Minutes-2026-06-23.pdf` |
+| `minutes_page` | page number | optional column | The first page of the minutes in minutes_doc; needed when minutes_doc is set. | `1` |
+| `minutes_url` | PDF link | optional column | The address where the government publishes the minutes. Empty when none are published yet. | `https://ecode360.com/LA1674/document/753306282.pdf` |
+| `agenda_url` | PDF link | optional column | The address of the meeting's agenda, when published. | `https://co.lancaster.pa.us/AgendaCenter` |
+
 ### ocr_corrections.csv
 
 Values the OCR of a scanned book misread, corrected from the page image. The printed (misread) text is kept next to the fix.
@@ -1254,6 +1346,20 @@ Schema: `schemas/csv/population.schema.json`. Today's file(s): `governments/lanc
 | `source_url` | text | column yes, value may be empty | The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository. | `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/ci...` |
 | `evidence` | text | yes | Where on that page or in that file the figure sits: the row and column label as printed. | `Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as...` |
 
+### presented_projection.csv
+
+A government's own multi-year forecast as it presented it at a public meeting, one row per year: the revenue and expenditure totals the presentation printed, and the net it showed. Hand-kept, because a presentation is a slide and no document prints it. These are the government's figures, not this site's model (that is scripts/build_projections.py): the site shows them beside its own projection and never mixes the two. Every row cites the moment the forecast was on screen.
+
+Schema: `schemas/csv/presented_projection.schema.json`. Today's file(s): `governments/lancaster-sd/notes/presented_projection.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | yes | The forecast year the row is for, between 2000 and 2100. | `2028` |
+| `revenue` | number | yes | The year's total revenue as the presentation printed it, in whole dollars. | `294990647` |
+| `expenditures` | number | yes | The year's total expenditures as the presentation printed them, in whole dollars. | `309575449` |
+| `net` | number | yes | The surplus or shortfall the presentation printed for the year, in whole dollars: revenue minus expenditures, so a deficit is negative and keeps its minus sign. | `-14584802` |
+| `source_ref` | id | yes | The moment the forecast was on screen: a ref_id in notes/meeting_refs.csv whose row is `kind: shown` and has a `checked` date (scripts/check_dataset.py fails an unknown id, a row that is not a slide, or a draft). The site links the forecast to the video at that second. Every row of one forecast names the same moment, because one presentation showed it. | `sdol-2026-10-13-status-quo-forecast` |
+
 ### project_budget_lines.csv
 
 A project's lines in the government's budget book (a capital reserve fund's revenue and expense lines), as printed, with the book's footnote where it has one. Hand-kept; shown beside the operating budget's own figures on the projects page, never added into them.
@@ -1304,9 +1410,10 @@ Schema: `schemas/csv/project_milestones.schema.json`. Today's file(s): `governme
 | `kind` | choice: `decision`, `presentation` | yes | decision = a vote or approval; presentation = something shown to the board without a vote. | `decision` |
 | `amount` | number | optional column | A dollar figure the event names (an estimate, a maximum), when it names one. | `50000000` |
 | `vote` | text | optional column | The vote as recorded (unanimous, 2-1); empty for a presentation or when not recorded. | `unanimous` |
-| `source_doc` | file name | yes | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
-| `source_page` | page number | yes | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
-| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy; a row with no source_doc must have one. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
+| `source_doc` | file name | column yes, value may be empty | The PDF that prints the row, as a path inside the government's sources/ folder (Projects/&lt;file&gt;.pdf, or a budget book's file name). scripts/check_dataset.py fails a row whose file is missing or whose page is past its last page. | `Projects/County-Debt-Schedule-2026.pdf` |
+| `source_page` | page number | column yes, value may be empty | The page of source_doc that prints the row (the site links to it with #page=N). | `1` |
+| `source_url` | PDF link | optional column | The address where the government publishes the document (its minutes page, its document center). Shown beside the saved copy. Never the only source: a row needs a source_doc and page, or a source_ref. | `https://co.lancaster.pa.us/AgendaCenter/ViewFile/Minutes/_06242026-...` |
+| `source_ref` | id | optional column | A cited moment in a meeting video that shows the row: a ref_id in notes/meeting_refs.csv whose row has a checked date (scripts/check_dataset.py fails a draft or an unknown id). The decisions panel links it beside the page link. A row with a source_ref and no source_doc or source_url is a presentation with no vote: a vote and a decision come only from the minutes or the budget record. Blank means no moment. | `county-2026-12-02-work-session-prison-design` |
 
 ### sign_corrections.csv
 

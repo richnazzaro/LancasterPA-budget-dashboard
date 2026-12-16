@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/bond_schedule.schema.json",
+  "title": "bond_schedule.csv",
+  "description": "A government's bond schedule exactly as its audited report prints it (a note's annual debt service requirements to maturity): one row per printed year or band of years, then the report's TOTAL row. Hand-kept. Principal and interest are the report's two columns and total is its debt service column, so every row adds up; the rows add to the TOTAL row, which must also read as printed on the page the row cites. This is the debt still owed at the audit's balance-sheet date, not another government's schedule (mapping/debt_schedule.csv is a government's own bond-by-bond detail) and never added to the audited balances.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "period",
+    "principal",
+    "interest",
+    "total",
+    "source_doc",
+    "source_page"
+  ],
+  "properties": {
+    "period": {
+      "type": "string",
+      "x-type": "choice",
+      "description": "What the row's figures cover: a single year (a 4-digit year), a band of years as the report prints it (`YYYY-YYYY`, first and last year of the band), or the report's own `TOTAL` row, which is written exactly TOTAL and sits last.",
+      "pattern": "^(\\d{4}|\\d{4}-\\d{4}|TOTAL)$",
+      "minLength": 1,
+      "examples": [
+        "2031-2035"
+      ]
+    },
+    "principal": {
+      "type": "string",
+      "x-type": "number",
+      "description": "Principal due in the period, in whole dollars, as the report prints it.",
+      "pattern": "^\\d+$",
+      "minLength": 1,
+      "examples": [
+        "11520000"
+      ]
+    },
+    "interest": {
+      "type": "string",
+      "x-type": "number",
+      "description": "Interest due in the period, in whole dollars, as the report prints it.",
+      "pattern": "^\\d+$",
+      "minLength": 1,
+      "examples": [
+        "12273079"
+      ]
+    },
+    "total": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The period's debt service as the report prints it, in whole dollars: principal plus interest.",
+      "pattern": "^\\d+$",
+      "minLength": 1,
+      "examples": [
+        "23793079"
+      ]
+    },
+    "sinking": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The deposit into sinking funds the report prints under the schedule's TOTAL line, in whole dollars, on the TOTAL row only (blank on every period row). It is held to repay bonds and is not part of the year-by-year debt service: it is carried so the page can print the line, and it is never added to the principal or the interest above it.",
+      "pattern": "^\\d*$",
+      "examples": [
+        "30590000"
+      ]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "file name",
+      "description": "The report as a path inside the government's sources/ folder, without a leading slash (the same form the other hand files use for a document). Every row names the same report.",
+      "pattern": "^[^/].*\\.pdf$",
+      "minLength": 1,
+      "examples": [
+        "ACFR-2025.pdf"
+      ]
+    },
+    "source_page": {
+      "type": "string",
+      "x-type": "page number",
+      "description": "The page of source_doc that prints the schedule; it must be a page of that report.",
+      "pattern": "^[1-9]\\d*$",
+      "minLength": 1,
+      "examples": [
+        "73"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "description": "A deposit into sinking funds is printed once, under the schedule's TOTAL line: only the TOTAL row may carry a `sinking` figure.",
+      "if": {
+        "required": [
+          "period"
+        ],
+        "properties": {
+          "period": {
+            "pattern": "^(?!TOTAL$)"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sinking": {
+            "maxLength": 0
+          }
+        }
+      }
+    }
+  ]
+}

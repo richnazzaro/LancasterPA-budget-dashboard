@@ -737,6 +737,8 @@ def change_notes(docs: list, gov=None) -> list:
              "kind": (r.get("kind") or "").strip() or "general", "label": (r.get("label") or "").strip(),
              "text": r["text"].strip()}
         source = (r.get("source") or "").strip()
+        if (r.get("source_ref") or "").strip():   # a cited moment in a meeting video (check_dataset.py: it must be a checked ref)
+            e["ref"] = r["source_ref"].strip()
         if (r.get("change_pct") or "").strip():
             e["change_pct"] = float(r["change_pct"])
         m = re.match(r"(.+\.pdf)#page=(\d+)$", source, re.I)

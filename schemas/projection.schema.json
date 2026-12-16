@@ -146,6 +146,9 @@
         "debt": {"type": "string", "description": "The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold."},
         "reassessment": {"type": "string", "description": "Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment."},
         "stage_note": {"type": "string", "description": "Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is."},
+        "forecast_ref": {"type": "string", "minLength": 1, "description": "The meeting moment (a ref_id in notes/meeting_refs.csv, a `kind: shown` slide) where the government presented its own multi-year projection. With forecast_note and forecast_link, the page adds one sentence under the lede qualifying its \"prints no multi-year projection\" line, and only once that moment is checked (it is in meetings.json): a government whose presentation is not published as a document still has one, shown on screen at that meeting."},
+        "forecast_note": {"type": "string", "minLength": 1, "description": "The sentence under the lede: the government's own projection is the one it presented at that meeting, on its own assumptions, and is not this page's arithmetic. Plain text, no {slots}."},
+        "forecast_link": {"type": "string", "minLength": 1, "description": "The link text that closes that sentence, opening the moment in the meeting video (a full stop is added after it). Plain text, no {slots}."},
         "limits": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "What the page does not predict or cover, one short sentence each."}
       }
     }

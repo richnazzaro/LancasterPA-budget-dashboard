@@ -101,6 +101,9 @@ features:
   unit_descriptions: auto                # content/org_descriptions.csv
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)
   capital: auto                          # web/data/capital.json from books/2027-31-Adopted-Capital-Budget.yaml (scripts/build_capital.py): the /city/capital page
+  meeting_refs: auto                     # mapping/meetings.csv + mapping/meeting_videos.csv + notes/meeting_refs.csv -> web/data/city/meetings.json (scripts/build_meetings.py): every cited moment links into the recording
+  presented_projection: auto             # notes/presented_projection.csv -> presented_projection.json (scripts/build_presented_projection.py): a forecast the government presented at a meeting; no file today, so nothing is written and no panel shows
+  bond_schedule: auto                    # notes/bond_schedule.csv -> bond_schedule.json (scripts/build_bond_schedule.py): the audit's annual debt service to maturity; no file today
 
 debt_service:                            # the budget lines that pay debt (web/app.js owesPaymentsHTML, kinds/city.yaml text.owes_payments*)
   codes: ["924000", "926000"]            # 924000 Debt Service - Interest and 926000 Debt Service - Principal, object codes: every fund's lines

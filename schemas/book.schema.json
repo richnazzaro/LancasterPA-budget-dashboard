@@ -150,6 +150,7 @@
     "downloaded": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date the copy was downloaded (YYYY-MM-DD).", "examples": ["2026-11-21"]},
     "saved_from": {"type": "string", "description": "The file name the document was saved from.", "examples": ["Resolution%20No.%2079%20of%202025.pdf"]},
     "dated": {"type": ["string", "null"], "description": "The date the document carries, with where it is printed; empty when none is printed.", "examples": ["transmittal letter dated June 30, 2025"]},
+    "dated_on": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date `dated` names, as YYYY-MM-DD; empty when none is printed. A meeting moment (notes/meeting_refs.csv) about this book carries the same date in about_dated, so the check can tell whether the book was printed before or after the meeting.", "examples": ["2026-11-17"]},
     "pdf_pages": {"type": "integer", "minimum": 1, "description": "How many pages the PDF has.", "examples": [152]},
     "page_note": {"type": "string", "description": "How page numbers in this file relate to the printed page numbers.", "examples": ["All pages are PDF page numbers (the printed page number is 9-10 lower)."]},
     "page": {"$ref": "#/$defs/page", "description": "The page that holds the figures (one-page documents such as a resolution).", "examples": [1]},

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/presented_projection.schema.json",
+  "title": "presented_projection.csv",
+  "description": "A government's own multi-year forecast as it presented it at a public meeting, one row per year: the revenue and expenditure totals the presentation printed, and the net it showed. Hand-kept, because a presentation is a slide and no document prints it. These are the government's figures, not this site's model (that is scripts/build_projections.py): the site shows them beside its own projection and never mixes the two. Every row cites the moment the forecast was on screen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "year",
+    "revenue",
+    "expenditures",
+    "net",
+    "source_ref"
+  ],
+  "properties": {
+    "year": {
+      "type": "string",
+      "x-type": "year",
+      "description": "The forecast year the row is for, between 2000 and 2100.",
+      "pattern": "^(20\\d\\d|2100)$",
+      "minLength": 1,
+      "examples": [
+        "2028"
+      ]
+    },
+    "revenue": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The year's total revenue as the presentation printed it, in whole dollars.",
+      "pattern": "^\\d+$",
+      "minLength": 1,
+      "examples": [
+        "294990647"
+      ]
+    },
+    "expenditures": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The year's total expenditures as the presentation printed them, in whole dollars.",
+      "pattern": "^\\d+$",
+      "minLength": 1,
+      "examples": [
+        "309575449"
+      ]
+    },
+    "net": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The surplus or shortfall the presentation printed for the year, in whole dollars: revenue minus expenditures, so a deficit is negative and keeps its minus sign.",
+      "pattern": "^-?\\d+$",
+      "minLength": 1,
+      "examples": [
+        "-14584802"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "x-type": "id",
+      "description": "The moment the forecast was on screen: a ref_id in notes/meeting_refs.csv whose row is `kind: shown` and has a `checked` date (scripts/check_dataset.py fails an unknown id, a row that is not a slide, or a draft). The site links the forecast to the video at that second. Every row of one forecast names the same moment, because one presentation showed it.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 1,
+      "examples": [
+        "sdol-2026-10-13-status-quo-forecast"
+      ]
+    }
+  }
+}

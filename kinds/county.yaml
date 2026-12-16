@@ -21,6 +21,11 @@ vocabulary:
   unit_plural: Departments
   levels: [Department, Department, Line item]   # the drill-down levels, widest first (JT() in web/app.js); the County has no bureau level
 text:                            # sentences that differ by kind (inline Markdown); a government's content/*.md block of the same name wins
+  meeting_watch_title: "Watch at {{time}} — {{meeting}}, {{date}}"   # web/app.js mtLink(): the tooltip; {{time}} is H:MM:SS into the video
+  meeting_watch_aria: "{{text}}: watch this moment of the {{meeting}} video, {{date}}, at {{time}}"   # web/app.js mtLink(): the accessible name
+  meeting_watch_aria_dated: "{{text}}: watch this moment of the {{meeting}} video at {{time}}"   # mtLink(): the accessible name when the link text is the date itself (so the date is not read twice)
+  meeting_part: "Part {{part}}"   # mtLink(): added to the tooltip and accessible name when the meeting has more than one video
+  meeting_link_word: "Meeting video"   # web/app.js mtNote(): the link text beside a change note or a project decision that cites a moment; the time is in its tooltip
   changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Departments
   departments_note: The County's departments are the ones its budget book prints in its Revenue and Expense Summary. Select one to see its line items, or the arrow beside it to see it year by year.
@@ -28,6 +33,13 @@ text:                            # sentences that differ by kind (inline Markdow
   units_note: The departments the County's budget book prints. Select one to see its line items.
   figures_note: Every figure on the County pages is one of these.
   years_note: Each year shows the County's budget.
+  # Totals by Year draws two lines, the money going out and the money coming in, so the gap between them reads by eye.
+  trend_out_label: Money out                       # the line for what the year spends; the Show values table's first money column
+  trend_in_label: Money in                         # the line for what the year takes in (the Income Sources total); its column
+  trend_both_label: Money out and money in         # opens the panel's note above the chart
+  trend_gap_head: Gap                              # the Show values table's last column: money in minus money out
+  trend_gap_note: "Money in minus money out. A figure in parentheses is money spent that did not come in."
+  trend_aria_series: "{out} and {in}, two lines, so the gap between them reads by eye."   # web/app.js trendHTML(): the chart's accessible name; {out}/{in} are the two labels above
   charges_source_name: Charges to County Agencies   # web/app.js sourceOf: the name shown for a charge to another of the County's own funds where a book prints no group name of its own; the County's books print "6900 - Charges to County Agencies", which the site shows as printed
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
