@@ -43,3 +43,9 @@ words:
     text: >-
       A kind of spending the state budget form lists by number. Examples are 1100 Regular Programs or 1200
       Special Programs. Each line item belongs to one function. The site groups functions into areas.
+  - id: projection
+    title: Projection
+    text: >-
+      The District's own estimate for a year after its newest budget. The five shown here are the forecast the
+      District presented at its Committee of the Whole meeting on October 13, 2026, not this site's arithmetic and
+      not a budget.
