@@ -130,6 +130,20 @@
   const series = (k) => D.series[k] || D.projection?.series[k];
   // Projection years (budget.json `projection`): shown after the newest year, never selectable.
   const projectionYears = () => (D.projection ? D.projection.years.filter((y) => D.projection.series[key(y, 'projection')]) : []);
+  /* A government whose books print no projections may still have presented its own forecast at a recorded meeting
+     (web/<data_path>/presented_projection.json, scripts/build_presented_projection.py). Its years extend Totals by Year
+     the way a printed projections book's do, so the trend draws them as its ordinary `projection` points — dotted line,
+     hollow points, shaded band, a Projection label and rows — and both the money out and the money in come from that
+     file, never from this site's own lines beside it. */
+  const presentedRows = () => { const F = PPF.get(CFG.data_path); return F && Array.isArray(F.years) ? F.years : []; };
+  const presentedRow = (y) => presentedRows().find((r) => Number(r.y) === Number(y)) || null;
+  // The trend's projection years: the printed projections book where there is one, else the government's presented forecast.
+  const trendProjYears = () => (D.projection ? projectionYears() : presentedRows().map((r) => Number(r.y)));
+  // A government's forecast is the whole government's, not a department's or one fund's: it joins Totals by Year only
+  // where the view is the government itself (no department, no unit, and no fund narrower than the government's only one).
+  const presentedIn = (scope = {}) => !!presentedRows().length && !scope.dept && scope.unit == null && (D.funds.length <= 1 || !S.f);
+  // The total a presented year shows on one side: a figure with no document page, so it links the meeting moment instead.
+  const presentedTotal = (k, v, ref) => ({ v, calc: v, x: null, k, d: null, p: null, mt: ref });
   const isProjKey = (k) => !!k && parseKey(k).m === 'projection';
   const projBook = () => `${D.projection.years[0]}–${D.projection.years[D.projection.years.length - 1]} projections book`;
   // "the 2027 budget book" / "the 2028–2029 projections book": the book a source document is.
@@ -237,6 +251,9 @@
      printed total) or the calculated label.
      `tag: false` when the column or sentence already says the figures are calculated. `notes` collects flagged totals. */
   function fig(t, { text = money(t.v), tag = true, notes = null, what = '' } = {}) {
+    // A figure the government presented at a recorded meeting has no document page: it opens the moment instead, and
+    // the tooltip says where it comes from (content `trend_proj_src_title`).
+    if (t.mt) return mtLink(text, t.mt, 'trend_proj_src_title');
     const a = t.x ? src(text, t.k, t.d, t.p) : t.d == null || !t.k ? text : calcLink(text);
     if (t.x) {
       if (!t.flag) return a;
@@ -656,9 +673,16 @@
         pts.push({ y, m, v: t ? t.v : null, t });
       }
     }
-    // The city's projections follow the newest year (never selectable; see projectionYears).
-    for (const y of projectionYears()) {
-      const kk = key(y, 'projection'), l = scoped(kk, scope), t = l.length ? totalOf(l, kk) : null;
+    // The projection years follow the newest year (never selectable; see trendProjYears): the printed projections
+    // book's own lines, or, for a government that presented a forecast instead, that forecast's own figures.
+    for (const y of trendProjYears()) {
+      const kk = key(y, 'projection'), pr = presentedRow(y);
+      if (pr) {
+        const ref = PPF.get(CFG.data_path).source_ref;
+        if (presentedIn(scope)) pts.push({ y, m: 'projection', v: pr.expenditures, t: presentedTotal(kk, pr.expenditures, ref) });
+        continue;                                                // a department or a fund view has no forecast of its own
+      }
+      const l = scoped(kk, scope), t = l.length ? totalOf(l, kk) : null;
       pts.push({ y, m: 'projection', v: t ? t.v : null, t });
     }
     return pts;
@@ -677,8 +701,14 @@
         pts.push({ y, m, v: t ? t.v : null, t });
       }
     }
-    for (const y of projectionYears()) {
-      const kk = key(y, 'projection'), l = scoped(kk, { ...scope, kind: 'revenue' }), t = l.length ? totalOf(l, kk) : null;
+    for (const y of trendProjYears()) {
+      const kk = key(y, 'projection'), pr = presentedRow(y);
+      if (pr) {                                                  // the forecast's own revenue, not this site's income lines
+        const ref = PPF.get(CFG.data_path).source_ref;
+        if (presentedIn(scope)) pts.push({ y, m: 'projection', v: pr.revenue, t: presentedTotal(kk, pr.revenue, ref) });
+        continue;
+      }
+      const l = scoped(kk, { ...scope, kind: 'revenue' }), t = l.length ? totalOf(l, kk) : null;
       pts.push({ y, m: 'projection', v: t ? t.v : null, t });
     }
     return pts;
@@ -686,12 +716,23 @@
   /* Money in minus money out. A shortfall reads in parentheses, ledger red, with no page link: no document prints a
      subtraction (the gap note under the table says what it is). */
   const gapCell = (g) => (g < 0 ? `<span class="neg">(${money(Math.abs(g))})</span>` : money(g));
+  /* Under the trend, for a government whose books print no projections: its projected years come from the forecast it
+     presented at a recorded meeting, and the note says so in the government's own words (content `trend_presented_note`,
+     one paragraph whose {{date}} is that moment's date, linked). Nothing renders without the note, or without the moment
+     the forecast was presented at. */
+  function presentedProjectionNote(ys) {
+    const F = PPF.get(CFG.data_path), ref = F && F.source_ref, r = ref && mtRef(ref), tpl = SENT('trend_presented_note');
+    if (!ys.length || !r || !tpl) return '';
+    const date = mtLink(esc(longDate(r.meeting.date)), ref);
+    return `<div class="trend-proj"><p>${mtFill('trend_presented_note', { date }, ['date'])}</p></div>`;
+  }
   /* Under the trend: the projection years are the city's estimates, with its printed assumptions (linked to their page),
    * the fund's printed Surplus/(Deficit) when one fund is in view, and, for the General Fund, that the newest year is
      balanced with money drawn from savings (not income) and the projections plan none. Plain muted text: tentative, not alarming. */
   function projectionNote(scope, pts) {
     const P = D.projection, ys = pts.filter((p) => p.m === 'projection' && p.v != null).map((p) => p.y);
-    if (!P || !ys.length) return '';
+    if (!ys.length) return '';
+    if (!P) return presentedProjectionNote(ys); // a forecast the government presented, not a printed projections book
     const yrs = ys.length > 1 ? `${yl(ys[0])} and ${yl(ys[ys.length - 1])}` : yl(ys[0]);
     const page = (P.assumptions[0] || {}).p;
     const assume = page ? srcDoc('assumptions', P.doc, page) : 'assumptions';
@@ -3245,7 +3286,7 @@
       ${departmentsPanelHTML(k)}
       ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${presentedForecastHTML()}${bondScheduleHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      ${yearEndHTML()}${bondScheduleHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -3256,7 +3297,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}${presentedForecastHTML()}${bondScheduleHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}${bondScheduleHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
   }
 
 
@@ -5641,9 +5682,9 @@
     if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
     if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
     if (has('meeting_refs')) await loadMeetings(); // change notes, project decisions and the Overview's statements link a moment (once per government)
-    // The Overview's presented forecast and the audit's bond schedule: read only where the government's content names
-    // those panels, so no other government asks for a file it does not have.
-    if (route.name === 'home' && SENT('pf_title')) { await loadPresentedForecast(); if (has('budget_projection')) await loadProjectionFile(); }
+    // Totals by Year's projection years for a government whose books print none, from the forecast it presented at a
+    // recorded meeting, and the audit's bond schedule: each file is read only where the build wrote one.
+    if (route.name === 'home' && has('presented_projection')) await loadPresentedForecast();
     if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
     let page;
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
@@ -8049,14 +8090,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const mtFill = (k, slots, raw = []) => SENT(k).replace(/^\s*<p>([\s\S]*?)<\/p>\s*$/, '$1')
     .replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] == null ? '' : raw.includes(n) ? String(slots[n]) : esc(slots[n])));
   const mtPlainFill = (k, slots) => SENT(k).replace(/<[^>]+>/g, '').replace(/\{\{(\w+)\}\}/g, (m, n) => (slots[n] == null ? '' : String(slots[n])));
-  function mtLink(text, refId) {
+  function mtLink(text, refId, titleKey = '') {
     const r = mtRef(refId);
     if (!r) return text;
     const date = longDate(r.meeting.date), plain = String(text).replace(/<[^>]+>/g, '');
     const slots = { time: mtClock(r.ref.start), meeting: r.meeting.title + (r.part != null ? `, ${mtPlainFill('meeting_part', { part: r.part })}` : ''), date, text: plain };
     // a link whose text is the date already says it: the dated accessible name leaves the date out
     const aria = mtPlainFill(plain === date ? 'meeting_watch_aria_dated' : 'meeting_watch_aria', slots);
-    return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_watch_title', slots))}" aria-label="${esc(aria)}">${text}</a>`;
+    // `titleKey` names a variant tooltip (content), for a link whose text is not a date or a moment but a figure; the
+    // house tooltip stays for every caller that passes none.
+    const title = (titleKey && mtPlainFill(titleKey, slots)) || mtPlainFill('meeting_watch_title', slots);
+    return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(aria)}">${text}</a>`;
   }
   /* A dated statement: who said it (by title), at which meeting, on what date (the date is the link), and the words. A
      `questions` or `context` ref adds one sentence naming the printed document it concerns, whose page opens like any
@@ -8110,47 +8154,20 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <h2 class="panel-title" id="statements-t">${esc(title)}</h2>${lead ? `<p class="panel-note">${lead}</p>` : ''}${items.join('')}</section>`;
   }
 
-  /* ---------- The District's own five-year forecast, beside this site's (Overview) ----------
+  /* ---------- The government's own forecast, as it presented it at a recorded meeting ----------
      presented_projection.json holds the forecast a government presented at a recorded meeting, year by year (built from
-     the government's own presented figures): {"source_ref", "years": [{"y", "revenue", "expenditures", "net"}]}. The
-     Overview sets the District's money in, money out and surplus/(deficit) beside this site's own model's surplus/(deficit)
-     (projection.json, read by the Budget Projection page), so the two forecasts can be read side by side. One sentence,
-     from content, says why they differ. Nothing renders without the file — not even the heading — and the panel shows
-     only where the government's content names its title, so no other government fetches the file. */
+     the government's own presented figures): {"source_ref", "years": [{"y", "revenue", "expenditures", "net"}]}. A
+     government whose books print no projections reads it as Totals by Year's projection years (trendData/trendIncome,
+     presentedRows): the government's own money out and money in, each figure opening the moment it was presented at
+     (no document page exists for it) and a note under the chart saying where the years come from. Nothing renders
+     without the file, and only a government whose build wrote one ever fetches it. */
   const PPF = new Map();                      // data_path -> presented_projection.json, or null when there is none
   async function loadPresentedForecast() {
     const p = CFG.data_path;
     if (!PPF.has(p)) PPF.set(p, await fetch(`${p}presented_projection.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
     return PPF.get(p);
   }
-  // projection.json, fetched once per government: the Budget Projection page and the forecast panel's last column.
-  async function loadProjectionFile() {
-    if (!PJN_CACHE.has(CFG.data_path)) {
-      PJN_CACHE.set(CFG.data_path, await fetch(`${CFG.data_path}projection.json`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null));
-    }
-    return PJN_CACHE.get(CFG.data_path);
-  }
   const ppHead = (k) => esc(mtPlainFill(k, {}));
-  function presentedForecastHTML() {
-    const PF = PPF.get(CFG.data_path);
-    if (!PF || !PF.years || !PF.years.length) return '';
-    const P = PJN_CACHE.get(CFG.data_path), ref = PF.source_ref;
-    // The site's own surplus/(deficit) for the same year: -shortfall, the model's spending less its income.
-    const siteNet = new Map((((P || {}).projection) || []).map((r) => [r.y, -r.shortfall]));
-    const district = (v) => (v < 0 ? `<span class="neg">${mtLink(money(v), ref)}</span>` : mtLink(money(v), ref));
-    const site = (v) => {
-      const t = v < 0 ? `<span class="neg">${money(v)}</span>` : money(v);
-      return has('budget_projection') ? `<a class="src" href="${eh('budget-projection')}" title="${esc(mtPlainFill('pf_site_title', {}))}">${t}</a>` : t;
-    };
-    const body = PF.years.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${district(r.revenue)}</td><td class="num">${district(r.expenditures)}</td><td class="num">${district(r.net)}</td><td class="num">${siteNet.has(r.y) ? site(siteNet.get(r.y)) : '—'}</td></tr>`).join('');
-    return `<section class="panel" id="sec-presented" tabindex="-1" aria-labelledby="presented-t">
-      <h2 class="panel-title" id="presented-t">${ppHead('pf_title')}</h2>
-      <p class="panel-note">${mtFill('pf_sentence', {})}</p>
-      <div class="table-scroll"><table class="table" aria-label="${ppHead('pf_title')}">
-        <thead><tr><th scope="col">${ppHead('pf_head_year')}</th><th scope="col" class="num">${ppHead('pf_head_in')}</th><th scope="col" class="num">${ppHead('pf_head_out')}</th><th scope="col" class="num">${ppHead('pf_head_net')}</th><th scope="col" class="num">${modelHead(mtPlainFill('pf_head_site', {}))}</th></tr></thead>
-        <tbody>${body}</tbody></table></div>
-      <p class="panel-note after">${mtFill('pf_note', {})}</p>${(() => { const r = mtRef(ref); return r ? mtStill(r) : ''; })()}</section>`;
-  }
   /* ---------- The debt schedule the audit prints (Overview) ----------
      bond_schedule.json holds the annual debt-service schedule an audit prints: {"source_doc", "source_page",
      "years": [{"period", "principal", "interest", "total"}], "total": {...}}. A period is printed as the audit prints it
