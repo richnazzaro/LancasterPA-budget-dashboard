@@ -918,9 +918,18 @@
       g.fillStyle = MUTED; g.font = `600 12px ${getComputedStyle(document.documentElement).getPropertyValue('--font')}`; g.textBaseline = 'bottom'; g.fillText('Projection', left + 6, bottom - 4); g.restore(); // at the foot: the line runs high
     } };
     // The line chart does not start at zero (a line shows movement, not size), so the axis says where it starts.
+    // The floor sits just under the lowest figure — 3% of margin, rounded down to two significant figures — so the
+    // lines fill the plot instead of a decade below them (owner, 2026-12-15: the School's five projected years were
+    // squeezed into the top half of a $100M–$400M box). A count of positions under ten keeps its zero.
     const vals = [...pts, ...(inOn ? inPts : [])].map((p) => p.v).filter((v) => v != null && v > 0);
     let yMin = 0;
-    if (vals.length) { const lo = Math.min(...vals) * 0.7, pow = 10 ** Math.floor(Math.log10(lo)); yMin = count && lo < 10 ? 0 : Math.floor(lo / pow) * pow; }
+    if (vals.length) {
+      const low = Math.min(...vals);
+      if (!(count && low < 10)) {
+        const lo = low * 0.97, step = 10 ** (Math.floor(Math.log10(lo)) - 1);
+        yMin = Math.max(0, Math.floor(lo / step) * step);
+      }
+    }
     // A line chart of money gives its ticks the decimals their spacing needs, so none of them repeats (moneyTicks).
     let tickFmt = null, tickSource = null;
     const tickText = (n, ticks) => {
