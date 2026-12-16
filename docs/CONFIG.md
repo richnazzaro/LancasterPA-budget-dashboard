@@ -24,6 +24,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [assessed_values.csv](#assessed_valuescsv)
   - [audit_lines.csv](#audit_linescsv)
   - [audited_debt.csv](#audited_debtcsv)
+  - [bond_schedule.csv](#bond_schedulecsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
   - [change_notes.csv](#change_notescsv)
@@ -55,6 +56,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [pensions.csv](#pensionscsv)
   - [policy_notes.csv](#policy_notescsv)
   - [population.csv](#populationcsv)
+  - [presented_projection.csv](#presented_projectioncsv)
   - [project_budget_lines.csv](#project_budget_linescsv)
   - [project_estimates.csv](#project_estimatescsv)
   - [project_milestones.csv](#project_milestonescsv)
@@ -206,6 +208,8 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `features.roles` | one of: `auto`, `on`, `off` | no | The staff roles page (how many people hold each printed job title, full or part time, and what each title pays, from the state's staff report). auto = shown when the government's build wrote roles.json. It counts people by role, never by name: no name, person id or per-person row is in its data. | `auto` |
 | `features.staff_counts` | one of: `auto`, `on`, `off` | no | The staff counts section: the government's own printed head counts or funded positions, by department or function, year by year, each figure linked to the page of the document that prints it (mapping/staff_counts.csv). auto = shown when the government's build wrote staff_counts.json. It carries counts only, never a name, person id or per-person row. | `auto` |
 | `features.meeting_refs` | one of: `auto`, `on`, `off` | no | The source links that point into the meeting recordings: each cited moment opens the video at the minute it was said or shown (mapping/meetings.csv, mapping/meeting_videos.csv, notes/meeting_refs.csv; scripts/build_meetings.py). auto = shown when the government's build wrote meetings.json. A moment comes from a person who played the recording, names a speaker by title and never replaces a printed figure; with no file every source reference stays plain text. | `auto` |
+| `features.presented_projection` | one of: `auto`, `on`, `off` | no | The government's own multi-year forecast as it presented it at a public meeting (notes/presented_projection.csv; scripts/build_presented_projection.py): the revenue, expenditure and net totals it printed for each year, each panel linked to the moment the slide was on screen. auto = shown when the build wrote presented_projection.json. These are the government's figures, never this site's model: the panel is labelled as the government's own, and nothing in the file enters projection.json or any budget year. | `auto` |
+| `features.bond_schedule` | one of: `auto`, `on`, `off` | no | The government's bond schedule as its audited report prints it (notes/bond_schedule.csv; scripts/build_bond_schedule.py): principal, interest and total debt service per year or band of years, then the report's printed total, every figure opening the page that prints it. auto = shown when the build wrote bond_schedule.json. It is the debt the audit reports still owed at its balance-sheet date: not mapping/debt_schedule.csv's bond-by-bond detail, and never added to the audited statements' balances. | `auto` |
 | `vocabulary` | group of fields | no | Words that override the defaults from kinds/&lt;kind&gt;.yaml for this government only. |  |
 | `vocabulary.governing_body` | text | no | Who passes the budget. | `City Council` |
 | `vocabulary.executive` | text | no | Who proposes the budget. | `Mayor` |
@@ -780,6 +784,21 @@ Schema: `schemas/csv/audited_debt.schema.json`. Today's file(s): `governments/la
 | `source_page` | number | column yes, value may be empty | The page of the report that prints the line. | `70` |
 | `evidence` | text | yes | The printed note, heading and line the row comes from. | `Note 8 General Long-Term Liabilities: General Obligation Debt, Endi...` |
 
+### bond_schedule.csv
+
+A government's bond schedule exactly as its audited report prints it (a note's annual debt service requirements to maturity): one row per printed year or band of years, then the report's TOTAL row. Hand-kept. Principal and interest are the report's two columns and total is its debt service column, so every row adds up; the rows add to the TOTAL row, which must also read as printed on the page the row cites. This is the debt still owed at the audit's balance-sheet date, not another government's schedule (mapping/debt_schedule.csv is a government's own bond-by-bond detail) and never added to the audited balances.
+
+Schema: `schemas/csv/bond_schedule.schema.json`. Today's file(s): `governments/lancaster-sd/notes/bond_schedule.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `period` | choice | yes | What the row's figures cover: a single year (a 4-digit year), a band of years as the report prints it (`YYYY-YYYY`, first and last year of the band), or the report's own `TOTAL` row, which is written exactly TOTAL and sits last. | `2031-2035` |
+| `principal` | number | yes | Principal due in the period, in whole dollars, as the report prints it. | `11520000` |
+| `interest` | number | yes | Interest due in the period, in whole dollars, as the report prints it. | `12273079` |
+| `total` | number | yes | The period's debt service as the report prints it, in whole dollars: principal plus interest. | `23793079` |
+| `source_doc` | file name | yes | The report as a path inside the government's sources/ folder, without a leading slash (the same form the other hand files use for a document). Every row names the same report. | `ACFR-2025.pdf` |
+| `source_page` | page number | yes | The page of source_doc that prints the schedule; it must be a page of that report. | `73` |
+
 ### capital_bonds.csv
 
 The bond issues behind a government's capital plan, one row per series, as the public notice of sale prints them. Hand-kept: a notice is a web page or a newspaper, not a page of the plan, so it is read and typed here with its address. The capital page shows the principal beside the share of the series this plan would spend (its `plan_label` joins the row to capital_financing.csv); the two are never added or confused, because an issue pays for projects across several plans and years.
@@ -1325,6 +1344,20 @@ Schema: `schemas/csv/population.schema.json`. Today's file(s): `governments/lanc
 | `source_page` | number | column yes, value may be empty | The page of source_doc that prints the figure; blank when the row cites a source_url. | `140` |
 | `source_url` | text | column yes, value may be empty | The outside page or file that prints the figure, as a full http(s) address; blank when the row cites a document in the repository. | `https://www2.census.gov/programs-surveys/popest/tables/2020-2025/ci...` |
 | `evidence` | text | yes | Where on that page or in that file the figure sits: the row and column label as printed. | `Row 'Lancaster city, Pennsylvania'; column 'Population Estimate (as...` |
+
+### presented_projection.csv
+
+A government's own multi-year forecast as it presented it at a public meeting, one row per year: the revenue and expenditure totals the presentation printed, and the net it showed. Hand-kept, because a presentation is a slide and no document prints it. These are the government's figures, not this site's model (that is scripts/build_projections.py): the site shows them beside its own projection and never mixes the two. Every row cites the moment the forecast was on screen.
+
+Schema: `schemas/csv/presented_projection.schema.json`. Today's file(s): `governments/lancaster-sd/notes/presented_projection.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `year` | year | yes | The forecast year the row is for, between 2000 and 2100. | `2028` |
+| `revenue` | number | yes | The year's total revenue as the presentation printed it, in whole dollars. | `294990647` |
+| `expenditures` | number | yes | The year's total expenditures as the presentation printed them, in whole dollars. | `309575449` |
+| `net` | number | yes | The surplus or shortfall the presentation printed for the year, in whole dollars: revenue minus expenditures, so a deficit is negative and keeps its minus sign. | `-14584802` |
+| `source_ref` | id | yes | The moment the forecast was on screen: a ref_id in notes/meeting_refs.csv whose row is `kind: shown` and has a `checked` date (scripts/check_dataset.py fails an unknown id, a row that is not a slide, or a draft). The site links the forecast to the video at that second. Every row of one forecast names the same moment, because one presentation showed it. | `sdol-2026-10-13-status-quo-forecast` |
 
 ### project_budget_lines.csv
 

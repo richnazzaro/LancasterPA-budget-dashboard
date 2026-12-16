@@ -74,6 +74,8 @@ GOVERNMENT_CSV = {
     "notes/sign_corrections.csv": "sign_corrections",
     "notes/staffing_corrections.csv": "staffing_corrections",
     "notes/context_facts.csv": "context_facts",
+    "notes/presented_projection.csv": "presented_projection",
+    "notes/bond_schedule.csv": "bond_schedule",
     "notes/meeting_refs.csv": "meeting_refs",
     "content/org_descriptions.csv": "org_descriptions",
     "content/elected_offices.csv": "elected_offices",

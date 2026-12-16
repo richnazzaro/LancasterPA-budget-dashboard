@@ -60,6 +60,8 @@ features:
   income_sources: auto                   # shown when mapping/income_sources.csv has rows
   roles: auto                            # the staff roles page, from mapping/state_staff.yaml and the state's staff report
   meeting_refs: auto                     # mapping/meetings.csv + mapping/meeting_videos.csv + notes/meeting_refs.csv -> web/data/lancaster-sd/meetings.json (scripts/build_meetings.py): every cited moment links into the recording
+  presented_projection: auto             # notes/presented_projection.csv -> web/data/lancaster-sd/presented_projection.json (scripts/build_presented_projection.py): the District's own five-year forecast as presented at a meeting, shown beside this site's model and never mixed with it
+  bond_schedule: auto                    # notes/bond_schedule.csv -> web/data/lancaster-sd/bond_schedule.json (scripts/build_bond_schedule.py): the audit's annual debt service to maturity, as its note prints it
 
 # --- Words and site text ----------------------------------------------------------------------------------------
 # Words come from kinds/school_district.yaml. Add a `vocabulary:` block here only to override one for this district.
