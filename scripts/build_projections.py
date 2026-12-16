@@ -7,7 +7,8 @@ model, apart from every printed number, and nothing else on the site reads the f
 The model ("current services, current law"), for each year after the newest budget:
 
   spending other than debt  = the newest budget's, grown by the forecast price change for the year
-                              (mapping/inflation_forecast.csv, one published figure per year)
+                              (mapping/inflation_forecast.csv, one published figure per year); a comparison
+                              row grows it at its own CAGR over every budget year the site holds instead
   debt service              = the scenario content/projection.yaml names (mapping/financing_scenario_years.csv); with no
                               scenario, debt stays inside spending and grows with it
   property tax              = the newest budget's real-estate line, grown only by the mean yearly growth of the printed
@@ -281,6 +282,11 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
     r_chg = statistics.mean(r["nominal"] for r in charge_rows) if b["charge"] else 0.0
     r_real = statistics.mean(r["real"] for r in used) if used else None
 
+    # Spending other than debt: its own CAGR over every budget year the site holds. Only the comparison row uses
+    # it; the main line grows spending by the forecast price change.
+    nd_hist = [hist[y]["spend"] - hist[y]["debt"] for y in ys]
+    g_spend = (nd_hist[-1] / nd_hist[0]) ** (1 / (ys[-1] - ys[0])) - 1 if nd_hist[0] > 0 else None
+
     # The forecast price change, one published figure per projected year.
     years = list(range(base_y + 1, base_y + 1 + int(m["horizon"])))
     fc = {int(r["year"]): r for r in _rows(gov.mapping / "inflation_forecast.csv")}
@@ -358,7 +364,8 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                   "note": ref(ib["note"]["doc"], ib["note"]["page"]),
                   "as_of": ib["as_of"], "rate": b["interest"] * share / b0}
 
-    def run(shift=0.0, other_rule="nominal", interest_rule=None, charges=True, share=None, debt_years=None):
+    def run(shift=0.0, other_rule="nominal", interest_rule=None, charges=True, share=None, debt_years=None,
+            spend_growth=None):
         interest_rule = interest_rule or ("balance" if ib else "held")
         s = ib_out["share"] if share is None and ib else share
         nd, prop, oth = b["spend"] - b["debt"], b["prop"], b["other"]
@@ -367,7 +374,7 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
         out = []
         for k, y in enumerate(years):
             pi = infl[k]["pct"] + shift
-            nd *= 1 + pi
+            nd *= 1 + (pi if spend_growth is None else spend_growth)
             prop *= 1 + g_av
             step = (1 + r_real) * (1 + pi) if other_rule == "real" else (1 + r_nom)
             oth *= step
@@ -400,6 +407,9 @@ def build(gov, data_dir: Path | None = None) -> dict | None:
                 "last": {"shortfall": rows[-1]["shortfall"], "rise": rows[-1]["rise"]}}
     sensitivity = [sens("Inflation 1 point lower each year (spending only)", run(shift=-0.01)),
                    sens("Inflation 1 point higher each year (spending only)", run(shift=0.01)),
+                   *([sens(f"Spending keeps its past growth rate ({'+' if g_spend >= 0 else '−'}{abs(g_spend) * 100:.2f}% a year "
+                            f"over the {len(ys) - 1} yearly changes from {ys[0]} to {ys[-1]}) instead of the inflation forecast",
+                            run(spend_growth=g_spend))] if g_spend is not None else []),
                    *([sens(f"Other income keeps its past gap to prices ({'+' if r_real >= 0 else '−'}{abs(r_real) * 100:.2f}% a year "
                                 "after inflation) while prices rise as forecast",
                                 run(other_rule="real"))] if used else []),
