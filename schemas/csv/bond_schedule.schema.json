@@ -54,6 +54,15 @@
         "23793079"
       ]
     },
+    "sinking": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The deposit into sinking funds the report prints under the schedule's TOTAL line, in whole dollars, on the TOTAL row only (blank on every period row). It is held to repay bonds and is not part of the year-by-year debt service: it is carried so the page can print the line, and it is never added to the principal or the interest above it.",
+      "pattern": "^\\d*$",
+      "examples": [
+        "30590000"
+      ]
+    },
     "source_doc": {
       "type": "string",
       "x-type": "file name",
@@ -74,5 +83,27 @@
         "73"
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "description": "A deposit into sinking funds is printed once, under the schedule's TOTAL line: only the TOTAL row may carry a `sinking` figure.",
+      "if": {
+        "required": [
+          "period"
+        ],
+        "properties": {
+          "period": {
+            "pattern": "^(?!TOTAL$)"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sinking": {
+            "maxLength": 0
+          }
+        }
+      }
+    }
+  ]
 }

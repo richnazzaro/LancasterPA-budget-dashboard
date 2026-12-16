@@ -1871,8 +1871,15 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .debt-sched td:nth-child(3) { white-space: nowrap; }
 .debt-sched th.num, .debt-sched td.num { white-space: nowrap; }
 .debt-sched tr.sched-all th, .debt-sched tr.sched-all td { font-weight: 600; border-top: 2px solid var(--fg); }
-/* The Overview bond schedule (app.js bondScheduleHTML): the audit's own Total line ends the table. */
+/* The Overview bond schedule (app.js bondScheduleHTML): one bar per printed period over the table that splits each
+   period into principal and interest, ending on the audit's own Total line. On a phone the four columns narrow to fit
+   the screen (the period head wraps), so the Total column stays in view without a sideways scroll. */
+.bond-fig { margin: 0 0 20px; }
 .bond-sched tfoot th, .bond-sched tfoot td { font-weight: 700; border-top: 2px solid var(--fg); }
+@media (max-width: 639px) {
+  .bond-sched th, .bond-sched td { padding-left: 8px; padding-right: 8px; }
+  .bond-sched thead th:first-child { white-space: normal; }
+}
 .debt-sched-years th, .debt-sched-years td { padding-left: 8px; padding-right: 8px; }
 .debt-sched-years thead th { vertical-align: bottom; }
 @media (max-width: 639px) { .debt-sched { min-width: 40rem; } .debt-sched-years { min-width: 60rem; } }

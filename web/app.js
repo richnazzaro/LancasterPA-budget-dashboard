@@ -5687,7 +5687,7 @@
     if (route.name === 'home' && has('presented_projection')) await loadPresentedForecast();
     if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };
@@ -8170,9 +8170,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const ppHead = (k) => esc(mtPlainFill(k, {}));
   /* ---------- The debt schedule the audit prints (Overview) ----------
      bond_schedule.json holds the annual debt-service schedule an audit prints: {"source_doc", "source_page",
-     "years": [{"period", "principal", "interest", "total"}], "total": {...}}. A period is printed as the audit prints it
-     (a year, or a span of years), so it is never re-labelled through yl(). Every figure links its audit page. Nothing
-     renders without the file, and only where the government's content names the panel's title. */
+     "years": [{"period", "principal", "interest", "total"}], "total": {..., "sinking"}}. A period is printed as the audit
+     prints it (a year, or a span of years), so it is never re-labelled through yl(). A bar per printed period carries
+     that period's total service; the table under the bars carries the principal-and-interest split and the report's own
+     TOTAL row, and every figure links its audit page. The sinking-fund line the report prints under the TOTAL is a
+     separate figure, held to repay bonds and never added to the schedule. Nothing renders without the file, and only
+     where the government's content names the panel's title. Words: content/*.md `bs_*`; CSS `.bond-fig`, `.bond-sched`. */
   const BSF = new Map();                      // data_path -> bond_schedule.json, or null when there is none
   async function loadBondSchedule() {
     const p = CFG.data_path;
@@ -8187,17 +8190,52 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const link = (v, p = page) => `<a class="src" href="${esc(href(p))}" target="_blank" rel="noopener" title="${esc(mtPlainFill('bs_link_title', { document: doc }))}" aria-label="${esc(mtPlainFill('bs_link_aria', { text: money(v), document: doc }))}">${money(v)}</a>`;
     const row = (x, tag = '') => `<tr${tag}><th scope="row">${esc(x.period)}</th><td class="num">${link(x.principal)}</td><td class="num">${link(x.interest)}</td><td class="num">${link(x.total)}</td></tr>`;
     const tot = B.total || {};
+    const first = B.years[0].period, last = B.years[B.years.length - 1].period;
+    // The one sentence over the bars: the schedule's own total, and the last period it prints.
+    const lead = tot.total != null
+      ? `<p class="panel-note">${mtFill('bs_lead', { total: link(tot.total), through: last }, ['total'])}</p>` : '';
+    // The bars' alternative text names every period and its figure, and points at the table for the split.
+    const values = B.years.map((x) => `${x.period} ${money(x.total)}`).join('; ');
+    const aria = mtPlainFill('bs_chart_aria', { title: mtPlainFill('bs_title', {}), first, last, values });
     const sink = tot.sinking != null ? tot.sinking : null;
     const sinking = sink != null
       ? `<p class="panel-note after">${mtFill('bs_sinking_amount', { sinking: link(sink) }, ['sinking'])}</p>`
       : B.total ? `<p class="panel-note after">${mtFill('bs_sinking', {})}</p>` : '';
     return `<section class="panel" id="sec-bonds" tabindex="-1" aria-labelledby="bonds-t">
-      <h2 class="panel-title" id="bonds-t">${ppHead('bs_title')}</h2>
+      <h2 class="panel-title" id="bonds-t">${ppHead('bs_title')}</h2>${lead}
+      <figure class="bond-fig"><div class="chart-box short"><canvas id="bond-sched-c" role="img" aria-label="${esc(aria)}"></canvas></div></figure>
       <div class="table-scroll"><table class="table bond-sched" aria-label="${ppHead('bs_title')}">
         <thead><tr><th scope="col">${ppHead('bs_head_period')}</th><th scope="col" class="num">${ppHead('bs_head_principal')}</th><th scope="col" class="num">${ppHead('bs_head_interest')}</th><th scope="col" class="num">${ppHead('bs_head_total')}</th></tr></thead>
         <tbody>${B.years.map((x) => row(x)).join('')}</tbody>
         ${B.total ? `<tfoot>${row({ ...tot, period: mtPlainFill('bs_total_label', {}) })}</tfoot>` : ''}</table></div>
       <p class="panel-note">${mtFill('bs_note', {})}</p>${sinking}</section>`;
+  }
+  /* The bars over that table: one per printed period, its total service on a money axis from zero, the period labels as
+     printed (a span of years is one bar). No label is ever skipped (`autoSkip: false`): under 640px they stand upright so
+     every period stays named, and a window narrowed across that breakpoint re-fits them. The table under the chart
+     carries the principal and interest split and the audit page links. */
+  function drawBondSchedule() {
+    const B = BSF.get(CFG.data_path), cv = $('bond-sched-c');
+    if (!window.Chart || !cv || !B || !B.years || !B.years.length) return;
+    const th = chartTheme();
+    let tickFmt = null, tickSource = null;
+    const tickText = (n, ticks) => { if (tickSource !== ticks) { tickSource = ticks; tickFmt = moneyTicks(ticks); } return tickFmt(n); };
+    const ch = new Chart(cv, { type: 'bar',
+      data: { labels: B.years.map((x) => x.period), datasets: [{ label: mtPlainFill('bs_title', {}), data: B.years.map((x) => x.total),
+        backgroundColor: CMP, borderWidth: 0, borderRadius: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
+        plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (c) => money(c.raw) } } },
+        scales: { x: { grid: { display: false }, ticks: { color: INK, autoSkip: false, maxRotation: 90, minRotation: 0 } },
+          y: { beginAtZero: true, ticks: { color: th.tick, callback: (n, i, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } } } });
+    charts.push(ch);
+    const mq = matchMedia('(max-width: 639px)');
+    const turn = () => {
+      if (!charts.includes(ch)) return;
+      const r = mq.matches ? 90 : 0, t = ch.options.scales.x.ticks;
+      if (t.minRotation !== r || t.maxRotation !== r) { t.minRotation = r; t.maxRotation = r; ch.update('none'); }
+    };
+    turn();
+    mq.addEventListener?.('change', turn);
   }
 
   /* ---------- Staff counts (the Overview's Staff section where a government prints staff as counts) ----------
