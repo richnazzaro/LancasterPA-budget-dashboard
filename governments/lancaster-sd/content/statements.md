@@ -6,6 +6,8 @@
 <!-- block: statements_title -->
 Statements in public meetings
 <!-- block: statements_lead -->
-Staff and officials said these things at public meetings. Each is quoted, dated and linked to the recording. They are what was said, not figures from the District's budget forms, which remain the record.
+Staff and officials said these things at public meetings, and these slides were shown at them. Each is dated and linked to the recording. They are what was said and shown, not figures from the District's budget forms, which remain the record.
 <!-- block: statements_refs -->
 sdol-2026-10-13-status-quo-deficit
+sdol-2026-10-13-debt-indebtedness
+sdol-2026-10-13-debt-five-year-plan
