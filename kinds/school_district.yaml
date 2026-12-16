@@ -43,6 +43,13 @@ text:                            # sentences that differ by kind (inline Markdow
   units_note: Functions as the budget form prints them. Select one to see its line items.
   figures_note: Every figure on the District pages is one of these.
   years_note: Each year shows the District's budget for that school year.
+  # Totals by Year draws two lines, the money going out and the money coming in, so the gap between them reads by eye.
+  trend_out_label: Money out                       # the line for what the year spends; the Show values table's first money column
+  trend_in_label: Money in                         # the line for what the year takes in (the Income Sources total); its column
+  trend_both_label: Money out and money in         # opens the panel's note above the chart
+  trend_gap_head: Gap                              # the Show values table's last column: money in minus money out
+  trend_gap_note: "Money in minus money out. A figure in parentheses is money spent that did not come in."
+  trend_aria_series: "{out} and {in}, two lines, so the gap between them reads by eye."   # web/app.js trendHTML(): the chart's accessible name; {out}/{in} are the two labels above
   department_figure_word: Spending
   primary_fund_note: "The {fund} is {possessive} main account. All funds together: {total}."   # web/app.js: under the fund's name on the Overview; {total} is the all-funds spending figure, linked and labelled calculated
   per_resident_title: Per resident   # the Overview's per-resident panel and its contents-rail entry (web/app.js perResidentHTML); <= 34 characters; a kind without it has no panel
