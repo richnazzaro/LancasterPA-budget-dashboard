@@ -453,11 +453,23 @@
         }
       },
       "then": {
-        "properties": {
-          "confirm_doc": {
-            "minLength": 1
+        "description": "A checked slide needs evidence of what was on screen: a screen still, a printed document that carries it, or — where neither exists — a person's own reading of the moment (basis slide).",
+        "anyOf": [
+          {
+            "properties": {
+              "confirm_doc": {
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "basis": {
+                "const": "slide"
+              }
+            }
           }
-        }
+        ]
       }
     }
   ]
