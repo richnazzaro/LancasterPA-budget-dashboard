@@ -1,34 +1,14 @@
-# The Overview's two panels that read the District's own documents.
-# Read by web/app.js presentedForecastHTML() and bondScheduleHTML().
-# Each panel shows only where its JSON was built and its title below is set.
-# With no file, nothing shows, not even the heading.
+# The Overview's words for the District's own documents.
+# Read by web/app.js bondScheduleHTML() (bs_*) and by Totals by Year for the years the District itself forecast (trend_*):
+# the note under the chart, and the tooltip on each forecast figure's link to the meeting it was presented at.
+# The bond schedule panel shows only where its JSON was built and its title below is set; with no file, nothing shows,
+# not even the heading. The forecast's note shows only where the forecast file was built and its moment is on file.
 
-<!-- block: pf_title -->
-The District's forecast
+<!-- block: trend_presented_note -->
+These years are the District's own forecast, presented at its Committee of the Whole meeting on {{date}}. The District assumes revenue rising 2.2% a year from its 2027 base; this is a forecast, not a budget.
 
-<!-- block: pf_sentence -->
-The District presented this forecast on October 13, 2026. It assumes revenue rising 2.2% a year from its 2027 base. This site's own revenue path is slower.
-
-<!-- block: pf_head_year -->
-Year
-
-<!-- block: pf_head_in -->
-District money in
-
-<!-- block: pf_head_out -->
-District money out
-
-<!-- block: pf_head_net -->
-District surplus/(deficit)
-
-<!-- block: pf_head_site -->
-This site's surplus/(deficit)
-
-<!-- block: pf_site_title -->
-Open the Budget Projection page, where this site's figures are worked out
-
-<!-- block: pf_note -->
-The District's figures are as it presented them, and each opens the recording at that moment. The last column is this site's own arithmetic, not a District figure.
+<!-- block: trend_proj_src_title -->
+The District's own forecast, presented at {{meeting}}, {{date}} — watch at {{time}}.
 
 <!-- block: bs_title -->
 Bond schedule

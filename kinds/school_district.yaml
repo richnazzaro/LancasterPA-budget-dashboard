@@ -42,7 +42,7 @@ text:                            # sentences that differ by kind (inline Markdow
   units_title: Spending by Function          # generic default; the heading of an area's function list
   units_note: Functions as the budget form prints them. Select one to see its line items.
   figures_note: Every figure on the District pages is one of these.
-  years_note: Each year shows the District's budget for that school year.
+  years_note: Each year shows the District's budget for that school year{projections}.
   # Totals by Year draws two lines, the money going out and the money coming in, so the gap between them reads by eye.
   trend_out_label: Money out                       # the line for what the year spends; the Show values table's first money column
   trend_in_label: Money in                         # the line for what the year takes in (the Income Sources total); its column
