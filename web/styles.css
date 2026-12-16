@@ -372,6 +372,10 @@ a.src:hover, a.src:focus-visible { border-bottom-color: currentColor; }
 a.src-video::after { content: "\25B6\FE0E"; content: "\25B6\FE0E" / ""; display: inline-block; margin-left: .35em; font-size: .7em; line-height: 1; vertical-align: .08em; text-decoration: none; }
 .mt-statement { overflow-wrap: anywhere; }
 .mt-statement a.src { white-space: normal; }
+/* The screen still of a slide shown at a meeting, under its sentence: a hairline-framed image the width of the column,
+   never wider (no sideways scroll at 375px), opening the moment it was shown. No box, no shadow, no colour of its own. */
+.mt-slide { margin: 16px 0 0; }
+.mt-slide img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 2px; }
 
 .notice { margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--fg); border-radius: 2px; color: var(--muted); font-size: 14px; line-height: 20px; text-align: left; }
 details.values { margin-top: 12px; }

@@ -62,6 +62,11 @@ text:
   debt: >-
     The District's debt service is inside its spending and grows with it. This site holds no payment schedule for
     it.
+  forecast_ref: sdol-2026-10-13-status-quo-forecast   # the moment the District showed its own five-year projection (notes/meeting_refs.csv). The sentence below shows once that moment is checked, and is left out while it is a draft
+  forecast_note: >-
+    The District has a five-year projection of its own: the forecast presented at its Committee of the Whole
+    meeting on October 13, 2026, built on the District's assumptions. It is not this page's arithmetic.
+  forecast_link: Watch the District present it
   limits:
     - It does not predict a recession or a new labor contract. It does not predict a change in state funding or the reassessment's effect. It does not predict any decision the District has not made.
     - It assumes the share of tax collected stays as budgeted. It assumes the mix of income stays as budgeted too. It also assumes one-time money does not recur.

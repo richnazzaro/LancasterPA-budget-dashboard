@@ -7470,6 +7470,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <h2 class="panel-title" id="pjn-${id}-t">${esc(title)}</h2>${body}</section>`;
     const note = (h) => `<p class="panel-note">${h}</p>`;
     const showBal = start.v > 0;
+    // The government's own forecast, where it presented one at a meeting: the lede's sentence that it prints no
+    // multi-year projection of its own is qualified by a link to that moment, and only once the moment is checked (the
+    // file holds it). `forecast_ref`, `forecast_note` and `forecast_link` are the content file's own words; with no
+    // moment, no `features.meeting_refs` or no keys, the lede stands as written.
+    let forecast = '';
+    if (X.forecast_ref && X.forecast_note && X.forecast_link && has('meeting_refs')) {
+      await loadMeetings();
+      if (mtRef(X.forecast_ref)) forecast = `<p class="lede-sm prj-status">${esc(X.forecast_note)} ${mtLink(esc(X.forecast_link), X.forecast_ref)}.</p>`;
+    }
 
     // Where it starts: the newest budget's printed totals and the gap the model carries forward.
     const balText = start.v <= 0 ? X.balance_none : P.runs_out ? X.balance : X.balance_lasts;
@@ -7548,7 +7557,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <ul class="prj-list prj-docs">${P.docs.map((d, i) => `<li>${prjSrc(P, esc(d.title), { d: i, p: 1 }, ' cite prj-c')}${d.url ? ` (${out(d.url, 'published here')})` : ''}${d.note ? `. ${esc(d.note)}` : ''}</li>`).join('')}</ul></details>`;
 
     const html = `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(P.title)}</h1>
-        <p class="lede-sm">${fill(X.lede)}</p>${P.stage && X.stage_note ? `<p class="lede-sm prj-status">${fill(X.stage_note)}</p>` : ''}</header>
+        <p class="lede-sm">${fill(X.lede)}</p>${forecast}${P.stage && X.stage_note ? `<p class="lede-sm prj-status">${fill(X.stage_note)}</p>` : ''}</header>
       ${panel('start', 'Where it starts', startP)}
       ${panel('next', 'The next five years', table + interestNote + work)}
       ${panel('tax', 'If the tax closed the gap', tax)}
@@ -7961,7 +7970,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
   }
   /* A dated statement: who said it (by title), at which meeting, on what date (the date is the link), and the words. A
      `questions` or `context` ref adds one sentence naming the printed document it concerns, whose page opens like any
-     other source page. A `standalone` ref has no document. A `shown` ref (a slide) has no speaker and says so. '' when the moment is not in the file. */
+     other source page. A `standalone` ref has no document. A `shown` ref (a slide) has no speaker and says so, and a
+     `shown` ref carrying a `still` (a cropped frame under the government's sources folder, published like a document)
+     draws that frame inline under the sentence, opening the moment it was shown. '' when the moment is not in the file. */
   function mtStatement(refId) {
     const r = mtRef(refId);
     if (!r) return '';
@@ -7975,7 +7986,21 @@ ${L.columns.map((keys) => `        <div class="about-col">
       const doc = `<a class="src" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_doc_title', { document: name }))}" aria-label="${esc(mtPlainFill('meeting_doc_aria', { document: name }))}">${esc(name)}</a>`;
       rel = ` <span class="mt-about">${mtFill(ref.relation === 'questions' ? 'meeting_questions' : 'meeting_context', { document: doc, dated: a.dated ? longDate(a.dated) : '' }, ['document'])}</span>`;
     }
-    return `<p class="mt-statement">${say}${rel}</p>`;
+    return `<p class="mt-statement">${say}${rel}</p>${mtStill(r)}`;
+  }
+  /* The screen still of a slide shown at a meeting, drawn under its sentence: the image opens the moment itself in a new
+     tab, and its alternative text is the description a person typed plus the meeting and date. `still` is a path inside
+     the government's sources folder, so it is published and linked the way a document is. '' for any other moment, and
+     for a slide with no still yet (the owner adds one when he has captured the frame). */
+  function mtStill(r) {
+    const ref = r.ref;
+    if (ref.kind !== 'shown' || !ref.still) return '';
+    const date = longDate(r.meeting.date), meeting = r.meeting.title;
+    const desc = String(ref.quote == null ? '' : ref.quote).replace(/<[^>]+>/g, '').trim();
+    const alt = [desc, `${meeting}, ${date}`].filter(Boolean).join(' — ');
+    const slots = { text: alt, meeting, date, time: mtClock(ref.start) };
+    const src = `${CFG.pdf_path}${String(ref.still).split('/').map(encodeURIComponent).join('/')}`;
+    return `<figure class="mt-slide"><a class="src" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_slide_title', slots))}" aria-label="${esc(mtPlainFill('meeting_slide_aria', slots))}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></a></figure>`;
   }
   // The small link a change note or a project decision carries for a moment it cites (source_ref): the kind's words
   // (`meeting_link_word`) as the link text, the time in the tooltip. '' when the file does not hold the moment, so a

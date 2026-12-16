@@ -638,6 +638,9 @@ Schema: `schemas/projection.schema.json`. Edited by: whoever sets up a governmen
 | `text.debt` | text | yes | The debt scenario the projection carries, that its totals include existing debt, and that no option has been chosen and no bonds sold. |  |
 | `text.reassessment` | text | no | Shown under the rate table when the newest year is a reassessment year, so a projected rate is never compared with the rate before the reassessment. |  |
 | `text.stage_note` | text | no | Shown under the lede when the newest year is still a proposal: the page says it is not adopted and when the vote is. |  |
+| `text.forecast_ref` | text | no | The meeting moment (a ref_id in notes/meeting_refs.csv, a `kind: shown` slide) where the government presented its own multi-year projection. With forecast_note and forecast_link, the page adds one sentence under the lede qualifying its "prints no multi-year projection" line, and only once that moment is checked (it is in meetings.json): a government whose presentation is not published as a document still has one, shown on screen at that meeting. |  |
+| `text.forecast_note` | text | no | The sentence under the lede: the government's own projection is the one it presented at that meeting, on its own assumptions, and is not this page's arithmetic. Plain text, no {slots}. |  |
+| `text.forecast_link` | text | no | The link text that closes that sentence, opening the moment in the meeting video (a full stop is added after it). Plain text, no {slots}. |  |
 | `text.limits` | list of text | yes | What the page does not predict or cover, one short sentence each. |  |
 
 ## `governments/<id>/content/rules/tax_limit.yaml`
