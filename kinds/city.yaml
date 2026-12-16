@@ -25,17 +25,8 @@ text:                            # sentences that differ by kind (inline Markdow
   meeting_watch_title: "Watch at {{time}} — {{meeting}}, {{date}}"   # web/app.js mtLink(): the tooltip; {{time}} is H:MM:SS into the video
   meeting_watch_aria: "{{text}}: watch this moment of the {{meeting}} video, {{date}}, at {{time}}"   # web/app.js mtLink(): the accessible name
   meeting_watch_aria_dated: "{{text}}: watch this moment of the {{meeting}} video at {{time}}"   # mtLink(): the accessible name when the link text is the date itself (so the date is not read twice)
-  meeting_statement: "The {{role}} said at the {{meeting}} on {{date}}: “{{quote}}”"   # web/app.js mtStatement(): a dated statement of a said moment; {{date}} is the link to the moment
-  meeting_shown: "Shown on screen at the {{meeting}} on {{date}}; not published as a document: {{quote}}"   # mtStatement(): a moment of kind shown (a slide or exhibit, no speaker); {{quote}} is the description a person typed, in its own words (never in quotation marks: it is not something said); {{date}} is the link
-  meeting_slide_title: "Open this slide at the moment it was shown — {{meeting}}, {{date}}, at {{time}}"   # web/app.js mtStill(): the tooltip on a shown moment's screen still ({{time}} is H:MM:SS into the video)
-  meeting_slide_aria: "{{text}}: open the slide, {{meeting}}, {{date}}"   # mtStill(): the still's accessible name; {{text}} is its own alternative text (the description, the meeting and the date)
   meeting_part: "Part {{part}}"   # mtLink(): added to the tooltip and accessible name when the meeting has more than one video
-  meeting_questions: "This calls into question what the {{document}} (dated {{dated}}) prints. The printed figure stands."   # mtStatement(): the document is dated before the meeting
-  meeting_context: "This was said about what the {{document}} (dated {{dated}}) prints."   # mtStatement(): a statement about a printed document, dated before, on or after the meeting (a document dated on or after the meeting can only be context)
-  meeting_doc_title: "Open the {{document}}"   # mtStatement(): the tooltip on the printed document's link
-  meeting_doc_aria: "{{document}}: open the page this statement is about"   # mtStatement(): its accessible name
   meeting_link_word: "Meeting video"   # web/app.js mtNote(): the link text beside a change note or a project decision that cites a moment; the time is in its tooltip
-  meeting_standalone: "No document this site cites prints this."   # mtStatement(): a statement no printed document addresses
   changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
   departments_title: Departments
   departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.

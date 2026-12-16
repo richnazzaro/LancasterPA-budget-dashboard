@@ -3295,7 +3295,7 @@
       ${departmentsPanelHTML(k)}
       ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${bondScheduleHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      ${yearEndHTML()}${bondScheduleHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -3306,7 +3306,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}${bondScheduleHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}${bondScheduleHTML()}${perResidentHTML()}</div>`;
   }
 
 
@@ -8111,40 +8111,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const title = (titleKey && mtPlainFill(titleKey, slots)) || mtPlainFill('meeting_watch_title', slots);
     return `<a class="src src-video" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(aria)}">${text}</a>`;
   }
-  /* A dated statement: who said it (by title), at which meeting, on what date (the date is the link), and the words. A
-     `questions` or `context` ref adds one sentence naming the printed document it concerns, whose page opens like any
-     other source page. A `standalone` ref has no document. A `shown` ref (a slide) has no speaker and says so, and a
-     `shown` ref carrying a `still` (a cropped frame under the government's sources folder, published like a document)
-     draws that frame inline under the sentence, opening the moment it was shown. '' when the moment is not in the file. */
-  function mtStatement(refId) {
-    const r = mtRef(refId);
-    if (!r) return '';
-    const ref = r.ref, a = ref.about;
-    // a slide or exhibit (kind shown) has no speaker: its own sentence, never an empty role
-    const say = mtFill(ref.kind === 'shown' ? 'meeting_shown' : 'meeting_statement', { role: ref.role, meeting: r.meeting.title, date: mtLink(esc(longDate(r.meeting.date)), refId), quote: ref.quote }, ['date']);
-    let rel = ref.relation === 'standalone' && ref.kind !== 'shown' ? ` <span class="mt-about">${mtFill('meeting_standalone', {})}</span>` : '';
-    if (a && a.path && (ref.relation === 'questions' || ref.relation === 'context')) {
-      const name = (D.docs || []).includes(a.path.split('/').pop()) ? docLabel(D.docs.indexOf(a.path.split('/').pop())) : a.path.split('/').pop().replace(/\.pdf$/i, '');
-      const href = `${CFG.pdf_path}${a.path.split('/').map(encodeURIComponent).join('/')}${a.page ? `#page=${encodeURIComponent(a.page)}` : ''}`;
-      const doc = `<a class="src" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_doc_title', { document: name }))}" aria-label="${esc(mtPlainFill('meeting_doc_aria', { document: name }))}">${esc(name)}</a>`;
-      rel = ` <span class="mt-about">${mtFill(ref.relation === 'questions' ? 'meeting_questions' : 'meeting_context', { document: doc, dated: a.dated ? longDate(a.dated) : '' }, ['document'])}</span>`;
-    }
-    return `<p class="mt-statement">${say}${rel}</p>${mtStill(r)}`;
-  }
-  /* The screen still of a slide shown at a meeting, drawn under its sentence: the image opens the moment itself in a new
-     tab, and its alternative text is the description a person typed plus the meeting and date. `still` is a path inside
-     the government's sources folder, so it is published and linked the way a document is. '' for any other moment, and
-     for a slide with no still yet (the owner adds one when he has captured the frame). */
-  function mtStill(r) {
-    const ref = r.ref;
-    if (ref.kind !== 'shown' || !ref.still) return '';
-    const date = longDate(r.meeting.date), meeting = r.meeting.title;
-    const desc = String(ref.quote == null ? '' : ref.quote).replace(/<[^>]+>/g, '').trim();
-    const alt = [desc, `${meeting}, ${date}`].filter(Boolean).join(' — ');
-    const slots = { text: alt, meeting, date, time: mtClock(ref.start) };
-    const src = `${CFG.pdf_path}${String(ref.still).split('/').map(encodeURIComponent).join('/')}`;
-    return `<figure class="mt-slide"><a class="src" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(mtPlainFill('meeting_slide_title', slots))}" aria-label="${esc(mtPlainFill('meeting_slide_aria', slots))}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></a></figure>`;
-  }
   // The small link a change note or a project decision carries for a moment it cites (source_ref): the kind's words
   // (`meeting_link_word`) as the link text, the time in the tooltip. '' when the file does not hold the moment, so a
   // government with no checked moment shows nothing extra.
@@ -8152,17 +8118,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const word = mtPlainFill('meeting_link_word', {});
     return word && mtRef(refId) ? mtLink(esc(word), refId) : '';
   }
-  /* The Overview's dated statements: content `statements_refs` lists the ref_ids (spaces between), `statements_title`
-     and `statements_lead` are the words. Only moments the file holds are shown; with none, no heading and nothing. */
-  function statementsHTML() {
-    if (!has('meeting_refs')) return '';
-    const items = mtPlainFill('statements_refs', {}).split(/[\s,]+/).filter(Boolean).map((id) => mtStatement(id)).filter(Boolean);
-    if (!items.length) return '';
-    const title = mtPlainFill('statements_title', {}), lead = mtFill('statements_lead', {}, ['lead']);
-    return `<section class="panel" id="sec-statements" tabindex="-1" aria-labelledby="statements-t">
-      <h2 class="panel-title" id="statements-t">${esc(title)}</h2>${lead ? `<p class="panel-note">${lead}</p>` : ''}${items.join('')}</section>`;
-  }
-
   /* ---------- The government's own forecast, as it presented it at a recorded meeting ----------
      presented_projection.json holds the forecast a government presented at a recorded meeting, year by year (built from
      the government's own presented figures): {"source_ref", "years": [{"y", "revenue", "expenditures", "net"}]}. A

@@ -1001,8 +1001,7 @@ def checked_ref_ids(gov) -> set:
 
 
 def source_ref_problem(ref: str, checked: set, gov) -> str | None:
-    """Why a `source_ref` (or a `statements_refs` id) cannot stand, or None when it names a checked moment the site
-    will render. It cannot stand when: the government's meeting_refs feature resolves off (scripts/build_meetings.py
+    """Why a `source_ref` cannot stand, or None when it names a checked moment the site will render. It cannot stand when: the government's meeting_refs feature resolves off (scripts/build_meetings.py
     writes no meetings.json, so the front end would show a reference with no source); the id is unknown; the row is a
     draft; or the row is a resident's statement (a resident is cited only through the staff or official row of the same
     meeting that `confirms` it, and that row is the citation)."""
@@ -1024,26 +1023,6 @@ def source_ref_problem(ref: str, checked: set, gov) -> str | None:
         return (f"source_ref {ref!r} is a resident's statement: cite the staff or official row that confirms it "
                 + (f"({by[0]!r}) instead" if by else "(none exists yet in notes/meeting_refs.csv; add one with `confirms` set to this id)"))
     return None
-
-
-def check_statements(gov) -> int:
-    """The dated statements a government lists on its Overview (content/*.md block `statements_refs`, the ref_ids shown
-    by web/app.js statementsHTML()): each must be a moment in notes/meeting_refs.csv with a `checked` date. An unknown id
-    or a draft fails, so nothing the site shows rests on an unchecked quote. A government with no such block passes."""
-    import markdown_lite
-    print("\nDated statements (content/*.md `statements_refs`):")
-    ids, bad = [], 0
-    for path in sorted(gov.content.glob("*.md")):
-        html = markdown_lite.blocks(path.read_text(encoding="utf-8"), default=path.stem).get("statements_refs")
-        if html is not None:
-            ids += [x for x in re.split(r"[\s,]+", re.sub(r"<[^>]+>", " ", html)) if x]
-    checked = checked_ref_ids(gov)
-    for i in ids:
-        if (why := source_ref_problem(i, checked, gov)):
-            bad += 1
-            print(f"FAIL statements_refs: {why}")
-    print(f"ok   {len(ids)} statement(s) listed, all checked moments" if ids and not bad else (f"{len(ids)} statement(s) listed" if bad else "ok   no statements listed"))
-    return bad
 
 
 def json_diffs(got, want, path: str = "", out: list[str] | None = None) -> list[str]:
@@ -2161,7 +2140,7 @@ def check_one(gov, data: Path | None = None) -> int:
     if module:
         # A family check that serves several governments takes the government (and optionally the JSON folder).
         own = {k: v for k, v in (("gov", GOV), ("data", data)) if k in takes and v is not None}
-        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV) + check_meeting_refs.check(GOV) + check_statements(GOV) + check_presented_projection(GOV) + check_bond_schedule(GOV)
+        cap_failures = check_capital(GOV) + check_projects(GOV) + check_debt(GOV) + check_about(GOV) + check_roles.check(GOV) + check_staff_counts.check(GOV) + check_meeting_refs.check(GOV) + check_presented_projection(GOV) + check_bond_schedule(GOV)
         return max(module.main(extra_failures=build_pages.check(GOV.id), **own), 1 if cap_failures else 0)
     budget = json.loads((GOV.web_data / "budget.json").read_text())
     acc = budget["accounts"]
@@ -2236,7 +2215,6 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_capital(GOV)
     failures += check_projects(GOV)
     failures += check_meeting_refs.check(GOV)
-    failures += check_statements(GOV)
     failures += check_presented_projection(GOV)
     failures += check_bond_schedule(GOV)
     failures += check_debt(GOV)
