@@ -663,6 +663,29 @@
     }
     return pts;
   }
+  /* Totals by Year's second line: the money coming in, for the same years and figures. It is the sum the Income Sources
+     table's All row shows (scoped() over the income lines, the printed total where the book prints one), so the two
+     panels never disagree; a year whose lines carry no income leaves its point empty, never zero. The projection years
+     read the projections' own revenue lines, as their spending already does. */
+  function trendIncome(scope) {
+    const pts = [], fi = S.f ? D.funds.indexOf(S.f) : -1;
+    for (const y of years().slice().sort((a, b) => a - b)) {
+      for (const m of ORDER) {
+        const kk = key(y, m);
+        if (!series(kk)) continue;
+        const l = scoped(kk, { ...scope, kind: 'revenue' }), t = l.length ? printedIncome(totalOf(l, kk), kk, fi) : null;
+        pts.push({ y, m, v: t ? t.v : null, t });
+      }
+    }
+    for (const y of projectionYears()) {
+      const kk = key(y, 'projection'), l = scoped(kk, { ...scope, kind: 'revenue' }), t = l.length ? totalOf(l, kk) : null;
+      pts.push({ y, m: 'projection', v: t ? t.v : null, t });
+    }
+    return pts;
+  }
+  /* Money in minus money out. A shortfall reads in parentheses, ledger red, with no page link: no document prints a
+     subtraction (the gap note under the table says what it is). */
+  const gapCell = (g) => (g < 0 ? `<span class="neg">(${money(Math.abs(g))})</span>` : money(g));
   /* Under the trend: the projection years are the city's estimates, with its printed assumptions (linked to their page),
    * the fund's printed Surplus/(Deficit) when one fund is in view, and, for the General Fund, that the newest year is
      balanced with money drawn from savings (not income) and the projections plan none. Plain muted text: tentative, not alarming. */
@@ -699,18 +722,30 @@
     return `<div class="trend-proj"><p><strong>${yrs} are projections</strong>, not budgets: the city's estimates made with its ${D.projection.after_year} budget, based on its ${assume}.${extra}</p>
       ${groups.length ? `<details class="values proj-assume"><summary>The city's assumptions</summary>${list}</details>` : ''}</div>`;
   }
-  // The legend under a trend: one entry per kind of figure the points hold (shared by Totals by Year and a line item's history).
-  function trendLegend(pts) {
-    const has = (m) => pts.some((p) => p.m === m && p.v != null);
-    return [
-      has('actual') && `<li><i class="ln"></i>Actual</li>`,
-      has('budget') && `<li><i class="ln"></i>Budget</li>`,
-      has('budgeted') && `<li><i class="ln"></i>Budgeted</li>`,
-      has('projected') && `<li><i class="ln dashed"></i>Projected</li>`,
-      has('proposed') && `<li><i class="dot diamond" style="background:${PALETTE[0]}"></i>Proposed</li>`,
-      has('revised') && `<li><i class="dot" style="background:${SEL}"></i>Revised</li>`,
-      has('projection') && `<li><i class="ln dotted proj"></i><i class="dot ring proj"></i>Projection</li>`,
-    ].filter(Boolean).join('');
+  // The legend under a trend: one entry per kind of figure the points hold (shared by Totals by Year and a line item's
+  // history). Totals by Year draws two lines, the money out and the money in (`inPts`): each gets its own row in its own
+  // colour with the same marks, so the solid line, the dashed projected year and the dotted projections read the same way
+  // on both. Returns the whole list (one <ul>, or two stacked), so a caller interpolates it as markup.
+  function trendLegend(pts, inPts = null) {
+    const marks = (p, c = {}) => {
+      const has = (m) => p.some((x) => x.m === m && x.v != null);
+      const st = (col) => (col ? ` style="border-top-color:${col}"` : ''), ring = c.proj ? ` style="border-color:${c.proj}"` : '';
+      return [
+        has('actual') && `<li><i class="ln"${st(c.line)}></i>Actual</li>`,
+        has('budget') && `<li><i class="ln"${st(c.line)}></i>Budget</li>`,
+        has('budgeted') && `<li><i class="ln"${st(c.line)}></i>Budgeted</li>`,
+        has('projected') && `<li><i class="ln dashed"${st(c.line)}></i>Projected</li>`,
+        has('proposed') && `<li><i class="dot diamond" style="background:${c.diamond || PALETTE[0]}"></i>Proposed</li>`,
+        has('revised') && `<li><i class="dot" style="background:${c.revised || SEL}"></i>Revised</li>`,
+        has('projection') && `<li><i class="ln dotted proj"${st(c.proj)}></i><i class="dot ring proj"${ring}></i>Projection</li>`,
+      ].filter(Boolean).join('');
+    };
+    const name = (c, t) => `<li class="lg-series"><i class="ln" style="border-top-color:${c}"></i>${esc(t)}</li>`;
+    if (!inPts) return `<ul class="trend-legend" aria-hidden="true">${marks(pts)}</ul>`;
+    const inC = PALETTE[5] || SEL;
+    const rows = [name(SEL, SENT('trend_out_label')) + marks(pts, { line: SEL, diamond: PALETTE[0], revised: SEL }),
+      name(inC, SENT('trend_in_label')) + marks(inPts, { line: inC, diamond: inC, revised: inC, proj: inC })];
+    return rows.map((r) => `<ul class="trend-legend" aria-hidden="true">${r}</ul>`).join('');
   }
   // Totals by Year: the chart, its legend, the Show values table, and — on the Overview, on the primary fund or All funds
   // (a fund's own view is not what a forecast of the government's year is about), and not inside a Compare with pane,
@@ -720,34 +755,50 @@
     trendScope = scope;
     const pts = trendData(scope);
     if (!pts.some((p) => p.v != null)) return '';
+    // Totals by Year draws the money in beside the money out, so the gap between them reads by eye. A department's or
+    // bureau's Over time pane keeps its one line: that pane is about one side's figures, and its years are already set
+    // against the page's own. A government whose year prints no income line gets no second line, never a flat zero.
+    const inPts = bare ? null : trendIncome(scope);
+    const hasIn = !!inPts && inPts.some((p) => p.v != null);
+    const inAt = (p) => (hasIn ? inPts.find((q) => q.y === p.y && q.m === p.m) : null);
     const has = (m) => pts.some((p) => p.m === m && p.v != null);
-    const legend = trendLegend(pts);
+    const legend = trendLegend(pts, hasIn ? inPts : null);
     // Proposed and Revised sit a few pixels apart on a $0-based axis, so state the revision in words.
     const budgetPts = pts.filter((p) => p.m !== 'projection');
     const ly = budgetPts.length ? Math.max(...budgetPts.map((p) => p.y)) : null;
     const pv = pts.find((p) => p.y === ly && p.m === 'proposed' && p.v != null), rv = pts.find((p) => p.y === ly && p.m === 'revised' && p.v != null);
     const revision = pv && rv ? `<p class="trend-revision">${yl(ly)}: Proposed ${mny(pv.v)} → Revised ${mny(rv.v)}, ${deltaHTML(rv.v - pv.v, pv.v, mny)}</p>` : '';
-    const notes = new Map(), what = trendWhat(scope);
-    const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? fig(p.t, { notes, what }) : '—'}</td></tr>`).join('');
+    const notes = new Map(), what = trendWhat(scope), inWhat = SENT('trend_in_label');
+    const rowsHtml = pts.map((p) => {
+      const q = inAt(p), g = q && q.t && p.t ? q.v - p.v : null;
+      return `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? fig(p.t, { notes, what }) : '—'}</td>`
+        + (hasIn ? `<td class="num">${q && q.t ? fig(q.t, { notes, what: inWhat }) : '—'}</td><td class="num">${g == null ? '—' : gapCell(g)}</td>` : '') + '</tr>';
+    }).join('');
     const hasProj = has('projection');
+    const projYs = pts.filter((p) => p.m === 'projection' && p.v != null).map((p) => p.y);
     const head = bare ? '' : `<h2 class="panel-title" id="tr-t">${esc(title)}</h2>`;
+    const aria = `Totals by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${hasIn ? `${esc(SENT('trend_aria_series').replace('{out}', SENT('trend_out_label')).replace('{in}', SENT('trend_in_label').replace(/^./, (c) => c.toLowerCase())))} ` : ''}${[has('actual') && 'Solid line: actual.', has('budget') && 'Solid line: budget.', has('budgeted') && 'Solid line: budgeted.', has('projected') && 'Dashed line: projected.', has('proposed') && `Hollow diamond: proposed${rv ? '' : ', joined to the year before by a dashed line'}.`, has('revised') && 'Solid dot: revised, joined to the previous figure by a dashed line.'].filter(Boolean).join(' ')}${hasProj ? ` Dotted line with hollow points, on a shaded band: the projections, ${projYs.length > 1 ? `${yl(projYs[0])} and ${yl(projYs[projYs.length - 1])}` : yl(projYs[0])}.` : ''} The table below has the values.`;
+    const headRow = `<tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">${hasIn ? esc(SENT('trend_out_label')) : 'Total'}</th>`
+      + (hasIn ? `<th scope="col" class="num">${esc(SENT('trend_in_label'))}</th><th scope="col" class="num">${esc(SENT('trend_gap_head'))}</th>` : '') + '</tr>';
     const inner = `${head}
-      <p class="panel-note${bare ? ' panel-note-left' : ''}">${kindWordPlain()}${S.f ? ' · ' + esc(fn(S.f)) : ''}. ${SENT('years_note').replace('{projections}', hasProj ? ', then the city\'s projections' : '')}</p>
-      <ul class="trend-legend" aria-hidden="true">${legend}</ul>${revision}
-      <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="Totals by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${[has('actual') && 'Solid line: actual.', has('budget') && 'Solid line: budget.', has('budgeted') && 'Solid line: budgeted.', has('projected') && 'Dashed line: projected.', has('proposed') && `Hollow diamond: proposed${rv ? '' : ', joined to the year before by a dashed line'}.`, has('revised') && 'Solid dot: revised, joined to the previous figure by a dashed line.'].filter(Boolean).join(' ')}${hasProj ? ' Dotted gray line with hollow points, on a shaded band: the city\'s projections.' : ''} The table below has the values."></canvas></div>
+      <p class="panel-note${bare ? ' panel-note-left' : ''}">${hasIn ? esc(SENT('trend_both_label')) : kindWordPlain()}${S.f ? ' · ' + esc(fn(S.f)) : ''}. ${SENT('years_note').replace('{projections}', hasProj ? ', then the projections' : '')}</p>
+      ${legend}${revision}
+      <div class="chart-box short"><canvas id="trend-chart" role="img" aria-label="${aria}"></canvas></div>
       <p class="trend-axis" id="trend-axis"></p>${spikeNotes(scope, S.k)}${projectionNote(scope, pts)}
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${gapNotes(notes)}</details>${bare || (S.f && S.f !== DEFAULT_FUND) ? '' : SENT('overview_forecast_note')}`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead>${headRow}</thead><tbody>${rowsHtml}</tbody></table></div>${gapNotes(notes)}${hasIn ? `<p class="panel-note after">${SENT('trend_gap_note')}</p>` : ''}</details>${bare || (S.f && S.f !== DEFAULT_FUND) ? '' : SENT('overview_forecast_note')}`;
     return bare ? inner : `<section class="panel" aria-labelledby="tr-t">${inner}</section>`;
   }
   function drawTrend() {
     const cv = $('trend-chart');
     if (!cv || !window.Chart || !trendScope) return;
-    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis')));
+    const inPts = trendIncome(trendScope);
+    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis'), false, inPts.some((p) => p.v != null) ? inPts : null));
   }
   /* The trend line chart for a list of points ({ y, m, v }, v null where there is no figure): Totals by Year, and the
      history of one line item (lineHistory). `axisEl` receives the note that the axis does not start at zero; `count`
-     charts positions, not money. */
-  function trendChart(cv, pts, axisEl, count = false) {
+     charts positions, not money. `inPts` (the same list for the money coming in) draws the second line Totals by Year
+     carries; a history passes none and draws one line. */
+  function trendChart(cv, pts, axisEl, count = false, inPts = null) {
     const th = chartTheme();
     const yrs = [...new Set(pts.map((p) => p.y))];
     const projAt = new Set(pts.filter((p) => p.m === 'projection').map((p) => p.y));
@@ -783,6 +834,41 @@
       datasets.push({ label: LABEL.projection, data: yrs.map((_, i) => at(i)), borderColor: CMP, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
         pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: CMP, pointBorderWidth: 1.5 });
     }
+    // The money-in line (Totals by Year): the same marks in its own colour, so the gap between the two lines reads by
+    // eye. Solid for the year's figures, dashed where the year is a projection of the year's end, dotted with hollow
+    // points for the projection years. The money-in line keeps its own colour in the projection band: the out line's
+    // grey there would leave the two lines indistinguishable.
+    const inC = PALETTE[5] || SEL, inL = SENT('trend_in_label'), inOn = !!inPts && inPts.some((p) => p.v != null);
+    if (inOn) {
+      const im = yrs.map((y) => inPts.find((p) => p.y === y && (p.m === 'actual' || p.m === 'projected' || p.m === 'budget' || p.m === 'budgeted')) || null);
+      const il = (m) => `${inL} · ${LABEL[m]}`;
+      datasets.push({
+        label: inL, data: im.map((p) => p?.v ?? null), borderColor: inC, borderWidth: 2, tension: 0, spanGaps: true,
+        pointRadius: 4, pointHoverRadius: 6, pointBorderColor: inC, pointBackgroundColor: (c) => (im[c.dataIndex]?.m === 'projected' ? SURFACE : inC),
+        segment: { borderDash: (c) => (im[c.p1DataIndex]?.m === 'projected' ? [6, 4] : undefined) },
+      });
+      // The year's other figures, as above: the proposal a hollow diamond, the revision a solid dot, each joined to the
+      // year before by a dashed line, in the money-in colour.
+      const iPr = inPts.filter((p) => p.m === 'proposed' && p.v != null).pop(), iRv = inPts.filter((p) => p.m === 'revised' && p.v != null).pop();
+      if (iPr && !iRv) {
+        const pi = yrs.indexOf(iPr.y), ai = im.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < pi).pop();
+        if (ai != null) datasets.push({ label: il('proposed'), data: yrs.map((y, i) => (i === pi ? iPr.v : i === ai ? im[ai].v : null)), borderColor: inC, backgroundColor: inC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0 });
+      }
+      if (iPr) datasets.push({ label: il('proposed'), data: yrs.map((y) => inPts.find((p) => p.y === y && p.m === 'proposed')?.v ?? null), borderColor: inC, backgroundColor: SURFACE, showLine: false, pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 9, borderWidth: 2.5 });
+      if (iRv) {
+        const ri = yrs.indexOf(iRv.y), pi = im.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < ri).pop();
+        datasets.push({ label: il('revised'), data: yrs.map((y, i) => (i === ri ? iRv.v : i === pi ? im[pi].v : null)), borderColor: inC, backgroundColor: inC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false,
+          pointRadius: (c) => (c.dataIndex === ri ? 8 : 0), pointHoverRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointHitRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointBorderColor: SURFACE, pointBorderWidth: 2 });
+      }
+      const iPrj = inPts.filter((p) => p.m === 'projection' && p.v != null);
+      if (iPrj.length) {
+        const nm = defaultMeasure(D.newest_year), anchor = inPts.find((p) => p.y === D.newest_year && p.m === nm && p.v != null);
+        const ai = anchor ? yrs.indexOf(anchor.y) : -1;
+        const at = (i) => (i === ai ? anchor.v : iPrj.find((p) => p.y === yrs[i])?.v ?? null);
+        datasets.push({ label: il('projection'), data: yrs.map((_, i) => at(i)), borderColor: inC, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
+          pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: inC, pointBorderWidth: 1.5 });
+      }
+    }
     const band = { id: 'projBand', beforeDatasetsDraw(chart) {
       if (!projAt.size) return;
       const xs = chart.scales.x, { top, bottom, right } = chart.chartArea, first = yrs.findIndex((y) => projAt.has(y));
@@ -791,7 +877,7 @@
       g.fillStyle = MUTED; g.font = `600 12px ${getComputedStyle(document.documentElement).getPropertyValue('--font')}`; g.textBaseline = 'bottom'; g.fillText('Projection', left + 6, bottom - 4); g.restore(); // at the foot: the line runs high
     } };
     // The line chart does not start at zero (a line shows movement, not size), so the axis says where it starts.
-    const vals = pts.map((p) => p.v).filter((v) => v != null && v > 0);
+    const vals = [...pts, ...(inOn ? inPts : [])].map((p) => p.v).filter((v) => v != null && v > 0);
     let yMin = 0;
     if (vals.length) { const lo = Math.min(...vals) * 0.7, pow = 10 ** Math.floor(Math.log10(lo)); yMin = count && lo < 10 ? 0 : Math.floor(lo / pow) * pow; }
     // A line chart of money gives its ticks the decimals their spacing needs, so none of them repeats (moneyTicks).
@@ -3159,7 +3245,7 @@
       ${departmentsPanelHTML(k)}
       ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      ${yearEndHTML()}${presentedForecastHTML()}${bondScheduleHTML()}${statementsHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -3170,7 +3256,7 @@
         <p class="panel-note">${SENT('departments_note')} Amounts open the source page in the ${esc(bookWord())}.</p>
         ${depPieHTML ? `<div class="with-pie">${ledger}${depPieHTML}</div>` : ledger}${gapNotes(ledgerNotes)}</section>
       ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
+      ${fundFlowPanelHTML(k)}${auditedHTML()}${presentedForecastHTML()}${bondScheduleHTML()}${statementsHTML()}${perResidentHTML()}</div>`;
   }
 
 
@@ -3514,7 +3600,7 @@
     const pv = pts.find((p) => p.m === 'proposed' && p.v != null), rv = pts.find((p) => p.m === 'revised' && p.v != null);
     const revision = pv && rv && pv.v !== rv.v ? `<p class="trend-revision">${yl(rv.y)}: Proposed ${fmtN(pv.v)} → Revised ${fmtN(rv.v)} positions</p>` : '';
     return `<div class="li-hist-body" role="group" aria-label="Budgeted positions, ${esc(name)}">
-      <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>${revision}
+      ${trendLegend(pts)}${revision}
       <div class="chart-box short"><canvas${id ? ` id="${id}"` : ''} role="img" aria-label="Budgeted positions, ${esc(name)}, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: budgeted. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
       <p class="trend-axis"></p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Positions</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
@@ -3523,7 +3609,7 @@
   function salHistoryHTML(name, pts, what = 'Salaries and wages') {
     const rowsHtml = pts.map((p) => `<tr${p.m === 'projection' ? ' class="proj-row"' : ''}><th scope="row">${yl(p.y)}</th><td>${LABEL[p.m]}</td><td class="num">${p.t ? ('calc' in p.t ? fig(p.t, { text: money(p.v) }) : src(money(p.v), p.t.k, p.t.d, p.t.p)) : '—'}</td></tr>`).join('');
     return `<div class="li-hist-body" role="group" aria-label="${esc(what)}, ${esc(name)}">
-      <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
+      ${trendLegend(pts)}
       <div class="chart-box short"><canvas role="img" aria-label="${esc(what)}, ${esc(name)}, by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. Solid line: actual. Dashed line: projected. Hollow diamond: proposed. Solid dot: revised. The table below has the values."></canvas></div>
       <p class="trend-axis"></p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
@@ -4109,7 +4195,7 @@
       ms.has('projection') && 'Dotted gray line with hollow points, on a shaded band: the projection.'].filter(Boolean).join(' ');
     return `<div class="li-hist-body" role="group" aria-label="History of ${esc(name)}">
       ${range ? histRangeHTML(range.years, range.from, range.to) : ''}
-      <ul class="trend-legend" aria-hidden="true">${trendLegend(pts)}</ul>
+      ${trendLegend(pts)}
       <div class="chart-box short"><canvas role="img" aria-label="${esc(name)} by year, ${yl(pts[0].y)} to ${yl(pts[pts.length - 1].y)}. ${marks} The table below has the values."></canvas></div>
       <p class="trend-axis"></p>${notesHTML}
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Figure</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details></div>`;
@@ -5555,6 +5641,10 @@
     if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
     if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
     if (has('meeting_refs')) await loadMeetings(); // change notes, project decisions and the Overview's statements link a moment (once per government)
+    // The Overview's presented forecast and the audit's bond schedule: read only where the government's content names
+    // those panels, so no other government asks for a file it does not have.
+    if (route.name === 'home' && SENT('pf_title')) { await loadPresentedForecast(); if (has('budget_projection')) await loadProjectionFile(); }
+    if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
     let page;
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
@@ -8018,6 +8108,79 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const title = mtPlainFill('statements_title', {}), lead = mtFill('statements_lead', {}, ['lead']);
     return `<section class="panel" id="sec-statements" tabindex="-1" aria-labelledby="statements-t">
       <h2 class="panel-title" id="statements-t">${esc(title)}</h2>${lead ? `<p class="panel-note">${lead}</p>` : ''}${items.join('')}</section>`;
+  }
+
+  /* ---------- The District's own five-year forecast, beside this site's (Overview) ----------
+     presented_projection.json holds the forecast a government presented at a recorded meeting, year by year (built from
+     the government's own presented figures): {"source_ref", "years": [{"y", "revenue", "expenditures", "net"}]}. The
+     Overview sets the District's money in, money out and surplus/(deficit) beside this site's own model's surplus/(deficit)
+     (projection.json, read by the Budget Projection page), so the two forecasts can be read side by side. One sentence,
+     from content, says why they differ. Nothing renders without the file — not even the heading — and the panel shows
+     only where the government's content names its title, so no other government fetches the file. */
+  const PPF = new Map();                      // data_path -> presented_projection.json, or null when there is none
+  async function loadPresentedForecast() {
+    const p = CFG.data_path;
+    if (!PPF.has(p)) PPF.set(p, await fetch(`${p}presented_projection.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return PPF.get(p);
+  }
+  // projection.json, fetched once per government: the Budget Projection page and the forecast panel's last column.
+  async function loadProjectionFile() {
+    if (!PJN_CACHE.has(CFG.data_path)) {
+      PJN_CACHE.set(CFG.data_path, await fetch(`${CFG.data_path}projection.json`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null));
+    }
+    return PJN_CACHE.get(CFG.data_path);
+  }
+  const ppHead = (k) => esc(mtPlainFill(k, {}));
+  function presentedForecastHTML() {
+    const PF = PPF.get(CFG.data_path);
+    if (!PF || !PF.years || !PF.years.length) return '';
+    const P = PJN_CACHE.get(CFG.data_path), ref = PF.source_ref;
+    // The site's own surplus/(deficit) for the same year: -shortfall, the model's spending less its income.
+    const siteNet = new Map((((P || {}).projection) || []).map((r) => [r.y, -r.shortfall]));
+    const district = (v) => (v < 0 ? `<span class="neg">${mtLink(money(v), ref)}</span>` : mtLink(money(v), ref));
+    const site = (v) => {
+      const t = v < 0 ? `<span class="neg">${money(v)}</span>` : money(v);
+      return has('budget_projection') ? `<a class="src" href="${eh('budget-projection')}" title="${esc(mtPlainFill('pf_site_title', {}))}">${t}</a>` : t;
+    };
+    const body = PF.years.map((r) => `<tr><th scope="row">${esc(yl(r.y))}</th><td class="num">${district(r.revenue)}</td><td class="num">${district(r.expenditures)}</td><td class="num">${district(r.net)}</td><td class="num">${siteNet.has(r.y) ? site(siteNet.get(r.y)) : '—'}</td></tr>`).join('');
+    return `<section class="panel" id="sec-presented" tabindex="-1" aria-labelledby="presented-t">
+      <h2 class="panel-title" id="presented-t">${ppHead('pf_title')}</h2>
+      <p class="panel-note">${mtFill('pf_sentence', {})}</p>
+      <div class="table-scroll"><table class="table" aria-label="${ppHead('pf_title')}">
+        <thead><tr><th scope="col">${ppHead('pf_head_year')}</th><th scope="col" class="num">${ppHead('pf_head_in')}</th><th scope="col" class="num">${ppHead('pf_head_out')}</th><th scope="col" class="num">${ppHead('pf_head_net')}</th><th scope="col" class="num">${modelHead(mtPlainFill('pf_head_site', {}))}</th></tr></thead>
+        <tbody>${body}</tbody></table></div>
+      <p class="panel-note after">${mtFill('pf_note', {})}</p></section>`;
+  }
+  /* ---------- The debt schedule the audit prints (Overview) ----------
+     bond_schedule.json holds the annual debt-service schedule an audit prints: {"source_doc", "source_page",
+     "years": [{"period", "principal", "interest", "total"}], "total": {...}}. A period is printed as the audit prints it
+     (a year, or a span of years), so it is never re-labelled through yl(). Every figure links its audit page. Nothing
+     renders without the file, and only where the government's content names the panel's title. */
+  const BSF = new Map();                      // data_path -> bond_schedule.json, or null when there is none
+  async function loadBondSchedule() {
+    const p = CFG.data_path;
+    if (!BSF.has(p)) BSF.set(p, await fetch(`${p}bond_schedule.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return BSF.get(p);
+  }
+  function bondScheduleHTML() {
+    const B = BSF.get(CFG.data_path);
+    if (!B || !B.years || !B.years.length) return '';
+    const doc = String(B.source_doc || ''), page = B.source_page;
+    const href = (p) => `${CFG.pdf_path}${doc.split('/').map(encodeURIComponent).join('/')}#page=${encodeURIComponent(p)}`;
+    const link = (v, p = page) => `<a class="src" href="${esc(href(p))}" target="_blank" rel="noopener" title="${esc(mtPlainFill('bs_link_title', { document: doc }))}" aria-label="${esc(mtPlainFill('bs_link_aria', { text: money(v), document: doc }))}">${money(v)}</a>`;
+    const row = (x, tag = '') => `<tr${tag}><th scope="row">${esc(x.period)}</th><td class="num">${link(x.principal)}</td><td class="num">${link(x.interest)}</td><td class="num">${link(x.total)}</td></tr>`;
+    const tot = B.total || {};
+    const sink = tot.sinking != null ? tot.sinking : null;
+    const sinking = sink != null
+      ? `<p class="panel-note after">${mtFill('bs_sinking_amount', { sinking: link(sink) }, ['sinking'])}</p>`
+      : B.total ? `<p class="panel-note after">${mtFill('bs_sinking', {})}</p>` : '';
+    return `<section class="panel" id="sec-bonds" tabindex="-1" aria-labelledby="bonds-t">
+      <h2 class="panel-title" id="bonds-t">${ppHead('bs_title')}</h2>
+      <div class="table-scroll"><table class="table bond-sched" aria-label="${ppHead('bs_title')}">
+        <thead><tr><th scope="col">${ppHead('bs_head_period')}</th><th scope="col" class="num">${ppHead('bs_head_principal')}</th><th scope="col" class="num">${ppHead('bs_head_interest')}</th><th scope="col" class="num">${ppHead('bs_head_total')}</th></tr></thead>
+        <tbody>${B.years.map((x) => row(x)).join('')}</tbody>
+        ${B.total ? `<tfoot>${row({ ...tot, period: mtPlainFill('bs_total_label', {}) })}</tfoot>` : ''}</table></div>
+      <p class="panel-note">${mtFill('bs_note', {})}</p>${sinking}</section>`;
   }
 
   /* ---------- Staff counts (the Overview's Staff section where a government prints staff as counts) ----------
