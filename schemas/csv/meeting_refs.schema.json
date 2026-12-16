@@ -115,9 +115,10 @@
         "",
         "listened",
         "document",
-        "captions"
+        "captions",
+        "slide"
       ],
-      "description": "How the quote was confirmed: captions = a draft quote taken from the caption track, not yet confirmed (checked must be empty; a caption quote is never checked); listened = a person played the moment and confirmed or edited the quote (required for a checked said row); document = the minutes or a published deck print it too (confirm_doc, confirm_page; for a shown row). Needed once checked is set.",
+      "description": "How the quote was confirmed: captions = a draft quote taken from the caption track, not yet confirmed (checked must be empty; a caption quote is never checked); listened = a person played the moment and confirmed or edited the quote (required for a checked said row); document = the minutes or a published deck print it too (confirm_doc, confirm_page; for a shown row); slide = a person typed the description from the slide shown on screen, which no printed document this site cites carries (for a shown row). Needed once checked is set.",
       "examples": [
         "listened"
       ]

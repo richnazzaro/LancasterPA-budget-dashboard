@@ -8149,7 +8149,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       <div class="table-scroll"><table class="table" aria-label="${ppHead('pf_title')}">
         <thead><tr><th scope="col">${ppHead('pf_head_year')}</th><th scope="col" class="num">${ppHead('pf_head_in')}</th><th scope="col" class="num">${ppHead('pf_head_out')}</th><th scope="col" class="num">${ppHead('pf_head_net')}</th><th scope="col" class="num">${modelHead(mtPlainFill('pf_head_site', {}))}</th></tr></thead>
         <tbody>${body}</tbody></table></div>
-      <p class="panel-note after">${mtFill('pf_note', {})}</p></section>`;
+      <p class="panel-note after">${mtFill('pf_note', {})}</p>${(() => { const r = mtRef(ref); return r ? mtStill(r) : ''; })()}</section>`;
   }
   /* ---------- The debt schedule the audit prints (Overview) ----------
      bond_schedule.json holds the annual debt-service schedule an audit prints: {"source_doc", "source_page",
