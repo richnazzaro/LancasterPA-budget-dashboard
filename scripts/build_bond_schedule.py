@@ -9,7 +9,9 @@ band of years and the report's own TOTAL row — and writes the one file the sit
     source_page  the page that prints the schedule; the site links every figure there.
     years        one entry per printed period except TOTAL: `period` (a year, or a band as `YYYY-YYYY`), `principal`,
                  `interest` and `total` in whole dollars, in the order the file lists them.
-    total        the report's TOTAL row, the same three figures.
+    total        the report's TOTAL row, the same three figures, plus `sinking` (the deposit into sinking funds the
+                 report prints under the TOTAL line) where the CSV carries one. It is a separate figure, held to repay
+                 bonds, never added to the principal or the interest.
 
 Every figure is the CSV's; nothing is recomputed, so the page shows what the audit prints and
 scripts/check_dataset.py (check_bond_schedule) can re-add the periods to the printed TOTAL. This is the debt the
@@ -82,12 +84,18 @@ def build(gov) -> dict | None:
         docs.add(r.get("source_doc") or "")
         pages.add(r.get("source_page") or "")
         figures = {c: whole(r.get(c, ""), where, c) for c in COLUMNS}
+        sinking = (r.get("sinking") or "").strip()
         if period == TOTAL:
             if total is not None:
                 problems.append(f"{where}: a second TOTAL row (the report prints one)")
                 continue
+            if sinking:
+                figures["sinking"] = whole(sinking, where, "sinking")
             total = figures
             continue
+        if sinking:
+            problems.append(f"{where}: {period} carries a sinking-fund deposit (the report prints it once, under the "
+                            f"TOTAL row)")
         if total is not None:
             problems.append(f"{where}: {period} follows the TOTAL row; the TOTAL row is the last one")
         years.append({"period": period, **figures})
@@ -134,6 +142,9 @@ def main(argv=None) -> int:
     for y in data["years"] + [{"period": TOTAL, **data["total"]}]:
         print(f"    {y['period']:>10s}  principal {y['principal']:>14,}  interest {y['interest']:>14,}  "
               f"total {y['total']:>14,}")
+    if "sinking" in data["total"]:
+        print(f"    {'sinking':>10s}  {data['total']['sinking']:>44,}  (deposits into sinking funds, "
+              f"not in the debt service above)")
     return 0
 
 

@@ -1223,6 +1223,7 @@ def check_bond_schedule(gov) -> int:
         return bad
 
     periods, total, docs, pages = [], None, set(), set()
+    sinking_total = None
     for i, r in enumerate(rows, start=2):
         where = f"notes/{bbs.CSV} line {i}"
         doc, page = (r.get("source_doc") or "").strip(), (r.get("source_page") or "").strip()
@@ -1239,7 +1240,15 @@ def check_bond_schedule(gov) -> int:
             if total is not None:
                 fail(f"{where}: a second TOTAL row (the report prints one)")
             total = figures
+            sink = (r.get("sinking") or "").strip()
+            if sink:
+                try:
+                    sinking_total = int(sink)
+                except ValueError:
+                    fail(f"{where}: sinking {sink!r} is not a whole number")
             continue
+        if (r.get("sinking") or "").strip():
+            fail(f"{where}: {period} carries a sinking-fund deposit; the report prints it once, under the TOTAL row")
         if total is not None:
             fail(f"{where}: {period} follows the TOTAL row; the TOTAL row is the last row")
         match = re.fullmatch(r"(\d{4})(?:-(\d{4}))?", period)
@@ -1279,6 +1288,11 @@ def check_bond_schedule(gov) -> int:
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {len(periods)} periods add to {got:>14,} {c}, printed TOTAL "
                   f"{total[c]:>14,}")
+    if sinking_total is not None:
+        # The deposit into sinking funds the report prints under its TOTAL line: a separate figure, held to repay
+        # bonds, never added to the principal or the interest above.
+        print(f"ok   {'SINKING':>10s}: deposits into sinking funds {sinking_total:>14,} (not part of the debt service "
+              f"above)")
 
     # The report and its page, and the TOTAL row as the page prints it.
     if len(docs) != 1 or not next(iter(docs), ""):
@@ -1301,6 +1315,11 @@ def check_bond_schedule(gov) -> int:
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {doc} p.{page}: the TOTAL row prints there"
                   + ("" if ok else f" — not found: {', '.join(missing)}"))
+            if sinking_total is not None:
+                ok = f"{sinking_total:,}" in printed
+                bad += not ok
+                print(f"{'ok  ' if ok else 'FAIL'} {doc} p.{page}: the sinking-fund line prints there"
+                      + ("" if ok else f" — not found: ${sinking_total:,}"))
 
     # The site's file: exactly what the builder reads from the CSV. (features.bond_schedule is not off here: the block
     # above returned for that.)

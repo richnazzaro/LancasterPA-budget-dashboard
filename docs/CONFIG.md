@@ -796,6 +796,7 @@ Schema: `schemas/csv/bond_schedule.schema.json`. Today's file(s): `governments/l
 | `principal` | number | yes | Principal due in the period, in whole dollars, as the report prints it. | `11520000` |
 | `interest` | number | yes | Interest due in the period, in whole dollars, as the report prints it. | `12273079` |
 | `total` | number | yes | The period's debt service as the report prints it, in whole dollars: principal plus interest. | `23793079` |
+| `sinking` | number | optional column | The deposit into sinking funds the report prints under the schedule's TOTAL line, in whole dollars, on the TOTAL row only (blank on every period row). It is held to repay bonds and is not part of the year-by-year debt service: it is carried so the page can print the line, and it is never added to the principal or the interest above it. | `30590000` |
 | `source_doc` | file name | yes | The report as a path inside the government's sources/ folder, without a leading slash (the same form the other hand files use for a document). Every row names the same report. | `ACFR-2025.pdf` |
 | `source_page` | page number | yes | The page of source_doc that prints the schedule; it must be a page of that report. | `73` |
 
