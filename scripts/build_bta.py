@@ -172,6 +172,7 @@ def build(processed: Path, gov) -> dict | None:
     for r in details:
         org = _org_key(r["org_code"], attr) or r["org_code"]
         lines[f"{org}-{r['object_code']}"] = {
+            "name": r["description"],
             "budget": _num(r["budget_2026"]), "ytd": _num(r["ytd_actual"]),
             "enc": _num(r["encumbrance"]), "avail": _num(r["available_2026"]),
             "pct": _num(r["pct_used"]), "page": int(r["page"])}
