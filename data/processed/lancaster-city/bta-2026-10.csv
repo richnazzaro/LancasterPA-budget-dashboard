@@ -1,0 +1,998 @@
+report_month,page,section,row_type,org_code,object_code,description,actual_2025,budget_2026,ytd_actual,encumbrance,available_2026,pct_used
+2026-10,1,General Fund Revenue,detail,1000001,400000,City Real Estate Taxes,32702959.27,33730400.00,31381420.15,0,2348979.85,93.04
+2026-10,1,General Fund Revenue,detail,1000001,400200,Real Estate Transfer,2400585.13,1500000.00,1205909.73,0,294090.27,80.39
+2026-10,1,General Fund Revenue,detail,1000001,400300,Earned Income Tax,16333489.17,17543571.10,10078449.98,0,7465121.12,57.45
+2026-10,1,General Fund Revenue,detail,1000001,400400,Local Services Tax,1622800.21,1620660.76,815791.92,0,804868.84,50.34
+2026-10,1,General Fund Revenue,detail,1000001,400500,Penalty Current Tax,169312.76,120000.00,104766.74,0,15233.26,87.31
+2026-10,1,General Fund Revenue,detail,1000001,400900,Lien Interest & Costs,1681.31,995.51,0,0,995.51,0.00
+2026-10,1,General Fund Revenue,detail,1000001,401000,Payment in Lieu of Taxes,2293194.45,2100000.00,1834552.75,0,265447.25,87.36
+2026-10,1,General Fund Revenue,detail,1000001,401100,Utility Tax Refund,41812.55,44321.78,52083.55,0,-7761.77,117.51
+2026-10,1,General Fund Revenue,detail,1000001,401200,Real Estate Tax Lien Proc,1027240.42,851437.90,934816.62,0,-83378.72,109.79
+2026-10,1,General Fund Revenue,total,,,Total - Tax Revenue,56593075.27,57511387.05,46407791.44,0,11103595.61,80.69
+2026-10,1,General Fund Revenue,detail,1000002,401400,Franchise Fee,375928.96,386387.37,175582.89,0,210804.48,45.44
+2026-10,1,General Fund Revenue,detail,1000002,401500,Beverage License,30250.00,31028.57,37587.50,0,-6558.93,121.14
+2026-10,1,General Fund Revenue,total,,,Total - Regulatory License Fees,406178.96,417415.94,213170.39,0,204245.55,51.07
+2026-10,1,General Fund Revenue,detail,1601001,401700,Building Permits,9032578.32,3161000.00,1513509.71,0,1647490.29,47.88
+2026-10,1,General Fund Revenue,detail,1601001,401900,Plumbing Licenses,19775.00,25000.00,22350.00,0,2650.00,89.40
+2026-10,1,General Fund Revenue,detail,1601001,402200,Housing License Multi-Fam,1538053.29,1570000.00,1114096.95,0,455903.05,70.96
+2026-10,1,General Fund Revenue,detail,1601001,402400,Zoning Permits,38690.00,40000.00,25985.00,0,14015.00,64.96
+2026-10,1,General Fund Revenue,detail,1601001,402500,Health Licenses & Permits,223319.27,200000.00,201696.80,0,-1696.80,100.85
+2026-10,1,General Fund Revenue,total,,,Total - CPED,10852415.88,4996000.00,2877638.46,0,2118361.54,57.60
+2026-10,1,General Fund Revenue,detail,1501000,402600,District Judge Fines,279825.95,283943.63,200928.31,0,83015.32,70.76
+2026-10,1,General Fund Revenue,detail,1501000,402700,Parking Violations,1364135.00,1278306.91,584137.00,0,694169.91,45.70
+2026-10,1,General Fund Revenue,detail,1501000,402800,Reproducing Police Report,30810.00,30900.00,26199.00,0,4701.00,84.79
+2026-10,1,General Fund Revenue,detail,1501000,402900,Burglar Alarm Svc Fee,11810.00,16000.00,8175.00,0,7825.00,51.09
+2026-10,1,General Fund Revenue,detail,1501000,403100,Police - School District,148801.04,146845.88,151613.10,0,-4767.22,103.25
+2026-10,1,General Fund Revenue,detail,1501000,403300,Drug Task Force,0,0,1648.14,0,-1648.14,
+2026-10,1,General Fund Revenue,detail,1501000,403500,Pa Reimb Police Recruits,14101.69,40000.00,0,0,40000.00,0.00
+2026-10,1,General Fund Revenue,detail,1501000,403800,Warrant Squad Services,5110.79,4000.00,7587.74,0,-3587.74,189.69
+2026-10,1,General Fund Revenue,detail,1501000,404100,Police-Special Events OT,77849.09,120000.00,50620.55,0,69379.45,42.18
+2026-10,1,General Fund Revenue,detail,1501000,416700,Police - SDL - SRO,835745.80,670000.00,662292.68,0,7707.32,98.85
+2026-10,1,General Fund Revenue,total,,,Total - Police Admin,2768189.36,2589996.42,1693201.52,0,896794.90,65.37
+2026-10,1,General Fund Revenue,detail,1502000,404200,Fire Inspection,201865.00,198000.00,177735.00,0,20265.00,89.77
+2026-10,1,General Fund Revenue,total,,,Total - Fire Admin,201865.00,198000.00,177735.00,0,20265.00,89.77
+2026-10,1,General Fund Revenue,detail,1810001,404300,Tsfr'd From Utility Funds,4000000.00,0,0,0,0,
+2026-10,1,General Fund Revenue,detail,1810001,404400,Rent of City Property,104893.04,100000.00,88576.13,0,11423.87,88.58
+2026-10,1,General Fund Revenue,detail,1810001,404500,SF - Admin Indirect Costs,759335.00,822712.00,685593.30,0,137118.70,83.33
+2026-10,1,General Fund Revenue,detail,1810001,404600,WF - Admin Indirect Costs,1337773.00,1499252.00,1115000.00,0,384252.00,74.37
+2026-10,1,General Fund Revenue,detail,1810001,404800,Right of Way Permit Fees,349748.50,214358.27,277963.78,0,-63605.51,129.67
+2026-10,1,General Fund Revenue,detail,1810001,405000,Sewer Vehicle Maintenance,21552.75,23439.47,25104.65,0,-1665.18,107.10
+2026-10,1,General Fund Revenue,detail,1810001,405100,Water Vehicle Maintenance,25514.03,25000.00,23822.65,0,1177.35,95.29
+2026-10,1,General Fund Revenue,detail,1810001,417900,TF - Admin Indirect Costs,146488.00,193153.00,160960.80,0,32192.20,83.33
+2026-10,1,General Fund Revenue,detail,1810001,420000,Sewer Direct Costs,17951.82,20000.00,0,0,20000.00,0.00
+2026-10,1,General Fund Revenue,detail,1810001,420200,SWMF Admin Indirect Costs,419691.00,534621.00,445517.50,0,89103.50,83.33
+2026-10,1,General Fund Revenue,total,,,Total - Public Works,7182947.14,3432535.74,2822538.81,0,609996.93,82.23
+2026-10,1,General Fund Revenue,detail,1000004,405500,Administrative Sundry,12891.57,4000.00,7169.61,0,-3169.61,179.24
+2026-10,1,General Fund Revenue,detail,1000004,405700,Sale of City Property/Svc,206699.52,170000.00,189823.70,0,-19823.70,111.66
+2026-10,1,General Fund Revenue,detail,1000004,405800,Police Sundry,52971.69,40000.00,69951.51,0,-29951.51,174.88
+2026-10,1,General Fund Revenue,detail,1000004,405900,Fire Sundry,90765.13,55000.00,68360.24,0,-13360.24,124.29
+2026-10,1,General Fund Revenue,detail,1000004,406000,CPED Sundry,62705.00,50000.00,28809.52,0,21190.48,57.62
+2026-10,1,General Fund Revenue,detail,1000004,406100,Public Works Sundry,20890.11,10000.00,13494.19,0,-3494.19,134.94
+2026-10,1,General Fund Revenue,detail,1000004,406300,Interest on Investment,676792.52,553361.72,574059.37,0,-20697.65,103.74
+2026-10,1,General Fund Revenue,detail,1000004,406600,Federal Reimb-Salaries,577696.82,768583.00,400958.66,0,367624.34,52.17
+2026-10,1,General Fund Revenue,detail,1000004,406601,Lead Reimb - Salaries,273820.93,389624.00,277217.17,0,112406.83,71.15
+2026-10,1,General Fund Revenue,detail,1000004,406700,Federal Reimb-Fringes,282278.51,375837.00,201119.27,0,174717.73,53.51
+2026-10,2,General Fund Revenue,detail,1000004,406701,Lead Reimb - Fringes,131869.85,190526.00,138594.02,0,51931.98,72.74
+2026-10,2,General Fund Revenue,detail,1000004,406900,Fed.Reimb-Indirect Costs,70043.37,48947.09,0,0,48947.09,0.00
+2026-10,2,General Fund Revenue,detail,1000004,407000,Insurance Recovery,10932.82,0,48719.06,0,-48719.06,
+2026-10,2,General Fund Revenue,detail,1000004,407100,Pension State Fund,3792979.19,3950305.49,3701391.93,0,248913.56,93.70
+2026-10,2,General Fund Revenue,detail,1000004,407500,Liquid Fuels Reimb.,100999.72,70000.00,80611.32,0,-10611.32,115.16
+2026-10,2,General Fund Revenue,detail,1000004,415100,Anti-Auto Theft grant,77416.77,0,0,0,0,
+2026-10,2,General Fund Revenue,detail,1000004,415500,Misc Grants & Gifts,2701.57,10000.00,30714.64,0,-20714.64,307.15
+2026-10,2,General Fund Revenue,detail,1000004,415501,ARPA Revenue Replacement,2400000.00,0,0,0,0,
+2026-10,2,General Fund Revenue,detail,1000004,418100,Tax Certification Fees,84101.70,80000.00,65978.85,0,14021.15,82.47
+2026-10,2,General Fund Revenue,detail,1000004,419600,Marketing,11713.90,15000.00,5000.00,0,10000.00,33.33
+2026-10,2,General Fund Revenue,detail,1000004,419900,Merchandise Sales,2053.57,10000.00,5855.67,0,4144.33,58.56
+2026-10,2,General Fund Revenue,detail,1000004,430000,Treasury Allocation,1447853.48,1920972.00,1202799.60,0,718172.40,62.61
+2026-10,2,General Fund Revenue,detail,1000004,430400,IT Allocation,350000.04,609040.00,507525.42,0,101514.58,83.33
+2026-10,2,General Fund Revenue,detail,1000004,499000,Fund Balance Reserve,0,1800000.00,0,,1800000.00,0.00
+2026-10,2,General Fund Revenue,total,,,Total - Other Income,10740177.78,11121196.30,7618153.75,0,3503042.55,68.50
+2026-10,2,General Fund Revenue,grand_total,,,Grand Total - General Fund Revenue,88744849.39,80266531.45,61810229.37,0,18456302.08,77.01
+2026-10,3,General Fund Expense,detail,1101000,610500,Elected Official,105562.03,105539.00,107406.06,0,-1867.06,101.77
+2026-10,3,General Fund Expense,detail,1101000,611500,Salaried Personnel,250242.61,297457.00,292070.63,0,5386.37,98.19
+2026-10,3,General Fund Expense,detail,1101000,618500,Overtime,0,0,8981.94,0,-8981.94,
+2026-10,3,General Fund Expense,detail,1101000,732000,Dues & Subscriptions,375.00,700.00,1881.87,0,-1181.87,268.84
+2026-10,3,General Fund Expense,detail,1101000,734000,Postage,742.97,700.00,113.67,0,586.33,16.24
+2026-10,3,General Fund Expense,detail,1101000,735000,Printing,2662.03,1500.00,1632.58,0,-132.58,108.84
+2026-10,3,General Fund Expense,detail,1101000,736000,Telephone,545.94,0,0,0,0,
+2026-10,3,General Fund Expense,detail,1101000,737000,Travel,1319.54,5000.00,1972.51,0,3027.49,39.45
+2026-10,3,General Fund Expense,detail,1101000,741000,Professional Services,0,7500.00,1296.40,0,6203.60,17.29
+2026-10,3,General Fund Expense,detail,1101000,744500,Training & School,3000.00,5000.00,3048.87,0,1951.13,60.98
+2026-10,3,General Fund Expense,detail,1101000,760300,Office Supplies,167.46,750.00,760.87,0,-10.87,101.45
+2026-10,3,General Fund Expense,total,,,Total - Mayor,364617.58,424146.00,419165.40,0,4980.60,98.83
+2026-10,3,General Fund Expense,detail,1102000,610900,Salary - Director,142720.00,144909.26,119213.21,0,25696.05,82.27
+2026-10,3,General Fund Expense,detail,1102000,611500,Salary - Personnel,166361.16,162136.77,147351.59,0,14785.18,90.88
+2026-10,3,General Fund Expense,detail,1102000,731000,Advertising,621.69,2000.00,1997.94,0,2.06,99.90
+2026-10,3,General Fund Expense,detail,1102000,732000,Dues & Subscriptions,2293.11,2250.00,420.59,0,1829.41,18.69
+2026-10,3,General Fund Expense,detail,1102000,734000,Postage,49.49,250.00,22.19,0,227.81,8.88
+2026-10,3,General Fund Expense,detail,1102000,735000,Printing,2272.49,1500.00,947.39,0,552.61,63.16
+2026-10,3,General Fund Expense,detail,1102000,736000,Telephone,122.62,0,0,0,0,
+2026-10,3,General Fund Expense,detail,1102000,737000,Travel,186.34,500.00,0,0,500.00,0.00
+2026-10,3,General Fund Expense,detail,1102000,741000,Professional Services,181837.31,160000.00,90465.99,0,69534.01,56.54
+2026-10,3,General Fund Expense,detail,1102000,744000,Contract Services,0,8240.00,0,0,8240.00,0.00
+2026-10,3,General Fund Expense,detail,1102000,744500,Training/Education,0,6000.00,1890.02,0,4109.98,31.50
+2026-10,3,General Fund Expense,detail,1102000,760300,Office Supplies,896.50,500.00,438.10,0,61.90,87.62
+2026-10,3,General Fund Expense,detail,1102000,820000,Minor Equipment,500.00,260.00,258.00,0,2.00,
+2026-10,3,General Fund Expense,total,,,Total - City Solicitor,497860.71,488546.03,363005.02,0,125541.01,74.30
+2026-10,3,General Fund Expense,dept_total,,,Department Total - Mayor's Office,862478.29,912692.03,782170.42,0,130521.61,85.70
+2026-10,3,General Fund Expense,detail,1201000,610500,Elected Official,56732.82,56500.00,46143.82,0,10356.18,81.67
+2026-10,3,General Fund Expense,detail,1201000,737000,Travel,0,2000.00,0,0,2000.00,0.00
+2026-10,3,General Fund Expense,detail,1201000,738000,Miscellaneous Expenses,5200.00,7200.00,904.23,0,6295.77,12.56
+2026-10,3,General Fund Expense,detail,1201000,744500,Training,56.00,6000.00,258.92,0,5741.08,4.32
+2026-10,3,General Fund Expense,total,,,Total - City Council,61988.82,71700.00,47306.97,0,24393.03,65.98
+2026-10,3,General Fund Expense,detail,1202000,611500,Salaried Personnel,70048.14,71337.10,58682.16,0,12654.94,82.26
+2026-10,3,General Fund Expense,detail,1202000,731000,Advertising,4475.48,6000.00,3567.68,0,2432.32,59.46
+2026-10,3,General Fund Expense,detail,1202000,734000,Postage,1.38,100.00,0,0,100.00,0.00
+2026-10,3,General Fund Expense,detail,1202000,735000,Printing,953.65,1500.00,781.56,0,718.44,52.10
+2026-10,3,General Fund Expense,detail,1202000,736000,Telephone,60.10,0,0,0,0,
+2026-10,3,General Fund Expense,detail,1202000,737000,Travel,0,1000.00,0,0,1000.00,0.00
+2026-10,3,General Fund Expense,detail,1202000,738000,Miscellaneous Expenses,235.00,500.00,336.00,0,164.00,67.20
+2026-10,3,General Fund Expense,detail,1202000,742500,Ordinance Codification,5695.00,10000.00,7290.00,0,2710.00,72.90
+2026-10,3,General Fund Expense,detail,1202000,744000,Contract Services,0,7500.00,0,0,7500.00,0.00
+2026-10,3,General Fund Expense,detail,1202000,744500,Training/Education,0,600.00,395.13,0,204.87,65.86
+2026-10,3,General Fund Expense,detail,1202000,760300,Office Supplies,25.43,150.00,0,0,150.00,0.00
+2026-10,3,General Fund Expense,total,,,Total - City Clerk,81494.18,98687.10,71052.53,0,27634.57,72.00
+2026-10,3,General Fund Expense,dept_total,,,Department Total - City Clerk's Office,143483.00,170387.10,118359.50,0,52027.60,69.47
+2026-10,3,General Fund Expense,detail,1300000,610900,Salary - Director,131498.88,130089.00,106118.76,0,23970.24,81.57
+2026-10,3,General Fund Expense,detail,1300000,611500,Salary - Personnel,70541.93,65000.00,58901.57,0,6098.43,90.62
+2026-10,3,General Fund Expense,detail,1300000,612000,Salary Temporary,0,2500.00,4566.75,0,-2066.75,182.67
+2026-10,3,General Fund Expense,detail,1300000,618500,Overtime,2197.09,4000.00,961.90,0,3038.10,24.05
+2026-10,3,General Fund Expense,detail,1300000,731000,Advertising,2000.00,2000.00,0,0,2000.00,0.00
+2026-10,3,General Fund Expense,detail,1300000,732000,Dues & Subscriptions,1679.09,1000.00,650.00,0,350.00,65.00
+2026-10,3,General Fund Expense,detail,1300000,734000,Postage,130.34,150.00,1.63,0,148.37,1.09
+2026-10,3,General Fund Expense,detail,1300000,735000,Printing,1230.89,1000.00,809.06,0,190.94,80.91
+2026-10,3,General Fund Expense,detail,1300000,736000,Telephone,756.52,0,0,0,0,
+2026-10,3,General Fund Expense,detail,1300000,737000,Travel,1154.80,3000.00,1158.43,0,1841.57,38.61
+2026-10,3,General Fund Expense,detail,1300000,741000,Professional Services,27689.34,43000.00,32151.80,0,10848.20,74.77
+2026-10,4,General Fund Expense,detail,1300000,741006,Language Access Services,43253.40,55000.00,31433.92,7490.14,16075.94,70.77
+2026-10,4,General Fund Expense,detail,1300000,744000,Contract Services,5000.00,0,0,0,0,
+2026-10,4,General Fund Expense,detail,1300000,744500,Training/Education,1165.26,1250.00,521.28,0,728.72,41.70
+2026-10,4,General Fund Expense,detail,1300000,760300,Office Supplies,477.95,500.00,380.59,0,119.41,76.12
+2026-10,4,General Fund Expense,detail,1300000,820000,Minor Equipment,692.56,675.00,10.99,0,664.01,1.63
+2026-10,4,General Fund Expense,detail,1300000,853800,Marketing,4913.81,2000.00,455.95,0,1544.05,22.80
+2026-10,4,General Fund Expense,total,,,Total - Neighborhood Engagement,294381.86,311164.00,238122.63,7490.14,65551.23,78.93
+2026-10,4,General Fund Expense,detail,1301000,611000,Salary - Bureau Chief,26098.95,100000.00,81593.56,0,18406.44,81.59
+2026-10,4,General Fund Expense,detail,1301000,611500,Salary - Personnel,179266.94,285053.33,218161.26,0,66892.07,76.53
+2026-10,4,General Fund Expense,detail,1301000,612000,Salary Temporary,0,15000.00,1207.50,0,13792.50,8.05
+2026-10,4,General Fund Expense,detail,1301000,618500,Overtime,16855.16,2500.00,19729.49,0,-17229.49,789.18
+2026-10,4,General Fund Expense,detail,1301000,716000,Rental of Parking Lot,1350.00,3800.00,375.00,0,3425.00,9.87
+2026-10,4,General Fund Expense,detail,1301000,722000,Maint. - Communications,1145.84,1300.00,360.00,0,940.00,27.69
+2026-10,4,General Fund Expense,detail,1301000,732000,Dues & Subscriptions,2990.06,4450.00,5311.11,0,-861.11,119.35
+2026-10,4,General Fund Expense,detail,1301000,734000,Postage,554.89,675.00,896.49,0,-221.49,132.81
+2026-10,4,General Fund Expense,detail,1301000,735000,Printing,1004.27,1100.00,1234.59,0,-134.59,112.24
+2026-10,4,General Fund Expense,detail,1301000,736000,Telephone,0,25.00,23.09,0,1.91,92.36
+2026-10,4,General Fund Expense,detail,1301000,741000,Professional Services,1450.00,2000.00,1945.50,0,54.50,97.28
+2026-10,4,General Fund Expense,detail,1301000,744000,Contract Services,0,16000.00,0,0,16000.00,0.00
+2026-10,4,General Fund Expense,detail,1301000,744500,Training/Education,1595.00,2900.00,1130.01,0,1769.99,38.97
+2026-10,4,General Fund Expense,detail,1301000,760300,Office Supplies,1619.42,2600.00,2835.07,0,-235.07,109.04
+2026-10,4,General Fund Expense,detail,1301000,820000,Minor Equipment,1287.35,2000.00,1944.06,0,55.94,97.20
+2026-10,4,General Fund Expense,detail,1301000,853800,Marketing,80248.30,90000.00,77417.69,0,12582.31,86.02
+2026-10,4,General Fund Expense,detail,1301000,854000,Merchandise Purchases,2781.43,12000.00,10605.53,0,1394.47,88.38
+2026-10,4,General Fund Expense,total,,,Total - Tourism & Promotions,318247.61,541403.33,424769.95,0,116633.38,78.46
+2026-10,4,General Fund Expense,detail,1302000,611000,Salary - Bureau Chief,0,85000.00,68653.82,0,16346.18,80.77
+2026-10,4,General Fund Expense,detail,1302000,611500,Salary - Personnel,188225.20,164706.64,138495.04,0,26211.60,84.09
+2026-10,4,General Fund Expense,detail,1302000,612000,Salary Temporary,8679.90,8474.00,8471.36,0,2.64,99.97
+2026-10,4,General Fund Expense,detail,1302000,618500,Overtime,7510.42,4000.00,9459.80,0,-5459.80,236.50
+2026-10,4,General Fund Expense,detail,1302000,731000,Advertising,180.19,1026.00,0,0,1026.00,0.00
+2026-10,4,General Fund Expense,detail,1302000,732000,Dues & Subscriptions,0,2000.00,1351.77,0,648.23,67.59
+2026-10,4,General Fund Expense,detail,1302000,734000,Postage,0,100.00,89.70,0,10.30,89.70
+2026-10,4,General Fund Expense,detail,1302000,735000,Printing,1018.22,1000.00,1300.82,0,-300.82,130.08
+2026-10,4,General Fund Expense,detail,1302000,736000,Telephone,1787.40,0,0,0,0,
+2026-10,4,General Fund Expense,detail,1302000,737000,Travel,0,3000.00,-442.00,0,3442.00,-14.73
+2026-10,4,General Fund Expense,detail,1302000,741000,Engagement Programming,5000.00,20000.00,2281.83,0,17718.17,11.41
+2026-10,4,General Fund Expense,detail,1302000,744000,Contract Services,0,5000.00,0,0,5000.00,0.00
+2026-10,4,General Fund Expense,detail,1302000,744500,Training/Education,750.79,1500.00,1243.40,0,256.60,82.89
+2026-10,4,General Fund Expense,detail,1302000,760300,Office Supplies,642.35,900.00,348.65,0,551.35,38.74
+2026-10,4,General Fund Expense,detail,1302000,820000,Minor Equipment,526.61,1000.00,0,0,1000.00,0.00
+2026-10,4,General Fund Expense,detail,1302000,853800,Marketing,4981.52,7000.00,2784.64,0,4215.36,39.78
+2026-10,4,General Fund Expense,total,,,Total - Civic Engagement,219302.60,304706.64,234038.83,0,70667.81,76.81
+2026-10,4,General Fund Expense,dept_total,,,Department Total - Neighborhood Engagement,831932.07,1157273.97,896931.41,7490.14,252852.42,78.15
+2026-10,4,General Fund Expense,detail,1400000,610900,Salary - Director,138363.60,142054.51,68273.70,0,73780.81,48.06
+2026-10,4,General Fund Expense,detail,1400000,611500,Salaried Personnel,218926.13,346128.18,186968.15,0,159160.03,54.02
+2026-10,4,General Fund Expense,detail,1400000,732000,Dues & Subscriptions,7082.28,7250.00,7384.27,0,-134.27,101.85
+2026-10,4,General Fund Expense,detail,140000,734000,Postage,0,0,33.25,0,-33.25,
+2026-10,4,General Fund Expense,detail,1400000,735000,Printing,1121.84,2000.00,495.00,0,1505.00,24.75
+2026-10,4,General Fund Expense,detail,1400000,736000,Telephone,610.66,0,0,0,0,
+2026-10,4,General Fund Expense,detail,1400000,737000,Travel,621.55,1500.00,0,0,1500.00,0.00
+2026-10,4,General Fund Expense,detail,1400000,741000,Professional Services,182735.76,110000.00,64760.68,10000.00,35239.32,67.96
+2026-10,4,General Fund Expense,detail,1400000,744500,Training & School,2707.42,2000.00,991.37,0,1008.63,49.57
+2026-10,4,General Fund Expense,detail,1400000,760300,Office Supplies,233.30,500.00,378.54,0,121.46,75.71
+2026-10,4,General Fund Expense,total,,,Total - Admin Services,552402.54,611432.69,329284.96,10000.00,272147.73,55.49
+2026-10,4,General Fund Expense,detail,1401000,611000,Salary - Bureau Chief,114639.03,117759.69,96061.42,0,21698.27,81.57
+2026-10,4,General Fund Expense,detail,1401000,611500,Salaried Personnel,392015.59,428382.05,353324.99,0,75057.06,82.48
+2026-10,4,General Fund Expense,detail,1401000,612000,Salary Temporary,41291.26,7500.00,0,0,7500.00,0.00
+2026-10,5,General Fund Expense,detail,1401000,732000,Dues & Subscriptions,0,2000.00,650.00,0,1350.00,32.50
+2026-10,5,General Fund Expense,detail,1401000,734000,Postage,4290.01,3000.00,3195.97,0,-195.97,106.53
+2026-10,5,General Fund Expense,detail,1401000,735000,Printing,696.19,1000.00,1272.43,0,-272.43,127.24
+2026-10,5,General Fund Expense,detail,1401000,736000,Telephone,481.25,0,0,0,0,
+2026-10,5,General Fund Expense,detail,1401000,737000,Travel,219.24,1202.61,1202.61,0,-0.00,100.00
+2026-10,5,General Fund Expense,detail,1401000,741000,Professional Services,11096.50,20000.00,13495.00,0,6505.00,67.48
+2026-10,5,General Fund Expense,detail,1401000,741100,Audit Expense,61167.06,78650.00,40025.03,0,38624.97,50.89
+2026-10,5,General Fund Expense,detail,1401000,743000,Bank Service Charges,27867.64,32000.00,21443.34,0,10556.66,67.01
+2026-10,5,General Fund Expense,detail,1401000,743100,Credit Card Fees,5214.69,12000.00,8666.03,0,3333.97,72.22
+2026-10,5,General Fund Expense,detail,1401000,744500,Training & School,960.00,4797.39,2620.00,0,2177.39,54.61
+2026-10,5,General Fund Expense,detail,1401000,760300,Office Supplies,4451.00,3000.00,1642.25,0,1357.75,54.74
+2026-10,5,General Fund Expense,total,,,Total - Accounting,664389.46,711291.74,543599.07,0,167692.67,76.42
+2026-10,5,General Fund Expense,detail,1402000,611000,Salary - Bureau Chief,108903.22,111867.83,91255.23,0,20612.60,81.57
+2026-10,5,General Fund Expense,detail,1402000,611500,Salaried Personnel,831134.58,1044624.00,764381.57,0,280242.43,73.17
+2026-10,5,General Fund Expense,detail,1402000,612000,Salary Temporary,66958.91,6000.00,5226.73,0,773.27,87.11
+2026-10,5,General Fund Expense,detail,1402000,618500,Overtime,0,0,703.79,0,-703.79,
+2026-10,5,General Fund Expense,detail,1402000,718000,Rental of Uniforms,1103.46,3525.00,2782.95,0,742.05,78.95
+2026-10,5,General Fund Expense,detail,1402000,723000,Maint. - Equipment,-1255.82,2400.00,585.50,0,1814.50,24.40
+2026-10,5,General Fund Expense,detail,1402000,729000,Maint. - Vehicles,92.89,600.00,67.71,0,532.29,11.29
+2026-10,5,General Fund Expense,detail,1402000,731000,Advertising,0,1000.00,0,0,1000.00,0.00
+2026-10,5,General Fund Expense,detail,1402000,732000,Dues & Subscriptions,0,650.00,0,0,650.00,0.00
+2026-10,5,General Fund Expense,detail,1402000,734000,Postage,423715.27,625000.00,387214.05,194860.13,42925.82,93.13
+2026-10,5,General Fund Expense,detail,1402000,735000,Printing,15426.28,28850.00,14851.76,0,13998.24,51.48
+2026-10,5,General Fund Expense,detail,1402000,736000,Telephone,970.75,0,0,0,0,
+2026-10,5,General Fund Expense,detail,1402000,737000,Travel,40.60,500.00,0,0,500.00,0.00
+2026-10,5,General Fund Expense,detail,1402000,738000,Miscellaneous Expenses,0,2000.00,0,0,2000.00,0.00
+2026-10,5,General Fund Expense,detail,1402000,744000,Contract Services,90678.79,143450.00,101281.45,8398.54,33770.01,76.46
+2026-10,5,General Fund Expense,detail,1402000,744500,Training & School,586.94,8500.00,1297.08,0,7202.92,15.26
+2026-10,5,General Fund Expense,detail,1402000,760300,Office Supplies,9303.34,6000.00,2361.57,0,3638.43,39.36
+2026-10,5,General Fund Expense,detail,1402000,765400,Gas Oil & Diesel,62.40,1650.00,132.63,0,1517.37,8.04
+2026-10,5,General Fund Expense,detail,1402000,820000,Minor Equipment,11772.59,9810.00,2460.67,0,7349.33,25.08
+2026-10,5,General Fund Expense,detail,1402000,827100,Vehicle Lease Purchase,0,5086.00,0,0,5086.00,0.00
+2026-10,5,General Fund Expense,total,,,Total - Procure & Collection,1559494.20,2001512.83,1374602.69,203258.67,423651.47,78.83
+2026-10,5,General Fund Expense,detail,1403000,610500,Elected Official,16999.84,8500.00,7192.24,0,1307.76,84.61
+2026-10,5,General Fund Expense,total,,,Total - Controller/Treasurer,16999.84,8500.00,7192.24,0,1307.76,84.61
+2026-10,5,General Fund Expense,detail,1404000,611000,Salary - Bureau Chief,106379.12,109274.99,89140.11,0,20134.88,81.57
+2026-10,5,General Fund Expense,detail,1404000,611500,Salaried Personnel,461658.09,617559.22,424233.12,0,193326.10,68.70
+2026-10,5,General Fund Expense,detail,1404000,612000,Salary Temporary,25718.82,0,13807.41,0,-13807.41,
+2026-10,5,General Fund Expense,detail,1404000,722000,Maint. - Communications,1300.58,6000.00,1251.67,0,4748.33,20.86
+2026-10,5,General Fund Expense,detail,1404000,723000,Maint. - Equipment,20405.13,69041.35,69041.35,0,0,100.00
+2026-10,5,General Fund Expense,detail,1404000,734000,Postage,147.86,100.00,31.12,0,68.88,31.12
+2026-10,5,General Fund Expense,detail,1404000,735000,Printing,378.74,50.00,357.31,0,-307.31,714.62
+2026-10,5,General Fund Expense,detail,1404000,736000,Telephone,102424.12,144000.00,137295.24,0,6704.76,95.34
+2026-10,5,General Fund Expense,detail,1404000,737000,Travel,5730.14,2000.00,0,0,2000.00,0.00
+2026-10,5,General Fund Expense,detail,1404000,741000,Professional Services,200567.67,200000.00,70462.55,5400.00,124137.45,37.93
+2026-10,5,General Fund Expense,detail,1404000,744000,Contract Services,1282180.72,1560000.00,1474878.00,13696.06,71425.94,95.42
+2026-10,5,General Fund Expense,detail,1404000,744500,Training & School,2400.00,5000.00,1195.00,0,3805.00,23.90
+2026-10,5,General Fund Expense,detail,1404000,760300,Office Supplies,50.16,500.00,0,0,500.00,0.00
+2026-10,5,General Fund Expense,detail,1404000,760600,Operating Supplies,3091.40,3056.07,3783.26,0,-727.19,123.79
+2026-10,5,General Fund Expense,detail,1404000,820000,Minor Equipment,1159.59,33.95,33.95,0,0,
+2026-10,5,General Fund Expense,detail,1404000,820500,MIS Projects,57430.41,49868.63,26830.45,0,23038.18,53.80
+2026-10,5,General Fund Expense,detail,1404000,930000,GIS Projects,6350.00,10000.00,0,5000.00,5000.00,50.00
+2026-10,5,General Fund Expense,total,,,Total - Information Services,2277372.55,2776484.21,2312340.54,24096.06,440047.61,84.15
+2026-10,5,General Fund Expense,detail,1405000,611000,Salary - Bureau Chief,56702.90,98241.92,85770.20,0,12471.72,87.31
+2026-10,5,General Fund Expense,detail,1405000,611500,Salaried Personnel,302361.79,408356.76,326238.56,0,82118.20,79.89
+2026-10,5,General Fund Expense,detail,1405000,612000,Salary Temporary,46460.66,17500.00,16563.17,0,936.83,94.65
+2026-10,5,General Fund Expense,detail,1405000,618500,Overtime,0,1000.00,0,0,1000.00,0.00
+2026-10,6,General Fund Expense,detail,1405000,622000,Employee Recognition,21814.28,22000.00,14252.64,0,7747.36,64.78
+2026-10,6,General Fund Expense,detail,1405000,731000,Advertising,0,1508.00,1508.08,0,-0.08,100.01
+2026-10,6,General Fund Expense,detail,1405000,732000,Dues & Subscriptions,1428.18,3579.43,3504.43,0,75.00,97.90
+2026-10,6,General Fund Expense,detail,1405000,734000,Postage,732.74,1020.57,360.21,0,660.36,35.29
+2026-10,6,General Fund Expense,detail,1405000,735000,Printing,1835.45,1700.00,1169.48,0,530.52,68.79
+2026-10,6,General Fund Expense,detail,1405000,736000,Telephone,541.68,0,0,0,0,
+2026-10,6,General Fund Expense,detail,1405000,737000,Travel,3831.28,8000.00,345.90,0,7654.10,4.32
+2026-10,6,General Fund Expense,detail,1405000,741000,Professional Services,342080.08,190000.00,186789.92,0,3210.08,98.31
+2026-10,6,General Fund Expense,detail,1405000,743500,Labor Relations Expense,44644.39,32200.00,29258.00,0,2942.00,90.86
+2026-10,6,General Fund Expense,detail,1405000,744000,Contract Services,45678.24,50000.00,46018.08,0,3981.92,92.04
+2026-10,6,General Fund Expense,detail,1405000,744500,Training & School,6409.94,9000.00,6627.07,0,2372.93,73.63
+2026-10,6,General Fund Expense,detail,1405000,760300,Office Supplies,1042.19,1500.00,743.86,0,756.14,49.59
+2026-10,6,General Fund Expense,detail,1405000,760600,Operating Supplies,810.74,0,0,0,0,
+2026-10,6,General Fund Expense,total,,,Total - Human Resources,876374.54,845606.68,719149.60,0,126457.08,85.05
+2026-10,6,General Fund Expense,detail,1406000,812000,Contributions,150000.00,150000.00,150000.00,0,0,100.00
+2026-10,6,General Fund Expense,detail,1406000,812500,Intermunicipal Committee,1120.59,1300.00,870.59,0,429.41,66.97
+2026-10,6,General Fund Expense,detail,1406000,813500,PA Municipal League,0,2000.00,0,0,2000.00,0.00
+2026-10,6,General Fund Expense,detail,1406000,814000,Public Library,110000.00,110000.00,110000.00,0,0,100.00
+2026-10,6,General Fund Expense,detail,1406000,814300,Community Communications,53149.15,130000.00,111984.28,0,18015.72,86.14
+2026-10,6,General Fund Expense,detail,1406000,814500,Recreation Commission,305656.00,305656.00,305656.00,0,0,100.00
+2026-10,6,General Fund Expense,detail,1406000,814600,Ethics Commission,0,10000.00,0,0,10000.00,0.00
+2026-10,6,General Fund Expense,detail,1406000,814700,Low-Income Assistance,0,300000.00,0,0,300000.00,0.00
+2026-10,6,General Fund Expense,detail,1406000,817500,Human Relation Commission,2348.64,2500.00,1466.88,0,1033.12,58.68
+2026-10,6,General Fund Expense,total,,,Total - Community Involvement,622274.38,1011456.00,679977.75,0,331478.25,67.23
+2026-10,6,General Fund Expense,detail,1407000,772000,Insurance Package,837274.48,904350.00,909188.45,2309.30,-7147.75,100.79
+2026-10,6,General Fund Expense,detail,1407000,774000,Public Officials Bond,0,650.00,625.00,0,25.00,96.15
+2026-10,6,General Fund Expense,total,,,Total - Insurance,837274.48,905000.00,909813.45,2309.30,-7122.75,100.79
+2026-10,6,General Fund Expense,detail,1408000,620200,Medical Insurance,994030.00,1043731.50,870363.30,0,173368.20,83.39
+2026-10,6,General Fund Expense,detail,1408000,620300,Dental/Vision,17914.29,22356.50,12238.86,0,10117.64,54.74
+2026-10,6,General Fund Expense,detail,1408000,620800,Social Security,1279458.08,1297747.50,1149738.91,0,148008.59,88.59
+2026-10,6,General Fund Expense,detail,1408000,620900,Life Insurance,81235.34,77000.00,84721.63,0,-7721.63,110.03
+2026-10,6,General Fund Expense,detail,1408000,623000,Pension Contribution,1230264.66,1327834.00,1268814.05,0,59019.95,95.56
+2026-10,6,General Fund Expense,detail,1408000,624000,Unemployment Compensation,51296.22,60000.00,16895.83,0,43104.17,28.16
+2026-10,6,General Fund Expense,detail,1408000,625000,Workers Compensation,673484.43,640269.40,270776.34,0,369493.06,42.29
+2026-10,6,General Fund Expense,detail,1408000,716000,Rental of Parking Lot,89028.73,80000.00,81470.01,0,-1470.01,101.84
+2026-10,6,General Fund Expense,total,,,Total - Fringe Benefits,4416711.75,4548938.90,3755018.93,0,793919.97,82.55
+2026-10,6,General Fund Expense,detail,1409000,923000,Paying Agent Fees,1623.06,1500.00,1114.90,0,385.10,74.33
+2026-10,6,General Fund Expense,detail,1409000,924000,Debt Service - Interest,2824608.22,2444998.00,1229902.50,0,1215095.50,50.30
+2026-10,6,General Fund Expense,detail,1409000,926000,Debt Service - Principal,3807000.00,2700000.00,635000.00,0,2065000.00,23.52
+2026-10,6,General Fund Expense,total,,,Total - Debt Service,6633231.28,5146498.00,1866017.40,0,3280480.60,36.26
+2026-10,6,General Fund Expense,dept_total,,,Department Total - Administrative Services,18456525.02,18566721.05,12496996.63,239664.03,5830060.39,68.60
+2026-10,6,General Fund Expense,detail,1501001,611000,Salary - Bureau Chief,178859.28,179770.00,165130.21,0,14639.79,91.86
+2026-10,6,General Fund Expense,detail,1501001,611500,Salaried Personnel,1164517.25,1096909.27,935455.51,0,161453.76,85.28
+2026-10,6,General Fund Expense,detail,1501001,613100,Police Captains,461354.87,463317.00,382988.02,0,80328.98,82.66
+2026-10,6,General Fund Expense,detail,1501001,613200,Police Lieutenants,1184217.41,1199075.00,985546.22,0,213528.78,82.19
+2026-10,6,General Fund Expense,detail,1501001,613300,Police Sergeants,3603708.65,3548757.00,3014414.39,0,534342.61,84.94
+2026-10,6,General Fund Expense,detail,1501001,614000,Patrolmen,5356262.02,6082043.00,4882043.94,0,1199999.06,80.27
+2026-10,6,General Fund Expense,detail,1501001,615000,School Crossing Guards,250921.17,234439.00,168543.37,0,65895.63,71.89
+2026-10,6,General Fund Expense,detail,1501001,615200,Community Service Aides,680805.87,876113.99,540913.59,0,335200.40,61.74
+2026-10,6,General Fund Expense,detail,1501001,618000,Police Acting Officers,39054.14,39646.00,45545.63,0,-5899.63,114.88
+2026-10,6,General Fund Expense,detail,1501001,618200,On Call Det/Cap,0,102224.00,73917.68,0,28306.32,72.31
+2026-10,6,General Fund Expense,detail,1501001,618500,Police Overtime,1235576.18,927000.00,924801.51,0,2198.49,99.76
+2026-10,6,General Fund Expense,detail,1501001,618800,Police Cadet Training Program,52332.32,83920.00,27761.43,0,56158.57,33.08
+2026-10,6,General Fund Expense,detail,1501001,619000,Police Sick Bonus,22950.00,27000.00,20500.00,0,6500.00,75.93
+2026-10,6,General Fund Expense,detail,1501001,620100,Educational Incentive,46182.54,0,1500.00,0,-1500.00,
+2026-10,6,General Fund Expense,detail,1501001,620200,Medical Insurance,3477499.96,3651374.96,3042812.50,0,608562.46,83.33
+2026-10,7,General Fund Expense,detail,1501001,620201,Medical Ins - Retirees,2028000.00,2088840.00,1740700.00,0,348140.00,83.33
+2026-10,7,General Fund Expense,detail,1501001,620300,Dental/Vision,149342.43,157290.00,123647.70,0,33642.30,78.61
+2026-10,7,General Fund Expense,detail,1501001,621000,Uniform Maintenance Allow,48550.00,78725.00,53200.00,0,25525.00,67.58
+2026-10,7,General Fund Expense,detail,1501001,623000,Pension Contribution,5231019.00,5266696.00,5266696.00,0,0,100.00
+2026-10,7,General Fund Expense,detail,1501001,716000,Rental of Parking Lot,75735.00,90000.00,63112.50,0,26887.50,70.13
+2026-10,7,General Fund Expense,detail,1501001,722000,Maint. - Communications,104490.82,30000.00,15097.45,0,14902.55,50.32
+2026-10,7,General Fund Expense,detail,1501001,723000,Maint. - Equipment,34472.19,40000.00,21721.41,0,18278.59,54.30
+2026-10,7,General Fund Expense,detail,1501001,729000,Maint. - Vehicles,105629.39,103000.00,82875.55,0,20124.45,80.46
+2026-10,7,General Fund Expense,detail,1501001,732000,Dues & Subscriptions,375583.25,334260.00,182043.47,3205.99,149010.54,55.42
+2026-10,7,General Fund Expense,detail,1501001,734000,Postage,5901.57,6700.00,4175.18,0,2524.82,62.32
+2026-10,7,General Fund Expense,detail,1501001,735000,Printing,7953.04,30740.00,26777.83,0,3962.17,87.11
+2026-10,7,General Fund Expense,detail,1501001,736000,Telephone,88841.51,90000.00,73159.08,0,16840.92,81.29
+2026-10,7,General Fund Expense,detail,1501001,737000,Travel,22348.19,35000.00,11281.61,0,23718.39,32.23
+2026-10,7,General Fund Expense,detail,1501001,738000,Miscellaneous Expenses,4817.81,21057.00,19998.80,0,1058.20,94.97
+2026-10,7,General Fund Expense,detail,1501001,738001,Misc - Police Athletic League,0,5000.00,0,0,5000.00,0.00
+2026-10,7,General Fund Expense,detail,1501001,741000,Professional Services,225315.49,336000.00,266805.22,12787.00,56407.78,83.21
+2026-10,7,General Fund Expense,detail,1501001,741005,Prof Serv Community Engagemen$t,4247.94,5000.00,1746.88,0,3253.12,34.94
+2026-10,7,General Fund Expense,detail,1501001,743500,Labor Relations Expense,18825.00,25000.00,11697.00,0,13303.00,46.79
+2026-10,7,General Fund Expense,detail,1501001,744500,Training & School,111685.92,150000.00,119372.90,0,30627.10,79.58
+2026-10,7,General Fund Expense,detail,1501001,747200,K-9 Patrol,854.00,5000.00,279.92,0,4720.08,5.60
+2026-10,7,General Fund Expense,detail,1501001,749000,Civil Service Board,580.68,1000.00,585.64,0,414.36,58.56
+2026-10,7,General Fund Expense,detail,1501001,760300,Office Supplies,8395.29,10000.00,5374.45,0,4625.55,53.74
+2026-10,7,General Fund Expense,detail,1501001,760600,Operating Supplies,43113.72,50000.00,40997.99,0,9002.01,82.00
+2026-10,7,General Fund Expense,detail,1501001,761200,Uniforms,85719.84,105000.00,89620.30,0,15379.70,85.35
+2026-10,7,General Fund Expense,detail,1501001,762700,Evidence Supplies,8164.04,12500.00,9575.41,0,2924.59,76.60
+2026-10,7,General Fund Expense,detail,1501001,763000,Ammunition,37943.93,43000.00,34316.40,7571.40,1112.20,97.41
+2026-10,7,General Fund Expense,detail,1501001,763300,Less Lethal Equip,2689.88,5000.00,0,0,5000.00,0.00
+2026-10,7,General Fund Expense,detail,1501001,763400,Weapons,14300.90,20000.00,8747.04,0,11252.96,43.74
+2026-10,7,General Fund Expense,detail,1501001,765400,Gas Oil & Diesel,78220.48,110000.00,86880.41,0,23119.59,78.98
+2026-10,7,General Fund Expense,detail,1501001,772000,Insurance Package,428684.87,445000.00,374058.78,0,70941.22,84.06
+2026-10,7,General Fund Expense,detail,1501001,815000,Shelter Expense,0,2500.00,0,0,2500.00,0.00
+2026-10,7,General Fund Expense,detail,1501001,816000,Drug Task Force Assmnt,58039.00,58039.00,58039.00,0,0,100.00
+2026-10,7,General Fund Expense,detail,1501001,816100,Community Safety Coalitio,337500.00,337500.00,337500.00,0,0,100.00
+2026-10,7,General Fund Expense,detail,1501001,820000,Minor Equipment,383909.05,645000.00,323755.35,12980.00,308264.65,52.21
+2026-10,7,General Fund Expense,detail,1501001,820100,Bicycles & Accessories,261.19,2500.00,341.89,0,2158.11,13.68
+2026-10,7,General Fund Expense,detail,1501001,827000,Vehicles,112990.00,197505.00,197503.50,0,1.50,100.00
+2026-10,7,General Fund Expense,detail,1501001,827100,Vehicle-Lease Purchase,221500.00,260000.00,259672.05,0,327.95,99.87
+2026-10,7,General Fund Expense,detail,1501001,924000,Debt Service - Interest,156484.60,145144.00,72546.11,0,72597.89,49.98
+2026-10,7,General Fund Expense,detail,1501001,926000,Debt Service - Principal,325496.50,337139.00,0,0,337139.00,0.00
+2026-10,7,General Fund Expense,total,,,Total - Police Admin,28701848.18,30196724.22,25195776.82,36544.39,4964403.01,83.56
+2026-10,7,General Fund Expense,detail,1502001,611000,Salary - Bureau Chief,136809.62,143130.00,118728.32,0,24401.68,82.95
+2026-10,7,General Fund Expense,detail,1502001,611500,Salaried Personnel,122467.37,73610.72,81834.58,0,-8223.86,111.17
+2026-10,7,General Fund Expense,detail,1502001,613000,Fire Deputy Chiefs,124787.11,130036.00,106056.24,0,23979.76,81.56
+2026-10,7,General Fund Expense,detail,1502001,613100,Fire Captains,1018319.57,907186.80,849072.56,0,58114.24,93.59
+2026-10,7,General Fund Expense,detail,1502001,613200,Fire Lieutenants,1337167.87,1514754.79,1095942.65,0,418812.14,72.35
+2026-10,7,General Fund Expense,detail,1502001,614100,Firefighters,3870950.71,3958191.15,3295655.27,0,662535.88,83.26
+2026-10,7,General Fund Expense,detail,1502001,618000,Fire Acting Officer,0,150763.00,98658.93,0,52104.07,65.44
+2026-10,7,General Fund Expense,detail,1502001,618500,Fire Overtime,404413.19,400000.00,472427.88,0,-72427.88,118.11
+2026-10,7,General Fund Expense,detail,1502001,619000,Fire Sick Bonus,2900.00,4000.00,2500.00,0,1500.00,62.50
+2026-10,7,General Fund Expense,detail,1502001,620100,Educational Incentive,45350.00,47500.00,45150.00,0,2350.00,95.05
+2026-10,7,General Fund Expense,detail,1502001,620200,Medical Insurance,1449850.00,1522343.00,1268619.20,0,253723.80,83.33
+2026-10,7,General Fund Expense,detail,1502001,620201,Medical Ins - Retirees,1627600.00,1676428.00,1397023.30,0,279404.70,83.33
+2026-10,7,General Fund Expense,detail,1502001,620300,Dental/Vision,148658.16,115720.50,104478.09,0,11242.41,90.28
+2026-10,7,General Fund Expense,detail,1502001,621000,Uniform Maintenance Allow,34500.00,36000.00,36000.00,0,0,100.00
+2026-10,7,General Fund Expense,detail,1502001,623000,Pension Contribution,1902941.00,1909721.00,1909721.00,0,0,100.00
+2026-10,7,General Fund Expense,detail,1502001,722000,Maint. - Communications,78011.05,45000.00,9025.00,0,35975.00,20.06
+2026-10,7,General Fund Expense,detail,1502001,723000,Maint. - Equipment,16771.62,20000.00,16107.95,0,3892.05,80.54
+2026-10,7,General Fund Expense,detail,1502001,729000,Maint. - Vehicles,55241.68,70000.00,35965.41,0,34034.59,51.38
+2026-10,7,General Fund Expense,detail,1502001,734000,Postage,2227.87,2000.00,1037.72,0,962.28,51.89
+2026-10,7,General Fund Expense,detail,1502001,735000,Printing,1488.22,1000.00,1331.77,0,-331.77,133.18
+2026-10,8,General Fund Expense,detail,1502001,737000,Travel,10177.66,9009.16,5190.37,0,3818.79,57.61
+2026-10,8,General Fund Expense,detail,1502001,738000,Miscellaneous Expenses,7029.73,13000.00,4761.36,0,8238.64,36.63
+2026-10,8,General Fund Expense,detail,1502001,741000,Professional Services,898.05,5000.00,495.60,0,4504.40,9.91
+2026-10,8,General Fund Expense,detail,1502001,743500,Labor Relations Expense,1266.15,20000.00,6895.00,0,13105.00,34.48
+2026-10,8,General Fund Expense,detail,1502001,744500,Training & School,34965.06,46859.17,38151.74,0,8707.43,81.42
+2026-10,8,General Fund Expense,detail,1502001,749000,Civil Service Board,5673.04,6000.00,1379.86,0,4620.14,23.00
+2026-10,8,General Fund Expense,detail,1502001,760300,Office Supplies,751.16,1000.00,336.18,0,663.82,33.62
+2026-10,8,General Fund Expense,detail,1502001,760600,Operating Supplies,8128.42,8000.00,5843.21,0,2156.79,73.04
+2026-10,8,General Fund Expense,detail,1502001,761200,Uniforms,20311.82,35000.00,8155.36,0,26844.64,23.30
+2026-10,8,General Fund Expense,detail,1502001,764200,Fire Prevention Supplies,3221.74,5000.00,1773.09,0,3226.91,35.46
+2026-10,8,General Fund Expense,detail,1502001,764500,Protective Clothing,98903.41,85000.00,38897.06,0,46102.94,45.76
+2026-10,8,General Fund Expense,detail,1502001,765400,Gas Oil & Diesel,29424.43,42500.00,33510.61,0,8989.39,78.85
+2026-10,8,General Fund Expense,detail,1502001,767200,Misc. Vehicle Parts,38312.49,25000.00,22392.48,0,2607.52,89.57
+2026-10,8,General Fund Expense,detail,1502001,820000,Minor Equipment,136075.30,70000.00,34665.30,0,35334.70,49.52
+2026-10,8,General Fund Expense,detail,1502001,820200,Safety Equipment,4766.66,5500.00,2531.71,0,2968.29,46.03
+2026-10,8,General Fund Expense,detail,1502001,822000,Communication Equipment,16893.68,32500.00,14088.77,0,18411.23,43.35
+2026-10,8,General Fund Expense,detail,1502001,823000,Furniture & Equipment,2348.29,3000.00,71.97,0,2928.03,2.40
+2026-10,8,General Fund Expense,detail,1502001,827100,Vehicle-Lease Purchase,426941.97,430140.47,414497.70,0,15642.77,96.36
+2026-10,8,General Fund Expense,detail,1502001,924000,Debt Service - Interest,115142.90,106708.00,53380.14,0,53327.86,50.02
+2026-10,8,General Fund Expense,detail,1502001,926000,Debt Service - Principal,239503.50,247861.00,0,0,247861.00,0.00
+2026-10,8,General Fund Expense,detail,1502001,940000,Grants Match,-1942.07,10000.00,0,0,10000.00,0.00
+2026-10,8,General Fund Expense,total,,,Total - Fire Admin,13579248.43,13934462.76,11632353.38,0,2302109.38,83.48
+2026-10,8,General Fund Expense,dept_total,,,Department Total - Public Safety,42281096.61,44131186.98,36828130.20,36544.39,7266512.39,83.53
+2026-10,8,General Fund Expense,detail,1601000,610900,Salary - Director,165665.97,170176.00,138819.39,0,31356.61,81.57
+2026-10,8,General Fund Expense,detail,1601000,611000,Salary - Bureau Chief,133174.48,140652.84,114086.08,0,26566.76,81.11
+2026-10,8,General Fund Expense,detail,1601000,611500,Salaried Personnel,201594.93,201139.76,296154.50,0,-95014.74,147.24
+2026-10,8,General Fund Expense,detail,1601000,620200,Medical Insurance,1010080.00,1138572.00,948810.00,0,189762.00,83.33
+2026-10,8,General Fund Expense,detail,1601000,620300,Dental/Vision,26772.38,30499.50,20557.24,0,9942.26,67.40
+2026-10,8,General Fund Expense,detail,1601000,731000,Advertising,707.71,500.00,406.19,0,93.81,81.24
+2026-10,8,General Fund Expense,detail,1601000,732000,Dues & Subscriptions,95.00,1000.00,95.00,0,905.00,9.50
+2026-10,8,General Fund Expense,detail,1601000,734000,Postage,31.98,300.00,13.47,0,286.53,4.49
+2026-10,8,General Fund Expense,detail,1601000,735000,Printing,2243.46,2000.00,2244.66,0,-244.66,112.23
+2026-10,8,General Fund Expense,detail,1601000,736000,Telephone,953.67,0,0,0,0,
+2026-10,8,General Fund Expense,detail,1601000,737000,Travel,5.50,1500.00,5.80,0,1494.20,0.39
+2026-10,8,General Fund Expense,detail,1601000,741000,Professional Services,20236.65,50000.00,7643.00,0,42357.00,15.29
+2026-10,8,General Fund Expense,detail,1601000,744500,Training & School,2342.00,4000.00,3770.00,0,230.00,94.25
+2026-10,8,General Fund Expense,detail,1601000,760300,Office Supplies,470.19,1000.00,438.85,0,561.15,43.89
+2026-10,8,General Fund Expense,detail,1601000,760600,Operating Supplies,99.99,500.00,329.00,0,171.00,65.80
+2026-10,8,General Fund Expense,detail,1601000,811000,Contributions to Econ Dev,54000.00,55000.00,4080.00,0,50920.00,7.42
+2026-10,8,General Fund Expense,total,,,Total - CPED,1618473.91,1796840.10,1537453.18,0,259386.92,85.56
+2026-10,8,General Fund Expense,detail,1602000,611000,Salary - Bureau Chief,108467.96,108150.00,89214.46,0,18935.54,82.49
+2026-10,8,General Fund Expense,detail,1602000,611500,Salaried Personnel,417937.59,422711.00,347364.75,0,75346.25,82.18
+2026-10,8,General Fund Expense,detail,1602000,723000,Maint. - Equipment,0,500.00,0,0,500.00,0.00
+2026-10,8,General Fund Expense,detail,1602000,731000,Advertising,13354.60,16000.00,11294.56,0,4705.44,70.59
+2026-10,8,General Fund Expense,detail,1602000,732000,Dues & Subscriptions,4910.88,6000.00,5151.58,0,848.42,85.86
+2026-10,8,General Fund Expense,detail,1602000,733000,Map Reproduction,0,100.00,0,0,100.00,0.00
+2026-10,8,General Fund Expense,detail,1602000,734000,Postage,1577.28,1200.00,437.93,0,762.07,36.49
+2026-10,8,General Fund Expense,detail,1602000,735000,Printing,4224.82,4000.00,4166.40,0,-166.40,104.16
+2026-10,8,General Fund Expense,detail,1602000,736000,Telephone,871.44,0,0,0,0,
+2026-10,8,General Fund Expense,detail,1602000,737000,Travel,830.96,2000.00,6.00,0,1994.00,0.30
+2026-10,8,General Fund Expense,detail,1602000,741000,Professional Services,54003.59,71500.00,27749.26,0,43750.74,38.81
+2026-10,8,General Fund Expense,detail,1602000,744500,Training & School,4226.00,2500.00,1830.88,0,669.12,
+2026-10,8,General Fund Expense,detail,1602000,760300,Office Supplies,1009.73,1000.00,410.81,0,589.19,41.08
+2026-10,8,General Fund Expense,detail,1602000,760600,Operating Supplies,271.02,300.00,262.50,0,37.50,87.50
+2026-10,8,General Fund Expense,detail,1602000,820000,Minor Equipment,40.73,500.00,129.97,0,370.03,25.99
+2026-10,8,General Fund Expense,total,,,Total - Planning,611726.60,636461.00,488019.10,0,148441.90,76.68
+2026-10,8,General Fund Expense,detail,1603000,611000,Salary - Bureau Chief,219951.44,82450.00,79711.93,0,2738.07,96.68
+2026-10,8,General Fund Expense,detail,1603000,611500,Salaried Personnel,399066.40,614587.49,462304.53,0,152282.96,75.22
+2026-10,9,General Fund Expense,detail,1603000,612000,Salary Temporary,15217.64,44800.00,43879.45,0,920.55,97.95
+2026-10,9,General Fund Expense,detail,1603000,618500,Overtime,0,0,19.50,0,-19.50,
+2026-10,9,General Fund Expense,detail,1603000,723000,Maint. - Equipment,2500.00,1500.00,0,0,1500.00,
+2026-10,9,General Fund Expense,detail,1603000,731000,Advertising,0,1000.00,724.00,0,276.00,72.40
+2026-10,9,General Fund Expense,detail,1603000,732000,Dues & Subscriptions,3823.37,3000.00,310.00,0,2690.00,10.33
+2026-10,9,General Fund Expense,detail,1603000,734000,Postage,456.56,1000.00,347.44,0,652.56,34.74
+2026-10,9,General Fund Expense,detail,1603000,735000,Printing,5947.14,4000.00,7395.90,0,-3395.90,184.90
+2026-10,9,General Fund Expense,detail,1603000,736000,Telephone,1326.64,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1603000,737000,Travel,1926.28,1500.00,131.08,0,1368.92,8.74
+2026-10,9,General Fund Expense,detail,1603000,740500,Abatement of Nuisances,3204.21,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1603000,741000,Professional Services,177007.45,887500.00,878948.79,0,8551.21,99.04
+2026-10,9,General Fund Expense,detail,1603000,744000,Contract Services,867.52,2774.81,1588.22,0,1186.59,57.24
+2026-10,9,General Fund Expense,detail,1603000,744500,Training & School,8268.87,8000.00,6622.74,0,1377.26,82.78
+2026-10,9,General Fund Expense,detail,1603000,748500,Plumbing Board,0,500.00,0,0,500.00,0.00
+2026-10,9,General Fund Expense,detail,1603000,760300,Office Supplies,3997.14,3000.00,1843.45,0,1156.55,61.45
+2026-10,9,General Fund Expense,detail,1603000,760600,Operating Supplies,2996.64,5000.00,3383.56,0,1616.44,67.67
+2026-10,9,General Fund Expense,detail,1603000,765400,Gas Oil & Diesel,779.85,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1603000,820000,Minor Equipment,10758.34,0,0,0,0,
+2026-10,9,General Fund Expense,total,,,Total - Bulding Code Admin,858095.49,1660612.30,1487210.59,0,173401.71,89.56
+2026-10,9,General Fund Expense,detail,1604000,611000,Salary - Bureau Chief,102709.47,103000.00,84021.47,0,18978.53,81.57
+2026-10,9,General Fund Expense,detail,1604000,611500,Salary - Personnel,851997.49,879035.60,750410.58,0,128625.02,85.37
+2026-10,9,General Fund Expense,detail,1604000,618500,Overtime,0,1000.00,0,0,1000.00,0.00
+2026-10,9,General Fund Expense,detail,1604000,620100,Educational Incentive,20400.00,22000.00,12750.00,0,9250.00,57.95
+2026-10,9,General Fund Expense,detail,1604000,723000,Maint. - Equipment,92.49,1000.00,85.44,0,914.56,8.54
+2026-10,9,General Fund Expense,detail,1604000,731000,Advertising,903.08,1000.00,332.44,0,667.56,33.24
+2026-10,9,General Fund Expense,detail,1604000,732000,Dues & Subscriptions,500.00,2000.00,130.00,0,1870.00,6.50
+2026-10,9,General Fund Expense,detail,1604000,734000,Postage,13894.82,11500.00,7542.80,0,3957.20,65.59
+2026-10,9,General Fund Expense,detail,1604000,735000,Printing,13693.49,13000.00,10398.78,0,2601.22,79.99
+2026-10,9,General Fund Expense,detail,1604000,736000,Telephone,3224.02,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1604000,737000,Travel,1526.90,1000.00,0,0,1000.00,0.00
+2026-10,9,General Fund Expense,detail,1604000,740500,Abatement of Nuisances,39848.28,42000.00,41975.41,0,24.59,99.94
+2026-10,9,General Fund Expense,detail,1604000,741000,Professional Services,30690.35,40000.00,26416.53,0,13583.47,66.04
+2026-10,9,General Fund Expense,detail,1604000,744500,Training/Education,8226.50,4000.00,0,0,4000.00,0.00
+2026-10,9,General Fund Expense,detail,1604000,760300,Office Supplies,1701.52,3000.00,2139.50,0,860.50,71.32
+2026-10,9,General Fund Expense,detail,1604000,760600,Operating Supplies,6884.28,7225.19,5026.90,0,2198.29,69.57
+2026-10,9,General Fund Expense,detail,1604000,765400,Gas Oil & Diesel,1851.09,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1604000,820000,Minor Equipment,988.90,1100.00,66.97,0,1033.03,6.09
+2026-10,9,General Fund Expense,total,,,Total - Property Maintenance,1099132.68,1131860.79,941296.82,0,190563.97,83.16
+2026-10,9,General Fund Expense,detail,1607000,611000,Salary - Bureau Chief,0,110260.00,89944.09,0,20315.91,81.57
+2026-10,9,General Fund Expense,detail,1607000,611500,Salary - Personnel,293695.06,730200.00,574551.93,0,155648.07,78.68
+2026-10,9,General Fund Expense,detail,1607000,612000,Salary Temporary,0,20000.00,18039.02,0,1960.98,90.20
+2026-10,9,General Fund Expense,detail,1607000,618500,Overtime,0,350.00,0,0,350.00,0.00
+2026-10,9,General Fund Expense,detail,1607000,723000,Maint. - Equipment,0,1000.00,0,0,1000.00,0.00
+2026-10,9,General Fund Expense,detail,1607000,729000,Maint. - Vehicles,0,1000.00,0,0,1000.00,0.00
+2026-10,9,General Fund Expense,detail,1607000,731000,Advertising,183.64,1500.00,188.60,0,1311.40,12.57
+2026-10,9,General Fund Expense,detail,1607000,732000,Dues & Subscriptions,620.00,600.00,0,0,600.00,0.00
+2026-10,9,General Fund Expense,detail,1607000,734000,Postage,2873.88,4500.00,1602.89,0,2897.11,35.62
+2026-10,9,General Fund Expense,detail,1607000,735000,Printing,1809.85,3500.00,2774.95,0,725.05,79.28
+2026-10,9,General Fund Expense,detail,1607000,736000,Telephone,1038.08,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1607000,737000,Travel,333.27,2000.00,1737.63,0,262.37,86.88
+2026-10,9,General Fund Expense,detail,1607000,740500,Abatement of Nuisances,705.00,2500.00,0,0,2500.00,0.00
+2026-10,9,General Fund Expense,detail,1607000,741000,Professional Services,0,500.00,500.00,0,0,100.00
+2026-10,9,General Fund Expense,detail,1607000,744000,Contract Services,13730.10,5000.00,762.65,0,4237.35,15.25
+2026-10,9,General Fund Expense,detail,1607000,744500,Training/Education,4239.89,3020.00,3020.00,0,0,100.00
+2026-10,9,General Fund Expense,detail,1607000,760300,Office Supplies,1388.70,2980.00,1223.78,0,1756.22,41.07
+2026-10,9,General Fund Expense,detail,1607000,760600,Operating Supplies,1809.25,3500.00,2479.22,0,1020.78,70.83
+2026-10,9,General Fund Expense,detail,1607000,765400,Gas Oil & Diesel,626.96,0,0,0,0,
+2026-10,9,General Fund Expense,detail,1607000,820000,Minor Equipment,1919.25,5000.00,158.19,0,4841.81,3.16
+2026-10,9,General Fund Expense,total,,,Total - Bureau of Health,324972.93,897410.00,696982.95,0,200427.05,77.67
+2026-10,10,General Fund Expense,dept_total,,,Department Total - CPED,4512401.61,6123184.19,5150962.64,0,972221.55,84.12
+2026-10,10,General Fund Expense,detail,1810000,610900,Salary - Director,172198.66,176886.00,144293.51,0,32592.49,81.57
+2026-10,10,General Fund Expense,detail,1810000,611000,Salary - Bureau Chiefs,185117.62,206248.00,171416.59,0,34831.41,83.11
+2026-10,10,General Fund Expense,detail,1810000,611500,Salaried Personnel,56847.78,58395.10,47635.32,0,10759.78,81.57
+2026-10,10,General Fund Expense,detail,1810000,620200,Medical Insurance,1291490.00,1356064.50,1130053.80,0,226010.70,83.33
+2026-10,10,General Fund Expense,detail,1810000,620300,Dental/Vision,32368.94,40126.50,24352.34,0,15774.16,60.69
+2026-10,10,General Fund Expense,detail,1810000,731000,Advertising,7443.27,9000.00,4719.60,0,4280.40,52.44
+2026-10,10,General Fund Expense,detail,1810000,732000,Dues & Subscriptions,201.72,390.00,386.45,0,3.55,99.09
+2026-10,10,General Fund Expense,detail,1810000,734000,Postage,79.85,110.00,1.52,0,108.48,1.38
+2026-10,10,General Fund Expense,detail,1810000,735000,Printing,1762.25,1800.00,1947.90,0,-147.90,108.22
+2026-10,10,General Fund Expense,detail,1810000,736000,Telephone,357.70,0,0,0,0,
+2026-10,10,General Fund Expense,detail,1810000,737000,Travel,1359.86,2000.00,1411.98,0,588.02,70.60
+2026-10,10,General Fund Expense,detail,1810000,741000,Professional Services,10032.00,10000.00,475.00,0,9525.00,4.75
+2026-10,10,General Fund Expense,detail,1810000,744500,Training & School,50.00,200.00,0,0,200.00,0.00
+2026-10,10,General Fund Expense,detail,1810000,760300,Office Supplies,279.36,600.00,406.39,0,193.61,67.73
+2026-10,10,General Fund Expense,total,,,Total - Public Works,1759589.01,1861820.10,1527100.40,0,334719.70,82.02
+2026-10,10,General Fund Expense,detail,1820000,611000,Salary - Bureau Chief,27585.82,106605.00,86961.68,0,19643.32,81.57
+2026-10,10,General Fund Expense,detail,1820000,611500,Salaried Personnel,213142.32,456197.86,269618.00,0,186579.86,59.10
+2026-10,10,General Fund Expense,detail,1820000,612000,Salary Temporary,10734.77,18875.00,10640.38,0,8234.62,56.37
+2026-10,10,General Fund Expense,detail,1820000,618500,Overtime,2534.30,0,1467.24,0,-1467.24,
+2026-10,10,General Fund Expense,detail,1820000,718000,Rental of Uniforms,259.94,1175.00,436.47,0,738.53,37.15
+2026-10,10,General Fund Expense,detail,1820000,729000,Maint. - Vehicles,599.58,1750.00,587.63,0,1162.37,33.58
+2026-10,10,General Fund Expense,detail,1820000,732000,Dues & Subscriptions,4389.73,5500.00,5233.86,0,266.14,95.16
+2026-10,10,General Fund Expense,detail,1820000,734000,Postage,5111.46,4000.00,2410.75,0,1589.25,60.27
+2026-10,10,General Fund Expense,detail,1820000,735000,Printing,2870.18,6000.00,3079.44,0,2920.56,51.32
+2026-10,10,General Fund Expense,detail,1820000,736000,Telephone,1151.35,0,0,0,0,
+2026-10,10,General Fund Expense,detail,1820000,737000,Travel,609.80,2000.00,1099.18,0,900.82,54.96
+2026-10,10,General Fund Expense,detail,1820000,741000,Professional Services,275897.22,250000.00,150705.98,18389.33,80904.69,67.64
+2026-10,10,General Fund Expense,detail,1820000,744000,Contract Services,7728.87,20000.00,8064.62,0,11935.38,40.32
+2026-10,10,General Fund Expense,detail,1820000,744500,Training & School,3234.32,4325.00,1621.14,0,2703.86,37.48
+2026-10,10,General Fund Expense,detail,1820000,760300,Office Supplies,441.69,1500.00,503.55,0,996.45,33.57
+2026-10,10,General Fund Expense,detail,1820000,760600,Operating Supplies,1357.43,5000.00,963.15,0,4036.85,19.26
+2026-10,10,General Fund Expense,detail,1820000,765400,Gas Oil & Diesel,302.73,1000.00,476.98,0,523.02,47.70
+2026-10,10,General Fund Expense,detail,1820000,820000,Minor Equipment,1456.28,3000.00,52.98,0,2947.02,1.77
+2026-10,10,General Fund Expense,detail,1820000,820200,Safety Equipment,982.16,1500.00,485.26,0,1014.74,32.35
+2026-10,10,General Fund Expense,total,,,Total - Engineering,560389.95,888427.86,544408.29,18389.33,325630.24,63.35
+2026-10,10,General Fund Expense,detail,1830000,611500,Salaried Personnel,239663.18,260447.30,217660.07,0,42787.23,83.57
+2026-10,10,General Fund Expense,detail,1830000,618500,Overtime,5709.27,12500.00,3271.04,0,9228.96,26.17
+2026-10,10,General Fund Expense,detail,1830000,618600,On Call Stipen,0,0,875.00,0,-875.00,
+2026-10,10,General Fund Expense,detail,1830000,718000,Rental of Uniforms,1543.71,2700.00,2127.60,0,572.40,78.80
+2026-10,10,General Fund Expense,detail,1830000,723000,Maint. - Equipment,153.70,1350.00,798.95,0,551.05,59.18
+2026-10,10,General Fund Expense,detail,1830000,729000,Maint. - Vehicles,5809.75,7500.00,4623.80,0,2876.20,61.65
+2026-10,10,General Fund Expense,detail,1830000,736000,Telephone,330.73,0,0,0,0,
+2026-10,10,General Fund Expense,detail,1830000,737000,Travel,253.58,850.00,0,0,850.00,0.00
+2026-10,10,General Fund Expense,detail,1830000,741000,Professional Services,10123.88,12400.00,2724.49,0,9675.51,21.97
+2026-10,10,General Fund Expense,detail,1830000,744000,Contract Services,42113.92,30000.00,14921.94,0,15078.06,49.74
+2026-10,10,General Fund Expense,detail,1830000,744500,Training & School,3135.00,1800.00,1575.00,0,225.00,87.50
+2026-10,10,General Fund Expense,detail,1830000,754000,Street Lighting,282051.74,285300.00,162908.01,0,122391.99,57.10
+2026-10,10,General Fund Expense,detail,1830000,754500,Traffic Signals,31655.46,40000.00,26853.59,0,13146.41,67.13
+2026-10,10,General Fund Expense,detail,1830000,760300,Office Supplies,900.00,1000.00,428.88,0,571.12,42.89
+2026-10,10,General Fund Expense,detail,1830000,760600,Operating Supplies,4840.73,5000.00,4998.44,0,1.56,99.97
+2026-10,10,General Fund Expense,detail,1830000,765400,Gas Oil & Diesel,6983.57,9000.00,6163.94,0,2836.06,68.49
+2026-10,10,General Fund Expense,detail,1830000,767800,Sign Materials,70000.00,70000.00,37637.09,0,32362.91,53.77
+2026-10,10,General Fund Expense,detail,1830000,768100,Marking Materials,93367.75,85000.00,58585.30,9406.50,17008.20,79.99
+2026-10,10,General Fund Expense,detail,1830000,768700,Traffic Signal Parts,54938.42,30000.00,27236.73,0,2763.27,90.79
+2026-10,10,General Fund Expense,detail,1830000,820000,Minor Equipment,23217.11,13000.00,9837.89,0,3162.11,75.68
+2026-10,10,General Fund Expense,detail,1830000,824500,Street Light Standards,1793.21,2100.00,0,0,2100.00,0.00
+2026-10,10,General Fund Expense,detail,1830000,827100,Vehicle-Lease Purchase,43869.52,51100.00,42713.78,0,8386.22,83.59
+2026-10,11,General Fund Expense,total,,,Total - Traffic,922454.23,921047.30,625941.54,9406.50,285699.26,68.98
+2026-10,11,General Fund Expense,detail,1841000,620100,Educational Incentive,2200.00,5000.00,6582.41,0,-1582.41,131.65
+2026-10,11,General Fund Expense,detail,1841000,718000,Rental of Uniforms,5256.41,5665.00,5554.88,0,110.12,98.06
+2026-10,11,General Fund Expense,detail,1841000,723000,Maint. - Equipment,230.90,0,0,0,0,
+2026-10,11,General Fund Expense,detail,1841000,729000,Maint. - Vehicles,84123.30,104010.00,102530.84,0,1479.16,98.58
+2026-10,11,General Fund Expense,detail,1841000,735000,Printing,3407.66,2000.00,3188.04,0,-1188.04,159.40
+2026-10,11,General Fund Expense,detail,1841000,736000,Telephone,802.55,0,0,0,0,
+2026-10,11,General Fund Expense,detail,1841000,737000,Travel,1109.00,640.05,640.00,0,0.05,99.99
+2026-10,11,General Fund Expense,detail,1841000,741000,Professional Services,1055.00,0,0,0,0,
+2026-10,11,General Fund Expense,detail,1841000,744000,Contract Services,1126.44,2105.95,2316.39,0,-210.44,109.99
+2026-10,11,General Fund Expense,detail,1841000,744500,Training & School,1879.33,2500.00,454.50,0,2045.50,18.18
+2026-10,11,General Fund Expense,detail,1841000,760300,Office Supplies,393.07,1000.00,328.78,0,671.22,32.88
+2026-10,11,General Fund Expense,detail,1841000,760600,Operating Supplies,4433.82,4500.00,4216.05,0,283.95,93.69
+2026-10,11,General Fund Expense,detail,1841000,765400,Gas Oil & Diesel,41138.76,50000.00,48997.77,0,1002.23,98.00
+2026-10,11,General Fund Expense,detail,1841000,820000,Minor Equipment,4371.96,4000.00,4000.00,0,0,100.00
+2026-10,11,General Fund Expense,detail,1841000,820200,Safety Equipment,66.00,1244.00,454.94,0,789.06,36.57
+2026-10,11,General Fund Expense,total,,,Total - Streets Admin,151594.20,182665.00,179264.60,0,3400.40,98.14
+2026-10,11,General Fund Expense,detail,1843000,611500,Salaried Personnel,380511.20,559556.65,283306.84,0,276249.81,50.63
+2026-10,11,General Fund Expense,detail,1843000,618500,Overtime,31142.21,25000.00,25611.89,0,-611.89,102.45
+2026-10,11,General Fund Expense,detail,1843000,760600,Operating Supplies,6922.26,13000.00,11137.82,0,1862.18,85.68
+2026-10,11,General Fund Expense,detail,1843000,768400,Road Paving Materials,-2156.48,18000.00,18000.00,0,0,100.00
+2026-10,11,General Fund Expense,detail,1843000,769000,Construction Material,3500.00,3500.00,2498.70,0,1001.30,71.39
+2026-10,11,General Fund Expense,detail,1843000,820000,Minor Equipment,52234.22,19000.00,18486.43,0,513.57,97.30
+2026-10,11,General Fund Expense,detail,1843000,826000,Construction/Resurfacing,0,15000.00,15000.00,0,0,100.00
+2026-10,11,General Fund Expense,detail,1843000,827100,Vehicle-Lease Purchase,173720.60,224453.00,206043.09,0,18409.91,91.80
+2026-10,11,General Fund Expense,total,,,Total - Street Maintenance,645874.01,877509.65,580084.77,0,297424.88,66.11
+2026-10,11,General Fund Expense,detail,1850000,611500,Salaried Personnel,283811.30,406816.62,317480.38,0,89336.24,78.04
+2026-10,11,General Fund Expense,detail,1850000,618500,Overtime,17387.25,10000.00,17008.89,0,-7008.89,170.09
+2026-10,11,General Fund Expense,detail,1850000,620100,Educational Incentive,2867.67,3500.00,3519.75,0,-19.75,100.56
+2026-10,11,General Fund Expense,detail,1850000,718000,Rental of Uniforms,1695.07,2280.00,2071.29,0,208.71,90.85
+2026-10,11,General Fund Expense,detail,1850000,723000,Maint. - Equipment,0,450.00,0,0,450.00,
+2026-10,11,General Fund Expense,detail,1850000,729000,Maint. - Vehicles,24920.01,32000.00,23532.57,0,8467.43,73.54
+2026-10,11,General Fund Expense,detail,1850000,732000,Dues & Subscriptions,0,470.00,468.00,0,2.00,
+2026-10,11,General Fund Expense,detail,1850000,735000,Printing,101.15,450.00,340.00,0,110.00,75.56
+2026-10,11,General Fund Expense,detail,1850000,736000,Telephone,83.36,0,0,0,0,
+2026-10,11,General Fund Expense,detail,1850000,744500,Training & School,507.99,725.00,319.95,0,405.05,44.13
+2026-10,11,General Fund Expense,detail,1850000,760300,Office Supplies,483.17,625.00,571.88,0,53.12,91.50
+2026-10,11,General Fund Expense,detail,1850000,760600,Operating Supplies,5837.49,10413.00,10292.83,0,120.17,98.85
+2026-10,11,General Fund Expense,detail,1850000,765400,Gas Oil & Diesel,3049.38,10000.00,8396.89,0,1603.11,83.97
+2026-10,11,General Fund Expense,detail,1850000,766300,Tires & Batteries,742.03,1600.00,900.30,0,699.70,56.27
+2026-10,11,General Fund Expense,detail,1850000,767200,Misc. Vehicle Parts,15461.80,36487.00,28162.31,0,8324.69,77.18
+2026-10,11,General Fund Expense,detail,1850000,820000,Minor Equipment,73807.05,78000.00,78138.81,0,-138.81,100.18
+2026-10,11,General Fund Expense,detail,1850000,827000,Vehicles,79552.71,150530.00,105065.01,0,45464.99,69.80
+2026-10,11,General Fund Expense,total,,,Total - Motor Vehicles,510307.43,744346.62,596268.86,0,148077.76,80.11
+2026-10,11,General Fund Expense,detail,1860000,620100,Educational Incentive,5345.30,6750.00,5475.00,0,1275.00,81.11
+2026-10,11,General Fund Expense,detail,1860000,718000,Rental of Uniforms,14399.75,17280.00,13575.62,0,3704.38,78.56
+2026-10,11,General Fund Expense,detail,1860000,729000,Maint. - Vehicles,36332.00,38610.00,31515.07,0,7094.93,81.62
+2026-10,11,General Fund Expense,detail,1860000,731000,Advertising,0,300.00,0,0,300.00,0.00
+2026-10,11,General Fund Expense,detail,1860000,734000,Postage,82.01,600.00,636.40,0,-36.40,106.07
+2026-10,11,General Fund Expense,detail,1860000,735000,Printing,398.81,650.00,95.75,0,554.25,14.73
+2026-10,11,General Fund Expense,detail,1860000,736000,Telephone,3481.73,0,0,0,0,
+2026-10,11,General Fund Expense,detail,1860000,737000,Travel,115.00,600.00,592.84,0,7.16,98.81
+2026-10,11,General Fund Expense,detail,1860000,744000,Contract Services,149921.18,184900.00,143873.28,11688.92,29337.80,84.13
+2026-10,11,General Fund Expense,detail,1860000,744500,Training & School,1236.93,3700.00,3696.45,0,3.55,99.90
+2026-10,11,General Fund Expense,detail,1860000,745000,Solid Waste Disposal,22808.99,30000.00,20135.79,0,9864.21,67.12
+2026-10,11,General Fund Expense,detail,1860000,760300,Office Supplies,1172.28,1000.00,383.41,0,616.59,38.34
+2026-10,11,General Fund Expense,detail,1860000,765400,Gas Oil & Diesel,39899.63,51500.00,46743.42,0,4756.58,90.76
+2026-10,12,General Fund Expense,detail,1860000,820000,Minor Equipment,0,23100.00,0,0,23100.00,0.00
+2026-10,12,General Fund Expense,total,,,Total - Parks Admin,275193.61,358990.00,266723.03,11688.92,80578.05,77.55
+2026-10,12,General Fund Expense,detail,1861000,611500,Salaried Personnel,762773.95,814921.68,697329.65,0,117592.03,85.57
+2026-10,12,General Fund Expense,detail,1861000,618500,Overtime,14704.38,8000.00,13903.08,0,-5903.08,173.79
+2026-10,12,General Fund Expense,detail,1861000,721000,Maint. - Buildings,79909.17,70000.00,56371.25,0,13628.75,80.53
+2026-10,12,General Fund Expense,detail,1861000,723000,Maint. - Equipment,74002.74,53786.30,51319.19,0,2467.11,95.41
+2026-10,12,General Fund Expense,detail,1861000,736000,Telephone,9284.78,3000.00,1742.46,0,1257.54,58.08
+2026-10,12,General Fund Expense,detail,1861000,744000,Contract Services,197727.15,222250.00,180477.53,0,41772.47,81.20
+2026-10,12,General Fund Expense,detail,1861000,744500,Training & School,665.95,646.70,646.70,0,0.00,100.00
+2026-10,12,General Fund Expense,detail,1861000,752000,Power Electric,85967.57,414283.00,63657.86,0,350625.14,15.37
+2026-10,12,General Fund Expense,detail,1861000,760600,Operating Supplies,79840.14,80185.00,68891.68,503.00,10790.32,86.54
+2026-10,12,General Fund Expense,detail,1861000,760700,Custodial Supplies,53290.74,43000.00,38148.10,0,4851.90,88.72
+2026-10,12,General Fund Expense,detail,1861000,766000,Heating Oil,62275.03,131400.00,33197.92,0,98202.08,25.26
+2026-10,12,General Fund Expense,detail,1861000,820000,Minor Equipment,8356.67,9067.00,4933.93,0,4133.07,54.42
+2026-10,12,General Fund Expense,detail,1861000,827000,Vehicles,75878.00,124620.00,60650.25,0,63969.75,48.67
+2026-10,12,General Fund Expense,detail,1861000,829000,Capital Outlay,12176.00,20000.00,0,0,20000.00,0.00
+2026-10,12,General Fund Expense,total,,,Total - Parks Buildings,1516852.27,1995159.68,1271269.60,503.00,723387.08,63.74
+2026-10,12,General Fund Expense,detail,1862000,611500,Salaried Personnel,656493.73,833386.33,502154.68,0,331231.65,60.25
+2026-10,12,General Fund Expense,detail,1862000,612000,Salary Temporary,0,29400.00,7242.45,0,22157.55,24.63
+2026-10,12,General Fund Expense,detail,1862000,618500,Overtime,18688.62,30000.00,31396.00,0,-1396.00,104.65
+2026-10,12,General Fund Expense,detail,1862000,723000,Maint-Equipment,19107.14,24000.00,23058.47,0,941.53,96.08
+2026-10,12,General Fund Expense,detail,1862000,727000,Maint-Parks,65860.94,55950.00,41684.06,0,14265.94,74.50
+2026-10,12,General Fund Expense,detail,1862000,727500,Maint-Pools,24239.59,23115.00,22571.25,0,543.75,97.65
+2026-10,12,General Fund Expense,detail,1862000,744500,Training & School,497.07,900.00,677.19,0,222.81,75.24
+2026-10,12,General Fund Expense,detail,1862000,752000,Power Electric,24051.66,56000.00,18051.47,0,37948.53,32.23
+2026-10,12,General Fund Expense,detail,1862000,760600,Operating Supplies,48184.23,67500.00,66642.99,0,857.01,98.73
+2026-10,12,General Fund Expense,detail,1862000,760700,Custodial Supplies,4193.88,13100.00,11507.52,0,1592.48,87.84
+2026-10,12,General Fund Expense,detail,1862000,820000,Minor Equipment,5794.58,3700.00,3632.79,0,67.21,98.18
+2026-10,12,General Fund Expense,detail,1862000,827100,Vehicle-Lease Purchase,112554.86,148600.00,116290.19,0,32309.81,78.26
+2026-10,12,General Fund Expense,detail,1862000,829000,Capital Outlay,100000.00,80000.00,0,8633.00,71367.00,10.79
+2026-10,12,General Fund Expense,rollup,,,Rollup - Maintenance and Electric,0,0,242602.33,,,
+2026-10,12,General Fund Expense,total,,,Total - Parks Parks,1079666.30,1365651.33,1087511.39,8633.00,269506.94,80.27
+2026-10,12,General Fund Expense,dept_total,,,Department Total - Public Works,7421921.01,9195617.54,6678572.48,48620.75,2468424.31,73.16
+2026-10,12,General Fund Expense,grand_total,,,Grand Total - General Fund Expense,74509837.61,80257062.86,62952122.79,332319.31,16972620.76,78.85
+2026-10,15,Stormwater Revenue,detail,56000000,406300,Interest on Investment,42765.70,44180.10,33911.36,0,10268.74,76.76
+2026-10,15,Stormwater Revenue,detail,56000000,407100,Pension State Fund,106379.00,77764.00,130820.00,0,-53056.00,168.23
+2026-10,15,Stormwater Revenue,detail,56000000,408000,Miscellaneous Revenue,15232.98,4000.00,6282.78,0,-2282.78,157.07
+2026-10,15,Stormwater Revenue,detail,56000000,408101,Stormwater Mgmt Fee,4863199.31,4899125.00,4298313.89,0,600811.11,87.74
+2026-10,15,Stormwater Revenue,grand_total,,,Grand Total - Stormwater Revenue,5027576.99,5025069.10,4469328.03,0,555741.07,88.94
+2026-10,16,Stormwater Expense,detail,56084200,611000,Salary - Bureau Chief,27256.80,27999.00,22964.83,0,5034.17,82.02
+2026-10,16,Stormwater Expense,detail,56084200,611500,Salaried Personnel,574581.23,629616.21,500637.71,0,128978.50,79.51
+2026-10,16,Stormwater Expense,detail,56084200,618500,Overtime,15274.45,20000.00,32365.16,0,-12365.16,161.83
+2026-10,16,Stormwater Expense,detail,56084200,718000,Rental of Uniforms,3794.59,5665.00,4881.21,0,783.79,86.16
+2026-10,16,Stormwater Expense,detail,56084200,729000,Maint. - Vehicles,67040.23,71003.00,68598.96,0,2404.04,96.61
+2026-10,16,Stormwater Expense,detail,56084200,745000,Solid Waste Disposal,56469.61,73000.00,63773.46,0,9226.54,87.36
+2026-10,16,Stormwater Expense,detail,56084200,760600,Operating Supplies,908.61,2000.00,1194.85,0,805.15,59.74
+2026-10,16,Stormwater Expense,detail,56084200,765400,Gas Oil & Diesel,20613.08,35000.00,29355.22,0,5644.78,83.87
+2026-10,16,Stormwater Expense,detail,56084200,825600,Mach/Equip Lease Purch,14037.60,284774.00,275314.70,0,9459.30,96.68
+2026-10,16,Stormwater Expense,total,,,Total - Street Cleaning,779976.20,1149057.21,999086.10,0,149971.11,86.95
+2026-10,16,Stormwater Expense,detail,56088600,611000,Salary - Bureau Chiefs,165564.17,193240.00,158930.92,0,34309.08,82.25
+2026-10,16,Stormwater Expense,detail,56088600,611500,Salaried Personnel,526174.88,410254.13,453695.32,0,-43441.19,110.59
+2026-10,16,Stormwater Expense,detail,56088600,612000,Salary Temporary,11842.50,20000.00,6720.00,0,13280.00,33.60
+2026-10,16,Stormwater Expense,detail,56088600,618500,Overtime,219.30,500.00,0,0,500.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,620100,Educational Incentive,600.00,4100.00,4742.58,0,-642.58,
+2026-10,16,Stormwater Expense,detail,56088600,620200,Medical Insurance,387340.00,429947.00,358289.20,0,71657.80,83.33
+2026-10,16,Stormwater Expense,detail,56088600,620300,Dental/Vision,8653.27,15440.10,7132.48,0,8307.62,46.19
+2026-10,16,Stormwater Expense,detail,56088600,620800,Social Security,137962.73,105448.00,127080.05,0,-21632.05,120.51
+2026-10,16,Stormwater Expense,detail,56088600,620900,Life Insurance,2838.74,3330.00,2618.38,0,711.62,78.63
+2026-10,16,Stormwater Expense,detail,56088600,623000,Pension Contribution,128533.37,209784.00,153714.87,0,56069.13,73.27
+2026-10,16,Stormwater Expense,detail,56088600,624000,Unemployment Compensation,0,2500.00,0,0,2500.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,625000,Workers Compensation,36384.46,36136.60,11489.19,0,24647.41,31.79
+2026-10,16,Stormwater Expense,detail,56088600,716000,Rental of Parking Lot,9356.75,12000.00,6841.11,0,5158.89,57.01
+2026-10,16,Stormwater Expense,detail,56088600,718000,Rental of Uniforms,1132.25,1000.00,1000.00,0,0.00,100.00
+2026-10,16,Stormwater Expense,detail,56088600,723000,Maint. - Equipment,2568.66,10000.00,1093.40,0,8906.60,10.93
+2026-10,16,Stormwater Expense,detail,56088600,729000,Maint. - Vehicles,178.00,500.00,15.00,0,485.00,3.00
+2026-10,16,Stormwater Expense,detail,56088600,731000,Advertising,2721.36,8000.00,4568.68,0,3431.32,57.11
+2026-10,16,Stormwater Expense,detail,56088600,732000,Dues & Subsciptions,0,15000.00,5352.00,0,9648.00,100.00
+2026-10,16,Stormwater Expense,detail,56088600,734000,Postage,1093.75,80000.00,536.03,0,79463.97,0.67
+2026-10,16,Stormwater Expense,detail,56088600,735000,Printing,4236.64,4000.00,3642.48,0,357.52,91.06
+2026-10,16,Stormwater Expense,detail,56088600,736000,Telephone,8341.03,0,0,0,0,
+2026-10,16,Stormwater Expense,detail,56088600,737000,Travel,6709.06,10000.00,2582.38,0,7417.62,25.82
+2026-10,16,Stormwater Expense,detail,56088600,741000,Professional Services,136254.50,367000.00,130588.19,15273.74,221138.07,39.74
+2026-10,16,Stormwater Expense,detail,56088600,741003,Prof. Services-Consent Decree,42014.49,45000.00,237.50,3166.02,41596.48,7.56
+2026-10,16,Stormwater Expense,detail,56088600,743100,Credit Card Fees,9655.29,9000.00,8748.09,0,251.91,97.20
+2026-10,16,Stormwater Expense,detail,56088600,744000,Contract Services,15973.06,50000.00,16319.97,0,33680.03,32.64
+2026-10,16,Stormwater Expense,detail,56088600,744500,Training & School,6995.55,6000.00,4237.51,0,1762.49,70.63
+2026-10,16,Stormwater Expense,detail,56088600,746300,Collection System,0,10000.00,0,0,10000.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,760300,Office Supplies,547.39,2000.00,352.61,0,1647.39,17.63
+2026-10,16,Stormwater Expense,detail,56088600,765400,Gas Oil & Diesel,285.89,800.00,0,0,800.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,772000,Insurance Package,24576.00,22000.00,18077.89,41.20,3880.91,82.36
+2026-10,16,Stormwater Expense,detail,56088600,820000,Minor Equipment,893.82,10000.00,150.92,0,9849.08,1.51
+2026-10,16,Stormwater Expense,detail,56088600,820200,Safety Equipment,0,500.00,0,0,500.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,825000,Computer Equip/Software,8483.32,20000.00,1544.68,0,18455.32,7.72
+2026-10,16,Stormwater Expense,detail,56088600,827100,Vehicle Lease Purchases,0,1500.00,0,0,1500.00,0.00
+2026-10,16,Stormwater Expense,detail,56088600,911000,Indirect Costs,419691.00,534621.00,445517.50,0,89103.50,83.33
+2026-10,16,Stormwater Expense,detail,56088600,912000,Treasury Allocaiton,152727.80,199750.96,126878.15,0,72872.81,63.52
+2026-10,16,Stormwater Expense,detail,56088600,913000,IT Allocaiton,15000.00,75455.98,62871.70,0,12584.28,83.32
+2026-10,16,Stormwater Expense,detail,56088600,923000,Paying Agent Fees,151.95,150.00,183.25,0,-33.25,122.17
+2026-10,16,Stormwater Expense,detail,56088600,924000,Debt Service - Interest,991885.77,934604.84,506326.13,0,428278.71,54.18
+2026-10,16,Stormwater Expense,detail,56088600,926000,Debt Service - Principal,0,895756.00,196027.33,0,699728.67,21.88
+2026-10,16,Stormwater Expense,detail,56088600,940100,Private Property,0,2000.00,0,0,2000.00,0.00
+2026-10,16,Stormwater Expense,total,,,Total - Administration,3267586.75,4757318.61,2828105.49,18480.96,1910732.16,59.84
+2026-10,16,Stormwater Expense,detail,56088700,611000,Salary - Bureau Chief,11003.64,11303.00,9245.52,0,2057.48,81.80
+2026-10,16,Stormwater Expense,detail,56088700,611500,Salaried Personnel,212497.90,191524.44,217102.71,0,-25578.27,113.36
+2026-10,16,Stormwater Expense,detail,56088700,618500,Overtime,7347.50,2000.00,7678.88,0,-5678.88,383.94
+2026-10,16,Stormwater Expense,detail,56088700,718000,Rental of Uniforms,877.82,3780.00,2878.49,0,901.51,76.15
+2026-10,16,Stormwater Expense,detail,56088700,723000,Maint. - Equipment,255.33,3200.00,0,0,3200.00,0.00
+2026-10,17,Stormwater Expense,detail,56088700,729000,Maint. - Vehicles,4599.00,5000.00,1426.81,0,3573.19,28.54
+2026-10,17,Stormwater Expense,detail,56088700,744000,Contract Services,120.00,6000.00,0,0,6000.00,0.00
+2026-10,17,Stormwater Expense,detail,56088700,760600,Operating Supplies,15905.20,22400.00,15591.20,0,6808.80,69.60
+2026-10,17,Stormwater Expense,detail,56088700,820000,Minor Equipment,380.28,3000.00,1594.54,0,1405.46,53.15
+2026-10,17,Stormwater Expense,detail,56088700,822500,Landscaping Trees etc,4072.81,11800.00,6915.02,0,4884.98,58.60
+2026-10,17,Stormwater Expense,detail,56088700,827100,Vehicle-Lease Purchase,19166.89,44400.00,36598.51,0,7801.49,82.43
+2026-10,17,Stormwater Expense,total,,,Total - Grounds Maintenance,276226.37,304407.44,299031.68,0,5375.76,98.23
+2026-10,17,Stormwater Expense,detail,56088800,611000,Salary - Bureau Chief,11003.72,11303.00,9245.43,0,2057.57,81.80
+2026-10,17,Stormwater Expense,detail,56088800,611500,Salary - Personnel,201143.12,248381.11,184386.32,0,63994.79,74.24
+2026-10,17,Stormwater Expense,detail,56088800,618500,Overtime,6920.43,6000.00,4804.87,0,1195.13,80.08
+2026-10,17,Stormwater Expense,detail,56088800,723000,Maint. - Equipment,1286.44,2000.00,1767.67,0,232.33,88.38
+2026-10,17,Stormwater Expense,detail,56088800,732000,Dues & Subscriptions,40.00,850.00,565.00,0,285.00,66.47
+2026-10,17,Stormwater Expense,detail,56088800,744000,Contract Services,3200.00,4000.00,-5506.88,0,9506.88,-137.67
+2026-10,17,Stormwater Expense,detail,56088800,744500,Training/Education,2849.95,4411.00,4410.34,0,0.66,99.99
+2026-10,17,Stormwater Expense,detail,56088800,760600,Operating Supplies,13913.75,12169.00,7981.12,0,4187.88,65.59
+2026-10,17,Stormwater Expense,detail,56088800,820000,Minor Equipment,2827.10,3200.00,2776.57,0,423.43,86.77
+2026-10,17,Stormwater Expense,detail,56088800,822500,Landscaping Trees etc,21256.51,23920.00,19894.50,0,4025.50,83.17
+2026-10,17,Stormwater Expense,detail,56088800,827100,Vehicle Lease Purchase,19950.94,76500.00,68516.33,0,7983.67,89.56
+2026-10,17,Stormwater Expense,total,,,Total - Trees,284391.96,392734.11,298841.27,0,93892.84,76.09
+2026-10,17,Stormwater Expense,grand_total,,,Grand Total - Stormwater Expense,4608181.28,6603517.37,4425064.54,18480.96,2159971.87,67.29
+2026-10,19,Wastewater Revenue,detail,56100000,404400,Rent of City Property,76988.45,47050.00,42334.56,0,4715.44,89.98
+2026-10,19,Wastewater Revenue,detail,56100000,405700,Sale of City Property/Svc,706.80,0,72824.00,0,-72824.00,
+2026-10,19,Wastewater Revenue,detail,56100000,406300,Interest on Investment,153770.51,76027.16,89665.37,0,-13638.21,117.94
+2026-10,19,Wastewater Revenue,detail,56100000,407000,Insurance Recovery,1311.60,0,0,0,0,
+2026-10,19,Wastewater Revenue,detail,56100000,407100,Pension State Fund,298203.00,285133.00,295390.00,0,-10257.00,103.60
+2026-10,19,Wastewater Revenue,detail,56100000,408000,Miscellaneous Revenue,50918.94,10000.00,675.00,0,9325.00,6.75
+2026-10,19,Wastewater Revenue,detail,56100000,408100,Sewage Treatment,17730937.48,18919775.05,15141299.28,0,3778475.77,80.03
+2026-10,19,Wastewater Revenue,detail,56100000,408200,Industrial Waste Surchg,527980.06,550000.00,315036.66,0,234963.34,57.28
+2026-10,19,Wastewater Revenue,detail,56100000,408300,Bulk Sewage Treatment,6055854.88,5573555.13,4253191.02,0,1320364.11,76.31
+2026-10,19,Wastewater Revenue,detail,56100000,408400,SLSA Operating Charges,243355.82,199383.56,176887.12,0,22496.44,88.72
+2026-10,19,Wastewater Revenue,detail,56100000,408600,Industrial Waste Permits,20000.00,10000.00,2500.00,0,7500.00,25.00
+2026-10,19,Wastewater Revenue,detail,56100000,408700,Industrial Waste Penalty,3000.00,1000.00,7500.00,0,-6500.00,750.00
+2026-10,19,Wastewater Revenue,detail,56100000,408800,"Fats, Oils and Grease Permits",6600.00,1000.00,900.00,0,100.00,90.00
+2026-10,19,Wastewater Revenue,detail,56100000,408801,"Fats, Oils and Grease Penalty",28000.00,1000.00,0,0,1000.00,0.00
+2026-10,19,Wastewater Revenue,detail,56100000,414400,Tsfr'd From Other Funds,6605167.59,0,142532.07,0,-142532.07,
+2026-10,19,Wastewater Revenue,detail,56100000,416900,Contributions-Other Govts,2152934.84,0,1183619.25,0,-1183619.25,
+2026-10,19,Wastewater Revenue,grand_total,,,Grand Total - Wastewater Revenue,33955729.97,25673923.90,21724354.33,0,3949569.57,84.62
+2026-10,20,Wastewater Expense,detail,56188000,611000,Salary - Bureau Chiefs,162774.70,133706.00,112709.99,0,20996.01,84.30
+2026-10,20,Wastewater Expense,detail,56188000,611500,Salaried Personnel,179462.21,184133.65,151357.15,0,32776.50,82.20
+2026-10,20,Wastewater Expense,detail,56188000,612000,Salary Temporary,0,7000.00,11189.09,0,-4189.09,159.84
+2026-10,20,Wastewater Expense,detail,56188000,619200,OPEB Contribution,45139.20,35000.00,90696.00,0,-55696.00,259.13
+2026-10,20,Wastewater Expense,detail,56188000,620100,Educational Incentive,24927.30,26900.00,22449.72,0,4450.28,83.46
+2026-10,20,Wastewater Expense,detail,56188000,620200,Medical Insurance,1546150.00,1623457.50,1352881.30,0,270576.20,83.33
+2026-10,20,Wastewater Expense,detail,56188000,620300,Dental/Vision,33222.43,39322.50,25629.90,0,13692.60,65.18
+2026-10,20,Wastewater Expense,detail,56188000,620800,Social Security,296171.91,291758.11,246337.98,0,45420.13,84.43
+2026-10,20,Wastewater Expense,detail,56188000,620900,Life Insurance,9442.95,8600.00,11332.41,0,-2732.41,131.77
+2026-10,20,Wastewater Expense,detail,56188000,623000,Pension Contribution,359862.89,316084.00,348239.62,0,-32155.62,110.17
+2026-10,20,Wastewater Expense,detail,56188000,624000,Unemployment Compensation,5265.00,15000.00,0,0,15000.00,0.00
+2026-10,20,Wastewater Expense,detail,56188000,625000,Workers Compensation,161269.90,113152.90,230364.56,0,-117211.66,203.59
+2026-10,20,Wastewater Expense,detail,56188000,716000,Rental of Parking Lot,2462.70,5000.00,1881.78,0,3118.22,37.64
+2026-10,20,Wastewater Expense,detail,56188000,718000,Rental of Uniforms,18775.02,26000.00,20499.36,0,5500.64,78.84
+2026-10,20,Wastewater Expense,detail,56188000,723000,Maint. - Equipment,8546.28,13000.00,5752.99,0,7247.01,44.25
+2026-10,20,Wastewater Expense,detail,56188000,731000,Advertising,2733.36,5000.00,587.94,0,4412.06,11.76
+2026-10,20,Wastewater Expense,detail,56188000,734000,Postage,1672.91,23500.00,991.18,0,22508.82,4.22
+2026-10,20,Wastewater Expense,detail,56188000,735000,Printing,2279.72,5000.00,2814.36,0,2185.64,56.29
+2026-10,20,Wastewater Expense,detail,56188000,736000,Telephone,64904.95,73000.00,59941.24,0,13058.76,82.11
+2026-10,20,Wastewater Expense,detail,56188000,737000,Travel,5887.35,7000.00,3757.15,0,3242.85,53.67
+2026-10,20,Wastewater Expense,detail,56188000,740000,Utility Assistance Program,27500.00,30000.00,0,0,30000.00,0.00
+2026-10,20,Wastewater Expense,detail,56188000,740100,Nutrient Credit Purchase,0,10000.00,0,0,10000.00,0.00
+2026-10,20,Wastewater Expense,detail,56188000,741000,Professional Services,602045.39,1192000.00,329577.92,0,862422.08,27.65
+2026-10,20,Wastewater Expense,detail,56188000,743000,Bank Service Charges,13464.30,18000.00,10055.85,0,7944.15,55.87
+2026-10,20,Wastewater Expense,detail,56188000,743100,Credit Card Fees,11909.47,14000.00,10790.47,0,3209.53,77.07
+2026-10,20,Wastewater Expense,detail,56188000,744000,Contract Services,42972.28,141000.00,26574.19,0,114425.81,18.85
+2026-10,20,Wastewater Expense,detail,56188000,744500,Training & School,27860.08,40000.00,15616.57,0,24383.43,39.04
+2026-10,20,Wastewater Expense,detail,56188000,760300,Office Supplies,2136.53,5000.00,2005.23,0,2994.77,40.10
+2026-10,20,Wastewater Expense,detail,56188000,772000,Insurance Package,258587.64,319500.00,371990.82,778.21,-53269.03,116.67
+2026-10,20,Wastewater Expense,detail,56188000,820000,Minor Equipment,5484.67,8500.00,54.82,0,8445.18,0.64
+2026-10,20,Wastewater Expense,detail,56188000,820200,Safety Equipment,28852.38,30000.00,17396.22,0,12603.78,57.99
+2026-10,20,Wastewater Expense,detail,56188000,825000,Computer Equip/Software,13749.60,20000.00,6825.92,0,13174.08,34.13
+2026-10,20,Wastewater Expense,detail,56188000,827100,Vehicle Lease Purchase,-8274.96,3278.00,0,0,3278.00,0.00
+2026-10,20,Wastewater Expense,detail,56188000,911000,Indirect Costs,759335.00,822712.00,685593.30,0,137118.70,83.33
+2026-10,20,Wastewater Expense,detail,56188000,912000,Treasury Allocaiton,188384.71,246386.21,156499.99,0,89886.22,63.52
+2026-10,20,Wastewater Expense,detail,56188000,913000,IT Allocaiton,165000.00,184216.43,153513.70,0,30702.73,83.33
+2026-10,20,Wastewater Expense,detail,56188000,923000,Paying Agent Fees,660.94,1000.00,366.05,0,633.95,36.61
+2026-10,20,Wastewater Expense,detail,56188000,924000,Debt Service - Interest,1630249.16,2231159.82,1161398.79,0,1069761.03,52.05
+2026-10,20,Wastewater Expense,detail,56188000,926000,Debt Service - Principal,0,2576361.71,717533.22,0,1858828.49,27.85
+2026-10,20,Wastewater Expense,total,,,Total - Administration,6700867.97,10844728.83,6365206.78,778.21,4478743.84,58.70
+2026-10,20,Wastewater Expense,detail,56188100,611500,Salaried Personnel,1184555.92,1217976.23,978402.34,0,239573.89,80.33
+2026-10,20,Wastewater Expense,detail,56188100,618500,Overtime,12529.20,60000.00,16845.90,0,43154.10,28.08
+2026-10,20,Wastewater Expense,detail,56188100,618600,On Call Stipen,0,0,2100.00,0,-2100.00,
+2026-10,20,Wastewater Expense,detail,56188100,729000,Maint. - Vehicles,119117.58,158871.87,133520.78,0,25351.09,84.04
+2026-10,20,Wastewater Expense,detail,56188100,744000,Contract Services,79358.32,125000.00,57231.95,14235.00,53533.05,57.17
+2026-10,20,Wastewater Expense,detail,56188100,747000,Trench Paving,87882.18,300000.00,203312.40,853.77,95833.83,68.06
+2026-10,20,Wastewater Expense,detail,56188100,752000,Power Electric,0,1200.00,707.98,0,492.02,59.00
+2026-10,20,Wastewater Expense,detail,56188100,760300,Office Supplies,2073.29,5000.00,1118.70,0,3881.30,22.37
+2026-10,20,Wastewater Expense,detail,56188100,760600,Operating Supplies,376603.55,403300.00,177600.26,53395.00,172304.74,57.28
+2026-10,20,Wastewater Expense,detail,56188100,765400,Gas Oil & Diesel,39747.71,80000.00,47724.38,0,32275.62,59.66
+2026-10,20,Wastewater Expense,detail,56188100,820000,Minor Equipment,4005.82,40000.00,1050.07,0,38949.93,2.63
+2026-10,20,Wastewater Expense,detail,56188100,827000,Vehicles,0,195500.00,0,0,195500.00,0.00
+2026-10,20,Wastewater Expense,detail,56188100,827100,Vehicle-Lease Purchase,81636.94,345128.13,190207.97,0,154920.16,55.11
+2026-10,20,Wastewater Expense,total,,,Total - Collections,1987510.51,2931976.23,1809822.73,68483.77,1053669.73,64.06
+2026-10,20,Wastewater Expense,detail,56188200,611500,Salaried Personnel,1025573.38,1083712.37,879804.06,0,203908.31,81.18
+2026-10,20,Wastewater Expense,detail,56188200,618500,Overtime,27358.20,29000.00,7045.63,0,21954.37,24.30
+2026-10,20,Wastewater Expense,detail,56188200,721000,Maint. - Buildings,13108.02,45000.00,21250.37,0,23749.63,47.22
+2026-10,20,Wastewater Expense,detail,56188200,723000,Maint. - Equipment,236184.31,317000.00,209090.15,99574.38,8335.47,97.37
+2026-10,21,Wastewater Expense,detail,56188200,752000,Power Electric,354552.00,600889.28,394940.85,0,205948.43,65.73
+2026-10,21,Wastewater Expense,detail,56188200,760600,Operating Supplies,532.99,2400.00,151.55,0,2248.45,6.31
+2026-10,21,Wastewater Expense,detail,56188200,766000,Heating Oil,19853.73,40000.00,15905.56,0,24094.44,39.76
+2026-10,21,Wastewater Expense,detail,56188200,820000,Minor Equipment,4888.73,5000.00,3999.80,0,1000.20,80.00
+2026-10,21,Wastewater Expense,detail,56188200,827100,Vehicle-Lease Purchase,43912.95,116000.00,89113.77,0,26886.23,76.82
+2026-10,21,Wastewater Expense,detail,56188200,829000,Capital Outlay,13467.89,188000.00,45502.28,99330.74,43166.98,77.04
+2026-10,21,Wastewater Expense,total,,,Total - Pumping Stations,1739432.20,2427001.65,1666804.02,198905.12,561292.51,76.87
+2026-10,21,Wastewater Expense,detail,56188300,611500,Salaried Personnel,1146406.38,1308824.51,963695.76,0,345128.75,73.63
+2026-10,21,Wastewater Expense,detail,56188300,618500,Overtime,64030.12,60000.00,57706.18,0,2293.82,96.18
+2026-10,21,Wastewater Expense,detail,56188300,620100,Educational Incentive,0,0,60.00,0,-60.00,
+2026-10,21,Wastewater Expense,detail,56188300,721000,Maint. - Buildings,65877.16,125000.00,64321.26,34751.96,25926.78,79.26
+2026-10,21,Wastewater Expense,detail,56188300,722000,Maint. - Communications,0,42000.00,10658.49,0,31341.51,25.38
+2026-10,21,Wastewater Expense,detail,56188300,723000,Maint. - Equipment,643380.31,875000.00,454541.50,188822.28,231636.22,73.53
+2026-10,21,Wastewater Expense,detail,56188300,729000,Maint. - Vehicles,13179.33,21000.00,20965.90,0,34.10,99.84
+2026-10,21,Wastewater Expense,detail,56188300,746000,Meter Expense,253774.59,360000.00,226902.89,0,133097.11,63.03
+2026-10,21,Wastewater Expense,detail,56188300,746500,Water Utility Expense,117069.48,165000.00,86216.62,0,78783.38,52.25
+2026-10,21,Wastewater Expense,detail,56188300,748000,Sludge,2776137.11,3194000.00,2265644.46,828658.36,99697.18,96.88
+2026-10,21,Wastewater Expense,detail,56188300,752000,Power Electric,917749.23,1186880.00,812279.57,0,374600.43,68.44
+2026-10,21,Wastewater Expense,detail,56188300,760600,Operating Supplies,45294.24,53000.00,17308.95,0,35691.05,32.66
+2026-10,21,Wastewater Expense,detail,56188300,761500,Laboratory Supplies,101689.90,150000.00,73601.10,35386.00,41012.90,72.66
+2026-10,21,Wastewater Expense,detail,56188300,761800,Chemicals,1063259.75,1341000.00,884720.75,454105.60,2173.65,99.84
+2026-10,21,Wastewater Expense,detail,56188300,765400,Gas Oil & Diesel,13683.75,20000.00,14262.58,0,5737.42,71.31
+2026-10,21,Wastewater Expense,detail,56188300,766000,Heating Oil,66443.53,77000.00,42882.17,0,34117.83,55.69
+2026-10,21,Wastewater Expense,detail,56188300,820000,Minor Equipment,23688.12,25000.00,12961.31,4006.94,8031.75,67.87
+2026-10,21,Wastewater Expense,detail,56188300,827100,Vehicle-Lease Purchase,15545.65,55000.00,23206.37,0,31793.63,42.19
+2026-10,21,Wastewater Expense,detail,56188300,829000,Capital Outlay,0,190000.00,83450.96,19460.00,87089.04,54.16
+2026-10,21,Wastewater Expense,total,,,Total - Treatment,7327208.65,9248704.51,6115386.82,1565191.14,1568126.55,83.04
+2026-10,21,Wastewater Expense,detail,56188400,611501,Salary - Direct Invoice,10994.21,12000.00,0,0,12000.00,0.00
+2026-10,21,Wastewater Expense,detail,56188400,629901,Fringe - Direct Invoice,5139.60,8400.00,0,0,8400.00,0.00
+2026-10,21,Wastewater Expense,detail,56188400,760601,Equip/Op Supplies Direct Invoi,14305.20,18000.00,0,0,18000.00,0.00
+2026-10,21,Wastewater Expense,total,,,Total - Grounds Maintenance,30439.01,38400.00,0,0,38400.00,0.00
+2026-10,21,Wastewater Expense,grand_total,,,Grand Total - Wastewater Expense,17785458.34,25490811.22,15957220.35,1833358.24,7700232.63,69.79
+2026-10,23,Water Revenue,detail,56200000,404400,Rent of City Property,209840.98,243818.72,157531.47,0,86287.25,64.61
+2026-10,23,Water Revenue,detail,56200000,405700,Sale of City Property/Svc,35530.20,0,11446.20,0,-11446.20,
+2026-10,23,Water Revenue,detail,56200000,406300,Interest on Investment,185929.51,95000.00,104035.14,0,-9035.14,109.51
+2026-10,23,Water Revenue,detail,56200000,407000,Insurance Recovery,32060.72,0,778.96,0,-778.96,
+2026-10,23,Water Revenue,detail,56200000,407100,Pension State Fund,395364.00,375858.00,419284.00,0,-43426.00,111.55
+2026-10,23,Water Revenue,detail,56200000,407700,Water Rents,33730579.82,35965728.25,30280510.80,0,5685217.45,84.19
+2026-10,23,Water Revenue,detail,56200000,407900,Reimb. - Meter Labor,253774.59,195000.00,226902.89,0,-31902.89,116.36
+2026-10,23,Water Revenue,detail,56200000,408000,Miscellaneous Revenue,22370.00,20000.00,164139.03,0,-144139.03,820.70
+2026-10,23,Water Revenue,detail,56200000,420000,Swr Grnds Exp Reimb,2709.52,4000.00,0,0,4000.00,0.00
+2026-10,23,Water Revenue,grand_total,,,Grand Total - Water Revenue,34868159.34,36899404.97,31364628.49,0,5534776.48,85.00
+2026-10,24,Water Expense,detail,56289000,611000,Salary - Bureau Chiefs,223270.63,133706.00,112710.18,0,20995.82,84.30
+2026-10,24,Water Expense,detail,56289000,611500,Salaried Personnel,369594.74,427482.53,337569.34,0,89913.19,78.97
+2026-10,24,Water Expense,detail,56289000,612000,Salary Temporary,26295.60,89400.00,50330.71,0,39069.29,56.30
+2026-10,24,Water Expense,detail,56289000,618500,Overtime,648.89,830.00,826.01,0,3.99,99.52
+2026-10,24,Water Expense,detail,56289000,619200,OPEB Contribution,399015.34,450000.00,257976.70,0,192023.30,57.33
+2026-10,24,Water Expense,detail,56289000,620100,Educational Incentive,23052.91,24000.00,18202.12,0,5797.88,75.84
+2026-10,24,Water Expense,detail,56289000,620200,Medical Insurance,2711380.00,2793349.00,2327790.80,0,465558.20,83.33
+2026-10,24,Water Expense,detail,56289000,620300,Dental/Vision,45952.62,52500.00,42437.00,0,10063.00,80.83
+2026-10,24,Water Expense,detail,56289000,620800,Social Security,415545.15,453500.00,350293.25,0,103206.75,77.24
+2026-10,24,Water Expense,detail,56289000,620900,Life Insurance,14813.14,13000.00,15433.29,0,-2433.29,118.72
+2026-10,24,Water Expense,detail,56289000,623000,Pension Contribution,477371.28,483906.00,494616.02,0,-10710.02,102.21
+2026-10,24,Water Expense,detail,56289000,624000,Unemployment Compensation,6353.00,5000.00,7600.00,0,-2600.00,152.00
+2026-10,24,Water Expense,detail,56289000,625000,Workers Compensation,68412.00,110015.83,12980.33,0,97035.50,11.80
+2026-10,24,Water Expense,detail,56289000,714100,PC Lease,3322.61,0,0,0,0,
+2026-10,24,Water Expense,detail,56289000,716000,Rental of Parking Lot,10495.44,11000.00,8446.20,0,2553.80,76.78
+2026-10,24,Water Expense,detail,56289000,718000,Rental of Uniforms,25610.98,34860.00,29716.68,0,5143.32,85.25
+2026-10,24,Water Expense,detail,56289000,723000,Maint. - Equipment,2654.85,500.00,284.00,0,216.00,56.80
+2026-10,24,Water Expense,detail,56289000,731000,Advertising,4519.80,7269.00,6064.98,0,1204.02,83.44
+2026-10,24,Water Expense,detail,56289000,734000,Postage,213781.92,148025.00,87919.63,14552.96,45552.41,69.23
+2026-10,24,Water Expense,detail,56289000,735000,Printing,5010.78,10500.00,5937.93,0,4562.07,56.55
+2026-10,24,Water Expense,detail,56289000,736000,Telephone,177059.67,179230.00,164603.09,0,14626.91,91.84
+2026-10,24,Water Expense,detail,56289000,737000,Travel,2029.76,7575.00,2068.84,0,5506.16,27.31
+2026-10,24,Water Expense,detail,56289000,740000,Utility Assistance Program,22500.00,30000.00,0,0,30000.00,0.00
+2026-10,24,Water Expense,detail,56289000,741000,Professional Services,873674.05,527000.00,502005.75,5500.00,19494.25,96.30
+2026-10,24,Water Expense,detail,56289000,743000,Bank Service Charges,61344.81,39000.00,50189.55,0,-11189.55,128.69
+2026-10,24,Water Expense,detail,56289000,743100,Credit Card Fees,59440.93,34000.00,53856.00,0,-19856.00,158.40
+2026-10,24,Water Expense,detail,56289000,744000,Contract Services,42961.28,85000.00,34450.84,0,50549.16,40.53
+2026-10,24,Water Expense,detail,56289000,744500,Training & School,36661.30,57655.00,19039.70,0,38615.30,33.02
+2026-10,24,Water Expense,detail,56289000,760300,Office Supplies,1834.25,4000.00,1442.87,0,2557.13,36.07
+2026-10,24,Water Expense,detail,56289000,772000,Insurance Package,272359.39,300000.00,304862.43,773.37,-5635.80,101.88
+2026-10,24,Water Expense,detail,56289000,820000,Minor Equipment,2684.79,10656.00,1734.65,0,8921.35,16.28
+2026-10,24,Water Expense,detail,56289000,820200,Safety Equipment,21368.37,17520.00,5789.40,0,11730.60,33.04
+2026-10,24,Water Expense,detail,56289000,825000,Computer Equip/Software,13869.99,10000.00,6217.75,0,3782.25,
+2026-10,24,Water Expense,detail,56289000,911000,Indirect Costs,1337773.00,1338000.00,1115000.00,0,223000.00,83.33
+2026-10,24,Water Expense,detail,56289000,912000,Treasury Allocaiton,940240.11,1257070.17,781101.43,0,475968.74,62.14
+2026-10,24,Water Expense,detail,56289000,913000,IT Allocaiton,165000.00,313173.15,260977.60,0,52195.55,83.33
+2026-10,24,Water Expense,detail,56289000,913400,Amortization Expense,53850.00,0,0,0,0,
+2026-10,24,Water Expense,detail,56289000,914000,Revenue Tsfr'd to City,4000000.00,0,0,0,0,
+2026-10,24,Water Expense,detail,56289000,923000,Paying Agent Fees,2064.05,2500.00,1335.80,0,1164.20,
+2026-10,24,Water Expense,detail,56289000,923700,Bond Issuance Costs,369983.03,0,0,0,0,
+2026-10,24,Water Expense,detail,56289000,923800,Deferred Loss Refinancing,333508.96,0,0,0,0,
+2026-10,24,Water Expense,detail,56289000,924000,Debt Service - Interest,8034762.26,9122234.55,4363659.05,0,4758575.50,47.84
+2026-10,24,Water Expense,detail,56289000,926000,Debt Service - Principal,0,6490411.97,1304927.29,0,5185484.68,20.11
+2026-10,24,Water Expense,detail,56289000,929000,Transfers to Other Funds,10601252.18,0,0,0,0,
+2026-10,24,Water Expense,total,,,Total - Administration,32473323.86,25073869.20,13140397.21,20826.33,11912645.66,52.49
+2026-10,24,Water Expense,detail,56289100,611500,Salaried Personnel,1181700.45,1230816.58,1022958.33,0,207858.25,83.11
+2026-10,24,Water Expense,detail,56289100,612000,Salary Temporary,5339.23,7200.00,6336.00,0,864.00,88.00
+2026-10,24,Water Expense,detail,56289100,618500,Overtime,221265.22,200000.00,122322.75,0,77677.25,61.16
+2026-10,24,Water Expense,detail,56289100,721000,Maint. - Buildings,48174.24,78000.00,50231.24,2746.66,25022.10,67.92
+2026-10,24,Water Expense,detail,56289100,722000,Maint. - Communications,33737.05,60000.00,29902.02,23794.98,6303.00,89.50
+2026-10,24,Water Expense,detail,56289100,723000,Maint. - Equipment,259212.45,505000.00,194964.48,220950.04,89085.48,82.36
+2026-10,24,Water Expense,detail,56289100,729000,Maint. - Vehicles,11385.06,11090.00,8177.38,0,2912.62,73.74
+2026-10,24,Water Expense,detail,56289100,746500,Water Utility Expense,20068.45,23800.00,12212.34,0,11587.66,51.31
+2026-10,24,Water Expense,detail,56289100,748000,Sludge,107892.21,120000.00,84056.07,35943.93,0,100.00
+2026-10,24,Water Expense,detail,56289100,752000,Power Electric,822194.45,1113655.00,788234.45,0,325420.55,70.78
+2026-10,24,Water Expense,detail,56289100,760600,Operating Supplies,11480.53,12000.00,10048.04,0,1951.96,83.73
+2026-10,24,Water Expense,detail,56289100,761800,Chemicals,757781.94,895000.00,501613.96,364899.96,28486.08,96.82
+2026-10,24,Water Expense,detail,56289100,765400,Gas Oil & Diesel,8739.21,68000.00,44740.93,0,23259.07,65.80
+2026-10,24,Water Expense,detail,56289100,766000,Heating Oil,56135.76,60000.00,37003.71,0,22996.29,61.67
+2026-10,25,Water Expense,detail,56289100,820000,Minor Equipment,12250.06,10000.00,9993.78,0,6.22,99.94
+2026-10,25,Water Expense,detail,56289100,827000,Vehicles,32050.59,72965.00,62134.93,0,10830.07,85.16
+2026-10,25,Water Expense,detail,56289100,829000,Capital Outlay,18416.17,210600.00,73932.16,61850.00,74817.84,64.47
+2026-10,25,Water Expense,total,,,Total - Susquehanna Treatment Plant,3607823.07,4678126.58,3058862.57,710185.57,909078.44,80.57
+2026-10,25,Water Expense,detail,56289200,611500,Salaried Personnel,881002.49,1121198.00,768846.10,0,352351.90,68.57
+2026-10,25,Water Expense,detail,56289200,612000,Salary Temporary,5629.13,7200.00,6528.00,0,672.00,90.67
+2026-10,25,Water Expense,detail,56289200,618500,Overtime,76535.94,50000.00,40315.77,0,9684.23,80.63
+2026-10,25,Water Expense,detail,56289200,618600,On Call Stipen,0,0,350.00,0,-350.00,
+2026-10,25,Water Expense,detail,56289200,721000,Maint. - Buildings,166474.43,151603.00,145220.41,1039.30,5343.29,96.48
+2026-10,25,Water Expense,detail,56289200,722000,Maint. - Communications,35366.53,60000.00,46922.00,6090.00,6988.00,88.35
+2026-10,25,Water Expense,detail,56289200,723000,Maint. - Equipment,246039.65,730000.00,274384.04,174280.99,281334.97,61.46
+2026-10,25,Water Expense,detail,56289200,729000,Maint. - Vehicles,16257.10,16475.00,14205.80,0,2269.20,86.23
+2026-10,25,Water Expense,detail,56289200,748000,Sludge,76328.66,80000.00,58586.31,0,21413.69,73.23
+2026-10,25,Water Expense,detail,56289200,752000,Power Electric,593412.23,580762.63,506461.64,0,74300.99,87.21
+2026-10,25,Water Expense,detail,56289200,760600,Operating Supplies,13396.56,20400.00,17766.82,0,2633.18,87.09
+2026-10,25,Water Expense,detail,56289200,761800,Chemicals,514912.09,660000.00,412749.99,214935.61,32314.40,95.10
+2026-10,25,Water Expense,detail,56289200,765400,Gas Oil & Diesel,10984.54,78500.00,13988.69,0,64511.31,17.82
+2026-10,25,Water Expense,detail,56289200,766000,Heating Oil,57287.34,65000.00,42043.35,0,22956.65,64.68
+2026-10,25,Water Expense,detail,56289200,827000,Vehicles,87800.32,144800.00,125349.31,0,19450.69,86.57
+2026-10,25,Water Expense,detail,56289200,829000,Capital Outlay,47842.06,374500.00,156669.79,52500.00,165330.21,55.85
+2026-10,25,Water Expense,total,,,Total - Conestoga Treatment Plant,2829269.07,4140438.63,2630388.02,448845.90,1061204.71,74.37
+2026-10,25,Water Expense,detail,56289400,611500,Salaried Personnel,1358658.14,1446809.42,1205868.32,0,240941.10,83.35
+2026-10,25,Water Expense,detail,56289400,618500,Overtime,108171.72,60000.00,88882.61,0,-28882.61,148.14
+2026-10,25,Water Expense,detail,56289400,618600,On Call Stipen,0,0,1400.00,0,-1400.00,
+2026-10,25,Water Expense,detail,56289400,723000,Maint. - Equipment,10201.96,10300.00,8786.42,0,1513.58,85.31
+2026-10,25,Water Expense,detail,56289400,725000,Maint. - Mains,194880.77,210000.00,157539.11,0,52460.89,75.02
+2026-10,25,Water Expense,detail,56289400,728000,Maint. - Service Lines,87227.01,100000.00,81987.41,0,18012.59,81.99
+2026-10,25,Water Expense,detail,56289400,729000,Maint. - Vehicles,111130.64,108000.00,106692.12,0,1307.88,98.79
+2026-10,25,Water Expense,detail,56289400,741000,Professional Services,24006.90,15000.00,14925.00,0,75.00,99.50
+2026-10,25,Water Expense,detail,56289400,744000,Contract Services,33976.44,67567.00,39175.15,0,28391.85,57.98
+2026-10,25,Water Expense,detail,56289400,747000,Trench Paving,261307.68,490000.00,413044.86,853.77,76101.37,84.47
+2026-10,25,Water Expense,detail,56289400,747500,Curb & Sidewalk,960.00,130000.00,0,0,130000.00,0.00
+2026-10,25,Water Expense,detail,56289400,748200,Stone,90169.12,106667.00,97885.09,0,8781.91,91.77
+2026-10,25,Water Expense,detail,56289400,748400,Spoil Removal,8483.35,10000.00,9417.87,0,582.13,94.18
+2026-10,25,Water Expense,detail,56289400,760600,Operating Supplies,158048.85,159600.00,81031.25,6050.00,72518.75,54.56
+2026-10,25,Water Expense,detail,56289400,765400,Gas Oil & Diesel,77256.72,120000.00,101277.75,0,18722.25,84.40
+2026-10,25,Water Expense,detail,56289400,820000,Minor Equipment,5009.27,0,0,0,0,
+2026-10,25,Water Expense,detail,56289400,824000,Hydrants,-3403.73,87000.00,86965.79,0,34.21,99.96
+2026-10,25,Water Expense,detail,56289400,827100,Vehicle-Lease Purchase,114041.61,345000.00,285692.72,0,59307.28,82.81
+2026-10,25,Water Expense,detail,56289400,829000,Capital Outlay,100000.00,100000.00,100000.00,0,0,100.00
+2026-10,25,Water Expense,total,,,Total - Transmission/Distribution,2740126.45,3565943.42,2880571.47,6903.77,678468.18,80.97
+2026-10,25,Water Expense,detail,56289500,611500,Salaried Personnel,408091.67,430282.82,369805.61,0,60477.21,85.94
+2026-10,25,Water Expense,detail,56289500,618500,Overtime,955.58,5000.00,1878.05,0,3121.95,37.56
+2026-10,25,Water Expense,detail,56289500,726000,Maint. - Meters,62539.42,81000.00,74313.36,0,6686.64,91.74
+2026-10,25,Water Expense,detail,56289500,729000,Maint. - Vehicles,6400.64,9200.00,7640.36,0,1559.64,83.05
+2026-10,25,Water Expense,detail,56289500,744000,Contract Services,54821.52,8641.80,5596.40,0,3045.40,64.76
+2026-10,25,Water Expense,detail,56289500,765400,Gas Oil & Diesel,7907.40,11400.00,8676.20,0,2723.80,76.11
+2026-10,25,Water Expense,detail,56289500,823500,Meters,50115.78,56358.20,56358.20,0,0,
+2026-10,25,Water Expense,detail,56289500,827100,Vehicle-Lease Purchase,19745.30,57647.00,45655.24,0,11991.76,79.20
+2026-10,25,Water Expense,total,,,Total - Meter Shop,610577.31,659529.82,569923.42,0,89606.40,86.41
+2026-10,25,Water Expense,detail,56289600,611500,Salaried Personnel,206549.39,118882.77,190557.56,0,-71674.79,160.29
+2026-10,25,Water Expense,detail,56289600,612000,Salary Temporary,21821.70,15600.00,24720.19,0,-9120.19,158.46
+2026-10,25,Water Expense,detail,56289600,618500,Overtime,5492.31,5760.00,8085.60,0,-2325.60,140.38
+2026-10,25,Water Expense,detail,56289600,721000,Maint. - Buildings,0,500.00,0,0,500.00,0.00
+2026-10,25,Water Expense,detail,56289600,723000,Maint. - Equipment,0,2000.00,0,0,2000.00,0.00
+2026-10,25,Water Expense,detail,56289600,729000,Maint. - Vehicles,3688.91,2900.00,1915.15,0,984.85,66.04
+2026-10,25,Water Expense,detail,56289600,760600,Operating Supplies,96.50,130.00,0,0,130.00,0.00
+2026-10,26,Water Expense,detail,56289600,765400,Gas Oil & Diesel,4608.77,4410.00,5046.85,0,-636.85,114.44
+2026-10,26,Water Expense,detail,56289600,827100,Vehicle-Lease Purchase,37348.84,51587.00,42586.80,0,9000.20,82.55
+2026-10,26,Water Expense,total,,,Total - Grounds Maintenance,279606.42,201769.77,272912.15,0,-71142.38,135.26
+2026-10,26,Water Expense,detail,56289800,611500,Salaried Personnel,323607.29,396149.85,254777.16,0,141372.69,64.31
+2026-10,26,Water Expense,detail,56289800,618500,Overtime,13863.37,12000.00,12951.58,0,-951.58,107.93
+2026-10,26,Water Expense,detail,56289800,723000,Maint. - Equipment,0,1000.00,0,0,1000.00,0.00
+2026-10,26,Water Expense,detail,56289800,744000,Contract Services,43224.50,75000.00,36129.65,28870.35,10000.00,86.67
+2026-10,26,Water Expense,detail,56289800,761500,Laboratory Supplies,49639.92,70000.00,49698.30,305.51,19996.19,71.43
+2026-10,26,Water Expense,detail,56289800,827000,Vehicles,12925.36,12460.00,10381.50,0,2078.50,83.32
+2026-10,26,Water Expense,total,,,Total - Water Laboratory,443260.44,566609.85,363938.19,29175.86,173495.80,69.38
+2026-10,26,Water Expense,grand_total,,,Grand Total - Water Expense,42983986.62,38886287.27,22916993.03,1215937.43,14753356.81,62.06
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,400500,Penalty Current Tax,115783.76,105500.00,80229.09,0,25270.91,76.05
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,406300,Interest on Investment,14490.26,12000.00,11490.19,0,509.81,95.75
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,407100,Pension State Fund,31442.00,38882.00,26538.00,0,12344.00,68.25
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,407300,Act 101 Recycling,0,151513.00,165632.76,0,-14119.76,109.32
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,408000,Miscellaneous Revenue,82851.98,60000.00,55019.05,0,4980.95,91.70
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,413600,Discounts Taken (contra),-50954.52,0,-59087.54,0,59087.54,
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,417200,Trash Fees,6198049.43,6193660.00,6209282.80,0,-15622.80,100.25
+2026-10,29,Solid Waste & Recycling Revenue,detail,56300000,417300,LCSWMA Rebate,188764.64,185600.00,90435.79,0,95164.21,48.73
+2026-10,29,Solid Waste & Recycling Revenue,grand_total,,,Grand Total - Solid Waste & Recycling Revenue,6580427.55,6747155.00,6579540.14,0,167614.86,97.52
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,611000,Salary - Bureau Chiefs,13214.00,15913.00,14279.18,0,1633.82,89.73
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,611500,Salaried Personnel,400643.55,378323.18,323877.69,0,54445.49,85.61
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,618500,Overtime,759.84,3000.00,1361.71,0,1638.29,45.39
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,620200,Medical Insurance,136960.00,143808.00,119840.00,0,23968.00,83.33
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,620300,Dental/Vision,3702.31,6741.00,5705.83,0,1035.17,84.64
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,620800,Social Security,30214.09,46987.26,24402.77,0,22584.49,51.93
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,620900,Life Insurance,1185.57,1339.00,1422.12,0,-83.12,106.21
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,623000,Pension Contribution,38622.64,33322.00,32949.67,0,372.33,98.88
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,624000,Unemployment Compensation,0,2000.00,0,0,2000.00,0.00
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,625000,Workers Compensation,35760.16,14254.71,16745.68,0,-2490.97,117.47
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,712500,Space Rental,56264.03,59000.00,52228.36,0,6771.64,88.52
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,716000,Rental of Parking Lot,1778.88,2000.00,1448.40,0,551.60,72.42
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,718000,Rental of Uniforms,1812.33,6028.00,2270.78,0,3757.22,37.67
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,723000,Maint. - Equipment,10485.30,20000.00,6430.95,0,13569.05,32.15
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,729000,Maint. - Vehicles,4101.48,12000.00,4903.13,0,7096.87,40.86
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,731000,Advertising,9875.56,22010.00,0,0,22010.00,0.00
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,732000,Dues & Subscriptions,600.00,11700.00,1563.00,0,10137.00,13.36
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,734000,Postage,2633.60,78280.00,1507.72,0,76772.28,1.93
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,735000,Printing,1946.85,8000.00,1809.64,0,6190.36,22.62
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,736000,Telephone,11375.59,11000.00,9502.54,0,1497.46,86.39
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,737000,Travel,0,3150.00,82.65,0,3067.35,2.62
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,741000,Professional Services,25211.50,25000.00,3404.24,0,21595.76,13.62
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,743100,Credit Card Fees,10526.02,7500.00,9537.00,0,-2037.00,127.16
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,744500,Training & School,4000.00,4000.00,2386.50,0,1613.50,59.66
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,745100,Hauling Fees,2826562.75,2907106.87,2160365.97,0,746740.90,74.31
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,745200,Tipping Fees,2356906.59,2516900.00,1725463.67,0,791436.33,68.56
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,752000,Power Electric,2920.82,3800.00,2875.01,0,924.99,75.66
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,760300,Office Supplies,566.25,3000.00,1042.17,0,1957.83,34.74
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,760600,Operating Supplies,60607.18,97573.00,66175.41,374.07,31023.52,68.20
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,765400,Gas Oil & Diesel,5668.10,10000.00,7437.07,0,2562.93,74.37
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,766000,Heating Oil,4298.75,5000.00,3270.46,0,1729.54,65.41
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,772000,Insurance Package,10033.47,11800.00,10271.19,23.92,1504.89,87.25
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,820000,Minor Equipment,1074.87,23253.00,16271.07,6981.93,0,100.00
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,827100,Vehicle-Lease Purchase,4184.40,70000.00,31885.42,0,38114.58,45.55
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,911000,Indirect Costs,146488.00,193153.00,160960.80,0,32192.20,83.33
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,912000,Treasury Allocaiton,166500.86,217764.58,138320.03,0,79444.55,63.52
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,913000,IT Allocaiton,5000.04,21772.52,18143.82,0,3628.70,83.33
+2026-10,30,Solid Waste & Recycling Expense,detail,56387000,924000,Debt Service - Interest,7832.92,0,0,0,0,
+2026-10,30,Solid Waste & Recycling Expense,total,,,Total - Administration,6400318.30,6996479.12,4980141.65,7379.92,2008957.55,71.29
+2026-10,30,Solid Waste & Recycling Expense,grand_total,,,Grand Total - Solid Waste & Recycling Expense,6400318.30,6996479.12,4980141.65,7379.92,2008957.55,71.29
