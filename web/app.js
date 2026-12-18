@@ -3331,18 +3331,19 @@
       const ui = scope.unit, unit = O.units[ui];
       const deptName = O.departments[unit.dept].name;
       const rec = (B.groups.bureaus || []).find((x) => x.dept === deptName && x.name === unit.name) || null;
-      const gf = D.funds.indexOf(primFund());
-      const byCode = new Map();
-      for (const r of rows(key(S.y, S.m))) if (r.unit === ui && r.fund === gf) byCode.set(r.code, r);
+      // Rows come from the report, not the book (owner defect report, 2026-12-18, fifth round):
+      // every line the report prints for this unit, so the rows sum to the total row exactly. A
+      // line the newer book carries no figure for stays listed instead of dropping out silently.
+      // The org chart maps the seven-digit org codes; a six-digit print pads before the lookup.
+      const unitOf = (code) => { const o = code.split('-')[0]; return O.codes[o] != null ? O.codes[o] : O.codes[o + '0']; };
       const lineRows = [];
-      for (const [code, L] of Object.entries(B.lines || {})) if (byCode.has(code)) lineRows.push([code, L]);
+      for (const [code, L] of Object.entries(B.lines || {})) if (unitOf(code) === ui) lineRows.push([code, L]);
       if (!rec && !lineRows.length) return '';
       headHtml = `<th>${esc(V('line_item'))}</th><th class="bta-cell-h">${esc(btaSay(SENT('bta_bar_head'), { year: B.year }))}</th><th class="num">${esc(SENT('bta_avail_head'))}</th>`;
       bodyHtml = rec ? calcRow(rec, esc(unitLabel(ui)), ' class="bta-total"') : '';
       bodyHtml += lineRows.map(([code, L]) => {
-        const r = byCode.get(code);
         const pct = L.pct == null ? '<span class="missing">—</span>' : btaSrc(`${L.pct.toFixed(2)}%`, B.doc, L.page);
-        return `<tr><th scope="row">${esc(r.name)}<span class="sub">${esc(code)} &middot; Spent ${btaSrc(money(L.ytd), B.doc, L.page)} &middot; Budget ${btaSrc(money(L.budget), B.doc, L.page)}</span></th><td class="bta-cell">${btaMeter(L, pct)}</td><td class="num">${btaSrc(money(L.avail), B.doc, L.page)}</td></tr>`;
+        return `<tr><th scope="row">${esc(L.name != null ? L.name : code)}<span class="sub">${esc(code)} &middot; Spent ${btaSrc(money(L.ytd), B.doc, L.page)} &middot; Budget ${btaSrc(money(L.budget), B.doc, L.page)}</span></th><td class="bta-cell">${btaMeter(L, pct)}</td><td class="num">${btaSrc(money(L.avail), B.doc, L.page)}</td></tr>`;
       }).join('');
       caption = `${esc(B.month_label)}: ${esc(unitLabel(ui))} and the report's lines it prints, of the ${esc(primFund())}`;
     } else return '';
