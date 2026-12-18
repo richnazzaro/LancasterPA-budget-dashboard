@@ -38,6 +38,10 @@ text:                            # sentences that differ by kind (inline Markdow
   bta_note: "Source: the {doc}, {section}, as printed. The reports show no prior-year column here; prior-year figures come from the budget book. Later months fill in as their reports arrive."
   bta_note_groups: "These rows are this site's sums of the report's detail lines, grouped by the departments on the org chart. They are calculated, not printed; the report's own department totals group them differently and are not shown. The report prints {printed} spent while these rows add to {computed}; the {gap} difference is its rollup memo row plus a cents-level remainder."
   bta_cat_note: "These bars are this site's sums of the detail lines in the {doc}; they are calculated, not printed. Checked against the printed totals, the grand total differs by {gap}: a rollup memo row plus a cents-level remainder."
+  bta_section_title: "Spending through the year ({year})"
+  bta_line_head: "Through {year}"
+  bta_standalone_note: "This page shows a newer year than the report. The bars follow the {doc}, which tracks the {year} budget. Totals are this site's sums of its lines; line figures are the report's own, each linked to its page."
+  bta_dash_note: "Lines the monthly report does not print show a dash."
   departments_title: Departments
   departments_note: The County's departments are the ones its budget book prints in its Revenue and Expense Summary. Select one to see its line items, or the arrow beside it to see it year by year.
   units_title: "Spending by Department"      # the heading of a department's unit list
