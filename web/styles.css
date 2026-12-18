@@ -2008,4 +2008,14 @@ tr.bta-total th { font-weight: 700; }
 @media (max-width: 640px) {
   .bta-cell, .bta-cell-h { width: 200px; min-width: 160px; }
 }
+/* Meters folded into existing rows on department pages (the spending ledger's bureau rows, the bureau
+   cards): the Overview's bar design unchanged, sized to sit inside the row. The percent link keeps its
+   own stacking above the row's click overlay, as the amount link does. */
+.mv-bta { display: block; margin-top: 5px; max-width: 300px; }
+.card-bta { margin-top: 12px; max-width: 340px; }
+.bta-total-cell .bta-meter { max-width: 340px; } /* the department total's bar lines up with the category bars below it */
+/* The row's name link stretches over the whole row (.mv-nm a::after inset: 0) and would swallow the
+   meter's percentage link; lift the meter's own link above it, as the amount cell does (.mv-v). */
+.mv-bta a { position: relative; z-index: 1; }
+.mv-bta a::after { content: none; }
 

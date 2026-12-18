@@ -1971,7 +1971,7 @@
       const share = sh == null ? '' : `<span class="share">(${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}% of ${esc(shareOf)})</span>`;
       return `<li class="card" data-go="${esc(it.href)}"><div class="card-top"><h${level}><a href="${esc(it.href)}">${keys ? pieKey(n) : ''}${esc(it.name)}</a>${share}${it.elected ? `<span class="elected-tag">${esc(it.elected.label)}</span>` : ''}</h${level}>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
-        <div class="bars">${S.c ? bar(it.cmp, 'cmp', seriesLabel(S.c), it.name) : ''}${bar(it.sel, 'sel', seriesLabel(k), it.name)}</div></li>`;
+        <div class="bars">${S.c ? bar(it.cmp, 'cmp', seriesLabel(S.c), it.name) : ''}${bar(it.sel, 'sel', seriesLabel(k), it.name)}</div>${it.bta ? `<div class="card-bta">${btaMeter(it.bta)}</div>` : ''}</li>`;
     }).join('');
   }
 
@@ -2383,12 +2383,12 @@
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
-        <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span></span>
+        <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
     const folded = groups.find((g) => g.other);
     const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
-      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}</span>
+      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc || folded.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
     return `<ul class="mv-ledger">${rows}${more}</ul>
@@ -2425,7 +2425,7 @@
     const axTop = Math.max(out.v, inc.v, 2e7);
     const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
     const axMax = Math.ceil(axTop / axStep) * axStep;
-    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id, t: i.sel && 'calc' in i.sel ? i.sel : null }));
+    const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id, t: i.sel && 'calc' in i.sel ? i.sel : null, bta: i.bta || null }));
     const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null }));
     const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
     const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, opts.inNoun || 'sources');
@@ -3251,6 +3251,33 @@
       onRoute(false);
     });
   }
+  /* The meter for a calculated group record (bta.json groups.*, calc: true): the Overview panel's bar
+     markup exactly — solid spent, hatched committed, track remaining — with the percentage linked to
+     what calculated means instead of to a report page, because these sums are printed on no page.
+     The segments stay aria-hidden and the value is the text beside them. The Overview's department
+     rows and the department pages' folded surfaces share it, so no surface invents a second design. */
+  function btaPct(g) {
+    return g.pct == null ? '<span class="missing">—</span>' : calcLink(`${g.pct.toFixed(2)}%`);
+  }
+  function btaMeter(g) {
+    const sp = Math.min(g.budget ? (g.ytd / g.budget) * 100 : 0, 100);
+    const en = Math.min(g.budget ? (g.enc / g.budget) * 100 : 0, Math.max(0, 100 - sp));
+    return `<div class="bta-meter"><div class="bta-bar" aria-hidden="true"><span class="bta-seg bta-spent" style="width:${sp.toFixed(4)}%"></span><span class="bta-seg bta-enc" style="left:${sp.toFixed(4)}%;width:${en.toFixed(4)}%"></span></div><span class="bta-pct">${btaPct(g)}</span></div>`;
+  }
+  /* The monthly report's calculated groups for one department, matched by name on the org chart: its
+     total, its bureaus by unit name, its categories by category name. Names are the join because the
+     reports' own department and bureau names match none of the org chart's (scripts/build_bta.py
+     attributes every line by org code). Null when the government has no reports or nothing matches —
+     every surface that folds these in then renders exactly as before. */
+  function btaDept(name) {
+    if (!has('bta_progress') || !(BTA && typeof BTA === 'object' && BTA.groups)) return null;
+    const G = BTA.groups;
+    const total = (G.departments || []).find((x) => x.name === name) || null;
+    const bur = new Map((G.bureaus || []).filter((x) => x.dept === name).map((x) => [x.name, x]));
+    const cat = new Map((G.categories || []).filter((x) => x.dept === name).map((x) => [x.name, x]));
+    if (!total && !bur.size && !cat.size) return null;
+    return { year: BTA.year, doc: BTA.doc, checks: BTA.checks, total, bur, cat };
+  }
   function btaPanelHTML() {
     if (!has('bta_progress')) return '';
     if (BTA === undefined || BTA === 'loading') return '<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-busy="true"></section>';
@@ -3272,17 +3299,36 @@
       return `<div class="bta-meter"><div class="bta-bar" aria-hidden="true"><span class="bta-seg bta-spent" style="width:${sp.toFixed(4)}%"></span><span class="bta-seg bta-enc" style="left:${sp.toFixed(4)}%;width:${en.toFixed(4)}%"></span></div><span class="bta-pct">${pct}</span></div>`;
     };
     const row = (r, cls) => `<tr${cls}><th scope="row">${esc(r.name)}<span class="sub">Budget ${amo(r.budget, r.page)} &middot; Spent ${amo(r.ytd, r.page)} &middot; Committed ${amo(r.enc, r.page)}</span></th><td class="bta-cell">${bar(r)}</td><td class="num">${amo(r.avail, r.page)}</td></tr>`;
-    const rows = row(B.grand, ' class="bta-total"') + B.departments.map((d) => row(d, '')).join('');
+    // Calculated department rows: the org chart's departments, summed from the report's detail lines
+    // (owner 2026-12-18 — the report's own department groupings are not the City's org chart, so its
+    // printed department totals are no longer rowed here; they stay in bta.json as the report's record).
+    // The name opens the department's page; the sub-line dollars are plain muted text and the bar and
+    // Available heads carry the calculated tag, because these sums are printed on no page.
+    const grow = (g) => {
+      const di = O.departments.findIndex((d) => d.name === g.name);
+      const nm = di >= 0 ? `<a href="${esc(deptHash(di))}">${esc(g.name)}</a>` : esc(g.name);
+      return `<tr><th scope="row">${nm}<span class="sub">Budget ${money(g.budget)} &middot; Spent ${money(g.ytd)} &middot; Committed ${money(g.enc)}</span></th><td class="bta-cell">${btaMeter(g)}</td><td class="num">${calcLink(money(g.avail))}</td></tr>`;
+    };
+    const rows = row(B.grand, ' class="bta-total"') + ((B.groups && B.groups.departments) || []).map(grow).join('');
     const note = say(SENT('bta_note'), { doc: `<a class="src" href="${CFG.pdf_path}${B.doc.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${esc(B.doc.title)}</a>`,
       section: esc(`${primFund()} Expense`) });
+    // The basis sentence pair (owner 2026-12-18): what the department rows are, and the printed-versus-
+    // summed check from bta.json's checks block. The printed figure links to the report page that prints
+    // it; the sums and the gap link to what calculated means.
+    const ck = B.checks || {};
+    const noteGroups = say(SENT('bta_note_groups'), {
+      printed: link(money(ck.grand_printed ? ck.grand_printed.ytd : 0), B.grand.page),
+      computed: calcLink(money(ck.grand_computed ? ck.grand_computed.ytd : 0)),
+      gap: calcLink(money(Math.abs(ck.gap ? ck.gap.ytd : 0))),
+    });
     return `<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-labelledby="bta-t"><h2 class="panel-title" id="bta-t">${esc(SENT('bta_title'))}</h2>
       <p class="panel-note">${lead}</p>
       <p class="bta-legend" aria-hidden="true"><span><span class="sw sw-spent"></span>${esc(SENT('bta_legend_spent'))}</span><span><span class="sw sw-enc"></span>${esc(SENT('bta_legend_committed'))}</span><span><span class="sw sw-track"></span>${esc(SENT('bta_legend_remaining'))}</span></p>
       <div class="table-scroll"><table class="table bta-t">
       <caption class="sr-only">${esc(B.month_label)}: budget, spent, committed, available and percent used, by ${units} of the ${esc(primFund())}</caption>
-      <thead><tr><th>${esc(say(SENT('bta_dept_head'), { department: esc(V('department')) }))}</th><th class="bta-cell-h">${esc(say(SENT('bta_bar_head'), { year: B.year }))}</th><th class="num">${esc(SENT('bta_avail_head'))}</th></tr></thead>
+      <thead><tr><th>${esc(say(SENT('bta_dept_head'), { department: esc(V('department')) }))}</th><th class="bta-cell-h">${esc(say(SENT('bta_bar_head'), { year: B.year }))}<span class="calc-tag calc-head">calculated</span></th><th class="num">${esc(SENT('bta_avail_head'))}<span class="calc-tag calc-head">calculated</span></th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-      <p class="panel-note after">${note}</p></section>`;
+      <p class="panel-note after">${note} ${noteGroups}</p></section>`;
   }
 
   function homeView() {
@@ -3586,14 +3632,21 @@
       <div class="pie-wrap"><div class="pie-box"><canvas id="${id}" role="img" aria-label="${esc(title)}: ${esc(groups.slice(0, 6).map((g) => `${g.label} ${money(g.total)}`).join(', '))}"></canvas></div>
       <ul class="legend-list${groups.length > 6 ? ' scroll" tabindex="0" aria-label="' + esc(title) + ' legend, scrollable' : ''}">${items}</ul></div></section>`;
   }
-  /* Categories as a ruled table with an inline bar for each share, the same grammar as the department ledger. */
-  function categorySection(title, groups, { k, secId = '' } = {}) {
+  /* Categories as a ruled table with an inline bar for each share, the same grammar as the department ledger.
+     With `bta` — the department's calculated groups from the monthly budget-to-actual report — a progress
+     column joins: the department total first, styled as the Overview panel's total row, then one bar per
+     matched category, and a note saying what the sums are and how they were checked. Without it the table
+     renders exactly as before. */
+  function categorySection(title, groups, { k, secId = '', bta = null } = {}) {
     const total = groups.reduce((t, g) => t + Math.max(0, g.total), 0);
     if (!groups.length || total <= 0) return '';
     const id = `cat-${slug(title)}`;
-    const rows = groups.map((g) => { const sh = (Math.max(0, g.total) / total) * 100; return `<tr><th scope="row">${esc(g.label)}${g.sub ? `<span class="sub">${esc(g.sub)}</span>` : ''}</th><td class="num">${src(money(g.total), k, g.d, g.p)}</td><td class="num share-cell"><span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh.toFixed(1)}%</span></td></tr>`; }).join('');
+    const say = (t, vars) => Object.entries(vars).reduce((h, [key, v]) => h.replace(`{${key}}`, () => v), t);
+    const rows = groups.map((g) => { const sh = (Math.max(0, g.total) / total) * 100; const m = bta ? bta.cat.get(g.label) : null; return `<tr><th scope="row">${esc(g.label)}${g.sub ? `<span class="sub">${esc(g.sub)}</span>` : ''}</th><td class="num">${src(money(g.total), k, g.d, g.p)}</td><td class="num share-cell"><span class="share-bar" aria-hidden="true"><i style="width:${sh.toFixed(1)}%"></i></span><span class="share-n">${sh.toFixed(1)}%</span></td>${bta ? `<td class="bta-cell">${m ? btaMeter(m) : '<span class="missing">—</span>'}</td>` : ''}</tr>`; }).join('');
+    const totRow = bta && bta.total ? `<tr class="bta-total"><th scope="row">${esc(bta.total.name)}<span class="sub">Budget ${money(bta.total.budget)} &middot; Spent ${money(bta.total.ytd)} &middot; Committed ${money(bta.total.enc)}</span></th><td class="bta-cell bta-total-cell" colspan="3">${btaMeter(bta.total)}</td></tr>` : '';
+    const note = bta ? `<p class="panel-note after">${say(SENT('bta_cat_note'), { doc: `<a class="src" href="${CFG.pdf_path}${bta.doc.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${esc(bta.doc.title)}</a>`, gap: calcLink(money(Math.abs(bta.checks && bta.checks.gap ? bta.checks.gap.ytd : 0))) })}</p>` : '';
     return `<section class="panel"${secId ? ` id="${secId}" tabindex="-1"` : ''} aria-labelledby="${id}-t"><h2 class="panel-title" id="${id}-t">${esc(title)}</h2>
-      <div class="table-scroll"><table class="table ledger cat-table" aria-label="${esc(title)}"><thead><tr><th scope="col">Category</th><th scope="col" class="num">${esc(seriesLabel(k))}<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Share</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      <div class="table-scroll"><table class="table ledger cat-table" aria-label="${esc(title)}"><thead><tr><th scope="col">Category</th><th scope="col" class="num">${esc(seriesLabel(k))}<span class="calc-tag calc-head">calculated</span></th><th scope="col" class="num">Share</th>${bta ? `<th scope="col" class="bta-cell-h">${esc(say(SENT('bta_bar_head'), { year: bta.year }))}<span class="calc-tag calc-head">calculated</span></th>` : ''}</tr></thead><tbody>${totRow}${rows}</tbody></table></div>${note}</section>`;
   }
   function drawPie(title, groups) {
     const cv = $(`pie-${slug(title)}`);
@@ -4123,9 +4176,14 @@
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     // What changed before Income and spending, the order the Overview uses (verdict, then what moved, then the shape).
+    // The report's calculated groups join the category table on department pages that show expense
+    // categories: the Spending breakdown on a both-sided page, the budget breakdown on a one-sided
+    // one. Null everywhere else — a bureau page, a revenue view, a government without the monthly
+    // reports, a department with no match — and the table renders exactly as before.
+    const btaCat = scope.dept != null && (both || S.k !== 'revenue') ? btaDept(O.departments[scope.dept].name) : null;
     const categories = thin
       ? notRevealed('sec-categories', `${title} ${seriesLabel(k)} ${kindWord} Breakdown`)
-      : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories' });
+      : categorySection(`${title} ${seriesLabel(k)} ${both ? 'Spending' : kindWord} Breakdown`, cats.map(withColor), { k, secId: 'sec-categories', bta: btaCat });
     const lines = thin
       ? notRevealed('sec-lines', 'Line Items')
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
@@ -4508,7 +4566,7 @@
   function flowItems(selRows, cmpRows, k) {
     const a = groupTotals(selRows, (r) => r.unit, k), b = cmpRows.length ? groupTotals(cmpRows, (r) => r.unit, S.c) : new Map();
     return [...new Set([...a.keys(), ...b.keys()])]
-      .map((u) => ({ name: unitLabel(u), href: unitHash(u), sel: a.get(u), cmp: b.get(u) }))
+      .map((u) => ({ u, name: unitLabel(u), href: unitHash(u), sel: a.get(u), cmp: b.get(u) }))
       .sort((x, y) => (y.sel?.v || 0) - (x.sel?.v || 0) || (y.cmp?.v || 0) - (x.cmp?.v || 0));
   }
   /* An income page whose every line the income rules keep out of income (the School District's "Other financing":
@@ -4541,6 +4599,13 @@
       if (best && D.funds[best[0]] !== S.f) return { redirect: deptHash(di, { f: D.funds[best[0]] }) };
     }
     const k = key(S.y, S.m), name = dept.name;
+    // The monthly report's calculated groups for this department, matched by org-chart name: they fold
+    // into the bureau rows the page already renders (cards on a one-sided page, the flow's spending
+    // ledger on a both-sided one) and into the category table. Null without reports or a match, and
+    // every surface then renders exactly as before. Expense side only: the report covers the expense
+    // section, so a revenue view never carries them.
+    const bd = S.k === 'revenue' ? null : btaDept(name);
+    const burOf = (u) => (bd ? bd.bur.get(O.units[u].name) || null : null);
     const selRows = scoped(k, { dept: di }), cmpRows = S.c ? scoped(S.c, { dept: di }) : [];
     const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => (i === di || kindDept(d) ? `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>` : '')).join('')}</select>`;
     const funds = new Set(selRows.map((r) => r.fund));
@@ -4557,7 +4622,7 @@
     if (dept.bureaus) {
       const cmpUnits = S.c ? groupTotals(cmpRows, (r) => r.unit, S.c) : new Map();
       const ids = [...new Set([...units.keys(), ...cmpUnits.keys()])];
-      const items = ids.map((u) => ({ id: u, name: unitLabel(u), href: unitHash(u), elected: has('elected_units') ? O.units[u].elected : null, sel: units.get(u), cmp: cmpUnits.get(u) }))
+      const items = ids.map((u) => ({ id: u, name: unitLabel(u), href: unitHash(u), elected: has('elected_units') ? O.units[u].elected : null, sel: units.get(u), cmp: cmpUnits.get(u), bta: burOf(u) }))
         .sort((a, b) => (O.units[a.id].kind === 'department-wide') - (O.units[b.id].kind === 'department-wide') || (b.sel?.v || 0) - (a.sel?.v || 0) || (b.cmp?.v || 0) - (a.cmp?.v || 0));
       const hasWide = ids.some((u) => O.units[u].kind === 'department-wide');
       if (items.length > 1) {
@@ -4590,12 +4655,13 @@
       byUnit: thin,
       allSel: scoped(k, { dept: di, any: true }), allCmp: S.c ? scoped(S.c, { dept: di, any: true }) : [],
     } : null;
+    if (both && bd) both.items.forEach((it) => { it.bta = burOf(it.u); });
     // The header counts the lines the table lists: when the page shows both sides the table holds every line of the department.
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ')
       : excludedIncomeText(di, k) || `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
     const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
-    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); } };
+    return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); loadBta(); } };
   }
 
   /* County: a department headed by (or serving) elected officials, from data/county/elected_offices.csv. The sentence links
@@ -8540,7 +8606,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
       return false;
     }
     const c = ENTCACHE[id];
-    ENT = id; D = c.D; O = c.O; CH = c.CH; ST = c.ST; GB = c.GB; POS = c.POS; rowCache = c.rowCache; memberCache = c.memberCache; jumpIndex = null; bookGroupNames = null;
+    ENT = id; D = c.D; O = c.O; CH = c.CH; ST = c.ST; GB = c.GB; POS = c.POS; rowCache = c.rowCache; memberCache = c.memberCache; jumpIndex = null; bookGroupNames = null; BTA = undefined; // the next government fetches its own monthly reports
     const { site } = BASE;
     CFG = { ...e, contact_email: site.contact_email, repository: site.repository, site_title: SITE + (e.title_suffix || ''),
       fund_label: Object.fromEntries(e.fund_names) };

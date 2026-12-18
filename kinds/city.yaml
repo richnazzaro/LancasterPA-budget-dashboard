@@ -37,6 +37,8 @@ text:                            # sentences that differ by kind (inline Markdow
   bta_legend_committed: "Committed (ordered, not yet paid)"
   bta_legend_remaining: Remaining budget
   bta_note: "Source: the {doc}, {section}, as printed. The reports show no prior-year column here; prior-year figures come from the budget book. Later months fill in as their reports arrive."
+  bta_note_groups: "These rows are this site's sums of the report's detail lines, grouped by the departments on the org chart. They are calculated, not printed; the report's own department totals group them differently and are not shown. The report prints {printed} spent while these rows add to {computed}; the {gap} difference is its rollup memo row plus a cents-level remainder."
+  bta_cat_note: "These bars are this site's sums of the detail lines in the {doc}; they are calculated, not printed. Checked against the printed totals, the grand total differs by {gap}: a rollup memo row plus a cents-level remainder."
   departments_title: Departments
   departments_note: Select a department to see its detailed breakdown, or the arrow beside it to see it year by year.
   units_title: "Spending by Bureau"          # {name}: the heading of a department's unit list
