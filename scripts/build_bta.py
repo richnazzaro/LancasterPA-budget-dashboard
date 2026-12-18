@@ -165,10 +165,21 @@ def build(processed: Path, gov) -> dict | None:
               "grand_computed": computed,
               "gap": {f: round(grand[0][f] - computed[f], 2) for f in fields}}
 
+    # Line-level entries for the line-item join: one per report detail row, keyed by the
+    # account code the site rows carry (the padded org where the reports print six digits).
+    # Every figure is the report's own, printed, with its page; the percent is quoted as printed.
+    lines = {}
+    for r in details:
+        org = _org_key(r["org_code"], attr) or r["org_code"]
+        lines[f"{org}-{r['object_code']}"] = {
+            "budget": _num(r["budget_2026"]), "ytd": _num(r["ytd_actual"]),
+            "enc": _num(r["encumbrance"]), "avail": _num(r["available_2026"]),
+            "pct": _num(r["pct_used"]), "page": int(r["page"])}
+
     return {"as_of": month, "year": int(year), "month_label": month_label,
             "doc": {"path": doc, "title": f"Detail Budget to Actual Report, {month_label}"},
             "grand": grand[0], "departments": depts,
-            "groups": groups, "checks": checks}
+            "groups": groups, "checks": checks, "lines": lines}
 
 
 def write(processed: Path, gov, out_dir: Path) -> dict | None:
