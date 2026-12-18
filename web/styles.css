@@ -1982,3 +1982,30 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
   .fl-work { font-size: 12px; line-height: 16px; }
 }
 
+/* Budget-to-actual progress bars (scripts/build_bta.py; the Overview's panel).
+   Solid = spent, hatched = committed (ordered, not yet paid), track = remaining budget.
+   text-align: left on the meter is load-bearing: a bar inside a right-aligned cell would
+   right-align its static-position segments and clip them out of the bar. */
+.bta-cell { width: 340px; min-width: 220px; }
+.bta-cell-h { width: 340px; }
+.bta-meter { display: flex; align-items: center; gap: 10px; text-align: left; }
+.bta-bar { position: relative; flex: 1 1 auto; height: 14px; background: var(--track);
+  border: 1px solid var(--border); overflow: hidden; }
+.bta-seg { position: absolute; top: 0; bottom: 0; }
+.bta-spent { background: var(--sel); }
+.bta-enc { background: repeating-linear-gradient(135deg, var(--cmp) 0, var(--cmp) 2px, transparent 2px, transparent 6px); }
+.bta-pct { flex: 0 0 auto; min-width: 56px; text-align: right; font-weight: 600; }
+.bta-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--muted);
+  margin: 2px 0 16px; }
+.bta-legend .sw { display: inline-block; width: 20px; height: 10px; margin-right: 7px;
+  vertical-align: baseline; border: 1px solid var(--border); }
+.sw-spent { background: var(--sel); border-color: var(--sel); }
+.sw-enc { background: repeating-linear-gradient(135deg, var(--cmp) 0, var(--cmp) 2px, transparent 2px, transparent 6px); }
+.sw-track { background: var(--track); }
+tr.bta-total th, tr.bta-total td { border-top: 2px solid var(--fg); }
+tr.bta-total th { font-weight: 700; }
+.bta-t td.num { white-space: nowrap; } /* an amount never splits mid-number; the table scrolls instead */
+@media (max-width: 640px) {
+  .bta-cell, .bta-cell-h { width: 200px; min-width: 160px; }
+}
+

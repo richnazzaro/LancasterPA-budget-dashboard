@@ -28,6 +28,15 @@ text:                            # sentences that differ by kind (inline Markdow
   meeting_part: "Part {{part}}"   # mtLink(): added to the tooltip and accessible name when the meeting has more than one video
   meeting_link_word: "Meeting video"   # web/app.js mtNote(): the link text beside a change note or a project decision that cites a moment; the time is in its tooltip
   changes_years_note: "What changed covers {years} only."   # one line where a year What changed cannot draw was asked for, and under its Budget year field; {years} comes from the data (web/app.js changeYearsNote)
+  bta_title: Spending through the year
+  bta_lead: "Through {month}, {units} have spent {ytd} of their {budget} expense budget. A further {enc} is committed — ordered or promised — but not yet paid."
+  bta_dept_head: "{department}"
+  bta_bar_head: "Spent and committed against the {year} budget"
+  bta_avail_head: Available
+  bta_legend_spent: Spent
+  bta_legend_committed: "Committed (ordered, not yet paid)"
+  bta_legend_remaining: Remaining budget
+  bta_note: "Source: the {doc}, {section}, as printed. The reports show no prior-year column here; prior-year figures come from the budget book. Later months fill in as their reports arrive."
   departments_title: Spending by Area   # generic default; the heading of the areas list (web/app.js homeView)
   departments_note: Spending as the state budget form groups it, by area. Select an area to see its functions, or the arrow beside it to see it year by year.
   units_title: Spending by Function          # generic default; the heading of an area's function list

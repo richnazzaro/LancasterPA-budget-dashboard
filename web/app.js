@@ -3238,6 +3238,53 @@
         <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`;
   };
 
+  /* ---------- Budget-to-actual progress (bta.json, scripts/build_bta.py): the Overview's panel shows what the
+     newest monthly Detail Budget to Actual report prints — budget, spent-to-date, committed and available per
+     department, each figure opening the page that prints it. The bar is solid for spent and hatched for
+     committed; the percentage is the report's own % Used column (spent plus committed over budget). ---------- */
+  let BTA; // undefined: not fetched; null: none; else bta.json
+  async function loadBta() {
+    if (BTA !== undefined || !has('bta_progress')) return;
+    BTA = 'loading';
+    fetch(`${CFG.data_path}bta.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((p) => {
+      BTA = p;
+      onRoute(false);
+    });
+  }
+  function btaPanelHTML() {
+    if (!has('bta_progress')) return '';
+    if (BTA === undefined || BTA === 'loading') return '<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-busy="true"></section>';
+    if (!BTA) return '';
+    const B = BTA;
+    const href = (p) => `${CFG.pdf_path}${B.doc.path.split('/').map(encodeURIComponent).join('/')}#page=${p}`;
+    // Every number links to the report page that prints it, the sub-line dollars and the percentage included.
+    const link = (txt, p) => `<a class="src" href="${href(p)}" target="_blank" rel="noopener" title="View in the ${esc(B.doc.title)}" aria-label="${esc(txt)}: open the ${esc(B.doc.title)}, page ${p}">${txt}</a>`;
+    const amo = (v, p) => link(money(v), p);
+    const say = (t, vars) => Object.entries(vars).reduce((h, [k, v]) => h.replace(`{${k}}`, () => v), t);
+    const units = esc(V('department_plural').toLowerCase());
+    const lead = say(SENT('bta_lead'), { month: esc(B.month_label), units,
+      ytd: amo(B.grand.ytd, B.grand.page), budget: amo(B.grand.budget, B.grand.page),
+      enc: amo(B.grand.enc, B.grand.page) });
+    const bar = (r) => {
+      const sp = Math.min(r.budget ? (r.ytd / r.budget) * 100 : 0, 100);
+      const en = Math.min((r.budget ? (r.enc / r.budget) * 100 : 0), Math.max(0, 100 - sp));
+      const pct = r.pct == null ? '—' : link(`${r.pct.toFixed(2)}%`, r.page);
+      return `<div class="bta-meter"><div class="bta-bar" aria-hidden="true"><span class="bta-seg bta-spent" style="width:${sp.toFixed(4)}%"></span><span class="bta-seg bta-enc" style="left:${sp.toFixed(4)}%;width:${en.toFixed(4)}%"></span></div><span class="bta-pct">${pct}</span></div>`;
+    };
+    const row = (r, cls) => `<tr${cls}><th scope="row">${esc(r.name)}<span class="sub">Budget ${amo(r.budget, r.page)} &middot; Spent ${amo(r.ytd, r.page)} &middot; Committed ${amo(r.enc, r.page)}</span></th><td class="bta-cell">${bar(r)}</td><td class="num">${amo(r.avail, r.page)}</td></tr>`;
+    const rows = row(B.grand, ' class="bta-total"') + B.departments.map((d) => row(d, '')).join('');
+    const note = say(SENT('bta_note'), { doc: `<a class="src" href="${CFG.pdf_path}${B.doc.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${esc(B.doc.title)}</a>`,
+      section: esc(`${primFund()} Expense`) });
+    return `<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-labelledby="bta-t"><h2 class="panel-title" id="bta-t">${esc(SENT('bta_title'))}</h2>
+      <p class="panel-note">${lead}</p>
+      <p class="bta-legend" aria-hidden="true"><span><span class="sw sw-spent"></span>${esc(SENT('bta_legend_spent'))}</span><span><span class="sw sw-enc"></span>${esc(SENT('bta_legend_committed'))}</span><span><span class="sw sw-track"></span>${esc(SENT('bta_legend_remaining'))}</span></p>
+      <div class="table-scroll"><table class="table bta-t">
+      <caption class="sr-only">${esc(B.month_label)}: budget, spent, committed, available and percent used, by ${units} of the ${esc(primFund())}</caption>
+      <thead><tr><th>${esc(say(SENT('bta_dept_head'), { department: esc(V('department')) }))}</th><th class="bta-cell-h">${esc(say(SENT('bta_bar_head'), { year: B.year }))}</th><th class="num">${esc(SENT('bta_avail_head'))}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      <p class="panel-note after">${note}</p></section>`;
+  }
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -3283,7 +3330,7 @@
         return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
-        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${departmentsPanelHTML(k)}
+        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${btaPanelHTML()}${departmentsPanelHTML(k)}
         ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
@@ -3292,6 +3339,7 @@
       <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${btaPanelHTML()}
       ${departmentsPanelHTML(k)}
       ${overviewStaffHTML()}${incomeSourcesHTML()}
       ${fundFlowPanelHTML(k)}${auditedHTML()}
@@ -5696,7 +5744,7 @@
     if (route.name === 'home' && has('presented_projection')) await loadPresentedForecast();
     if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); loadBta(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };

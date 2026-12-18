@@ -127,6 +127,8 @@ def _features(gov: govconfig.Gov, budget: dict, tax_rows: list) -> dict:
         "roles": (data / "roles.json").exists(),
         # Staff counts are their own file (scripts/build_staff_counts.py): the section shows where the build wrote one.
         "staff_counts": (data / "staff_counts.json").exists(),
+        # The Detail Budget to Actual progress panel (scripts/build_bta.py): the Overview shows it where the build wrote one.
+        "bta_progress": (data / "bta.json").exists(),
         # The meetings and cited moments are their own file (scripts/build_meetings.py): every source link that points
         # into a recording reads it, and with no file each stays plain text.
         "meeting_refs": (data / "meetings.json").exists(),

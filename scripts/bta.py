@@ -12,7 +12,7 @@ Fixes over v1:
   plus the bond schedules (separate schema -> separate CSVs)
 - hierarchy-aware subtotal checks and the available-column identity
 """
-import pdfplumber, os, re, glob, csv, json
+import pdfplumber, os, re, glob, csv, json, sys
 from collections import OrderedDict, defaultdict
 
 # Repo port of the vault conversion script (RTKL 26-721, received 2026-12-18): same parsing and
@@ -20,9 +20,16 @@ from collections import OrderedDict, defaultdict
 # reads. The vault record (verbatim text, verification report, bond CSVs) stays in the vault.
 # Bond expenditure schedules are a separate later run (owner, 2026-12-18), so they are not
 # written here.
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(REPO, "governments", "lancaster-city", "sources")
-OUT = os.path.join(REPO, "data", "processed", "lancaster-city")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import govconfig
+
+_args = sys.argv[1:]
+_gov_id = _args[_args.index("--gov") + 1] if "--gov" in _args else (_args[0] if _args else None)
+if not _gov_id:
+    raise SystemExit("usage: scripts/bta.py --gov <government id>")
+GOV = govconfig.resolve_government(_gov_id)
+SRC = str(GOV.sources)
+OUT = str(GOV.processed)  # the government's own processed_dir (the City's is the flat data/processed)
 os.makedirs(OUT, exist_ok=True)
 
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -512,11 +519,13 @@ for path in sorted(glob.glob(os.path.join(SRC, "Detail Budget to Actual*.pdf")),
                 for r in rows:
                     w.writerow(r)
 
+        # source_doc: the report each row was read from, as a path inside the government's
+        # sources/ folder (the debt-schedule pattern: every row names its document).
         op_header = ["report_month", "page", "section", "row_type", "org_code", "object_code",
                      "description", "actual_2025", "budget_2026", "ytd_actual", "encumbrance",
-                     "available_2026", "pct_used"]
+                     "available_2026", "pct_used", "source_doc"]
         write_csv([[month_name, r["page"], r["section"], r["row_type"], r["org"], r["obj"], r["desc"],
-                    r["c1"], r["c2"], r["c3"], r["c4"], r["c5"], r["pct"]] for r in op_rows],
+                    r["c1"], r["c2"], r["c3"], r["c4"], r["c5"], r["pct"], base] for r in op_rows],
                   os.path.join(OUT, f"bta-{month_name}.csv"), op_header)
         # Bond expenditure schedules: parsed above, not written (separate later run, owner 2026-12-18).
 

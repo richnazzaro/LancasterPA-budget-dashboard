@@ -420,6 +420,12 @@
       "description": "Optional pages and sections. Each is auto, on or off.",
       "required": ["reserve", "staffing", "actuals", "audited", "projections", "tax_limit", "tax_estimate", "budget_calendar", "context_facts", "unit_descriptions", "income_sources"],
       "properties": {
+        "bta_progress": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "description": "The Overview's spending-progress panel: budget, spent-to-date, committed and available per department, as the newest monthly Detail Budget to Actual report prints them. auto = shown where the build wrote bta.json (scripts/build_bta.py).",
+          "examples": ["auto"]
+        },
         "changes_any_pair": {
           "type": "string",
           "enum": ["auto", "on", "off"],
