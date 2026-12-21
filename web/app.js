@@ -6147,7 +6147,11 @@
     const place = () => {
       if (list.hidden) return;
       const r = input.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8;
-      const width = Math.min(Math.max(360, r.width), vw - 2 * pad), left = Math.max(pad, Math.min(r.left, vw - pad - width));
+      // In the rail (1100px and up) the list keeps to the field's width instead of the 360px floor, so it never
+      // spills past the panel into the page; the rows stack their chip over the name (.jump-narrow) to stay readable.
+      const width = vw >= 1100 ? r.width : Math.min(Math.max(360, r.width), vw - 2 * pad);
+      const left = Math.max(pad, Math.min(r.left, vw - pad - width));
+      list.classList.toggle('jump-narrow', width < 300);
       const below = vh - r.bottom - 4 - pad, above = r.top - 4 - pad, up = below < 220 && above > below;
       Object.assign(list.style, { position: 'fixed', left: `${left}px`, width: `${width}px`, right: 'auto', maxHeight: `${Math.max(120, up ? above : below)}px`,
         top: up ? 'auto' : `${r.bottom + 4}px`, bottom: up ? `${vh - r.top + 4}px` : 'auto' });
