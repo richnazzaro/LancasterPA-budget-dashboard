@@ -223,7 +223,6 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 @media (max-width: 640px) { .panel-more { white-space: normal; } }
 
 .dept-top { display: flex; justify-content: flex-start; margin-bottom: 8px; }
-.dept-picker { max-width: 448px; margin: 0 0 24px; }
 .dept-name { margin: 0 0 12px; text-align: left; font-family: var(--serif); font-size: 52px; line-height: 56px; font-weight: 700; padding: 0; overflow-wrap: anywhere; }
 .dept-name:focus { outline: none; }
 .dept-total { margin: 0 0 8px; text-align: left; font-family: var(--serif); font-size: 28px; line-height: 36px; overflow-wrap: anywhere; }
@@ -765,7 +764,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 .jump-search { position: relative; flex: 1 1 280px; max-width: 420px; margin-left: auto; }
 .jump-search input { width: 100%; height: 40px; background: var(--card); color: var(--fg); border: 1px solid var(--fg); border-radius: 2px; padding: 8px 12px; font: 14px/20px var(--font); }
 .jump-search input::placeholder { color: var(--muted); }
-#jump-list { position: fixed; z-index: 20; left: 0; width: 360px; max-width: calc(100vw - 16px); top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow-y: auto; box-sizing: border-box; background: var(--card); border: 1px solid var(--fg); border-radius: 0; }
+#jump-list { position: fixed; z-index: 20; left: 0; width: 360px; max-width: calc(100vw - 16px); top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow-y: auto; box-sizing: border-box; background: var(--card); border: 1px solid var(--fg); border-radius: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
 #jump-list[hidden] { display: none; }
 #jump-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 2px 8px; padding: 8px 10px; border-radius: 0; cursor: pointer; min-height: 44px; align-items: center; }
 #jump-list li[aria-selected="true"] { background: var(--hover); outline: 1px solid var(--sel); }
@@ -773,6 +772,12 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 #jump-list .jn { font-size: 14px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; }
 #jump-list .js { font-size: 13px; line-height: 16px; color: var(--muted); overflow-wrap: anywhere; }
 #jump-list .jump-none { display: block; color: var(--muted); cursor: default; }
+/* The browse list (an empty field's picker): bureau rows sit under their department, indented. */
+#jump-list li.jump-bureau .jn, #jump-list li.jump-bureau .js { margin-left: 14px; }
+/* The rail-width list: one column, the level word stacked over the name, so a long name keeps the full width
+   instead of one word per line beside the chip. */
+#jump-list.jump-narrow li { grid-template-columns: minmax(0, 1fr); }
+#jump-list.jump-narrow .jt { grid-row: auto; font-size: 11px; }
 .export-btn { flex: none; }
 @media (max-width: 767px) {
   .header-row { flex-wrap: wrap; }
@@ -1004,7 +1009,6 @@ a.src { white-space: nowrap; }
 @media (max-width: 767px) { .deck { font-size: 26px; line-height: 32px; max-width: none; } .big-total { font-size: 36px; line-height: 40px; } }
 
 .dept-total .figure { font-family: var(--serif); font-weight: 700; color: var(--sel-ink); }
-@media (min-width: 1100px) { .dept-picker { display: none; } }
 
 /* Category table with inline share bars */
 .cat-table .share-cell { white-space: nowrap; width: 38%; }
