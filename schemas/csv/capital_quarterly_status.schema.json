@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_quarterly_status.schema.json",
+  "title": "capital_quarterly_status.csv",
+  "description": "The project status DPW's quarterly CIP presentation decks report, one row per project per quarter, transcribed from the decks the City delivered under right-to-know request 26-722 (the committed PPTX originals in sources/ are the record; this CSV is the site's hand-kept copy). The decks are highlights, not the full record — the workbooks (capital_quarterly_funding.csv) carry every project; this table carries only the projects a deck named, with the City's own stage word and its cost and schedule verdicts. The Q1 slide-8 Parks and Public-Works-Admin rows each print several projects in one row; they are split one-per-row in the deck's printed order, confirmed by the speaker notes. The Q2 deck re-presents the Q1 modifications as a reminder, so no Q2 modification rows are recorded here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quarter",
+    "presented_on",
+    "title",
+    "fund",
+    "stage",
+    "source_doc",
+    "source_ref"
+  ],
+  "properties": {
+    "quarter": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": ["Q1", "Q2", "Q3", "Q4"],
+      "description": "The reporting quarter the deck presented. Q3's deck (presented 2026-11-02) was not delivered and is the subject of a follow-up request; Q4 is due February 2027. No row carries either until the deck arrives.",
+      "examples": ["Q2"]
+    },
+    "presented_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the deck was presented to Council, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2026-08-03"]
+    },
+    "title": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The project as the deck prints it. Deck titles are short names and do not always match the plan's printed title; the page matches them to the plan by title and words a row it cannot match as \"not matched by title\", never \"not in the plan\".",
+      "examples": ["South Screening Headworks Improvements"]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The fund or funds the deck's table prints the row under, as printed (a shared project can name two, e.g. \"General Fund & Stormwater\").",
+      "examples": ["General Fund & Stormwater"]
+    },
+    "stage": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": ["Completed", "Near completion", "Underway", "Modification", "Paused", "Deferred"],
+      "description": "The City's stage word for the project, from the deck. The deck's own finer wording (\"Completed (EoY) 2025\", \"On schedule\") is kept in detail; a modification row's stage is Modification and its specifics ride in verdict.",
+      "examples": ["Near completion"]
+    },
+    "verdict": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The City's cost and schedule verdict for the project, as the deck prints it (the Notes column of a completed or near-complete slide, the Magnitude column of a modification slide, or the Description where that is where the verdict sits). Empty when the deck prints none.",
+      "examples": ["Slightly over budget/Slightly behind schedule"]
+    },
+    "cost": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The deck's cost cell for the project, as printed (a rounded figure, a range, or a projected decrease such as \"~($6M)\"). Empty when the deck prints none.",
+      "examples": ["$415,000"]
+    },
+    "detail": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The rest of the deck's words for the row, kept verbatim for the record: the Description, the Modifications text, and any \"Completed (EoY) 2025\" or \"On schedule\" marker the deck prints. Empty when there is none.",
+      "examples": ["Shared w/Partners"]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The committed deck the row was transcribed from, by its delivered file name in sources/.",
+      "examples": ["2026 CIP Q2 Report - 08032026.pptx"]
+    },
+    "source_ref": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The slide of that deck the row comes from, in words (e.g. \"slide 7\").",
+      "examples": ["slide 7"]
+    }
+  }
+}

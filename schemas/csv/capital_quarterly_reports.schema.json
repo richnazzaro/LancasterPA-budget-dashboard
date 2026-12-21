@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_quarterly_reports.schema.json",
+  "title": "capital_quarterly_reports.csv",
+  "description": "One row per DPW quarterly capital report: the quarter, the date it was presented, the deck and workbook the City delivered for it, and the workbook's own printed grand total. The committed documents (sources/) are the record; this table is the site's index of them and the home of the grand total the plan says to record as the basis's total. The Q3 deck (presented 2026-11-02) was not delivered and is the subject of a follow-up request, so its deck_doc is empty; Q4 is due February 2027 and carries nothing until it arrives. The grand totals are the workbooks' own printed figures and tie to neither adopted plan — they are never reconciled to them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["quarter"],
+  "properties": {
+    "quarter": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": ["Q1", "Q2", "Q3", "Q4"],
+      "description": "The reporting quarter. The 2026 cycle runs Q1 (May 4) through Q4 (February 2027); Q4 is the next pickup and carries no documents until its report arrives.",
+      "examples": ["Q3"]
+    },
+    "presented_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the quarter's report was presented to Council, YYYY-MM-DD. Empty for a quarter whose presentation date is not a fixed day (Q4 2026 is \"February 2027\") or that has not yet occurred.",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2026-11-02"]
+    },
+    "deck_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The presentation deck the City delivered for this quarter, by its file name in sources/. Empty when no deck was delivered (Q3) or none is due yet (Q4).",
+      "examples": ["2026 CIP Q2 Report - 08032026.pptx"]
+    },
+    "workbook_doc": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The funding-source workbook the City delivered for this quarter, by its file name in sources/. Empty when none has arrived (Q4).",
+      "examples": ["2026 Capital Budget with Funding sources - Q3 Report.xlsx"]
+    },
+    "printed_total": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The grand total the workbook's own \"Total 2026-2030 Capital Improvement Plan\" row prints, in dollars. This is the basis's total: it ties to neither adopted plan and is recorded, never reconciled. Empty when no workbook has arrived.",
+      "examples": [478413434]
+    }
+  }
+}

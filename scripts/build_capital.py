@@ -205,6 +205,7 @@ def build(processed: Path, gov) -> dict | None:
         "bonds": bonds or None,
         "pennvest": awards or None,
         "previous": previous_plan(processed, gov, doc),
+        "quarterly": quarterly(gov, projects),
         "notes": [],
     }
     prev = out["previous"]
@@ -274,6 +275,144 @@ def previous_plan(processed: Path, gov, skip_doc: str) -> dict | None:
                         "unfunded": sum(v["unfunded"] for v in lines.values())},
         }
     return None
+
+
+def _q_number(s):
+    """A quarterly CSV's amount cell as a float, or None when the cell is blank."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def quarterly(gov, projects):
+    """DPW's quarterly capital reports (right-to-know 26-722) as the site's JSON section, or None
+    when the government holds none of the hand-kept quarterly files (the module is optional).
+
+    The workbooks are the record of per-project funding; the decks are highlights. The page's
+    funding basis is the latest quarter's workbook — a second basis beside the plan's own funding,
+    carrying its own change column against the same basis's prior quarter and never computed across
+    the two. The Q1 sheet's start/completion dates and the decks' project statuses ride in the
+    expanded row; earlier quarters are dated history for the Progress reports panel. Every row
+    carries its committed document; a title the builder cannot match to a plan project is kept and
+    counted as "not matched by title", never dropped and never claimed absent from the plan.
+    """
+    fund_csv = gov.mapping / "capital_quarterly_funding.csv"
+    stat_csv = gov.mapping / "capital_quarterly_status.csv"
+    rep_csv = gov.mapping / "capital_quarterly_reports.csv"
+    fund_rows = _rows(fund_csv)
+    if not fund_rows:
+        return None
+    stat_rows = _rows(stat_csv)
+    rep_rows = _rows(rep_csv)
+
+    # Match a quarterly title to a plan project. The funding figures match exactly; the qualitative
+    # dates and statuses also accept a single-candidate substring (a deck's short name inside a plan
+    # title, or a plan title inside a longer deck title). Ambiguous or absent -> None, which the page
+    # words as "not matched by title", never "not in the plan".
+    by_norm = {}
+    for p in projects:
+        by_norm.setdefault(_norm(p["title"]), p)
+
+    def match(title, substring=False):
+        n = _norm(title)
+        if n in by_norm:
+            return by_norm[n]
+        if substring:
+            cands = [p for pn, p in by_norm.items() if n and (n in pn or pn in n)]
+            if len(cands) == 1:
+                return cands[0]
+        return None
+
+    quarters = sorted({r["quarter"] for r in fund_rows})
+    latest = quarters[-1] if quarters else None          # the page's funding basis (e.g. "Q3")
+    prior = quarters[-2] if len(quarters) > 1 else None  # the basis's own prior quarter (e.g. "Q2")
+
+    # The funding basis: the latest quarter's workbook, per project, with its own change column
+    # against the same basis's prior quarter — never against the plan's figures.
+    basis = None
+    if latest:
+        prior_total = {}
+        if prior:
+            for r in fund_rows:
+                if r["quarter"] == prior:
+                    p = match(r["title"])
+                    if p is not None:
+                        prior_total[p["id"]] = _q_number(r["total"])
+        proj_basis, unmatched = [], 0
+        for r in fund_rows:
+            if r["quarter"] != latest:
+                continue
+            p = match(r["title"])
+            if p is None:
+                unmatched += 1
+                continue
+            t = _q_number(r["total"])
+            t0 = prior_total.get(p["id"])
+            proj_basis.append({"id": p["id"], "funded": _q_number(r["funded"]),
+                               "unfunded": _q_number(r["unfunded"]), "total": t,
+                               "change": (t - t0) if (t is not None and t0 is not None) else None})
+        wb = next((r["source_doc"] for r in fund_rows if r["quarter"] == latest), None)
+        basis = {"quarter": latest, "prior": prior, "workbook": wb, "projects": proj_basis,
+                 "unmatched": unmatched}
+
+    # The Q1 sheet's start/completion dates (and DPW's schedule notes) ride in the expanded row.
+    dates, date_unmatched = [], 0
+    for r in fund_rows:
+        if r["quarter"] != "Q1":
+            continue
+        start = (r["start_date"] or "").strip()
+        end = (r["completion_date"] or "").strip()
+        note = (r.get("schedule_note") or "").strip()
+        if not (start or end or note):
+            continue
+        p = match(r["title"], substring=True)
+        if p is None:
+            date_unmatched += 1
+            continue
+        dates.append({"id": p["id"], "start": start or None, "completion": end or None,
+                      "note": note or None})
+
+    # The latest status a deck reported for each project (a project reported twice keeps the later).
+    statuses, unmatched_status = {}, []
+    for r in sorted(stat_rows, key=lambda r: r["quarter"]):
+        p = match(r["title"], substring=True)
+        if p is None:
+            unmatched_status.append({"title": r["title"], "quarter": r["quarter"], "stage": r["stage"]})
+            continue
+        statuses[p["id"]] = {"id": p["id"], "quarter": r["quarter"], "on": r["presented_on"],
+                             "stage": r["stage"],
+                             "verdict": (r["verdict"] or "").strip() or None,
+                             "cost": (r["cost"] or "").strip() or None,
+                             "detail": (r["detail"] or "").strip() or None,
+                             "deck": r["source_doc"], "ref": r["source_ref"]}
+
+    # The report index: one row per quarter, its delivered documents and the workbook's own printed
+    # grand total (the basis's total, which ties to neither adopted plan and is never reconciled).
+    reports = [{"quarter": r["quarter"], "on": (r["presented_on"] or "").strip() or None,
+                "deck": (r["deck_doc"] or "").strip() or None,
+                "workbook": (r["workbook_doc"] or "").strip() or None,
+                "printed_total": _q_number(r["printed_total"])} for r in rep_rows]
+    on_of = {r["quarter"]: r["on"] for r in reports}
+    status_latest = max(statuses.values(), key=lambda s: s["quarter"])["quarter"] if statuses else None
+    upcoming = next((r for r in reports if not r["workbook"]), None)
+
+    return {
+        "as_of": latest,
+        "as_of_on": on_of.get(latest),
+        "status_as_of": status_latest,
+        "status_as_of_on": on_of.get(status_latest),
+        "next": {"quarter": upcoming["quarter"]} if upcoming else None,
+        "reports": reports,
+        "basis": basis,
+        "dates": dates or None,
+        "date_unmatched": date_unmatched or None,
+        "statuses": list(statuses.values()) or None,
+        "unmatched_statuses": unmatched_status or None,
+    }
 
 
 def write(processed: Path, gov, out_dir: Path) -> dict | None:

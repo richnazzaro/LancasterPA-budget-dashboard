@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_quarterly_funding.schema.json",
+  "title": "capital_quarterly_funding.csv",
+  "description": "DPW's quarterly capital-workbook funding, one row per project per quarter, transcribed from the workbooks the City delivered under right-to-know request 26-722 (the committed originals in sources/ are the record; this CSV is the site's hand-kept copy). The Q1 sheet carries the baseline funding plus each project's start and completion dates; the Q2 and Q3 sheets carry the newer program's per-project funded and unfunded columns. This is a second basis beside the plan's own funding and is never computed across the two: the Q3 workbook is DPW's working tracking document, and its printed grand total ties to neither adopted plan, so its figures are labelled with the workbook and quarter and never differenced against the plan's. Department and fund section-header rows and the workbooks' printed 'Total ...' rows are excluded — they are the document's own subtotals, not projects.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quarter",
+    "presented_on",
+    "title",
+    "total",
+    "funded",
+    "unfunded",
+    "source_doc",
+    "source_ref"
+  ],
+  "properties": {
+    "quarter": {
+      "type": "string",
+      "x-type": "choice",
+      "enum": ["Q1", "Q2", "Q3", "Q4"],
+      "description": "The reporting quarter the row comes from. Q4 is reserved for the February 2027 report; no row carries it until that workbook is delivered.",
+      "examples": ["Q3"]
+    },
+    "presented_on": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The date the quarter's report was presented to Council, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2026-11-02"]
+    },
+    "title": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The project title exactly as the workbook sheet prints it (the Q2/Q3 sheets head the column 'Request Title'; the Q1 sheet 'Project Title'). Grant and project-number suffixes are kept, because the page matches titles to the plan's and a truncated or suffixed title is what the document prints.",
+      "examples": ["Buchanan Park Upper Restroom Restoration (22G28)"]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The fund section the sheet prints the row under (General Fund, Sewer, Stormwater Management, Water). Empty when the sheet prints the row before any fund header.",
+      "examples": ["Sewer"]
+    },
+    "department": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The General Fund department section the row falls under (Parks, Public Works Admin, Streets), as the sheet prints it. Empty for the utility funds and for rows the sheet prints under a fund with no department sub-section.",
+      "examples": ["Parks"]
+    },
+    "start_date": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The project's start date as the Q1 sheet prints it, YYYY-MM-DD (the sheet stores Excel serial dates; the vault conversion converts them). Empty on the Q2/Q3 sheets, which print no dates, and when the Q1 sheet leaves the cell blank.",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2026-10-01"]
+    },
+    "completion_date": {
+      "type": "string",
+      "x-type": "text",
+      "description": "The project's completion date as the Q1 sheet prints it, YYYY-MM-DD. Empty on the Q2/Q3 sheets and when the Q1 sheet leaves the cell blank.",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": ["2028-12-31"]
+    },
+    "schedule_note": {
+      "type": "string",
+      "x-type": "text",
+      "description": "DPW's own words where the Q1 sheet puts text instead of a date in the start or completion column — \"on hold\", \"completed\", \"TBD\", or a full sourced reason (\"This project is on hold.  Moved costs to 2030, not funded\"). Kept verbatim as the workbook prints it; the date columns hold only real dates. Empty when the sheet prints dates or nothing.",
+      "examples": ["This project is on hold.  Moved costs to 2030, not funded"]
+    },
+    "total": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The project's Total column as the sheet prints it, in dollars. The Q1 sheet's rows sum to that sheet's printed grand total; the Q2/Q3 sheets' rows sum to their own printed grand totals, which tie to neither adopted plan.",
+      "examples": [2381000]
+    },
+    "funded": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The project's Funded column as the sheet prints it, in dollars.",
+      "examples": [1201214]
+    },
+    "unfunded": {
+      "type": "string",
+      "x-type": "number",
+      "description": "The project's unfunded amount as the sheet prints it: the Q2/Q3 sheets' 'Unfunded' column, the Q1 sheet's 'Total Unfunded' column.",
+      "examples": [1179786]
+    },
+    "source_doc": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The committed workbook the row was transcribed from, by its delivered file name in sources/.",
+      "examples": ["2026 Capital Budget with Funding sources - Q3 Report.xlsx"]
+    },
+    "source_ref": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The sheet of that workbook the row comes from (the quarter's sheet, e.g. 'Q3').",
+      "examples": ["Q3"]
+    }
+  }
+}
