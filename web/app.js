@@ -4251,7 +4251,7 @@
     const btaYear = thin ? '' : btaYearSectionHTML(scope);
     const nav = thin
       ? [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], ['sec-compare', 'Over time']].filter(Boolean)
-      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], btaYear && ['sec-bta-year', SENT('bta_title')], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], staff && ['sec-staff', 'Staff'], ['sec-lines', 'Line items'], audit && ['sec-audited', 'Audit report']].filter(Boolean);
+      : [hasChanges && ['sec-changes', 'What changed'], hasFlow && ['sec-flow', 'Income and spending'], cats.length && ['sec-compare', 'Compare'], hasBureaus && ['sec-bureaus', V('unit_plural')], cats.length && ['sec-categories', both ? 'Spending breakdown' : 'Categories'], btaYear && ['sec-bta-year', SENT('bta_title')], staff && ['sec-staff', 'Staff'], ['sec-lines', 'Line items'], audit && ['sec-audited', 'Audit report']].filter(Boolean);
     html += jumpNav(nav);
     const flow = hasFlow ? `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, both.out, both.outCmp, both.inc, both.incCmp, both.items, both.inGroups, null, { hideGap: true, spendNoun: V('unit_plural', 'departments').toLowerCase(), inNoun: both.byUnit ? V('unit_plural', 'departments').toLowerCase() : undefined, note: 'Both bars are drawn on one scale, so their ends can be compared. A department’s income is what the books record under it, not money it keeps.' })}</section>` : '';
     // What changed before Income and spending, the order the Overview uses (verdict, then what moved, then the shape).
@@ -4266,8 +4266,9 @@
     const lines = thin
       ? notRevealed('sec-lines', 'Line Items')
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
-    // Page order: what changed, the flow, Compare, the bureaus, the breakdown, Staff, the line items, and the audit report last.
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${btaYear}${compare}${bureauList}${categories}${staff}${lines}${audit}`;
+    // Page order: what changed, the flow, Compare, the bureaus, the breakdown, the report's
+    // progress section under it (owner, 2026-12-20), Staff, the line items, and the audit report last.
+    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${categories}${btaYear}${staff}${lines}${audit}`;
     html += '</div>';
     return { html, cats };
   }
