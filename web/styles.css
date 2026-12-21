@@ -772,10 +772,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 #jump-list .jn { font-size: 14px; line-height: 18px; font-weight: 600; overflow-wrap: anywhere; }
 #jump-list .js { font-size: 13px; line-height: 16px; color: var(--muted); overflow-wrap: anywhere; }
 #jump-list .jump-none { display: block; color: var(--muted); cursor: default; }
-/* The browse list (an empty field's picker): a letter heading opens each group (the County's account-code prefixes)
-   and is not an option — no data-i, no 44px row. Bureau rows sit under their department, indented. */
-#jump-list li.jump-group { display: block; min-height: 0; padding: 10px 10px 2px; cursor: default; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--border); }
-#jump-list li.jump-group:first-child { border-top: 0; padding-top: 6px; }
+/* The browse list (an empty field's picker): bureau rows sit under their department, indented. */
 #jump-list li.jump-bureau .jn, #jump-list li.jump-bureau .js { margin-left: 14px; }
 /* The rail-width list: one column, the level word stacked over the name, so a long name keeps the full width
    instead of one word per line beside the chip. */

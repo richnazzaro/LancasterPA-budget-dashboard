@@ -6191,9 +6191,10 @@
     function browse() {
       if (!O || !(O.departments || []).length) { close(); status.textContent = ''; return; }
       const jt = JT();
-      const byLetter = O.departments.some((d) => d.letter);
+      // The roster reads as a directory: departments in alphabetical order. The County's account-code
+      // letters are an accounting artifact, not a heading a reader can use, so they group nothing here.
       const order = O.departments.map((d, i) => i)
-        .sort((a, b) => (byLetter ? String(O.departments[a].letter || '').localeCompare(String(O.departments[b].letter || '')) || a - b : a - b));
+        .sort((a, b) => String(O.departments[a].name).localeCompare(String(O.departments[b].name), undefined, { sensitivity: 'base' }) || a - b);
       items = [];
       const opt = (it, cls) => {
         const i = items.length;
@@ -6201,10 +6202,8 @@
         return `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"${cls ? ` class="${cls}"` : ''}><span class="jt">${esc(it.t)}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`;
       };
       const html = [];
-      let lastLetter = null;
       for (const di of order) {
         const d = O.departments[di];
-        if (byLetter && d.letter && d.letter !== lastLetter) { lastLetter = d.letter; html.push(`<li role="presentation" class="jump-group">${esc(d.letter)}</li>`); }
         html.push(opt({ t: jt[0], name: d.name, sub: '', href: deptHash(di, { f: DEFAULT_FUND, ...(d.income === true ? { k: 'revenue' } : d.income === false ? { k: 'expense' } : {}) }) }));
         if (d.bureaus) for (let ui = 0; ui < O.units.length; ui++) {
           const u = O.units[ui];
