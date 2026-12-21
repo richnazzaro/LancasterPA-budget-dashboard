@@ -4155,7 +4155,7 @@
   }
 
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
-  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null, audit = '' }) {
+  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', scope, about = '', both = null, audit = '' }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     bothPage = !!both;
     // An old link's ?k= chose the side; now it chooses the line table's chip, so the link lands on the same rows.
@@ -4177,7 +4177,6 @@
     const chg = (a, b) => { const d = a - b, p = pctOf(d, b); return `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${money(d)}${p == null ? '' : `<span class="pct"> (${fmtPct(p)})</span>`}</span>`; };
 
     let html = crumbsHTML(crumbs);
-    if (deptPicker) html += `<div class="field dept-picker"><label class="field-label" for="dept-pick">${esc(SENT('department_label', 'Department'))}</label>${deptPicker}</div>`;
     if (both) {
       // The merged home's header shape, at department scope: both sides, each with its change, and one sentence saying
       // what the year does. A department that collects as well as spends no longer hides half its story behind a switch.
@@ -4249,7 +4248,7 @@
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
     // Page order: what changed, the flow, Compare, the bureaus, the breakdown, the report's
     // progress section under it (owner, 2026-12-20), Staff, the line items, and the audit report last.
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${categories}${btaYear}${staff}${lines}${audit}`;
+    html += `<div class="entity-flow">${filtersHTML({ fund: scope != null && scope.dept != null, scope })}${changes}${flow}${compare}${bureauList}${categories}${btaYear}${staff}${lines}${audit}`;
     html += '</div>';
     return { html, cats };
   }
@@ -4678,7 +4677,6 @@
     const bd = S.k === 'revenue' ? null : btaDept(name);
     const burOf = (u) => (bd ? bd.bur.get(O.units[u].name) || null : null);
     const selRows = scoped(k, { dept: di }), cmpRows = S.c ? scoped(S.c, { dept: di }) : [];
-    const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => (i === di || kindDept(d) ? `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>` : '')).join('')}</select>`;
     const funds = new Set(selRows.map((r) => r.fund));
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
@@ -4731,7 +4729,7 @@
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ')
       : excludedIncomeText(di, k) || `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
-    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
+    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), scope: { dept: di }, about });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); loadBta(); } };
   }
 
@@ -6040,8 +6038,7 @@
     view.addEventListener('change', (e) => {
       const sel = e.target.closest('select');
       if (!sel) return;
-      if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
-      else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
+      if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -6182,12 +6179,47 @@
       setActive(items.length ? 0 : -1);
       status.textContent = items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
     }
-    input.addEventListener('input', render);
-    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+    /* The browse list: the whole roster rather than a search — every department of this government, grouped under
+       letter headings where the org data carries letters (the County's account-code prefixes), and the second level
+       (bureaus, functions) nested under its department with the kind's own level words as the row chips. Line items
+       are not browsed — they stay reachable by typing. Rows navigate exactly like the typed index's own department
+       and unit rows, so fund, year and comparison behave the same either way. */
+    function browse() {
+      if (!O || !(O.departments || []).length) { close(); status.textContent = ''; return; }
+      const jt = JT();
+      const byLetter = O.departments.some((d) => d.letter);
+      const order = O.departments.map((d, i) => i)
+        .sort((a, b) => (byLetter ? String(O.departments[a].letter || '').localeCompare(String(O.departments[b].letter || '')) || a - b : a - b));
+      items = [];
+      const opt = (it, cls) => {
+        const i = items.length;
+        items.push(it);
+        return `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"${cls ? ` class="${cls}"` : ''}><span class="jt">${esc(it.t)}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`;
+      };
+      const html = [];
+      let lastLetter = null;
+      for (const di of order) {
+        const d = O.departments[di];
+        if (byLetter && d.letter && d.letter !== lastLetter) { lastLetter = d.letter; html.push(`<li role="presentation" class="jump-group">${esc(d.letter)}</li>`); }
+        html.push(opt({ t: jt[0], name: d.name, sub: '', href: deptHash(di, { f: DEFAULT_FUND, ...(d.income === true ? { k: 'revenue' } : d.income === false ? { k: 'expense' } : {}) }) }));
+        if (d.bureaus) for (let ui = 0; ui < O.units.length; ui++) {
+          const u = O.units[ui];
+          if (u.dept === di && u.kind === 'bureau') html.push(opt({ t: jt[1], name: u.name, sub: '', href: unitHash(ui) }, 'jump-bureau'));
+        }
+      }
+      const nUnit = items.length - order.length;
+      list.innerHTML = html.join('');
+      list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      place();
+      setActive(items.length ? 0 : -1);
+      status.textContent = `Browse list: ${order.length} ${jt[0].toLowerCase()}${order.length === 1 ? '' : 's'}${nUnit ? ` and ${nUnit} ${jt[1].toLowerCase()}${nUnit === 1 ? '' : 's'}` : ''}. Use the up and down arrow keys, then Enter.`;
+    }
+    input.addEventListener('input', () => { if (input.value.trim()) render(); else browse(); });
+    input.addEventListener('focus', () => { if (input.value.trim()) render(); else browse(); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        if (list.hidden) { render(); return; }
+        if (list.hidden) { if (input.value.trim()) render(); else browse(); return; }
         if (items.length) setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
       } else if (e.key === 'Enter') { if (!list.hidden && items[active]) { e.preventDefault(); go(items[active]); } }
       else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else input.value = ''; }
