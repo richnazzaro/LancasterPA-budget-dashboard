@@ -4315,15 +4315,17 @@
     const q = T.q.trim().toLowerCase();
     if (q) list = list.filter((e) => `${e.code} ${e.name} ${bureauName(e.bureau)} ${fn(D.funds[e.fund])} ${D.categories[e.cat]}`.toLowerCase().includes(q));
     const val = (e, s) => (e[s] ? e[s].v : 0);
-    const sorters = { code: (e) => e.code, name: (e) => e.name.toLowerCase(), cat: (e) => D.categories[e.cat], sel: (e) => val(e, 'sel'), cmp: (e) => val(e, 'cmp'), chg: (e) => val(e, 'sel') - val(e, 'cmp') };
-    const f = sorters[T.sort] || sorters.sel;
-    list.sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * T.dir; });
     // The report's printed year-to-date figure joins the table whenever the government has the
     // report (owner spec, 2026-12-20): a "{year} so far" column, the head carrying the report's
     // own year through a kinds slot, with the house dash where the report has no line. Whatever
     // the selected budget year, the column shows the report's figure for the same account.
     const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.lines ? BTA : null;
-    const sofarCol = !!bt;
+    // The report is expense-only (owner, 2026-12-21): on a view whose lines are all income the
+    // column would be a column of dashes, so it is omitted there; the dash note covers mixed pages.
+    const sofarCol = !!bt && all.some((e) => kindOf(e) === 'expense');
+    const sorters = { code: (e) => e.code, name: (e) => e.name.toLowerCase(), cat: (e) => D.categories[e.cat], sel: (e) => val(e, 'sel'), cmp: (e) => val(e, 'cmp'), chg: (e) => val(e, 'sel') - val(e, 'cmp'), sofar: (e) => (bt && bt.lines[e.code] && bt.lines[e.code].ytd != null ? bt.lines[e.code].ytd : -1) };
+    const f = sorters[T.sort] || sorters.sel;
+    list.sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * T.dir; });
     const th = (id, label, cls = '') => `<th scope="col" class="${cls}" aria-sort="${T.sort === id ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}">${label}</button></th>`;
     const body = list.slice(0, T.shown).map((e, i) => {
       const d = val(e, 'sel') - val(e, 'cmp');
@@ -4363,7 +4365,7 @@
         <span class="count" aria-live="polite">${q ? `${list.length.toLocaleString()} matching of ${all.length.toLocaleString()} line items` : lineCountText(selRows, cmpRows, mixed && T.kind !== 'all' ? list : all)}</span></div>
       <p class="hint li-hint">Select a line's name to see it year by year.</p>
       ${sofarCol ? `<p class="hint li-hint">${esc(SENT('bta_dash_note'))}</p>` : ''}
-      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${th('cat', 'Category', 'hide-sm')}${sofarCol ? `<th scope="col" class="num">${esc(btaSay(SENT('bta_sofar_head'), { year: bt.year }))}</th>` : ''}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
+      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${th('cat', 'Category', 'hide-sm')}${sofarCol ? th('sofar', esc(btaSay(SENT('bta_sofar_head'), { year: bt.year })), 'num') : ''}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
         <tbody>${body || `<tr><td colspan="${3 + (sofarCol ? 1 : 0) + (S.c ? 2 : 0)}" class="empty">No matching line items.</td></tr>`}</tbody>
         <tfoot>${footRows}</tfoot></table></div>
       ${left > 0 ? `<button type="button" class="btn btn-outline more" data-more>Show ${Math.min(PAGE_SIZE, left)} more</button>` : ''}`;
@@ -4535,11 +4537,12 @@
   function exportCSV() {
     const k = key(S.y, S.m), v = (e, sl) => (e[sl] ? e[sl].v : '');
     const cell = (x) => { let t = x == null ? '' : String(x); if (/^[=+\-@]/.test(t) && Number.isNaN(Number(t))) t = `'${t}`; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', 'Kind', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
+    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.lines && lastList.some((e) => !isRevenue(e.sel || e.cmp)) ? BTA : null;
+    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', bt ? `So far (${bt.year})` : '', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', bt ? `Source page (BTA ${bt.year})` : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
     const lines = lastList.map((e) => {
       const u = O.codes[e.code.split('-')[0]];
-      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], isRevenue(e.sel || e.cmp) ? 'Income' : 'Spending', S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
-        e.sel ? D.docs[e.sel.d] : '', e.sel ? e.sel.p : '', S.c && e.cmp ? D.docs[e.cmp.d] : '', S.c && e.cmp ? e.cmp.p : ''];
+      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], bt ? (bt.lines[e.code] && bt.lines[e.code].ytd != null ? bt.lines[e.code].ytd : '') : '', S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
+        bt ? (bt.lines[e.code] ? bt.lines[e.code].page : '') : '', e.sel ? D.docs[e.sel.d] : '', e.sel ? e.sel.p : '', S.c && e.cmp ? D.docs[e.cmp.d] : '', S.c && e.cmp ? e.cmp.p : ''];
     });
     const csv = [head, ...lines].map((r) => r.map(cell).join(',')).join('\r\n');
     const a = document.createElement('a');
@@ -5793,7 +5796,9 @@
     const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
-      const t = h?.textContent.trim().replace(/:.*$/, '').replace(/^.* (Budget|Spending|Revenue|Income) Breakdown$/i, '$1 breakdown');
+      // The BTA section's rail entry carries the yearless label (owner, 2026-12-21); the
+      // section's own title keeps the year.
+      const t = sec.id === 'sec-bta-year' ? SENT('bta_title') : (h?.textContent.trim().replace(/:.*$/, '').replace(/^.* (Budget|Spending|Revenue|Income) Breakdown$/i, '$1 breakdown'));
       if (!t) return null;
       if (!sec.id) { sec.id = `sec-r${Math.random().toString(36).slice(2, 7)}`; sec.tabIndex = -1; }
       return { id: sec.id, label: t.length > 34 ? `${t.slice(0, 32)}…` : t, el: sec };
