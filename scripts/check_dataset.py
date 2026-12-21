@@ -1710,8 +1710,97 @@ def check_capital(gov) -> int:
         for p in outside[:5]:
             print(f"FAIL capital project {p['title'][:50]}: page {p['print']['p']} outside {doc} ({pages} pages)")
         failures += len(outside)
+    failures += check_capital_quarterly(gov, plan)
     print(f"ok   capital: {len(proj)} projects, {len(plan['funds'])} funds, "
           f"{sum(1 for p in proj if not any(a['v'] for a in p['amounts']))} with no amount")
+    return failures
+
+
+def check_capital_quarterly(gov, plan) -> int:
+    """The DPW quarterly reports (right-to-know 26-722): every row traces to a committed document,
+    the workbooks' project rows tie to each sheet's own printed grand total, and the JSON's funding
+    basis is the latest quarter with its counts tying to the CSV. A government with no quarterly CSVs
+    has no section and passes: the module is optional."""
+    q = plan.get("quarterly")
+    fund_csv = gov.mapping / "capital_quarterly_funding.csv"
+    stat_csv = gov.mapping / "capital_quarterly_status.csv"
+    rep_csv = gov.mapping / "capital_quarterly_reports.csv"
+    if not q and not (fund_csv.exists() or stat_csv.exists() or rep_csv.exists()):
+        return 0
+    if not q:
+        print("FAIL capital quarterly: the hand-kept CSVs exist but capital.json has no quarterly section")
+        return 1
+    failures = 0
+
+    def doc_ok(name):
+        return bool(name) and gov.source_path(name).exists()
+
+    fund_rows = list(csv.DictReader(fund_csv.open(newline="", encoding="utf-8"))) if fund_csv.exists() else []
+    stat_rows = list(csv.DictReader(stat_csv.open(newline="", encoding="utf-8"))) if stat_csv.exists() else []
+    rep_rows = list(csv.DictReader(rep_csv.open(newline="", encoding="utf-8"))) if rep_csv.exists() else []
+
+    # Every row's source address is a committed document (the plan's row check: a source-less row fails).
+    for r in fund_rows:
+        if not doc_ok(r["source_doc"]) or not r["source_ref"].strip():
+            print(f"FAIL capital quarterly funding {r['quarter']} {r['title'][:40]}: no committed source "
+                  f"({r['source_doc']!r} {r['source_ref']!r})")
+            failures += 1
+    for r in stat_rows:
+        if not doc_ok(r["source_doc"]) or not r["source_ref"].strip():
+            print(f"FAIL capital quarterly status {r['quarter']} {r['title'][:40]}: no committed source "
+                  f"({r['source_doc']!r} {r['source_ref']!r})")
+            failures += 1
+    for r in rep_rows:
+        for col in ("deck_doc", "workbook_doc"):
+            if r[col].strip() and not doc_ok(r[col].strip()):
+                print(f"FAIL capital quarterly reports {r['quarter']}: {col} {r[col]!r} not in sources/")
+                failures += 1
+
+    # The workbooks' project rows tie to each sheet's own printed grand total: the transcription is
+    # faithful to the document. (The printed total ties to neither adopted plan; it is the basis's own.)
+    sum_by_q = {}
+    for r in fund_rows:
+        sum_by_q[r["quarter"]] = sum_by_q.get(r["quarter"], 0.0) + float(r["total"] or 0)
+    for r in rep_rows:
+        printed = (r["printed_total"] or "").strip()
+        if printed and r["quarter"] in sum_by_q:
+            gap = sum_by_q[r["quarter"]] - float(printed)
+            if abs(gap) > 0.5:
+                print(f"FAIL capital quarterly {r['quarter']}: project rows {sum_by_q[r['quarter']]:,.0f} "
+                      f"vs the workbook's printed total {float(printed):,.0f} (gap {gap:,.0f})")
+                failures += 1
+
+    # The JSON's funding basis is the latest quarter, its counts tie to the CSV, and its documents exist.
+    basis = q.get("basis")
+    latest = max(sum_by_q) if sum_by_q else None
+    if basis:
+        if latest and basis["quarter"] != latest:
+            print(f"FAIL capital quarterly basis: {basis['quarter']} is not the latest quarter ({latest})")
+            failures += 1
+        n_latest = sum(1 for r in fund_rows if r["quarter"] == basis["quarter"])
+        if len(basis["projects"]) + basis["unmatched"] != n_latest:
+            print(f"FAIL capital quarterly basis: {len(basis['projects'])} matched + {basis['unmatched']} unmatched "
+                  f"!= {n_latest} rows in the {basis['quarter']} sheet")
+            failures += 1
+        if not doc_ok(basis["workbook"]):
+            print(f"FAIL capital quarterly basis: workbook {basis['workbook']!r} not in sources/")
+            failures += 1
+    for s in (q.get("statuses") or []):
+        if not doc_ok(s["deck"]):
+            print(f"FAIL capital quarterly status {s['quarter']} {s['id'][:40]}: deck {s['deck']!r} not in sources/")
+            failures += 1
+    for rep in q.get("reports", []):
+        if rep["deck"] and not doc_ok(rep["deck"]):
+            print(f"FAIL capital quarterly reports {rep['quarter']}: deck {rep['deck']!r} not in sources/")
+            failures += 1
+        if rep["workbook"] and not doc_ok(rep["workbook"]):
+            print(f"FAIL capital quarterly reports {rep['quarter']}: workbook {rep['workbook']!r} not in sources/")
+            failures += 1
+    if not failures:
+        n_status = len(q.get("statuses") or [])
+        print(f"ok   capital quarterly: basis {basis['quarter'] if basis else '-'} "
+              f"({len(basis['projects']) if basis else 0} projects), {len(q.get('dates') or [])} dates, "
+              f"{n_status} statuses")
     return failures
 
 
