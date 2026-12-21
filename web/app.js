@@ -3291,14 +3291,13 @@
   function btaSrc(text, doc, p) {
     return `<a class="src" href="${CFG.pdf_path}${doc.path.split('/').map(encodeURIComponent).join('/')}#page=${p}" target="_blank" rel="noopener" title="View in the ${esc(doc.title)}" aria-label="${esc(text)}: open the ${esc(doc.title)}, page ${p}">${text}</a>`;
   }
-  /* One Line-items cell for the report's year: the shared meter with the report's printed percent
-     linked to its page, and a muted sub-line of the printed spent, budget and available, each
-     linked too. A code the report does not print gets the house dash. */
-  function btaLineCell(B, code) {
+  /* One Line-items cell for the "{year} so far" column (owner spec, 2026-12-20): the report's
+     printed year-to-date figure for the line, linked to the page that prints it. A code the
+     report has no line for gets the house dash. */
+  function btaSofarCell(B, code) {
     const L = B.lines[code];
-    if (!L) return '<span class="missing">—</span>';
-    const pct = L.pct == null ? '<span class="missing">—</span>' : btaSrc(`${L.pct.toFixed(2)}%`, B.doc, L.page);
-    return `${btaMeter(L, pct)}<span class="sub li-sub">Spent ${btaSrc(money(L.ytd), B.doc, L.page)} &middot; Budget ${btaSrc(money(L.budget), B.doc, L.page)} &middot; Available ${btaSrc(money(L.avail), B.doc, L.page)}</span>`;
+    if (!L || L.ytd == null) return '<span class="missing">—</span>';
+    return btaSrc(money(L.ytd), B.doc, L.page);
   }
   /* The standalone "Spending through the year ({year})" section (owner ruling, 2026-12-18): the
      Overview panel's design, scoped to one page. Department page: the department's calculated
@@ -4336,20 +4335,21 @@
     const sorters = { code: (e) => e.code, name: (e) => e.name.toLowerCase(), cat: (e) => D.categories[e.cat], sel: (e) => val(e, 'sel'), cmp: (e) => val(e, 'cmp'), chg: (e) => val(e, 'sel') - val(e, 'cmp') };
     const f = sorters[T.sort] || sorters.sel;
     list.sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * T.dir; });
-    // The report's own figures join the table on the report's year (owner ruling, 2026-12-18): a
-    // "Through {year}" column of printed figures, page-linked, with the house dash where the
-    // report has no line. Any other view year renders the table exactly as before.
-    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.year === S.y && BTA.lines ? BTA : null;
-    const btCol = !!bt;
+    // The report's printed year-to-date figure joins the table whenever the government has the
+    // report (owner spec, 2026-12-20): a "{year} so far" column, the head carrying the report's
+    // own year through a kinds slot, with the house dash where the report has no line. Whatever
+    // the selected budget year, the column shows the report's figure for the same account.
+    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.lines ? BTA : null;
+    const sofarCol = !!bt;
     const th = (id, label, cls = '') => `<th scope="col" class="${cls}" aria-sort="${T.sort === id ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}">${label}</button></th>`;
     const body = list.slice(0, T.shown).map((e, i) => {
       const d = val(e, 'sel') - val(e, 'cmp');
       const sub = [e.code, showBureau ? bureauName(e.bureau) : ''].filter(Boolean).map(esc).join(' · ');
       const draw = drawCodes().has(e.code) ? `<span class="sub">${esc(drawLineLabel(e.sel ? k : S.c, (e.sel || e.cmp).v))}</span>` : lineTag(e.ai) ? `<span class="sub line-tag">${esc(lineTag(e.ai))}</span>` : '';
       const kindCell = mixed ? `<td class="hide-sm">${kindOf(e) === 'revenue' ? 'Income' : 'Spending'}</td>` : '';
-      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td>${kindCell}<td class="hide-sm">${esc(D.categories[e.cat])}</td>
+      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td>${kindCell}<td class="hide-sm">${esc(D.categories[e.cat])}</td>${sofarCol ? `<td class="num">${btaSofarCell(bt, e.code)}</td>` : ''}
         ${S.c ? `<td class="num">${e.cmp ? src(money(e.cmp.v), S.c, e.cmp.d, e.cmp.p) : '—'}</td>` : ''}<td class="num">${e.sel ? src(money(e.sel.v), k, e.sel.d, e.sel.p) : '—'}${S.c && d !== 0 ? `<span class="chg-sm ${d > 0 ? 'up' : 'down'}" aria-label="Change from ${esc(seriesLabel(S.c))}: ${money(d)}">${money(d)}</span>` : ''}</td>
-        ${btCol ? `<td class="bta-cell li-bta">${btaLineCell(bt, e.code)}</td>` : ''}${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
+        ${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
     }).join('');
     // Footer: the page's total (printed where the book prints one) unless a search narrows the lines. A table that
     // holds both kinds gives each side its own row: income and spending do not add up to anything.
@@ -4358,7 +4358,7 @@
     const rowOf = (label, rows, force) => {
       const s = (force ? sumOf : ft)(rows.filter((e) => e.sel).map((e) => e.sel), k);
       const c = S.c ? (force ? sumOf : ft)(rows.filter((e) => e.cmp).map((e) => e.cmp), S.c) : null;
-      return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td>${mixed ? '<td class="hide-sm"></td>' : ''}<td class="hide-sm"></td>${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${btCol ? '<td></td>' : ''}${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
+      return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td>${mixed ? '<td class="hide-sm"></td>' : ''}<td class="hide-sm"></td>${sofarCol ? '<td></td>' : ''}${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
     };
     // "All income" is income by the page's own rule (isIncome): transfers in and the other revenue-book lines that are not
     // income get their own rows, so the footer agrees with the income figure in the page header.
@@ -4380,9 +4380,9 @@
         <button type="button" class="btn btn-outline export-btn" data-export>Export this view (CSV)</button>
         <span class="count" aria-live="polite">${q ? `${list.length.toLocaleString()} matching of ${all.length.toLocaleString()} line items` : lineCountText(selRows, cmpRows, mixed && T.kind !== 'all' ? list : all)}</span></div>
       <p class="hint li-hint">Select a line's name to see it year by year.</p>
-      ${btCol ? `<p class="hint li-hint">${esc(SENT('bta_dash_note'))}</p>` : ''}
-      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${mixed ? '<th scope="col" class="hide-sm">Kind</th>' : ''}${th('cat', 'Category', 'hide-sm')}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${btCol ? `<th scope="col" class="bta-cell-h">${esc(btaSay(SENT('bta_line_head'), { year: bt.year }))}</th>` : ''}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
-        <tbody>${body || `<tr><td colspan="${(mixed ? 6 : 5) + (btCol ? 1 : 0)}" class="empty">No matching line items.</td></tr>`}</tbody>
+      ${sofarCol ? `<p class="hint li-hint">${esc(SENT('bta_dash_note'))}</p>` : ''}
+      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${mixed ? '<th scope="col" class="hide-sm">Kind</th>' : ''}${th('cat', 'Category', 'hide-sm')}${sofarCol ? `<th scope="col" class="num">${esc(btaSay(SENT('bta_sofar_head'), { year: bt.year }))}</th>` : ''}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
+        <tbody>${body || `<tr><td colspan="${(mixed ? 6 : 5) + (sofarCol ? 1 : 0)}" class="empty">No matching line items.</td></tr>`}</tbody>
         <tfoot>${footRows}</tfoot></table></div>
       ${left > 0 ? `<button type="button" class="btn btn-outline more" data-more>Show ${Math.min(PAGE_SIZE, left)} more</button>` : ''}`;
   }
