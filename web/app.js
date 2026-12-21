@@ -3291,20 +3291,20 @@
   function btaSrc(text, doc, p) {
     return `<a class="src" href="${CFG.pdf_path}${doc.path.split('/').map(encodeURIComponent).join('/')}#page=${p}" target="_blank" rel="noopener" title="View in the ${esc(doc.title)}" aria-label="${esc(text)}: open the ${esc(doc.title)}, page ${p}">${text}</a>`;
   }
-  /* One Line-items cell for the report's year: the shared meter with the report's printed percent
-     linked to its page, and a muted sub-line of the printed spent, budget and available, each
-     linked too. A code the report does not print gets the house dash. */
-  function btaLineCell(B, code) {
+  /* One Line-items cell for the "{year} so far" column (owner spec, 2026-12-20): the report's
+     printed year-to-date figure for the line, linked to the page that prints it. A code the
+     report has no line for gets the house dash. */
+  function btaSofarCell(B, code) {
     const L = B.lines[code];
-    if (!L) return '<span class="missing">—</span>';
-    const pct = L.pct == null ? '<span class="missing">—</span>' : btaSrc(`${L.pct.toFixed(2)}%`, B.doc, L.page);
-    return `${btaMeter(L, pct)}<span class="sub li-sub">Spent ${btaSrc(money(L.ytd), B.doc, L.page)} &middot; Budget ${btaSrc(money(L.budget), B.doc, L.page)} &middot; Available ${btaSrc(money(L.avail), B.doc, L.page)}</span>`;
+    if (!L || L.ytd == null) return '<span class="missing">—</span>';
+    return btaSrc(money(L.ytd), B.doc, L.page);
   }
   /* The standalone "Spending through the year ({year})" section (owner ruling, 2026-12-18): the
      Overview panel's design, scoped to one page. Department page: the department's calculated
-     total and its bureaus. Bureau page: the bureau's calculated total and the report's own
-     printed line figures, joined by account code. Renders '' whenever the year rules say no or
-     nothing matches, so the page renders exactly as before. */
+     total and its bureaus. Bureau pages do not carry the section (owner, 2026-12-21: the
+     report's figures fold into the bureau's Line items table, which carries the report's
+     year-to-date column). Renders '' whenever the year rules say no or nothing matches, so
+     the page renders exactly as before. */
   function btaYearSectionHTML(scope) {
     if (!btaStandalone()) return '';
     const B = BTA;
@@ -3327,25 +3327,6 @@
         return calcRow(b, nm, '');
       }).join('');
       caption = `${esc(B.month_label)}: the ${esc(deptName)} total and its bureaus, of the ${esc(primFund())}`;
-    } else if (scope.unit != null) {
-      const ui = scope.unit, unit = O.units[ui];
-      const deptName = O.departments[unit.dept].name;
-      const rec = (B.groups.bureaus || []).find((x) => x.dept === deptName && x.name === unit.name) || null;
-      // Rows come from the report, not the book (owner defect report, 2026-12-18, fifth round):
-      // every line the report prints for this unit, so the rows sum to the total row exactly. A
-      // line the newer book carries no figure for stays listed instead of dropping out silently.
-      // The org chart maps the seven-digit org codes; a six-digit print pads before the lookup.
-      const unitOf = (code) => { const o = code.split('-')[0]; return O.codes[o] != null ? O.codes[o] : O.codes[o + '0']; };
-      const lineRows = [];
-      for (const [code, L] of Object.entries(B.lines || {})) if (unitOf(code) === ui) lineRows.push([code, L]);
-      if (!rec && !lineRows.length) return '';
-      headHtml = `<th>${esc(V('line_item'))}</th><th class="bta-cell-h">${esc(btaSay(SENT('bta_bar_head'), { year: B.year }))}</th><th class="num">${esc(SENT('bta_avail_head'))}</th>`;
-      bodyHtml = rec ? calcRow(rec, esc(unitLabel(ui)), ' class="bta-total"') : '';
-      bodyHtml += lineRows.map(([code, L]) => {
-        const pct = L.pct == null ? '<span class="missing">—</span>' : btaSrc(`${L.pct.toFixed(2)}%`, B.doc, L.page);
-        return `<tr><th scope="row">${esc(L.name != null ? L.name : code)}<span class="sub">${esc(code)} &middot; Spent ${btaSrc(money(L.ytd), B.doc, L.page)} &middot; Budget ${btaSrc(money(L.budget), B.doc, L.page)}</span></th><td class="bta-cell">${btaMeter(L, pct)}</td><td class="num">${btaSrc(money(L.avail), B.doc, L.page)}</td></tr>`;
-      }).join('');
-      caption = `${esc(B.month_label)}: ${esc(unitLabel(ui))} and the report's lines it prints, of the ${esc(primFund())}`;
     } else return '';
     return `<section class="panel mv-panel" id="sec-bta-year" tabindex="-1" aria-labelledby="bta-year-t"><h2 class="panel-title" id="bta-year-t">${title}</h2>
       ${legend}
@@ -4174,7 +4155,7 @@
   }
 
   const bdWord = () => (S.k === 'revenue' ? 'Revenue' : SENT('department_figure_word', 'Budget')); // "Total Budget" on a City department page; the County's figure is already called Budget
-  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', deptPicker, scope, about = '', both = null, audit = '' }) {
+  function entityView({ title, subtitle, selRows, cmpRows, crumbs, bureauList = '', changes = '', scope, about = '', both = null, audit = '' }) {
     const k = key(S.y, S.m), kindWord = bdWord();
     bothPage = !!both;
     // An old link's ?k= chose the side; now it chooses the line table's chip, so the link lands on the same rows.
@@ -4196,7 +4177,6 @@
     const chg = (a, b) => { const d = a - b, p = pctOf(d, b); return `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${money(d)}${p == null ? '' : `<span class="pct"> (${fmtPct(p)})</span>`}</span>`; };
 
     let html = crumbsHTML(crumbs);
-    if (deptPicker) html += `<div class="field dept-picker"><label class="field-label" for="dept-pick">${esc(SENT('department_label', 'Department'))}</label>${deptPicker}</div>`;
     if (both) {
       // The merged home's header shape, at department scope: both sides, each with its change, and one sentence saying
       // what the year does. A department that collects as well as spends no longer hides half its story behind a switch.
@@ -4268,7 +4248,7 @@
       : `<section class="panel" id="sec-lines" tabindex="-1" aria-labelledby="li-t"><h2 class="total-label" id="li-t">Line Items</h2><div id="li-holder"></div></section>`;
     // Page order: what changed, the flow, Compare, the bureaus, the breakdown, the report's
     // progress section under it (owner, 2026-12-20), Staff, the line items, and the audit report last.
-    html += `<div class="entity-flow">${filtersHTML({ fund: !!deptPicker, scope })}${changes}${flow}${compare}${bureauList}${categories}${btaYear}${staff}${lines}${audit}`;
+    html += `<div class="entity-flow">${filtersHTML({ fund: scope != null && scope.dept != null, scope })}${changes}${flow}${compare}${bureauList}${categories}${btaYear}${staff}${lines}${audit}`;
     html += '</div>';
     return { html, cats };
   }
@@ -4324,8 +4304,9 @@
   function lineTable(selRows, cmpRows, showBureau) {
     const k = key(S.y, S.m);
     const all = mergeLines(selRows, cmpRows);
-    // A department page that shows both sides lists both kinds of line in one table, split by chips (default All) and
-    // named in a Kind column; the two sides no longer need separate tables, searches or exports.
+    // A department page that shows both sides lists both kinds of line in one table, split by chips (default All);
+    // the two sides no longer need separate tables, searches or exports. The Kind column itself is gone
+    // (owner, 2026-12-21): the kinds are not exposed to the viewer as a column; the chips remain the control.
     const kindOf = (e) => (isRevenue(e.sel || e.cmp) ? 'revenue' : 'expense');
     const mixed = all.some((e) => kindOf(e) === 'revenue') && all.some((e) => kindOf(e) === 'expense');
     if (!mixed) T.kind = 'all';
@@ -4333,23 +4314,25 @@
     const q = T.q.trim().toLowerCase();
     if (q) list = list.filter((e) => `${e.code} ${e.name} ${bureauName(e.bureau)} ${fn(D.funds[e.fund])} ${D.categories[e.cat]}`.toLowerCase().includes(q));
     const val = (e, s) => (e[s] ? e[s].v : 0);
-    const sorters = { code: (e) => e.code, name: (e) => e.name.toLowerCase(), cat: (e) => D.categories[e.cat], sel: (e) => val(e, 'sel'), cmp: (e) => val(e, 'cmp'), chg: (e) => val(e, 'sel') - val(e, 'cmp') };
+    // The report's printed year-to-date figure joins the table whenever the government has the
+    // report (owner spec, 2026-12-20): a "{year} so far" column, the head carrying the report's
+    // own year through a kinds slot, with the house dash where the report has no line. Whatever
+    // the selected budget year, the column shows the report's figure for the same account.
+    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.lines ? BTA : null;
+    // The report is expense-only (owner, 2026-12-21): on a view whose lines are all income the
+    // column would be a column of dashes, so it is omitted there; the dash note covers mixed pages.
+    const sofarCol = !!bt && all.some((e) => kindOf(e) === 'expense');
+    const sorters = { code: (e) => e.code, name: (e) => e.name.toLowerCase(), cat: (e) => D.categories[e.cat], sel: (e) => val(e, 'sel'), cmp: (e) => val(e, 'cmp'), chg: (e) => val(e, 'sel') - val(e, 'cmp'), sofar: (e) => (bt && bt.lines[e.code] && bt.lines[e.code].ytd != null ? bt.lines[e.code].ytd : -1) };
     const f = sorters[T.sort] || sorters.sel;
     list.sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * T.dir; });
-    // The report's own figures join the table on the report's year (owner ruling, 2026-12-18): a
-    // "Through {year}" column of printed figures, page-linked, with the house dash where the
-    // report has no line. Any other view year renders the table exactly as before.
-    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.year === S.y && BTA.lines ? BTA : null;
-    const btCol = !!bt;
     const th = (id, label, cls = '') => `<th scope="col" class="${cls}" aria-sort="${T.sort === id ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}">${label}</button></th>`;
     const body = list.slice(0, T.shown).map((e, i) => {
       const d = val(e, 'sel') - val(e, 'cmp');
       const sub = [e.code, showBureau ? bureauName(e.bureau) : ''].filter(Boolean).map(esc).join(' · ');
       const draw = drawCodes().has(e.code) ? `<span class="sub">${esc(drawLineLabel(e.sel ? k : S.c, (e.sel || e.cmp).v))}</span>` : lineTag(e.ai) ? `<span class="sub line-tag">${esc(lineTag(e.ai))}</span>` : '';
-      const kindCell = mixed ? `<td class="hide-sm">${kindOf(e) === 'revenue' ? 'Income' : 'Spending'}</td>` : '';
-      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td>${kindCell}<td class="hide-sm">${esc(D.categories[e.cat])}</td>
+      return `<tr><td><button type="button" class="li-toggle" data-li="${i}" aria-expanded="false" aria-controls="li-hist-${i}">${esc(e.name)}</button><span class="sub">${sub}</span>${draw}</td><td class="hide-sm">${esc(D.categories[e.cat])}</td>${sofarCol ? `<td class="num">${btaSofarCell(bt, e.code)}</td>` : ''}
         ${S.c ? `<td class="num">${e.cmp ? src(money(e.cmp.v), S.c, e.cmp.d, e.cmp.p) : '—'}</td>` : ''}<td class="num">${e.sel ? src(money(e.sel.v), k, e.sel.d, e.sel.p) : '—'}${S.c && d !== 0 ? `<span class="chg-sm ${d > 0 ? 'up' : 'down'}" aria-label="Change from ${esc(seriesLabel(S.c))}: ${money(d)}">${money(d)}</span>` : ''}</td>
-        ${btCol ? `<td class="bta-cell li-bta">${btaLineCell(bt, e.code)}</td>` : ''}${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
+        ${S.c ? `<td class="num hide-sm"><span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d === 0 ? '—' : money(d)}</span></td>` : ''}</tr>`;
     }).join('');
     // Footer: the page's total (printed where the book prints one) unless a search narrows the lines. A table that
     // holds both kinds gives each side its own row: income and spending do not add up to anything.
@@ -4358,7 +4341,7 @@
     const rowOf = (label, rows, force) => {
       const s = (force ? sumOf : ft)(rows.filter((e) => e.sel).map((e) => e.sel), k);
       const c = S.c ? (force ? sumOf : ft)(rows.filter((e) => e.cmp).map((e) => e.cmp), S.c) : null;
-      return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td>${mixed ? '<td class="hide-sm"></td>' : ''}<td class="hide-sm"></td>${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${btCol ? '<td></td>' : ''}${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
+      return `<tr><td>${esc(label)}${q ? ' (matching)' : ''}</td><td class="hide-sm"></td>${sofarCol ? '<td></td>' : ''}${S.c ? `<td class="num">${fig(c)}</td>` : ''}<td class="num">${fig(s)}</td>${S.c ? `<td class="num hide-sm">${money(s.v - (c ? c.v : 0))}</td>` : ''}</tr>`;
     };
     // "All income" is income by the page's own rule (isIncome): transfers in and the other revenue-book lines that are not
     // income get their own rows, so the footer agrees with the income figure in the page header.
@@ -4380,9 +4363,9 @@
         <button type="button" class="btn btn-outline export-btn" data-export>Export this view (CSV)</button>
         <span class="count" aria-live="polite">${q ? `${list.length.toLocaleString()} matching of ${all.length.toLocaleString()} line items` : lineCountText(selRows, cmpRows, mixed && T.kind !== 'all' ? list : all)}</span></div>
       <p class="hint li-hint">Select a line's name to see it year by year.</p>
-      ${btCol ? `<p class="hint li-hint">${esc(SENT('bta_dash_note'))}</p>` : ''}
-      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${mixed ? '<th scope="col" class="hide-sm">Kind</th>' : ''}${th('cat', 'Category', 'hide-sm')}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${btCol ? `<th scope="col" class="bta-cell-h">${esc(btaSay(SENT('bta_line_head'), { year: bt.year }))}</th>` : ''}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
-        <tbody>${body || `<tr><td colspan="${(mixed ? 6 : 5) + (btCol ? 1 : 0)}" class="empty">No matching line items.</td></tr>`}</tbody>
+      ${sofarCol ? `<p class="hint li-hint">${esc(SENT('bta_dash_note'))}</p>` : ''}
+      <div class="table-scroll"><table class="table"><thead><tr>${th('name', 'Line item and account')}${th('cat', 'Category', 'hide-sm')}${sofarCol ? th('sofar', esc(btaSay(SENT('bta_sofar_head'), { year: bt.year })), 'num') : ''}${S.c ? th('cmp', esc(seriesLabel(S.c)), 'num') : ''}${th('sel', esc(seriesLabel(k)), 'num')}${S.c ? th('chg', 'Change', 'num hide-sm') : ''}</tr></thead>
+        <tbody>${body || `<tr><td colspan="${3 + (sofarCol ? 1 : 0) + (S.c ? 2 : 0)}" class="empty">No matching line items.</td></tr>`}</tbody>
         <tfoot>${footRows}</tfoot></table></div>
       ${left > 0 ? `<button type="button" class="btn btn-outline more" data-more>Show ${Math.min(PAGE_SIZE, left)} more</button>` : ''}`;
   }
@@ -4553,11 +4536,12 @@
   function exportCSV() {
     const k = key(S.y, S.m), v = (e, sl) => (e[sl] ? e[sl].v : '');
     const cell = (x) => { let t = x == null ? '' : String(x); if (/^[=+\-@]/.test(t) && Number.isNaN(Number(t))) t = `'${t}`; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', 'Kind', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
+    const bt = has('bta_progress') && BTA && typeof BTA === 'object' && BTA.lines && lastList.some((e) => !isRevenue(e.sel || e.cmp)) ? BTA : null;
+    const head = ['Account', 'Line item', 'Department', 'Budget group', 'Fund', 'Category', bt ? `So far (${bt.year})` : '', S.c ? seriesLabel(S.c) : '', seriesLabel(k), S.c ? 'Change' : '', bt ? `Source page (BTA ${bt.year})` : '', `Source book (${seriesLabel(k)})`, `Source page (${seriesLabel(k)})`, S.c ? `Source book (${seriesLabel(S.c)})` : '', S.c ? `Source page (${seriesLabel(S.c)})` : ''];
     const lines = lastList.map((e) => {
       const u = O.codes[e.code.split('-')[0]];
-      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], isRevenue(e.sel || e.cmp) ? 'Income' : 'Spending', S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
-        e.sel ? D.docs[e.sel.d] : '', e.sel ? e.sel.p : '', S.c && e.cmp ? D.docs[e.cmp.d] : '', S.c && e.cmp ? e.cmp.p : ''];
+      return [e.code, e.name, O.departments[O.units[u].dept].name, bureauName(e.bureau), fn(D.funds[e.fund]), D.categories[e.cat], bt ? (bt.lines[e.code] && bt.lines[e.code].ytd != null ? bt.lines[e.code].ytd : '') : '', S.c ? v(e, 'cmp') : '', v(e, 'sel'), S.c ? (e.sel ? e.sel.v : 0) - (e.cmp ? e.cmp.v : 0) : '',
+        bt ? (bt.lines[e.code] ? bt.lines[e.code].page : '') : '', e.sel ? D.docs[e.sel.d] : '', e.sel ? e.sel.p : '', S.c && e.cmp ? D.docs[e.cmp.d] : '', S.c && e.cmp ? e.cmp.p : ''];
     });
     const csv = [head, ...lines].map((r) => r.map(cell).join(',')).join('\r\n');
     const a = document.createElement('a');
@@ -4693,7 +4677,6 @@
     const bd = S.k === 'revenue' ? null : btaDept(name);
     const burOf = (u) => (bd ? bd.bur.get(O.units[u].name) || null : null);
     const selRows = scoped(k, { dept: di }), cmpRows = S.c ? scoped(S.c, { dept: di }) : [];
-    const picker = `<select id="dept-pick" data-pick="dept">${O.departments.map((d, i) => (i === di || kindDept(d) ? `<option value="${esc(d.slug)}" ${i === di ? 'selected' : ''}>${esc(d.name)}</option>` : '')).join('')}</select>`;
     const funds = new Set(selRows.map((r) => r.fund));
     const units = groupTotals(selRows, (r) => r.unit, k);
     const nBureaus = [...units.keys()].filter((u) => O.units[u].kind === 'bureau').length;
@@ -4746,7 +4729,7 @@
     const subtitle = selRows.length
       ? [count, [...funds].map((f) => esc(fn(D.funds[f]))).join(', '), lineCountText(both ? both.allSel : selRows, both ? both.allCmp : cmpRows)].filter(Boolean).join(' · ')
       : excludedIncomeText(di, k) || `No ${S.k === 'revenue' ? 'revenue' : 'expense'} lines for this department in ${esc(seriesLabel(k))}.`;
-    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), deptPicker: picker, scope: { dept: di }, about });
+    const v = entityView({ title: name, subtitle, selRows, cmpRows, crumbs: [{ label: 'Home', href: homeHash() }, { label: name }], bureauList: both ? '' : bureauList, both, changes: thin ? thinDeptChangesHTML(di) : deptChangesHTML(di), scope: { dept: di }, about });
     return { ...v, after: () => { entityCharts(selRows, cmpRows, v.cats); mountMergedFlow(); if (bureauPieHTML && !both) drawSidePie('pie-bureau', bureauPie); if (!thin) mountLines(both ? both.allSel : selRows, both ? both.allCmp : cmpRows, true); loadBta(); } };
   }
 
@@ -5811,7 +5794,9 @@
     const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
-      const t = h?.textContent.trim().replace(/:.*$/, '').replace(/^.* (Budget|Spending|Revenue|Income) Breakdown$/i, '$1 breakdown');
+      // The BTA section's rail entry carries the yearless label (owner, 2026-12-21); the
+      // section's own title keeps the year.
+      const t = sec.id === 'sec-bta-year' ? SENT('bta_title') : (h?.textContent.trim().replace(/:.*$/, '').replace(/^.* (Budget|Spending|Revenue|Income) Breakdown$/i, '$1 breakdown'));
       if (!t) return null;
       if (!sec.id) { sec.id = `sec-r${Math.random().toString(36).slice(2, 7)}`; sec.tabIndex = -1; }
       return { id: sec.id, label: t.length > 34 ? `${t.slice(0, 32)}…` : t, el: sec };
@@ -6053,8 +6038,7 @@
     view.addEventListener('change', (e) => {
       const sel = e.target.closest('select');
       if (!sel) return;
-      if (sel.dataset.pick) navigate(eh(`department/${sel.value}?${query()}`));
-      else if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
+      if (sel.dataset.sel) onFilter(sel.dataset.sel, sel.value);
     });
     view.addEventListener('click', (e) => {
       if (e.target.closest('#controls-compact')) { setControls(!controlsOpen); return; }
@@ -6163,7 +6147,11 @@
     const place = () => {
       if (list.hidden) return;
       const r = input.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8;
-      const width = Math.min(Math.max(360, r.width), vw - 2 * pad), left = Math.max(pad, Math.min(r.left, vw - pad - width));
+      // In the rail (1100px and up) the list keeps to the field's width instead of the 360px floor, so it never
+      // spills past the panel into the page; the rows stack their chip over the name (.jump-narrow) to stay readable.
+      const width = vw >= 1100 ? r.width : Math.min(Math.max(360, r.width), vw - 2 * pad);
+      const left = Math.max(pad, Math.min(r.left, vw - pad - width));
+      list.classList.toggle('jump-narrow', width < 300);
       const below = vh - r.bottom - 4 - pad, above = r.top - 4 - pad, up = below < 220 && above > below;
       Object.assign(list.style, { position: 'fixed', left: `${left}px`, width: `${width}px`, right: 'auto', maxHeight: `${Math.max(120, up ? above : below)}px`,
         top: up ? 'auto' : `${r.bottom + 4}px`, bottom: up ? `${vh - r.top + 4}px` : 'auto' });
@@ -6195,12 +6183,46 @@
       setActive(items.length ? 0 : -1);
       status.textContent = items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
     }
-    input.addEventListener('input', render);
-    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+    /* The browse list: the whole roster rather than a search — every department of this government, grouped under
+       letter headings where the org data carries letters (the County's account-code prefixes), and the second level
+       (bureaus, functions) nested under its department with the kind's own level words as the row chips. Line items
+       are not browsed — they stay reachable by typing. Rows navigate exactly like the typed index's own department
+       and unit rows, so fund, year and comparison behave the same either way. */
+    function browse() {
+      if (!O || !(O.departments || []).length) { close(); status.textContent = ''; return; }
+      const jt = JT();
+      // The roster reads as a directory: departments in alphabetical order. The County's account-code
+      // letters are an accounting artifact, not a heading a reader can use, so they group nothing here.
+      const order = O.departments.map((d, i) => i)
+        .sort((a, b) => String(O.departments[a].name).localeCompare(String(O.departments[b].name), undefined, { sensitivity: 'base' }) || a - b);
+      items = [];
+      const opt = (it, cls) => {
+        const i = items.length;
+        items.push(it);
+        return `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"${cls ? ` class="${cls}"` : ''}><span class="jt">${esc(it.t)}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`;
+      };
+      const html = [];
+      for (const di of order) {
+        const d = O.departments[di];
+        html.push(opt({ t: jt[0], name: d.name, sub: '', href: deptHash(di, { f: DEFAULT_FUND, ...(d.income === true ? { k: 'revenue' } : d.income === false ? { k: 'expense' } : {}) }) }));
+        if (d.bureaus) for (let ui = 0; ui < O.units.length; ui++) {
+          const u = O.units[ui];
+          if (u.dept === di && u.kind === 'bureau') html.push(opt({ t: jt[1], name: u.name, sub: '', href: unitHash(ui) }, 'jump-bureau'));
+        }
+      }
+      const nUnit = items.length - order.length;
+      list.innerHTML = html.join('');
+      list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      place();
+      setActive(items.length ? 0 : -1);
+      status.textContent = `Browse list: ${order.length} ${jt[0].toLowerCase()}${order.length === 1 ? '' : 's'}${nUnit ? ` and ${nUnit} ${jt[1].toLowerCase()}${nUnit === 1 ? '' : 's'}` : ''}. Use the up and down arrow keys, then Enter.`;
+    }
+    input.addEventListener('input', () => { if (input.value.trim()) render(); else browse(); });
+    input.addEventListener('focus', () => { if (input.value.trim()) render(); else browse(); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        if (list.hidden) { render(); return; }
+        if (list.hidden) { if (input.value.trim()) render(); else browse(); return; }
         if (items.length) setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
       } else if (e.key === 'Enter') { if (!list.hidden && items[active]) { e.preventDefault(); go(items[active]); } }
       else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else input.value = ''; }
