@@ -52,6 +52,8 @@ GOVERNMENT_CSV = {
     "mapping/capital_financing.csv": "capital_financing",
     "mapping/capital_bonds.csv": "capital_bonds",
     "mapping/capital_quarterly_funding.csv": "capital_quarterly_funding",
+    "mapping/capital_quarterly_status.csv": "capital_quarterly_status",
+    "mapping/capital_quarterly_reports.csv": "capital_quarterly_reports",
     "mapping/pennvest_awards.csv": "pennvest_awards",
     "mapping/debt_schedule.csv": "debt_schedule",
     "mapping/financing_scenarios.csv": "financing_scenarios",
