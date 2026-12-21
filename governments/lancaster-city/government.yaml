@@ -97,6 +97,7 @@ features:
   tax_limit: auto                        # content/rules/tax_limit.yaml + content/rules/tax_limit_lines.csv (Charter § 8.08 6% test)
   tax_estimate: auto                     # mapping/tax_rates.csv has City rows
   budget_calendar: auto                  # content/calendar.yaml; the page "How the City budget is made"
+  bta_progress: auto                     # web/data/bta.json from scripts/build_bta.py (data/processed/bta-*.csv): the Overview's spending-progress panel
   context_facts: "off"                     # County only (governments/lancaster-county/notes/context_facts.csv)
   unit_descriptions: auto                # content/org_descriptions.csv
   income_sources: "on"                     # the Income Sources panel shows on the Income view whether or not mapping/income_sources.csv has rows (web/app.js sourceOf() falls back to the printed group)

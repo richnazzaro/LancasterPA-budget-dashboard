@@ -76,6 +76,7 @@ from build_pensions import build_pensions
 from changes import build_changes, build_positions, change_notes
 import build_bond_schedule
 import build_capital
+import build_bta
 import build_debt
 import build_meetings
 import build_presented_projection
@@ -407,6 +408,8 @@ def build(processed: Path, out: Path, gov=None) -> dict:
     # The capital plan (scripts/build_capital.py): its own file, read only by the capital page. A government with no
     # capital book writes nothing here and its pages stay as they were.
     build_capital.write(processed, gov, out)
+    # Budget-to-actual progress (scripts/build_bta.py): the Overview's spending-progress panel reads it.
+    build_bta.write(processed, gov, out)
     # Staff roles (scripts/build_roles.py; mapping/state_staff.yaml): its own file, read only by the roles page. A
     # government with no role tables writes nothing here and its pages stay as they were.
     build_roles.write(processed, gov, out)
