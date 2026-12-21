@@ -27,6 +27,9 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [bond_schedule.csv](#bond_schedulecsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
+  - [capital_quarterly_funding.csv](#capital_quarterly_fundingcsv)
+  - [capital_quarterly_reports.csv](#capital_quarterly_reportscsv)
+  - [capital_quarterly_status.csv](#capital_quarterly_statuscsv)
   - [change_notes.csv](#change_notescsv)
   - [notes/context_facts.csv](#notescontext_factscsv)
   - [debt.csv](#debtcsv)
@@ -841,6 +844,61 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 | `basis` | choice: `printed`, `calculated` | yes | printed = the slide prints it; calculated = added up from printed rows (say what in `note`). | `printed` |
 | `term` | text | optional column | The id of this source's definition in content/terms.yaml `funding` (bond, grant, pennvest): the page links the name to it. Empty when the terms page defines nothing for this source. | `pennvest` |
 | `note` | text | optional column | Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts). | `The slide's categories add to $550,009,044, $104,000 more than the ...` |
+
+### capital_quarterly_funding.csv
+
+DPW's quarterly capital-workbook funding, one row per project per quarter, transcribed from the workbooks the City delivered under right-to-know request 26-722 (the committed originals in sources/ are the record; this CSV is the site's hand-kept copy). The Q1 sheet carries the baseline funding plus each project's start and completion dates; the Q2 and Q3 sheets carry the newer program's per-project funded and unfunded columns. This is a second basis beside the plan's own funding and is never computed across the two: the Q3 workbook is DPW's working tracking document, and its printed grand total ties to neither adopted plan, so its figures are labelled with the workbook and quarter and never differenced against the plan's. Department and fund section-header rows and the workbooks' printed 'Total ...' rows are excluded — they are the document's own subtotals, not projects.
+
+Schema: `schemas/csv/capital_quarterly_funding.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_quarterly_funding.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `quarter` | choice: `Q1`, `Q2`, `Q3`, `Q4` | yes | The reporting quarter the row comes from. Q4 is reserved for the February 2027 report; no row carries it until that workbook is delivered. | `Q3` |
+| `presented_on` | text | column yes, value may be empty | The date the quarter's report was presented to Council, YYYY-MM-DD. | `2026-11-02` |
+| `title` | text | yes | The project title exactly as the workbook sheet prints it (the Q2/Q3 sheets head the column 'Request Title'; the Q1 sheet 'Project Title'). Grant and project-number suffixes are kept, because the page matches titles to the plan's and a truncated or suffixed title is what the document prints. | `Buchanan Park Upper Restroom Restoration (22G28)` |
+| `fund` | text | optional column | The fund section the sheet prints the row under (General Fund, Sewer, Stormwater Management, Water). Empty when the sheet prints the row before any fund header. | `Sewer` |
+| `department` | text | optional column | The General Fund department section the row falls under (Parks, Public Works Admin, Streets), as the sheet prints it. Empty for the utility funds and for rows the sheet prints under a fund with no department sub-section. | `Parks` |
+| `start_date` | text | optional column | The project's start date as the Q1 sheet prints it, YYYY-MM-DD (the sheet stores Excel serial dates; the vault conversion converts them). Empty on the Q2/Q3 sheets, which print no dates, and when the Q1 sheet leaves the cell blank. | `2026-10-01` |
+| `completion_date` | text | optional column | The project's completion date as the Q1 sheet prints it, YYYY-MM-DD. Empty on the Q2/Q3 sheets and when the Q1 sheet leaves the cell blank. | `2028-12-31` |
+| `schedule_note` | text | optional column | DPW's own words where the Q1 sheet puts text instead of a date in the start or completion column — "on hold", "completed", "TBD", or a full sourced reason ("This project is on hold.  Moved costs to 2030, not funded"). Kept verbatim as the workbook prints it; the date columns hold only real dates. Empty when the sheet prints dates or nothing. | `This project is on hold.  Moved costs to 2030, not funded` |
+| `total` | number | column yes, value may be empty | The project's Total column as the sheet prints it, in dollars. The Q1 sheet's rows sum to that sheet's printed grand total; the Q2/Q3 sheets' rows sum to their own printed grand totals, which tie to neither adopted plan. | `2381000` |
+| `funded` | number | column yes, value may be empty | The project's Funded column as the sheet prints it, in dollars. | `1201214` |
+| `unfunded` | number | column yes, value may be empty | The project's unfunded amount as the sheet prints it: the Q2/Q3 sheets' 'Unfunded' column, the Q1 sheet's 'Total Unfunded' column. | `1179786` |
+| `source_doc` | text | yes | The committed workbook the row was transcribed from, by its delivered file name in sources/. | `2026 Capital Budget with Funding sources - Q3 Report.xlsx` |
+| `source_ref` | text | yes | The sheet of that workbook the row comes from (the quarter's sheet, e.g. 'Q3'). | `Q3` |
+
+### capital_quarterly_reports.csv
+
+One row per DPW quarterly capital report: the quarter, the date it was presented, the deck and workbook the City delivered for it, and the workbook's own printed grand total. The committed documents (sources/) are the record; this table is the site's index of them and the home of the grand total the plan says to record as the basis's total. The Q3 deck (presented 2026-11-02) was not delivered and is the subject of a follow-up request, so its deck_doc is empty; Q4 is due February 2027 and carries nothing until it arrives. The grand totals are the workbooks' own printed figures and tie to neither adopted plan — they are never reconciled to them.
+
+Schema: `schemas/csv/capital_quarterly_reports.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_quarterly_reports.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `quarter` | choice: `Q1`, `Q2`, `Q3`, `Q4` | yes | The reporting quarter. The 2026 cycle runs Q1 (May 4) through Q4 (February 2027); Q4 is the next pickup and carries no documents until its report arrives. | `Q3` |
+| `presented_on` | text | optional column | The date the quarter's report was presented to Council, YYYY-MM-DD. Empty for a quarter whose presentation date is not a fixed day (Q4 2026 is "February 2027") or that has not yet occurred. | `2026-11-02` |
+| `deck_doc` | text | optional column | The presentation deck the City delivered for this quarter, by its file name in sources/. Empty when no deck was delivered (Q3) or none is due yet (Q4). | `2026 CIP Q2 Report - 08032026.pptx` |
+| `workbook_doc` | text | optional column | The funding-source workbook the City delivered for this quarter, by its file name in sources/. Empty when none has arrived (Q4). | `2026 Capital Budget with Funding sources - Q3 Report.xlsx` |
+| `printed_total` | number | optional column | The grand total the workbook's own "Total 2026-2030 Capital Improvement Plan" row prints, in dollars. This is the basis's total: it ties to neither adopted plan and is recorded, never reconciled. Empty when no workbook has arrived. | `478413434` |
+
+### capital_quarterly_status.csv
+
+The project status DPW's quarterly CIP presentation decks report, one row per project per quarter, transcribed from the decks the City delivered under right-to-know request 26-722 (the committed PPTX originals in sources/ are the record; this CSV is the site's hand-kept copy). The decks are highlights, not the full record — the workbooks (capital_quarterly_funding.csv) carry every project; this table carries only the projects a deck named, with the City's own stage word and its cost and schedule verdicts. The Q1 slide-8 Parks and Public-Works-Admin rows each print several projects in one row; they are split one-per-row in the deck's printed order, confirmed by the speaker notes. The Q2 deck re-presents the Q1 modifications as a reminder, so no Q2 modification rows are recorded here.
+
+Schema: `schemas/csv/capital_quarterly_status.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_quarterly_status.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `quarter` | choice: `Q1`, `Q2`, `Q3`, `Q4` | yes | The reporting quarter the deck presented. Q3's deck (presented 2026-11-02) was not delivered and is the subject of a follow-up request; Q4 is due February 2027. No row carries either until the deck arrives. | `Q2` |
+| `presented_on` | text | column yes, value may be empty | The date the deck was presented to Council, YYYY-MM-DD. | `2026-08-03` |
+| `title` | text | yes | The project as the deck prints it. Deck titles are short names and do not always match the plan's printed title; the page matches them to the plan by title and words a row it cannot match as "not matched by title", never "not in the plan". | `South Screening Headworks Improvements` |
+| `fund` | text | yes | The fund or funds the deck's table prints the row under, as printed (a shared project can name two, e.g. "General Fund & Stormwater"). | `General Fund & Stormwater` |
+| `stage` | choice: `Completed`, `Near completion`, `Underway`, `Modification`, `Paused`, `Deferred` | yes | The City's stage word for the project, from the deck. The deck's own finer wording ("Completed (EoY) 2025", "On schedule") is kept in detail; a modification row's stage is Modification and its specifics ride in verdict. | `Near completion` |
+| `verdict` | text | optional column | The City's cost and schedule verdict for the project, as the deck prints it (the Notes column of a completed or near-complete slide, the Magnitude column of a modification slide, or the Description where that is where the verdict sits). Empty when the deck prints none. | `Slightly over budget/Slightly behind schedule` |
+| `cost` | text | optional column | The deck's cost cell for the project, as printed (a rounded figure, a range, or a projected decrease such as "~($6M)"). Empty when the deck prints none. | `$415,000` |
+| `detail` | text | optional column | The rest of the deck's words for the row, kept verbatim for the record: the Description, the Modifications text, and any "Completed (EoY) 2025" or "On schedule" marker the deck prints. Empty when there is none. | `Shared w/Partners` |
+| `source_doc` | text | yes | The committed deck the row was transcribed from, by its delivered file name in sources/. | `2026 CIP Q2 Report - 08032026.pptx` |
+| `source_ref` | text | yes | The slide of that deck the row comes from, in words (e.g. "slide 7"). | `slide 7` |
 
 ### change_notes.csv
 

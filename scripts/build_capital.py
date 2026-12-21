@@ -356,7 +356,8 @@ def quarterly(gov, projects):
                                "unfunded": _q_number(r["unfunded"]), "total": t,
                                "change": (t - t0) if (t is not None and t0 is not None) else None})
         wb = next((r["source_doc"] for r in fund_rows if r["quarter"] == latest), None)
-        basis = {"quarter": latest, "workbook": wb, "projects": proj_basis, "unmatched": unmatched}
+        basis = {"quarter": latest, "prior": prior, "workbook": wb, "projects": proj_basis,
+                 "unmatched": unmatched}
 
     # The Q1 sheet's start/completion dates (and DPW's schedule notes) ride in the expanded row.
     dates, date_unmatched = [], 0

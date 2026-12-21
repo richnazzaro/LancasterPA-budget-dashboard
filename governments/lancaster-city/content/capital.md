@@ -26,10 +26,20 @@ These are the projects the 2026&ndash;2030 plan did not list, so nothing on the 
 The City calls a project unfunded when no source of money has been identified for it yet. The project stays in the plan, but it is not paid for.
 
 <!-- block: capital_limits -->
-- **No per-project funding.** This plan prints what each project costs and nothing about how it is paid for. The City's capital presentation gives a plan-wide breakdown.
-- **Some lines carry no money.** The page marks rows with no amount in any of the five years. The City still lists those projects in the plan.
+- **The adopted plan prints no per-project funding.** This plan says what each project costs and nothing about how it is paid for; the City's capital presentation gives a plan-wide breakdown. DPW's quarterly working workbook carries per-project funding columns, shown beside the plan's figures as a labelled second basis. That workbook's own total ties to neither adopted plan. It is DPW's working figure, stated as its own basis and never reconciled to the plans.
+- **The status lines are the presentations' highlights.** DPW's quarterly presentations name the projects they report on. A project no delivered deck named has no status line here. The Q3 presentation deck was not delivered and has been requested.
+- **Some lines carry no money.** The page marks rows with no amount in any of the five years. Where a deck or the Q1 workbook gives a reason, the row shows it in the City's own words. Reasons include completed, deferred to the 2028 bond, and on hold. The City still lists those projects in the plan.
 - **The capital budget is separate from the operating budget.** Its money is not in the General Fund's operating totals. It does not appear in Budget year or Compare with.
 - **Solid Waste &amp; Recycling has no capital plan.** The fund appears in the operating budget but not in this five-year plan.
 
 <!-- block: capital_record -->
 The plan was reviewed at six public meetings before it was adopted. The City's own account of what "unfunded" means is in the [30 September 2026 meeting record](https://youtu.be/z7X3TjV-mJM?t=690). The same record explains why those lines stay in the plan. The six meetings are noted at [4:28](https://youtu.be/z7X3TjV-mJM?t=268).
+
+<!-- block: capital_progress -->
+DPW reports on the capital budget every quarter. The City's Home Rule Charter requires it (§ 8.11(c)). Each quarter brings two documents: a presentation to Council and a funding workbook. The presentations are highlights. They name the projects DPW reports on — the ones finished, the ones nearly done, and the ones that changed. The workbooks are the record. They carry every project. Q4 is due in February 2027.
+
+<!-- block: capital_progress_note -->
+The "Workbook's own total" column is DPW's working figure for that quarter. It ties to neither adopted plan, so it stands on its own and is never reconciled to them. Status lines appear only for projects a delivered presentation named.
+
+<!-- block: capital_basis -->
+The funded, unfunded and change columns come from DPW's quarterly funding workbook, a working tracking document. They are a second basis beside the plan's figures and are never computed against them. The change column compares the latest workbook with the one before it.
