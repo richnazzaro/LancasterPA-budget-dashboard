@@ -7418,7 +7418,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
         if (when) facts.push(`The Q1 workbook has it ${when}.`);
         if (dt.note) facts.push(`DPW's schedule note: "${esc(dt.note)}".`);
       }
-      return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">no amount in the five years shown</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
+      /* The plan prints no amount for this row, but the row is not money-less: it was funded in the
+         earlier plan or DPW's workbook carries funding for it. Say so, so "no amount" never reads as
+         "no funding" beside funded columns. */
+      const fundedElsewhere = (p.previous && p.previous.funded > 0) || (qBasis[p.id] && qBasis[p.id].funded > 0);
+      return `<tr class="cap-row"><th scope="row">${zero(p) ? `<span class="cap-nil">${name}</span><span class="cap-none">${fundedElsewhere ? "no amount in this plan's five years; funded in the earlier plan or DPW's workbook" : "no amount in the five years shown"}</span>` : `<button type="button" class="li-toggle cap-toggle" data-cap="${i}" aria-expanded="false" aria-controls="cap-y-${i}">${name}</button>`}</th>
         ${cells || `<td class="num">${capSrc(P, money(p.total), p.print)}</td>`}</tr>
         <tr class="li-hist cap-years" id="cap-y-${i}" hidden><td colspan="${cols}">${statusHTML}${yearsHTML}<p class="cap-facts">${facts.join(' ')}</p></td></tr>`;
     };
@@ -7446,6 +7450,58 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <tbody>${P.funds.map(fundRow).join('')}</tbody></table></div>
         <div class="panel-note after">${T.capital_years || ''}</div>
       </section>
+      ${Q ? `<section class="panel" id="sec-cap-progress" tabindex="-1" aria-labelledby="cap-progress-t">
+        <h2 class="panel-title" id="cap-progress-t">Progress reports</h2>
+        <p class="cap-fact">Progress reporting through ${esc(Q.as_of)}${Q.as_of_on ? ` (presented ${longDate(Q.as_of_on)})` : ''}${Q.next ? `; the next report is ${esc(Q.next.quarter)}` : ''}.</p>
+        <div class="panel-note after">${T.capital_progress || ''}</div>
+        <div class="table-scroll"><table class="table ledger cap-progress-t" aria-label="DPW's quarterly capital reports: the documents the City delivered for each quarter">
+          <thead><tr><th scope="col">Quarter</th><th scope="col">Presented</th><th scope="col">Presentation deck</th><th scope="col">Funding workbook</th><th scope="col" class="num">Workbook's own total</th></tr></thead>
+          <tbody>${Q.reports.map((r) => `<tr>
+            <th scope="row">${esc(r.quarter)}</th>
+            <td>${r.on ? longDate(r.on) : '<span class="cap-zero">—</span>'}</td>
+            <td>${r.deck ? capDocSrc(`${r.quarter} report`, r.deck) : (r.deck == null && r.workbook == null ? '<span class="cap-zero">not yet due</span>' : '<span class="cap-zero">not delivered</span>')}</td>
+            <td>${r.workbook ? capDocSrc(`${r.quarter} workbook`, r.workbook) : '<span class="cap-zero">—</span>'}</td>
+            <td class="num">${r.printed_total != null ? money(r.printed_total) : '<span class="cap-zero">—</span>'}</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+        <div class="panel-note">${T.capital_progress_note || ''}</div>
+      </section>` : ''}
+      ${P.financing && P.financing.length ? `<section class="panel" id="sec-cap-paid" tabindex="-1" aria-labelledby="cap-paid-t">
+        <h2 class="panel-title" id="cap-paid-t">How it is paid for</h2>
+        <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>${f.note ? `<tr class="cap-fin-note${f.label === 'Unfunded' ? ' cap-unfunded' : ''}"><td colspan="3"><span class="cap-paid-note">${esc(f.note)}</span></td></tr>` : ''}`).join('')}</tbody>
+          <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
+        </table></div>
+        <div class="panel-note after">${T.capital_financing || ''}</div>
+        ${P.bonds && P.bonds.length ? `<h3 class="wc-h3">The bond issues behind it</h3>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-bonds" aria-label="The bond issues behind the capital plan">
+          <thead><tr><th scope="col">Issue</th><th scope="col" class="num">Principal</th><th scope="col" class="num">In this plan</th><th scope="col">Adopted</th><th scope="col">Interest rate</th><th scope="col">Matures</th></tr></thead>
+          <tbody>${P.bonds.map((b) => {
+            const note = [b.ordinance ? `Ordinance ${b.ordinance}` : '', b.purpose, b.notes].filter(Boolean).join('. ').replace(/\.+$/, '');
+            return `<tr>
+              <th scope="row">${esc(b.series)} Bond${note ? `<span class="cap-paid-note">${esc(note)}.</span>` : ''}</th>
+              <td class="num"><a class="src" href="${esc(b.url)}" target="_blank" rel="noopener" title="Read the public notice of sale" aria-label="${esc(b.series)} bond, principal ${esc(money(b.principal))}: open the public notice of sale">${b.principal_note ? `${esc(b.principal_note)} ` : ''}${money(b.principal)}</a></td>
+              <td class="num">${b.plan_v != null ? capSrc(P, money(b.plan_v), b) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.decided_on ? longDate(b.decided_on) : '<span class="cap-zero">–</span>'}</td>
+              <td>${b.interest_range ? esc(b.interest_range) : '<span class="cap-zero">–</span>'}${b.yield_range ? `<span class="cap-paid-note">yield ${esc(b.yield_range)}</span>` : ''}</td>
+              <td>${b.maturities ? esc(b.maturities) : '<span class="cap-zero">–</span>'}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>
+        <div class="panel-note after">${T.capital_bonds || ''}</div>` : ''}
+        ${P.pennvest && P.pennvest.length ? `<h3 class="wc-h3">What PENNVEST has awarded</h3>
+        <div class="table-scroll"><table class="table ledger cap-fin cap-awards" aria-label="What PENNVEST has awarded the City">
+          <thead><tr><th scope="col">Awarded</th><th scope="col">Project</th><th scope="col" class="num">Loan</th><th scope="col" class="num">Principal forgiveness</th><th scope="col">Fund</th></tr></thead>
+          <tbody>${P.pennvest.map((a) => `<tr>
+              <th scope="row"><a class="src" href="${esc(a.url)}" target="_blank" rel="noopener" title="Read the award at its source" aria-label="Award of ${esc(money(a.loan + a.forgiveness))} voted ${esc(longDate(a.awarded_on))}: open the source">${esc(longDate(a.awarded_on))}</a></th>
+              <td>${esc(a.project)}${a.kind === 'increase' ? ' <span class="cap-tag">increase</span>' : ''}${a.note ? `<span class="cap-paid-note">${esc(a.note)}</span>` : ''}</td>
+              <td class="num">${a.loan ? money(a.loan) : '<span class="cap-zero">–</span>'}</td>
+              <td class="num">${a.forgiveness ? money(a.forgiveness) : '<span class="cap-zero">–</span>'}</td>
+              <td>${esc(a.fund)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row" colspan="2">Awards to date</th><td class="num">${money(P.pennvest.reduce((s, a) => s + a.loan, 0))} ${CALC_TAG}</td><td class="num">${money(P.pennvest.reduce((s, a) => s + a.forgiveness, 0))} ${CALC_TAG}</td><td></td></tr></tfoot>
+        </table></div>
+        <div class="panel-note after">${T.capital_awards || ''}</div>` : ''}
+      </section>` : ''}
       ${P.previous ? `<section class="panel" id="sec-cap-funded" tabindex="-1" aria-labelledby="cap-funded-t">
         <h2 class="panel-title" id="cap-funded-t">Funded</h2>
         ${(() => {
@@ -7485,6 +7541,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
           </table></div>
           <p class="panel-note after">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           ${bq ? `<p class="draw-note">${T.capital_basis || ''}</p>` : ''}
+          ${bq && unf.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">Some have been funded since. DPW's ${bq} workbook shows funding for ${unf.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${unf.length} projects; the columns above give each one's current figure.</p>` : ''}
           <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
 
           </section>
@@ -7498,42 +7555,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <div class="panel-note after">${T.capital_unknown || ''}</div>
           <p class="draw-note">${T.capital_record || ''}</p>`;
         })()}
-      </section>` : ''}
-      ${P.financing && P.financing.length ? `<section class="panel" id="sec-cap-paid" tabindex="-1" aria-labelledby="cap-paid-t">
-        <h2 class="panel-title" id="cap-paid-t">How it is paid for</h2>
-        <div class="table-scroll"><table class="table ledger cap-fin" aria-label="How the capital plan is paid for">
-          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Share</th></tr></thead>
-          <tbody>${P.financing.map((f) => `<tr${f.label === 'Unfunded' ? ' class="cap-unfunded"' : ''}><th scope="row">${f.term ? `<a href="${termHref(`term-${f.term}`)}">${esc(f.label)}</a>` : esc(f.label)}</th><td class="num">${capSrc(P, money(f.v), f)}</td><td class="num">${f.share}%</td></tr>${f.note ? `<tr class="cap-fin-note${f.label === 'Unfunded' ? ' cap-unfunded' : ''}"><td colspan="3"><span class="cap-paid-note">${esc(f.note)}</span></td></tr>` : ''}`).join('')}</tbody>
-          <tfoot><tr><th scope="row">The categories added up</th><td class="num">${money(P.financing.reduce((a, f) => a + f.v, 0))} ${CALC_TAG}</td><td class="num">100%</td></tr></tfoot>
-        </table></div>
-        <div class="panel-note after">${T.capital_financing || ''}</div>
-        ${P.bonds && P.bonds.length ? `<h3 class="wc-h3">The bond issues behind it</h3>
-        <div class="table-scroll"><table class="table ledger cap-fin cap-bonds" aria-label="The bond issues behind the capital plan">
-          <thead><tr><th scope="col">Issue</th><th scope="col" class="num">Principal</th><th scope="col" class="num">In this plan</th><th scope="col">Adopted</th><th scope="col">Interest rate</th><th scope="col">Matures</th></tr></thead>
-          <tbody>${P.bonds.map((b) => {
-            const note = [b.ordinance ? `Ordinance ${b.ordinance}` : '', b.purpose, b.notes].filter(Boolean).join('. ').replace(/\.+$/, '');
-            return `<tr>
-              <th scope="row">${esc(b.series)} Bond${note ? `<span class="cap-paid-note">${esc(note)}.</span>` : ''}</th>
-              <td class="num"><a class="src" href="${esc(b.url)}" target="_blank" rel="noopener" title="Read the public notice of sale" aria-label="${esc(b.series)} bond, principal ${esc(money(b.principal))}: open the public notice of sale">${b.principal_note ? `${esc(b.principal_note)} ` : ''}${money(b.principal)}</a></td>
-              <td class="num">${b.plan_v != null ? capSrc(P, money(b.plan_v), b) : '<span class="cap-zero">–</span>'}</td>
-              <td>${b.decided_on ? longDate(b.decided_on) : '<span class="cap-zero">–</span>'}</td>
-              <td>${b.interest_range ? esc(b.interest_range) : '<span class="cap-zero">–</span>'}${b.yield_range ? `<span class="cap-paid-note">yield ${esc(b.yield_range)}</span>` : ''}</td>
-              <td>${b.maturities ? esc(b.maturities) : '<span class="cap-zero">–</span>'}</td></tr>`;
-          }).join('')}</tbody>
-        </table></div>
-        <div class="panel-note after">${T.capital_bonds || ''}</div>` : ''}
-        ${P.pennvest && P.pennvest.length ? `<h3 class="wc-h3">What PENNVEST has awarded</h3>
-        <div class="table-scroll"><table class="table ledger cap-fin cap-awards" aria-label="What PENNVEST has awarded the City">
-          <thead><tr><th scope="col">Awarded</th><th scope="col">Project</th><th scope="col" class="num">Loan</th><th scope="col" class="num">Principal forgiveness</th><th scope="col">Fund</th></tr></thead>
-          <tbody>${P.pennvest.map((a) => `<tr>
-              <th scope="row"><a class="src" href="${esc(a.url)}" target="_blank" rel="noopener" title="Read the award at its source" aria-label="Award of ${esc(money(a.loan + a.forgiveness))} voted ${esc(longDate(a.awarded_on))}: open the source">${esc(longDate(a.awarded_on))}</a></th>
-              <td>${esc(a.project)}${a.kind === 'increase' ? ' <span class="cap-tag">increase</span>' : ''}${a.note ? `<span class="cap-paid-note">${esc(a.note)}</span>` : ''}</td>
-              <td class="num">${a.loan ? money(a.loan) : '<span class="cap-zero">–</span>'}</td>
-              <td class="num">${a.forgiveness ? money(a.forgiveness) : '<span class="cap-zero">–</span>'}</td>
-              <td>${esc(a.fund)}</td></tr>`).join('')}</tbody>
-          <tfoot><tr><th scope="row" colspan="2">Awards to date</th><td class="num">${money(P.pennvest.reduce((s, a) => s + a.loan, 0))} ${CALC_TAG}</td><td class="num">${money(P.pennvest.reduce((s, a) => s + a.forgiveness, 0))} ${CALC_TAG}</td><td></td></tr></tfoot>
-        </table></div>
-        <div class="panel-note after">${T.capital_awards || ''}</div>` : ''}
       </section>` : ''}
       ${P.previous ? `<section class="panel" id="sec-cap-prev" tabindex="-1" aria-labelledby="cap-prev-t">
         <h2 class="panel-title" id="cap-prev-t">The plan before this one</h2>
@@ -7571,22 +7592,6 @@ ${L.columns.map((keys) => `        <div class="about-col">
             }).join('')}</tbody>
           </table></div>
         </details>
-      </section>` : ''}
-      ${Q ? `<section class="panel" id="sec-cap-progress" tabindex="-1" aria-labelledby="cap-progress-t">
-        <h2 class="panel-title" id="cap-progress-t">Progress reports</h2>
-        <p class="cap-fact">Progress reporting through ${esc(Q.as_of)}${Q.as_of_on ? ` (presented ${longDate(Q.as_of_on)})` : ''}${Q.next ? `; the next report is ${esc(Q.next.quarter)}` : ''}.</p>
-        <div class="panel-note after">${T.capital_progress || ''}</div>
-        <div class="table-scroll"><table class="table ledger cap-progress-t" aria-label="DPW's quarterly capital reports: the documents the City delivered for each quarter">
-          <thead><tr><th scope="col">Quarter</th><th scope="col">Presented</th><th scope="col">Presentation deck</th><th scope="col">Funding workbook</th><th scope="col" class="num">Workbook's own total</th></tr></thead>
-          <tbody>${Q.reports.map((r) => `<tr>
-            <th scope="row">${esc(r.quarter)}</th>
-            <td>${r.on ? longDate(r.on) : '<span class="cap-zero">—</span>'}</td>
-            <td>${r.deck ? capDocSrc(`${r.quarter} report`, r.deck) : (r.deck == null && r.workbook == null ? '<span class="cap-zero">not yet due</span>' : '<span class="cap-zero">not delivered</span>')}</td>
-            <td>${r.workbook ? capDocSrc(`${r.quarter} workbook`, r.workbook) : '<span class="cap-zero">—</span>'}</td>
-            <td class="num">${r.printed_total != null ? money(r.printed_total) : '<span class="cap-zero">—</span>'}</td>
-          </tr>`).join('')}</tbody>
-        </table></div>
-        <div class="panel-note">${T.capital_progress_note || ''}</div>
       </section>` : ''}
       <section class="panel" id="sec-cap-limits" tabindex="-1" aria-labelledby="cap-limits-t">
         <h2 class="panel-title" id="cap-limits-t">What this page does not show</h2>
