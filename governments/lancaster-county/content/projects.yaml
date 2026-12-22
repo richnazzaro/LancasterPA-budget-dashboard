@@ -13,7 +13,7 @@ documents:
     path: Projects/County-Debt-Schedule-2026.pdf
     title: County debt schedule, 2026
     url: https://www.lancastercountypa.gov/DocumentCenter/View/23120
-    note: Posted by the County as an image scan. Every figure on this page was read from it.
+    note: Posted by the County as an image scan. The debt schedule's figures were read from it.
   design:
     path: Projects/LCCF-Design-Development-2026-01-06.pdf
     title: "Design development presentation, January 6, 2026"
@@ -88,7 +88,7 @@ projects:
     slug: lccf
     title: New County prison (Lancaster County Correctional Facility)
     description: "The County plans to replace Lancaster County Prison with a new facility. The site is in Lancaster Township, south of Lancaster city ([the County's project site](https://lccf-pa.com/faqs/)). The design-development plans call for [1,046 beds in 22 housing units](doc:design#16). The County expects to borrow for it by issuing bonds. Its 2027 budget [anticipates the first bond issue in 2027](doc:book2027#150)."
-    status: "No construction contract, bond issue or debt ordinance has been approved. On June 24, 2026 the commissioners [approved the design development phase](doc:cm0624#6). That lets the construction and bid documents proceed. It does not allow bidding or construction."
+    status: "On December 16, 2026 the commissioners voted for a first contract, [$595,735](doc:ag1215#46) to prepare the site ([the County's recording](https://vimeo.com/1255832891), from 17 minutes in; the minutes are not posted yet). No contract to build the prison itself, bond issue or debt ordinance has been approved."
     facts:
       - label: Beds
         text: "In the design-development plans: [1,046 in 22 housing units](doc:design#16)"
@@ -103,7 +103,7 @@ projects:
       - label: Bonds
         text: "None issued; no debt ordinance adopted"
       - label: Construction contract
-        text: "None approved. A $556,235 contract is on the [December 15, 2026 work session agenda](doc:ag1215#46). It covers the site enabling package: utility access, access roads and staging areas."
+        text: "None for the prison itself. A site preparation contract with Warihay Enterprises was approved on December 16, 2026 ([the County's recording](https://vimeo.com/1255832891)). It is [$556,235 plus a $39,500 change order, $595,735 in all](doc:ag1215#46). It covers utility access, access roads and staging areas."
     financing: true
     links:
       overview: "The County expects to issue bonds for a new prison. [Its project page]({href}) shows the financing options presented so far, and what has not been published."
@@ -150,7 +150,7 @@ projects:
       - "The figures for the fifth financing scenario, presented [June 23, 2026](doc:ws0623#3)"
       - "The County's construction draw schedule. The advisors' deck prints the yearly draws they based on it ([provided by the County on February 2, 2026](doc:deck#7)), not the schedule itself"
       - "Any bond amount, rate, term or structure the County has chosen; no debt ordinance has been adopted"
-      - A construction contract or guaranteed maximum price
+      - A contract to build the prison itself, or a guaranteed maximum price
       - An estimate of what it will cost to run the new facility each year
       - A County statement of how it will pay the added debt service
     closing: "Once the bonds are sold, this page will show their actual repayment schedule. That replaces the advisors' scenarios."
