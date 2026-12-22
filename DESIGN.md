@@ -256,7 +256,7 @@ Square. Panels, rows, bars, tiles and swatches have 0 radius; controls, stamps a
 - **Print.** The page prints in the light tokens without the rail; the folded rules text is opened for printing; "Next", "Date passed" and today's mark are left off (they mean nothing on paper read later); steps do not split across pages.
 
 ### Tax revenue limit flag (Home Rule § 8.08)
-- **Over the limit.** A 1px ink rule, then a bold 17px line with a ▲ sign: "Exceeds the 6% tax revenue limit"; under it, 15px ink: "Needs a Council waiver vote, majority of the whole Council plus one (§ 8.08)", the change from the year before and a "How this is worked out" link; a § 13.14 note in 14px muted where it may apply. Ink, not ledger red: a legal threshold passed is not a shortfall, and the word and the sign say it, never color alone. No box, no fill.
+- **Over the limit.** A 1px ink rule, then a bold 17px line with a ▲ sign: "Exceeds the 6% tax revenue limit"; under it, 15px ink: "Needs a Council waiver vote, majority of the whole Council plus one (§ 8.08)" (an adopted budget's own `limit_note` in its place), the change from the year before and a "How this is worked out" link; a § 13.14 note in 14px muted where it may apply. Ink, not ledger red: a legal threshold passed is not a shortfall, and the word and the sign say it, never color alone. No box, no fill.
 - **Within it.** One muted 15px line ("2026 budget: within the 6% tax revenue limit, +5.1% from 2025 Projected"). Calm: no green, no check mark.
 - **Where.** Under the What changed tiles (home panel and page), under the total on an earlier year's Income view, and as a ruled table on How the City budget is made (stacked labelled rows on phones). Existing tokens only (`--fg`, `--muted`, `--border`).
 

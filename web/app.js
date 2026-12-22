@@ -1480,7 +1480,7 @@
       for (let t = s; t < ei; t++) {
         let sum = 0;
         for (let k = s; k <= t; k++) sum += e.lines[k].v;
-        if (sum === draw) run = [s, t];
+        if (sum === draw && t > s) run = [s, t];   // two lines or more: a single line is the change, not a part of it
       }
     }
     if (!run) return new Set();
@@ -1553,8 +1553,9 @@
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
     const resParts = e.lines.length > 1 ? resComponents(e) : new Set();
+    const resRow = (l, part) => `<tr${part ? ' class="res-part"' : ''}><td>${part ? 'of which: ' : ''}${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`;
     const detail = e.lines.length > 1
-      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l, i) => `<tr${resParts.has(i) ? ' class="res-part"' : ''}><td>${resParts.has(i) ? 'of which: ' : ''}${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l, i) => (resParts.has(i) ? '' : resRow(l))).join('')}${resParts.size ? `<tr><td>Change in the balance</td><td class="num">${money(e.lines.reduce((t, l, i) => t + (resParts.has(i) ? l.v : 0), 0))}${CALC_TAG}</td></tr>${e.lines.map((l, i) => (resParts.has(i) ? resRow(l, true) : '')).join('')}` : ''}</tbody></table></div>`
       : `<p class="panel-note" style="margin:0 0 12px">For actual years the city's budget book prints only the closing balance.</p><div class="table-scroll"><table class="table"><tbody><tr><td>${esc(resLineLabel(end, e))}</td><td class="num">${srcDoc(money(end.v), e.doc, end.p)}</td></tr></tbody></table></div>`;
     // An Actual year the audit covers: the balance sheet's own components, then its total (printed, so no `calculated`).
     const auBal = au && e.measure === 'actual' ? au.balance.filter((b) => b.year === e.year).sort((a, b) => (a.total ? 1 : 0) - (b.total ? 1 : 0)) : [];
@@ -6663,7 +6664,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const funds = CFG?.funds || [];
     const pf = funds.find((y) => y.name === primFund()) || {};
     const label = (pf.paid_short || pf.paid_by || '').trim();
-    const tail = funds.length > 1 && label ? ` Only the ${esc(primFund())} is ${esc(label.toLowerCase())}.` : '';
+    const tail = funds.length > 1 && label ? ` The ${esc(primFund())}'s money is ${esc(label.toLowerCase())}.` : '';
     return `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service.${tail}`;
   };
   /* The government's own sentences about its figures and its main fund's balance: content/terms.yaml, converted from
@@ -7662,7 +7663,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <p class="panel-note after">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           ${bq ? `<p class="draw-note">${T.capital_basis || ''}</p>` : ''}
           ${bq && unf.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">Some have been funded since. DPW's ${bq} workbook shows funding for ${unf.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${unf.length} projects; the columns above give each one's current figure.</p>` : ''}
-          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not match by title.</p>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects not matched by title to this plan.</p>
 
           </section>
         <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
