@@ -12,7 +12,7 @@
    --proj-band         the shaded band behind the city's projection years on trend charts (quiet, not a warning).
    --cat-1..8          pies and legends: ink, sage, olive gold, stone, steel, slate, umber, deep ink. No orange,
                        and none close to the green or red above. --cat-1 (ink) and --cat-2 (sage) also mark
-                       Proposed and Revised on trends. The fund chart draws Income in --sel and Spending in --cat-2.
+                       Proposed and Revised on trends. The fund meters draw Income in --sel and Spending in --cat-6.
    Ratios on --bg: --fg 16:1, --muted 7.6:1, --sel-ink 7.4:1, --red 7.0:1 (light); dark tokens are tuned the same way. */
 :root {
   color-scheme: light;
@@ -274,6 +274,30 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .chart-scroll { overflow-x: auto; }
 .chart-scroll .chart-box { min-width: 600px; }
 @media (max-width: 767px) { .chart-scroll .chart-box { min-width: 0; } }
+
+/* Income vs. Spending by Fund: set meters, not a canvas. Names and values are real text; the bars are decoration
+   (aria-hidden), and every color comes from the tokens, so light and dark need no JS. */
+.fund-meters { margin: 4px 0 20px; }
+.fm-key { font: 600 12px/18px var(--font); color: var(--muted); margin: 0 0 10px; }
+.fm-sw { display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 14px; vertical-align: -2px; }
+.fm-sw:first-child { margin-left: 0; }
+.fm-sw.in { background: var(--sel); }
+.fm-sw.tr { background: var(--cat-other); }
+.fm-sw.out { background: var(--cat-6); }
+.fm-row { display: grid; grid-template-columns: 170px 1fr; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.fm-row:last-child { border-bottom: 1px solid var(--border); }
+.fm-name { font: 600 14px/20px var(--font); margin: 0; }
+.fm-name a { color: var(--fg); text-decoration: none; }
+.fm-name a:hover, .fm-name a:focus-visible { text-decoration: underline; }
+.fm-bars { min-width: 0; }
+.fm-line { display: flex; align-items: center; gap: 2px; min-height: 16px; }
+.fm-track { flex: 1 1 auto; min-width: 0; display: flex; gap: 2px; }
+.fm-bar { height: 12px; flex: none; }
+.fm-bar.in { background: var(--sel); }
+.fm-bar.tr { background: var(--cat-other); }
+.fm-bar.out { background: var(--cat-6); }
+.fm-val { font: 12px var(--font); color: var(--muted); margin-left: 8px; white-space: nowrap; }
+@media (max-width: 639px) { .fm-row { grid-template-columns: 1fr; gap: 6px; } }
 
 .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0 0 32px; }
 .totals .panel { margin: 0; }

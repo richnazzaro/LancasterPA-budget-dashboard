@@ -3377,9 +3377,9 @@
      total the panel is "Revenue and spending by fund" and the column is that printed revenue (see fundPrintedBasis). */
   const fundFlowPanelHTML = (k) => {
     if (new Set(rows(k).map((r) => r.fund)).size <= 1) return '';
-    const printed = fundPrintedBasis(k), head = printed ? 'Revenue' : 'Income';
+    const printed = fundPrintedBasis(k);
     return `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">${printed ? 'Revenue and spending by fund' : 'Income vs. Spending by Fund'}: ${esc(seriesLabel(k))}</h2>
-        <div class="chart-box"><canvas id="re-chart" role="img" aria-label="${head} and spending by fund"></canvas></div>
+        <div class="fund-meters" id="re-meters"></div>
         <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`;
   };
 
@@ -3843,7 +3843,7 @@
   }
 
   function revExpAfter() {
-    if (!$('re-chart') || !$('re-table')) return; // a single-fund government has no by-fund panel
+    if (!$('re-meters') || !$('re-table')) return; // a single-fund government has no by-fund panel
     const k = key(S.y, S.m);
     const all = rows(k);
     const gross = fundPrintedBasis(k);
@@ -3879,27 +3879,22 @@
       return { fi, raw: D.funds[fi], fund: fn(D.funds[fi]), rev, tr, exp, gap, grossRows, paid: paidFrom(fi, gap) };
     }).sort((a, b) => (b.exp?.v || 0) - (a.exp?.v || 0));
     const vo = (t) => (t ? t.v : 0);
-    const th = chartTheme();
     const revHead = gross ? 'Revenue' : 'Income';
     const trHead = 'Transfers in';
     const anyTr = data.some((d) => d.tr);
-    if (window.Chart) {
-      // Transfers in sit on the end of the fund's income bar in the neutral color, so the bar reaches what the fund has
-      // to spend while the income part stays distinct. The income part is SEL and the spending bar the slate blue
-      // (--cat-6), the owner's colours where the two sides are drawn together.
-      const sets = [{ label: revHead, data: data.map((d) => vo(d.rev)), backgroundColor: SEL, borderRadius: 0, stack: 'in' }];
-      if (anyTr) sets.push({ label: `${trHead} (not income)`, data: data.map((d) => vo(d.tr)), backgroundColor: OTHER_COLOR, borderRadius: 0, stack: 'in' });
-      sets.push({ label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[5] || CMP, borderRadius: 0, stack: 'out' });
-      charts.push(new Chart($('re-chart'), {
-        type: 'bar',
-        data: { labels: data.map((d) => d.fund.replace(/ Fund$/, '')), datasets: sets },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
-          plugins: { legend: { position: 'bottom', labels: { color: INK, boxWidth: 12, boxHeight: 12 } }, tooltip: { ...th.tip, callbacks: { label: (c) => `${c.dataset.label}: ${money(c.raw)}` } } },
-          scales: { x: { stacked: anyTr, ticks: { color: th.tick, callback: (n) => short(n) }, grid: { color: th.grid } }, y: { stacked: anyTr, ticks: { color: INK }, grid: { display: false } } },
-        },
-      }));
-    }
+    /* Set meters, not a canvas: real text names and values, theme colors from the tokens, one shared scale.
+       Transfers in ride at the end of the income line in the neutral color, as the old chart did. */
+    const scale = Math.max(1, ...data.map((d) => Math.max(vo(d.rev) + vo(d.tr), vo(d.exp))));
+    const pct = (v) => `${((Math.max(0, v) / scale) * 100).toFixed(1)}%`;
+    const sw = (c) => `<span class="fm-sw ${c}" aria-hidden="true"></span>`;
+    $('re-meters').innerHTML = `<p class="fm-key">${sw('in')}${esc(revHead)}${anyTr ? ` ${sw('tr')}${esc(trHead)} (not income)` : ''} ${sw('out')}Spending</p>` + data.map((d) => `
+      <div class="fm-row">
+        <div class="fm-name"><a href="${homeHash({ f: d.raw })}">${esc(d.fund)}</a></div>
+        <div class="fm-bars">
+          <div class="fm-line"><span class="fm-track"><span class="fm-bar in" style="width:${pct(vo(d.rev))}" aria-hidden="true"></span>${vo(d.tr) ? `<span class="fm-bar tr" style="width:${pct(vo(d.tr))}" aria-hidden="true"></span>` : ''}</span><span class="fm-val">${esc(short(vo(d.rev) + vo(d.tr)))}</span></div>
+          <div class="fm-line"><span class="fm-track"><span class="fm-bar out" style="width:${pct(vo(d.exp))}" aria-hidden="true"></span></span><span class="fm-val">${esc(short(vo(d.exp)))}</span></div>
+        </div>
+      </div>`).join('');
     const notes = new Map();
     const cell = (d, t, kind) => (t ? fig(t, { notes, what: `${d.fund} ${kind}` }) : '—');
     const dcell = (n, sub) => { const r = Math.round(n); return `<span class="${r > 0 ? 'up' : r < 0 ? 'down neg' : 'flat'}">${money(n)}</span>${sub ? `<span class="sub">${sub}</span>` : ''}`; };
@@ -3938,15 +3933,11 @@
     })();
     const partText = (p, linked) => `${p.less ? 'less ' : ''}${linked ? calcLink(mny(p.v)) : mny(p.v)} ${linked ? esc(p.of) : p.of}`;
     const paidAll = gapParts.map((p) => partText(p, true)).join('<br>');
-    // Pie beside the fund table: each fund's share of the spending (or revenue, on the Income tab) of all the funds listed.
-    const pieItems = data.map((d) => ({ label: d.fund, v: vo(S.k === 'revenue' ? d.rev : d.exp), href: homeHash({ f: d.raw }) }));
-    const fundPie = sidePieHTML('pie-fund', `Share of ${seriesLabel(k)} ${S.k === 'revenue' ? (gross ? 'revenue' : 'income') : 'spending'} by fund`, pieItems);
-    if (fundPie) $('re-wrap').insertAdjacentHTML('beforeend', fundPie);
     const trTh = trCol ? `<th scope="col" class="num">${trHead}<span class="sub">not income</span></th>` : '';
     const trTd = (d) => (trCol ? `<td class="num">${d.tr ? cell(d, d.tr, 'transfers in') : '—'}</td>` : '');
     const diffHead = trCol ? `${revHead} and transfers minus spending` : `${revHead} minus spending`;
     $('re-table').innerHTML = `<thead><tr><th scope="col">Fund</th><th scope="col" class="num">${revHead}</th>${trTh}<th scope="col" class="num">Spending</th><th scope="col" class="num">${diffHead}</th></tr></thead>
-      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td>${trTd(d)}<td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(d.gap, esc(d.paid))}</td></tr>`).join('')}</tbody>
+      <tbody>${data.map((d) => `<tr><th scope="row">${esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td>${trTd(d)}<td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(d.gap, esc(d.paid))}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td>${trCol ? `<td class="num">${tTr ? fig(tTr) : '—'}</td>` : ''}<td class="num">${fig(tExp)}</td><td class="num">${dcell(gapAll, paidAll)}</td></tr></tfoot>`;
     const tr = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'transfer' && r.v);
     const chg = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'charge' && r.v);
@@ -4006,7 +3997,6 @@
       reNote = `<p class="panel-note" style="margin-top:12px">${base}${trNote}${pay.length ? ' ' + pay.join(' ') : ''}${tieNote} <a href="${termHref('term-income')}">What counts as income</a></p>`;
     }
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
-    if (fundPie) drawSidePie('pie-fund', pieItems);
   }
 
   /* ---------- department / bureau pages ---------- */
@@ -7005,7 +6995,7 @@
   function thinFundsHTML(k) {
     if (!thinChangeData()) return '';
     return `<section class="panel" aria-labelledby="re-title"><h2 class="panel-title" id="re-title">Income vs. Spending by Fund: ${esc(seriesLabel(k))}</h2>
-      <div class="chart-box"><canvas id="re-chart" role="img" aria-label="Income and spending by fund"></canvas></div>
+      <div class="fund-meters" id="re-meters"></div>
       <div class="with-pie" id="re-wrap"><div class="table-scroll"><table class="table" id="re-table"></table></div></div></section>`;
   }
   function thinChangesPage() {
