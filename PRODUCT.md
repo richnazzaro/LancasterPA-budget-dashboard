@@ -38,7 +38,7 @@ Data comes from the city's budget PDFs, extracted and validated by a pipeline wi
 
 ## Brand Commitments
 
-- Name: Lancaster Budget Dashboard. Header carries the disclaimer "This is an independent project, not associated with the City of Lancaster." (set in each government's `government.yaml` `text.tagline`; the County's reads "not associated with the County of Lancaster").
+- Name: Lancaster Budget Dashboard. The top bar on phones and tablets carries the disclaimer (the desktop left menu leaves it out, owner 2026-12-22; the Overview's opening line and the footer say the site is independent) "This is an independent project, not associated with the City of Lancaster." (set in each government's `government.yaml` `text.tagline`; the County's reads "not associated with the County of Lancaster").
 - Binding visual constraints from the owner: no floating cards, and an accessible color theme drawn from traditional colors for money. `DESIGN.md` holds the rules they became.
 
 ## Evidence on Hand

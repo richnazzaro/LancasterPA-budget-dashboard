@@ -1001,6 +1001,9 @@ a.src { white-space: nowrap; }
 .phone-toc a[aria-current="page"] { font-weight: 700; }
 @media (max-width: 1099.98px) { .rail-sub { display: none; } }
 @media (min-width: 1100px) { .jump { display: none; } }
+/* The left menu leaves the independence line out for room (owner, 2026-12-22): the Overview's opening line and the
+   footer say it. The top bar of narrower screens keeps it. */
+@media (min-width: 1100px) { .tagline { display: none; } }
 
 /* Phones: text links and the brand get a 44px target */
 @media (max-width: 767px) {
