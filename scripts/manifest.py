@@ -264,6 +264,13 @@ def government_entry(gov: govconfig.Gov, site: dict, tax_rows: list) -> dict | N
         "text": _text(gov, kind),
         "doc_folders": _doc_folders(gov),
     }
+    # The spending categories that count as pay and benefits (kinds/<kind>.yaml `pay_categories`), for the Overview's
+    # Staff summary (web/app.js payTotal). scripts/check_dataset.py checks each name is a category the budget prints.
+    if kind.get("pay_categories"):
+        entry["pay_categories"] = list(kind["pay_categories"])
+    # Everyday words the search box understands (kinds/<kind>.yaml `search_words`, web/app.js searchWords).
+    if kind.get("search_words"):
+        entry["search_words"] = [dict(x) for x in kind["search_words"]]
     # A year that does not start in January is shown by its label (a July-June year stored as 2027 shows as "2026–27",
     # decision D1); a calendar year needs nothing, and the site shows the stored year as it is.
     if gov["fiscal_year"]["start_month"] != 1:

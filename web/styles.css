@@ -42,7 +42,7 @@
   --mint: var(--sel);
   --gold: var(--cmp);
   --cat-1: #1a1d1b; --cat-2: #6b7770; --cat-3: #8a7a2c; --cat-4: #938f80; --cat-5: #5f7f8f; --cat-6: #4d6b86; --cat-7: #8a5a44; --cat-8: #3b4a42;
-  --cat-other: #d0d4cd;
+  --cat-other: #888f89;
   --red: #a12626;
   --blue: #1d5a3a;        /* focus ring */
   --cal-deadline: #1d5a3a; /* budget calendar: the rule and "Deadline" label on a date the charter sets */
@@ -68,7 +68,7 @@
   --accent: #7fc99b; --link: #7fc99b;
   --footer-bg: #0b100d; --footer-fg: #d3dbd5;
   --cat-1: #eef1ec; --cat-2: #98a59c; --cat-3: #d0bd5e; --cat-4: #b8b09a; --cat-5: #8fb0c0; --cat-6: #8aa9c6; --cat-7: #d19a82; --cat-8: #c2cdc5;
-  --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
+  --cat-other: #66746b; --red: #ef7b6f; --blue: #7fc99b;
   --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
   --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
   --who-public: var(--cat-3);
@@ -84,7 +84,7 @@
     --accent: #7fc99b; --link: #7fc99b;
     --footer-bg: #0b100d; --footer-fg: #d3dbd5;
     --cat-1: #eef1ec; --cat-2: #98a59c; --cat-3: #d0bd5e; --cat-4: #b8b09a; --cat-5: #8fb0c0; --cat-6: #8aa9c6; --cat-7: #d19a82; --cat-8: #c2cdc5;
-    --cat-other: #4a5750; --red: #ef7b6f; --blue: #7fc99b;
+    --cat-other: #66746b; --red: #ef7b6f; --blue: #7fc99b;
     --cal-deadline: #7fc99b; --cal-deadline-fg: #0d1410;
     --cal-next: #eef1ec; --cal-next-fg: #101512; --cal-next-tint: #18201b;
     --who-public: var(--cat-3);
@@ -152,6 +152,9 @@ main:focus { outline: none; }
      moves under it rather than pushing it below the first screen. */
   .mv-head { display: flex; flex-direction: column; }
   .mv-head > .mv-next { order: 1; }
+  /* The fund note closes the head on a phone, under the deck and the Next line: the verdict leads, and the note
+     tying the fund to the all-funds total follows it (owner, 2026-12-22). */
+  .mv-head > .mv-fundnote { order: 2; margin: 14px 0 0; }
   .search-toggle { display: inline-flex; padding: 8px 0; width: 44px; }
   .search-toggle[aria-expanded="true"] { background: var(--fg); color: var(--bg); }
   .jump-search:not(.is-open) { display: none; }
@@ -359,7 +362,7 @@ body:has(#view > .view-loading) .site-header .header-row { visibility: hidden; }
   .table th.num { min-width: 78px; }
   .hide-sm { display: none; }
   .pct { display: block; }
-  .table.tight { font-size: 11px; }
+  .table.tight { font-size: 12px; }
   .table.tight th, .table.tight td { padding: 8px 4px; }
   .table .num { white-space: normal; }
   .table .num .sub { display: none; } /* a source line under the amount has no room in a 70px column; the panel note names both sources instead */
@@ -524,7 +527,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 .explain-item dd strong { color: var(--fg); font-weight: 600; }
 .explain-item.is-on { border-left-color: var(--sel); }
 .explain-item.is-on dt { font-weight: 700; }
-.explain-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--fg); border-radius: 2px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+.explain-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--fg); border-radius: 2px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
 .explain .define-more { margin: 4px 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .explain:not([hidden]) { animation: explain-open .16s ease-out; }
@@ -564,8 +567,8 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
      block -- the order the markup is written in, lifted above the page's other sections. */
   #view .mv-panel { order: -1; }
   /* The merged Overview opens with its own title: the view bar is a control, and on a phone it sat above the
-     verdict. Head, then contents, then the bar. */
-  body.mv-home #view .mv-intro { order: -6; }
+     verdict. Head, then the opening line and the contents, then the bar. */
+  body.mv-home #view .mv-intro { order: -4; margin-top: 10px; }
   body.mv-home #view .page-head { order: -5; }
   body.mv-home #view .phone-toc { order: -4; }
   body.mv-home #view .controls { order: -3; }
@@ -789,7 +792,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 /* The rail-width list: one column, the level word stacked over the name, so a long name keeps the full width
    instead of one word per line beside the chip. */
 #jump-list.jump-narrow li { grid-template-columns: minmax(0, 1fr); }
-#jump-list.jump-narrow .jt { grid-row: auto; font-size: 11px; }
+#jump-list.jump-narrow .jt { grid-row: auto; font-size: 12px; }
 .export-btn { flex: none; }
 @media (max-width: 767px) {
   .header-row { flex-wrap: wrap; }
@@ -865,12 +868,13 @@ a.src { white-space: nowrap; }
   .header-actions { order: 2; }
   .site-header nav { order: 3; flex: 1 1 100%; min-width: 0; border-top: 1px solid var(--border); }
   .site-nav { padding: 2px 0 0; gap: 0 16px; flex-wrap: wrap; overflow-x: visible; } /* the sections wrap onto a
-     second row rather than scrolling: with Capital plan there are eight, and a hidden one is a worse trade than one more
-     line of header (2026-12-04) */
+    second row from 768 to 1099px rather than scrolling (2026-12-04); on phones they are one swipeable row instead
+    (owner, 2026-12-22), so the opening sentence reaches the first screen -- see the phone block below */
   .jump-search { order: 4; flex: 1 1 100%; max-width: none; margin: 0; }
 }
 /* Phones: the header was 390px of an 812px screen, so the Overview's own lines and the first figures started below the
-   fold. The sections still wrap (no hidden entry), each link keeps its 44px target; what goes is the padding around them. */
+   fold. The sections are one swipeable row here (the owner's pick, 2026-12-22) so the opening sentence reaches the
+   first screen; each link keeps its 44px target, and what goes is the padding around them and the second row. */
 @media (max-width: 767px) {
   .header-row { padding-top: 12px; padding-bottom: 12px; gap: 8px 12px; }
   /* The wordmark and the disclaimer take the full width; the City / County / School switch shares its row with the search
@@ -886,7 +890,15 @@ a.src { white-space: nowrap; }
   .header-actions { grid-area: actions; }
   .entity-switch { margin: 0; }
   .site-nav li { padding: 0; }
-  .site-nav { padding-top: 0; }
+  /* One swipeable row: the sections no longer wrap to a second header line on a phone. The row scrolls sideways with
+     a fade at the right edge; the 28px end padding lets the last entry scroll clear of the fade (app.js
+     scrollNavCurrent keeps the current entry clear of it too). The scrollport would clip an outset focus ring, so
+     the ring sits inside the link here. */
+  .site-nav { padding: 0 28px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a:focus-visible { outline-offset: -2px; }
   /* The compact controls bar: "Comparing:" and the cue left the values 125px, so "2027 Revised · 2026 Projected ·…" lost
      the fund. The cue keeps only its chevron (the button's label still says "Change view"), and the values may take a third line. */
   .controls-compact-vals { -webkit-line-clamp: 3; }
@@ -900,6 +912,8 @@ a.src { white-space: nowrap; }
   .header-row { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 28px; padding: 0; }
   .brand { gap: 8px; }
   .wordmark { font-size: 21px; line-height: 1.08; }
+  .entity-switch { display: flex; align-self: stretch; } /* all three buttons inside the menu's column */
+  .entity-switch a { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
   .site-nav { flex-direction: column; gap: 0; overflow: visible; padding: 2px 0 0; border-top: 1px solid var(--fg); }
   .site-nav li { border-bottom: 1px solid var(--border); padding: 2px 0; }
   .site-nav a { display: flex; min-height: 44px; border-bottom: 0; border-left: 3px solid transparent; padding-left: 12px; margin-left: -3px; width: 100%; box-sizing: border-box; } /* width keeps the -3px shift from pushing the link 3px past the rail's right edge (a sideways scrollbar under classic scrollbars) */
@@ -985,8 +999,18 @@ a.src { white-space: nowrap; }
 .rail-sub a[aria-current="location"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .rail-h { display: block; margin: 8px 0 2px 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .rail-sections ul { list-style: none; margin: 0; padding: 0; }
+/* On this page is folded in the left menu so more of the main entries fit (owner, 2026-12-22). */
+.rail-fold > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0 0 0 8px; }
+.rail-fold > summary::-webkit-details-marker { display: none; }
+.rail-fold > summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.rail-fold[open] > summary::before { transform: rotate(45deg); }
+.phone-toc .rail-h { margin: 4px 0 2px; }
+.phone-toc a[aria-current="page"] { font-weight: 700; }
 @media (max-width: 1099.98px) { .rail-sub { display: none; } }
 @media (min-width: 1100px) { .jump { display: none; } }
+/* The left menu leaves the independence line out for room (owner, 2026-12-22): the Overview's opening line and the
+   footer say it. The top bar of narrower screens keeps it. */
+@media (min-width: 1100px) { .tagline { display: none; } }
 
 /* Phones: text links and the brand get a 44px target */
 @media (max-width: 767px) {
@@ -1144,7 +1168,6 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .table th .hist-toggle::before { content: ""; position: absolute; left: 5px; top: 5px; width: 7px; height: 7px; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); transform: rotate(-45deg); transition: transform .15s; }
 .table th .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 3px; }
 .table th .hist-toggle::after { content: ""; position: absolute; inset: -12px; } /* a 44px hit area; nothing visible changes */
-.table th .hist-toggle:hover::before { border-color: var(--sel); }
 .table th .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* The home flow's ledger rows: the same chevron, inline before the department's name, opening the history as a list row. */
 .mv-nm.has-hist { padding-left: 16px; position: relative; }
@@ -1153,15 +1176,44 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mv-nm .hist-toggle { position: absolute; left: 0; top: 50%; margin-top: -9px; z-index: 1; display: block; appearance: none; background: none; border: 0; padding: 0; width: 14px; height: 18px; cursor: pointer; color: inherit; min-height: 0; }
 .mv-nm .hist-toggle::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
 .mv-nm .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 4px; }
-.mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -3px -12px; } /* a 24px-tall hit area; a taller one would reach the next row's arrow */
-.mv-nm .hist-toggle:hover::before { border-color: var(--sel); }
+.mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -3px -12px; } /* the desktop hit area, 24px tall; phones grow it to 44px (see the coarse-pointer rule below) */
 .mv-nm .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Every control whose arrow opens or closes something in place — the disclosure chevrons and the
+   browser's own summary triangle — turns its arrow to the selected green on hover and on keyboard
+   focus, so the control reads as live; the focus outlines and the underlines stay as they are. The
+   hover rules sit inside (hover: hover) so a phone tap cannot leave an arrow stuck green; the focus
+   rules stand alone. Arrows that show a figure rising or falling (.up, .down, .mv-arrow) are not
+   controls and keep their colours. */
+@media (hover: hover) {
+  .li-toggle:hover::before,
+  .table th .hist-toggle:hover::before,
+  .mv-nm .hist-toggle:hover::before,
+  .org-about > summary:hover::before,
+  .explain-toggle:hover::before,
+  .phone-toc summary:hover::before,
+  .rail-fold > summary:hover::before,
+  .controls-compact:hover .controls-compact-cue::before,
+  summary:hover::marker { border-color: var(--sel); color: var(--sel); }
+}
+.li-toggle:focus-visible::before,
+.table th .hist-toggle:focus-visible::before,
+.mv-nm .hist-toggle:focus-visible::before,
+.org-about > summary:focus-visible::before,
+.explain-toggle:focus-visible::before,
+.phone-toc summary:focus-visible::before,
+.rail-fold > summary:focus-visible::before,
+.controls-compact:focus-visible .controls-compact-cue::before,
+summary:focus-visible::marker { border-color: var(--sel); color: var(--sel); }
 .mv-ledger .mv-hist { list-style: none; padding: 2px 0 18px; }
 .mv-ledger .mv-hist .trend-legend { justify-content: flex-start; }
 .mv-ledger .mv-hist .li-hist-body, .mv-ledger .mv-hist .chart-box { width: 0; min-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .mv-nm .hist-toggle::before { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .hist-toggle::before { transition: none; } }
 @media (max-width: 767px) { .table th .hist-toggle { top: 11px; } }
+/* Phones and coarse pointers: the history arrow's hit area grows to 44x44 (18+26 tall, 14+30 wide). The rows are at
+   least 44px tall and hold one arrow each, so areas centred on the name do not reach the next row's arrow. */
+@media (max-width: 767px), (pointer: coarse) { .mv-nm .hist-toggle::after { inset: -13px -13px -13px -17px; } }
 @media (prefers-reduced-motion: reduce) { .li-toggle::before { transition: none; } }
 .li-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 0; }
 .table tbody tr.li-hist:hover { background: none; }
@@ -1202,9 +1254,9 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-strip-grid { position: relative; display: grid; grid-template-columns: var(--cols, repeat(var(--n), minmax(0, 1fr)) minmax(0, 1.2fr)); grid-template-rows: auto 14px auto; }
 .cal-mh { grid-row: 1; padding: 0 4px 0 0; overflow: hidden; }
 .cal-mh span { display: inline-block; padding: 4px 7px; background: var(--fg); color: var(--bg); font: 700 12px/14px var(--font); letter-spacing: .1em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.cal-mh.is-empty span { padding: 4px 0 2px; background: none; color: var(--muted); font-size: 10px; letter-spacing: .02em; }
+.cal-mh.is-empty span { padding: 4px 0 2px; background: none; color: var(--muted); font-size: 12px; letter-spacing: .02em; }
 .cal-mh.is-new-year span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--fg); } /* a ring marks the start of the budget year */
-.cal-mh-tied span { max-width: 100%; padding: 4px 0 4px 8px; background: none; color: var(--muted); border-left: 1px dashed var(--border-strong); font-size: 11px; line-height: 15px; letter-spacing: .04em; white-space: normal; }
+.cal-mh-tied span { max-width: 100%; padding: 4px 0 4px 8px; background: none; color: var(--muted); border-left: 1px dashed var(--border-strong); font-size: 12px; line-height: 15px; letter-spacing: .04em; white-space: normal; }
 .cal-band { grid-row: 2; grid-column: 1 / span var(--n); align-self: center; border-top: 2px solid var(--fg); }
 .cal-month { grid-row: 3; position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 6px 6px 0 5px; border-left: 1px solid var(--border); }
 .cal-month.is-empty { border-left: 0; }
@@ -1215,10 +1267,9 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-chip:hover .cal-chip-t, .cal-chip:focus-visible .cal-chip-t { text-decoration: underline; }
 .cal-chip-tx { display: flex; flex-direction: column; min-width: 0; }
 .cal-chip-t { font-weight: 600; overflow-wrap: break-word; hyphens: manual; }
-.cal-chip-flag { width: fit-content; margin-bottom: 3px; padding: 0 4px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 10px/14px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cal-chip-flag { width: fit-content; margin-bottom: 3px; padding: 0 4px; background: var(--cal-next); color: var(--cal-next-fg); font: 700 12px/14px var(--font); letter-spacing: .04em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cal-chip-flag.is-o { padding: 0 3px; background: none; color: var(--muted); border: 1px solid currentColor; font-weight: 600; }
 .cal-chip.is-past .cal-chip-t { color: var(--muted); font-weight: 400; }
-.cal-chip.is-past .cal-sw { opacity: .6; }
 .cal-chip.is-next { outline: 2px solid var(--cal-next); outline-offset: 2px; background: var(--cal-next-tint); }
 /* The step's number, in the who-acts colour of its first-named actor; dashed when it has no fixed month. The same
    number sits beside the step in the list below. The colours are tokens (--who-*) and the names come from calendar.yaml `actors`. */
@@ -1228,7 +1279,7 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cal-sw.w-public { background: var(--who-public); }
 .cal-sw.is-tied { background: var(--bg); color: var(--fg); border: 2px dashed currentColor; }
 .cal-today-mark { position: absolute; top: 0; left: calc(var(--frac) * 100%); z-index: 2; height: 24px; border-left: 2px dashed var(--fg); pointer-events: none; }
-.cal-today-tab { position: absolute; top: 0; left: 3px; padding: 1px 4px; background: var(--fg); color: var(--bg); font: 700 10px/13px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.cal-today-tab { position: absolute; top: 0; left: 3px; padding: 1px 4px; background: var(--fg); color: var(--bg); font: 700 12px/15px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .cal-today-div { display: none; }
 .cal-key-today { display: inline-block; height: 16px; vertical-align: -3px; border-left: 2px dashed var(--fg); }
 .cal-key .cal-sw { min-width: 14px; height: 14px; vertical-align: -2px; }
@@ -1270,14 +1321,14 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .cal-strip-grid { display: flex; flex-direction: column; }
   .cal-band, .cal-mh, .cal-today-mark { display: none; }
   .cal-month { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; min-height: 34px; padding: 6px 0 6px 58px; border-top: 1px solid var(--border); border-left: 0; }
-  .cal-month::before { content: attr(data-m); position: absolute; left: 0; top: 7px; padding: 3px 6px; background: var(--fg); color: var(--bg); font: 700 11px/14px var(--font); letter-spacing: .08em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cal-month::before { content: attr(data-m); position: absolute; left: 0; top: 7px; padding: 3px 6px; background: var(--fg); color: var(--bg); font: 700 12px/14px var(--font); letter-spacing: .04em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cal-month.is-new-year::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--fg); }
   .cal-month.is-empty:not(.has-today), .cal-month-tied:empty { display: none; }
   .cal-month.has-today { padding-top: 6px; }
   .cal-month-tied { padding-left: 0; border-top: 1px dashed var(--border-strong); }
   .cal-month-tied::before { content: "No fixed month"; position: static; flex: 1 1 100%; padding: 0; background: none; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
   .cal-chip { flex: 1 1 100%; flex-direction: row; gap: 5px; }
-  .cal-today-div { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; font: 700 11px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .cal-today-div { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; font: 700 12px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
   .cal-today-div::after { content: ""; flex: 1; border-top: 2px dashed var(--fg); }
 }
 @container (max-width: 639px) {
@@ -1316,7 +1367,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .wc-tiles + .tl-flag { margin: -16px 0 24px; }
 .tl-test { margin-top: 28px; }
 .tl-test > p { margin: 0 0 12px; }
-.tl-test .table-scroll + p { margin-top: 12px; }
+.tl-test .table-scroll + p:not(.scroll-hint), .tl-test .scroll-hint + p { margin-top: 12px; } /* tableScrollHints() puts its line, hidden or not, right after the table */
 .tl-table th[scope="row"] { white-space: nowrap; }
 .tl-base-l { color: var(--muted); font-size: 14px; margin-right: 4px; }
 .tl-row-over td:last-child { color: var(--fg); }
@@ -1429,7 +1480,6 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   .cal-next-line, .cal-today-mark, .cal-today-div, .cal-chip-flag, .cal-next-tag, .cal-passed-tag { display: none; }
   .cal-chip.is-next { outline: 0; background: none; }
   .cal-chip.is-past .cal-chip-t { color: inherit; font-weight: 600; }
-  .cal-chip.is-past .cal-sw { opacity: 1; }
   .cal-step.is-next { padding-left: 0; padding-right: 0; background: none; outline: 0; }
   .cal-step.is-past .cal-title, .cal-step.is-past .cal-plain { color: inherit; }
 }
@@ -1454,7 +1504,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
   margin-top: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .mv-side { min-width: 0; }
 .mv-side.mv-right { text-align: left; }
-.mv-lbl { display: block; font: 600 11px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mv-lbl { display: block; font: 600 12px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .mv-side .mv-lbl { margin-bottom: 9px; }
 /* A department page's detail switch (Spending / Income) and the line table's kind chips: one square chip row, the
    chosen one inked, under the table's tools. */
@@ -1468,7 +1518,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-fig { display: block; font: 700 clamp(29px, 4.4vw, 45px)/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; }
 .mv-fig a { color: inherit; text-decoration: none; }
 .mv-fig a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.mv-fig .calc-tag { font-size: 11px; vertical-align: 8px; letter-spacing: .04em; }
+.mv-fig .calc-tag { font-size: 12px; vertical-align: 8px; letter-spacing: .04em; }
 /* both totals in ink: neither side is "the selected figure", so neither claims the accent. */
 .mv-delta { display: block; margin-top: 8px; font: 500 14px/1.3 var(--font); color: var(--muted); }
 .mv-delta .mv-arrow { font-style: normal; color: var(--fg); }
@@ -1497,7 +1547,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    The step itself is the largest type in the block; the note under it explains in words. */
 .mv-taxes { margin: 0 0 14px; max-width: 74ch; }
 .mv-taxes > div { margin: 0 0 12px; }
-.mv-taxes dt { display: block; font: 600 11.5px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.mv-taxes dt { display: block; font: 600 12px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
 .mv-taxes dd { display: block; margin: 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
 .mv-taxes dd b { display: block; margin: 0 0 3px; font: 700 clamp(21px, 2vw, 27px)/1.15 var(--serif);
   letter-spacing: -0.015em; color: var(--fg); text-wrap: balance; }
@@ -1506,9 +1556,16 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    or a long source label pushes the page 45px wide at 320. */
 .mv-taxes a.src { white-space: normal; }
 .mv-go { display: inline-block; margin-top: 3px; }
+/* More detail, the Overview's last block: a page's name, then the line that says what it holds. */
+.table.more-detail th { width: 13em; text-align: left; font-weight: 600; vertical-align: top; }
+.table.more-detail td { white-space: normal; }
+.table.more-detail td .calc-tag { display: inline; }
+.table.more-detail td .calc-tag::before { content: "("; }
+.table.more-detail td .calc-tag::after { content: ")"; }
+@media (max-width: 640px) { .table.more-detail th, .table.more-detail td { display: block; width: auto; } .table.more-detail th { border-bottom: 0; padding-bottom: 0; } .table.more-detail td { padding-top: 2px; } }
 
 .mv-flow { margin-top: 22px; }
-.mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--font); }
+.mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 12px/1 var(--font); }
 .mv-scale { position: relative; height: 16px; }
 .mv-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .mv-scale span[data-first] { transform: none; }
@@ -1516,7 +1573,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-scale span:last-child { transform: translateX(-100%); }
 .mv-bars { position: relative; padding-bottom: 6px; }
 .mv-row { display: grid; grid-template-columns: 76px 1fr 132px; align-items: center; margin-top: 6px; }
-.mv-who { font: 700 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+.mv-who { font: 700 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
 .mv-barwrap { position: relative; height: 44px; }
 /* --mv-tone is the bar's colour. Both sides use the ink: a green out and a grey in ranked the two halves
    of one account and contradicted the site's own fund chart, which colours income green. Set one of these
@@ -1530,7 +1587,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 /* The largest segment names itself on the bar: whole words only, wrapped rather than broken mid-word, and the
    share dropped once the segment is too narrow to hold both (container query on .mv-seg below). */
 /* The measuring twin of .mv-lbin: laid out with the same font and width, but never clamped, hidden and out of flow. */
-.mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 11.5px/1.15 var(--font);
+.mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 12px/1.15 var(--font);
   color: var(--bg); max-width: 100%; overflow: hidden; box-sizing: border-box; padding: 0 10px; /* the breathing room the segment used to carry */
   white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; text-align: left;
   overflow: hidden; text-overflow: ellipsis; }
@@ -1544,7 +1601,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-seg:focus { outline: none; }
 /* The value chip, in the page's ink so it reads like a stamp rather than a browser tooltip. */
 .mv-tip { position: absolute; z-index: 6; pointer-events: none; background: var(--fg); color: var(--bg);
-  font: 600 11.5px/1.4 var(--font); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
+  font: 600 12px/1.4 var(--font); letter-spacing: .01em; padding: 5px 8px; white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .22); }
 .mv-amt { text-align: right; font: 600 16.5px/1 var(--font); padding-left: 14px; white-space: nowrap; }
 .mv-out-row .mv-amt { color: var(--fg); }
@@ -1563,7 +1620,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .mv-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 26px; }
 .mv-led { display: flex; flex-direction: column; }
 .mv-lhead { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
-.mv-lh { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 600 11.5px/1 var(--font);
+.mv-lh { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 600 12px/1 var(--font);
   letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .mv-lh b { color: var(--fg); font-weight: 700; }
 .mv-sort { margin-left: auto; }
@@ -1571,7 +1628,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    list still maps onto the bar by colour. */
 .mv-sort { display: flex; align-items: center; gap: 2px; }
 .mv-sortb { min-height: 32px; padding: 0 8px; border: 0; background: none; cursor: pointer; color: var(--muted);
-  font: 600 11px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+  font: 600 12px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
 .mv-sortb:hover { color: var(--fg); }
 .mv-sortb[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
 @media (max-width: 767px) {
@@ -1642,7 +1699,18 @@ body.mv-home .mv-status { margin: 12px 0 0; }
 body.mv-home .wc-lede-sm { display: none; }
 /* A department or bureau page with the same deck under its figures: the What changed block does not repeat it. */
 #view:has(.mv-head .mv-deck) .wc-lede-sm { display: none; }
-body.mv-home .mv-status .status { font-size: 11px; }
+body.mv-home .mv-status .status { font-size: 12px; }
+/* Phones: the Overview opens tighter (owner, 2026-12-22) -- less air above the head, the stamp and the spread closer
+   to it -- so the deck reaches the first screen. These sit after the rules above on purpose: body.mv-home .mv-status
+   { margin: 12px 0 0 } would otherwise override the margin-top, same specificity, later in the file. */
+@media (max-width: 767px) {
+  body.mv-home .page { padding-top: 16px; }
+  body.mv-home .mv-status { margin-top: 6px; }
+  body.mv-home .mv-spread { margin-top: 12px; }
+  /* The toc's -16px tuck was set for the page head's margin; with the opening line now between them it cut
+     through the intro's last line, so on the Overview the toc sits below the intro's margin instead. */
+  body.mv-home .phone-toc { margin-top: 0; }
+}
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
    a 14px capital label, so the jump visibly arrives somewhere. */
@@ -1712,12 +1780,12 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
     .mv-scale span:nth-child(even):not(:last-child) { display: none; }
   }
   .mv-barwrap, .mv-bar { height: 36px; }
-  .mv-who { font-size: 11px; letter-spacing: .04em; }
+  .mv-who { font-size: 12px; letter-spacing: .04em; }
   /* The bar's in-bar name needs a segment wide enough to hold it; at 390 the first segment can be 41% of
      a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
   /* The name stays on the bar on a phone, wrapped over two or three lines; the segment clips it rather than
      running into its neighbour. */
-  .mv-lbin { font-size: 10.5px; line-height: 1.1; padding: 0 6px; }
+  .mv-lbin { font-size: 12px; line-height: 1.1; padding: 0 6px; }
   .mv-seg { padding: 0; }
   .mv-rule, .mv-gap { display: none; }
   .mv-bars { padding-bottom: 0; }
@@ -1795,18 +1863,18 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 .cap-summary th[scope="row"] { white-space: normal; }
 .cap-summary .cap-paid, .cap-summary .cap-n { display: block; font-weight: 400; font-size: .76rem; line-height: 1.3; color: var(--muted); }
 .cap-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 .9rem; }
-.cap-controls label { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap-controls label { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 /* The site's own select look (the arrow and the solid rule come from the global rule); only its width is set here,
    so it sizes to the fund's name instead of filling the row. */
 .cap-controls select { width: auto; min-width: 14rem; max-width: 100%; }
 .cap-count { font-size: .82rem; color: var(--muted); }
-.cap-h3 { margin: 1.5rem 0 .45rem; font: 600 .74rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); }
+.cap-h3 { margin: 1.5rem 0 .45rem; font: 600 .75rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); }
 .cap-facts { margin: .5rem 0 0; font-size: .84rem; line-height: 1.45; color: var(--muted); }
 .cap-dept th { padding: 1.1rem 0 .25rem; font: 600 .78rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--sel); border-bottom: 1px solid var(--border); }
 .cap-years-t { border-collapse: collapse; width: 100%; max-width: 44rem; margin: .15rem 0 .1rem; font-size: .88rem; }
 .cap-years-t th, .cap-years-t td { padding: .22rem .45rem; text-align: right; border-bottom: 1px dotted var(--border); }
 .cap-years-t th { text-align: right; font-weight: 400; color: var(--muted); white-space: nowrap; }
-.cap-years-t thead th { padding-bottom: .35rem; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.cap-years-t thead th { padding-bottom: .35rem; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
 .cap-years-t .num { text-align: right; } /* the house `.num` idiom: outranks the descendant `.table th` rule */
 .cap-zero, .cap-cut { color: var(--muted); }
 .cap-nil { color: var(--muted); }
@@ -1847,7 +1915,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 a.src.cite.prj-c { white-space: normal; } /* a document link inside a sentence is prose: it wraps (amounts stay nowrap) */
 .prj-status { margin-top: .6rem; }
 .prj-link { margin-top: .5rem; }
-section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
+section[id^="sec-prj-"] .table-scroll + .panel-note, section[id^="sec-prj-"] .scroll-hint + .panel-note { margin-top: 20px; }
 .prj-cap { caption-side: top; text-align: left; padding: 0 0 .5rem; font-weight: 600; color: var(--fg); }
 .prj-list { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 62ch; }
 .prj-list li { margin: .3rem 0; }
@@ -1893,6 +1961,7 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 }
 .scroll-hint { margin: 6px 0 0; font-size: .8rem; line-height: 1.35; color: var(--muted); }
 .scroll-hint::before { content: "\2192  "; }
+.scroll-hint:not([hidden]) + .panel-note { margin-top: 14px; } /* a note's own -6px top margin would crowd the hint */
 
 /* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
    a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page
@@ -1924,12 +1993,12 @@ section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
 .gx-eq { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 2px 7px; min-width: 0; }
 .gx-t { display: inline-flex; flex-direction: column; }
 .gx-n { font: 700 19px/26px var(--serif); color: var(--fg); }
-.gx-c { font: normal 11px/15px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.gx-c { font: normal 12px/15px var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .gx-op { font: 400 15px/26px var(--serif); color: var(--muted); white-space: nowrap; }
 .gx-bill .gx-n { color: var(--sel-ink); }
 .gx-empty .gx-n { color: var(--muted); }
 .gx-unc { font-size: 12px; font-weight: 400; color: var(--muted); }
-.gx-eq .calc-tag, .tx-table tfoot .calc-tag { font-size: 11px; letter-spacing: .05em; }
+.gx-eq .calc-tag, .tx-table tfoot .calc-tag { font-size: 12px; letter-spacing: .05em; }
 @media (max-width: 767px) {
   /* Phones: the sum takes the cell's right-hand column, and wraps inside it rather than pushing the table wide. */
   .tx-table td .gx-eq { grid-column: 2; justify-content: flex-end; gap: 1px 6px; }

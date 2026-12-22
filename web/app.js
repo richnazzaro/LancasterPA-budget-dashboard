@@ -392,7 +392,8 @@
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
       r = parts[2] === 'bureau' && parts[3] ? { name: 'bureau', dept: parts[1], bureau: parts[3] } : { name: 'dept', dept: parts[1] };
-    } else if (parts.length) r = { name: 'missing' }; // any other path is not a page
+    } else if (DETAIL_SLUGS.includes(parts[0])) r = { name: 'detail', slug: parts[0] }; // one of the Overview's long sections on a page of its own; whether this government has it is decided where it is drawn (detailPage), from the same data the build uses
+    else if (parts.length) r = { name: 'missing' }; // any other path is not a page
     return { r, q, ent };
   }
   function applyQuery(q) {
@@ -444,7 +445,7 @@
     return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
   const balanceHash = (o) => eh(`fund-balance?${query(o)}`);
-  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'staff-roles' ? (o) => eh(`staff-roles?${query(o)}`) : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
+  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'detail' ? (o) => eh(`${route.slug}?${query(o)}`) : route.name === 'staff-roles' ? (o) => eh(`staff-roles?${query(o)}`) : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
   /* A proposal the governing body has adopted before its adopted book is out (government.yaml `text.adoption`): the
@@ -535,6 +536,13 @@
       return [e ? resLabel(e) : `${yl(S.y)}: ${balStamp()}`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
     }
     if (route.name === 'staff-roles') return seriesLabel(key(S.y, S.m)); // the Staff roles page has Budget year only
+    if (route.name === 'detail') { // a detail page's bar names only the controls it carries
+      const dp = [];
+      if (/id="f-y"/.test(fields)) dp.push(seriesLabel(key(S.y, S.m)));
+      if (/id="f-c"/.test(fields)) dp.push(S.c ? seriesLabel(S.c) : 'No comparison');
+      if (/id="f-f"/.test(fields)) dp.push(fn(S.f) || 'All funds');
+      return dp.join(' · ');
+    }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
     return parts.join(' · '); // the bar names the selections only: year, comparison and fund
@@ -543,7 +551,7 @@
     const summary = esc(controlsSummary(fields));
     // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
     // compares nothing, so it carries no label.
-    const label = isReserve() || route.name === 'staff-roles' ? '' : 'Comparing';
+    const label = isReserve() || route.name === 'staff-roles' || route.name === 'detail' ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
       <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
@@ -662,7 +670,7 @@
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- multi-year trend and printed-total notes ---------- */
-  let trendScope = null;
+  let trendScope = null, trendBare = false; // trendBare: the Over time pane, one line only
   function trendData(scope) {
     const pts = [];
     for (const y of years().slice().sort((a, b) => a - b)) {
@@ -766,7 +774,8 @@
   // The legend under a trend: one entry per kind of figure the points hold (shared by Totals by Year and a line item's
   // history). Totals by Year draws two lines, the money out and the money in (`inPts`): each gets its own row in its own
   // colour with the same marks, so the solid line, the dashed projected year and the dotted projections read the same way
-  // on both. Returns the whole list (one <ul>, or two stacked), so a caller interpolates it as markup.
+  // on both. Owner: where the two are drawn together the money in is SEL (green) and the money out is the slate blue
+  // (--cat-6, PALETTE[5]). Returns the whole list (one <ul>, or two stacked), so a caller interpolates it as markup.
   function trendLegend(pts, inPts = null) {
     const marks = (p, c = {}) => {
       const has = (m) => p.some((x) => x.m === m && x.v != null);
@@ -783,8 +792,10 @@
     };
     const name = (c, t) => `<li class="lg-series"><i class="ln" style="border-top-color:${c}"></i>${esc(t)}</li>`;
     if (!inPts) return `<ul class="trend-legend" aria-hidden="true">${marks(pts)}</ul>`;
-    const inC = PALETTE[5] || SEL;
-    const rows = [name(SEL, SENT('trend_out_label')) + marks(pts, { line: SEL, diamond: PALETTE[0], revised: SEL }),
+    // The money in is SEL; the money out takes the slate blue, and each side's diamond, revision and projections carry
+    // that side's colour (trendChart draws the same).
+    const outC = PALETTE[5] || CMP, inC = SEL;
+    const rows = [name(outC, SENT('trend_out_label')) + marks(pts, { line: outC, diamond: outC, revised: outC, proj: outC }),
       name(inC, SENT('trend_in_label')) + marks(inPts, { line: inC, diamond: inC, revised: inC, proj: inC })];
     return rows.map((r) => `<ul class="trend-legend" aria-hidden="true">${r}</ul>`).join('');
   }
@@ -793,7 +804,7 @@
   // where the years are shown again out of context — the government's own note on a year it has since forecast
   // (`SENT('overview_forecast_note')`, a content/*.md block; a government with none shows nothing).
   function trendHTML(scope, title, { bare = false } = {}) {
-    trendScope = scope;
+    trendScope = scope; trendBare = bare;
     const pts = trendData(scope);
     if (!pts.some((p) => p.v != null)) return '';
     // Totals by Year draws the money in beside the money out, so the gap between them reads by eye. A department's or
@@ -832,8 +843,8 @@
   function drawTrend() {
     const cv = $('trend-chart');
     if (!cv || !window.Chart || !trendScope) return;
-    const inPts = trendIncome(trendScope);
-    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis'), false, inPts.some((p) => p.v != null) ? inPts : null));
+    const inPts = trendBare ? null : trendIncome(trendScope); // the same test as trendHTML(), so the chart and its legend agree
+    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis'), false, inPts?.some((p) => p.v != null) ? inPts : null));
   }
   /* The trend line chart for a list of points ({ y, m, v }, v null where there is no figure): Totals by Year, and the
      history of one line item (lineHistory). `axisEl` receives the note that the axis does not start at zero; `count`
@@ -844,42 +855,49 @@
     const yrs = [...new Set(pts.map((p) => p.y))];
     const projAt = new Set(pts.filter((p) => p.m === 'projection').map((p) => p.y));
     const main = yrs.map((y) => pts.find((p) => p.y === y && (p.m === 'actual' || p.m === 'projected' || p.m === 'budget' || p.m === 'budgeted')) || null);
+    // Owner: where the money in is drawn beside the money out, the money in is SEL (green) and the money out is the
+    // slate blue (--cat-6), and the out side's proposed diamond and projections take that colour too, so each side is
+    // one colour with the same marks. A chart that draws one side only keeps today's colours: the line stays SEL.
+    const inOn = !!inPts && inPts.some((p) => p.v != null);
+    const outC = inOn ? PALETTE[5] || CMP : SEL, inC = SEL, prC = inOn ? outC : PALETTE[0], prjC = inOn ? outC : CMP;
     const dot = (m, c) => ({ label: LABEL[m], data: yrs.map((y) => pts.find((p) => p.y === y && p.m === m)?.v ?? null), borderColor: c, backgroundColor: c, showLine: false, pointRadius: 5, pointHoverRadius: 7 });
     const datasets = [{
-      label: 'Actual / Projected', data: main.map((p) => p?.v ?? null), borderColor: SEL, borderWidth: 2, tension: 0, spanGaps: true,
-      pointRadius: 4, pointHoverRadius: 6, pointBorderColor: SEL, pointBackgroundColor: (c) => (main[c.dataIndex]?.m === 'projected' ? SURFACE : SEL),
+      label: 'Actual / Projected', data: main.map((p) => p?.v ?? null), borderColor: outC, borderWidth: 2, tension: 0, spanGaps: true,
+      pointRadius: 4, pointHoverRadius: 6, pointBorderColor: outC, pointBackgroundColor: (c) => (main[c.dataIndex]?.m === 'projected' ? SURFACE : outC),
       segment: { borderDash: (c) => (main[c.p1DataIndex]?.m === 'projected' ? [6, 4] : undefined) },
     }];
-    // Proposed is a hollow ink diamond. Revised is the figure the page is about, so it is a solid green dot, joined to the
-    // last Actual/Projected point by a dashed line: the reader can see where the revision lands. Where there is no revised
-    // figure (a proposal year, as in the County), the proposal is the newest figure, so it gets the same dashed join.
+    // Proposed is a hollow ink diamond. Revised is the figure the page is about, so it is a solid dot in the side's
+    // colour, joined to the last Actual/Projected point by a dashed line: the reader can see where the revision lands.
+    // Where there is no revised figure (a proposal year, as in the County), the proposal is the newest figure, so it
+    // gets the same dashed join.
     const prPt = pts.filter((p) => p.m === 'proposed' && p.v != null).pop();
     const rvPt = pts.filter((p) => p.m === 'revised' && p.v != null).pop();
     if (prPt && !rvPt) {
       const pi = yrs.indexOf(prPt.y), ai = main.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < pi).pop();
-      if (ai != null) datasets.push({ label: LABEL.proposed, data: yrs.map((y, i) => (i === pi ? prPt.v : i === ai ? main[ai].v : null)), borderColor: PALETTE[0], backgroundColor: PALETTE[0], borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0 });
+      if (ai != null) datasets.push({ label: LABEL.proposed, data: yrs.map((y, i) => (i === pi ? prPt.v : i === ai ? main[ai].v : null)), borderColor: prC, backgroundColor: prC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0 });
     }
-    if (prPt) datasets.push({ ...dot('proposed', PALETTE[0]), pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 9, backgroundColor: SURFACE, borderWidth: 2.5 });
+    if (prPt) datasets.push({ ...dot('proposed', prC), pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 9, backgroundColor: SURFACE, borderWidth: 2.5 });
     if (rvPt) {
       const ri = yrs.indexOf(rvPt.y), pi = main.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < ri).pop();
-      datasets.push({ label: 'Revised', data: yrs.map((y, i) => (i === ri ? rvPt.v : i === pi ? main[pi].v : null)), borderColor: SEL, backgroundColor: SEL, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false,
+      datasets.push({ label: 'Revised', data: yrs.map((y, i) => (i === ri ? rvPt.v : i === pi ? main[pi].v : null)), borderColor: outC, backgroundColor: outC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false,
         pointRadius: (c) => (c.dataIndex === ri ? 8 : 0), pointHoverRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointHitRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointBorderColor: SURFACE, pointBorderWidth: 2 });
     }
-    // Projections: a thin dotted ink-gray line with hollow points, continuing from the newest year's figure in view
-    // (Revised, else Proposed), over a shaded band labelled "Projection". Gray, not green: it is not the figure being read.
+    // Projections: a thin dotted line with hollow points, continuing from the newest year's figure in view
+    // (Revised, else Proposed), over a shaded band labelled "Projection". On a one-side chart it is ink-gray, not the
+    // side's colour: it is not the figure being read. Where the money in is drawn beside it, each line keeps its own
+    // colour in the band, so the two projections stay distinguishable.
     const prPts = pts.filter((p) => p.m === 'projection' && p.v != null);
     if (prPts.length) {
       const nm = defaultMeasure(D.newest_year), anchor = pts.find((p) => p.y === D.newest_year && p.m === nm && p.v != null);
       const ai = anchor ? yrs.indexOf(anchor.y) : -1;
       const at = (i) => (i === ai ? anchor.v : prPts.find((p) => p.y === yrs[i])?.v ?? null);
-      datasets.push({ label: LABEL.projection, data: yrs.map((_, i) => at(i)), borderColor: CMP, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
-        pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: CMP, pointBorderWidth: 1.5 });
+      datasets.push({ label: LABEL.projection, data: yrs.map((_, i) => at(i)), borderColor: prjC, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
+        pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: prjC, pointBorderWidth: 1.5 });
     }
-    // The money-in line (Totals by Year): the same marks in its own colour, so the gap between the two lines reads by
-    // eye. Solid for the year's figures, dashed where the year is a projection of the year's end, dotted with hollow
-    // points for the projection years. The money-in line keeps its own colour in the projection band: the out line's
-    // grey there would leave the two lines indistinguishable.
-    const inC = PALETTE[5] || SEL, inL = SENT('trend_in_label'), inOn = !!inPts && inPts.some((p) => p.v != null);
+    // The money-in line (Totals by Year): the same marks in SEL green, the money out in the slate blue, so the gap
+    // between the two lines reads by eye. Solid for the year's figures, dashed where the year is a projection of the
+    // year's end, dotted with hollow points for the projection years.
+    const inL = SENT('trend_in_label');
     if (inOn) {
       const im = yrs.map((y) => inPts.find((p) => p.y === y && (p.m === 'actual' || p.m === 'projected' || p.m === 'budget' || p.m === 'budgeted')) || null);
       const il = (m) => `${inL} · ${LABEL[m]}`;
@@ -2467,20 +2485,31 @@
     // An amount: a total (totalOf) shows as printed or as this site's sum, like everywhere else; a figure handed in
     // already marked calculated links to what that means; anything else links to its page.
     const amt = (g, calc) => (g.t ? fig(g.t, { text: money(g.v) }) : calc ? `${calcLink(money(g.v))}${CALC_TAG}` : src(money(g.v), k, g.d, g.p));
-    // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
+    // A name carries a chevron: its history opens under the row, in the list's shape, one at a time. A
+    // spending row's chevron carries the department's index (data-hist); an income row's carries the
+    // source's key (data-hist-src) — mountFlowHistory tells the two apart. The chevron's column is
+    // reserved for the whole ledger once any row carries one, so a row without a history (fewer than two
+    // years of figures) does not pull its name out of line with the others.
+    const folded = groups.find((g) => g.other);
+    const hasTog = (g) => g.hist != null || g.src != null;
+    const arrows = groups.some(hasTog) || (folded ? folded.other.some(hasTog) : false);
     const tog = (g) => (g.hist != null
-      ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
+      ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>`
+      : g.src != null
+        ? `<button type="button" class="hist-toggle" data-hist-src="${esc(g.src)}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>`
+        : '');
+    const nm = `<span class="mv-nm${arrows ? ' has-hist' : ''}">`;
     // The remainder is a segment of the bar, not a row: the fold below the five carries it (mvFold).
     const rows = groups.filter((g) => !g.other).map((g, i) => {
-      const href = g.href || `#sec-income-sources`;
-      const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
+      // An income source's name opens the Income sources page: the Overview no longer carries that table, so the
+      // link is a page, keeping the selections in view. A row with its own href (a department) keeps it.
+      const href = g.href || eh(`income-sources?${query()}`);
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
-        <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
+        ${nm}${tog(g)}<a href="${esc(href)}">${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
-    const folded = groups.find((g) => g.other);
     const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
-      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
+      ${folded.other.map((g) => `<li class="mv-lrow mv-sub" data-v="${g.v}" data-d="${g.v - g.cmp}">${nm}${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc || folded.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
     return `<ul class="mv-ledger">${rows}${more}</ul>
@@ -2502,9 +2531,15 @@
     if (ds.length < 2) return '';
     const total = totalOf(list, k).v, notes = new Map();
     const calc = ds.every((d) => !sel.get(d) || !sel.get(d).x);
+    // These rows are departments that hold only income, so the chevron opens the department's revenue
+    // history — trendData read as revenue, because the page's own kind is spending (S.k is 'expense' on
+    // the Overview, and the scope has to say revenue itself). Fewer than two years of figures: no
+    // chevron, as in the ledgers.
     const body = ds.map((d) => {
       const t = sel.get(d), c = cmp.get(d)?.v || 0, v = t ? t.v : 0, sh = total > 0 ? (v / total) * 100 : 0;
-      return `<tr><th scope="row"><a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
+      const yrs = new Set(trendData({ dept: d, kind: 'revenue' }).filter((p) => p.v != null).map((p) => p.y)).size;
+      const tog = yrs >= 2 ? `<button type="button" class="hist-toggle" data-hist-rev="${d}" aria-expanded="false"><span class="sr-only">Show ${esc(O.departments[d].name)} year by year</span></button>` : '';
+      return `<tr><th scope="row"${tog ? ' class="has-hist"' : ''}>${tog}<a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
     }).join('');
     return `<div class="mv-split" id="income-split"><h3 class="mv-lh"><b>${esc(SENT('income_split_title', 'Income by area'))}</b></h3>
       <p class="panel-note">${esc(SENT('income_split_note', ''))}</p>
@@ -2518,7 +2553,19 @@
     const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
     const axMax = Math.ceil(axTop / axStep) * axStep;
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id, t: i.sel && 'calc' in i.sel ? i.sel : null, bta: i.bta || null }));
-    const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null }));
+    // The Overview's flow gives its income rows the same year-by-year chevron the spending rows carry.
+    // Each row carries its source's key — the source incomeGroups() grouped its lines under, from the
+    // account's own source and never from the row's position or its printed spelling — and opens the
+    // shared income points (incomeSourcePoints) under it. A department page's flow has no history
+    // handler on either side, so its rows carry no key. Fewer than two years of figures: no chevron,
+    // there is no line to draw.
+    const flowSrc = mergedHome() ? incomeSourcePoints() : null;
+    const inAll = inGroups.map((g) => {
+      const src = g.key != null ? g.key : flowSrc && g.rows && g.rows.length ? sourceKey(sourceOf(g.rows[0])) : null;
+      const h = src != null && flowSrc ? flowSrc.pts.get(src) : null;
+      const yrs = h ? new Set(h.pts.filter((p) => p.v != null).map((p) => p.y)).size : 0;
+      return { name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null, src: yrs >= 2 ? src : null };
+    });
     const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
     const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, opts.inNoun || 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
@@ -2806,11 +2853,7 @@
         if (d) { d.open = true; d.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); }
         return;
       }
-      const name = s.dataset.mvsrc;
-      const btn = [...document.querySelectorAll('#sec-income-sources .is-toggle')].find((b) => b.textContent.trim() === name);
-      if (btn) { btn.click(); btn.closest('tr').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); return; }
-      const sec = document.getElementById('sec-income-sources');
-      if (sec) sec.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (s.dataset.mvsrc) navigate(eh(`income-sources?${query()}`)); // an income segment opens the page its row's name opens
     });
   }
 
@@ -3502,6 +3545,181 @@
       <p class="panel-note after">${note} ${noteGroups}</p></section>`;
   }
 
+  /* ---------- The Overview's short Staff summary and the More detail list (owner 2026-12-21) ----------
+     The Overview carries up to three facts about staff and one ruled list of links to the detail pages. Nothing is
+     typed in here: the pay sum reads the lines the kinds file names (`pay_categories`), the position facts read the
+     same schedule the What changed tile reads, the staff counts read the files the Staff section reads, and the links
+     are the detail pages this government has. Every figure links to its source or carries the calculated tag. */
+
+  // Fill a kinds-text template's {slot}s. The same shape as the `say()` the other panels define locally.
+  const stSay = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), String(t ?? ''));
+  // The spending categories that count as pay and benefits (kinds/<kind>.yaml `pay_categories`), as category indexes.
+  const payCatIdx = () => (CFG?.pay_categories || []).map((n) => D.categories.indexOf(n)).filter((i) => i >= 0);
+  /* Pay and benefits for the fund and figure in view: totalOf() over the expense lines whose category is a pay
+     category, so the amount carries the calculated tag where the book prints no total for exactly these lines. Null
+     where the fund has no pay lines (a utility fund), so the fact is left out entirely. */
+  function payTotal(k) {
+    const idx = payCatIdx();
+    if (!idx.length) return null;
+    const list = scoped(k, { kind: 'expense' }).filter((r) => idx.includes(r.cat));
+    return list.length ? totalOf(list, k) : null;
+  }
+  /* The What changed positions tile's facts, extracted so the Overview's Staff summary and the tile read one
+     computation and never disagree: the class, the fund's totals, the real change, the moved-in/out counts and the
+     schedule's own count. Null where there is no schedule for this government or fund, so neither shows. */
+  function posTileFacts(c) {
+    const P = c && c.positions;
+    if (!P || S.k === 'revenue') return null;
+    const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
+    if (!T) return null;
+    const mv = movedPositions(P, cls, S.f), real = T.at - T.af;
+    const lead = real > 0 ? `${sgn(real, fmtN)} new ${clsWord('', real !== 1)}` : real < 0 ? `${fmtN(-real)} ${clsWord('', real !== -1)} cut` : `No new ${clsWord('')}`;
+    const parts = [];
+    if (mv.into) parts.push(`${fmtN(mv.into)} moved in from other funds`);
+    if (mv.out) parts.push(`${fmtN(mv.out)} moved out to other funds`);
+    if (mv.between) parts.push(`${fmtN(mv.between)} moved between funds, no change to the total`);
+    const pt = cls === 'FT' && ST ? P.totals[tk]?.PT : null;
+    const withPt = pt && pt.t ? `; with ${fmtN(pt.t)} part-time, ${fmtN(T.t + pt.t)}, the count on the Staff page` : '';
+    // Where the tile counts full-time positions and Staff counts every position, the note gives both, so the two counts
+    // are seen to be one schedule (critique 2026-12-06). The link opens the Positions section of What changed.
+    const counted = `Budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule${withPt ? ', full-time' : ''}: ${calcLink(fmtN(T.t))} ${CALC_TAG}${withPt}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`;
+    return { cls, real, lead, parts, counted };
+  }
+  /* The largest staffing change by department in the fund in view, from the same per-department counts the department
+     pages state (changes.json `summary`), every position counted. `why` names what of it is not hiring: positions that
+     moved between funds with their work, and an office one of the two books prints no schedule page for. */
+  function staffLargestDept(c) {
+    const by = c && c.summary?.[S.f || 'all']?.d;
+    if (!by) return null;
+    const [di, p] = Object.entries(by).filter(([, x]) => x.pos && Math.abs(x.pos.t - x.pos.f) > 0.001)
+      .map(([d, x]) => [+d, x.pos]).sort((a, b) => Math.abs(b[1].t - b[1].f) - Math.abs(a[1].t - a[1].f))[0] || [];
+    if (!p) return null;
+    const why = [];
+    if (p.moved_in) why.push(`${fmtN(p.moved_in)} moved in from other funds`);
+    if (p.moved_out) why.push(`${fmtN(p.moved_out)} moved out to other funds`);
+    const said = why.length ? [`${listWords(why)}.`] : [];
+    if (p.missing) {
+      // The offices are the ones the schedule comparison names (changes.json `artifacts`), by the site's own unit names.
+      const side = p.missing > 0 ? 'from' : 'to';
+      const units = [...new Set((c.positions?.artifacts || []).filter((a) => a.kind === 'missing_schedule' && a.side === side
+        && O.units[a.unit].dept === di && (!S.f || a.fund === S.f)).map((a) => O.units[a.unit].name))];
+      const where = units.length ? `the ${esc(listWords(units))}` : 'an office';
+      said.push(`${why.length ? 'Another ' : ''}${fmtN(Math.abs(p.missing))} are in ${where}, which ${units.length > 1 ? 'have' : 'has'} no page in the ${esc(String(parseKey(c[side]).y))} position schedule.`);
+    }
+    return { name: O.departments[di].name, from: p.f, to: p.t, why: said.join(' ') };
+  }
+  /* The newest staff count for a government with no positions schedule: the County's staff counts (its newest year,
+     from its audit report) or the School District's roles (the state's file). The count, the year or date it is from,
+     and the source its Staff section prints. Null where there is none, so the fact is left out. */
+  function staffNewestCount() {
+    if (has('staff_counts')) {
+      const yrs = SC.get(CFG.data_path)?.measures?.employees_full_time?.years || [];
+      const last = yrs.length ? yrs[yrs.length - 1] : null;
+      if (last && last.total) return { when: yl(last.year), html: srcDoc(fmtN(last.total), last.total_doc, last.total_page) };
+    }
+    if (has('roles')) {
+      const R = ROLES.get(CFG.data_path);
+      const last = (R?.years || []).slice().sort((a, b) => a.year - b.year).pop();
+      if (last && last.people) return { when: yl(last.year), html: rolesLink(R, fmtN(last.people), last.year) };
+    }
+    return null;
+  }
+  /* General Fund spending per resident, the figure the Per resident page's first row computes: the newest budget
+     year's General Fund spending over the population for that year. Null where the government has no population or
+     no General Fund, so the More detail line shows without its figure. */
+  function perResidentPrimary() {
+    if (!SENT('per_resident_title') || !popRows().length) return null;
+    const y = D.newest_year, k = key(y, defaultMeasure(y));
+    if (!series(k)) return null;
+    const gf = D.funds.indexOf(primFund());
+    if (gf < 0) return null;
+    const t = totalOf(rows(k).filter((r) => !isRevenue(r) && r.fund === gf), k);
+    const p = popFor(y);
+    if (!t || !t.v || !p) return null;
+    return { t, p, calc: Math.round(t.v / p.population), year: y };
+  }
+  /* The Overview's Staff summary: up to three facts in the same ruled list shape as "What it costs you", then a link
+     to the Staff page. Fact a (pay and benefits) follows the fund, year and comparison in view; fact b (full-time
+     positions) shows only where the What changed tile would show it, and the Overview's tile is then dropped so the
+     two never repeat; fact c is the largest staffing change by department where the budget prints a positions
+     schedule, and otherwise the newest staff count with the year it is from, said plainly not to be a count for the
+     budget year in view. */
+  function staffSummaryHTML(k, total, cmp) {
+    const rows = [];
+    // a) Pay and benefits: the amount, its share of the spending in view, and the change on the comparison figure.
+    const payT = payTotal(k);
+    if (payT && total && total.v) {
+      const share = pctOf(payT.v, total.v), notes = new Map();
+      const amount = fig(payT, { notes, what: `${SENT('staff_pay_label')}, ${seriesLabel(k)}` });
+      const payC = S.c && series(S.c) ? payTotal(S.c) : null, d = payC ? payT.v - payC.v : 0;
+      const chg = payC && Math.round(d) ? ` ${stSay(SENT('staff_pay_change'), { change: deltaHTML(d, payC.v, mny), figure: esc(seriesLabel(S.c)) })}` : '';
+      rows.push({ label: esc(SENT('staff_pay_label')),
+        dd: `<b>${amount}</b> <span class="mv-why">${stSay(SENT('staff_pay_fact'), { share: fmtPct(share), scope: S.f ? `${esc(fn(S.f))} spending` : 'spending' })}${chg}</span>${gapNotes(notes)}` });
+    }
+    // b) Full-time positions: the same facts the What changed tile states (posTileFacts), for the newest year only, as
+    // that panel is.
+    const c = CH && S.y === D.newest_year ? changeCmp() : null;
+    const facts = posTileFacts(c);
+    if (facts) {
+      rows.push({ label: esc(SENT(facts.cls === 'FT' ? 'staff_positions_label' : 'staff_positions_label_other')),
+        dd: `<b>${facts.lead}.</b> <span class="mv-why">${facts.parts.length ? `${facts.parts.join('; ')}. ` : ''}${facts.counted}</span>` });
+    }
+    // c) The largest staffing change by department, or the newest staff count where the budget prints no schedule.
+    const largest = facts ? staffLargestDept(c) : null;
+    if (largest) {
+      rows.push({ label: esc(SENT('staff_largest_label')),
+        dd: `<b>${stSay(SENT('staff_largest_fact'), { department: esc(largest.name), from: fmtN(largest.from), to: fmtN(largest.to) })}</b>${largest.why ? ` <span class="mv-why">${largest.why}</span>` : ''}` });
+    } else if (!has('staffing')) {
+      const newest = staffNewestCount();
+      if (newest) rows.push({ label: esc(SENT('staff_count_label')),
+        dd: `<b>${newest.html}</b> <span class="mv-why">${stSay(SENT('staff_count_fact'), { when: esc(newest.when) })} ${stSay(SENT('staff_count_caveat'), { year: esc(yl(S.y)) })}</span>` });
+    }
+    if (!rows.length) return '';
+    const body = rows.map((r) => `<div><dt>${r.label}</dt><dd>${r.dd}</dd></div>`).join('');
+    return `<section class="panel" id="sec-staff-summary" tabindex="-1" aria-labelledby="sst-t">
+      <h2 class="panel-title" id="sst-t">${esc(SENT('staff_summary_title'))}</h2>
+      <dl class="mv-taxes">${body}</dl>
+      ${staffSource() ? `<a class="mv-go" href="${esc(eh(`staff?${query()}`))}">${esc(SENT('staff_page_link'))}</a>` : ''}</section>`;
+  }
+  /* The Overview's More detail list: one ruled row per detail page this government has, in the agreed order, each
+     with the page's title as a link and one short line saying what it holds. Three rows carry a figure a renderer
+     already computes — the debt page's budget-year payments, the income page's income total in view, the per-resident
+     page's General Fund spending per resident — through the shared functions those renderers use, so no second
+     formula. A figure the selection does not have leaves its line without one. The School District's Fund Balance
+     page is linked here while the Overview links it nowhere else. */
+  function moreDetailHTML(inc) {
+    const pages = detailPages();
+    if (!pages.length && !CFG.fund_balance_page) return '';
+    const notes = new Map();
+    const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
+    const debt = budgetLines((CFG.debt_service || {}).codes || []);
+    const perres = perResidentPrimary();
+    // Debt payments can sit in several funds while the figures around them are one fund's: say so.
+    const debtSay = debt && debt.parts.length > 1 && SENT('more_debt_figure_funds') ? 'more_debt_figure_funds' : 'more_debt_figure';
+    // A form's borrowing and transfers are not in the income total: name the ones this year has (formFinancingParts).
+    const other = formFinancingParts(key(S.y, S.m));
+    const left = other ? [other.borrowing > 0.5 ? 'borrowing' : '', other.transfer > 0.5 ? 'transfers' : ''].filter(Boolean) : [];
+    const incSay = left.length && SENT('more_income_figure_less') ? 'more_income_figure_less' : 'more_income_figure';
+    const row = (href, title, text, figure) => `<tr><th scope="row"><a href="${esc(href)}">${esc(title)}</a></th><td>${esc(text)}${figure ? ` ${figure}` : ''}</td></tr>`;
+    const line = (slug, text, figure = '') => (bySlug[slug] ? row(bySlug[slug].href, bySlug[slug].title, text, figure) : '');
+    const rows = [
+      line('staff', SENT('more_staff')),
+      line('debt-and-pensions', SENT('more_debt'), debt ? `${stSay(SENT(debtSay), { year: esc(yl(debt.y)), amount: debt.whole })} ${CALC_TAG}` : ''),
+      line('funds', SENT('more_funds')),
+      line('income-sources', SENT('more_income'), inc && inc.v ? stSay(SENT(incSay), { amount: fig(inc, { notes, what: SENT('detail_income_title') }), left: listWords(left) }) : ''),
+      line('departments', SENT('more_departments')),
+      line('spending-so-far', SENT('more_bta')),
+      line('per-resident', SENT('more_perres'), perres ? `${stSay(SENT('more_perres_figure'), { amount: calcLink(money(perres.calc)), fund: esc(fn(primFund())) })} ${CALC_TAG}` : ''),
+    ].filter(Boolean);
+    // The School District's Fund Balance page: linked here while the Overview links it nowhere else.
+    const balance = CFG.fund_balance_page ? row(balanceHash(), SENT('fund_balance_title'), SENT('more_balance')) : '';
+    if (!rows.length && !balance) return '';
+    return `<section class="panel" id="sec-more" tabindex="-1" aria-labelledby="more-t">
+      <h2 class="panel-title" id="more-t">${esc(SENT('more_title'))}</h2>
+      <table class="table more-detail" aria-labelledby="more-t"><tbody>${rows.join('')}${balance}</tbody></table>
+      ${gapNotes(notes)}</section>`;
+  }
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -3546,21 +3764,21 @@
       if (D.granularity && D.granularity[k] === 'department') {
         return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}
+        ${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
-        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${btaPanelHTML()}${departmentsPanelHTML(k)}
-        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
+        ${thinFlowHTML(k)}
+        ${thinFundsHTML(k)}
+        ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
       return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
+      ${mergedCostsHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
-      ${btaPanelHTML()}
-      ${departmentsPanelHTML(k)}
-      ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${bondScheduleHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${fundFlowPanelHTML(k)}
+      ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -3667,10 +3885,11 @@
     const anyTr = data.some((d) => d.tr);
     if (window.Chart) {
       // Transfers in sit on the end of the fund's income bar in the neutral color, so the bar reaches what the fund has
-      // to spend while the income part stays distinct.
+      // to spend while the income part stays distinct. The income part is SEL and the spending bar the slate blue
+      // (--cat-6), the owner's colours where the two sides are drawn together.
       const sets = [{ label: revHead, data: data.map((d) => vo(d.rev)), backgroundColor: SEL, borderRadius: 0, stack: 'in' }];
       if (anyTr) sets.push({ label: `${trHead} (not income)`, data: data.map((d) => vo(d.tr)), backgroundColor: OTHER_COLOR, borderRadius: 0, stack: 'in' });
-      sets.push({ label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[1], borderRadius: 0, stack: 'out' });
+      sets.push({ label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[5] || CMP, borderRadius: 0, stack: 'out' });
       charts.push(new Chart($('re-chart'), {
         type: 'bar',
         data: { labels: data.map((d) => d.fund.replace(/ Fund$/, '')), datasets: sets },
@@ -4153,13 +4372,27 @@
   }
   // The books rename a group from year to year ("Water Revenues", "Water Revenue"; "&" and "and"; a hyphen added): one row for them.
   const sourceKey = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
-  function incomeSourcesHTML() {
-    srcPts = new Map();
-    if ((S.k !== 'revenue' && !mergedHome()) || isReserve()) return '';
+  /* Every income source's year-by-year figures, in one place: the Income Sources table's rows and the
+     Overview's income chevrons read this, so a row's figure and the history under it are one computation,
+     never a second one. A book year groups the series' revenue lines by the same sourceOf()/sourceKey()
+     incomeGroups() groups them by — a line's source in every year is the one it has in the newest budget
+     that prints it — and totals each source the way the table does: the printed total where the book prints
+     one for exactly its lines, the line itself where it is one, else this site's sum. A year its reports
+     print only at department level has no series to group: its points are the reports' own account groups
+     (thinIncomeHist), keyed by the group's words. It reads budget.json and the Fund selector directly —
+     never the Income Sources panel's markup — so it works with that panel off the page, which it is about
+     to be. */
+  function incomeSourcePoints() {
+    if (D.granularity && D.granularity[key(S.y, S.m)] === 'department') {
+      // A department-level year: the reports' own account groups, as the thin Income Sources table reads them.
+      const pts = new Map();
+      for (const [nk, h] of thinIncomeHist()) pts.set(nk, { name: h.name, money: true, pts: [...h.pts.values()].sort((a, b) => a.y - b.y) });
+      return { thin: true, scols: [], bySrc: new Map(), label: new Map(), totals: new Map(), pts };
+    }
     const scols = [];
     for (const y of years().slice().sort((a, b) => a - b)) for (const m of ORDER) if (series(key(y, m))) scols.push(key(y, m));
     for (const y of projectionYears()) scols.push(key(y, 'projection')); // the city's projections, after the newest year
-    const bySrc = new Map(), totals = new Map(), notes = new Map(), label = new Map();
+    const bySrc = new Map(), totals = new Map(), label = new Map();
     // A line's source in every year is the one it has in the newest budget that prints it (same account, same fund): the books
     // rename their groups over the years ("Public Safety Revenues" became "Public Safety - Police Fees") and the projections
     // book prints one group, "Revenue", so grouping each year by its own printed name would break a source's trend.
@@ -4186,7 +4419,20 @@
         bySrc.get(s).set(k, { v: t.v, k, d: t.d, p: t.p, t });
       }
     }
+    // The year-by-year points: the chart's and the Income Sources fold's, keyed by the source.
+    const pts = new Map();
+    for (const [s, cells] of bySrc) pts.set(s, { name: label.get(s), money: true, pts: scols.map((k) => { const c = cells.get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) });
+    return { thin: false, scols, bySrc, label, totals, pts };
+  }
+  function incomeSourcesHTML() {
+    srcPts = new Map();
+    if ((S.k !== 'revenue' && !mergedHome()) || isReserve()) return '';
+    // The year-by-year figures live in the shared function (incomeSourcePoints): the Overview's income
+    // chevrons open the same points, by the same keys, with the panel off the page.
+    const { bySrc, label, totals, pts } = incomeSourcePoints();
     if (!bySrc.size) return '';
+    const sk = key(S.y, S.m); // the selected figure and the comparison figure: the two the table shows (the history unfolds every year)
+    const notes = new Map();
     // Same columns as the line items and the Departments ledger: comparison, selected figure, signed change, share. A source with
     // nothing in either shown figure is left out (its history says nothing about this comparison).
     const val = (s, k) => bySrc.get(s).get(k)?.v || 0;
@@ -4195,7 +4441,7 @@
     const selTotal = totals.get(sk), cmpTotal = S.c ? totals.get(S.c) : null;
     const shareBase = selTotal ? selTotal.v : names.reduce((t, s) => t + Math.max(0, val(s, sk)), 0);
     const multi = names.length > 1;
-    names.forEach((s, i) => srcPts.set(`i${i}`, { name: label.get(s), money: true, pts: scols.map((k) => { const c = bySrc.get(s).get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) }));
+    names.forEach((s, i) => srcPts.set(`i${i}`, pts.get(s)));
     // A source the books print in one of the two years shown only: the other year is blank (the site's dash for a
     // figure that is not there), never "No figures" — the row has a figure, just not in that year.
     const none = '<span class="missing">—</span>';
@@ -4596,9 +4842,12 @@
       });
     });
   }
-  /* After the home's flow panel is drawn: a department's name in either ledger opens its history under the row, in the
-     list's shape, one at a time — the same content the table home folds into a row, scoped to the department the line
-     names. */
+  /* After the home's flow panel is drawn: a name in either ledger opens its history under the row, in the
+     list's shape, one at a time — the spending rows show the department's history, the same content the
+     table home folds into a row, scoped to the department the line names. Three rows open from here, told
+     apart by the attribute the chevron carries: a spending department (data-hist, its index in
+     O.departments), an income source (data-hist-src, its source key) and an income-only department of the
+     Income by area table (data-hist-rev, its index, read as revenue). */
   function mountFlowHistory() {
     const sec = $('sec-flow');
     if (!sec) return;
@@ -4608,8 +4857,11 @@
       const wasOpen = btn.getAttribute('aria-expanded') === 'true';
       closeHist();
       sec.querySelectorAll('li.mv-hist').forEach((r) => r.remove());
+      sec.querySelectorAll('tr.li-hist').forEach((r) => r.remove());
       sec.querySelectorAll('.hist-toggle[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
       if (wasOpen) return;
+      if (btn.dataset.histSrc != null) { openSourceHistory(btn); return; }
+      if (btn.dataset.histRev != null) { openSplitHistory(btn); return; }
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
@@ -4623,6 +4875,44 @@
         reset: () => notes.clear(),
         tail: () => gapNotes(notes),
       });
+    });
+  }
+  /* An income source's history under its row in the flow's ledger: the same year-by-year points the Income
+     Sources table charts for that source (incomeSourcePoints), matched by the source's key — the one the
+     row carries, never its position or its printed spelling. Labelled as income: the page's own kind is
+     spending, so nothing here may borrow the spending wording. */
+  function openSourceHistory(btn) {
+    const h = incomeSourcePoints().pts.get(btn.dataset.histSrc);
+    if (!h || !h.pts.some((p) => p.v != null)) return;
+    const notes = new Map(), what = h.name;
+    const li = btn.closest('li'), id = `mv-hist-src-${btn.dataset.histSrc.replace(/[^a-z0-9]+/gi, '-')}`;
+    li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}"></li>`);
+    btn.setAttribute('aria-expanded', 'true');
+    openHist(li.nextElementSibling, {
+      name: `${h.name} income`, pts: h.pts,
+      notesHTML: () => '',
+      cell: (p) => ('calc' in p.t ? fig(p.t, { notes, what }) : src(money(p.v), p.t.k, p.t.d, p.t.p)),
+      reset: () => notes.clear(),
+      tail: () => gapNotes(notes),
+    });
+  }
+  /* The Income by area table's rows are departments that hold only income: the chevron opens the department's
+     revenue history under its row, in the table's shape. The Overview's kind is spending (S.k is 'expense'
+     there), so the scope says revenue itself — trendData read at the page's kind would chart the
+     department's spending, which these departments do not have. */
+  function openSplitHistory(btn) {
+    const d = +btn.dataset.histRev, scope = { dept: d, kind: 'revenue' }, pts = trendData(scope);
+    if (!pts.some((p) => p.v != null)) return;
+    const notes = new Map(), name = O.departments[d].name;
+    const tr = btn.closest('tr'), id = `mv-hist-rev-${d}`;
+    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="${id}"><td colspan="${tr.cells.length}"></td></tr>`);
+    btn.setAttribute('aria-expanded', 'true');
+    openHist(tr.nextElementSibling.firstElementChild, {
+      name, pts,
+      notesHTML: (vis) => spikeNotes(scope, 'revenue', new Set(vis.map((p) => p.y))),
+      cell: (p) => fig(p.t, { notes, what: name }),
+      reset: () => notes.clear(),
+      tail: () => gapNotes(notes),
     });
   }
   function closeLineHistory(holder) {
@@ -5314,7 +5604,7 @@
     return `<p class="wc-badge"><span class="wc-badge-tag">Comparing ${tw} with ${fw}</span>${sw}</p>`;
   }
 
-  function tilesHTML(c, sc, { foot = true } = {}) {
+  function tilesHTML(c, sc, { foot = true, home = false } = {}) {
     const tiles = [];
     const ex = sc.expense, notes = new Map();
     const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
@@ -5324,28 +5614,15 @@
       const down = largestDeptTile(c, sc, 'down');
       if (down) tiles.push([...down, 'pair']);
     }
-    const ttl = taxChangeTile(c.to);
+    // On the Overview the tax tile is dropped where "What it costs you" is on the page: it would say the same rates.
+    // The positions tile is dropped where the Staff summary carries fact b: the same schedule, the same wording
+    // (posTileFacts). The What changed page keeps both.
+    const ttl = home && taxTiles(key(S.y, S.m)).length ? null : taxChangeTile(c.to);
     if (ttl) tiles.push(ttl);
-    const P = c.positions;
-    if (P && S.k !== 'revenue') {
-      const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
-      if (T) {
-        // Lead with the real change (new positions, cut or none), then what moved between funds with its work, then the
-        // schedule's own count: the gross change (real change plus moves) reads as hiring, which it is not.
-        const mv = movedPositions(P, cls, S.f), real = T.at - T.af;
-        const lead = real > 0 ? `${sgn(real, fmtN)} new ${clsWord('', real !== 1)}` : real < 0 ? `${fmtN(-real)} ${clsWord('', real !== -1)} cut` : `No new ${clsWord('')}`;
-        const parts = [];
-        if (mv.into) parts.push(`${fmtN(mv.into)} moved in from other funds`);
-        if (mv.out) parts.push(`${fmtN(mv.out)} moved out to other funds`);
-        if (mv.between) parts.push(`${fmtN(mv.between)} moved between funds, no change to the total`);
-        // The count itself comes first; the link opens the Positions section of What changed at its explanation. Where the
-        // tile counts full-time positions and Staff counts every position, the note gives both, so the two counts on the
-        // page are seen to be one schedule (critique 2026-12-06: 445.65 here against 476.65 under Staff).
-        const pt = cls === 'FT' && ST ? P.totals[tk]?.PT : null;
-        const withPt = pt && pt.t ? `; with ${fmtN(pt.t)} part-time, ${fmtN(T.t + pt.t)}, the count under Staff` : '';
-        tiles.push([cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(real), `${lead}${parts.length ? `; ${parts.join('; ')}` : ''}. Budgeted in the ${esc(P.to_label.replace(/ position schedule$/, ''))} schedule${withPt ? ', full-time' : ''}: ${calcLink(fmtN(T.t))} ${CALC_TAG}${withPt}. <a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">How this is counted</a>`]);
-      }
-    }
+    // Lead with the real change (new positions, cut or none), then what moved between funds with its work, then the
+    // schedule's own count: the gross change (real change plus moves) reads as hiring, which it is not.
+    const pos = home ? null : posTileFacts(c);
+    if (pos) tiles.push([pos.cls === 'FT' ? 'Full-time positions' : 'Positions', nDelta(pos.real), `${pos.lead}${pos.parts.length ? `; ${pos.parts.join('; ')}` : ''}. ${pos.counted}`]);
     const rc = parseKey(c.to).y === D.newest_year ? revisionCmp() : null; // the newest year's proposal and its revision
     const rk = S.k === 'revenue' && rc?.scopes[scopeName()]?.revenue ? 'revenue' : 'expense';
     if (rc?.scopes[scopeName()]?.[rk]) {
@@ -5714,7 +5991,7 @@
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
     const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false, home: true })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       ${other && !changeYears().includes(S.y) ? `<p class="wc-note">${esc(changeYearsNote())}</p>` : `<p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p>`}</section>`;
   }
 
@@ -5899,14 +6176,19 @@
 
   /* ---------- contents rail: where you are, and the sections of this page ---------- */
   let railScroll = null;
+  let railOpen = false; // the left menu's On this page fold: closed until the reader opens it, then kept as left from page to page
   function renderRail(here, onUnit) {
     document.querySelectorAll('#site-nav .rail-host, #site-nav .rail-sub, #view .phone-toc').forEach((n) => n.remove());
     if (railScroll) { window.removeEventListener('scroll', railScroll); railScroll = null; }
     // The outline hangs under the page you are on, never under another page.
     // A page with no entry of its own in the header (the School District's Fund balance: the owner has not decided on one) gets
     // its outline as a closing entry of the list, with no link of its own.
-    const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
+    // The pages the Overview's More detail list links hang under Overview (owner, 2026-12-22), on the Overview and on each
+    // of them, the one in view marked. The School District's Fund Balance page is one of them.
+    const onBalance = here === 'balance', more = !onUnit && (here === 'home' || onBalance) ? moreDetailLinks() : [];
+    const navHost = document.querySelector(`#site-nav a[data-nav="${onBalance && more.length ? 'home' : here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
+      if (more.length && sec.id === 'sec-more') return null; // its links are the group itself
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
       // The BTA section's rail entry carries the yearless label (owner, 2026-12-21); the
       // section's own title keeps the year.
@@ -5922,20 +6204,22 @@
       const cur = document.getElementById('page-h')?.textContent.trim();
       if (cur) trail.push(`<li><a href="${esc(selfHref())}" aria-current="page">${esc(cur)}</a></li>`);
     }
-    if (!trail.length && !secs.length) return;
+    if (!trail.length && !secs.length && !more.length) return;
+    const moreList = more.map((x) => `<li><a href="${esc(x.href)}"${x.on ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('');
     // A section that is hidden (the Tax page's Earned income tax change, until a rate gives it something to say) is no entry in
     // the outline and is never "current"; the entry is kept, hidden, so it comes back when the section does.
     const li = (x) => `<li${x.el.hidden ? ' hidden' : ''}><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`;
-    const list = secs.map(li).join('');
+    const list = more.length && secs.length < 2 ? '' : secs.map(li).join(''); // one section under its own page's name says nothing twice
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
-    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
+    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><details class="rail-fold"${railOpen ? ' open' : ''}><summary class="rail-h">On this page</summary><ul>${list}</ul></details></li>` : ''}${moreList ? `<li class="rail-sections"><span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul></li>` : ''}`;
+    ul.querySelector('.rail-fold')?.addEventListener('toggle', (e) => { railOpen = e.target.open; });
     if (navHost) navHost.appendChild(ul);
     else { const li = document.createElement('li'); li.className = 'rail-host'; li.appendChild(ul); $('site-nav').appendChild(li); }
-    // Phones have no rail: the same outline sits under the page heading, closed.
-    if (list) {
+    // Phones and narrow windows have no rail: the same outline and links sit under the page heading, closed.
+    if (list || moreList) {
       const pageHead = document.querySelector('#view .page-head, #view header');
       const d = document.createElement('details'); d.className = 'phone-toc';
-      d.innerHTML = `<summary>On this page</summary><ul>${secs.map(li).join('')}</ul>`;
+      d.innerHTML = `<summary>On this page</summary>${list ? `<ul>${list}</ul>` : ''}${moreList ? `<span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul>` : ''}`;
       pageHead?.insertAdjacentElement('afterend', d);
     }
     if (secs.length) {
@@ -5950,6 +6234,167 @@
       window.addEventListener('scroll', railScroll, { passive: true });
       railScroll();
     }
+  }
+  /* On a phone the header menu is one row that scrolls sideways (the CSS's doing). This keeps the current page's
+     entry from hiding off the right edge: it sets the list's scrollLeft so the entry is fully visible, clear of the
+     fade at the right edge. scrollLeft only — scrollIntoView could move the page itself — and no animation. Nothing
+     at all when the list fits (tablet and desktop) or the page has no entry of its own in the menu (a department or
+     bureau, where onRoute marks none current). Run after onRoute marks the entry; applyChrome has already shown or
+     hidden the entries this government has, before the first onRoute and on every one after. */
+  const NAV_FADE = 28; // the fade at the list's right edge the current entry stays clear of
+  function scrollNavCurrent() {
+    const list = $('site-nav');
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const a = list.querySelector(':scope > li > a[aria-current="page"]');
+    if (!a) return;
+    const lr = list.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    const want = ar.right - lr.left + list.scrollLeft - (list.clientWidth - NAV_FADE);
+    list.scrollLeft = Math.max(0, Math.min(want, list.scrollWidth - list.clientWidth));
+  }
+
+  /* ---------- Detail pages: the Overview's long sections on pages of their own ----------
+     One table drives all of them: each entry is an address (/<route>/<slug>/), the page's title, the controls its
+     sections actually read, whether this government has it, the renderers it calls, and what to mount after. The
+     Overview itself is untouched; these pages reuse the Overview's own section renderers, so for a fund, year, figure
+     and comparison a section shows exactly the figures it shows there. scripts/build_pages.py writes an address only
+     where `exists` holds, deciding from the same data (the manifest and budget.json), so an address the build writes
+     is a page this file draws, and any other address opens the site's "Page not found", never an empty page. */
+  const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'spending-so-far', 'per-resident'];
+  // The sections these pages took from the Overview, by element id: an old `?s=` link to one still finds it (onRoute).
+  const MOVED_SECTIONS = { 'sec-staff': 'staff', 'sec-owes': 'debt-and-pensions', 'sec-pensions': 'debt-and-pensions', 'sec-yearend': 'debt-and-pensions', 'sec-audited': 'funds', 'sec-income-sources': 'income-sources', 'sec-departments': 'departments', 'sec-bta': 'spending-so-far', 'sec-perres': 'per-resident' };
+  // Whether a page's sections have content for the government in view. Each test is the same gate its renderers use,
+  // read from the same data they read (D and CFG), so the build and this file cannot disagree.
+  const staffSource = () => has('staffing') || has('staff_counts') || has('roles');
+  const debtPensionsSource = () => {
+    const owes = !!SENT('owes_title') && ((((D.audited_debt || {}).rows) || []).some((r) => r.column === 'ending' && r.class === 'borrowing'));
+    const bond = has('bond_schedule') && !!SENT('bs_title');
+    const pensions = !!SENT('pension_title') && ((((D.pensions || {}).rows) || []).length > 0);
+    const yearEnd = !!D.reserve && !!D.debt && (((D.debt || {}).rows) || []).length > 0;
+    return owes || bond || pensions || yearEnd;
+  };
+  const fundsSource = () => has('audited') || D.funds.length > 1;
+  const incomeSourcesSource = () => has('income_sources');
+  const departmentsSource = () => !!O.flat;
+  const perResidentSource = () => !!SENT('per_resident_title') && ((((D.population || {}).rows) || []).length > 0);
+  const DETAIL_PAGES = [
+    { slug: 'staff', title: () => SENT('detail_staff_title'), kind: 'expense', exists: staffSource,
+      // The City's budgeted-positions section reads Budget year, Compare with and Fund; the County's staff counts take no
+      // part in any of them (its years are the documents' own); the School's roles section reads Budget year only.
+      controls: () => (has('staffing') ? ['ym', 'c', 'f'] : has('staff_counts') ? [] : has('roles') ? ['ym'] : []),
+      sections: () => overviewStaffHTML(),
+      after: () => { mountStaff(); mountStaffCounts(); mountRolesStaff(); } },
+    { slug: 'debt-and-pensions', title: () => SENT('detail_debt_title'), kind: 'expense', exists: debtPensionsSource,
+      // None of these panels reads a control: they show every year the audit and the forms print.
+      controls: () => [],
+      // The same order and arguments the merged Overview uses for this government and year.
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? `${owesHTML()}${pensionsHTML()}` : `${yearEndHTML()}${bondScheduleHTML()}${owesHTML(true)}${pensionsHTML()}`; },
+      after: () => { drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); } },
+    { slug: 'funds', title: () => SENT('detail_funds_title'), kind: 'expense', exists: fundsSource,
+      // The fund table reads Budget year (and the audit statement reads Budget year and Fund); Compare with changes neither.
+      controls: () => ['ym', 'f'],
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? thinFundsHTML(k) : `${fundFlowPanelHTML(k)}${auditedHTML()}`; },
+      after: () => { revExpAfter(); } },
+    { slug: 'income-sources', title: () => SENT('detail_income_title'), kind: 'revenue', exists: incomeSourcesSource,
+      controls: () => ['ym', 'c', 'f'],
+      // incomeSourcesHTML() reads the revenue side; the page forces it, as the merged Overview does for its own copy.
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? thinIncomeSourcesHTML() : incomeSourcesHTML(); },
+      after: () => { mountIncomeSources(); homePies.forEach(([id, items]) => drawSidePie(id, items)); } },
+    { slug: 'departments', title: () => V('department_plural'), kind: 'expense', exists: departmentsSource,
+      controls: () => ['ym', 'c', 'f'],
+      sections: () => departmentsPanelHTML(key(S.y, S.m)),
+      after: () => { mountDeptHistory(); } },
+    { slug: 'spending-so-far', title: () => SENT('bta_title'), kind: 'expense', exists: () => has('bta_progress'),
+      // The monthly report has no controls of its own: it is the primary fund's, for the report's own year. The page
+      // draws it at the primary fund and the newest year whatever the address carried, then puts the reader's
+      // selections back, so the link home keeps them. loadBta() fetches the report and redraws when it arrives.
+      controls: () => [],
+      sections: () => { const keep = { f: S.f, y: S.y, m: S.m }; S.f = primFund(); S.y = D.newest_year; S.m = defaultMeasure(D.newest_year); const html = btaPanelHTML(); S.f = keep.f; S.y = keep.y; S.m = keep.m; return html; },
+      after: () => { loadBta(); } },
+    { slug: 'per-resident', title: () => SENT('per_resident_title'), kind: 'expense', exists: perResidentSource,
+      // The figures are the government's newest-year figures over its population, for the primary fund and all funds
+      // together: no control changes them.
+      controls: () => [],
+      sections: () => perResidentHTML(),
+      after: () => {} },
+  ];
+  const detailPageEntry = (slug) => DETAIL_PAGES.find((p) => p.slug === slug) || null;
+  // The same decision scripts/build_pages.py makes, for a government whose data file this page has not loaded (the
+  // switch): from the manifest alone — its features, its text and its fund list.
+  function detailPageInManifest(g, slug) {
+    const feats = g.features || {}, txt = g.text || {};
+    if (slug === 'staff') return !!(feats.staffing || feats.staff_counts || feats.roles);
+    if (slug === 'debt-and-pensions') return !!(txt.owes_title || (feats.bond_schedule && txt.bs_title) || txt.pension_title || g.fund_balance_page);
+    if (slug === 'funds') return !!(feats.audited || (g.funds || []).length > 1);
+    if (slug === 'income-sources') return !!feats.income_sources;
+    if (slug === 'departments') return false; // org.flat is not in the manifest; only the government in view can confirm it
+    if (slug === 'spending-so-far') return !!feats.bta_progress; // the monthly Detail Budget to Actual report: the City only, where the build wrote bta.json
+    if (slug === 'per-resident') return !!txt.per_resident_title;
+    return false;
+  }
+  function detailPageExistsFor(govId, slug) { const e = detailPageEntry(slug); return govId === ENT ? !!(e && e.exists()) : detailPageInManifest(GOV(govId), slug); }
+  // The fund list a detail page's Fund control offers: All funds and the funds the figure has lines in, never the
+  // Reserve Fund — these pages have no reserve view, and an address naming it resets to the default fund, as on the
+  // other non-home pages.
+  function detailFundChoices() {
+    const present = new Set(rows(key(S.y, S.m)).map((r) => r.fund));
+    return [['', 'All funds'], ...D.funds.filter((f, i) => present.has(i) || f === S.f).map((f) => [f, fn(f)])];
+  }
+  // The controls bar with only the controls this page's sections read; a control the page does not use is left out
+  // rather than shown dead. The stamp sits in the page head (as on the merged Overview), so the bar carries none.
+  function detailControlsHTML(active) {
+    if (!active.length) return '';
+    const k = key(S.y, S.m);
+    let fields = '';
+    if (active.includes('ym')) fields += selField('f-y', 'ym', 'Budget year', figureOptions(figureKeys(), k));
+    if (active.includes('c')) {
+      const thinYear = !!(D.granularity && D.granularity[k] === 'department');
+      const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : compareKeys(k);
+      fields += selField('f-c', 'c', 'Compare with', figureOptions(cmpKeys, S.c, { none: true, off: k, offWhy: 'the budget year shown' }));
+    }
+    const fundList = [];
+    if (active.includes('f')) {
+      const choices = detailFundChoices();
+      choices.forEach(([v]) => fundList.push(v));
+      fields += selField('f-f', 'f', 'Fund', choices.map(([v, label]) => `<option value="${esc(v)}"${v === S.f ? ' selected' : ''}>${esc(label)}</option>`).join(''));
+    }
+    return controlsWrap(fields, '', explainHTML({ shown: active.includes('ym') ? [S.m] : [], comparing: active.includes('c') ? [mOf(S.c)] : [], funds: active.includes('f') ? fundList : [] }));
+  }
+  // One detail page: a plain link back to the Overview that keeps the selections, the heading with the year and figure
+  // in view and the site's status stamp, the controls the page uses, and the sections. An address the government has
+  // no content for is the site's "Page not found", never an empty page.
+  function detailPage(slug) {
+    const entry = detailPageEntry(slug);
+    if (!entry || !entry.exists()) return notFound('Page');
+    S.k = entry.kind; // the sections read the side the merged Overview forces; Income sources reads the revenue side
+    homePies = []; // the page's own pies, filled by its sections and drawn after
+    // A section that is silent for the fund in the address (a utility fund has no per-resident story) is drawn for the
+    // primary fund instead, so a link that carries the Overview's selections never opens a page with nothing on it. A
+    // year with nothing to show keeps the controls and says so.
+    let body = entry.sections();
+    if (!body.trim() && S.f !== DEFAULT_FUND) { S.f = DEFAULT_FUND; homePies = []; body = entry.sections(); }
+    if (!body.trim()) body = `<p class="empty">${esc(SENT('detail_empty'))}</p>`;
+    // The stamp names the budget year in view, so it stands only where the page has a Budget year to choose: over
+    // audited balances or a staff count of other years it would date them wrongly.
+    const active = entry.controls(), stamp = active.includes('ym') ? `<p class="mv-status">${statusHTML()}</p>` : '';
+    const title = entry.title();
+    document.title = pageTitle(title);
+    const back = `<p class="back-link"><a href="${esc(homeHash())}">&#8249; ${esc(SENT('detail_back'))}</a></p>`;
+    return {
+      html: `${back}<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(title)}</h1>${stamp}</header>${detailControlsHTML(active)}${body}`,
+      after: () => entry.after(),
+    };
+  }
+  // The pages this government has, for the job that shortens the Overview to link them: { slug, title, href }, the
+  // href keeping the current selections. Nothing on the Overview links it yet.
+  function detailPages() { return DETAIL_PAGES.filter((p) => p.exists()).map((p) => ({ slug: p.slug, title: p.title(), href: eh(`${p.slug}?${query()}`) })); }
+
+  /* The links of the menu's More detail group: the pages above in the Overview's order, then the Fund Balance page where
+     the government has one, as moreDetailHTML() lists them. `on` marks the page in view. */
+  function moreDetailLinks() {
+    if (!MERGED) return []; // not mergedHome(): that is true on the Overview alone, and the group stays on the pages it links
+    const out = detailPages().map((p) => ({ ...p, on: route.name === 'detail' && route.slug === p.slug }));
+    if (CFG.fund_balance_page) out.push({ slug: 'fund-balance', title: SENT('fund_balance_title'), href: balanceHash(), on: route.name === 'balance' });
+    return out;
   }
 
   /* ---------- render / events ---------- */
@@ -5977,6 +6422,9 @@
     // A government with a Fund balance page (manifest `fund_balance_page`): its Fund list entry opens that page, so the
     // balance is not drawn twice (the Overview keeps the Fund Balance and debt by year panel).
     if (route.name === 'home' && CFG.fund_balance_page && D.reserve && S.f === D.reserve.name) { navigate(eh(`fund-balance?${query()}`), true); return; }
+    // A link to a section that left the Overview for a page of its own opens that page at the section, selections kept.
+    const movedTo = route.name === 'home' && mergedHome() ? MOVED_SECTIONS[q.get('s')] : null;
+    if (movedTo && detailPageEntry(movedTo).exists()) { navigate(eh(`${movedTo}?${query()}&s=${q.get('s')}`), true); return; }
     if (mergedHome()) S.k = 'expense'; // money in is drawn from the revenue lines whatever the address said
     // A redraw in place (a control changed) keeps what the reader typed in the line-items search; a new page starts from `?q=`.
     const keepQ = scroll === false && !q.has('q') && (route.name === 'dept' || route.name === 'bureau') && drawnRoute === route.name + ':' + (route.dept || '') + '/' + (route.bureau || '');
@@ -5987,15 +6435,16 @@
     bothPage = false;
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
-    if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
-    if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
+    const detailSlug = route.name === 'detail' ? route.slug : '';
+    if ((route.name === 'home' || detailSlug === 'staff') && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
+    if ((route.name === 'home' || detailSlug === 'staff') && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
     if (has('meeting_refs')) await loadMeetings(); // change notes, project decisions and the Overview's statements link a moment (once per government)
     // Totals by Year's projection years for a government whose books print none, from the forecast it presented at a
     // recorded meeting, and the audit's bond schedule: each file is read only where the build wrote one.
     if (route.name === 'home' && has('presented_projection')) await loadPresentedForecast();
-    if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
+    if (((route.name === 'home' && !mergedHome()) || detailSlug === 'debt-and-pensions') && SENT('bs_title')) await loadBondSchedule();
     let page;
-    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); loadBta(); } } };
+    if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawBondSchedule(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); } } };
     else if (route.name === 'changes') page = changesPage();
     else if (route.name === 'dept') page = deptPage();
     else if (route.name === 'about') page = { html: '<header class="page-head"><h1 id="page-h" tabindex="-1">About the data</h1></header>' };
@@ -6007,6 +6456,7 @@
     else if (route.name === 'project') page = await projectPage(route);
     else if (route.name === 'projection') page = await projectionPage();
     else if (route.name === 'staff-roles') page = await staffRolesPage();
+    else if (route.name === 'detail') page = detailPage(route.slug);
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -6022,10 +6472,15 @@
     document.body.classList.toggle('terms-page', route.name === 'terms');
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
+    // Every page's overflowing tables get the sideways-scroll hint once the page's HTML is in #view and its after hook
+    // has run (new pages and redraws in place alike); the observer picks up tables inserted after this.
+    tableScrollHints();
+    watchTableScrolls();
     // Mark where the reader is in the contents.
     const here = route.name === 'changes' ? 'changes' : route.name === 'about' || route.name === 'corrections' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
-    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit && route.name !== 'detail') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    scrollNavCurrent(); // the phone's one-row menu: the current entry never hides off the right edge
     pinControls();
     renderRail(here, onUnit);
     renderSwitch();
@@ -6227,7 +6682,7 @@
     });
   }
 
-  /* ---------- "Jump to…" search: departments, bureaus and line items ----------
+  /* ---------- Search: pages, funds, terms, departments, bureaus and line items ----------
      A combobox with a listbox: arrow keys move, Enter opens, Escape closes. A line item opens its bureau (or
      department) page with the line-item search pre-filled (the q= parameter). */
   let jumpIndex = null;
@@ -6249,6 +6704,26 @@
     });
     return out;
   }
+  /* The site's own pages, funds and defined words, ahead of the budget's lines in a typed search. Read from the menu and
+     the pages this government has, so a page it lacks is never offered. `key` is what kinds/<kind>.yaml `search_words`
+     names a page by. Built per search, not cached: the addresses carry the selections in view. */
+  function searchPages() {
+    const plain = (h) => { const x = document.createElement('i'); x.innerHTML = h; return x.textContent.trim(); };
+    const row = (t, rank, key, name, href) => ({ t, rank, key, name, sub: '', href, hay: name.toLowerCase() });
+    const P = SENT('search_page'), out = [];
+    document.querySelectorAll('#site-nav > li:not([hidden]) > a[data-nav][href]').forEach((a) => out.push(row(P, -3, a.dataset.nav, a.textContent.trim(), a.getAttribute('href'))));
+    detailPages().forEach((p) => out.push(row(P, -3, p.slug, plain(p.title), p.href)));
+    if (CFG.fund_balance_page) out.push(row(P, -3, 'fund-balance', plain(SENT('fund_balance_title')), balanceHash()));
+    if (has('roles')) out.push(row(P, -3, 'staff-roles', 'Staff roles', eh('staff-roles')));
+    out.push(row(P, -3, 'corrections', plain(AT('corrections_title')), eh('corrections')));
+    if (D.reserve && !CFG.fund_balance_page) out.push(row(P, -3, 'reserve', D.reserve.name, homeHash({ f: D.reserve.name })));
+    if (D.funds.length > 1) D.funds.forEach((f) => out.push(row(SENT('search_fund'), -2, '', fn(f), homeHash({ f }))));
+    [...figureWords(), ...otherWords(), ...fundingWords()].forEach(([id, name]) => out.push(row(SENT('search_term'), -1, '', plain(name), termHref(`term-${id}`))));
+    return out;
+  }
+  /* Everyday words for what the books call something else (kinds/<kind>.yaml `search_words`): the entries a search
+     matches, by the whole phrase or by its first three letters or more. */
+  const searchWords = (q) => (CFG.search_words || []).filter((e) => e.words.some((w) => w === q || (q.length >= 3 && w.startsWith(q)) || q.startsWith(`${w} `)));
   function initJump() {
     const input = $('jump-input'), list = $('jump-list'), status = $('jump-status');
     if (!input || !list) return;
@@ -6282,20 +6757,28 @@
       const q = input.value.trim().toLowerCase();
       if (!q) { close(); status.textContent = ''; return; }
       jumpIndex = jumpIndex || buildJumpIndex();
-      const toks = q.split(/\s+/);
-      const hits = jumpIndex.filter((x) => toks.every((t) => x.hay.includes(t)));
-      hits.sort((a, b) => a.rank - b.rank || (b.hay.startsWith(q) - a.hay.startsWith(q)) || a.name.localeCompare(b.name));
+      const has_ = (x, words) => words.split(/\s+/).every((t) => x.hay.includes(t));
+      const pages = searchPages(), also = searchWords(q), keys = also.flatMap((e) => e.pages || []), lines = also.map((e) => e.lines).filter(Boolean);
+      const hits = [...pages.filter((x) => has_(x, q) || keys.includes(x.key)),
+        ...jumpIndex.filter((x) => has_(x, q) || (x.rank === 2 && lines.some((l) => x.name.toLowerCase().includes(l))))];
+      // Pages an everyday word points at come in the word list's order (Tax Calculator first for "property tax").
+      const listed = (x) => { const i = x.key && !has_(x, q) ? keys.indexOf(x.key) : -1; return i < 0 ? 0 : i + 1; };
+      hits.sort((a, b) => a.rank - b.rank || (b.hay.startsWith(q) - a.hay.startsWith(q)) || listed(a) - listed(b) || a.name.localeCompare(b.name));
       const take = (t, n) => hits.filter((x) => x.t === t).slice(0, n);
       // A government with no middle level names two levels alike (County: Department, Department, Line item): the
       // repeated name is one group, so no department is listed twice.
-      const jt = JT(), cap = [4, 6, 8];
+      const jt = [SENT('search_page'), SENT('search_fund'), SENT('search_term'), ...JT()], cap = [5, 3, 3, 4, 6, 8];
       items = jt.flatMap((t, i) => (jt.indexOf(t) === i ? take(t, cap[i]) : []));
-      list.innerHTML = items.length ? items.map((it, i) => `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"><span class="jt">${it.t}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`).join('')
-        : '<li class="jump-none" role="presentation">No matches</li>';
+      // Nothing found: say what the search covers and offer the pages most questions end at. None is preselected, so
+      // Enter never opens a page the reader did not choose.
+      const none = !items.length;
+      if (none) items = ['tax', 'changes', 'terms'].map((k) => pages.find((x) => x.key === k)).filter(Boolean);
+      list.innerHTML = (none ? `<li class="jump-none" role="presentation">${esc(SENT('search_none'))}</li>` : '')
+        + items.map((it, i) => `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"><span class="jt">${esc(it.t)}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`).join('');
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
       place();
-      setActive(items.length ? 0 : -1);
-      status.textContent = items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
+      setActive(none || !items.length ? -1 : 0);
+      status.textContent = none ? SENT('search_none') : items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
     }
     /* The browse list: the whole roster rather than a search — every department of this government, grouped under
        letter headings where the org data carries letters (the County's account-code prefixes), and the second level
@@ -6337,7 +6820,7 @@
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         if (list.hidden) { if (input.value.trim()) render(); else browse(); return; }
-        if (items.length) setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
+        if (items.length) setActive(active < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
       } else if (e.key === 'Enter') { if (!list.hidden && items[active]) { e.preventDefault(); go(items[active]); } }
       else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else input.value = ''; }
     });
@@ -6420,7 +6903,9 @@
       const name = n, o = sources.get(name);
       if (!o) sources.set(name, { name, v: v[1], cmp: v[0], d: f.doc, p }); else { o.v += v[1]; o.cmp += v[0]; }
     }
-    const inGroups = [...sources.values()];
+    // The key each row's chevron opens by: the group's words, the same normalisation thinIncomeHist keys
+    // its points by, so the flow and the Income Sources panel open the same history for the same group.
+    const inGroups = [...sources.values()].map((o) => ({ ...o, key: groupWords(o.name) }));
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
       k, out, outCmp, inc, incCmp, items, inGroups, gap > 0 && D.reserve ? { v: gap } : null)}</section>`;
@@ -6470,11 +6955,9 @@
     const t = thinChangeData();
     if (!t) return new Map();
     const { P, f: gf } = t, doc = gf.doc, pk = key(P.year, 'proposed'), yb = P.year_before;
-    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
-      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
-    const at = new Map(); // normalized name -> { name, pts: Map(year -> point) }
+    const at = new Map(); // the group's words -> { name, pts: Map(year -> point) }
     const slot = (n) => {
-      const k = norm(n);
+      const k = groupWords(n);
       if (!at.has(k)) at.set(k, { name: n, pts: new Map() });
       return at.get(k);
     };
@@ -6497,11 +6980,9 @@
     if (!t) return '';
     const { P, f: gf } = t, y = yl(P.year), yb = yl(P.year_before);
     const doc = gf.doc, pk = key(P.year, 'proposed'), hist = thinIncomeHist();
-    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
-      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
     srcPts = new Map();
     const rows = gf.categories.revenue.map(([n, v, p], i) => {
-      const h = hist.get(norm(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
+      const h = hist.get(groupWords(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
       const name = n;
       const withHist = pts.filter((x) => x.v != null).length > 2;
       if (withHist) srcPts.set(`t${i}`, { name, money: true, pts });
@@ -7045,7 +7526,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
    * next year (`next_year`) under the newest budget's latest figure (the newest year's Revised; the Proposal is not shown), from web/data/tax_rates.json
      (data/tax_rates.csv and the budget's tax changes in data/policy_notes.csv, via scripts/tax_rates.py). A tax with no
-     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Your taxes", in place
+     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Tax Calculator", in place
    * of the Reserve Fund, which stays in every Fund list), and linked from the property and earned income tax notes on
      What changed (taxLinkHTML). What is typed stays in this page (TX). */
   const TAX_NAME = { real_estate: 'Property tax', earned_income: 'Earned income tax' };
@@ -8081,7 +8562,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const hasChg = !!B.charges;
     // A past year's line the shown book leaves out, added from the book that prints it: say so under the chart.
     const histNotes = (P.history_lines || []).map((h) => ` ${esc(h.note).replace(/\{(year|value)\}/g, (m, k) => (k === 'year' ? esc(yl(h.y)) : prjSrc(P, money(h.v), h)))}`).join('');
-    const table = `<figure class="prj-fig"><ul class="trend-legend prj-legend"><li><i class="ln" style="border-top-color:${CMP}"></i>Spending</li><li><i class="ln" style="border-top-color:${SEL}"></i>Recurring income</li><li><i class="ln dashed pjn-dash"></i>After ${esc(yl(P.base_year))}: this site's model</li></ul>
+    const table = `<figure class="prj-fig"><ul class="trend-legend prj-legend"><li><i class="ln" style="border-top-color:${PALETTE[5] || CMP}"></i>Spending</li><li><i class="ln" style="border-top-color:${SEL}"></i>Recurring income</li><li><i class="ln dashed pjn-dash"></i>After ${esc(yl(P.base_year))}: this site's model</li></ul>
         <div class="chart-box"><canvas id="pjn-c" role="img" aria-label="${esc(chartLabel)}"></canvas></div><p class="trend-axis" id="pjn-axis"></p>
         <figcaption class="draw-note">Budget years are each year's budget, ${esc(fn(primFund()))} only, without transfers or borrowing. The table below starts at the ${esc(yl(P.base_year))} budget; each earlier year's budget is on that year's Overview.${histNotes}</figcaption></figure>
       <div class="table-scroll"><table class="table prj-t pjn-t" aria-label="The next five years">
@@ -8208,16 +8689,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${spendFold}${group('debt', 'Debt service')}${group('prop', 'Property tax')}${group('other', 'Other income')}${group('interest', 'Interest')}${group('charge', 'From other funds')}${group('fin', 'Transfers in and borrowing', 'not carried into the projected years')}
     </details>`;
   }
-  /* A table wider than its box says so — on a phone the projection tables lose their money columns off the right edge and
-     nothing told the reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. */
+  /* A table wider than its box says so — on a phone a table loses its columns off the right edge and nothing told the
+     reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. onRoute runs it
+     after every page is in #view; watchTableScrolls below runs it again for tables inserted later. A box inside a
+     closed <details> is hinted while hidden and the ResizeObserver re-checks it when the disclosure opens. */
   function tableScrollHints() {
     document.querySelectorAll('#view .table-scroll').forEach((box) => {
       if (box.dataset.hinted) return;
+      // A table that carries its own hint (the project pages' .prj-scroll-hint above it) is left alone.
+      if (box.previousElementSibling?.classList?.contains('prj-scroll-hint')) return;
       box.dataset.hinted = '1';
       const hint = document.createElement('p');
       hint.className = 'scroll-hint';
       hint.textContent = 'Scroll sideways to see every column.';
-      box.after(hint);
+      // A .table-scroll that is a flex item of .with-pie must not gain a sibling flex column: the hint goes after the
+      // .with-pie container instead, where the row's layout does not shift.
+      const pie = box.parentElement?.classList?.contains('with-pie') ? box.parentElement : null;
+      (pie || box).after(hint);
       const sync = () => { hint.hidden = box.scrollWidth <= box.clientWidth + 2; };
       sync();
       if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
@@ -8225,6 +8713,21 @@ ${L.columns.map((keys) => `        <div class="about-col">
         if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) hint.hidden = true;
       }, { passive: true });
     });
+  }
+  // Tables inserted after a page is drawn — an expanded history row, a re-rendered #re-table, a re-sorted list — get
+  // their hint too. One MutationObserver on #view, debounced with a frame, covers every such insert without touching
+  // each of them. It cannot loop on its own work: the hint it inserts is a mutation, but the next pass skips every
+  // hinted box and changes nothing, so the chain ends; only childList is observed, so the hinted flag itself is quiet.
+  let hintWatch = null, hintFrame = 0;
+  function watchTableScrolls() {
+    if (hintWatch || !window.MutationObserver) return;
+    const view = $('view');
+    if (!view) return;
+    hintWatch = new MutationObserver(() => {
+      if (hintFrame) return;
+      hintFrame = requestAnimationFrame(() => { hintFrame = 0; tableScrollHints(); });
+    });
+    hintWatch.observe(view, { childList: true, subtree: true });
   }
   function drawProjection(P) {
     if (!window.Chart) return;
@@ -8241,7 +8744,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const seg = { borderDash: (ctx) => (ctx.p0DataIndex >= cut ? [6, 4] : undefined) };
     const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, tension: 0, segment: seg,
       pointRadius: (ctx) => (ctx.dataIndex > cut ? 2 : 3), pointHoverRadius: 5, pointHitRadius: 8 });
-    const ch = new Chart(c, { type: 'line', data: { labels, datasets: [line('Spending', spend, CMP), line('Recurring income', income, SEL)] },
+    const ch = new Chart(c, { type: 'line', data: { labels, datasets: [line('Spending', spend, PALETTE[5] || CMP), line('Recurring income', income, SEL)] },
       options: { responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
         plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (x) => `${x.dataset.label}${x.dataIndex > cut ? ' (model)' : ''}: ${money(x.raw)}` } } },
         scales: { x: { ticks: { color: INK }, grid: { display: false } }, y: { ticks: { color: th.tick, callback: (n, j, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } } } });
@@ -9013,7 +9516,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'corrections' ? 'corrections' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'corrections' ? 'corrections' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : route.name === 'detail' ? route.slug : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's
@@ -9023,7 +9526,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // routes and the header nav use: its features, its calendar block, its tax rates).
       const g = GOV(id), feats = g.features || {};
       const lacks = (tail === 'capital' && !feats.capital) || (tail === 'staff-roles' && !feats.roles) || (tail === 'home-rule' && !g.calendar?.home_rule) || (tail === 'budget-calendar' && !feats.budget_calendar)
-        || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length)) || (route.name === 'project' && !(g.projects || []).some((p) => `project/${p.slug}` === tail));
+        || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length)) || (route.name === 'project' && !(g.projects || []).some((p) => `project/${p.slug}` === tail))
+        || (route.name === 'detail' && !detailPageExistsFor(id, tail)); // a detail page the other government does not have: its Overview, not "Page not found"
       a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : lacks ? '' : tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });

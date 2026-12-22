@@ -1322,6 +1322,35 @@ def check_bond_schedule(gov) -> int:
     return bad
 
 
+def check_pay_categories(budget: dict, gov=None) -> int:
+    """Every category the kind names as pay and benefits (kinds/<kind>.yaml `pay_categories`) is one this government's
+    budget prints: a misspelt or renamed one would drop out of the Overview's Staff summary with nothing to show it."""
+    gov = gov or GOV
+    from govconfig import load_kind
+    names = load_kind(gov.kind).get("pay_categories") or []
+    missing = [n for n in names if n not in budget["categories"]]
+    for n in missing:
+        print(f"FAIL pay_categories: {n!r} is not a category in budget.json (kinds/{gov.kind}.yaml)")
+    if names and not missing:
+        print(f"ok   {len(names)} pay categories are in the data")
+    return len(missing)
+
+
+def check_search_words(budget: dict, gov=None) -> int:
+    """Every `lines` phrase the search box's everyday words point at (kinds/<kind>.yaml `search_words`) is in the name of
+    at least one budget line this government prints, so a reader's word never leads to nothing."""
+    gov = gov or GOV
+    from govconfig import load_kind
+    phrases = [e["lines"] for e in load_kind(gov.kind).get("search_words") or [] if e.get("lines")]
+    names = {a[1].lower() for a in budget["accounts"]}
+    missing = [p for p in phrases if not any(p in n for n in names)]
+    for p in missing:
+        print(f"FAIL search_words: no budget line is named {p!r} (kinds/{gov.kind}.yaml)")
+    if phrases and not missing:
+        print(f"ok   {len(phrases)} search word line name(s) are in the data")
+    return len(missing)
+
+
 def check_change_notes(budget: dict, gov=None) -> int:
     """Hand-kept notes about one pair of figures (budget.json `change_notes`, notes/change_notes.csv): each note's
     pair of years and figures exists in `series` (a blank figure means any figure for that year), its placement's
@@ -2318,6 +2347,8 @@ def check_one(gov, data: Path | None = None) -> int:
     failures += check_summaries(budget)
     failures += check_spikes(budget)
     failures += check_change_notes(budget, gov=GOV)
+    failures += check_pay_categories(budget, gov=GOV)
+    failures += check_search_words(budget, gov=GOV)
     failures += check_projection(budget)
     failures += check_audited(budget)
     failures += check_audited_debt(budget, budget["docs"])

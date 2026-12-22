@@ -85,6 +85,27 @@
       "additionalProperties": {"type": "string"},
       "examples": [{"departments_title": "Departments"}]
     },
+    "search_words": {
+      "type": "array",
+      "description": "Everyday words the search box understands for what the site or the books call something else (web/app.js searchWords). A page the government does not have is skipped.",
+      "examples": [[{"words": ["property tax"], "pages": ["tax"], "lines": "real estate tax"}]],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["words", "pages"],
+        "properties": {
+          "words": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[^A-Z]+$"}, "description": "What a reader may type, in lower case.", "examples": [["property tax", "millage"]]},
+          "pages": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["home", "changes", "tax", "project", "projection", "calendar", "capital", "home-rule", "terms", "about", "corrections", "reserve", "fund-balance", "staff", "staff-roles", "debt-and-pensions", "funds", "income-sources", "departments", "spending-so-far", "per-resident"]}, "description": "The pages to offer, by the key searchPages() gives them.", "examples": [["tax", "income-sources"]]},
+          "lines": {"type": "string", "pattern": "^[^A-Z]+$", "description": "Words, in lower case, in the names of the budget lines to find too. scripts/check_dataset.py fails when no line has them.", "examples": ["real estate tax"]}
+        }
+      }
+    },
+    "pay_categories": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The spending categories that count as pay and benefits, for the Overview's Staff summary (web/app.js payTotal). Each name must be a category this government's budget books print (budget.json `categories`); scripts/check_dataset.py fails when a listed category is not in that government's data.",
+      "examples": [["Salaries & Wages", "Benefits"]]
+    },
     "figure_labels": {
       "type": "object",
       "description": "Default label for each figure name (stored name -> label shown).",

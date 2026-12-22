@@ -96,6 +96,70 @@ text:                            # sentences that differ by kind (inline Markdow
   per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
   audited_debt_title: "Long-term liabilities at {date}"   # the table that closes What the City owes / What the County owes, or the audit section's where there is no such panel (web/app.js auditedDebtNewest)
   audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints. It gives each one's balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group. Amounts printed in parentheses are negative here."
+  detail_staff_title: Staff details  # the Staff detail page's heading (web/app.js detailPage)
+  detail_debt_title: Debt and pensions   # the Debt and pensions detail page's heading
+  detail_funds_title: Funds          # the Funds detail page's heading
+  detail_income_title: Income sources    # the Income sources detail page's heading
+  detail_empty: "Nothing to show here for the budget year and fund selected."   # a detail page whose sections print nothing for the selection
+  detail_back: Back to the Overview  # the plain link back to the Overview from a detail page, keeping the selections
+  # The Overview's short Staff summary and More detail list (owner 2026-12-21). The figures are read from the
+  # budget, the positions schedule and the staff files; nothing here is typed in.
+  staff_summary_title: Staff
+  staff_pay_label: Pay and benefits
+  staff_pay_fact: "{share} of {scope}."
+  staff_pay_change: "{change} on {figure}."
+  staff_positions_label: Full-time positions
+  staff_positions_label_other: Positions
+  staff_largest_label: Largest staffing change
+  staff_largest_fact: "{department}, {from} → {to} positions"
+  staff_page_link: "See the Staff page →"
+  more_title: More detail
+  more_staff: "Budgeted positions and pay, by department and bureau."
+  more_debt: "What the City owes, and its pensions."
+  more_debt_figure: "The {year} budget has {amount} for debt payments."
+  more_debt_figure_funds: "The {year} budget has {amount} for debt payments, across all funds."   # when more than one fund pays
+  more_funds: "Income and spending for every fund."
+  more_income: "Where the money comes from, source by source."
+  more_income_figure: "The total is {amount}."
+  more_perres: "Spending, income and borrowing divided by the population."
+  more_perres_figure: "{amount} of {fund} spending for each resident."
+  more_bta: "What the monthly reports show as spent, committed and still available, by department."
+  jump_label: Search pages, funds, terms, departments, bureaus and line items   # the search box, read by screen readers (web/app.js applyChrome)
+  jump_placeholder: Search this budget
+  search_page: Page      # the label beside a page in the search results
+  search_fund: Fund
+  search_term: Term
+  search_none: "No matches. The search covers this site's pages, funds and terms, and the budget's departments, bureaus and line items. Try one of these:"
+search_words:                    # everyday words for what the books call something else (web/app.js searchWords): `pages` to offer first, and `lines`, words in the printed line names to find as well
+  - words: [property tax, property taxes, real estate tax, school tax, millage, tax bill]
+    pages: [tax, income-sources]
+    lines: real estate tax
+  - words: [income tax, earned income tax, wage tax, eit]
+    pages: [tax, income-sources]
+    lines: earned income
+  - words: [tax increase, tax hike, budget cuts, cuts]
+    pages: [changes, tax]
+  - words: [salary, salaries, pay, wages, employees, jobs, positions, headcount, workers]
+    pages: [staff, staff-roles]
+  - words: [loan, loans, bonds, borrowing, retirement, owes]
+    pages: [debt-and-pensions, fund-balance]
+  - words: [savings, reserves, rainy day fund, surplus, deficit]
+    pages: [reserve, fund-balance]
+  - words: [revenue, where the money comes from, grants, fees]
+    pages: [income-sources]
+  - words: [vote, hearing, public hearing, meeting, meetings, deadline, schedule]
+    pages: [calendar]
+  - words: [sources, contact, who runs this, mistake, error]
+    pages: [about, corrections]
+  - words: [capital budget, construction, infrastructure, projects]
+    pages: [capital]
+  - words: [charter, tax limit]
+    pages: [home-rule]
+  - words: [spent so far, monthly, year to date]
+    pages: [spending-so-far]
+pay_categories:                   # the spending categories that count as pay and benefits (web/app.js payTotal); each must be a category the budget books print
+  - Salaries & Wages
+  - Benefits
 figure_labels:                   # web/app.js LABEL
   actual: Actual
   projected: Projected
