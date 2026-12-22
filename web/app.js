@@ -2542,7 +2542,7 @@
       const figure = pk.m === 'budget' ? 'budget' : `${LABEL[pk.m] || ''} budget`;
       let s = `The ${yl(pk.y)} ${figure} spends ${mny(out.v)}${S.f ? ` from the ${esc(fn(S.f))}` : ''}, `
         + `${mny(Math.abs(dSp))}${pSp == null ? '' : ` (${fmtPct(Math.abs(pSp))})`} ${dSp > 0 ? 'more' : 'less'} than ${esc(V('self_reference'))} expects to spend in ${prior}.`;
-      if (g) s += ` It's paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
+      if (g) s += ` It spends ${mny(g.gap)} more than it takes in, and draws that from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
       return s;
     })();
     const deck = (thinYear ? thinDeck : (chgInView ? headlineSentence(cChg, scChg) : ''))
@@ -5138,7 +5138,7 @@
       // A form that prints other financing sources beside its revenues (the School District) says what fills the
       // gap there: borrowing and transfers in, which the site does not count as income.
       const g = countyGapParts(c.to);
-      if (g && countyGapCover(c.to)) s += ` It\'s paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
+      if (g && countyGapCover(c.to)) s += ` It spends ${mny(g.gap)} more than it takes in, and draws that from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
       else s += financingSentence(c.to);
     }
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
@@ -6606,8 +6606,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
     return [...by.entries()].map(([m, ys]) => `${LABEL[m] || m} ${runs(ys).join(', ')}`).join('; ');
   }
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
-  /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
-  const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
+  /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each.
+     The last sentence follows the primary fund's own paid_short label from mapping/funds.csv (carried in the
+     manifest, the same words its row here shows), so it says what the data says wherever the label is: a fund the
+     file does not label gets no sentence rather than a claim, and a government with one fund has no "only" to make. */
+  const FUND_INTRO = () => {
+    const funds = CFG?.funds || [];
+    const pf = funds.find((y) => y.name === primFund()) || {};
+    const label = (pf.paid_short || pf.paid_by || '').trim();
+    const tail = funds.length > 1 && label ? ` Only the ${esc(primFund())} is ${esc(label.toLowerCase())}.` : '';
+    return `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service.${tail}`;
+  };
   /* The government's own sentences about its figures and its main fund's balance: content/terms.yaml, converted from
      Markdown at build time and carried in the manifest. {{slots}} are filled here with values only the page knows. */
   const fill = (html, vars) => String(html == null ? '' : html).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
