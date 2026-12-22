@@ -3767,6 +3767,7 @@
         ${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}
+        ${thinFundsHTML(k)}
         ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
@@ -3776,6 +3777,7 @@
       ${mergedCostsHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${fundFlowPanelHTML(k)}
       ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
@@ -6180,8 +6182,12 @@
     // The outline hangs under the page you are on, never under another page.
     // A page with no entry of its own in the header (the School District's Fund balance: the owner has not decided on one) gets
     // its outline as a closing entry of the list, with no link of its own.
-    const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
+    // The pages the Overview's More detail list links hang under Overview (owner, 2026-12-22), on the Overview and on each
+    // of them, the one in view marked. The School District's Fund Balance page is one of them.
+    const onBalance = here === 'balance', more = !onUnit && (here === 'home' || onBalance) ? moreDetailLinks() : [];
+    const navHost = document.querySelector(`#site-nav a[data-nav="${onBalance && more.length ? 'home' : here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
+      if (more.length && sec.id === 'sec-more') return null; // its links are the group itself
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
       // The BTA section's rail entry carries the yearless label (owner, 2026-12-21); the
       // section's own title keeps the year.
@@ -6197,20 +6203,21 @@
       const cur = document.getElementById('page-h')?.textContent.trim();
       if (cur) trail.push(`<li><a href="${esc(selfHref())}" aria-current="page">${esc(cur)}</a></li>`);
     }
-    if (!trail.length && !secs.length) return;
+    if (!trail.length && !secs.length && !more.length) return;
+    const moreList = more.map((x) => `<li><a href="${esc(x.href)}"${x.on ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('');
     // A section that is hidden (the Tax page's Earned income tax change, until a rate gives it something to say) is no entry in
     // the outline and is never "current"; the entry is kept, hidden, so it comes back when the section does.
     const li = (x) => `<li${x.el.hidden ? ' hidden' : ''}><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`;
-    const list = secs.map(li).join('');
+    const list = more.length && secs.length < 2 ? '' : secs.map(li).join(''); // one section under its own page's name says nothing twice
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
-    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
+    ul.innerHTML = `${trail.join('')}${moreList ? `<li class="rail-sections"><span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul></li>` : ''}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
     if (navHost) navHost.appendChild(ul);
     else { const li = document.createElement('li'); li.className = 'rail-host'; li.appendChild(ul); $('site-nav').appendChild(li); }
-    // Phones have no rail: the same outline sits under the page heading, closed.
-    if (list) {
+    // Phones and narrow windows have no rail: the same outline and links sit under the page heading, closed.
+    if (list || moreList) {
       const pageHead = document.querySelector('#view .page-head, #view header');
       const d = document.createElement('details'); d.className = 'phone-toc';
-      d.innerHTML = `<summary>On this page</summary><ul>${secs.map(li).join('')}</ul>`;
+      d.innerHTML = `<summary>On this page</summary>${list ? `<ul>${list}</ul>` : ''}${moreList ? `<span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul>` : ''}`;
       pageHead?.insertAdjacentElement('afterend', d);
     }
     if (secs.length) {
@@ -6243,7 +6250,7 @@
     list.scrollLeft = Math.max(0, Math.min(want, list.scrollWidth - list.clientWidth));
   }
 
-  /* ---------- Detail pages: the Overview's long sections on pages of its own ----------
+  /* ---------- Detail pages: the Overview's long sections on pages of their own ----------
      One table drives all of them: each entry is an address (/<route>/<slug>/), the page's title, the controls its
      sections actually read, whether this government has it, the renderers it calls, and what to mount after. The
      Overview itself is untouched; these pages reuse the Overview's own section renderers, so for a fund, year, figure
@@ -6252,7 +6259,7 @@
      is a page this file draws, and any other address opens the site's "Page not found", never an empty page. */
   const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'spending-so-far', 'per-resident'];
   // The sections these pages took from the Overview, by element id: an old `?s=` link to one still finds it (onRoute).
-  const MOVED_SECTIONS = { 'sec-staff': 'staff', 'sec-owes': 'debt-and-pensions', 'sec-pensions': 'debt-and-pensions', 'sec-yearend': 'debt-and-pensions', 're-title': 'funds', 'sec-audited': 'funds', 'sec-income-sources': 'income-sources', 'sec-departments': 'departments', 'sec-bta': 'spending-so-far', 'sec-perres': 'per-resident' };
+  const MOVED_SECTIONS = { 'sec-staff': 'staff', 'sec-owes': 'debt-and-pensions', 'sec-pensions': 'debt-and-pensions', 'sec-yearend': 'debt-and-pensions', 'sec-audited': 'funds', 'sec-income-sources': 'income-sources', 'sec-departments': 'departments', 'sec-bta': 'spending-so-far', 'sec-perres': 'per-resident' };
   // Whether a page's sections have content for the government in view. Each test is the same gate its renderers use,
   // read from the same data they read (D and CFG), so the build and this file cannot disagree.
   const staffSource = () => has('staffing') || has('staff_counts') || has('roles');
@@ -6379,6 +6386,15 @@
   // href keeping the current selections. Nothing on the Overview links it yet.
   function detailPages() { return DETAIL_PAGES.filter((p) => p.exists()).map((p) => ({ slug: p.slug, title: p.title(), href: eh(`${p.slug}?${query()}`) })); }
 
+  /* The links of the menu's More detail group: the pages above in the Overview's order, then the Fund Balance page where
+     the government has one, as moreDetailHTML() lists them. `on` marks the page in view. */
+  function moreDetailLinks() {
+    if (!MERGED) return []; // not mergedHome(): that is true on the Overview alone, and the group stays on the pages it links
+    const out = detailPages().map((p) => ({ ...p, on: route.name === 'detail' && route.slug === p.slug }));
+    if (CFG.fund_balance_page) out.push({ slug: 'fund-balance', title: SENT('fund_balance_title'), href: balanceHash(), on: route.name === 'balance' });
+    return out;
+  }
+
   /* ---------- render / events ---------- */
   async function onRoute(scroll = true) { // true: a new page (top, or a `?s=` section); false: a redraw in place; null: the first paint (honour `?s=`, leave a reload's scroll alone)
     if (!D) return;
@@ -6461,7 +6477,7 @@
     // Mark where the reader is in the contents.
     const here = route.name === 'changes' ? 'changes' : route.name === 'about' || route.name === 'corrections' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
-    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit && route.name !== 'detail') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     scrollNavCurrent(); // the phone's one-row menu: the current entry never hides off the right edge
     pinControls();
     renderRail(here, onUnit);
@@ -7480,7 +7496,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
    * next year (`next_year`) under the newest budget's latest figure (the newest year's Revised; the Proposal is not shown), from web/data/tax_rates.json
      (data/tax_rates.csv and the budget's tax changes in data/policy_notes.csv, via scripts/tax_rates.py). A tax with no
-     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Your taxes", in place
+     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Tax Calculator", in place
    * of the Reserve Fund, which stays in every Fund list), and linked from the property and earned income tax notes on
      What changed (taxLinkHTML). What is typed stays in this page (TX). */
   const TAX_NAME = { real_estate: 'Property tax', earned_income: 'Earned income tax' };
