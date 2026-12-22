@@ -20,7 +20,9 @@ Placement (see the book YAML's `capital:` block):
   * a token belongs to the column whose printed start is the nearest one at or before it (amounts are left-aligned
     from the `$`; a bare dash sits centred in its cell);
   * a `Total <label>` row closes the block above it, so every project between two totals belongs to the section its
-    closing total names. A row label the plan prints is cosmetic and is stripped off a title the column cuts;
+    closing total names. A row label the plan prints is cosmetic: it prints as its own text run over a title the
+    column cuts, and its characters are dropped before words are made (drop_label_chars), so the label never
+    interleaves into the title;
   * a label the book YAML does not map stops the run, naming the label and the file.
 
 Writes to the government's processed folder:
@@ -44,6 +46,7 @@ import sys
 from pathlib import Path
 
 import pdfplumber
+from pdfplumber.utils import extract_words
 
 import govconfig
 from budget_common import ROUNDING_TOLERANCE
@@ -152,13 +155,53 @@ def header(page, prev=None):
     raise PlanError("no column header line on the page")
 
 
-def page_rows(page, top, boundary, starts, cols):
-    """Every row of one page: its title text, one value per column, and the row's raw text."""
+def drop_label_chars(chars, labels):
+    """Which of the page's characters belong to a printed row label.
+
+    A label prints as its own text run on the row's baseline, and a title the column cuts runs into
+    it: the two runs overlap in x, and word-making sorts characters by x, so the label interleaves
+    into the title ("Design PhasWeATER", where the run "WATER" was printed over the cut "Phase").
+    Each label prints whole and consecutive in the PDF's own character order however it overlaps
+    the title, so matching the book YAML's labels in that order finds every label run. Longest
+    label first and a run already matched is not matched again, so "WATER" is never taken out of
+    "STORMWATER M". The characters left are the title's own, cut where the column cut it.
+    """
+    drop = [False] * len(chars)
+    labs = sorted((l for l in labels if l), key=len, reverse=True)
+    if not labs:
+        return drop
+    text = "".join(c["text"] for c in chars)
+    for lab in labs:
+        k = len(lab)
+        start = 0
+        while True:
+            i = text.find(lab, start)
+            if i < 0:
+                break
+            if not any(drop[i:i + k]):
+                for j in range(i, i + k):
+                    drop[j] = True
+                start = i + k
+            else:
+                start = i + 1
+    return drop
+
+
+def page_rows(page, top, boundary, starts, cols, labels=()):
+    """Every row of one page: its title text, one value per column, and the row's raw text.
+
+    The title is read from the page's characters with the row labels' characters dropped (see
+    drop_label_chars), so the label never interleaves into the title. `labels` keeps the label in
+    the row's raw text, as the old reading printed it.
+    """
+    chars = [c for c in page.chars if c["bottom"] > top]
+    drop = drop_label_chars(chars, labels)
+    tagged = [dict(c, lab=d) for c, d in zip(chars, drop)]
     rows = []
-    for cluster in clusters([w for w in page.extract_words() if w["bottom"] > top]):
+    for cluster in clusters(tagged):
         cells = [[] for _ in starts]
         title = []
-        for w in sorted(cluster, key=lambda w: w["x0"]):
+        for w in sorted(extract_words([c for c in cluster if not c["lab"]]), key=lambda w: w["x0"]):
             i = max((k for k, s in enumerate(starts) if s <= w["x0"] + 3), default=None)
             if i is None:
                 title.append(w["text"])
@@ -166,7 +209,10 @@ def page_rows(page, top, boundary, starts, cols):
                 cells[i].append(w["text"])
         if sum(1 for c in cells if c) < 3:
             continue                                  # a section heading, a wrapped title line, or page furniture
-        rows.append({"labels": " ".join(title), "values": [money(c) for c in cells]})
+        printed = " ".join(w["text"] for w in sorted(extract_words(cluster), key=lambda w: w["x0"])
+                           if w["x0"] < starts[0] - 3)
+        rows.append({"labels": printed, "title": " ".join(title),
+                     "values": [money(c) for c in cells]})
     return rows
 
 
@@ -226,7 +272,7 @@ def read_plan(pdf_path, cfg):
             top, boundary, starts, cols, years = geom
             if book_years and years != book_years:
                 raise PlanError(f"page {page_no}: the header prints {years}, the book YAML says {book_years}")
-            for row in page_rows(page, top, boundary, starts, cols):
+            for row in page_rows(page, top, boundary, starts, cols, labels):
                 m = RE_TOTAL.match(row["labels"])
                 if m:
                     label = re.sub(r"\s+", " ", m.group(1)).translate(DASHES).strip()
@@ -243,7 +289,12 @@ def read_plan(pdf_path, cfg):
                                    "department": place.get("department"), "values": row["values"],
                                    "source_page": page_no})
                     continue
-                title, torn = strip_labels(row["labels"], labels)
+                # `row["title"]` is the title's own characters, with the label run already dropped
+                # (see drop_label_chars). `truncated` keeps its old meaning — a label printed glued
+                # to the title's last word, so the column cut the title where the label begins —
+                # which is read off the printed text, where the label is still in it.
+                title = row["title"]
+                _, torn = strip_labels(row["labels"], labels)
                 if not title:
                     raise PlanError(f"{pdf_path.name} p{page_no}: a row has no title: {row['labels']!r}")
                 buffer.append({"title": title, "title_printed": row["labels"], "truncated": torn,

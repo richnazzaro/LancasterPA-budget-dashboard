@@ -299,11 +299,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Sewer Fund,,60,Chemical Feed System Study/Design,Chemical Feed System Study/Design SEWER,false,0.0,192000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
 2027,2030,Sewer Fund,,60,Chemical Feed System Study/Design,Chemical Feed System Study/Design SEWER,false,0.0,192000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
 2027,2031,Sewer Fund,,60,Chemical Feed System Study/Design,Chemical Feed System Study/Design SEWER,false,0.0,192000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
-2027,2027,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
-2027,2028,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
-2027,2029,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
-2027,2030,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
-2027,2031,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
+2027,2027,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
+2027,2028,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
+2027,2029,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
+2027,2030,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
+2027,2031,Sewer Fund,,61,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains","Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,3
 2027,2027,Sewer Fund,,62,Chlorination System Crane,Chlorination System Crane SEWER,false,0.0,29000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
 2027,2028,Sewer Fund,,62,Chlorination System Crane,Chlorination System Crane SEWER,false,0.0,29000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
 2027,2029,Sewer Fund,,62,Chlorination System Crane,Chlorination System Crane SEWER,false,29000.0,29000.0,,,2027-31-Adopted-Capital-Budget.pdf,3
@@ -474,11 +474,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Sewer Fund,,95,Oxygen Plant -MAC Compressor 1,Oxygen Plant -MAC Compressor 1 SEWER,false,0.0,807000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2030,Sewer Fund,,95,Oxygen Plant -MAC Compressor 1,Oxygen Plant -MAC Compressor 1 SEWER,false,0.0,807000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2031,Sewer Fund,,95,Oxygen Plant -MAC Compressor 1,Oxygen Plant -MAC Compressor 1 SEWER,false,0.0,807000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,761000.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,761000.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Sewer Fund,,96,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,false,0.0,761000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2027,Sewer Fund,,97,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement SEWER,false,0.0,54000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2028,Sewer Fund,,97,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement SEWER,false,0.0,54000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2029,Sewer Fund,,97,Oxygen Plant Roof Replacement,Oxygen Plant Roof Replacement SEWER,false,0.0,54000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
@@ -589,86 +589,86 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Sewer Fund,,118,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects SEWER,false,0.0,6632000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2030,Sewer Fund,,118,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects SEWER,false,620000.0,6632000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2031,Sewer Fund,,118,Water Street Sewer Separation Projects,Water Street Sewer Separation Projects SEWER,false,4360000.0,6632000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,119,ARI Projects STORMWATER M$,ARI Projects STORMWATER M$,false,0.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,119,ARI Projects STORMWATER M$,ARI Projects STORMWATER M$,false,90000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,119,ARI Projects STORMWATER M$,ARI Projects STORMWATER M$,false,210000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,119,ARI Projects STORMWATER M$,ARI Projects STORMWATER M$,false,1170000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,119,ARI Projects STORMWATER M$,ARI Projects STORMWATER M$,false,1170000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure STORMWATER M$,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,50000.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure STORMWATER M$,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure STORMWATER M$,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure STORMWATER M$,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure STORMWATER M$,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,121,Duke Street GI & Separation STORMWATER M$,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,121,Duke Street GI & Separation STORMWATER M$,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,121,Duke Street GI & Separation STORMWATER M$,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,121,Duke Street GI & Separation STORMWATER M$,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,121,Duke Street GI & Separation STORMWATER M$,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,122,GI Corrective Action STORMWATER M$,GI Corrective Action STORMWATER M$,false,75000.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,122,GI Corrective Action STORMWATER M$,GI Corrective Action STORMWATER M$,false,122500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,122,GI Corrective Action STORMWATER M$,GI Corrective Action STORMWATER M$,false,130000.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,122,GI Corrective Action STORMWATER M$,GI Corrective Action STORMWATER M$,false,137500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,122,GI Corrective Action STORMWATER M$,GI Corrective Action STORMWATER M$,false,137500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,123,MS4 Collection System Upgrades STORMWATER M$,MS4 Collection System Upgrades STORMWATER M$,false,50000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,123,MS4 Collection System Upgrades STORMWATER M$,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,123,MS4 Collection System Upgrades STORMWATER M$,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,123,MS4 Collection System Upgrades STORMWATER M$,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,123,MS4 Collection System Upgrades STORMWATER M$,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,450000.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution STORMWATER M$,Operations Center Facility Stormwater Contribution STORMWATER M$,false,250000.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution STORMWATER M$,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution STORMWATER M$,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution STORMWATER M$,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution STORMWATER M$,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,126,Paving Plan GI Projects STORMWATER M$,Paving Plan GI Projects STORMWATER M$,false,375000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,126,Paving Plan GI Projects STORMWATER M$,Paving Plan GI Projects STORMWATER M$,false,1732000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,126,Paving Plan GI Projects STORMWATER M$,Paving Plan GI Projects STORMWATER M$,false,189000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,126,Paving Plan GI Projects STORMWATER M$,Paving Plan GI Projects STORMWATER M$,false,378000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,126,Paving Plan GI Projects STORMWATER M$,Paving Plan GI Projects STORMWATER M$,false,379000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit STORMWATER M$,Prince & Walnut GI Retrofit STORMWATER M$,false,316200.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit STORMWATER M$,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit STORMWATER M$,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit STORMWATER M$,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit STORMWATER M$,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,128,PRP Project STORMWATER M$,PRP Project STORMWATER M$,false,0.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,128,PRP Project STORMWATER M$,PRP Project STORMWATER M$,false,66000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,128,PRP Project STORMWATER M$,PRP Project STORMWATER M$,false,154000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,128,PRP Project STORMWATER M$,PRP Project STORMWATER M$,false,154000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,128,PRP Project STORMWATER M$,PRP Project STORMWATER M$,false,0.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,129,Queen & Farnum GI STORMWATER M$,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,129,Queen & Farnum GI STORMWATER M$,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,129,Queen & Farnum GI STORMWATER M$,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,129,Queen & Farnum GI STORMWATER M$,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,129,Queen & Farnum GI STORMWATER M$,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,130,Reservoir Park GI STORMWATER M$,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,130,Reservoir Park GI STORMWATER M$,Reservoir Park GI STORMWATER M$,false,160292.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,130,Reservoir Park GI STORMWATER M$,Reservoir Park GI STORMWATER M$,false,400731.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,130,Reservoir Park GI STORMWATER M$,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,130,Reservoir Park GI STORMWATER M$,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,131,SS4A GI Projects STORMWATER M$,SS4A GI Projects STORMWATER M$,false,405000.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,131,SS4A GI Projects STORMWATER M$,SS4A GI Projects STORMWATER M$,false,2024000.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,131,SS4A GI Projects STORMWATER M$,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,131,SS4A GI Projects STORMWATER M$,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,131,SS4A GI Projects STORMWATER M$,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,132,SW Costs for Capital Improvements STORMWATER M$,SW Costs for Capital Improvements STORMWATER M$,false,0.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,132,SW Costs for Capital Improvements STORMWATER M$,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,132,SW Costs for Capital Improvements STORMWATER M$,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,132,SW Costs for Capital Improvements STORMWATER M$,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,132,SW Costs for Capital Improvements STORMWATER M$,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,133,Trees for People Implementation STORMWATER M$,Trees for People Implementation STORMWATER M$,false,800000.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,133,Trees for People Implementation STORMWATER M$,Trees for People Implementation STORMWATER M$,false,300000.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,133,Trees for People Implementation STORMWATER M$,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,133,Trees for People Implementation STORMWATER M$,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,133,Trees for People Implementation STORMWATER M$,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2027,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley STORMWATER M$,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2028,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley STORMWATER M$,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2029,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley STORMWATER M$,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2030,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley STORMWATER M$,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
-2027,2031,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley STORMWATER M$,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,119,ARI Projects,ARI Projects STORMWATER M$,false,0.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,119,ARI Projects,ARI Projects STORMWATER M$,false,90000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,119,ARI Projects,ARI Projects STORMWATER M$,false,210000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,119,ARI Projects,ARI Projects STORMWATER M$,false,1170000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,119,ARI Projects,ARI Projects STORMWATER M$,false,1170000.0,2640000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,50000.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,120,Bay Street Community Garden Green Infrastructure,Bay Street Community Garden Green Infrastructure STORMWATER M$,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,121,Duke Street GI & Separation,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,121,Duke Street GI & Separation,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,121,Duke Street GI & Separation,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,121,Duke Street GI & Separation,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,121,Duke Street GI & Separation,Duke Street GI & Separation STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,122,GI Corrective Action,GI Corrective Action STORMWATER M$,false,75000.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,122,GI Corrective Action,GI Corrective Action STORMWATER M$,false,122500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,122,GI Corrective Action,GI Corrective Action STORMWATER M$,false,130000.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,122,GI Corrective Action,GI Corrective Action STORMWATER M$,false,137500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,122,GI Corrective Action,GI Corrective Action STORMWATER M$,false,137500.0,602500.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,123,MS4 Collection System Upgrades,MS4 Collection System Upgrades STORMWATER M$,false,50000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,123,MS4 Collection System Upgrades,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,123,MS4 Collection System Upgrades,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,123,MS4 Collection System Upgrades,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,123,MS4 Collection System Upgrades,MS4 Collection System Upgrades STORMWATER M$,false,283000.0,1182000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,450000.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,124,Non-CDL Vactor for Collections and Stormwater Maintenance,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,false,0.0,450000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution STORMWATER M$,false,250000.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,125,Operations Center Facility Stormwater Contribution,Operations Center Facility Stormwater Contribution STORMWATER M$,false,0.0,250000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,126,Paving Plan GI Projects,Paving Plan GI Projects STORMWATER M$,false,375000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,126,Paving Plan GI Projects,Paving Plan GI Projects STORMWATER M$,false,1732000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,126,Paving Plan GI Projects,Paving Plan GI Projects STORMWATER M$,false,189000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,126,Paving Plan GI Projects,Paving Plan GI Projects STORMWATER M$,false,378000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,126,Paving Plan GI Projects,Paving Plan GI Projects STORMWATER M$,false,379000.0,3053000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit STORMWATER M$,false,316200.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,127,Prince & Walnut GI Retrofit,Prince & Walnut GI Retrofit STORMWATER M$,false,0.0,316200.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,128,PRP Project,PRP Project STORMWATER M$,false,0.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,128,PRP Project,PRP Project STORMWATER M$,false,66000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,128,PRP Project,PRP Project STORMWATER M$,false,154000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,128,PRP Project,PRP Project STORMWATER M$,false,154000.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,128,PRP Project,PRP Project STORMWATER M$,false,0.0,374000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,129,Queen & Farnum GI,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,129,Queen & Farnum GI,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,129,Queen & Farnum GI,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,129,Queen & Farnum GI,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,129,Queen & Farnum GI,Queen & Farnum GI STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,130,Reservoir Park GI,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,130,Reservoir Park GI,Reservoir Park GI STORMWATER M$,false,160292.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,130,Reservoir Park GI,Reservoir Park GI STORMWATER M$,false,400731.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,130,Reservoir Park GI,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,130,Reservoir Park GI,Reservoir Park GI STORMWATER M$,false,0.0,561023.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,131,SS4A GI Projects,SS4A GI Projects STORMWATER M$,false,405000.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,131,SS4A GI Projects,SS4A GI Projects STORMWATER M$,false,2024000.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,131,SS4A GI Projects,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,131,SS4A GI Projects,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,131,SS4A GI Projects,SS4A GI Projects STORMWATER M$,false,0.0,2429000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,132,SW Costs for Capital Improvements,SW Costs for Capital Improvements STORMWATER M$,false,0.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,132,SW Costs for Capital Improvements,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,132,SW Costs for Capital Improvements,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,132,SW Costs for Capital Improvements,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,132,SW Costs for Capital Improvements,SW Costs for Capital Improvements STORMWATER M$,false,150000.0,600000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,133,Trees for People Implementation,Trees for People Implementation STORMWATER M$,false,800000.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,133,Trees for People Implementation,Trees for People Implementation STORMWATER M$,false,300000.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,133,Trees for People Implementation,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,133,Trees for People Implementation,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,133,Trees for People Implementation,Trees for People Implementation STORMWATER M$,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2027,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2028,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2029,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2030,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
+2027,2031,Stormwater Management Fund,,134,W. Fulton Ave at 103 Alley,W. Fulton Ave at 103 Alley STORMWATER M$,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,4
 2027,2027,Water Fund,,135,"8-&10-inch Replacement, N.George from E.Frederick to Landis Ave","8-&10-inch Replacement, N.George from E.Frederick to Landis Ave WATER",false,0.0,1600000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,135,"8-&10-inch Replacement, N.George from E.Frederick to Landis Ave","8-&10-inch Replacement, N.George from E.Frederick to Landis Ave WATER",false,800000.0,1600000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,135,"8-&10-inch Replacement, N.George from E.Frederick to Landis Ave","8-&10-inch Replacement, N.George from E.Frederick to Landis Ave WATER",false,800000.0,1600000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -689,11 +689,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,138,Conestoga Low/High Service PS - Screening Upgrade,Conestoga Low/High Service PS - Screening Upgrade WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,138,Conestoga Low/High Service PS - Screening Upgrade,Conestoga Low/High Service PS - Screening Upgrade WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,138,Conestoga Low/High Service PS - Screening Upgrade,Conestoga Low/High Service PS - Screening Upgrade WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,150000.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,1500000.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and Ungr,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,150000.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and Ungr,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,1500000.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and Ungr,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and Ungr,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,139,Conestoga Low/High Service PS - Transformer Replacement and Ungr,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,false,0.0,1650000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,140,Conestoga WTP - Chemical Storage Tanks Replacement,Conestoga WTP - Chemical Storage Tanks Replacement WATER,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,140,Conestoga WTP - Chemical Storage Tanks Replacement,Conestoga WTP - Chemical Storage Tanks Replacement WATER,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,140,Conestoga WTP - Chemical Storage Tanks Replacement,Conestoga WTP - Chemical Storage Tanks Replacement WATER,false,0.0,1100000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -749,21 +749,21 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,150,Conestoga WTP - Strainers Replacement,Conestoga WTP - Strainers Replacement WATER,false,0.0,1230000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,150,Conestoga WTP - Strainers Replacement,Conestoga WTP - Strainers Replacement WATER,false,615000.0,1230000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,150,Conestoga WTP - Strainers Replacement,Conestoga WTP - Strainers Replacement WATER,false,615000.0,1230000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,1184000.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,0.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,151,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer","Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",false,1184000.0,1184000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,152,Conestoga WTP Low/High PS- replace Electrical Equipment,Conestoga WTP Low/High PS- replace Electrical Equipment WATER,false,1684500.0,1684500.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,152,Conestoga WTP Low/High PS- replace Electrical Equipment,Conestoga WTP Low/High PS- replace Electrical Equipment WATER,false,0.0,1684500.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,152,Conestoga WTP Low/High PS- replace Electrical Equipment,Conestoga WTP Low/High PS- replace Electrical Equipment WATER,false,0.0,1684500.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,152,Conestoga WTP Low/High PS- replace Electrical Equipment,Conestoga WTP Low/High PS- replace Electrical Equipment WATER,false,0.0,1684500.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,152,Conestoga WTP Low/High PS- replace Electrical Equipment,Conestoga WTP Low/High PS- replace Electrical Equipment WATER,false,0.0,1684500.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,60000.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspection,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspection,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,60000.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspection,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspection,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,153,Conestoga WTP Old Filter Building- Replace boiler due for inspection,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,false,0.0,60000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,154,East Lampeter Line Stabilization,East Lampeter Line Stabilization WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,154,East Lampeter Line Stabilization,East Lampeter Line Stabilization WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,154,East Lampeter Line Stabilization,East Lampeter Line Stabilization WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -789,11 +789,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,158,"Lead Service Line Customer Reimbursements since July 22, 2022 and","Lead Service Line Customer Reimbursements since July 22, 2022 andWATER",true,0.0,400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,158,"Lead Service Line Customer Reimbursements since July 22, 2022 and","Lead Service Line Customer Reimbursements since July 22, 2022 andWATER",true,0.0,400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,158,"Lead Service Line Customer Reimbursements since July 22, 2022 and","Lead Service Line Customer Reimbursements since July 22, 2022 andWATER",true,0.0,400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,0.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,2380000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,880000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,2540000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,880000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and Copper,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,0.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and Copper,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,2380000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and Copper,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,880000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and Copper,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,2540000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,159,Lead Service Line Replacement under the Improved Lead and Copper,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,false,880000.0,6680000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,160,Metering for leak detection,Metering for leak detection WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,160,Metering for leak detection,Metering for leak detection WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,160,Metering for leak detection,Metering for leak detection WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -829,16 +829,16 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,166,Oyster Point Reservoir Structural Repairs - Placeholder - will be infor,Oyster Point Reservoir Structural Repairs - Placeholder - will be inforWATER,true,0.0,1575000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,166,Oyster Point Reservoir Structural Repairs - Placeholder - will be infor,Oyster Point Reservoir Structural Repairs - Placeholder - will be inforWATER,true,75000.0,1575000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,166,Oyster Point Reservoir Structural Repairs - Placeholder - will be infor,Oyster Point Reservoir Structural Repairs - Placeholder - will be inforWATER,true,1500000.0,1575000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,1000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,1000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,31500000.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,1000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,1000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,167,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,false,40000000.0,122000000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,31500000.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,168,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete","Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",false,0.0,31500000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,169,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance WATER,false,0.0,3965000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,169,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance WATER,false,1500000.0,3965000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,169,Pipe Cleaning and Lining Allowance,Pipe Cleaning and Lining Allowance WATER,false,800000.0,3965000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -864,11 +864,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,173,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City) WATER,false,0.0,2400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2030,Water Fund,,173,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City) WATER,false,400000.0,2400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2031,Water Fund,,173,Replacement of Large Cast Iron Mains (inside City),Replacement of Large Cast Iron Mains (inside City) WATER,false,2000000.0,2400000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2027,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,555000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2028,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,0.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2029,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,0.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2030,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,250000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
-2027,2031,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,1500000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2027,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,555000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2028,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,0.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2029,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,0.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2030,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,250000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
+2027,2031,Water Fund,,174,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,false,1500000.0,2305000.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2027,Water Fund,,175,Route 30 Water Main Relocation - PENNDOT Cost Sharing,Route 30 Water Main Relocation - PENNDOT Cost Sharing WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2028,Water Fund,,175,Route 30 Water Main Relocation - PENNDOT Cost Sharing,Route 30 Water Main Relocation - PENNDOT Cost Sharing WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
 2027,2029,Water Fund,,175,Route 30 Water Main Relocation - PENNDOT Cost Sharing,Route 30 Water Main Relocation - PENNDOT Cost Sharing WATER,false,0.0,0.0,,,2027-31-Adopted-Capital-Budget.pdf,5
@@ -924,11 +924,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,185,Susquehanna WTP - Clearwell Relining,Susquehanna WTP - Clearwell Relining WATER,false,950000.0,1045000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2030,Water Fund,,185,Susquehanna WTP - Clearwell Relining,Susquehanna WTP - Clearwell Relining WATER,false,0.0,1045000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2031,Water Fund,,185,Susquehanna WTP - Clearwell Relining,Susquehanna WTP - Clearwell Relining WATER,false,0.0,1045000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2027,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2028,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2029,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2030,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2031,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,50000.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2027,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structures,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2028,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structures,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2029,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structures,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2030,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structures,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,0.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2031,Water Fund,,186,Susquehanna WTP - Demolition of unused equipment and structures,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,false,50000.0,50000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2027,Water Fund,,187,Susquehanna WTP - Garage Roof Replacement,Susquehanna WTP - Garage Roof Replacement WATER,false,0.0,23900.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2028,Water Fund,,187,Susquehanna WTP - Garage Roof Replacement,Susquehanna WTP - Garage Roof Replacement WATER,false,0.0,23900.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2029,Water Fund,,187,Susquehanna WTP - Garage Roof Replacement,Susquehanna WTP - Garage Roof Replacement WATER,false,0.0,23900.0,,,2027-31-Adopted-Capital-Budget.pdf,6
@@ -944,11 +944,11 @@ plan_year,fiscal_year,fund,department,line,title,title_printed,truncated,amount,
 2027,2029,Water Fund,,189,Susquehanna WTP - Install Sodium Permanganate System,Susquehanna WTP - Install Sodium Permanganate System WATER,false,85000.0,795000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2030,Water Fund,,189,Susquehanna WTP - Install Sodium Permanganate System,Susquehanna WTP - Install Sodium Permanganate System WATER,false,0.0,795000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2031,Water Fund,,189,Susquehanna WTP - Install Sodium Permanganate System,Susquehanna WTP - Install Sodium Permanganate System WATER,false,710000.0,795000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2027,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,400000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2028,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,0.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2029,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2030,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
-2027,2031,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2027,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,400000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2028,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,0.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2029,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2030,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
+2027,2031,Water Fund,,190,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc","Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",false,4000000.0,12400000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2027,Water Fund,,191,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and Ele,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and EleWATER,true,0.0,100000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2028,Water Fund,,191,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and Ele,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and EleWATER,true,0.0,100000.0,,,2027-31-Adopted-Capital-Budget.pdf,6
 2027,2029,Water Fund,,191,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and Ele,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and EleWATER,true,0.0,100000.0,,,2027-31-Adopted-Capital-Budget.pdf,6

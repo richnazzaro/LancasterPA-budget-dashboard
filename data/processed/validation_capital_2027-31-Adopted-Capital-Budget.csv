@@ -59,7 +59,7 @@ line_total,line,AWWTP Site Paving,2027,1173000.0,1173000.0,0.0,5,True,the row's 
 line_total,line,Broad Street Sewer Separation,2027,2363073.0,2363073.0,0.0,5,True,the row's years against its printed total,3
 line_total,line,CCTV Camera Truck with Cutter Head for Wastewater Collections,2027,750000.0,750000.0,0.0,5,True,the row's years against its printed total,3
 line_total,line,Chemical Feed System Study/Design,2027,192000.0,192000.0,0.0,5,True,the row's years against its printed total,3
-line_total,line,"Chlorination Facilities Improvements - Scrubber, Flyghts and ChainSsEWER",2027,0.0,0.0,0.0,5,True,the row's years against its printed total,3
+line_total,line,"Chlorination Facilities Improvements - Scrubber, Flyghts and Chains",2027,0.0,0.0,0.0,5,True,the row's years against its printed total,3
 line_total,line,Chlorination System Crane,2027,29000.0,29000.0,0.0,5,True,the row's years against its printed total,3
 line_total,line,Chlorination System Study,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,3
 line_total,line,Chlorine Booster Pumps (2),2027,48000.0,48000.0,0.0,5,True,the row's years against its printed total,3
@@ -94,7 +94,7 @@ line_total,line,Outfall 100 - Actuator,2027,24000.0,24000.0,0.0,5,True,the row's
 line_total,line,Outfall Expansion,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Oxygen Plant - vaporization system,2027,744000.0,744000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Oxygen Plant -MAC Compressor 1,2027,807000.0,807000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed bacSkEWER,2027,761000.0,761000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Oxygen Plant Liquid Oxygen Tank Replacement (May get pushed back,2027,761000.0,761000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Oxygen Plant Roof Replacement,2027,54000.0,54000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Pole Barn/Storage Facility at plant,2027,100000.0,100000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Primary Treatment North - Grinder (1) on Sludge Line,2027,16000.0,16000.0,0.0,5,True,the row's years against its printed total,4
@@ -117,27 +117,27 @@ line_total,line,Stevens Avenue PS Wet Well Coating Inspection,2027,15000.0,15000
 line_total,line,Stevens Pumping Station Wet Well Coatings,2027,25000.0,25000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Susquehanna Wastewater Pumping Station,2027,4119000.0,4119000.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,Water Street Sewer Separation Projects,2027,6632000.0,6632000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,ARI Projects STORMWATER M$,2027,2640000.0,2640000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Bay Street Community Garden Green Infrastructure STORMWATER M$,2027,50000.0,50000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Duke Street GI & Separation STORMWATER M$,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,GI Corrective Action STORMWATER M$,2027,602500.0,602500.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,MS4 Collection System Upgrades STORMWATER M$,2027,1182000.0,1182000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Non-CDL Vactor for Collections and Stormwater Maintenance STORMWATER M$,2027,450000.0,450000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Operations Center Facility Stormwater Contribution STORMWATER M$,2027,250000.0,250000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Paving Plan GI Projects STORMWATER M$,2027,3053000.0,3053000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Prince & Walnut GI Retrofit STORMWATER M$,2027,316200.0,316200.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,PRP Project STORMWATER M$,2027,374000.0,374000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Queen & Farnum GI STORMWATER M$,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Reservoir Park GI STORMWATER M$,2027,561023.0,561023.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,SS4A GI Projects STORMWATER M$,2027,2429000.0,2429000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,SW Costs for Capital Improvements STORMWATER M$,2027,600000.0,600000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,Trees for People Implementation STORMWATER M$,2027,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,4
-line_total,line,W. Fulton Ave at 103 Alley STORMWATER M$,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,ARI Projects,2027,2640000.0,2640000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Bay Street Community Garden Green Infrastructure,2027,50000.0,50000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Duke Street GI & Separation,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,GI Corrective Action,2027,602500.0,602500.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,MS4 Collection System Upgrades,2027,1182000.0,1182000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Non-CDL Vactor for Collections and Stormwater Maintenance,2027,450000.0,450000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Operations Center Facility Stormwater Contribution,2027,250000.0,250000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Paving Plan GI Projects,2027,3053000.0,3053000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Prince & Walnut GI Retrofit,2027,316200.0,316200.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,PRP Project,2027,374000.0,374000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Queen & Farnum GI,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Reservoir Park GI,2027,561023.0,561023.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SS4A GI Projects,2027,2429000.0,2429000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,SW Costs for Capital Improvements,2027,600000.0,600000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,Trees for People Implementation,2027,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,4
+line_total,line,W. Fulton Ave at 103 Alley,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,4
 line_total,line,"8-&10-inch Replacement, N.George from E.Frederick to Landis Ave",2027,1600000.0,1600000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Blossom Hill Tank Repainting,2027,520000.0,520000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Cast iron pipe and materials for City crews,2027,1400000.0,1400000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga Low/High Service PS - Screening Upgrade,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,Conestoga Low/High Service PS - Transformer Replacement and UngWr ATER,2027,1650000.0,1650000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga Low/High Service PS - Transformer Replacement and Ungr,2027,1650000.0,1650000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP - Chemical Storage Tanks Replacement,2027,1100000.0,1100000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP - Clearwell coating replacement,2027,1592000.0,1592000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP - Entrance Improvements design,2027,200000.0,200000.0,0.0,5,True,the row's years against its printed total,5
@@ -149,15 +149,15 @@ line_total,line,"Conestoga WTP - Rapid Mix, Equalization Tank Rehabilitation",20
 line_total,line,Conestoga WTP - Repairs to the dam and new gates,2027,250000.0,250000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP - Solids Handling - Design,2027,250000.0,250000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP - Strainers Replacement,2027,1230000.0,1230000.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,"Conestoga WTP - Various Roof Replacements (Pump Station, StraineWr ATER",2027,1184000.0,1184000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Conestoga WTP - Various Roof Replacements (Pump Station, Strainer",2027,1184000.0,1184000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Conestoga WTP Low/High PS- replace Electrical Equipment,2027,1684500.0,1684500.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,Conestoga WTP Old Filter Building- Replace boiler due for inspectioWnATER,2027,60000.0,60000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Conestoga WTP Old Filter Building- Replace boiler due for inspection,2027,60000.0,60000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,East Lampeter Line Stabilization,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,"Hess Pump Station Upgrade (pumps, electrical)",2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Lafayette Tank Water Quality Improvements,2027,1500000.0,1500000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Lampeter Tank Demolition,2027,60000.0,60000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,"Lead Service Line Customer Reimbursements since July 22, 2022 and",2027,400000.0,400000.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,Lead Service Line Replacement under the Improved Lead and CoppeWr ATER,2027,6680000.0,6680000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Lead Service Line Replacement under the Improved Lead and Copper,2027,6680000.0,6680000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Metering for leak detection,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Millersville Borough Water Line Replacement,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Neffsville Tank Repaint and Install Mixing System,2027,1961000.0,1961000.0,0.0,5,True,the row's years against its printed total,5
@@ -165,14 +165,14 @@ line_total,line,Northwest Pump Station Upgrade,2027,205000.0,205000.0,0.0,5,True
 line_total,line,On-Site Solar Generation,2027,7000000.0,7000000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Oyster Point Reservoir Clean out and perform structural inspection,2027,500000.0,500000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Oyster Point Reservoir Structural Repairs - Placeholder - will be infor,2027,1575000.0,1575000.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,PFAS Compliance at Conestoga Water Treatment Plant - Design PhasWeATER,2027,122000000.0,122000000.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,"Phase 2A, 2B and 3- Construction of the Susquehanna Large DiametWe ATER",2027,31500000.0,31500000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,PFAS Compliance at Conestoga Water Treatment Plant - Design Phase,2027,122000000.0,122000000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,"Phase 2A, 2B and 3- Construction of the Susquehanna Large Diamete",2027,31500000.0,31500000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Pipe Cleaning and Lining Allowance,2027,3965000.0,3965000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Pump Stations HVAC and Chlorine system upgrades,2027,418000.0,418000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Replace Excavation Equipment for Construction and Pipe Crew,2027,350000.0,350000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Replace Water Meters (escalates 3% per year),2027,900000.0,900000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Replacement of Large Cast Iron Mains (inside City),2027,2400000.0,2400000.0,0.0,5,True,the row's years against its printed total,5
-line_total,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmWi ATER,2027,2305000.0,2305000.0,0.0,5,True,the row's years against its printed total,5
+line_total,line,Replacement of Large Cast Iron Mains (outside City) (16 inch transmi,2027,2305000.0,2305000.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Route 30 Water Main Relocation - PENNDOT Cost Sharing,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,Security Cameras,2027,0.0,0.0,0.0,5,True,the row's years against its printed total,5
 line_total,line,South Pump Station,2027,6000000.0,6000000.0,0.0,5,True,the row's years against its printed total,5
@@ -184,11 +184,11 @@ line_total,line,Susquehanna WTP - Centrifuge Building- replace 4 heaters,2027,40
 line_total,line,Susquehanna WTP - Chemical Building Roof Replacement,2027,299000.0,299000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Chemical Tank Replacement,2027,1600000.0,1600000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Clearwell Relining,2027,1045000.0,1045000.0,0.0,5,True,the row's years against its printed total,6
-line_total,line,Susquehanna WTP - Demolition of unused equipment and structureWs ATER,2027,50000.0,50000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,Susquehanna WTP - Demolition of unused equipment and structures,2027,50000.0,50000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Garage Roof Replacement,2027,23900.0,23900.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - High Service Pumps VFD Replacement,2027,50000.0,50000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Install Sodium Permanganate System,2027,795000.0,795000.0,0.0,5,True,the row's years against its printed total,6
-line_total,line,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling SWc ATER",2027,12400000.0,12400000.0,0.0,5,True,the row's years against its printed total,6
+line_total,line,"Susquehanna WTP - Low Service Intake, Grit System, and Traveling Sc",2027,12400000.0,12400000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Low Service PS Building Upgrades - HVAC and Ele,2027,100000.0,100000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Membrane Filter Replacement,2027,5656000.0,5656000.0,0.0,5,True,the row's years against its printed total,6
 line_total,line,Susquehanna WTP - Sludge Drying Beds Rehabilitation,2027,149000.0,149000.0,0.0,5,True,the row's years against its printed total,6
