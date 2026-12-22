@@ -321,6 +321,13 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
 .site-footer { background: var(--footer-bg); color: var(--footer-fg); font-size: 14px; padding: 24px 0 40px; margin-top: 48px; }
 .site-footer a { color: inherit; }
 .site-footer p { margin: 0; }
+/* While #view still holds its one loading line the page has nothing to show but that line: reserve about a
+   screen of it so the footer does not sit under the line and jump when the real page arrives, and keep the
+   footer out of the layout until then. Both keys live on the loading line itself, so the moment app.js
+   replaces it — with the page or with an error message — the space lifts, a short page keeps its natural
+   height, and an error stays visible. */
+#view:has(> .view-loading) { min-height: 100vh; }
+body:has(#view > .view-loading) #site-footer { display: none; }
 
 @media (max-width: 1023px) {
   .page-head h1 { font-size: 44px; line-height: 48px; }
@@ -797,6 +804,7 @@ main :is(p, .panel-note, .draw-note, .wc-sum, .hint, .about p, .about li, .defin
 .known-link { white-space: nowrap; font-size: 14px; }
 .res-annot { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 .res-flag { font-weight: 700; color: var(--fg); }
+.table tr.res-part td:first-child { padding-left: 2.5em; } /* a part of the change, set in under the lines it breaks down */
 .table .res-note-row td { font-size: 14px; line-height: 20px; padding: 12px 16px; color: var(--muted); background: var(--hover); }
 /* A note row spans a table that can be wider than its scroll box: the text stays within the visible width, pinned left. */
 .table-scroll:has(.res-note-text) { container-type: inline-size; }
@@ -1135,10 +1143,12 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .table th .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* The home flow's ledger rows: the same chevron, inline before the department's name, opening the history as a list row. */
 .mv-nm.has-hist { padding-left: 16px; position: relative; }
-.mv-nm .hist-toggle { position: absolute; left: 0; top: 50%; margin-top: -9px; display: block; appearance: none; background: none; border: 0; padding: 0; width: 14px; height: 18px; cursor: pointer; color: inherit; min-height: 0; }
+/* The row's name link stretches over the whole row (.mv-nm a::after inset: 0) and would swallow the history
+   chevron; lift the chevron above it, as the meter's percentage link and the amount cell do. */
+.mv-nm .hist-toggle { position: absolute; left: 0; top: 50%; margin-top: -9px; z-index: 1; display: block; appearance: none; background: none; border: 0; padding: 0; width: 14px; height: 18px; cursor: pointer; color: inherit; min-height: 0; }
 .mv-nm .hist-toggle::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
 .mv-nm .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 4px; }
-.mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -12px; }
+.mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -3px -12px; } /* a 24px-tall hit area; a taller one would reach the next row's arrow */
 .mv-nm .hist-toggle:hover::before { border-color: var(--sel); }
 .mv-nm .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .mv-ledger .mv-hist { list-style: none; padding: 2px 0 18px; }
@@ -1505,21 +1515,23 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    to var(--sel) to bring a green side back. */
 .mv-flow { --mv-tone: var(--fg); }
 .mv-bar { display: flex; height: 44px; width: 100%; position: relative; }
-.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0 10px; margin: 0; container-type: inline-size;
-  border: 0; border-radius: 0; cursor: pointer; overflow: hidden; }
+.mv-seg { appearance: none; display: flex; align-items: center; height: 100%; flex: 0 0 auto; padding: 0; margin: 0; container-type: inline-size;
+  border: 0; border-radius: 0; cursor: pointer; overflow: hidden; } /* no padding floor: a segment is exactly its share of the axis */
 /* The largest segment names itself: at rest the bar was anonymous, and matching a segment to a ledger row
    meant counting swatches from memory. */
 /* The largest segment names itself on the bar: whole words only, wrapped rather than broken mid-word, and the
    share dropped once the segment is too narrow to hold both (container query on .mv-seg below). */
 /* The measuring twin of .mv-lbin: laid out with the same font and width, but never clamped, hidden and out of flow. */
 .mv-lbin { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 11.5px/1.15 var(--font);
-  color: var(--bg); max-width: 100%; overflow: hidden;
+  color: var(--bg); max-width: 100%; overflow: hidden; box-sizing: border-box; padding: 0 10px; /* the breathing room the segment used to carry */
   white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: none; text-align: left;
   overflow: hidden; text-overflow: ellipsis; }
 .mv-lbin i { font-style: normal; font-weight: 500; opacity: .72; margin-left: 6px; white-space: nowrap; }
 /* What fits is measured after layout (fitBarLabels in web/app.js), so no width query decides it. */
 
-.mv-seg + .mv-seg { border-left: 1.5px solid var(--bg); }
+/* The divider is an inset shadow, not a border: a border would add 1.5px to every segment but the first and
+   set a floor under the small ones. */
+.mv-seg + .mv-seg { box-shadow: inset 1.5px 0 0 var(--bg); }
 .mv-seg:hover, .mv-seg.on { outline: 2px solid var(--fg); outline-offset: -2px; position: relative; z-index: 2; }
 .mv-seg:focus { outline: none; }
 /* The value chip, in the page's ink so it reads like a stamp rather than a browser tooltip. */
@@ -1697,8 +1709,8 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
      a 190px bar. On a phone the name moves under the bar as a caption instead of being ellipsised away. */
   /* The name stays on the bar on a phone, wrapped over two or three lines; the segment clips it rather than
      running into its neighbour. */
-  .mv-lbin { font-size: 10.5px; line-height: 1.1; padding-right: 2px; }
-  .mv-seg { padding: 0 6px; }
+  .mv-lbin { font-size: 10.5px; line-height: 1.1; padding: 0 6px; }
+  .mv-seg { padding: 0; }
   .mv-rule, .mv-gap { display: none; }
   .mv-bars { padding-bottom: 0; }
   .mv-gapnote { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--red);
