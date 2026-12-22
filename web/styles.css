@@ -328,6 +328,11 @@ select { appearance: none; width: 100%; height: 40px; background: var(--card) ur
    height, and an error stays visible. */
 #view:has(> .view-loading) { min-height: 100vh; }
 body:has(#view > .view-loading) #site-footer { display: none; }
+#view > .view-loading { margin-top: 0; padding-top: 16px; } /* padding, not a margin that would push #view itself down */
+/* The header's name, government switch and links are filled by app.js too: show it once, complete. */
+body:has(#view > .view-loading) .site-header .header-row { visibility: hidden; }
+/* Below the rail's width the header sits above the page and grows as it fills: hold the line still meanwhile. */
+@media (max-width: 1099.98px) { #view > .view-loading { position: fixed; top: 40vh; left: 0; right: 0; } }
 
 @media (max-width: 1023px) {
   .page-head h1 { font-size: 44px; line-height: 48px; }
