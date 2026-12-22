@@ -1144,7 +1144,6 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .table th .hist-toggle::before { content: ""; position: absolute; left: 5px; top: 5px; width: 7px; height: 7px; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); transform: rotate(-45deg); transition: transform .15s; }
 .table th .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 3px; }
 .table th .hist-toggle::after { content: ""; position: absolute; inset: -12px; } /* a 44px hit area; nothing visible changes */
-.table th .hist-toggle:hover::before { border-color: var(--sel); }
 .table th .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* The home flow's ledger rows: the same chevron, inline before the department's name, opening the history as a list row. */
 .mv-nm.has-hist { padding-left: 16px; position: relative; }
@@ -1154,8 +1153,32 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mv-nm .hist-toggle::before { content: ""; position: absolute; left: 2px; top: 6px; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
 .mv-nm .hist-toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 4px; }
 .mv-nm .hist-toggle::after { content: ""; position: absolute; inset: -3px -12px; } /* a 24px-tall hit area; a taller one would reach the next row's arrow */
-.mv-nm .hist-toggle:hover::before { border-color: var(--sel); }
 .mv-nm .hist-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Every control whose arrow opens or closes something in place — the disclosure chevrons and the
+   browser's own summary triangle — turns its arrow to the selected green on hover and on keyboard
+   focus, so the control reads as live; the focus outlines and the underlines stay as they are. The
+   hover rules sit inside (hover: hover) so a phone tap cannot leave an arrow stuck green; the focus
+   rules stand alone. Arrows that show a figure rising or falling (.up, .down, .mv-arrow) are not
+   controls and keep their colours. */
+@media (hover: hover) {
+  .li-toggle:hover::before,
+  .table th .hist-toggle:hover::before,
+  .mv-nm .hist-toggle:hover::before,
+  .org-about > summary:hover::before,
+  .explain-toggle:hover::before,
+  .phone-toc summary:hover::before,
+  .controls-compact:hover .controls-compact-cue::before,
+  summary:hover::marker { border-color: var(--sel); color: var(--sel); }
+}
+.li-toggle:focus-visible::before,
+.table th .hist-toggle:focus-visible::before,
+.mv-nm .hist-toggle:focus-visible::before,
+.org-about > summary:focus-visible::before,
+.explain-toggle:focus-visible::before,
+.phone-toc summary:focus-visible::before,
+.controls-compact:focus-visible .controls-compact-cue::before,
+summary:focus-visible::marker { border-color: var(--sel); color: var(--sel); }
 .mv-ledger .mv-hist { list-style: none; padding: 2px 0 18px; }
 .mv-ledger .mv-hist .trend-legend { justify-content: flex-start; }
 .mv-ledger .mv-hist .li-hist-body, .mv-ledger .mv-hist .chart-box { width: 0; min-width: 100%; }

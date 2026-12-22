@@ -2467,20 +2467,30 @@
     // An amount: a total (totalOf) shows as printed or as this site's sum, like everywhere else; a figure handed in
     // already marked calculated links to what that means; anything else links to its page.
     const amt = (g, calc) => (g.t ? fig(g.t, { text: money(g.v) }) : calc ? `${calcLink(money(g.v))}${CALC_TAG}` : src(money(g.v), k, g.d, g.p));
-    // A department's name carries a chevron: its history opens under the row, in the list's shape, one at a time.
+    // A name carries a chevron: its history opens under the row, in the list's shape, one at a time. A
+    // spending row's chevron carries the department's index (data-hist); an income row's carries the
+    // source's key (data-hist-src) — mountFlowHistory tells the two apart. The chevron's column is
+    // reserved for the whole ledger once any row carries one, so a row without a history (fewer than two
+    // years of figures) does not pull its name out of line with the others.
+    const folded = groups.find((g) => g.other);
+    const hasTog = (g) => g.hist != null || g.src != null;
+    const arrows = groups.some(hasTog) || (folded ? folded.other.some(hasTog) : false);
     const tog = (g) => (g.hist != null
-      ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>` : '');
+      ? `<button type="button" class="hist-toggle" data-hist="${g.hist}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>`
+      : g.src != null
+        ? `<button type="button" class="hist-toggle" data-hist-src="${esc(g.src)}" aria-expanded="false"><span class="sr-only">Show ${esc(g.name)} year by year</span></button>`
+        : '');
+    const nm = `<span class="mv-nm${arrows ? ' has-hist' : ''}">`;
     // The remainder is a segment of the bar, not a row: the fold below the five carries it (mvFold).
     const rows = groups.filter((g) => !g.other).map((g, i) => {
       const href = g.href || `#sec-income-sources`;
       const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
-        <span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
+        ${nm}${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
     }).join('');
-    const folded = groups.find((g) => g.other);
     const more = folded ? `<li class="mv-more"><details><summary>Show the ${folded.other.length} ${esc(one(folded.name.replace(/^Other /, 'other '), folded.other.length))}</summary><ul>
-      ${folded.other.map((g) => `<li class="mv-lrow mv-sub"><span class="mv-nm${g.hist != null ? ' has-hist' : ''}">${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
+      ${folded.other.map((g) => `<li class="mv-lrow mv-sub" data-v="${g.v}" data-d="${g.v - g.cmp}">${nm}${tog(g)}${g.href ? `<a href="${esc(g.href)}">${esc(g.name)}</a>` : esc(g.name)}${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc || folded.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`).join('')}
       </ul></details></li>` : '';
     return `<ul class="mv-ledger">${rows}${more}</ul>
@@ -2502,9 +2512,15 @@
     if (ds.length < 2) return '';
     const total = totalOf(list, k).v, notes = new Map();
     const calc = ds.every((d) => !sel.get(d) || !sel.get(d).x);
+    // These rows are departments that hold only income, so the chevron opens the department's revenue
+    // history — trendData read as revenue, because the page's own kind is spending (S.k is 'expense' on
+    // the Overview, and the scope has to say revenue itself). Fewer than two years of figures: no
+    // chevron, as in the ledgers.
     const body = ds.map((d) => {
       const t = sel.get(d), c = cmp.get(d)?.v || 0, v = t ? t.v : 0, sh = total > 0 ? (v / total) * 100 : 0;
-      return `<tr><th scope="row"><a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
+      const yrs = new Set(trendData({ dept: d, kind: 'revenue' }).filter((p) => p.v != null).map((p) => p.y)).size;
+      const tog = yrs >= 2 ? `<button type="button" class="hist-toggle" data-hist-rev="${d}" aria-expanded="false"><span class="sr-only">Show ${esc(O.departments[d].name)} year by year</span></button>` : '';
+      return `<tr><th scope="row"${tog ? ' class="has-hist"' : ''}>${tog}<a href="${esc(deptHash(d, { k: 'revenue' }))}">${esc(O.departments[d].name)}</a></th><td class="num">${t ? fig(t, { tag: !calc, notes, what: O.departments[d].name }) : '<span class="missing">No figures</span>'}</td>${S.c ? `<td class="num">${deltaHTML(v - c, c, mny)}</td>` : ''}<td class="num hide-sm">${sh > 0 && sh < 0.1 ? '<0.1' : sh.toFixed(1)}%</td></tr>`;
     }).join('');
     return `<div class="mv-split" id="income-split"><h3 class="mv-lh"><b>${esc(SENT('income_split_title', 'Income by area'))}</b></h3>
       <p class="panel-note">${esc(SENT('income_split_note', ''))}</p>
@@ -2518,7 +2534,19 @@
     const axStep = axTop <= 1.2e8 ? 2e7 : axTop <= 2.4e8 ? 4e7 : axTop <= 6e8 ? 1e8 : 2e8;
     const axMax = Math.ceil(axTop / axStep) * axStep;
     const outAll = items.map((i) => ({ name: i.name, v: i.sel?.v || 0, cmp: i.cmp?.v || 0, href: i.href, d: i.sel?.d, p: i.sel?.p, calc: i.calc, hist: i.hist ?? i.id, t: i.sel && 'calc' in i.sel ? i.sel : null, bta: i.bta || null }));
-    const inAll = inGroups.map((g) => ({ name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null }));
+    // The Overview's flow gives its income rows the same year-by-year chevron the spending rows carry.
+    // Each row carries its source's key — the source incomeGroups() grouped its lines under, from the
+    // account's own source and never from the row's position or its printed spelling — and opens the
+    // shared income points (incomeSourcePoints) under it. A department page's flow has no history
+    // handler on either side, so its rows carry no key. Fewer than two years of figures: no chevron,
+    // there is no line to draw.
+    const flowSrc = mergedHome() ? incomeSourcePoints() : null;
+    const inAll = inGroups.map((g) => {
+      const src = g.key != null ? g.key : flowSrc && g.rows && g.rows.length ? sourceKey(sourceOf(g.rows[0])) : null;
+      const h = src != null && flowSrc ? flowSrc.pts.get(src) : null;
+      const yrs = h ? new Set(h.pts.filter((p) => p.v != null).map((p) => p.y)).size : 0;
+      return { name: g.name, v: g.v, cmp: g.cmp, d: g.d, p: g.p, t: g.t || null, src: yrs >= 2 ? src : null };
+    });
     const spendNoun = opts.spendNoun || V('department_plural', 'departments').toLowerCase();
     const outG = mvFold(outAll, spendNoun), inG = mvFold(inAll, opts.inNoun || 'sources');
     const inAt = mvPct(inc.v, axMax), gapAt = mvPct(Math.max(0, out.v - inc.v), axMax);
@@ -4153,13 +4181,27 @@
   }
   // The books rename a group from year to year ("Water Revenues", "Water Revenue"; "&" and "and"; a hyphen added): one row for them.
   const sourceKey = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
-  function incomeSourcesHTML() {
-    srcPts = new Map();
-    if ((S.k !== 'revenue' && !mergedHome()) || isReserve()) return '';
+  /* Every income source's year-by-year figures, in one place: the Income Sources table's rows and the
+     Overview's income chevrons read this, so a row's figure and the history under it are one computation,
+     never a second one. A book year groups the series' revenue lines by the same sourceOf()/sourceKey()
+     incomeGroups() groups them by — a line's source in every year is the one it has in the newest budget
+     that prints it — and totals each source the way the table does: the printed total where the book prints
+     one for exactly its lines, the line itself where it is one, else this site's sum. A year its reports
+     print only at department level has no series to group: its points are the reports' own account groups
+     (thinIncomeHist), keyed by the group's words. It reads budget.json and the Fund selector directly —
+     never the Income Sources panel's markup — so it works with that panel off the page, which it is about
+     to be. */
+  function incomeSourcePoints() {
+    if (D.granularity && D.granularity[key(S.y, S.m)] === 'department') {
+      // A department-level year: the reports' own account groups, as the thin Income Sources table reads them.
+      const pts = new Map();
+      for (const [nk, h] of thinIncomeHist()) pts.set(nk, { name: h.name, money: true, pts: [...h.pts.values()].sort((a, b) => a.y - b.y) });
+      return { thin: true, scols: [], bySrc: new Map(), label: new Map(), totals: new Map(), pts };
+    }
     const scols = [];
     for (const y of years().slice().sort((a, b) => a - b)) for (const m of ORDER) if (series(key(y, m))) scols.push(key(y, m));
     for (const y of projectionYears()) scols.push(key(y, 'projection')); // the city's projections, after the newest year
-    const bySrc = new Map(), totals = new Map(), notes = new Map(), label = new Map();
+    const bySrc = new Map(), totals = new Map(), label = new Map();
     // A line's source in every year is the one it has in the newest budget that prints it (same account, same fund): the books
     // rename their groups over the years ("Public Safety Revenues" became "Public Safety - Police Fees") and the projections
     // book prints one group, "Revenue", so grouping each year by its own printed name would break a source's trend.
@@ -4186,7 +4228,20 @@
         bySrc.get(s).set(k, { v: t.v, k, d: t.d, p: t.p, t });
       }
     }
+    // The year-by-year points: the chart's and the Income Sources fold's, keyed by the source.
+    const pts = new Map();
+    for (const [s, cells] of bySrc) pts.set(s, { name: label.get(s), money: true, pts: scols.map((k) => { const c = cells.get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) });
+    return { thin: false, scols, bySrc, label, totals, pts };
+  }
+  function incomeSourcesHTML() {
+    srcPts = new Map();
+    if ((S.k !== 'revenue' && !mergedHome()) || isReserve()) return '';
+    // The year-by-year figures live in the shared function (incomeSourcePoints): the Overview's income
+    // chevrons open the same points, by the same keys, with the panel off the page.
+    const { bySrc, label, totals, pts } = incomeSourcePoints();
     if (!bySrc.size) return '';
+    const sk = key(S.y, S.m); // the selected figure and the comparison figure: the two the table shows (the history unfolds every year)
+    const notes = new Map();
     // Same columns as the line items and the Departments ledger: comparison, selected figure, signed change, share. A source with
     // nothing in either shown figure is left out (its history says nothing about this comparison).
     const val = (s, k) => bySrc.get(s).get(k)?.v || 0;
@@ -4195,7 +4250,7 @@
     const selTotal = totals.get(sk), cmpTotal = S.c ? totals.get(S.c) : null;
     const shareBase = selTotal ? selTotal.v : names.reduce((t, s) => t + Math.max(0, val(s, sk)), 0);
     const multi = names.length > 1;
-    names.forEach((s, i) => srcPts.set(`i${i}`, { name: label.get(s), money: true, pts: scols.map((k) => { const c = bySrc.get(s).get(k), { y, m } = parseKey(k); return { y, m, v: c ? c.v : null, t: c ? c.t : null }; }) }));
+    names.forEach((s, i) => srcPts.set(`i${i}`, pts.get(s)));
     // A source the books print in one of the two years shown only: the other year is blank (the site's dash for a
     // figure that is not there), never "No figures" — the row has a figure, just not in that year.
     const none = '<span class="missing">—</span>';
@@ -4596,9 +4651,12 @@
       });
     });
   }
-  /* After the home's flow panel is drawn: a department's name in either ledger opens its history under the row, in the
-     list's shape, one at a time — the same content the table home folds into a row, scoped to the department the line
-     names. */
+  /* After the home's flow panel is drawn: a name in either ledger opens its history under the row, in the
+     list's shape, one at a time — the spending rows show the department's history, the same content the
+     table home folds into a row, scoped to the department the line names. Three rows open from here, told
+     apart by the attribute the chevron carries: a spending department (data-hist, its index in
+     O.departments), an income source (data-hist-src, its source key) and an income-only department of the
+     Income by area table (data-hist-rev, its index, read as revenue). */
   function mountFlowHistory() {
     const sec = $('sec-flow');
     if (!sec) return;
@@ -4608,8 +4666,11 @@
       const wasOpen = btn.getAttribute('aria-expanded') === 'true';
       closeHist();
       sec.querySelectorAll('li.mv-hist').forEach((r) => r.remove());
+      sec.querySelectorAll('tr.li-hist').forEach((r) => r.remove());
       sec.querySelectorAll('.hist-toggle[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
       if (wasOpen) return;
+      if (btn.dataset.histSrc != null) { openSourceHistory(btn); return; }
+      if (btn.dataset.histRev != null) { openSplitHistory(btn); return; }
       const d = +btn.dataset.hist, scope = { dept: d }, pts = trendData(scope);
       if (!pts.some((p) => p.v != null)) return;
       const notes = new Map(), what = trendWhat(scope);
@@ -4623,6 +4684,44 @@
         reset: () => notes.clear(),
         tail: () => gapNotes(notes),
       });
+    });
+  }
+  /* An income source's history under its row in the flow's ledger: the same year-by-year points the Income
+     Sources table charts for that source (incomeSourcePoints), matched by the source's key — the one the
+     row carries, never its position or its printed spelling. Labelled as income: the page's own kind is
+     spending, so nothing here may borrow the spending wording. */
+  function openSourceHistory(btn) {
+    const h = incomeSourcePoints().pts.get(btn.dataset.histSrc);
+    if (!h || !h.pts.some((p) => p.v != null)) return;
+    const notes = new Map(), what = h.name;
+    const li = btn.closest('li'), id = `mv-hist-src-${btn.dataset.histSrc.replace(/[^a-z0-9]+/gi, '-')}`;
+    li.insertAdjacentHTML('afterend', `<li class="mv-hist" id="${id}"></li>`);
+    btn.setAttribute('aria-expanded', 'true');
+    openHist(li.nextElementSibling, {
+      name: `${h.name} income`, pts: h.pts,
+      notesHTML: () => '',
+      cell: (p) => ('calc' in p.t ? fig(p.t, { notes, what }) : src(money(p.v), p.t.k, p.t.d, p.t.p)),
+      reset: () => notes.clear(),
+      tail: () => gapNotes(notes),
+    });
+  }
+  /* The Income by area table's rows are departments that hold only income: the chevron opens the department's
+     revenue history under its row, in the table's shape. The Overview's kind is spending (S.k is 'expense'
+     there), so the scope says revenue itself — trendData read at the page's kind would chart the
+     department's spending, which these departments do not have. */
+  function openSplitHistory(btn) {
+    const d = +btn.dataset.histRev, scope = { dept: d, kind: 'revenue' }, pts = trendData(scope);
+    if (!pts.some((p) => p.v != null)) return;
+    const notes = new Map(), name = O.departments[d].name;
+    const tr = btn.closest('tr'), id = `mv-hist-rev-${d}`;
+    tr.insertAdjacentHTML('afterend', `<tr class="li-hist" id="${id}"><td colspan="${tr.cells.length}"></td></tr>`);
+    btn.setAttribute('aria-expanded', 'true');
+    openHist(tr.nextElementSibling.firstElementChild, {
+      name, pts,
+      notesHTML: (vis) => spikeNotes(scope, 'revenue', new Set(vis.map((p) => p.y))),
+      cell: (p) => fig(p.t, { notes, what: name }),
+      reset: () => notes.clear(),
+      tail: () => gapNotes(notes),
     });
   }
   function closeLineHistory(holder) {
@@ -6420,7 +6519,9 @@
       const name = n, o = sources.get(name);
       if (!o) sources.set(name, { name, v: v[1], cmp: v[0], d: f.doc, p }); else { o.v += v[1]; o.cmp += v[0]; }
     }
-    const inGroups = [...sources.values()];
+    // The key each row's chevron opens by: the group's words, the same normalisation thinIncomeHist keys
+    // its points by, so the flow and the Income Sources panel open the same history for the same group.
+    const inGroups = [...sources.values()].map((o) => ({ ...o, key: groupWords(o.name) }));
     const gap = out.v - inc.v;
     return `<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(
       k, out, outCmp, inc, incCmp, items, inGroups, gap > 0 && D.reserve ? { v: gap } : null)}</section>`;
@@ -6470,11 +6571,9 @@
     const t = thinChangeData();
     if (!t) return new Map();
     const { P, f: gf } = t, doc = gf.doc, pk = key(P.year, 'proposed'), yb = P.year_before;
-    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
-      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
-    const at = new Map(); // normalized name -> { name, pts: Map(year -> point) }
+    const at = new Map(); // the group's words -> { name, pts: Map(year -> point) }
     const slot = (n) => {
-      const k = norm(n);
+      const k = groupWords(n);
       if (!at.has(k)) at.set(k, { name: n, pts: new Map() });
       return at.get(k);
     };
@@ -6497,11 +6596,9 @@
     if (!t) return '';
     const { P, f: gf } = t, y = yl(P.year), yb = yl(P.year_before);
     const doc = gf.doc, pk = key(P.year, 'proposed'), hist = thinIncomeHist();
-    const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\bto\b/g, ' ')
-      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/s$/, '');
     srcPts = new Map();
     const rows = gf.categories.revenue.map(([n, v, p], i) => {
-      const h = hist.get(norm(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
+      const h = hist.get(groupWords(n)), pts = h ? [...h.pts.values()].sort((a, b) => a.y - b.y) : [];
       const name = n;
       const withHist = pts.filter((x) => x.v != null).length > 2;
       if (withHist) srcPts.set(`t${i}`, { name, money: true, pts });
