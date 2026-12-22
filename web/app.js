@@ -1464,6 +1464,33 @@
     if (l.t === 'surplus') return 'Operating surplus / (deficit)';
     return l.l.replace(/^\((.*)\)$/, '$1');
   }
+  /* Which lines of a reserve column are the parts of its change rather than the change itself. The book states a
+     column's movement twice — once as revenues and expenditures, once as the operating surplus beside its adjustment
+     — so more than one run of lines can add to the draw. The parts are the run that adds to the draw and is printed
+     last, next to the ending balance; found by the numbers, never by a name or an amount. The entry is left whole
+     where no run adds to the draw, or where setting that run aside would leave the rest unable to carry the opening
+     balance to the printed one. */
+  function resComponents(e) {
+    const bi = e.lines.findIndex((l) => l.t === 'beginning');
+    const ei = e.lines.findIndex((l) => l.t === 'ending');
+    if (bi < 0 || ei < 0 || ei <= bi) return new Set();
+    const draw = e.lines[ei].v - e.lines[bi].v;
+    let run = null;
+    for (let s = bi + 1; s < ei; s++) {
+      for (let t = s; t < ei; t++) {
+        let sum = 0;
+        for (let k = s; k <= t; k++) sum += e.lines[k].v;
+        if (sum === draw) run = [s, t];
+      }
+    }
+    if (!run) return new Set();
+    const parts = new Set();
+    for (let k = run[0]; k <= run[1]; k++) parts.add(k);
+    let rest = 0;
+    for (let k = bi + 1; k < ei; k++) if (!parts.has(k)) rest += e.lines[k].v;
+    if (e.lines[bi].v + rest !== e.lines[ei].v) return new Set();
+    return parts;
+  }
   const hatch = (color) => {
     const c = document.createElement('canvas'); c.width = c.height = 10;
     const x = c.getContext('2d');
@@ -1525,8 +1552,9 @@
       return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}${xc ? fromNote(x) : ''}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td><td class="num">${auChg(x)}</td>` : ''}</tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
+    const resParts = e.lines.length > 1 ? resComponents(e) : new Set();
     const detail = e.lines.length > 1
-      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l, i) => `<tr${resParts.has(i) ? ' class="res-part"' : ''}><td>${resParts.has(i) ? 'of which: ' : ''}${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="panel-note" style="margin:0 0 12px">For actual years the city's budget book prints only the closing balance.</p><div class="table-scroll"><table class="table"><tbody><tr><td>${esc(resLineLabel(end, e))}</td><td class="num">${srcDoc(money(end.v), e.doc, end.p)}</td></tr></tbody></table></div>`;
     // An Actual year the audit covers: the balance sheet's own components, then its total (printed, so no `calculated`).
     const auBal = au && e.measure === 'actual' ? au.balance.filter((b) => b.year === e.year).sort((a, b) => (a.total ? 1 : 0) - (b.total ? 1 : 0)) : [];
@@ -2194,8 +2222,15 @@
   // An audit balance-sheet row's total for a year, or null where the audit does not cover that year.
   const auBalTotal = (year) => { const A = auA(); return A ? A.balance.find((b) => b.year === year && b.total) || null : null; };
   const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
-  // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
-  const auVar = (r) => deltaHTML(r.var, r.f);
+  // Actual against the final budget, in words. The audit's own variance is favourable-positive, so on its own the
+  // sign reads backwards — an under-budget spend prints as a green plus. Actual minus final carries one direction for
+  // income and spending alike; the amount is absolute and these cells carry no colour.
+  const auVar = (r) => {
+    const d = r.a - r.f;
+    if (d === 0) return 'on budget';
+    const pct = r.f ? ` (${fmtPct(Math.abs(d / r.f) * 100)})` : '';
+    return `${money(Math.abs(d))} ${d < 0 ? 'under' : 'over'} budget${pct}`;
+  };
   // A line the auditor printed differently from the book (or differently from itself) is marked here; the
   // explanation and the evidence are on About, which the note under the table points to.
   const auFlag = (r) => (r.flags && r.flags.length
@@ -2265,12 +2300,12 @@
       : `${esc(V('self_possessive', 'its').replace(/^./, (c) => c.toUpperCase()))} budget books print no actual column, so no book figure stands beside these.`;
     const spendHTML = `<h3 class="wc-h3">Spending</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
-        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>`;
     auHeading = null; // Income starts its own groups of headings
     const incomeHTML = `<h3 class="wc-h3">Income</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
-        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div>`;
     return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
       <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}${knownCount ? ' ⚠ marks a line whose printed figure is the subject of a known issue in the source; the explanation and its page are on About.' : ''}</p>
@@ -2295,7 +2330,7 @@
     return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-u-t"><h2 class="panel-title" id="aud-u-t">${esc(lab)}, by year</h2>
       <p class="panel-note">Original and final budget, the audit report's actual and the budget book's own Actual for this line, as the auditor printed it. The book's Actual is unaudited and marked where it differs.</p>
       <div class="table-scroll"><table class="table" aria-label="${esc(`${lab}, by year`)}">
-        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under</th></tr></thead>
+        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${body}</tbody></table></div>${others}</section>`;
   }
 
@@ -2632,9 +2667,10 @@
       if (segs.length < 2) return;   // one segment is the whole bar (a department's own page): the title says it
       // Measure with the label's own font (a probe span styled as .mv-lbin: 11.5px wide, 10.5px on a phone), on a canvas: a
       // word that cannot sit on a line stops the fill (whole words only), and a name may take at most two lines.
-      const cs = getComputedStyle(segs[0]);
       const probe = document.createElement('span'); probe.className = 'mv-lbin'; segs[0].appendChild(probe);
       const ls = getComputedStyle(probe), lbFont = `${ls.fontWeight} ${parseFloat(ls.fontSize) || 11.5}px ${ls.fontFamily}`;
+      // The segment carries no padding now; the label does. Read it off the probe while it is still in the page.
+      const pad = (parseFloat(ls.paddingLeft) || 0) + (parseFloat(ls.paddingRight) || 0);
       probe.remove();
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.font = lbFont;
@@ -2650,9 +2686,8 @@
         }
         return true;
       };
-      const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); // 20px (0 10px) wide, 12px on a phone
       for (const seg of segs) {
-        const box = seg.clientWidth - pad - 2;         // the segment's padding, less a pixel of slack
+        const box = seg.clientWidth - pad - 2;         // the label's padding, less a pixel of slack
         const name = seg.dataset.mvname, pct = seg.dataset.mvpct;
         if (!fitsText(name, box)) break;               // segments shrink left to right: nothing later fits either
         const withPct = fitsText(`${name} ${pct}`, box);
