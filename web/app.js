@@ -1695,6 +1695,8 @@
   const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   const balAmt = (v, d, p) => { const a = p != null ? srcDoc(money(v), d, p) : money(v); return v < 0 ? `<span class="neg">${a}</span>` : a; };
   const formWord = (y) => `${yl(y)} ${bookWord()}`;
+  // The audited balance at a year-end date a form estimates (budget.json `actuals`), or null where no audit covers it.
+  const auditedAt = (iso) => (iso && ((D.actuals || {}).rows || []).find((r) => r.column === 'actual' && r.line === 'ending_balance' && r.year === +iso.slice(0, 4))) || null;
   function formLineLabel(l) {
     if (l.t === 'beginning') return `Balance at the start (estimated, ${longDate(l.as_of)})`;
     if (l.t === 'revenues') return SENT('form_revenues_line');
@@ -1709,7 +1711,12 @@
     const ln = (x, t) => x.lines.find((l) => l.t === t);
     const beg = ln(e, 'beginning'), end = ln(e, 'ending'), sur = ln(e, 'surplus');
     document.title = pageTitle(`${name} ${yl(y)}`);
-    const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
+    const endAud = end && auditedAt(end.as_of), begAud = beg && auditedAt(beg.as_of);
+    const big = end ? (endAud ? `<p class="big-total"><span class="big-label">Audited balance at ${longDate(end.as_of)}</span> ${balAmt(endAud.v, endAud.doc, endAud.p)}</p>`
+      : `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>`) : '';
+    // The form's figures below are estimates; where an audit has since covered one of its two dates, say what it found.
+    const audSays = [[beg, begAud], [end, endAud]].filter(([, a]) => a).map(([l, a]) => `${balAmt(a.v, a.doc, a.p)} on ${longDate(l.as_of)}`);
+    const audNote = audSays.length ? `<p class="deck">Those are the form's estimates. The audit found ${andList(audSays)}.</p>` : '';
     const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `. It plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
     // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
@@ -1748,7 +1755,7 @@
       return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In. That is its code for money moved between programs inside one fund. But the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only). So on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years: $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year.</p>${said}`;
     })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
-        ${deck}</header>
+        ${deck}${audNote}</header>
       ${filtersHTML()}
       <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
       ${negNote}
@@ -2743,12 +2750,13 @@
     const debtRows = D.debt.rows;
     const dates = [...new Set([...bal.keys(), ...debtRows.map((r) => r.as_of)])].sort();
     const debtAt = (d) => debtRows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness').sort((a, b) => b.doc - a.doc)[0] || null;
-    const pts = dates.map((d) => ({ d, b: bal.get(d) || null, w: debtAt(d) }));
+    const pts = dates.map((d) => ({ d, b: bal.get(d) || null, a: auditedAt(d), w: debtAt(d) }));
+    const aud = pts.filter((q) => q.a), lastAud = aud[aud.length - 1];
     yendPts = pts;
-    const rows = pts.map(({ d, b, w }) => {
+    const rows = pts.map(({ d, b, a, w }) => {
       const bc = b ? src(money(b.v), key(b.y, b.m), b.doc, b.p) + (b.t === 'beginning' ? ' <span class="ctx-from">start of the year</span>' : '') : '—';
       const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
-      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
+      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td>${lastAud ? `<td class="num">${a ? balAmt(a.v, a.doc, a.p) : '—'}</td>` : ''}<td class="num">${wc}</td></tr>`;
     }).join('');
     // Where two forms give a balance for one date (each form estimates the date it opens with as well as the one it
     // closes), one line names the dates; the page itself prints both figures side by side.
@@ -2777,15 +2785,17 @@
       </div>
       <div class="ye-charts">
         <figure><figcaption>Fund balance at 30 June</figcaption>
-          <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
+          ${lastAud ? '<ul class="trend-legend" aria-hidden="true"><li><i class="sw"></i>Budget form\'s estimate</li><li><i class="sw" style="background:var(--cmp)"></i>Audited</li></ul>' : ''}
+          <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}${p.a ? `, audited ${money(p.a.v)}` : ''}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-bal-axis"></p></figure>
         <figure><figcaption>Total indebtedness at 30 June</figcaption>
           <div class="chart-box short"><canvas id="yend-debt" role="img" aria-label="${esc(`Total indebtedness at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.w ? money(p.w.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-debt-axis"></p></figure>
       </div>
-      <p class="panel-note after">At each 30 June, this shows two figures. One is the Fund Balance the budget form estimates. The other is the total debt on its Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
+      <p class="panel-note after">At each 30 June, the first chart shows the Fund Balance the budget form estimates${lastAud ? ', and the audited balance where there is one' : ''}. The second shows the total debt on the form's Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
+      ${lastAud ? `<p class="panel-note"><strong>The audited balance is different.</strong> At ${esc(longDate(lastAud.d))} the audit found ${balAmt(lastAud.a.v, lastAud.a.doc, lastAud.a.p)}${lastAud.b ? `. The form estimated ${balAmt(lastAud.b.v, lastAud.b.doc, lastAud.b.p)}` : ''}. Later dates have no audit yet.</p>` : ''}
       <p class="panel-note">Each line has its own scale, because the balance is about a tenth of the debt. This lets both shapes be read against the years. The amounts are in the table below.</p>
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance${lastAud ? ' (estimate)' : ''}</th>${lastAud ? '<th scope="col" class="num">Fund balance (audited)</th>' : ''}<th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
   }
   /* The Fund Balance and Debt charts: one line each over the same 30 June dates, each on its own dollar scale. The
      balance runs about a tenth of the debt, so a shared axis flattens it to a ribbon — the two shapes are read side by
@@ -2793,7 +2803,7 @@
   function drawYearEnd() {
     if (!window.Chart || !yendPts || !yendPts.length) return;
     const th = chartTheme();
-    const draw = (id, axisId, label, field, color, width, radius) => {
+    const draw = (id, axisId, label, field, color, width, radius, extra = []) => {
       const cv = $(id);
       if (!cv) return;
       let tickFmt = null, tickSource = null;
@@ -2801,11 +2811,11 @@
       const ch = new Chart(cv, { type: 'line',
         data: { labels: yendPts.map((p) => p.d.slice(0, 4)),
           datasets: [{ label, data: yendPts.map((p) => (p[field] ? p[field].v : null)), borderColor: color, backgroundColor: color,
-            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }] },
+            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }, ...extra] },
         options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
           plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: {
             title: (c) => longDate(yendPts[c[0].dataIndex].d),
-            label: (c) => `${label}: ${money(c.raw)}`,
+            label: (c) => `${c.dataset.label}: ${money(c.raw)}`,
           } } },
           scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
             y: { ticks: { color: th.tick, callback: (n, i, ticks) => tickText(n, ticks) }, grid: { color: (c) => (c.tick && c.tick.value === 0 ? INK : th.grid) } } } } });
@@ -2814,7 +2824,9 @@
       const axisEl = $(axisId), min = ch.scales.y.min;
       if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${short(min)}, not zero.` : '';
     };
-    draw('yend-bal', 'yend-bal-axis', 'Fund balance', 'b', SEL, 2, 4);
+    const hasAud = yendPts.some((p) => p.a);
+    draw('yend-bal', 'yend-bal-axis', hasAud ? 'Estimated fund balance' : 'Fund balance', 'b', SEL, 2, 4, hasAud ? [{ label: 'Audited fund balance',
+      data: yendPts.map((p) => (p.a ? p.a.v : null)), borderColor: CMP, backgroundColor: CMP, borderWidth: 2, tension: 0, spanGaps: false, pointRadius: 4, pointHoverRadius: 6, pointHitRadius: 8 }] : []);
     draw('yend-debt', 'yend-debt-axis', 'Total indebtedness', 'w', CMP, 1.5, 3.5);
   }
 
