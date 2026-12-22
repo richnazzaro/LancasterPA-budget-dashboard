@@ -65,8 +65,8 @@ text:                            # sentences that differ by kind (inline Markdow
   owes_date_head: Year-end
   owes_total_head: Total borrowing
   owes_other: "At {date} the report lists another {amount} of long-term liabilities besides borrowing and bond premium. These include pension and OPEB liabilities, accrued leave and leases. They are not borrowing, and this page never adds them to it."
-  owes_payments: "The {year} budget pays {amount} of principal and interest on this debt: {split}."   # web/app.js owesPaymentsHTML: the newest budget year's debt-payment lines (government.yaml debt_service); {split} names each fund's own share
-  owes_payments_one_fund: "The {year} budget pays {amount} of principal and interest on this debt, all from the {fund}."   # the same sentence where one fund carries every debt-payment line
+  owes_payments: "The {year} budget sets aside {amount} for debt payments: {split}."   # web/app.js owesPaymentsHTML: the newest budget year's debt-payment lines (government.yaml debt_service); {split} names each fund's own share. Says what the budget sets aside on those lines, never that the whole amount pays the debt the panel lists
+  owes_payments_one_fund: "The {year} budget sets aside {amount} for debt payments, all from the {fund}."   # the same sentence where one fund carries every debt-payment line
   owes_schedule: "The County's own debt schedule lists every bond and note it owes. It gives the principal outstanding on {date} and what it pays each year to {year}."   # web/app.js debtScheduleHTML: the government's debt schedule (mapping/debt_schedule.csv), {date} and {year} from the data
   owes_schedule_h_series: Series
   owes_schedule_h_purpose: Purpose
