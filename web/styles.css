@@ -912,6 +912,8 @@ a.src { white-space: nowrap; }
   .header-row { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 28px; padding: 0; }
   .brand { gap: 8px; }
   .wordmark { font-size: 21px; line-height: 1.08; }
+  .entity-switch { display: flex; align-self: stretch; } /* all three buttons inside the menu's column */
+  .entity-switch a { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
   .site-nav { flex-direction: column; gap: 0; overflow: visible; padding: 2px 0 0; border-top: 1px solid var(--fg); }
   .site-nav li { border-bottom: 1px solid var(--border); padding: 2px 0; }
   .site-nav a { display: flex; min-height: 44px; border-bottom: 0; border-left: 3px solid transparent; padding-left: 12px; margin-left: -3px; width: 100%; box-sizing: border-box; } /* width keeps the -3px shift from pushing the link 3px past the rail's right edge (a sideways scrollbar under classic scrollbars) */
@@ -997,6 +999,11 @@ a.src { white-space: nowrap; }
 .rail-sub a[aria-current="location"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .rail-h { display: block; margin: 8px 0 2px 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .rail-sections ul { list-style: none; margin: 0; padding: 0; }
+/* On this page is folded in the left menu so more of the main entries fit (owner, 2026-12-22). */
+.rail-fold > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0 0 0 8px; }
+.rail-fold > summary::-webkit-details-marker { display: none; }
+.rail-fold > summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.rail-fold[open] > summary::before { transform: rotate(45deg); }
 .phone-toc .rail-h { margin: 4px 0 2px; }
 .phone-toc a[aria-current="page"] { font-weight: 700; }
 @media (max-width: 1099.98px) { .rail-sub { display: none; } }
@@ -1185,6 +1192,7 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
   .org-about > summary:hover::before,
   .explain-toggle:hover::before,
   .phone-toc summary:hover::before,
+  .rail-fold > summary:hover::before,
   .controls-compact:hover .controls-compact-cue::before,
   summary:hover::marker { border-color: var(--sel); color: var(--sel); }
 }
@@ -1194,6 +1202,7 @@ a.status:hover { text-decoration: underline; text-underline-offset: 3px; }
 .org-about > summary:focus-visible::before,
 .explain-toggle:focus-visible::before,
 .phone-toc summary:focus-visible::before,
+.rail-fold > summary:focus-visible::before,
 .controls-compact:focus-visible .controls-compact-cue::before,
 summary:focus-visible::marker { border-color: var(--sel); color: var(--sel); }
 .mv-ledger .mv-hist { list-style: none; padding: 2px 0 18px; }

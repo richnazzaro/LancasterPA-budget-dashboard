@@ -97,7 +97,7 @@ text:                            # sentences that differ by kind (inline Markdow
   form_later: The later form       # generic default; the column head for the later of two forms estimating one date
   form_surplus_label: Revenues minus spending   # generic default; written into budget.json reserve lines by scripts/build_school.py
   form_basis: budget form (estimated)   # generic default; written into budget.json reserve.basis by scripts/build_school.py
-  detail_staff_title: Staff          # the Staff detail page's heading (web/app.js detailPage)
+  detail_staff_title: Staff details  # the Staff detail page's heading (web/app.js detailPage)
   detail_debt_title: Debt and pensions   # the Debt and pensions detail page's heading
   detail_funds_title: Funds          # the Funds detail page's heading
   detail_income_title: Income sources    # the Income sources detail page's heading

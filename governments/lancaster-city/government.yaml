@@ -135,7 +135,7 @@ text:
     source:
       label: the City's budget page
       url: https://www.cityoflancasterpa.gov/budget-documents/
-  footer: An independent transparency project using the City of Lancaster's published budget books.
+  footer: An independent transparency project using the City of Lancaster's published budget books. Not associated with the City of Lancaster, Pennsylvania.
   owes_rates_note: "Business-type debt (water, sewer and stormwater) is repaid from the rates those services charge; governmental debt is repaid from taxes and general revenue."   # under What the City owes (web/app.js owesHTML)
   # The Fund Balance Projection page prints a dedicated-revenue adjustment inside the draw on the primary fund (web/app.js drawParts).
   data_center_line: Committed data center revenue

@@ -6176,6 +6176,7 @@
 
   /* ---------- contents rail: where you are, and the sections of this page ---------- */
   let railScroll = null;
+  let railOpen = false; // the left menu's On this page fold: closed until the reader opens it, then kept as left from page to page
   function renderRail(here, onUnit) {
     document.querySelectorAll('#site-nav .rail-host, #site-nav .rail-sub, #view .phone-toc').forEach((n) => n.remove());
     if (railScroll) { window.removeEventListener('scroll', railScroll); railScroll = null; }
@@ -6210,7 +6211,8 @@
     const li = (x) => `<li${x.el.hidden ? ' hidden' : ''}><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`;
     const list = more.length && secs.length < 2 ? '' : secs.map(li).join(''); // one section under its own page's name says nothing twice
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
-    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}${moreList ? `<li class="rail-sections"><span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul></li>` : ''}`;
+    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><details class="rail-fold"${railOpen ? ' open' : ''}><summary class="rail-h">On this page</summary><ul>${list}</ul></details></li>` : ''}${moreList ? `<li class="rail-sections"><span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul></li>` : ''}`;
+    ul.querySelector('.rail-fold')?.addEventListener('toggle', (e) => { railOpen = e.target.open; });
     if (navHost) navHost.appendChild(ul);
     else { const li = document.createElement('li'); li.className = 'rail-host'; li.appendChild(ul); $('site-nav').appendChild(li); }
     // Phones and narrow windows have no rail: the same outline and links sit under the page heading, closed.

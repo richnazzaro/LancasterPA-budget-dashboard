@@ -96,7 +96,7 @@ text:                            # sentences that differ by kind (inline Markdow
   per_resident_divide_year: "{year} audit ÷ {population} population"   # the same for the audit's year-end figure
   audited_debt_title: "Long-term liabilities at {date}"   # the table that closes What the City owes / What the County owes, or the audit section's where there is no such panel (web/app.js auditedDebtNewest)
   audited_debt_note: "From the notes to the audited financial statements: every long-term liability the report prints. It gives each one's balance at the start of the year, additions, reductions and balance at the end. The report's printed total ends each group. Amounts printed in parentheses are negative here."
-  detail_staff_title: Staff          # the Staff detail page's heading (web/app.js detailPage)
+  detail_staff_title: Staff details  # the Staff detail page's heading (web/app.js detailPage)
   detail_debt_title: Debt and pensions   # the Debt and pensions detail page's heading
   detail_funds_title: Funds          # the Funds detail page's heading
   detail_income_title: Income sources    # the Income sources detail page's heading
