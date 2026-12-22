@@ -2491,8 +2491,10 @@
     const nm = `<span class="mv-nm${arrows ? ' has-hist' : ''}">`;
     // The remainder is a segment of the bar, not a row: the fold below the five carries it (mvFold).
     const rows = groups.filter((g) => !g.other).map((g, i) => {
-      const href = g.href || `#sec-income-sources`;
-      const sc = g.href ? '' : ' data-scroll="sec-income-sources"';
+      // An income source's name opens the Income sources page: the Overview no longer carries that table, so the
+      // link is a page, keeping the selections in view. A row with its own href (a department) keeps it.
+      const href = g.href || eh(`income-sources?${query()}`);
+      const sc = '';
       return `<li class="mv-lrow" data-v="${g.v}" data-d="${g.v - g.cmp}"><i class="mv-sw ${mvRamp(i)}" aria-hidden="true"></i>
         ${nm}${tog(g)}<a href="${esc(href)}"${sc}>${esc(g.name)}</a><span class="mv-sh">${mvPct(g.v, total.v).toFixed(1)}%</span>${g.bta ? `<span class="mv-bta">${btaMeter(g.bta)}</span>` : ''}</span>
         <span class="mv-v">${amt(g, g.calc)}</span><span class="mv-d">${mvChange(g.v - g.cmp, cmpTotal ? g.cmp : null)}</span></li>`;
@@ -3538,6 +3540,187 @@
       <p class="panel-note after">${note} ${noteGroups}</p></section>`;
   }
 
+  /* ---------- The Overview's short Staff summary and the More detail list (owner 2026-12-21) ----------
+     The Overview carries up to three facts about staff and one ruled list of links to the detail pages. Nothing is
+     typed in here: the pay sum reads the lines the kinds file names (`pay_categories`), the position facts read the
+     same schedule the What changed tile reads, the staff counts read the files the Staff section reads, and the links
+     are the detail pages this government has. Every figure links to its source or carries the calculated tag. */
+
+  // Fill a kinds-text template's {slot}s. The same shape as the `say()` the other panels define locally.
+  const stSay = (t, vars) => Object.entries(vars).reduce((h, [x, v]) => h.replace(`{${x}}`, () => v), String(t ?? ''));
+  // The spending categories that count as pay and benefits (kinds/<kind>.yaml `pay_categories`), as category indexes.
+  const payCatIdx = () => (CFG?.pay_categories || []).map((n) => D.categories.indexOf(n)).filter((i) => i >= 0);
+  /* Pay and benefits for the fund and figure in view: totalOf() over the expense lines whose category is a pay
+     category, so the amount carries the calculated tag where the book prints no total for exactly these lines. Null
+     where the fund has no pay lines (a utility fund), so the fact is left out entirely. */
+  function payTotal(k) {
+    const idx = payCatIdx();
+    if (!idx.length) return null;
+    const list = scoped(k, { kind: 'expense' }).filter((r) => idx.includes(r.cat));
+    return list.length ? totalOf(list, k) : null;
+  }
+  /* The What changed positions tile's facts, extracted so the Overview's Staff summary and the tile read one
+     computation and never disagree: the class, the fund's totals, the real change, the moved-in/out counts and the
+     schedule's own count. Null where there is no schedule for this government or fund, so neither shows. */
+  function posTileFacts(c) {
+    const P = c && c.positions;
+    if (!P || S.k === 'revenue') return null;
+    const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
+    if (!T) return null;
+    const mv = movedPositions(P, cls, S.f), real = T.at - T.af;
+    const lead = real > 0 ? `${sgn(real, fmtN)} new ${clsWord('', real !== 1)}` : real < 0 ? `${fmtN(-real)} ${clsWord('', real !== -1)} cut` : `No new ${clsWord('')}`;
+    const parts = [];
+    if (mv.into) parts.push(`${fmtN(mv.into)} moved in from other funds`);
+    if (mv.out) parts.push(`${fmtN(mv.out)} moved out to other funds`);
+    if (mv.between) parts.push(`${fmtN(mv.between)} moved between funds, no change to the total`);
+    const pt = cls === 'FT' && ST ? P.totals[tk]?.PT : null;
+    const withPt = pt && pt.t ? `; with ${fmtN(pt.t)} part-time, ${fmtN(T.t + pt.t)}, the count under Staff` : '';
+    return { P, cls, tk, T, mv, real, lead, parts, pt, withPt };
+  }
+  /* The largest staffing change by department, from the positions schedule the tile reads: the department whose
+     positions moved most between the comparison figure and the figure in view. Null where there is no schedule or no
+     department resolved from it, so the fact is left out rather than guessed. */
+  function staffLargestDept(c) {
+    const P = c && c.positions;
+    if (!P || S.k === 'revenue' || !(P.rows || []).length) return null;
+    const cls = posClass(P), byDept = new Map();
+    for (const r of P.rows) {
+      if (r[2] !== cls) continue;                 // the tile counts one class (full-time where the schedule marks both)
+      const u = O.units[r[1]];
+      if (!u) continue;
+      const cell = byDept.get(u.dept) || { from: 0, to: 0 };
+      cell.from += r[3] || 0;                      // the comparison figure's count
+      cell.to += r[4] || 0;                        // the figure in view's count
+      byDept.set(u.dept, cell);
+    }
+    let best = null;
+    for (const [dp, cell] of byDept) {
+      const d = cell.to - cell.from;
+      if (d && (!best || Math.abs(d) > Math.abs(best.d))) best = { name: O.departments[dp].name, from: cell.from, to: cell.to, d };
+    }
+    return best;
+  }
+  /* The newest staff count for a government with no positions schedule: the County's staff counts (its newest year,
+     from its audit report) or the School District's roles (the state's file). The count, the year or date it is from,
+     and the source its Staff section prints. Null where there is none, so the fact is left out. */
+  function staffNewestCount() {
+    if (has('staff_counts')) {
+      const yrs = SC.get(CFG.data_path)?.measures?.employees_full_time?.years || [];
+      const last = yrs.length ? yrs[yrs.length - 1] : null;
+      if (last && last.total) return { n: last.total, when: yl(last.year), asOf: last.as_of, d: last.total_doc, p: last.total_page, src: null };
+    }
+    if (has('roles')) {
+      const R = ROLES.get(CFG.data_path);
+      const yrs = R?.years || [];
+      const last = yrs.length ? yrs[yrs.length - 1] : null;
+      if (last) {
+        // The state's file counts professional staff by role; the newest year's total is the sum over the roles.
+        const n = (R.roles || []).reduce((t, role) => t + ((role.by_year || {})[last.year]?.people || 0), 0);
+        if (n) return { n, when: last.school_year || yl(last.year), asOf: last.snapshot, d: null, p: null, src: R.source || null, url: last.url };
+      }
+    }
+    return null;
+  }
+  /* General Fund spending per resident, the figure the Per resident page's first row computes: the newest budget
+     year's General Fund spending over the population for that year. Null where the government has no population or
+     no General Fund, so the More detail line shows without its figure. */
+  function perResidentPrimary() {
+    if (!SENT('per_resident_title') || !popRows().length) return null;
+    const y = D.newest_year, k = key(y, defaultMeasure(y));
+    if (!series(k)) return null;
+    const gf = D.funds.indexOf(primFund());
+    if (gf < 0) return null;
+    const t = totalOf(rows(k).filter((r) => !isRevenue(r) && r.fund === gf), k);
+    const p = popFor(y);
+    if (!t || !t.v || !p) return null;
+    return { t, p, calc: Math.round(t.v / p.population), year: y };
+  }
+  /* The Overview's Staff summary: up to three facts in the same ruled list shape as "What it costs you", then a link
+     to the Staff page. Fact a (pay and benefits) follows the fund, year and comparison in view; fact b (full-time
+     positions) shows only where the What changed tile would show it, and the Overview's tile is then dropped so the
+     two never repeat; fact c is the largest staffing change by department where the budget prints a positions
+     schedule, and otherwise the newest staff count with the year it is from, said plainly not to be a count for the
+     budget year in view. */
+  function staffSummaryHTML(k, total, cmp) {
+    const rows = [];
+    // a) Pay and benefits: the amount, its share of the spending in view, and the change on the comparison figure.
+    const payT = payTotal(k);
+    if (payT && total && total.v) {
+      const share = pctOf(payT.v, total.v);
+      const scope = S.f ? fn(S.f) : CFG.short;
+      const notes = new Map();
+      const amount = fig(payT, { notes, what: `${esc(SENT('staff_pay_label'))}, ${seriesLabel(k)}` });
+      let dd = stSay(SENT('staff_pay_fact'), { amount: `<b>${amount}</b>`, share: share == null ? '' : fmtPct(share), scope: esc(scope) });
+      const payC = cmp ? payTotal(cmp.k) : null;
+      if (payC) dd += ` <span class="mv-why">${deltaHTML(payT.v - payC.v, payC.v, mny)}</span>`;
+      const gaps = gapNotes(notes);
+      rows.push({ label: esc(SENT('staff_pay_label')), dd: dd + gaps });
+    }
+    // b) Full-time positions: the same data and wording the What changed tile uses, shown only where that tile shows.
+    const c = CH ? changeCmp() : null;
+    const facts = posTileFacts(c);
+    if (facts) {
+      const { P, cls, T, real, lead, parts, withPt } = facts;
+      const how = `<a href="${esc(changesHash({ k: 'expense' }))}&amp;s=wc-pos-how" data-scroll="wc-pos-how">${esc(SENT('staff_positions_how'))}</a>`;
+      const dd = `<b>${esc(lead)}${parts.length ? `; ${esc(parts.join('; '))}` : ''}</b>. ${esc(stSay(SENT('staff_positions_budgeted'), { schedule: esc(P.to_label.replace(/ position schedule$/, '')) }))}${withPt ? ', full-time' : ''}: ${calcLink(fmtN(T.t))} ${CALC_TAG}${withPt}. ${how}`;
+      rows.push({ label: esc(cls === 'FT' ? SENT('staff_positions_label') : SENT('staff_positions_label_other')), dd });
+    }
+    // c) The largest staffing change by department, or the newest staff count where there is no positions schedule.
+    const largest = facts ? staffLargestDept(c) : null;
+    if (largest) {
+      const dd = stSay(SENT('staff_largest_fact'), { department: esc(largest.name), from: fmtN(largest.from), to: fmtN(largest.to) });
+      rows.push({ label: esc(SENT('staff_largest_label')), dd: `<b>${dd}</b>` });
+    } else {
+      const newest = staffNewestCount();
+      if (newest) {
+        const count = newest.d != null ? srcDoc(fmtN(newest.n), newest.d, newest.p) : newest.url ? `<a href="${esc(newest.url)}" target="_blank" rel="noopener">${esc(fmtN(newest.n))}</a>` : fmtN(newest.n);
+        const dd = stSay(SENT('staff_count_fact'), { count, when: esc(newest.when) }) + ` <span class="mv-why">${esc(stSay(SENT('staff_count_caveat'), { year: esc(yl(S.y)) }))}</span>`;
+        rows.push({ label: esc(SENT('staff_count_label')), dd });
+      }
+    }
+    if (!rows.length) return '';
+    const body = rows.map((r) => `<div><dt>${r.label}</dt><dd>${r.dd}</dd></div>`).join('');
+    return `<section class="panel" id="sec-staff-summary" tabindex="-1" aria-labelledby="sst-t">
+      <h2 class="panel-title" id="sst-t">${esc(SENT('staff_summary_title'))}</h2>
+      <dl class="mv-taxes">${body}</dl>
+      ${staffSource() ? `<a class="mv-go" href="${esc(eh(`staff?${query()}`))}">${esc(SENT('staff_page_link'))}</a>` : ''}</section>`;
+  }
+  /* The Overview's More detail list: one ruled row per detail page this government has, in the agreed order, each
+     with the page's title as a link and one short line saying what it holds. Three rows carry a figure a renderer
+     already computes — the debt page's budget-year payments, the income page's income total in view, the per-resident
+     page's General Fund spending per resident — through the shared functions those renderers use, so no second
+     formula. A figure the selection does not have leaves its line without one. The School District's Fund Balance
+     page is linked here while the Overview links it nowhere else. */
+  function moreDetailHTML(inc) {
+    const pages = detailPages();
+    if (!pages.length && !CFG.fund_balance_page) return '';
+    const notes = new Map();
+    const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
+    const debt = budgetLines((CFG.debt_service || {}).codes || []);
+    const perres = perResidentPrimary();
+    const line = (slug, text, figure) => {
+      const pg = bySlug[slug];
+      if (!pg) return '';
+      return `<li><a href="${esc(pg.href)}">${esc(pg.title)}</a> — ${text}${figure ? ` ${figure}` : ''}</li>`;
+    };
+    const rows = [
+      line('staff', esc(SENT('more_staff'))),
+      line('debt-and-pensions', stSay(SENT('more_debt'), { year: esc(yl(debt ? debt.y : D.newest_year)) }), debt ? `${esc(SENT('more_debt_figure'))} ${debt.whole}.` : ''),
+      line('funds', esc(SENT('more_funds'))),
+      line('income-sources', stSay(SENT('more_income'), { year: esc(yl(S.y)) }), inc && inc.v ? `${esc(SENT('more_income_figure'))} ${fig(inc, { notes, what: esc(SENT('detail_income_title')) })}.` : ''),
+      line('departments', esc(SENT('more_departments'))),
+      line('spending-so-far', esc(SENT('more_bta'))),
+      line('per-resident', esc(SENT('more_perres')), perres ? `${esc(SENT('more_perres_figure'))} ${money(perres.calc)} ${CALC_TAG}.` : ''),
+    ].filter(Boolean);
+    // The School District's Fund Balance page: linked here while the Overview links it nowhere else.
+    const balance = CFG.fund_balance_page ? `<li><a href="${esc(balanceHash())}">${esc(SENT('fund_balance_title'))}</a> — ${esc(SENT('more_balance'))}</li>` : '';
+    if (!rows.length && !balance) return '';
+    return `<section class="panel" id="sec-more" tabindex="-1" aria-labelledby="more-t">
+      <h2 class="panel-title" id="more-t">${esc(SENT('more_title'))}</h2>
+      <ul class="more-detail">${rows.join('')}${balance}</ul>
+      ${gapNotes(notes)}</section>`;
+  }
+
   function homeView() {
     if (isReserve()) return reserveView();
     const k = key(S.y, S.m);
@@ -3582,21 +3765,19 @@
       if (D.granularity && D.granularity[k] === 'department') {
         return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
         <div class="home-flow">${filtersHTML()}
+        ${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
-        ${mergedCostsHTML(k)}${thinFlowHTML(k)}${btaPanelHTML()}${departmentsPanelHTML(k)}
-        ${thinIncomeSourcesHTML()}${thinFundsHTML(k)}${owesHTML()}${pensionsHTML()}${perResidentHTML()}</div>`;
+        ${thinFlowHTML(k)}
+        ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
       homePies = []; // the department pie is replaced by the flow bar; the income pie is added below
       return `${overviewIntroHTML()}${mergedHeaderHTML(k, total, cmp, inc, incCmp, scope)}
       <div class="home-flow">${filtersHTML()}${S.f ? changeSummaryHTML(noteItems('fund', S.f)) : ''}
+      ${mergedCostsHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
-      ${mergedCostsHTML(k)}<section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
-      ${btaPanelHTML()}
-      ${departmentsPanelHTML(k)}
-      ${overviewStaffHTML()}${incomeSourcesHTML()}
-      ${fundFlowPanelHTML(k)}${auditedHTML()}
-      ${yearEndHTML()}${bondScheduleHTML()}${owesHTML(true)}${pensionsHTML()}${perResidentHTML()}</div>`;
+      <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
         <p class="big-total"><span class="big-label">${esc(scope)} ${kindWord}</span> ${totalHTML}</p>${flagNote}
@@ -5421,7 +5602,7 @@
     return `<p class="wc-badge"><span class="wc-badge-tag">Comparing ${tw} with ${fw}</span>${sw}</p>`;
   }
 
-  function tilesHTML(c, sc, { foot = true } = {}) {
+  function tilesHTML(c, sc, { foot = true, home = false } = {}) {
     const tiles = [];
     const ex = sc.expense, notes = new Map();
     const fx = (t, kind) => (t ? fig(t, { notes, what: wcWhat(kind) }) : money(0));
@@ -5431,10 +5612,13 @@
       const down = largestDeptTile(c, sc, 'down');
       if (down) tiles.push([...down, 'pair']);
     }
-    const ttl = taxChangeTile(c.to);
+    // On the Overview the tax tile is dropped where "What it costs you" is on the page: it would say the same rates.
+    // The positions tile is dropped where the Staff summary carries fact b: the same schedule, the same wording
+    // (posTileFacts). The What changed page keeps both.
+    const ttl = home && taxTiles(key(S.y, S.m)).length ? null : taxChangeTile(c.to);
     if (ttl) tiles.push(ttl);
     const P = c.positions;
-    if (P && S.k !== 'revenue') {
+    if (P && S.k !== 'revenue' && !home) {
       const cls = posClass(P), tk = S.f ? String(D.funds.indexOf(S.f)) : 'all', T = P.totals[tk]?.[cls];
       if (T) {
         // Lead with the real change (new positions, cut or none), then what moved between funds with its work, then the
@@ -5821,7 +6005,7 @@
     if (!(inc ? sc?.revenue : sc?.expense)) return '';
     const note = other ? `<p class="wc-note">The year in view is ${esc(yl(S.y))}; this panel describes the newest budget, ${esc(yl(D.newest_year))}.</p>` : '';
     return `<section class="panel wc-home" aria-labelledby="wch-t"><h2 class="panel-title" id="wch-t">What changed in ${yl(D.newest_year)}</h2>
-      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
+      <p class="wc-lede-sm">${ledeFor(c, sc)}</p>${badgeHTML(c)}${note}${tilesHTML(c, sc, { foot: false, home: true })}${changeSummaryHTML([...(inc ? [] : tileNoteItems(c, sc)), ...noteItems('home', '', { hideTax: taxTileShown(c.to) })])}${inc ? spikeWCNote(c, 'revenue', { brief: true }) : ''}
       ${other && !changeYears().includes(S.y) ? `<p class="wc-note">${esc(changeYearsNote())}</p>` : `<p class="wc-home-more"><a class="btn btn-primary" href="${esc(changesHash())}${inc ? '&amp;s=wc-inc' : ''}">See everything that changed →</a></p>`}</section>`;
   }
 
@@ -6066,7 +6250,7 @@
      and comparison a section shows exactly the figures it shows there. scripts/build_pages.py writes an address only
      where `exists` holds, deciding from the same data (the manifest and budget.json), so an address the build writes
      is a page this file draws, and any other address opens the site's "Page not found", never an empty page. */
-  const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'per-resident'];
+  const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'spending-so-far', 'per-resident'];
   // Whether a page's sections have content for the government in view. Each test is the same gate its renderers use,
   // read from the same data they read (D and CFG), so the build and this file cannot disagree.
   const staffSource = () => has('staffing') || has('staff_counts') || has('roles');
@@ -6108,6 +6292,13 @@
       controls: () => ['ym', 'c', 'f'],
       sections: () => departmentsPanelHTML(key(S.y, S.m)),
       after: () => { mountDeptHistory(); } },
+    { slug: 'spending-so-far', title: () => SENT('bta_title'), kind: 'expense', exists: () => has('bta_progress'),
+      // The monthly report has no controls of its own: it is the primary fund's, for the report's own year. The page
+      // draws it at the primary fund and the newest year whatever the address carried, then puts the reader's
+      // selections back, so the link home keeps them. loadBta() fetches the report and redraws when it arrives.
+      controls: () => [],
+      sections: () => { const keep = { f: S.f, y: S.y, m: S.m }; S.f = primFund(); S.y = D.newest_year; S.m = defaultMeasure(D.newest_year); const html = btaPanelHTML(); S.f = keep.f; S.y = keep.y; S.m = keep.m; return html; },
+      after: () => { loadBta(); } },
     { slug: 'per-resident', title: () => SENT('per_resident_title'), kind: 'expense', exists: perResidentSource,
       // The figures are the government's newest-year figures over its population, for the primary fund and all funds
       // together: no control changes them.
@@ -6125,6 +6316,7 @@
     if (slug === 'funds') return !!(feats.audited || (g.funds || []).length > 1);
     if (slug === 'income-sources') return !!feats.income_sources;
     if (slug === 'departments') return false; // org.flat is not in the manifest; only the government in view can confirm it
+    if (slug === 'spending-so-far') return !!feats.bta_progress; // the monthly Detail Budget to Actual report: the City only, where the build wrote bta.json
     if (slug === 'per-resident') return !!txt.per_resident_title;
     return false;
   }

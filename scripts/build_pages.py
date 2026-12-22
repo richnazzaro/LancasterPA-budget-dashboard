@@ -116,6 +116,10 @@ def detail_pages(entry: dict, budget: dict) -> list[str]:
     # Departments: the flat org chart's department panel (the County today).
     if (budget.get("org") or {}).get("flat"):
         out.append("departments")
+    # Spending through the year: the monthly Detail Budget to Actual report, a page of its own (the City only: the
+    # government whose build wrote bta.json, manifest features.bta_progress).
+    if feats.get("bta_progress"):
+        out.append("spending-so-far")
     # Per resident: the population panel.
     if txt.get("per_resident_title") and len(rows_of("population")) > 0:
         out.append("per-resident")

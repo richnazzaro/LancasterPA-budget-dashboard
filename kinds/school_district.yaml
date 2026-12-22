@@ -103,6 +103,37 @@ text:                            # sentences that differ by kind (inline Markdow
   detail_income_title: Income sources    # the Income sources detail page's heading
   detail_empty: "Nothing to show here for the budget year and fund selected."   # a detail page whose sections print nothing for the selection
   detail_back: Back to the Overview  # the plain link back to the Overview from a detail page, keeping the selections
+  # The Overview's short Staff summary and More detail list (owner 2026-12-21). The figures are read from the
+  # budget, the positions schedule and the staff files; nothing here is typed in.
+  staff_summary_title: Staff
+  staff_pay_label: Pay and benefits
+  staff_pay_fact: "{amount}, or {share} of {scope} spending"
+  staff_positions_label: Full-time positions
+  staff_positions_label_other: Positions
+  staff_positions_how: How this is counted
+  staff_positions_budgeted: "Budgeted in the {schedule} schedule"
+  staff_largest_label: Largest staffing change
+  staff_largest_fact: "{department}, {from} to {to} positions"
+  staff_count_label: Staff count
+  staff_count_fact: "{count} staff, {when}"
+  staff_count_caveat: "This is not a count for the {year} budget in view."
+  staff_page_link: "See the Staff page →"
+  more_title: More detail
+  more_staff: "The staff the state's file counts, by role and school."
+  more_debt: "What the District owes, its pension plans, and the debt payments in the {year} budget."
+  more_debt_figure: "The budget pays"
+  more_funds: "Every fund's income and spending, and the audited statements beside the books."
+  more_income: "Where the money comes in, source by source."
+  more_income_figure: "Income in view:"
+  more_departments: "Each area's spending and the lines behind it."
+  more_bta: "What the monthly reports show spent, committed and available, by department."
+  more_perres: "Spending and income divided by the population."
+  more_perres_figure: "General Fund spending per resident:"
+  more_balance: "The fund's balance as each year's form estimates it, and what the District owes."
+  fund_balance_title: "Fund Balance and debt"
+pay_categories:                   # the spending categories that count as pay and benefits (web/app.js payTotal); each must be a category the budget books print
+  - "100 Personnel Services - Salaries"
+  - "200 Personnel Services - Employee Benefits"
 figure_labels:
   budget: Budget                 # generic default; confirm from the district's own documents (PLAN.md Phase 5: one "Budget" figure per year)
   actual: Actual                 # generic default; confirm from the district's own documents

@@ -85,6 +85,12 @@
       "additionalProperties": {"type": "string"},
       "examples": [{"departments_title": "Departments"}]
     },
+    "pay_categories": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The spending categories that count as pay and benefits, for the Overview's Staff summary (web/app.js payTotal). Each name must be a category this government's budget books print (budget.json `categories`); scripts/check_dataset.py fails when a listed category is not in that government's data.",
+      "examples": [["Salaries & Wages", "Benefits"]]
+    },
     "figure_labels": {
       "type": "object",
       "description": "Default label for each figure name (stored name -> label shown).",
