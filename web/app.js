@@ -3938,15 +3938,11 @@
     })();
     const partText = (p, linked) => `${p.less ? 'less ' : ''}${linked ? calcLink(mny(p.v)) : mny(p.v)} ${linked ? esc(p.of) : p.of}`;
     const paidAll = gapParts.map((p) => partText(p, true)).join('<br>');
-    // Pie beside the fund table: each fund's share of the spending (or revenue, on the Income tab) of all the funds listed.
-    const pieItems = data.map((d) => ({ label: d.fund, v: vo(S.k === 'revenue' ? d.rev : d.exp), href: homeHash({ f: d.raw }) }));
-    const fundPie = sidePieHTML('pie-fund', `Share of ${seriesLabel(k)} ${S.k === 'revenue' ? (gross ? 'revenue' : 'income') : 'spending'} by fund`, pieItems);
-    if (fundPie) $('re-wrap').insertAdjacentHTML('beforeend', fundPie);
     const trTh = trCol ? `<th scope="col" class="num">${trHead}<span class="sub">not income</span></th>` : '';
     const trTd = (d) => (trCol ? `<td class="num">${d.tr ? cell(d, d.tr, 'transfers in') : '—'}</td>` : '');
     const diffHead = trCol ? `${revHead} and transfers minus spending` : `${revHead} minus spending`;
     $('re-table').innerHTML = `<thead><tr><th scope="col">Fund</th><th scope="col" class="num">${revHead}</th>${trTh}<th scope="col" class="num">Spending</th><th scope="col" class="num">${diffHead}</th></tr></thead>
-      <tbody>${data.map((d, n) => `<tr><th scope="row">${fundPie ? `<span class="keyed">${pieKey(n)}<span>${esc(d.fund)}</span></span>` : esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td>${trTd(d)}<td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(d.gap, esc(d.paid))}</td></tr>`).join('')}</tbody>
+      <tbody>${data.map((d) => `<tr><th scope="row">${esc(d.fund)}</th><td class="num">${cell(d, d.rev, revHead.toLowerCase())}</td>${trTd(d)}<td class="num">${cell(d, d.exp, 'spending')}</td><td class="num">${dcell(d.gap, esc(d.paid))}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td>All funds</td><td class="num">${fig(tRev)}</td>${trCol ? `<td class="num">${tTr ? fig(tTr) : '—'}</td>` : ''}<td class="num">${fig(tExp)}</td><td class="num">${dcell(gapAll, paidAll)}</td></tr></tfoot>`;
     const tr = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'transfer' && r.v);
     const chg = all.filter((r) => isRevenue(r) && nonIncome(r.ai) === 'charge' && r.v);
@@ -4006,7 +4002,6 @@
       reNote = `<p class="panel-note" style="margin-top:12px">${base}${trNote}${pay.length ? ' ' + pay.join(' ') : ''}${tieNote} <a href="${termHref('term-income')}">What counts as income</a></p>`;
     }
     $('re-wrap').insertAdjacentHTML('afterend', gapNotes(notes) + reNote);
-    if (fundPie) drawSidePie('pie-fund', pieItems);
   }
 
   /* ---------- department / bureau pages ---------- */
