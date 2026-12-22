@@ -83,8 +83,6 @@ text:                            # sentences that differ by kind (inline Markdow
   pension_head_contribution: "Required contribution"   # the report's "Contractually required contribution" for the fiscal year ended on that date
   department_label: Area               # generic default; one area as a label: the list that switches between areas on an area's page, "Area not found"
   all_departments: All areas           # generic default; the link back to the overview from a page that is not found
-  jump_label: Jump to an area or line item   # generic default; the Jump to… box, read by screen readers
-  jump_placeholder: Jump to an area or line  # generic default; the Jump to… box's placeholder
   income_excluded: "Counted as income here: $0. The budget form prints {amount} for this area in {year} — {lines}. This site does not count that as income. Borrowed money is not money coming in. Neither is money moved between the District's own funds."
   income_sources_note: Sources are the revenue groups the budget form prints.   # generic default; read only when mapping/income_sources.csv has no rows (an unmapped government groups by the printed revenue groups)
   income_split_title: Local, state and federal income   # generic default; heading of the local / state / federal split under the income bar (read only where government.yaml display.income_split is department)
@@ -125,6 +123,34 @@ text:                            # sentences that differ by kind (inline Markdow
   more_perres_figure: "{amount} of {fund} spending for each resident."
   more_balance: "The balance each year's budget form estimates, and what the audits found."
   fund_balance_title: "Fund Balance and debt"
+  jump_label: Search pages, terms, areas, functions and line items   # the search box, read by screen readers (web/app.js applyChrome)
+  jump_placeholder: Search this budget
+  search_page: Page      # the label beside a page in the search results
+  search_fund: Fund
+  search_term: Term
+  search_none: "No matches. The search covers this site's pages, funds and terms, and the budget's areas, functions and line items. Try one of these:"
+search_words:                    # everyday words for what the books call something else (web/app.js searchWords): `pages` to offer first, and `lines`, words in the printed line names to find as well
+  - words: [property tax, property taxes, real estate tax, school tax, millage, tax bill]
+    pages: [tax, income-sources]
+    lines: real estate taxes
+  - words: [income tax, earned income tax, wage tax, eit]
+    pages: [tax, income-sources]
+  - words: [tax increase, tax hike, budget cuts, cuts]
+    pages: [changes, tax]
+  - words: [salary, salaries, pay, wages, employees, jobs, positions, headcount, workers]
+    pages: [staff, staff-roles]
+  - words: [loan, loans, bonds, borrowing, retirement, owes]
+    pages: [debt-and-pensions, fund-balance]
+  - words: [savings, reserves, rainy day fund, surplus, deficit]
+    pages: [reserve, fund-balance]
+  - words: [revenue, where the money comes from, grants, fees]
+    pages: [income-sources]
+  - words: [vote, hearing, public hearing, meeting, meetings, deadline, schedule]
+    pages: [calendar]
+  - words: [sources, contact, who runs this, mistake, error]
+    pages: [about, corrections]
+  - words: [teacher, teachers, principals]
+    pages: [staff-roles, staff]
 pay_categories:                   # the spending categories that count as pay and benefits (web/app.js payTotal); each must be a category the budget books print
   - "100 Personnel Services - Salaries"
   - "200 Personnel Services - Employee Benefits"

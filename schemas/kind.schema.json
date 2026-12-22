@@ -85,6 +85,21 @@
       "additionalProperties": {"type": "string"},
       "examples": [{"departments_title": "Departments"}]
     },
+    "search_words": {
+      "type": "array",
+      "description": "Everyday words the search box understands for what the site or the books call something else (web/app.js searchWords). A page the government does not have is skipped.",
+      "examples": [[{"words": ["property tax"], "pages": ["tax"], "lines": "real estate tax"}]],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["words", "pages"],
+        "properties": {
+          "words": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[^A-Z]+$"}, "description": "What a reader may type, in lower case.", "examples": [["property tax", "millage"]]},
+          "pages": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["home", "changes", "tax", "project", "projection", "calendar", "capital", "home-rule", "terms", "about", "corrections", "reserve", "fund-balance", "staff", "staff-roles", "debt-and-pensions", "funds", "income-sources", "departments", "spending-so-far", "per-resident"]}, "description": "The pages to offer, by the key searchPages() gives them.", "examples": [["tax", "income-sources"]]},
+          "lines": {"type": "string", "pattern": "^[^A-Z]+$", "description": "Words, in lower case, in the names of the budget lines to find too. scripts/check_dataset.py fails when no line has them.", "examples": ["real estate tax"]}
+        }
+      }
+    },
     "pay_categories": {
       "type": "array",
       "items": {"type": "string"},

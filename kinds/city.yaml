@@ -124,6 +124,39 @@ text:                            # sentences that differ by kind (inline Markdow
   more_perres: "Spending, income and borrowing divided by the population."
   more_perres_figure: "{amount} of {fund} spending for each resident."
   more_bta: "What the monthly reports show as spent, committed and still available, by department."
+  jump_label: Search pages, funds, terms, departments, bureaus and line items   # the search box, read by screen readers (web/app.js applyChrome)
+  jump_placeholder: Search this budget
+  search_page: Page      # the label beside a page in the search results
+  search_fund: Fund
+  search_term: Term
+  search_none: "No matches. The search covers this site's pages, funds and terms, and the budget's departments, bureaus and line items. Try one of these:"
+search_words:                    # everyday words for what the books call something else (web/app.js searchWords): `pages` to offer first, and `lines`, words in the printed line names to find as well
+  - words: [property tax, property taxes, real estate tax, school tax, millage, tax bill]
+    pages: [tax, income-sources]
+    lines: real estate tax
+  - words: [income tax, earned income tax, wage tax, eit]
+    pages: [tax, income-sources]
+    lines: earned income
+  - words: [tax increase, tax hike, budget cuts, cuts]
+    pages: [changes, tax]
+  - words: [salary, salaries, pay, wages, employees, jobs, positions, headcount, workers]
+    pages: [staff, staff-roles]
+  - words: [loan, loans, bonds, borrowing, retirement, owes]
+    pages: [debt-and-pensions, fund-balance]
+  - words: [savings, reserves, rainy day fund, surplus, deficit]
+    pages: [reserve, fund-balance]
+  - words: [revenue, where the money comes from, grants, fees]
+    pages: [income-sources]
+  - words: [vote, hearing, public hearing, meeting, meetings, deadline, schedule]
+    pages: [calendar]
+  - words: [sources, contact, who runs this, mistake, error]
+    pages: [about, corrections]
+  - words: [capital budget, construction, infrastructure, projects]
+    pages: [capital]
+  - words: [charter, tax limit]
+    pages: [home-rule]
+  - words: [spent so far, monthly, year to date]
+    pages: [spending-so-far]
 pay_categories:                   # the spending categories that count as pay and benefits (web/app.js payTotal); each must be a category the budget books print
   - Salaries & Wages
   - Benefits

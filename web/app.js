@@ -6682,7 +6682,7 @@
     });
   }
 
-  /* ---------- "Jump to…" search: departments, bureaus and line items ----------
+  /* ---------- Search: pages, funds, terms, departments, bureaus and line items ----------
      A combobox with a listbox: arrow keys move, Enter opens, Escape closes. A line item opens its bureau (or
      department) page with the line-item search pre-filled (the q= parameter). */
   let jumpIndex = null;
@@ -6704,6 +6704,26 @@
     });
     return out;
   }
+  /* The site's own pages, funds and defined words, ahead of the budget's lines in a typed search. Read from the menu and
+     the pages this government has, so a page it lacks is never offered. `key` is what kinds/<kind>.yaml `search_words`
+     names a page by. Built per search, not cached: the addresses carry the selections in view. */
+  function searchPages() {
+    const plain = (h) => { const x = document.createElement('i'); x.innerHTML = h; return x.textContent.trim(); };
+    const row = (t, rank, key, name, href) => ({ t, rank, key, name, sub: '', href, hay: name.toLowerCase() });
+    const P = SENT('search_page'), out = [];
+    document.querySelectorAll('#site-nav > li:not([hidden]) > a[data-nav][href]').forEach((a) => out.push(row(P, -3, a.dataset.nav, a.textContent.trim(), a.getAttribute('href'))));
+    detailPages().forEach((p) => out.push(row(P, -3, p.slug, plain(p.title), p.href)));
+    if (CFG.fund_balance_page) out.push(row(P, -3, 'fund-balance', plain(SENT('fund_balance_title')), balanceHash()));
+    if (has('roles')) out.push(row(P, -3, 'staff-roles', 'Staff roles', eh('staff-roles')));
+    out.push(row(P, -3, 'corrections', plain(AT('corrections_title')), eh('corrections')));
+    if (D.reserve && !CFG.fund_balance_page) out.push(row(P, -3, 'reserve', D.reserve.name, homeHash({ f: D.reserve.name })));
+    if (D.funds.length > 1) D.funds.forEach((f) => out.push(row(SENT('search_fund'), -2, '', fn(f), homeHash({ f }))));
+    [...figureWords(), ...otherWords(), ...fundingWords()].forEach(([id, name]) => out.push(row(SENT('search_term'), -1, '', plain(name), termHref(`term-${id}`))));
+    return out;
+  }
+  /* Everyday words for what the books call something else (kinds/<kind>.yaml `search_words`): the entries a search
+     matches, by the whole phrase or by its first three letters or more. */
+  const searchWords = (q) => (CFG.search_words || []).filter((e) => e.words.some((w) => w === q || (q.length >= 3 && w.startsWith(q)) || q.startsWith(`${w} `)));
   function initJump() {
     const input = $('jump-input'), list = $('jump-list'), status = $('jump-status');
     if (!input || !list) return;
@@ -6737,20 +6757,28 @@
       const q = input.value.trim().toLowerCase();
       if (!q) { close(); status.textContent = ''; return; }
       jumpIndex = jumpIndex || buildJumpIndex();
-      const toks = q.split(/\s+/);
-      const hits = jumpIndex.filter((x) => toks.every((t) => x.hay.includes(t)));
-      hits.sort((a, b) => a.rank - b.rank || (b.hay.startsWith(q) - a.hay.startsWith(q)) || a.name.localeCompare(b.name));
+      const has_ = (x, words) => words.split(/\s+/).every((t) => x.hay.includes(t));
+      const pages = searchPages(), also = searchWords(q), keys = also.flatMap((e) => e.pages || []), lines = also.map((e) => e.lines).filter(Boolean);
+      const hits = [...pages.filter((x) => has_(x, q) || keys.includes(x.key)),
+        ...jumpIndex.filter((x) => has_(x, q) || (x.rank === 2 && lines.some((l) => x.name.toLowerCase().includes(l))))];
+      // Pages an everyday word points at come in the word list's order (Tax Calculator first for "property tax").
+      const listed = (x) => { const i = x.key && !has_(x, q) ? keys.indexOf(x.key) : -1; return i < 0 ? 0 : i + 1; };
+      hits.sort((a, b) => a.rank - b.rank || (b.hay.startsWith(q) - a.hay.startsWith(q)) || listed(a) - listed(b) || a.name.localeCompare(b.name));
       const take = (t, n) => hits.filter((x) => x.t === t).slice(0, n);
       // A government with no middle level names two levels alike (County: Department, Department, Line item): the
       // repeated name is one group, so no department is listed twice.
-      const jt = JT(), cap = [4, 6, 8];
+      const jt = [SENT('search_page'), SENT('search_fund'), SENT('search_term'), ...JT()], cap = [5, 3, 3, 4, 6, 8];
       items = jt.flatMap((t, i) => (jt.indexOf(t) === i ? take(t, cap[i]) : []));
-      list.innerHTML = items.length ? items.map((it, i) => `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"><span class="jt">${it.t}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`).join('')
-        : '<li class="jump-none" role="presentation">No matches</li>';
+      // Nothing found: say what the search covers and offer the pages most questions end at. None is preselected, so
+      // Enter never opens a page the reader did not choose.
+      const none = !items.length;
+      if (none) items = ['tax', 'changes', 'terms'].map((k) => pages.find((x) => x.key === k)).filter(Boolean);
+      list.innerHTML = (none ? `<li class="jump-none" role="presentation">${esc(SENT('search_none'))}</li>` : '')
+        + items.map((it, i) => `<li role="option" id="jump-opt-${i}" aria-selected="false" data-i="${i}"><span class="jt">${esc(it.t)}</span><span class="jn">${esc(it.name)}</span>${it.sub ? `<span class="js">${esc(it.sub)}</span>` : ''}</li>`).join('');
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
       place();
-      setActive(items.length ? 0 : -1);
-      status.textContent = items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
+      setActive(none || !items.length ? -1 : 0);
+      status.textContent = none ? SENT('search_none') : items.length ? `${items.length} result${items.length === 1 ? '' : 's'}${hits.length > items.length ? ` shown of ${hits.length}` : ''}. Use the up and down arrow keys, then Enter.` : 'No matches.';
     }
     /* The browse list: the whole roster rather than a search — every department of this government, grouped under
        letter headings where the org data carries letters (the County's account-code prefixes), and the second level
@@ -6792,7 +6820,7 @@
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         if (list.hidden) { if (input.value.trim()) render(); else browse(); return; }
-        if (items.length) setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
+        if (items.length) setActive(active < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
       } else if (e.key === 'Enter') { if (!list.hidden && items[active]) { e.preventDefault(); go(items[active]); } }
       else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else input.value = ''; }
     });
