@@ -27,6 +27,7 @@ How to read the tables: a field written `a.b` sits inside `a`; `a[].b` is a fiel
   - [bond_schedule.csv](#bond_schedulecsv)
   - [capital_bonds.csv](#capital_bondscsv)
   - [capital_financing.csv](#capital_financingcsv)
+  - [capital_matches.csv](#capital_matchescsv)
   - [capital_quarterly_funding.csv](#capital_quarterly_fundingcsv)
   - [capital_quarterly_reports.csv](#capital_quarterly_reportscsv)
   - [capital_quarterly_status.csv](#capital_quarterly_statuscsv)
@@ -850,6 +851,21 @@ Schema: `schemas/csv/capital_financing.schema.json`. Today's file(s): `governmen
 | `basis` | choice: `printed`, `calculated` | yes | printed = the slide prints it; calculated = added up from printed rows (say what in `note`). | `printed` |
 | `term` | text | optional column | The id of this source's definition in content/terms.yaml `funding` (bond, grant, pennvest): the page links the name to it. Empty when the terms page defines nothing for this source. | `pennvest` |
 | `note` | text | optional column | Anything the page must say beside the figure (a difference from the plan's printed total, a category the slide says double-counts). | `The slide's categories add to $550,009,044, $104,000 more than the ...` |
+
+### capital_matches.csv
+
+Projects that are the same in two capital plans although their names differ (abbreviated, reworded or cut off by the column), one row per pair, confirmed by a person who compared the two. Used only where the names do not match by themselves. The build stops if a row names a project neither plan prints, or uses one project twice; rows for another pair of plans are ignored.
+
+Schema: `schemas/csv/capital_matches.schema.json`. Today's file(s): `governments/lancaster-city/mapping/capital_matches.csv`.
+
+| Field | Type | Required | Meaning | Example |
+|---|---|---|---|---|
+| `plan_doc` | text | yes | The newer plan, as its book YAML names the document. | `2027-31-Adopted-Capital-Budget.pdf` |
+| `earlier_doc` | text | yes | The earlier plan, the same way. | `26-30-Adopted-Capital-Improvement-Plan.pdf` |
+| `fund` | text | yes | The fund both plans list the project under. | `Water Fund` |
+| `title` | text | yes | The project's name in the newer plan, exactly as capital.json carries it. | `Conestoga WTP Low/High PS- replace Electrical Equipment` |
+| `earlier_title` | text | yes | The project's name in the earlier plan, the same way. | `CWTP Low/High PS‐ replace Electrical Equipment` |
+| `confirmed_on` | text | yes | The date the pair was confirmed, YYYY-MM-DD. | `2026-12-21` |
 
 ### capital_quarterly_funding.csv
 
