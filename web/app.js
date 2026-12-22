@@ -3387,16 +3387,28 @@
   }
   function btaPanelHTML() {
     if (!has('bta_progress')) return '';
-    if (BTA === undefined || BTA === 'loading') return '<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-busy="true"></section>';
+    // The report covers one fund and one year (bta.json: its grand row is the primary fund's expense
+    // section). The panel stands only where the view is that fund — the primary fund, which is also the
+    // page's default — and the year in view is the report's year or later. Elsewhere the section is
+    // left out entirely: no panel, no loading placeholder, and no rail or contents entry, because both
+    // read the sections the page draws.
+    if (S.f !== primFund()) return '';
+    // While bta.json loads, only the newest year's page carries the busy placeholder: it is the page the
+    // panel stands on once the report lands. An older year shows nothing until the report's year is known.
+    const busy = '<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-busy="true"></section>';
+    if (BTA === undefined || BTA === 'loading') return S.y >= D.newest_year ? busy : '';
     if (!BTA) return '';
+    if (S.y < BTA.year) return '';
     const B = BTA;
+    // The heading names the fund and the report's year, from the kinds text (never typed here).
+    const title = esc(btaSay(SENT('bta_overview_title'), { fund: fn(primFund()), year: B.year }));
     const href = (p) => `${CFG.pdf_path}${B.doc.path.split('/').map(encodeURIComponent).join('/')}#page=${p}`;
     // Every number links to the report page that prints it, the sub-line dollars and the percentage included.
     const link = (txt, p) => `<a class="src" href="${href(p)}" target="_blank" rel="noopener" title="View in the ${esc(B.doc.title)}" aria-label="${esc(txt)}: open the ${esc(B.doc.title)}, page ${p}">${txt}</a>`;
     const amo = (v, p) => link(money(v), p);
     const say = (t, vars) => Object.entries(vars).reduce((h, [k, v]) => h.replace(`{${k}}`, () => v), t);
     const units = esc(V('department_plural').toLowerCase());
-    const lead = say(SENT('bta_lead'), { month: esc(B.month_label), units,
+    const lead = say(SENT('bta_lead'), { month: esc(B.month_label), units, fund: pfName(),
       ytd: amo(B.grand.ytd, B.grand.page), budget: amo(B.grand.budget, B.grand.page),
       enc: amo(B.grand.enc, B.grand.page) });
     const bar = (r) => {
@@ -3428,7 +3440,7 @@
       computed: calcLink(money(ck.grand_computed ? ck.grand_computed.ytd : 0)),
       gap: calcLink(money(Math.abs(ck.gap ? ck.gap.ytd : 0))),
     });
-    return `<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-labelledby="bta-t"><h2 class="panel-title" id="bta-t">${esc(SENT('bta_title'))}</h2>
+    return `<section class="panel mv-panel" id="sec-bta" tabindex="-1" aria-labelledby="bta-t"><h2 class="panel-title" id="bta-t">${title}</h2>
       <p class="panel-note">${lead}</p>
       <p class="bta-legend" aria-hidden="true"><span><span class="sw sw-spent"></span>${esc(SENT('bta_legend_spent'))}</span><span><span class="sw sw-enc"></span>${esc(SENT('bta_legend_committed'))}</span><span><span class="sw sw-track"></span>${esc(SENT('bta_legend_remaining'))}</span></p>
       <div class="table-scroll"><table class="table bta-t">
@@ -6690,9 +6702,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
       adopted_years: yr('adopted') ? ` It is the budget figure for ${yr('adopted')}, where the books print no Amended figure.` : '',
       actuals_years: D.actuals ? rangeText(D.actuals.years) : 'some years',
       totals_link: `<a href="${eh('about?s=about-totals')}">Printed and calculated totals</a>`,
+      // The note a government writes about a budget it adopted before its adopted book is out
+      // (government.yaml text.adoption), filled into the {{adoption_note}} slot of the figure the
+      // note describes; nothing where the government has none, so no stray space or braces is left.
+      adoption_note: CFG.adoption && CFG.adoption.note ? ` ${esc(CFG.adoption.note)} (${adoptionSource(CFG.adoption)})` : '',
     };
-    const ado = CFG.adoption ? ` ${esc(CFG.adoption.note)} (${adoptionSource(CFG.adoption)})` : '';
-    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, vars) + (CFG.adoption && f.id === CFG.adoption.measure ? ado : '')]);
+    return (CFG.terms?.figures || []).map((f) => [f.id, f.id === 'calculated' ? '<span class="calc-tag">calculated</span>' : esc(f.title || LABEL[f.id] || f.id), fill(f.text, f.id === CFG.adoption?.measure ? vars : { ...vars, adoption_note: '' })]);
   }
   // The ways a capital project is paid for (bond, grant, a state loan): content/terms.yaml `funding`. They are not figure
   // words, so they get a panel of their own, and the capital page links each one here by `termHref('term-' + id)`.

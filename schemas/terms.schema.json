@@ -113,7 +113,7 @@
      },
      "text": {
       "type": "string",
-      "description": "The definition. {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}}, {{totals_link}} and {{repository}} (the project's repository address, from site.yaml) are filled by the site."
+      "description": "The definition. {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}}, {{adoption_note}} (a budget the government adopted before its adopted book is out, from government.yaml text.adoption; nothing where it has none), {{totals_link}} and {{repository}} (the project's repository address, from site.yaml) are filled by the site."
      }
     }
    }
