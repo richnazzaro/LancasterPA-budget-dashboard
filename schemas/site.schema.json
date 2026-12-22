@@ -136,6 +136,13 @@
       "Two values, because every property was reassessed for {year}: type the value on your current {now} bill in the first box and the value on your {year} reassessment notice in the second."
      ]
     },
+    "started_year_note": {
+     "type": "string",
+     "description": "One sentence in the tax page's lede, shown when the newer tax year has already begun for the government in view — its fiscal_year setting decides, never its name — saying its rates are the ones in force now. {next} is the newer year as that government shows it.",
+     "examples": [
+      "The {next} year has begun, so its rates are the ones in force now."
+     ]
+    },
     "needs_reassessed_value": {
      "type": "string",
      "description": "What a property tax line says in place of its amounts when the value on the reassessment notice is missing (the line is shown as \"<tax name>: <this text>\"). {now} and {year} are filled in.",
@@ -162,6 +169,34 @@
      "description": "The sentence after the taxes that do have both values, in place of the total, while a property tax value is missing (a total built from one side of the change would mislead).",
      "examples": [
       "There is no total until every property tax has its values."
+     ]
+    },
+    "total_answer_up": {
+     "type": "string",
+     "description": "The one-sentence answer shown directly above the tax table when the total goes up: the grand-total row's own figures, never added up a second way. {change} is the yearly change, {from} and {to} the totals it moves between.",
+     "examples": [
+      "Your total goes up by {change} a year, from {from} to {to}."
+     ]
+    },
+    "total_answer_down": {
+     "type": "string",
+     "description": "The one-sentence answer shown directly above the tax table when the total goes down. {change} is the yearly change, {from} and {to} the totals it moves between.",
+     "examples": [
+      "Your total goes down by {change} a year, from {from} to {to}."
+     ]
+    },
+    "total_answer_none": {
+     "type": "string",
+     "description": "The sentence shown directly above the tax table when the total change rounds to zero. {from} is the total it does not change.",
+     "examples": [
+      "Your total does not change, at {from} a year."
+     ]
+    },
+    "total_answer_counted": {
+     "type": "string",
+     "description": "Appended to the answer above the tax table when only some of the included taxes are counted: {taxes} names them, as the total row does.",
+     "examples": [
+      "{taxes} only."
      ]
     },
     "same_value_prompt": {

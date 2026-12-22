@@ -18,6 +18,7 @@ tax_estimate:
   reassessment_year: 2027
   mill_note: A rate of 1 mill is $1 of tax for every $1,000 of assessed value.
   two_values_intro: "Two values, because every property was reassessed for {year}: type the value on your current {now} bill in the first box and the value on your {year} reassessment notice in the second."
+  started_year_note: "The {next} year has begun, so its rates are the ones in force now."   # in the lede when the newer year has already begun for the government in view (its fiscal_year decides, never its name); {next} is the year as that government shows it
   same_value_prompt: "Enter the value on your reassessment notice for {year}. With the same value in both years the comparison shows the rate change only, not your bill."
   reassessed_bill_note: "Every property was reassessed for {year}; your bill depends on your new value."
   reassessed_link: "Estimate it →"
@@ -27,6 +28,10 @@ tax_estimate:
   needs_current_value: needs the value on your {now} bill                # ... when the {now} value is missing
   needs_both_values: needs the value on your {now} bill and the value on your reassessment notice   # ... when both are missing
   no_total_note: There is no total until every property tax has its values.   # in place of the total while a property value is missing
+  total_answer_up: "Your total goes up by {change} a year, from {from} to {to}."       # the one-sentence answer, directly above the table; {change} {from} {to} are the grand-total row's own figures
+  total_answer_down: "Your total goes down by {change} a year, from {from} to {to}."
+  total_answer_none: "Your total does not change, at {from} a year."                   # when the change rounds to zero
+  total_answer_counted: "{taxes} only."                                                # appended to the answer when only some of the included taxes are counted; {taxes} names them
   combinations:                                  # what the tax page can add up: each with its label and governments
     - id: both
       label: City and County (property in the City)
