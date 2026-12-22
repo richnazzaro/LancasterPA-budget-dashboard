@@ -17,10 +17,10 @@ These are the awards PENNVEST's board has voted on since 2025, as the Authority 
 These are two versions of one program, not two programs. The same projects appear in both plans at different amounts. The years overlap from 2027 to 2030: 2026 is in the earlier plan alone, and 2031 is in this one alone. Never add the two totals.
 
 <!-- block: capital_funding_states -->
-Every project appears once on this page. A project the two plans share takes this plan's numbers, with the change called out. Its funding is the funding the 2026&ndash;2030 plan gave it, the last time the City said who would pay. A project that this plan lists and the other does not has no funding on the record at all.
+Every project appears once on this page. A project the two plans share takes this plan's numbers, with the change called out. Its funding is the funding the 2026&ndash;2030 plan gave it, the last time the City said who would pay. Some projects in this plan are not matched by title to the earlier one. The adopted plan prints no funding for them, but DPW's quarterly workbook shows funding for some.
 
 <!-- block: capital_unknown -->
-These are the projects the 2026&ndash;2030 plan did not list, so nothing on the record says how they would be paid. This plan prints no funded total and no unfunded total for any project. It prints no source columns, where the earlier plan had thirteen funding columns. It also prints no introduction, no fund summary, no funding-source chart and no debt-service schedules. That is six pages of table against fourteen. What it adds is 56 more projects and a fifth year.
+These are the projects not matched by title to the 2026&ndash;2030 plan. The adopted plan prints no funding for them, but DPW's quarterly workbook shows funding for some. This plan prints no funded total and no unfunded total for any project. It prints no source columns, where the earlier plan had thirteen funding columns. It also prints no introduction, no fund summary, no funding-source chart and no debt-service schedules. That is six pages of table against fourteen. What it adds is 56 more projects and a fifth year.
 
 <!-- block: capital_unfunded -->
 The City calls a project unfunded when no source of money has been identified for it yet. The project stays in the plan, but it is not paid for.

@@ -1203,7 +1203,9 @@
     if (!t.over) return `<p class="tl-flag tl-within">${esc(tlLabel(t))}: within the ${T.limit_pct}% tax revenue limit, ${pct} from ${esc(tlBase(t))}.${more}</p>`;
     const tr = T.transition && T.transition_note && T.transition.budget_years.includes(t.year)
       ? `<p class="tl-note">${tlFill(T.transition_note, { section: tlSec(T.transition.section) })}</p>` : '';
-    const wv = T.waiver_note ? `${tlFill(T.waiver_note, { cite: tlCite(T.section) })} ` : '';
+    // A budget the governing body has adopted no longer needs a vote: its own note (government.yaml `text.adoption.limit_note`).
+    const ado = adoptionOf(t.year, t.measure);
+    const wv = ado ? (ado.limit_note ? `${esc(ado.limit_note)} ` : '') : T.waiver_note ? `${tlFill(T.waiver_note, { cite: tlCite(T.section) })} ` : '';
     return `<div class="tl-flag tl-over"><p class="tl-head"><span class="tl-sign" aria-hidden="true">▲</span> Exceeds the ${T.limit_pct}% tax revenue limit</p>
       <p class="tl-sub">${wv}In the ${esc(tlLabel(t).replace(/ budget$/, ''))} budget, ${pfName()} tax revenue is up ${fmtPct(t.change_pct)} from ${esc(tlBase(t))}.${more}</p>${tr}</div>`;
   }
@@ -1462,6 +1464,33 @@
     if (l.t === 'surplus') return 'Operating surplus / (deficit)';
     return l.l.replace(/^\((.*)\)$/, '$1');
   }
+  /* Which lines of a reserve column are the parts of its change rather than the change itself. The book states a
+     column's movement twice — once as revenues and expenditures, once as the operating surplus beside its adjustment
+     — so more than one run of lines can add to the draw. The parts are the run that adds to the draw and is printed
+     last, next to the ending balance; found by the numbers, never by a name or an amount. The entry is left whole
+     where no run adds to the draw, or where setting that run aside would leave the rest unable to carry the opening
+     balance to the printed one. */
+  function resComponents(e) {
+    const bi = e.lines.findIndex((l) => l.t === 'beginning');
+    const ei = e.lines.findIndex((l) => l.t === 'ending');
+    if (bi < 0 || ei < 0 || ei <= bi) return new Set();
+    const draw = e.lines[ei].v - e.lines[bi].v;
+    let run = null;
+    for (let s = bi + 1; s < ei; s++) {
+      for (let t = s; t < ei; t++) {
+        let sum = 0;
+        for (let k = s; k <= t; k++) sum += e.lines[k].v;
+        if (sum === draw && t > s) run = [s, t];   // two lines or more: a single line is the change, not a part of it
+      }
+    }
+    if (!run) return new Set();
+    const parts = new Set();
+    for (let k = run[0]; k <= run[1]; k++) parts.add(k);
+    let rest = 0;
+    for (let k = bi + 1; k < ei; k++) if (!parts.has(k)) rest += e.lines[k].v;
+    if (e.lines[bi].v + rest !== e.lines[ei].v) return new Set();
+    return parts;
+  }
   const hatch = (color) => {
     const c = document.createElement('canvas'); c.width = c.height = 10;
     const x = c.getContext('2d');
@@ -1523,8 +1552,10 @@
       return `<tr${x === e ? ' aria-current="true"' : ''}><th scope="row"><a href="${esc(homeHash({ y: x.year, m: x.measure }))}">${yl(x.year)}</a></th><td>${esc(x.measure === 'actual' && x.basis === 'unaudited' ? 'Actual (unaudited)' : LABEL[x.measure])}</td><td class="num">${srcDoc(money(xe.v), x.doc, xe.p)}</td><td class="num">${chgHTML(xc)}${xc ? fromNote(x) : ''}</td>${au ? `<td class="num">${ab ? srcDoc(money(ab.v), ab.doc, ab.p) : '—'}</td><td class="num">${auChg(x)}</td>` : ''}</tr>${noteRow}`;
     }).join('');
     const annot = entries.filter((x) => x.alt).map((x) => `<p class="res-annot"><span class="res-flag">${resChange(x)?.p != null ? fmtPct(resChange(x).p, true) : ''}*</span> ${resAltNote(x)}</p>`).join('');
+    const resParts = e.lines.length > 1 ? resComponents(e) : new Set();
+    const resRow = (l, part) => `<tr${part ? ' class="res-part"' : ''}><td>${part ? 'of which: ' : ''}${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`;
     const detail = e.lines.length > 1
-      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(resLineLabel(l, e))}</td><td class="num">${srcDoc(money(l.v), e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`
+      ? `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l, i) => (resParts.has(i) ? '' : resRow(l))).join('')}${resParts.size ? `<tr><td>Change in the balance</td><td class="num">${money(e.lines.reduce((t, l, i) => t + (resParts.has(i) ? l.v : 0), 0))}${CALC_TAG}</td></tr>${e.lines.map((l, i) => (resParts.has(i) ? resRow(l, true) : '')).join('')}` : ''}</tbody></table></div>`
       : `<p class="panel-note" style="margin:0 0 12px">For actual years the city's budget book prints only the closing balance.</p><div class="table-scroll"><table class="table"><tbody><tr><td>${esc(resLineLabel(end, e))}</td><td class="num">${srcDoc(money(end.v), e.doc, end.p)}</td></tr></tbody></table></div>`;
     // An Actual year the audit covers: the balance sheet's own components, then its total (printed, so no `calculated`).
     const auBal = au && e.measure === 'actual' ? au.balance.filter((b) => b.year === e.year).sort((a, b) => (a.total ? 1 : 0) - (b.total ? 1 : 0)) : [];
@@ -1693,6 +1724,8 @@
   const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
   const balAmt = (v, d, p) => { const a = p != null ? srcDoc(money(v), d, p) : money(v); return v < 0 ? `<span class="neg">${a}</span>` : a; };
   const formWord = (y) => `${yl(y)} ${bookWord()}`;
+  // The audited balance at a year-end date a form estimates (budget.json `actuals`), or null where no audit covers it.
+  const auditedAt = (iso) => (iso && ((D.actuals || {}).rows || []).find((r) => r.column === 'actual' && r.line === 'ending_balance' && r.year === +iso.slice(0, 4))) || null;
   function formLineLabel(l) {
     if (l.t === 'beginning') return `Balance at the start (estimated, ${longDate(l.as_of)})`;
     if (l.t === 'revenues') return SENT('form_revenues_line');
@@ -1707,7 +1740,12 @@
     const ln = (x, t) => x.lines.find((l) => l.t === t);
     const beg = ln(e, 'beginning'), end = ln(e, 'ending'), sur = ln(e, 'surplus');
     document.title = pageTitle(`${name} ${yl(y)}`);
-    const big = end ? `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>` : '';
+    const endAud = end && auditedAt(end.as_of), begAud = beg && auditedAt(beg.as_of);
+    const big = end ? (endAud ? `<p class="big-total"><span class="big-label">Audited balance at ${longDate(end.as_of)}</span> ${balAmt(endAud.v, endAud.doc, endAud.p)}</p>`
+      : `<p class="big-total"><span class="big-label">Estimated balance at ${longDate(end.as_of)}</span> ${balAmt(end.v, e.doc, end.p)}</p>`) : '';
+    // The form's figures below are estimates; where an audit has since covered one of its two dates, say what it found.
+    const audSays = [[beg, begAud], [end, endAud]].filter(([, a]) => a).map(([l, a]) => `${balAmt(a.v, a.doc, a.p)} on ${longDate(l.as_of)}`);
+    const audNote = audSays.length ? `<p class="deck">Those are the form's estimates. The audit found ${andList(audSays)}.</p>` : '';
     const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `. It plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
     // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
@@ -1746,7 +1784,7 @@
       return `<p class="draw-note">The form counts ${src(money(r98.v), key(y, 'budget'), r98.d, r98.p)} as 9800 Intrafund Transfers In. That is its code for money moved between programs inside one fund. But the expenditure summary prints no function 5400 line for it (pages 13–17 list functions 1100 to 5100 only). So on the form the transfer adds to resources rather than netting out.${side} The audits do record transfers out in other years: $16.1M in 2022–23 and $16.6M in 2023–24, against $3.5M budgeted each year.</p>${said}`;
     })();
     return `<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(name)}: ${esc(yl(y))}</h1>${big}
-        ${deck}</header>
+        ${deck}${audNote}</header>
       ${filtersHTML()}
       <p class="hint" style="margin-top:0">${SENT('form_balance_hint').replace('{fund}', pfName()).replace('{document}', esc(V('reserve_document')))} ${knownLink()}</p>
       ${negNote}
@@ -2185,8 +2223,15 @@
   // An audit balance-sheet row's total for a year, or null where the audit does not cover that year.
   const auBalTotal = (year) => { const A = auA(); return A ? A.balance.find((b) => b.year === year && b.total) || null : null; };
   const auVal = (y, sec) => { const A = auA(); return A ? A.lines.find((r) => r.year === y && r.section === sec) || null : null; };
-  // Over (−) / under the final budget, as the site signs every change: surprising an overspend is not a red figure.
-  const auVar = (r) => deltaHTML(r.var, r.f);
+  // Actual against the final budget, in words. The audit's own variance is favourable-positive, so on its own the
+  // sign reads backwards — an under-budget spend prints as a green plus. Actual minus final carries one direction for
+  // income and spending alike; the amount is absolute and these cells carry no colour.
+  const auVar = (r) => {
+    const d = r.a - r.f;
+    if (d === 0) return 'on budget';
+    const pct = r.f ? ` (${fmtPct(Math.abs(d / r.f) * 100)})` : '';
+    return `${money(Math.abs(d))} ${d < 0 ? 'under' : 'over'} budget${pct}`;
+  };
   // A line the auditor printed differently from the book (or differently from itself) is marked here; the
   // explanation and the evidence are on About, which the note under the table points to.
   const auFlag = (r) => (r.flags && r.flags.length
@@ -2256,12 +2301,12 @@
       : `${esc(V('self_possessive', 'its').replace(/^./, (c) => c.toUpperCase()))} budget books print no actual column, so no book figure stands beside these.`;
     const spendHTML = `<h3 class="wc-h3">Spending</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Spending, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
-        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over (−) / under final</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th>${withBook ? '<th scope="col" class="num">Actual (budget book)</th>' : ''}<th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${spend.map(spendRow).join('')}</tbody>${uses || useTr ? `<tfoot>${[uses, useTr].filter(Boolean).map((t) => foot(t, true)).join('')}</tfoot>` : ''}</table></div>`;
     auHeading = null; // Income starts its own groups of headings
     const incomeHTML = `<h3 class="wc-h3">Income</h3>
       <div class="table-scroll"><table class="table" aria-label="${esc(`Income, ${lab}, ${yl(y)}${fundTag ? `, ${fn(sch.fund)}` : ''}`)}">
-        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under final</th></tr></thead>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Original budget</th><th scope="col" class="num">Final budget</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${income.map(incomeRow).join('')}</tbody>${sources || net.length ? `<tfoot>${[sources, ...net].filter(Boolean).map((t) => foot(t, false)).join('')}</tfoot>` : ''}</table></div>`;
     return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-t"><h2 class="panel-title" id="aud-t">Budget, Actual and ${esc(lab)}, ${esc(yl(y))}${fundTag}</h2>
       <p class="panel-note">The columns headed ${esc(lab)} come from the auditor's budget-to-actual statement for ${esc(y)}, printed with the original budget, the final budget and the year's actual. ${bookNote}${knownCount ? ' ⚠ marks a line whose printed figure is the subject of a known issue in the source; the explanation and its page are on About.' : ''}</p>
@@ -2286,7 +2331,7 @@
     return `<section class="panel" id="sec-audited" tabindex="-1" aria-labelledby="aud-u-t"><h2 class="panel-title" id="aud-u-t">${esc(lab)}, by year</h2>
       <p class="panel-note">Original and final budget, the audit report's actual and the budget book's own Actual for this line, as the auditor printed it. The book's Actual is unaudited and marked where it differs.</p>
       <div class="table-scroll"><table class="table" aria-label="${esc(`${lab}, by year`)}">
-        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Over / under</th></tr></thead>
+        <thead><tr><th scope="col">Year</th><th scope="col">Audit line</th><th scope="col" class="num">Original</th><th scope="col" class="num">Final</th><th scope="col" class="num">Actual (budget book)</th><th scope="col" class="num">${esc(lab)}</th><th scope="col" class="num">Against final budget</th></tr></thead>
         <tbody>${body}</tbody></table></div>${others}</section>`;
   }
 
@@ -2542,7 +2587,7 @@
       const figure = pk.m === 'budget' ? 'budget' : `${LABEL[pk.m] || ''} budget`;
       let s = `The ${yl(pk.y)} ${figure} spends ${mny(out.v)}${S.f ? ` from the ${esc(fn(S.f))}` : ''}, `
         + `${mny(Math.abs(dSp))}${pSp == null ? '' : ` (${fmtPct(Math.abs(pSp))})`} ${dSp > 0 ? 'more' : 'less'} than ${esc(V('self_reference'))} expects to spend in ${prior}.`;
-      if (g) s += ` It's paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
+      if (g) s += ` It spends ${mny(g.gap)} more than it takes in, and draws that from the ${esc(pfName())}'s balance.${countyGapLink(k)}`;
       return s;
     })();
     const deck = (thinYear ? thinDeck : (chgInView ? headlineSentence(cChg, scChg) : ''))
@@ -2623,9 +2668,10 @@
       if (segs.length < 2) return;   // one segment is the whole bar (a department's own page): the title says it
       // Measure with the label's own font (a probe span styled as .mv-lbin: 11.5px wide, 10.5px on a phone), on a canvas: a
       // word that cannot sit on a line stops the fill (whole words only), and a name may take at most two lines.
-      const cs = getComputedStyle(segs[0]);
       const probe = document.createElement('span'); probe.className = 'mv-lbin'; segs[0].appendChild(probe);
       const ls = getComputedStyle(probe), lbFont = `${ls.fontWeight} ${parseFloat(ls.fontSize) || 11.5}px ${ls.fontFamily}`;
+      // The segment carries no padding now; the label does. Read it off the probe while it is still in the page.
+      const pad = (parseFloat(ls.paddingLeft) || 0) + (parseFloat(ls.paddingRight) || 0);
       probe.remove();
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.font = lbFont;
@@ -2641,9 +2687,8 @@
         }
         return true;
       };
-      const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); // 20px (0 10px) wide, 12px on a phone
       for (const seg of segs) {
-        const box = seg.clientWidth - pad - 2;         // the segment's padding, less a pixel of slack
+        const box = seg.clientWidth - pad - 2;         // the label's padding, less a pixel of slack
         const name = seg.dataset.mvname, pct = seg.dataset.mvpct;
         if (!fitsText(name, box)) break;               // segments shrink left to right: nothing later fits either
         const withPct = fitsText(`${name} ${pct}`, box);
@@ -2741,12 +2786,13 @@
     const debtRows = D.debt.rows;
     const dates = [...new Set([...bal.keys(), ...debtRows.map((r) => r.as_of)])].sort();
     const debtAt = (d) => debtRows.filter((r) => r.as_of === d && r.kind === 'total_indebtedness').sort((a, b) => b.doc - a.doc)[0] || null;
-    const pts = dates.map((d) => ({ d, b: bal.get(d) || null, w: debtAt(d) }));
+    const pts = dates.map((d) => ({ d, b: bal.get(d) || null, a: auditedAt(d), w: debtAt(d) }));
+    const aud = pts.filter((q) => q.a), lastAud = aud[aud.length - 1];
     yendPts = pts;
-    const rows = pts.map(({ d, b, w }) => {
+    const rows = pts.map(({ d, b, a, w }) => {
       const bc = b ? src(money(b.v), key(b.y, b.m), b.doc, b.p) + (b.t === 'beginning' ? ' <span class="ctx-from">start of the year</span>' : '') : '—';
       const wc = w ? src(money(w.v), key(D.newest_year, 'budget'), w.doc, w.p) : '—';
-      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td><td class="num">${wc}</td></tr>`;
+      return `<tr><th scope="row">${esc(longDate(d))}</th><td class="num">${bc}</td>${lastAud ? `<td class="num">${a ? balAmt(a.v, a.doc, a.p) : '—'}</td>` : ''}<td class="num">${wc}</td></tr>`;
     }).join('');
     // Where two forms give a balance for one date (each form estimates the date it opens with as well as the one it
     // closes), one line names the dates; the page itself prints both figures side by side.
@@ -2775,15 +2821,17 @@
       </div>
       <div class="ye-charts">
         <figure><figcaption>Fund balance at 30 June</figcaption>
-          <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
+          ${lastAud ? '<ul class="trend-legend" aria-hidden="true"><li><i class="sw"></i>Budget form\'s estimate</li><li><i class="sw" style="background:var(--cmp)"></i>Audited</li></ul>' : ''}
+          <div class="chart-box short"><canvas id="yend-bal" role="img" aria-label="${esc(`Fund balance at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.b ? money(p.b.v) : 'no figure'}${p.a ? `, audited ${money(p.a.v)}` : ''}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-bal-axis"></p></figure>
         <figure><figcaption>Total indebtedness at 30 June</figcaption>
           <div class="chart-box short"><canvas id="yend-debt" role="img" aria-label="${esc(`Total indebtedness at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.w ? money(p.w.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-debt-axis"></p></figure>
       </div>
-      <p class="panel-note after">At each 30 June, this shows two figures. One is the Fund Balance the budget form estimates. The other is the total debt on its Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
+      <p class="panel-note after">At each 30 June, the first chart shows the Fund Balance the budget form estimates${lastAud ? ', and the audited balance where there is one' : ''}. The second shows the total debt on the form's Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
+      ${lastAud ? `<p class="panel-note"><strong>The audited balance is different.</strong> At ${esc(longDate(lastAud.d))} the audit found ${balAmt(lastAud.a.v, lastAud.a.doc, lastAud.a.p)}${lastAud.b ? `. The form estimated ${balAmt(lastAud.b.v, lastAud.b.doc, lastAud.b.p)}` : ''}. Later dates have no audit yet.</p>` : ''}
       <p class="panel-note">Each line has its own scale, because the balance is about a tenth of the debt. This lets both shapes be read against the years. The amounts are in the table below.</p>
-      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance</th><th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
+      <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance${lastAud ? ' (estimate)' : ''}</th>${lastAud ? '<th scope="col" class="num">Fund balance (audited)</th>' : ''}<th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
   }
   /* The Fund Balance and Debt charts: one line each over the same 30 June dates, each on its own dollar scale. The
      balance runs about a tenth of the debt, so a shared axis flattens it to a ribbon — the two shapes are read side by
@@ -2791,7 +2839,7 @@
   function drawYearEnd() {
     if (!window.Chart || !yendPts || !yendPts.length) return;
     const th = chartTheme();
-    const draw = (id, axisId, label, field, color, width, radius) => {
+    const draw = (id, axisId, label, field, color, width, radius, extra = []) => {
       const cv = $(id);
       if (!cv) return;
       let tickFmt = null, tickSource = null;
@@ -2799,11 +2847,11 @@
       const ch = new Chart(cv, { type: 'line',
         data: { labels: yendPts.map((p) => p.d.slice(0, 4)),
           datasets: [{ label, data: yendPts.map((p) => (p[field] ? p[field].v : null)), borderColor: color, backgroundColor: color,
-            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }] },
+            borderWidth: width, tension: 0, spanGaps: true, pointRadius: radius, pointHoverRadius: radius + 2, pointHitRadius: 8 }, ...extra] },
         options: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 8 } }, animation: reduceMotion() ? false : { duration: 300 },
           plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: {
             title: (c) => longDate(yendPts[c[0].dataIndex].d),
-            label: (c) => `${label}: ${money(c.raw)}`,
+            label: (c) => `${c.dataset.label}: ${money(c.raw)}`,
           } } },
           scales: { x: { offset: true, ticks: { color: INK }, grid: { color: th.grid } },
             y: { ticks: { color: th.tick, callback: (n, i, ticks) => tickText(n, ticks) }, grid: { color: (c) => (c.tick && c.tick.value === 0 ? INK : th.grid) } } } } });
@@ -2812,7 +2860,9 @@
       const axisEl = $(axisId), min = ch.scales.y.min;
       if (axisEl) axisEl.textContent = min ? `The vertical axis starts at ${short(min)}, not zero.` : '';
     };
-    draw('yend-bal', 'yend-bal-axis', 'Fund balance', 'b', SEL, 2, 4);
+    const hasAud = yendPts.some((p) => p.a);
+    draw('yend-bal', 'yend-bal-axis', hasAud ? 'Estimated fund balance' : 'Fund balance', 'b', SEL, 2, 4, hasAud ? [{ label: 'Audited fund balance',
+      data: yendPts.map((p) => (p.a ? p.a.v : null)), borderColor: CMP, backgroundColor: CMP, borderWidth: 2, tension: 0, spanGaps: false, pointRadius: 4, pointHoverRadius: 6, pointHitRadius: 8 }] : []);
     draw('yend-debt', 'yend-debt-axis', 'Total indebtedness', 'w', CMP, 1.5, 3.5);
   }
 
@@ -5138,7 +5188,7 @@
       // A form that prints other financing sources beside its revenues (the School District) says what fills the
       // gap there: borrowing and transfers in, which the site does not count as income.
       const g = countyGapParts(c.to);
-      if (g && countyGapCover(c.to)) s += ` It\'s paid for by drawing ${mny(g.gap)} from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
+      if (g && countyGapCover(c.to)) s += ` It spends ${mny(g.gap)} more than it takes in, and draws that from the ${esc(pfName())}\'s balance.${countyGapLink(c.to)}`;
       else s += financingSentence(c.to);
     }
     // The last thing said is what it does to a resident's bill: the paragraph's closing fact, not a clause in
@@ -6606,8 +6656,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
     return [...by.entries()].map(([m, ys]) => `${LABEL[m] || m} ${runs(ys).join(', ')}`).join('; ');
   }
   const termDl = (items, cls = '') => `<dl class="terms-dl${cls}">${items.map(([id, t, d]) => `<dt id="term-${id}" tabindex="-1">${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
-  /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each. */
-  const FUND_INTRO = () => `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service. Only the ${esc(primFund())} is paid for mostly by taxes.`;
+  /* The wording shared by this page and the controls' "What do these mean?" panel (explainHTML): one copy of each.
+     The last sentence follows the primary fund's own paid_short label from mapping/funds.csv (carried in the
+     manifest, the same words its row here shows), so it says what the data says wherever the label is: a fund the
+     file does not label gets no sentence rather than a claim, and a government with one fund has no "only" to make. */
+  const FUND_INTRO = () => {
+    const funds = CFG?.funds || [];
+    const pf = funds.find((y) => y.name === primFund()) || {};
+    const label = (pf.paid_short || pf.paid_by || '').trim();
+    const tail = funds.length > 1 && label ? ` The ${esc(primFund())}'s money is ${esc(label.toLowerCase())}.` : '';
+    return `A fund is a separate account kept for a purpose. Money in one fund is not mixed with another. So a fund paid for by fees can only be spent on its own service.${tail}`;
+  };
   /* The government's own sentences about its figures and its main fund's balance: content/terms.yaml, converted from
      Markdown at build time and carried in the manifest. {{slots}} are filled here with values only the page knows. */
   const fill = (html, vars) => String(html == null ? '' : html).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -6928,6 +6987,15 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const TAX_DEFAULT = (route) => (BASE.site.tax_estimate?.default || {})[govIds().find((g) => GOV(g).route === route)] || (TAX_WHO()[0] || [])[0];
   const TX = { who: null, av: {}, inc: '' };
   const taxYears = () => ({ now: BASE.site.tax_estimate?.this_year, next: BASE.site.tax_estimate?.next_year });
+  /* Whether a stored tax year has begun, from the government in view's fiscal year (government.yaml `fiscal_year`,
+     carried in the manifest): a year stored as Y begins in its start month of Y, or of the year before when the
+     government's year does not start in January (a July–June year stored as its end year begins in the summer before).
+     A government with no fiscal_year keeps a calendar year. Never the government's name. */
+  const taxYearStarted = (y) => {
+    const n = Number(y), m = CFG?.fiscal_year?.start_month || 1;
+    if (!Number.isInteger(n)) return false;
+    return new Date((m === 1 ? n : n - 1), m - 1, 1) <= new Date();
+  };
   const taxRow = (gov, tax, year) => (TAXR?.rates || []).find((r) => r.gov === gov && r.tax === tax && r.year === year) || null;
   // The governments (their route ids, in the manifest's order) that have a rate row matching `pred` in the tax data.
   const taxRateGovs = (pred = () => true) => govIds().map((id) => GOV(id).route).filter((g) => (TAXR?.rates || []).some((r) => r.gov === g && pred(r)));
@@ -7022,7 +7090,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const reval = taxRevalGovs(govs), mill = BASE.site.tax_estimate?.mill_note, head = `<strong>Property tax.</strong>${mill ? ` ${esc(mill)}` : ''}`;
     if (!reval.length) return `${head} The same assessed value is used for both years. The rate applies to your current assessment, so the change shows only the rate.`;
     const who = andList(reval.map((g) => `the ${esc(govShort(g))}`));
-    return `${head} This year (${now}) uses your ${now} value. Next year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
+    return `${head} The ${esc(yl(now))} year uses your ${now} value. The ${esc(yl(next))} year uses your ${R || next} value for ${who}, because every property was reassessed for ${R || next}. A government whose rate still applies to your current assessment uses the ${now} value again.`;
   }
   // One "Assessed value, {year}" field per year of value a shown property rate applies to (2026 this year; 2027, the
   // reassessed value, next year), with the governments that use it.
@@ -7038,6 +7106,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
   const signPct = (d, base) => (base ? ` (${d >= 0 ? '+' : MINUS}${Math.abs((d / base) * 100).toFixed(1)}%)` : '');
   // A sentence from site.yaml `tax_estimate` with {now} (this year) and {year} (the reassessment year) filled in.
   const taxFill = (s) => esc(s || '').replace(/\{now\}/g, esc(String(taxYears().now))).replace(/\{year\}/g, esc(String(BASE.site.tax_estimate?.reassessment_year || taxYears().next)));
+  // The same for the lede's sentence about a newer year that has already begun: {next} is the newer year as the
+  // government shows it (yl), the way every column heading on the page names it.
+  const taxNextFill = (s) => esc(s || '').replace(/\{next\}/g, () => esc(yl(taxYears().next)));
   /* What a rate change means at different incomes: this year's earned income rate against next year's, applied to round
    * incomes. This site's arithmetic (rate × income), not a figure any document prints, so the note says so; a government
    * whose rate does not change gets no table. */
@@ -7072,8 +7143,12 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <p class="lede-sm">This site does not estimate ${esc(CFG.possessive)} taxes yet.${others.length ? ` ${others.map((o) => `<a href="${ehFor(o, 'tax')}">Estimate ${esc(GOV(o).short)} taxes</a>`).join(' · ')}.` : ''}</p></header>` };
     }
     const { now, next } = taxYears();
+    // The years are named as the government shows them (yl), never as "this year" and "next year": the School
+    // District's 2026-27 year began in July, so its newer year is the one in force. Whether it has begun comes from
+    // the government's fiscal year (taxYearStarted), never from its name.
+    const startedNote = taxYearStarted(next) && BASE.site.tax_estimate?.started_year_note ? taxNextFill(BASE.site.tax_estimate.started_year_note) : '';
     const head = `<header class="page-head"><h1 id="page-h" tabindex="-1">What would you pay?</h1>
-      <p class="lede-sm">Your property taxes this year, and what they would be next year under the newest budget each government published. An estimate, not a tax bill: choose which governments to add up under Your details.</p></header>`;
+      <p class="lede-sm">Your property taxes in ${esc(yl(now))}, and what they would be in ${esc(yl(next))} under the newest budget each government published.${startedNote ? ` ${startedNote}` : ''} An estimate, not a tax bill: choose which governments to add up under Your details.</p></header>`;
     if (!TAXR?.rates?.length || !now || !next) return { html: `${head}<p class="muted">The tax rates could not be loaded.</p>` };
     if (!TX.who) TX.who = TAX_DEFAULT(CFG.route);
     const R = BASE.site.tax_estimate?.reassessment_year;
@@ -7098,7 +7173,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         </form>
         <p class="panel-note tx-privacy">Your assessed values and income stay in this page: they are not sent anywhere or saved in the address.</p>
       </section>
-      <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">This year and next year</h2>
+      <section class="panel" id="tx-out" tabindex="-1" aria-labelledby="tx-out-t"><h2 class="panel-title" id="tx-out-t">${esc(yl(now))} and ${esc(yl(next))}</h2>
         ${changeSummaryHTML(noteItems('tax'))}
         <div id="tx-result"></div>
       </section>
@@ -7108,7 +7183,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <li id="tx-note-prop">${taxPropNoteHTML(taxGovs())}</li>
           <li id="tx-note-two"${taxRevalGovs(taxGovs()).length ? '' : ' hidden'}><strong>Two values, two years.</strong> The ${now} field is the value on your current tax bill. The ${R || next} field is the value on your reassessment notice. If you enter the same value in both, the page shows no total. The comparison would then show the rate change only, not your bill. That reads as a cut when your new value is in fact higher.</li>
           ${eitNow ? `<li><strong>Earned income tax</strong> is your earned income × the rate of each government you include that sets one. The same income is used for both years, so the change shows only the rate.</li>` : ''}
-          <li><strong>Next year</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${esc(yl(next))} shows this year only.</li>
+          <li><strong>${esc(yl(next))}</strong> uses the tax rate in each government's newest budget. A tax with no rate set yet for ${esc(yl(next))} shows ${esc(yl(now))} only.</li>
           <li><strong>Not included:</strong> <span id="tx-notincluded">${taxNotIncludedHTML(taxGovs())}</span>.</li>
         </ul>
       </section>`;
@@ -7132,7 +7207,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         ${fld('tx-f-parcel', 'Parcel number', 'From your tax bill or notice, like 332-32083-0-0000.')}
       </div>
       <div class="tx-find-btns">${L.map((l) => `<button type="button" class="btn btn-outline tx-find-btn" data-year="${l.assessed_year}">Look up your ${l.assessed_year} value<span class="sr-only"> (opens the County's ${esc(l.name)} in a new tab)</span><span aria-hidden="true"> ↗</span></button>`).join('')}</div>
-      <p class="tx-find-msg" id="tx-find-msg" role="status" aria-live="polite"></p>
+      <p class="tx-find-msg" id="tx-find-msg" aria-live="polite"></p>
       <p class="field-note tx-find-how">On the County's page, open your property and find <strong>Assessments</strong>. Use the <strong>Total</strong> in the <strong>Non-Exempt</strong> row (or <strong>Pref. Total</strong> if it is above zero), and type it into the matching Assessed value field below.</p>
     </section>`;
   }
@@ -7255,6 +7330,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
   // A change that rounds to $0 reads "No change", the words the rest of the site uses, with no percentage.
   const taxChgHTML = (d, base) => (Math.round(d) === 0 ? '<span>No change</span>'
     : `<span class="${d > 0.5 ? 'up' : d < -0.5 ? 'down' : ''}">${signMoney(d)}</span>${base ? `<span class="tx-pct">${signPct(d, base)}</span>` : ''}`);
+  /* The answer, in one sentence, in the deck directly above the table: the grand-total row's own values
+     (all.from, all.to — never added up a second way), worded from site.yaml `tax_estimate`. {change} carries the
+     sign's colour; a change that rounds to zero says it does not change; when only some taxes are counted, {taxes}
+     names them, as the total row does. */
+  function taxAnswerHTML(M) {
+    const T = BASE.site.tax_estimate || {}, all = M.all;
+    const d = all.to - all.from, zero = Math.round(d) === 0;
+    const tpl = zero ? T.total_answer_none : d > 0 ? T.total_answer_up : T.total_answer_down;
+    if (!tpl) return '';
+    const change = zero ? '' : `<span class="${d > 0 ? 'up' : 'down'}">${money(Math.abs(d))}</span>`;
+    let s = esc(tpl).replace(/\{change\}/g, () => change).replace(/\{from\}/g, () => money(all.from)).replace(/\{to\}/g, () => money(all.to));
+    if (all.missing.length && T.total_answer_counted) {
+      const taxes = andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax]))]);
+      s += ` ${esc(T.total_answer_counted).replace(/\{taxes\}/g, () => esc(taxes))}`;
+    }
+    return `<p class="tx-deck" role="status">${s}</p>`;
+  }
   // This year and next year: one table, and every bill in it written as the sum it is. Each tax a row, its rate beside
   // the value it applies to (this year's rate on this year's value, next year's on next year's — never across bases), the
   // bill closing the sum, and the change in a column of its own. Then each government's total and one total of them all,
@@ -7266,9 +7358,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const nextAy = (L) => taxRow(L.g, L.tax, next)?.assessed_year ?? L.rn.assessed_year;
     // A term: the number, and under it what the number is (the year of the value, the unit of the rate, the bill).
     const term = (n, cap, cls = '') => `<span class="gx-t${cls}"><b class="gx-n">${n}</b><i class="gx-c">${cap}</i></span>`;
-    // A rate alone (its unit is the caption under it), linked to the page that prints it, or marked calculated.
+    // A rate alone, linked to the page that prints it, or marked calculated. A millage prints as the book prints it
+    // (mills under it); any other unit carries its % sign with the number — inside the source link when there is one,
+    // exactly once — so the sum never reads "$60,000 × 1.1 = $660" where 1.1 is a rate.
     const rateTerm = (r, unit) => {
-      const t = esc(rateNum(r.rate)), lab = esc(rateText({ rate: r.rate, unit }));
+      const t = esc(unit === 'mills' ? rateNum(r.rate) : `${rateNum(r.rate)}%`), lab = esc(rateText({ rate: r.rate, unit }));
       const n = r.calculated ? `${t}${CALC_TAG}`
         : r.href ? `<a class="src" href="${esc(rootPath(r.href))}" target="_blank" rel="noopener" aria-label="${lab}: open the source">${t}</a>`
           : `${t}<span class="gx-unc">not in the budget book</span>`;
@@ -7278,7 +7372,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const eq = (L, which) => {
       const isProp = L.tax === 'real_estate', c = which === 'now' ? L.cn : L.cx, r = which === 'now' ? L.rn : L.rx;
       if (!c) return `<span class="gx-eq">${term('—', 'not in this budget', 'gx-empty')}</span>`;
-      const val = term(c.base != null ? money(c.base) : '—', isProp ? `${esc(yl(which === 'now' ? L.rn.assessed_year : nextAy(L)))} value` : 'earned income', c.base == null ? ' gx-empty' : '');
+      // The value's caption is the assessment year as the data gives it (assessed_year), never run through yl():
+      // the School's 2026-27 rate still applies to the 2026 assessment roll, and that roll is not a school year.
+      const val = term(c.base != null ? money(c.base) : '—', isProp ? `${esc(String(which === 'now' ? L.rn.assessed_year : nextAy(L)))} value` : 'earned income', c.base == null ? ' gx-empty' : '');
       if (!r) return `<span class="gx-eq">${val}<span class="gx-op">=</span>${term('—', `${esc(taxColHead(next))} rate not set yet`, 'gx-empty')}</span>`;
       const bill = term(c.amt != null ? money(c.amt) : '—', c.amt != null ? `tax a year ${CALC_TAG}` : 'not worked out', c.amt != null ? ' gx-bill' : ' gx-empty');
       return `<span class="gx-eq">${val}<span class="gx-op">${isProp ? '÷ 1,000 ×' : '×'}</span>${rateTerm(r, L.rn.unit)}<span class="gx-op">=</span>${bill}</span>`;
@@ -7306,22 +7402,25 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (!all.same && !all.needsValue && all.counted.length && !all.unset.length) foot.push(totRow(`${grandName}${all.missing.length ? ` <span class="tx-sub">${esc(andList([...new Set(all.counted.map((L) => TAX_NAME[L.tax].toLowerCase()))]))} only</span>` : ''}`, all.from, true, all.to, true, true, ' class="tx-grand"'));
     else foot.push(totRow(grandName, all.now, all.nowOk, gs.reduce((s, g) => s + G[g].next, 0), gs.every((g) => G[g].nextOk), gs.every((g) => G[g].set), ' class="tx-grand"'));
 
-    // The states in which a total would be wrong, in the page's own words: nothing typed yet, the same value in both years,
-    // a government with no next-year rate, a tax still waiting for a value. The table stands aside; these say why.
+    // The answer, or the page's own message for the states in which no total may be shown: nothing typed yet, the
+    // same value in both years, a government with no next-year rate, a tax still waiting for a value. The deck sits
+    // directly above the table, in the place the answer belongs, and it is the page's one role="status" region, so a
+    // screen reader hears the answer once.
     const T = BASE.site.tax_estimate || {};
     const typed = M.lines.some((L) => L.cn.amt != null || L.cx?.amt != null);
     const empty = M.lines.every((L) => L.cn.amt == null);
-    let status = '';
-    if (all.same) status = `<p class="tx-deck tx-same" role="status">${taxFill(T.same_value_prompt)}</p>`;
+    let deck = '';
+    if (all.same) deck = `<p class="tx-deck tx-same" role="status">${taxFill(T.same_value_prompt)}</p>`;
+    else if (empty) deck = '<p class="tx-deck" role="status">Type in your values above to see what each tax comes to.</p>';
     else if (all.needsValue && typed) {
       const part = all.counted.map((L) => {
         const dd = L.d, nm = taxLineName(L, M);
         return Math.round(dd) === 0 ? `${nm} does not change, at ${money(L.cn.amt)}` : `${nm} goes ${dd > 0 ? 'up' : 'down'} by ${money(Math.abs(dd))} a year, from ${money(L.cn.amt)} to ${money(L.cx.amt)}`;
       });
-      status = `<p class="tx-deck tx-partial" role="status">${part.length ? `${esc(part.join('. '))}. ` : ''}${taxFill(T.no_total_note)}</p>`;
-    }
-    const emptyNote = empty ? '<p class="tx-deck">Type in your values above to see what each tax comes to.</p>' : '';
-    const unsetNote = all.unset.length ? `<p class="panel-note tx-sum-note">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${taxColHead(M.next)} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>` : '';
+      deck = `<p class="tx-deck tx-partial" role="status">${part.length ? `${esc(part.join('. '))}. ` : ''}${taxFill(T.no_total_note)}</p>`;
+    } else if (all.unset.length) {
+      deck = `<p class="tx-deck" role="status">${andList(all.unset.map((g) => `The ${esc(govShort(g))}`))} has not set its ${taxColHead(M.next)} rate yet${all.withNext.length ? `, so ${all.unset.length > 1 ? 'they are' : 'it is'} not in the total` : ''}.</p>`;
+    } else if (all.counted.length) deck = taxAnswerHTML(M);
     const miss = all.needsValue ? all.missing.filter((L) => !L.needs.length) : all.missing;
     const missNote = !all.same && !empty && miss.length ? `<p class="panel-note tx-sum-note">Not in the total yet: ${andList([...new Set(miss.map((L) => TAX_NAME[L.tax].toLowerCase()))])}, until you type in ${andList([...new Set(miss.map((L) => (L.tax === 'earned_income' ? 'your earned income' : 'the property value')))])}.</p>` : '';
     // Notes: why each reassessed government's property tax rate is lower next year, and rates with no page to link to.
@@ -7330,7 +7429,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const law = rs ? `<a href="${esc(rs)}" target="_blank" rel="noopener">state law</a>` : 'state law';
     for (const g of taxRevalGovs(gs)) {
       const cn = taxRow(g, 'real_estate', now), nx = taxRow(g, 'real_estate', next);
-      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower next year:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue. So the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones. That is the revenue-neutral rate: the rate that brings in the same tax money as last year. Your property tax may go up or down. That depends on how your value changed compared with other properties, and on any rate change in the budget.`);
+      notes.push(`<strong>Why the ${govShort(g)}'s property tax rate is lower in ${esc(yl(next))}:</strong> every property was reassessed for ${R}. Under ${law}, a reassessment by itself cannot raise a government's property tax revenue. So the ${govShort(g)}'s rate was reset from ${rateHTML(cn)} on the old values to ${rateHTML(nx)} on the new ones. That is the revenue-neutral rate: the rate that brings in the same tax money as ${esc(yl(now))} did. Your property tax may go up or down. That depends on how your value changed compared with other properties, and on any rate change in the budget.`);
       // The levy the source prints for both rolls (tax_rates.csv `levied` and `prior_levied`): revenue-neutral in dollars.
       if (nx?.levied && nx?.prior_levied) {
         const gap = Math.abs(nx.levied - nx.prior_levied);
@@ -7346,11 +7445,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (!unprinted.includes(t)) unprinted.push(t);
     }
     if (unprinted.length) notes.push(`Not printed in the budget book, so not linked: the ${esc(andList(unprinted))}.`);
-    return `${emptyNote}<div class="table-scroll"><table class="table tx-table"><caption class="sr-only">Your taxes in ${esc(hNow)} and ${esc(hNext)}</caption>
+    return `${deck}<div class="table-scroll"><table class="table tx-table"><caption class="sr-only">Your taxes in ${esc(hNow)} and ${esc(hNext)}</caption>
         <thead><tr><th scope="col">Tax</th><th scope="col" class="num">${esc(hNow)}</th><th scope="col" class="num">${esc(hNext)}</th><th scope="col" class="num">Change</th></tr></thead>
         <tbody>${body.join('')}</tbody>
         <tfoot>${foot.join('')}</tfoot></table></div>
-      ${status}${unsetNote}${missNote}${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
+      ${missNote}${notes.map((n) => `<p class="draw-note">${n}</p>`).join('')}`;
   }
 
   /* One file, one or two pages: `calendar` is the date panels, `home-rule` the panels marked page: home-rule (what the
@@ -7564,16 +7663,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <p class="panel-note after">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           ${bq ? `<p class="draw-note">${T.capital_basis || ''}</p>` : ''}
           ${bq && unf.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">Some have been funded since. DPW's ${bq} workbook shows funding for ${unf.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${unf.length} projects; the columns above give each one's current figure.</p>` : ''}
-          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects not matched by title to this plan.</p>
 
           </section>
         <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
         <h2 class="panel-title" id="cap-unknown-t">Unknown funding</h2>
-        <p class="cap-fact">${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</p>
-          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects first listed in this plan, with no funding printed">
-            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th></tr></thead>
-            <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>`, 3)).join('')}</tbody>
+        <p class="cap-fact">${fresh.length} projects — not matched by title to the ${pyLabel} plan</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects not matched by title to the ${pyLabel} plan, with DPW's ${bq || 'quarterly'} workbook funding beside them">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th>${basisTh}</tr></thead>
+            <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>${basisTd(p)}`, 3 + basisCols)).join('')}</tbody>
           </table></div>
+          ${bq && fresh.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">DPW's ${bq} workbook shows funding for ${fresh.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${fresh.length} projects; the columns above give each one's current figure.</p>` : ''}
           <div class="panel-note after">${T.capital_unknown || ''}</div>
           <p class="draw-note">${T.capital_record || ''}</p>`;
         })()}

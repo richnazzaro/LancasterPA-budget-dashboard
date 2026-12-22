@@ -130,6 +130,8 @@ text:
     measure: revised
     status: Revised budget, adopted Dec 8, 2026; final figures pending
     note: City Council adopted the 2027 budget on December 8, 2026. The City has not yet posted the adopted budget book, so this site shows the 2027 Revised figures until it does.
+    # In place of "Needs a Council waiver vote" under this budget (web/app.js taxLimitFlag). Sources: Council minutes, Nov 10, 2026 (Resolution 96-2026); Council meeting, Dec 8, 2026.
+    limit_note: Council adopted this budget on December 8, 2026. In November it had passed a resolution letting the Mayor present a budget over the limit.
     source:
       label: the City's budget page
       url: https://www.cityoflancasterpa.gov/budget-documents/
