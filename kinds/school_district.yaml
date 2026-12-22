@@ -120,6 +120,7 @@ text:                            # sentences that differ by kind (inline Markdow
   more_funds: "Income and spending for every fund."
   more_income: "Where the money comes from, source by source."
   more_income_figure: "The total is {amount}."
+  more_income_figure_less: "The total is {amount}, not counting {left}."   # when the form has borrowing or transfers in, which are not income
   more_perres: "Spending, income and borrowing divided by the population."
   more_perres_figure: "{amount} of {fund} spending for each resident."
   more_balance: "The balance each year's budget form estimates, and what the audits found."

@@ -3587,8 +3587,16 @@
     const why = [];
     if (p.moved_in) why.push(`${fmtN(p.moved_in)} moved in from other funds`);
     if (p.moved_out) why.push(`${fmtN(p.moved_out)} moved out to other funds`);
-    if (p.missing) why.push(`${fmtN(Math.abs(p.missing))} are in an office the ${esc(p.missing > 0 ? String(parseKey(c.from).y) : seriesLabel(c.to))} book prints no schedule page for`);
-    return { name: O.departments[di].name, from: p.f, to: p.t, why: why.length ? `${listWords(why)}.` : '' };
+    const said = why.length ? [`${listWords(why)}.`] : [];
+    if (p.missing) {
+      // The offices are the ones the schedule comparison names (changes.json `artifacts`), by the site's own unit names.
+      const side = p.missing > 0 ? 'from' : 'to';
+      const units = [...new Set((c.positions?.artifacts || []).filter((a) => a.kind === 'missing_schedule' && a.side === side
+        && O.units[a.unit].dept === di && (!S.f || a.fund === S.f)).map((a) => O.units[a.unit].name))];
+      const where = units.length ? `the ${esc(listWords(units))}` : 'an office';
+      said.push(`${why.length ? 'Another ' : ''}${fmtN(Math.abs(p.missing))} are in ${where}, which ${units.length > 1 ? 'have' : 'has'} no page in the ${esc(String(parseKey(c[side]).y))} position schedule.`);
+    }
+    return { name: O.departments[di].name, from: p.f, to: p.t, why: said.join(' ') };
   }
   /* The newest staff count for a government with no positions schedule: the County's staff counts (its newest year,
      from its audit report) or the School District's roles (the state's file). The count, the year or date it is from,
@@ -3676,13 +3684,19 @@
     const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
     const debt = budgetLines((CFG.debt_service || {}).codes || []);
     const perres = perResidentPrimary();
+    // Debt payments can sit in several funds while the figures around them are one fund's: say so.
+    const debtSay = debt && debt.parts.length > 1 && SENT('more_debt_figure_funds') ? 'more_debt_figure_funds' : 'more_debt_figure';
+    // A form's borrowing and transfers are not in the income total: name the ones this year has (formFinancingParts).
+    const other = formFinancingParts(key(S.y, S.m));
+    const left = other ? [other.borrowing > 0.5 ? 'borrowing' : '', other.transfer > 0.5 ? 'transfers' : ''].filter(Boolean) : [];
+    const incSay = left.length && SENT('more_income_figure_less') ? 'more_income_figure_less' : 'more_income_figure';
     const row = (href, title, text, figure) => `<tr><th scope="row"><a href="${esc(href)}">${esc(title)}</a></th><td>${esc(text)}${figure ? ` ${figure}` : ''}</td></tr>`;
     const line = (slug, text, figure = '') => (bySlug[slug] ? row(bySlug[slug].href, bySlug[slug].title, text, figure) : '');
     const rows = [
       line('staff', SENT('more_staff')),
-      line('debt-and-pensions', SENT('more_debt'), debt ? `${stSay(SENT('more_debt_figure'), { year: esc(yl(debt.y)), amount: debt.whole })} ${CALC_TAG}` : ''),
+      line('debt-and-pensions', SENT('more_debt'), debt ? `${stSay(SENT(debtSay), { year: esc(yl(debt.y)), amount: debt.whole })} ${CALC_TAG}` : ''),
       line('funds', SENT('more_funds')),
-      line('income-sources', SENT('more_income'), inc && inc.v ? stSay(SENT('more_income_figure'), { amount: fig(inc, { notes, what: SENT('detail_income_title') }) }) : ''),
+      line('income-sources', SENT('more_income'), inc && inc.v ? stSay(SENT(incSay), { amount: fig(inc, { notes, what: SENT('detail_income_title') }), left: listWords(left) }) : ''),
       line('departments', SENT('more_departments')),
       line('spending-so-far', SENT('more_bta')),
       line('per-resident', SENT('more_perres'), perres ? `${stSay(SENT('more_perres_figure'), { amount: calcLink(money(perres.calc)), fund: esc(fn(primFund())) })} ${CALC_TAG}` : ''),

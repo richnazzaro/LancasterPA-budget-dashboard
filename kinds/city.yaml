@@ -116,7 +116,8 @@ text:                            # sentences that differ by kind (inline Markdow
   more_title: More detail
   more_staff: "Budgeted positions and pay, by department and bureau."
   more_debt: "What the City owes, and its pensions."
-  more_debt_figure: "The {year} budget pays {amount} for debt payments."
+  more_debt_figure: "The {year} budget has {amount} for debt payments."
+  more_debt_figure_funds: "The {year} budget has {amount} for debt payments, across all funds."   # when more than one fund pays
   more_funds: "Income and spending for every fund."
   more_income: "Where the money comes from, source by source."
   more_income_figure: "The total is {amount}."
