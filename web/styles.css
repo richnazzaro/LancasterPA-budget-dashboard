@@ -1354,6 +1354,9 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .tx-find-how { margin: 4px 0 0; max-width: 70ch; }
 
 .tx-deck { margin: 0 0 16px; max-width: 62ch; font-family: var(--serif); font-size: 20px; line-height: 28px; font-weight: 600; }
+/* The answer deck's change carries its sign's colour, as .deck does in a verdict sentence (green up, red down). */
+.tx-deck .up, .tx-deck .down { font-weight: 700; }
+.tx-deck .up::before, .tx-deck .down::before { font-size: .55em; vertical-align: .25em; }
 
 /* How your taxes change */
 .tx-sum-note { margin: 12px 0 0; font-size: 14px; }
