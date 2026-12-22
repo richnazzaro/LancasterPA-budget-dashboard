@@ -33,8 +33,17 @@ def _rows(path: Path) -> list[dict]:
 
 
 def _norm(title: str) -> str:
-    """A project title reduced to its words, for matching one plan's project against the other's."""
-    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    """A project title reduced to its words, for matching one plan's project against the other's.
+
+    The one plant abbreviation both sides print is applied here, to both sides: CWTP means
+    Conestoga Water Treatment Plant. Both forms are on the record — the 2026–2030 plan and DPW's
+    workbooks print "CWTP", and both plan PDFs and the workbooks print "Conestoga Water Treatment
+    Plant". SWTP is NOT expanded: no City document prints "Susquehanna Water Treatment Plant"
+    (the plans and the workbooks print "Susquehanna WTP"), so that equivalence is not on the
+    record and is not relied on; the SWTP rows are reported for the owner instead of matched.
+    """
+    t = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    return re.sub(r"\bcwtp\b", "conestoga water treatment plant", t)
 
 
 def _slug(text: str) -> str:
@@ -210,11 +219,23 @@ def build(processed: Path, gov) -> dict | None:
     }
     prev = out["previous"]
     if prev:
-        by_title = {}
+        # Match within the same fund only, on the normalised title. Two projects in one plan that
+        # normalise to one title in one fund match neither: which one it is would be a guess, so
+        # they are printed for the owner instead.
+        prev_by, cur_by = {}, {}
         for q in prev["projects"]:
-            by_title.setdefault(_norm(q["title"]), q)
+            prev_by.setdefault((q["fund"], _norm(q["title"])), []).append(q)
         for p in out["projects"]:
-            m = by_title.get(_norm(p["title"]))
+            cur_by.setdefault((p["fund"], _norm(p["title"])), []).append(p)
+        for fund, title in sorted({k for k, v in list(prev_by.items()) + list(cur_by.items())
+                                   if len(v) > 1}):
+            print(f"capital: {fund}: {len(prev_by.get((fund, title), []))} earlier-plan and "
+                  f"{len(cur_by.get((fund, title), []))} current projects normalise to one title; "
+                  f"none of them matches: {title}")
+        for p in out["projects"]:
+            key = (p["fund"], _norm(p["title"]))
+            cands = prev_by.get(key, [])
+            m = cands[0] if len(cands) == 1 and len(cur_by[key]) == 1 else None
             p["previous"] = ({"total": m["total"], "page": m["page"], "funded": m["funded"],
                               "unfunded": m["unfunded"]} if m else None)
     return out

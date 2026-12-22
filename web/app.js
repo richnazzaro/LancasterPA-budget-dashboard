@@ -7587,16 +7587,17 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <p class="panel-note after">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           ${bq ? `<p class="draw-note">${T.capital_basis || ''}</p>` : ''}
           ${bq && unf.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">Some have been funded since. DPW's ${bq} workbook shows funding for ${unf.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${unf.length} projects; the columns above give each one's current figure.</p>` : ''}
-          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not.</p>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects that plan carried and this one does not match by title.</p>
 
           </section>
         <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
         <h2 class="panel-title" id="cap-unknown-t">Unknown funding</h2>
-        <p class="cap-fact">${fresh.length} new projects — first listed in the ${yl(first)}–${yl(last)} plan</p>
-          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects first listed in this plan, with no funding printed">
-            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th></tr></thead>
-            <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>`, 3)).join('')}</tbody>
+        <p class="cap-fact">${fresh.length} projects — not matched by title to the ${pyLabel} plan</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects not matched by title to the ${pyLabel} plan, with DPW's ${bq || 'quarterly'} workbook funding beside them">
+            <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th>${basisTh}</tr></thead>
+            <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>${basisTd(p)}`, 3 + basisCols)).join('')}</tbody>
           </table></div>
+          ${bq && fresh.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">DPW's ${bq} workbook shows funding for ${fresh.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${fresh.length} projects; the columns above give each one's current figure.</p>` : ''}
           <div class="panel-note after">${T.capital_unknown || ''}</div>
           <p class="draw-note">${T.capital_record || ''}</p>`;
         })()}
