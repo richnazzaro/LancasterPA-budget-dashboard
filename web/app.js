@@ -1203,7 +1203,9 @@
     if (!t.over) return `<p class="tl-flag tl-within">${esc(tlLabel(t))}: within the ${T.limit_pct}% tax revenue limit, ${pct} from ${esc(tlBase(t))}.${more}</p>`;
     const tr = T.transition && T.transition_note && T.transition.budget_years.includes(t.year)
       ? `<p class="tl-note">${tlFill(T.transition_note, { section: tlSec(T.transition.section) })}</p>` : '';
-    const wv = T.waiver_note ? `${tlFill(T.waiver_note, { cite: tlCite(T.section) })} ` : '';
+    // A budget the governing body has adopted no longer needs a vote: its own note (government.yaml `text.adoption.limit_note`).
+    const ado = adoptionOf(t.year, t.measure);
+    const wv = ado ? (ado.limit_note ? `${esc(ado.limit_note)} ` : '') : T.waiver_note ? `${tlFill(T.waiver_note, { cite: tlCite(T.section) })} ` : '';
     return `<div class="tl-flag tl-over"><p class="tl-head"><span class="tl-sign" aria-hidden="true">▲</span> Exceeds the ${T.limit_pct}% tax revenue limit</p>
       <p class="tl-sub">${wv}In the ${esc(tlLabel(t).replace(/ budget$/, ''))} budget, ${pfName()} tax revenue is up ${fmtPct(t.change_pct)} from ${esc(tlBase(t))}.${more}</p>${tr}</div>`;
   }

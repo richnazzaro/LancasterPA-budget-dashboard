@@ -253,6 +253,7 @@ Schema: `schemas/government.schema.json`. Edited by: whoever onboards the govern
 | `text.adoption.measure` | text | yes | The figure the site shows for it (a key of display.measures). | `revised` |
 | `text.adoption.status` | text | yes | The status stamp's words for that figure, in place of the measure's own status. | `Revised budget, adopted Dec 8, 2026; final figures pending` |
 | `text.adoption.note` | text | yes | One or two sentences added to the figure's definition (Funds and terms, the controls' explainer). | `City Council adopted the 2027 budget on December 8, 2026.` |
+| `text.adoption.limit_note` | text | no | What to say under this budget when it is over the tax revenue limit, in place of tax_limit.yaml `waiver_note` (the vote is no longer ahead). Plain text. Leave out for no sentence. | `Council adopted this budget on December 8, 2026.` |
 | `text.adoption.source` | group of fields | yes | Where the adoption is posted. |  |
 | `text.adoption.source.label` | text | yes | The link's words. | `the City's budget page` |
 | `text.adoption.source.url` | text | yes | Its address. |  |
