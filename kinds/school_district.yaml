@@ -101,6 +101,7 @@ text:                            # sentences that differ by kind (inline Markdow
   detail_debt_title: Debt and pensions   # the Debt and pensions detail page's heading
   detail_funds_title: Funds          # the Funds detail page's heading
   detail_income_title: Income sources    # the Income sources detail page's heading
+  detail_empty: "Nothing to show here for the budget year and fund selected."   # a detail page whose sections print nothing for the selection
   detail_back: Back to the Overview  # the plain link back to the Overview from a detail page, keeping the selections
 figure_labels:
   budget: Budget                 # generic default; confirm from the district's own documents (PLAN.md Phase 5: one "Budget" figure per year)

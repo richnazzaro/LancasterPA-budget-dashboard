@@ -6109,10 +6109,9 @@
       sections: () => departmentsPanelHTML(key(S.y, S.m)),
       after: () => { mountDeptHistory(); } },
     { slug: 'per-resident', title: () => SENT('per_resident_title'), kind: 'expense', exists: perResidentSource,
-      // The figures are the government's newest-year figures over its population: Budget year and Compare with change
-      // none of them. Fund selects which fund's story the section tells, and hides it for a fund that is not the
-      // primary one, exactly as the Overview's panel does.
-      controls: () => ['f'],
+      // The figures are the government's newest-year figures over its population, for the primary fund and all funds
+      // together: no control changes them.
+      controls: () => [],
       sections: () => perResidentHTML(),
       after: () => {} },
   ];
@@ -6165,11 +6164,20 @@
     if (!entry || !entry.exists()) return notFound('Page');
     S.k = entry.kind; // the sections read the side the merged Overview forces; Income sources reads the revenue side
     homePies = []; // the page's own pies, filled by its sections and drawn after
+    // A section that is silent for the fund in the address (a utility fund has no per-resident story) is drawn for the
+    // primary fund instead, so a link that carries the Overview's selections never opens a page with nothing on it. A
+    // year with nothing to show keeps the controls and says so.
+    let body = entry.sections();
+    if (!body.trim() && S.f !== DEFAULT_FUND) { S.f = DEFAULT_FUND; homePies = []; body = entry.sections(); }
+    if (!body.trim()) body = `<p class="empty">${esc(SENT('detail_empty'))}</p>`;
+    // The stamp names the budget year in view, so it stands only where the page has a Budget year to choose: over
+    // audited balances or a staff count of other years it would date them wrongly.
+    const active = entry.controls(), stamp = active.includes('ym') ? `<p class="mv-status">${statusHTML()}</p>` : '';
     const title = entry.title();
     document.title = pageTitle(title);
     const back = `<p class="back-link"><a href="${esc(homeHash())}">&#8249; ${esc(SENT('detail_back'))}</a></p>`;
     return {
-      html: `${back}<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(title)}</h1><p class="mv-status">${statusHTML()}</p></header>${detailControlsHTML(entry.controls())}${entry.sections()}`,
+      html: `${back}<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(title)}</h1>${stamp}</header>${detailControlsHTML(active)}${body}`,
       after: () => entry.after(),
     };
   }
