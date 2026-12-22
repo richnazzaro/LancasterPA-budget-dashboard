@@ -1355,7 +1355,7 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
 .wc-tiles + .tl-flag { margin: -16px 0 24px; }
 .tl-test { margin-top: 28px; }
 .tl-test > p { margin: 0 0 12px; }
-.tl-test .table-scroll + p { margin-top: 12px; }
+.tl-test .table-scroll + p:not(.scroll-hint), .tl-test .scroll-hint + p { margin-top: 12px; } /* tableScrollHints() puts its line, hidden or not, right after the table */
 .tl-table th[scope="row"] { white-space: nowrap; }
 .tl-base-l { color: var(--muted); font-size: 14px; margin-right: 4px; }
 .tl-row-over td:last-child { color: var(--fg); }
@@ -1903,7 +1903,7 @@ html[data-theme="dark"] .mv-flow { --mv-rest: #414a44; }
 a.src.cite.prj-c { white-space: normal; } /* a document link inside a sentence is prose: it wraps (amounts stay nowrap) */
 .prj-status { margin-top: .6rem; }
 .prj-link { margin-top: .5rem; }
-section[id^="sec-prj-"] .table-scroll + .panel-note { margin-top: 20px; }
+section[id^="sec-prj-"] .table-scroll + .panel-note, section[id^="sec-prj-"] .scroll-hint + .panel-note { margin-top: 20px; }
 .prj-cap { caption-side: top; text-align: left; padding: 0 0 .5rem; font-weight: 600; color: var(--fg); }
 .prj-list { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 62ch; }
 .prj-list li { margin: .3rem 0; }
