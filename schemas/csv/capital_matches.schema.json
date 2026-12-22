@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csv/capital_matches.schema.json",
+  "title": "capital_matches.csv",
+  "description": "Projects that are the same in two capital plans although their names differ (abbreviated, reworded or cut off by the column), one row per pair, confirmed by a person who compared the two. Used only where the names do not match by themselves. The build stops if a row names a project neither plan prints, or uses one project twice; rows for another pair of plans are ignored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_doc",
+    "earlier_doc",
+    "fund",
+    "title",
+    "earlier_title",
+    "confirmed_on"
+  ],
+  "properties": {
+    "plan_doc": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The newer plan, as its book YAML names the document.",
+      "examples": [
+        "2027-31-Adopted-Capital-Budget.pdf"
+      ]
+    },
+    "earlier_doc": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The earlier plan, the same way.",
+      "examples": [
+        "26-30-Adopted-Capital-Improvement-Plan.pdf"
+      ]
+    },
+    "fund": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The fund both plans list the project under.",
+      "examples": [
+        "Water Fund"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The project's name in the newer plan, exactly as capital.json carries it.",
+      "examples": [
+        "Conestoga WTP Low/High PS- replace Electrical Equipment"
+      ]
+    },
+    "earlier_title": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The project's name in the earlier plan, the same way.",
+      "examples": [
+        "CWTP Low/High PS‐ replace Electrical Equipment"
+      ]
+    },
+    "confirmed_on": {
+      "type": "string",
+      "x-type": "text",
+      "minLength": 1,
+      "description": "The date the pair was confirmed, YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "examples": [
+        "2026-12-21"
+      ]
+    }
+  }
+}

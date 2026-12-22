@@ -7524,8 +7524,9 @@ ${L.columns.map((keys) => `        <div class="about-col">
       if (P.previous && p.previous) {
         const diff = p.total - p.previous.total;
         facts.push(`In the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan at ${money(p.previous.total)}, ${diff === 0 ? 'unchanged' : `${diff > 0 ? 'up' : 'down'} ${money(Math.abs(diff))}`} now.`);
+        if (p.previous.title) facts.push(`That plan calls it "${esc(p.previous.title.replace(/\$$/, '…'))}". This site matched the two by hand.`);
       } else if (P.previous) {
-        facts.push(`Not matched by title to the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan.`); /* titles change between plans; say what was done, not what is true */
+        facts.push(`Not matched to the ${yl(P.previous.plan.years[0])}–${yl(P.previous.plan.years[P.previous.plan.years.length - 1])} plan.`); /* titles change between plans; say what was done, not what is true */
       }
       /* DPW's quarterly reports (right-to-know 26-722): the status a delivered deck reported and the
          Q1 workbook's dates. The City reports status quarterly; a project no delivered deck named has
@@ -7663,13 +7664,13 @@ ${L.columns.map((keys) => `        <div class="about-col">
           <p class="panel-note after">These appear in both plans, and the ${pyLabel} plan had a source for only part of them: ${money(sum(unf, (p) => p.previous.funded))} funded, ${money(sum(unf, (p) => p.previous.unfunded))} with no source. ${T.capital_unfunded || ''}</p>
           ${bq ? `<p class="draw-note">${T.capital_basis || ''}</p>` : ''}
           ${bq && unf.some((p) => qBasis[p.id] && qBasis[p.id].funded > 0) ? `<p class="draw-note">Some have been funded since. DPW's ${bq} workbook shows funding for ${unf.filter((p) => qBasis[p.id] && qBasis[p.id].funded > 0).length} of these ${unf.length} projects; the columns above give each one's current figure.</p>` : ''}
-          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects not matched by title to this plan.</p>
+          <p class="draw-note">The ${pyLabel} plan's own unfunded total was ${money(prev.funding.unfunded)} across its ${prev.projects.length} projects; ${money(sum(unf, (p) => p.previous.unfunded))} of it is on projects this plan also lists. The rest is on projects not matched to this plan.</p>
 
           </section>
         <section class="panel" id="sec-cap-unknown" tabindex="-1" aria-labelledby="cap-unknown-t">
         <h2 class="panel-title" id="cap-unknown-t">Unknown funding</h2>
-        <p class="cap-fact">${fresh.length} projects — not matched by title to the ${pyLabel} plan</p>
-          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects not matched by title to the ${pyLabel} plan, with DPW's ${bq || 'quarterly'} workbook funding beside them">
+        <p class="cap-fact">${fresh.length} projects — not matched to the ${pyLabel} plan</p>
+          <div class="table-scroll"><table class="table ledger cap-table" aria-label="Projects not matched to the ${pyLabel} plan, with DPW's ${bq || 'quarterly'} workbook funding beside them">
             <thead><tr><th scope="col">Project</th><th scope="col">Fund</th><th scope="col" class="num">This plan</th>${basisTh}</tr></thead>
             <tbody>${fresh.map((p, m) => proj(p, `n${m}`, `<td>${esc(p.fund)}</td><td class="num">${nowCell(p)}</td>${basisTd(p)}`, 3 + basisCols)).join('')}</tbody>
           </table></div>
@@ -7699,7 +7700,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
         <p class="cap-fact">${(() => {
           const both = P.projects.filter((p) => p.previous);
           const sum = both.reduce((t, p) => t + p.total, 0);
-          return `${both.length} of this plan's ${P.projects.length} projects (${sum ? money(sum) : '$0'} of ${money(P.plan.total)}) are also in that plan, ${both.filter((p) => p.total !== p.previous.total).length} of them at a different amount.`;
+          return `${both.length} of this plan's ${P.projects.length} projects (${sum ? money(sum) : '$0'} of ${money(P.plan.total)}) are also in that plan, ${both.filter((p) => p.total !== p.previous.total).length} of them at a different amount.${both.some((p) => p.previous.title) ? ` This site matched ${both.filter((p) => p.previous.title).length} of them by hand, because the plans shorten, reword or cut off their names.` : ''}`;
         })()}</p>
         <p class="draw-note">That plan printed how each project was paid for: ${money(P.previous.funding.funded)} funded and ${money(P.previous.funding.unfunded)} with no source identified, across ${P.previous.projects.length} projects. This plan prints no funding per project.</p>
         <details class="values"><summary>Show the ${P.previous.projects.length} projects, and what that plan funded</summary>

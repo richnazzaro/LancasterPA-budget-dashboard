@@ -238,7 +238,31 @@ def build(processed: Path, gov) -> dict | None:
             m = cands[0] if len(cands) == 1 and len(cur_by[key]) == 1 else None
             p["previous"] = ({"total": m["total"], "page": m["page"], "funded": m["funded"],
                               "unfunded": m["unfunded"]} if m else None)
+        hand_matches(gov, out, doc)
     return out
+
+
+def hand_matches(gov, out: dict, doc: str) -> None:
+    """Join the pairs a person confirmed (mapping/capital_matches.csv) where the two names differ. Each carries the
+    earlier plan's name, so the page can say the match was made by hand. A row that names no project, or a project
+    already matched, stops the build."""
+    prev = out["previous"]
+    cur = {(p["fund"], p["title"]): p for p in out["projects"]}
+    old = {(q["fund"], q["title"]): q for q in prev["projects"]}
+    used = {(p["fund"], _norm(p["title"])) for p in out["projects"] if p["previous"]}
+    for r in _rows(gov.mapping / "capital_matches.csv"):
+        if r["plan_doc"] != doc or r["earlier_doc"] != prev["docs"][0]:
+            continue
+        p, q = cur.get((r["fund"], r["title"])), old.get((r["fund"], r["earlier_title"]))
+        if not p or not q:
+            raise SystemExit(f"capital_matches.csv: no such project in the {'newer' if not p else 'earlier'} plan: "
+                             f"{r['title'] if not p else r['earlier_title']} ({r['fund']})")
+        key = (q["fund"], _norm(q["title"]))
+        if p["previous"] or key in used:
+            raise SystemExit(f"capital_matches.csv: already matched: {r['title']} / {r['earlier_title']}")
+        used.add(key)
+        p["previous"] = {"total": q["total"], "page": q["page"], "funded": q["funded"], "unfunded": q["unfunded"],
+                         "title": q["title"]}
 
 
 def previous_plan(processed: Path, gov, skip_doc: str) -> dict | None:
