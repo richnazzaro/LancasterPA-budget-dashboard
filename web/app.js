@@ -9375,8 +9375,10 @@ ${L.columns.map((keys) => `        <div class="about-col">
      data-theme on <html> (the CSS and the inline script in index.html's <head> use it). Storage may be blocked. */
   const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
   const currentTheme = () => document.documentElement.dataset.theme || (isDark() ? 'dark' : 'light');
+  let appliedTheme = currentTheme();
   function applyTheme(redraw = true) {
     const t = currentTheme();
+    appliedTheme = t;
     document.querySelector('meta[name=color-scheme]')?.setAttribute('content', document.documentElement.dataset.theme || 'light dark');
     const next = t === 'dark' ? 'light' : 'dark';
     $('theme-toggle')?.setAttribute('aria-label', `Switch to ${next} theme`);
@@ -9386,6 +9388,11 @@ ${L.columns.map((keys) => `        <div class="about-col">
     if (window.Chart) Chart.defaults.color = MUTED;
     if (redraw) onRoute(false);
   }
+  /* The OS can flip the theme while this tab is in the background, and a resumed tab can miss the matchMedia
+     change event: the CSS has already switched, so re-read the tokens when the tab becomes visible or is restored. */
+  const reapplyTheme = () => { if (currentTheme() !== appliedTheme) applyTheme(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) reapplyTheme(); });
+  window.addEventListener('pageshow', () => reapplyTheme());
   /* Phones fold the jump search behind #search-toggle (styles.css shows the button below 768px only). Opening it puts the
      cursor in the field; Escape in an empty field, or the button again, folds it and returns focus to the button. */
   function initSearchToggle() {
