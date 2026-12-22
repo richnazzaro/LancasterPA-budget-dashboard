@@ -333,8 +333,9 @@ def main(extra_failures: int = 0) -> int:
     failures += check_context(budget)
     failures += income_rules.check(budget, gov=GOV)
     # Hand-kept change notes (notes/change_notes.csv): the same check the City runs, so both governments print it.
-    from check_dataset import check_change_notes
+    from check_dataset import check_change_notes, check_pay_categories
     failures += check_change_notes(budget, gov=GOV)
+    failures += check_pay_categories(budget, gov=GOV)
     from check_debt import check_audited_debt
     failures += check_audited_debt(budget, budget["docs"])
     from check_population import check_population

@@ -303,6 +303,7 @@ Schema: `schemas/kind.schema.json`. Edited by: rarely edited; shared by every go
 | `vocabulary.division_suffix` | text | yes | What follows a unit's division name (' Division'); empty when the books print it as it is. | ` Division` |
 | `vocabulary.division` | text | no | The word written after a unit's division name ("Police Division"); leave out to show the division name alone. | `Division` |
 | `text` | map of name → text | no | Reader-facing sentences that differ by kind of government (inline Markdown; {{slot}} is filled by the website). A government's content/*.md block of the same name replaces one. | `{"departments_title": "Departments"}` |
+| `pay_categories` | list of text | no | The spending categories that count as pay and benefits, for the Overview's Staff summary (web/app.js payTotal). Each name must be a category this government's budget books print (budget.json `categories`); scripts/check_dataset.py fails when a listed category is not in that government's data. | `["Salaries & Wages", "Benefits"]` |
 | `figure_labels` | map of name → text | yes | Default label for each figure name (stored name -&gt; label shown). | `{"proposed": "Proposed", "revised": "Revised"}` |
 
 ## `governments/<id>/books/<book>.yaml`

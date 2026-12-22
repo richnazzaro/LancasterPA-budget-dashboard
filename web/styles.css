@@ -1529,6 +1529,13 @@ a.src.cite:hover, a.src.cite:focus-visible { border-bottom: 1px solid currentCol
    or a long source label pushes the page 45px wide at 320. */
 .mv-taxes a.src { white-space: normal; }
 .mv-go { display: inline-block; margin-top: 3px; }
+/* More detail, the Overview's last block: a page's name, then the line that says what it holds. */
+.table.more-detail th { width: 13em; text-align: left; font-weight: 600; vertical-align: top; }
+.table.more-detail td { white-space: normal; }
+.table.more-detail td .calc-tag { display: inline; }
+.table.more-detail td .calc-tag::before { content: "("; }
+.table.more-detail td .calc-tag::after { content: ")"; }
+@media (max-width: 640px) { .table.more-detail th, .table.more-detail td { display: block; width: auto; } .table.more-detail th { border-bottom: 0; padding-bottom: 0; } .table.more-detail td { padding-top: 2px; } }
 
 .mv-flow { margin-top: 22px; }
 .mv-ticks { display: grid; grid-template-columns: 76px 1fr 132px; color: var(--muted); font: 500 11px/1 var(--font); }
