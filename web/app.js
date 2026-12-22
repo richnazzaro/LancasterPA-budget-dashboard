@@ -6171,8 +6171,12 @@
     // The outline hangs under the page you are on, never under another page.
     // A page with no entry of its own in the header (the School District's Fund balance: the owner has not decided on one) gets
     // its outline as a closing entry of the list, with no link of its own.
-    const navHost = document.querySelector(`#site-nav a[data-nav="${here}"]`)?.closest('li');
+    // The pages the Overview's More detail list links hang under Overview (owner, 2026-12-22), on the Overview and on each
+    // of them, the one in view marked. The School District's Fund Balance page is one of them.
+    const onBalance = here === 'balance', more = !onUnit && (here === 'home' || onBalance) ? moreDetailLinks() : [];
+    const navHost = document.querySelector(`#site-nav a[data-nav="${onBalance && more.length ? 'home' : here}"]`)?.closest('li');
     const secs = [...document.querySelectorAll('#view section.panel')].map((sec) => {
+      if (more.length && sec.id === 'sec-more') return null; // its links are the group itself
       const h = sec.querySelector(':scope > h2, :scope > .compare > h2, :scope > h2.panel-title');
       // The BTA section's rail entry carries the yearless label (owner, 2026-12-21); the
       // section's own title keeps the year.
@@ -6188,20 +6192,21 @@
       const cur = document.getElementById('page-h')?.textContent.trim();
       if (cur) trail.push(`<li><a href="${esc(selfHref())}" aria-current="page">${esc(cur)}</a></li>`);
     }
-    if (!trail.length && !secs.length) return;
+    if (!trail.length && !secs.length && !more.length) return;
+    const moreList = more.map((x) => `<li><a href="${esc(x.href)}"${x.on ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('');
     // A section that is hidden (the Tax page's Earned income tax change, until a rate gives it something to say) is no entry in
     // the outline and is never "current"; the entry is kept, hidden, so it comes back when the section does.
     const li = (x) => `<li${x.el.hidden ? ' hidden' : ''}><a href="${esc(selfHref())}" data-scroll="${x.id}">${esc(x.label)}</a></li>`;
-    const list = secs.map(li).join('');
+    const list = more.length && secs.length < 2 ? '' : secs.map(li).join(''); // one section under its own page's name says nothing twice
     const ul = document.createElement('ul'); ul.className = 'rail-sub';
-    ul.innerHTML = `${trail.join('')}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
+    ul.innerHTML = `${trail.join('')}${moreList ? `<li class="rail-sections"><span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul></li>` : ''}${list ? `<li class="rail-sections"><span class="rail-h">On this page</span><ul>${list}</ul></li>` : ''}`;
     if (navHost) navHost.appendChild(ul);
     else { const li = document.createElement('li'); li.className = 'rail-host'; li.appendChild(ul); $('site-nav').appendChild(li); }
-    // Phones have no rail: the same outline sits under the page heading, closed.
-    if (list) {
+    // Phones and narrow windows have no rail: the same outline and links sit under the page heading, closed.
+    if (list || moreList) {
       const pageHead = document.querySelector('#view .page-head, #view header');
       const d = document.createElement('details'); d.className = 'phone-toc';
-      d.innerHTML = `<summary>On this page</summary><ul>${secs.map(li).join('')}</ul>`;
+      d.innerHTML = `<summary>On this page</summary>${list ? `<ul>${list}</ul>` : ''}${moreList ? `<span class="rail-h">${esc(SENT('more_title'))}</span><ul>${moreList}</ul>` : ''}`;
       pageHead?.insertAdjacentElement('afterend', d);
     }
     if (secs.length) {
@@ -6354,6 +6359,15 @@
   // href keeping the current selections. Nothing on the Overview links it yet.
   function detailPages() { return DETAIL_PAGES.filter((p) => p.exists()).map((p) => ({ slug: p.slug, title: p.title(), href: eh(`${p.slug}?${query()}`) })); }
 
+  /* The links of the menu's More detail group: the pages above in the Overview's order, then the Fund Balance page where
+     the government has one, as moreDetailHTML() lists them. `on` marks the page in view. */
+  function moreDetailLinks() {
+    if (!MERGED) return []; // not mergedHome(): that is true on the Overview alone, and the group stays on the pages it links
+    const out = detailPages().map((p) => ({ ...p, on: route.name === 'detail' && route.slug === p.slug }));
+    if (CFG.fund_balance_page) out.push({ slug: 'fund-balance', title: SENT('fund_balance_title'), href: balanceHash(), on: route.name === 'balance' });
+    return out;
+  }
+
   /* ---------- render / events ---------- */
   async function onRoute(scroll = true) { // true: a new page (top, or a `?s=` section); false: a redraw in place; null: the first paint (honour `?s=`, leave a reload's scroll alone)
     if (!D) return;
@@ -6432,7 +6446,7 @@
     // Mark where the reader is in the contents.
     const here = route.name === 'changes' ? 'changes' : route.name === 'about' || route.name === 'corrections' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
-    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit && route.name !== 'detail') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     pinControls();
     renderRail(here, onUnit);
     renderSwitch();
