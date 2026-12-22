@@ -86,6 +86,42 @@ def _read_json(path: Path) -> dict:
         raise govconfig.ConfigError(f"{govconfig.rel(path)} is missing: build the data first (build_dataset.py)")
 
 
+def detail_pages(entry: dict, budget: dict) -> list[str]:
+    """The detail-page addresses of one government: the Overview's long sections that have content here.
+
+    Each test is the same gate web/app.js's detail pages draw by, read from the same data (the manifest entry and
+    budget.json), so an address written here is a page the site draws and an address not written here opens the
+    site's "Page not found" — the build and the site cannot disagree about where a page exists."""
+    feats = entry.get("features") or {}
+    txt = entry.get("text") or {}
+    rows_of = lambda block: (budget.get(block) or {}).get("rows") or []   # noqa: E731 - a block's rows, or none
+    out: list[str] = []
+    # Staff: the Overview's one Staff slot — a budgeted-positions schedule, the staff counts, or the state's roles.
+    if feats.get("staffing") or feats.get("staff_counts") or feats.get("roles"):
+        out.append("staff")
+    # Debt and pensions: what the government owes, the audit's bond schedule, the pension plans, the fund balance and debt.
+    owes = bool(txt.get("owes_title")) and any(
+        r.get("column") == "ending" and r.get("class") == "borrowing" for r in rows_of("audited_debt"))
+    bond = bool(feats.get("bond_schedule")) and bool(txt.get("bs_title"))
+    pensions = bool(txt.get("pension_title")) and len(rows_of("pensions")) > 0
+    year_end = bool(budget.get("reserve")) and bool(budget.get("debt")) and len(rows_of("debt")) > 0
+    if owes or bond or pensions or year_end:
+        out.append("debt-and-pensions")
+    # Funds: the by-fund panel needs more than one fund; the audit statement needs the audited feature.
+    if feats.get("audited") or len(budget.get("funds") or []) > 1:
+        out.append("funds")
+    # Income sources: the government maps its income sources.
+    if feats.get("income_sources"):
+        out.append("income-sources")
+    # Departments: the flat org chart's department panel (the County today).
+    if (budget.get("org") or {}).get("flat"):
+        out.append("departments")
+    # Per resident: the population panel.
+    if txt.get("per_resident_title") and len(rows_of("population")) > 0:
+        out.append("per-resident")
+    return out
+
+
 def government_pages(entry: dict) -> list[str]:
     """Every address of one government, as page paths under /<route>/ ('' = the overview)."""
     # budget-calendar is an address for every government: the switch link on a calendar page points at another
@@ -113,6 +149,9 @@ def government_pages(entry: dict) -> list[str]:
     # The staff roles page exists where the government's build wrote roles.json (manifest features.roles).
     if (entry.get("features") or {}).get("roles"):
         pages.append("staff-roles")
+    # The detail pages: the Overview's long sections that have content here, decided by the same tests web/app.js
+    # draws them by (detail_pages), from the same data.
+    pages += detail_pages(entry, budget)
     org = budget.get("org") or {}
     depts = org.get("departments") or []
     for d in depts:

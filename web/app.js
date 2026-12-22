@@ -392,7 +392,8 @@
     else if (parts[0] === 'tax') r = { name: 'tax' };
     else if (parts[0] === 'department' && parts[1]) {
       r = parts[2] === 'bureau' && parts[3] ? { name: 'bureau', dept: parts[1], bureau: parts[3] } : { name: 'dept', dept: parts[1] };
-    } else if (parts.length) r = { name: 'missing' }; // any other path is not a page
+    } else if (DETAIL_SLUGS.includes(parts[0])) r = { name: 'detail', slug: parts[0] }; // one of the Overview's long sections on a page of its own; whether this government has it is decided where it is drawn (detailPage), from the same data the build uses
+    else if (parts.length) r = { name: 'missing' }; // any other path is not a page
     return { r, q, ent };
   }
   function applyQuery(q) {
@@ -444,7 +445,7 @@
     return ehFor(other || BASE.site.default_government, parts.join('/')) + (qs ? `?${qs}` : '');
   }
   const balanceHash = (o) => eh(`fund-balance?${query(o)}`);
-  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'staff-roles' ? (o) => eh(`staff-roles?${query(o)}`) : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
+  const currentHash = () => (route.name === 'home' ? homeHash : route.name === 'detail' ? (o) => eh(`${route.slug}?${query(o)}`) : route.name === 'staff-roles' ? (o) => eh(`staff-roles?${query(o)}`) : route.name === 'balance' ? (o) => balanceHash(o) : route.name === 'changes' ? (o) => changesHash(o) : route.name === 'dept' ? (o) => deptHash(route.deptIdx, o) : (o) => unitHash(route.unitIdx, o));
 
   /* ---------- shared UI pieces ---------- */
   /* A proposal the governing body has adopted before its adopted book is out (government.yaml `text.adoption`): the
@@ -535,6 +536,13 @@
       return [e ? resLabel(e) : `${yl(S.y)}: ${balStamp()}`, /id="f-f"/.test(fields) ? fn(S.f) : null].filter(Boolean).join(' · ');
     }
     if (route.name === 'staff-roles') return seriesLabel(key(S.y, S.m)); // the Staff roles page has Budget year only
+    if (route.name === 'detail') { // a detail page's bar names only the controls it carries
+      const dp = [];
+      if (/id="f-y"/.test(fields)) dp.push(seriesLabel(key(S.y, S.m)));
+      if (/id="f-c"/.test(fields)) dp.push(S.c ? seriesLabel(S.c) : 'No comparison');
+      if (/id="f-f"/.test(fields)) dp.push(fn(S.f) || 'All funds');
+      return dp.join(' · ');
+    }
     const parts = [seriesLabel(key(S.y, S.m)), S.c ? seriesLabel(S.c) : 'No comparison'];
     if (/id="f-f"/.test(fields)) parts.push(fn(S.f) || 'All funds');
     return parts.join(' · '); // the bar names the selections only: year, comparison and fund
@@ -543,7 +551,7 @@
     const summary = esc(controlsSummary(fields));
     // "Comparing:" names what the two figures are: the year on screen and the one it is set against. The balance page
     // compares nothing, so it carries no label.
-    const label = isReserve() || route.name === 'staff-roles' ? '' : 'Comparing';
+    const label = isReserve() || route.name === 'staff-roles' || route.name === 'detail' ? '' : 'Comparing';
     return `<div class="controls${controlsOpen ? ' is-open' : ''}" id="controls">
       <button type="button" class="controls-compact" id="controls-compact" aria-expanded="${controlsOpen}" aria-controls="controls-body" aria-label="Change view.${label ? ` ${label}:` : ''} ${summary}">${label ? `<span class="controls-compact-k" aria-hidden="true">${label}:</span>` : ''}<span class="controls-compact-vals">${summary}</span><span class="controls-compact-cue" aria-hidden="true">Change view</span></button>
       <div class="controls-body" id="controls-body">${stamp ? `<p class="controls-stamp">${stamp}</p>` : ''}
@@ -5952,6 +5960,124 @@
     }
   }
 
+  /* ---------- Detail pages: the Overview's long sections on pages of their own ----------
+     One table drives all of them: each entry is an address (/<route>/<slug>/), the page's title, the controls its
+     sections actually read, whether this government has it, the renderers it calls, and what to mount after. The
+     Overview itself is untouched; these pages reuse the Overview's own section renderers, so for a fund, year, figure
+     and comparison a section shows exactly the figures it shows there. scripts/build_pages.py writes an address only
+     where `exists` holds, deciding from the same data (the manifest and budget.json), so an address the build writes
+     is a page this file draws, and any other address opens the site's "Page not found", never an empty page. */
+  const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'per-resident'];
+  // Whether a page's sections have content for the government in view. Each test is the same gate its renderers use,
+  // read from the same data they read (D and CFG), so the build and this file cannot disagree.
+  const staffSource = () => has('staffing') || has('staff_counts') || has('roles');
+  const debtPensionsSource = () => {
+    const owes = !!SENT('owes_title') && ((((D.audited_debt || {}).rows) || []).some((r) => r.column === 'ending' && r.class === 'borrowing'));
+    const bond = has('bond_schedule') && !!SENT('bs_title');
+    const pensions = !!SENT('pension_title') && ((((D.pensions || {}).rows) || []).length > 0);
+    const yearEnd = !!D.reserve && !!D.debt && (((D.debt || {}).rows) || []).length > 0;
+    return owes || bond || pensions || yearEnd;
+  };
+  const fundsSource = () => has('audited') || D.funds.length > 1;
+  const incomeSourcesSource = () => has('income_sources');
+  const departmentsSource = () => !!O.flat;
+  const perResidentSource = () => !!SENT('per_resident_title') && ((((D.population || {}).rows) || []).length > 0);
+  const DETAIL_PAGES = [
+    { slug: 'staff', title: () => SENT('detail_staff_title'), kind: 'expense', exists: staffSource,
+      // The City's budgeted-positions section reads Budget year, Compare with and Fund; the County's staff counts take no
+      // part in any of them (its years are the documents' own); the School's roles section reads Budget year only.
+      controls: () => (has('staffing') ? ['ym', 'c', 'f'] : has('staff_counts') ? [] : has('roles') ? ['ym'] : []),
+      sections: () => overviewStaffHTML(),
+      after: () => { mountStaff(); mountStaffCounts(); mountRolesStaff(); } },
+    { slug: 'debt-and-pensions', title: () => SENT('detail_debt_title'), kind: 'expense', exists: debtPensionsSource,
+      // None of these panels reads a control: they show every year the audit and the forms print.
+      controls: () => [],
+      // The same order and arguments the merged Overview uses for this government and year.
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? `${owesHTML()}${pensionsHTML()}` : `${yearEndHTML()}${bondScheduleHTML()}${owesHTML(true)}${pensionsHTML()}`; },
+      after: () => { drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); } },
+    { slug: 'funds', title: () => SENT('detail_funds_title'), kind: 'expense', exists: fundsSource,
+      // The fund table reads Budget year (and the audit statement reads Budget year and Fund); Compare with changes neither.
+      controls: () => ['ym', 'f'],
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? thinFundsHTML(k) : `${fundFlowPanelHTML(k)}${auditedHTML()}`; },
+      after: () => { revExpAfter(); } },
+    { slug: 'income-sources', title: () => SENT('detail_income_title'), kind: 'revenue', exists: incomeSourcesSource,
+      controls: () => ['ym', 'c', 'f'],
+      // incomeSourcesHTML() reads the revenue side; the page forces it, as the merged Overview does for its own copy.
+      sections: () => { const k = key(S.y, S.m); return (D.granularity && D.granularity[k] === 'department') ? thinIncomeSourcesHTML() : incomeSourcesHTML(); },
+      after: () => { mountIncomeSources(); homePies.forEach(([id, items]) => drawSidePie(id, items)); } },
+    { slug: 'departments', title: () => V('department_plural'), kind: 'expense', exists: departmentsSource,
+      controls: () => ['ym', 'c', 'f'],
+      sections: () => departmentsPanelHTML(key(S.y, S.m)),
+      after: () => { mountDeptHistory(); } },
+    { slug: 'per-resident', title: () => SENT('per_resident_title'), kind: 'expense', exists: perResidentSource,
+      // The figures are the government's newest-year figures over its population: Budget year and Compare with change
+      // none of them. Fund selects which fund's story the section tells, and hides it for a fund that is not the
+      // primary one, exactly as the Overview's panel does.
+      controls: () => ['f'],
+      sections: () => perResidentHTML(),
+      after: () => {} },
+  ];
+  const detailPageEntry = (slug) => DETAIL_PAGES.find((p) => p.slug === slug) || null;
+  // The same decision scripts/build_pages.py makes, for a government whose data file this page has not loaded (the
+  // switch): from the manifest alone — its features, its text and its fund list.
+  function detailPageInManifest(g, slug) {
+    const feats = g.features || {}, txt = g.text || {};
+    if (slug === 'staff') return !!(feats.staffing || feats.staff_counts || feats.roles);
+    if (slug === 'debt-and-pensions') return !!(txt.owes_title || (feats.bond_schedule && txt.bs_title) || txt.pension_title || g.fund_balance_page);
+    if (slug === 'funds') return !!(feats.audited || (g.funds || []).length > 1);
+    if (slug === 'income-sources') return !!feats.income_sources;
+    if (slug === 'departments') return false; // org.flat is not in the manifest; only the government in view can confirm it
+    if (slug === 'per-resident') return !!txt.per_resident_title;
+    return false;
+  }
+  function detailPageExistsFor(govId, slug) { const e = detailPageEntry(slug); return govId === ENT ? !!(e && e.exists()) : detailPageInManifest(GOV(govId), slug); }
+  // The fund list a detail page's Fund control offers: All funds and the funds the figure has lines in, never the
+  // Reserve Fund — these pages have no reserve view, and an address naming it resets to the default fund, as on the
+  // other non-home pages.
+  function detailFundChoices() {
+    const present = new Set(rows(key(S.y, S.m)).map((r) => r.fund));
+    return [['', 'All funds'], ...D.funds.filter((f, i) => present.has(i) || f === S.f).map((f) => [f, fn(f)])];
+  }
+  // The controls bar with only the controls this page's sections read; a control the page does not use is left out
+  // rather than shown dead. The stamp sits in the page head (as on the merged Overview), so the bar carries none.
+  function detailControlsHTML(active) {
+    if (!active.length) return '';
+    const k = key(S.y, S.m);
+    let fields = '';
+    if (active.includes('ym')) fields += selField('f-y', 'ym', 'Budget year', figureOptions(figureKeys(), k));
+    if (active.includes('c')) {
+      const thinYear = !!(D.granularity && D.granularity[k] === 'department');
+      const cmpKeys = thinYear && D.proposed ? [k, key(D.proposed.year_before, 'budget')].filter(Boolean) : compareKeys(k);
+      fields += selField('f-c', 'c', 'Compare with', figureOptions(cmpKeys, S.c, { none: true, off: k, offWhy: 'the budget year shown' }));
+    }
+    const fundList = [];
+    if (active.includes('f')) {
+      const choices = detailFundChoices();
+      choices.forEach(([v]) => fundList.push(v));
+      fields += selField('f-f', 'f', 'Fund', choices.map(([v, label]) => `<option value="${esc(v)}"${v === S.f ? ' selected' : ''}>${esc(label)}</option>`).join(''));
+    }
+    return controlsWrap(fields, '', explainHTML({ shown: active.includes('ym') ? [S.m] : [], comparing: active.includes('c') ? [mOf(S.c)] : [], funds: active.includes('f') ? fundList : [] }));
+  }
+  // One detail page: a plain link back to the Overview that keeps the selections, the heading with the year and figure
+  // in view and the site's status stamp, the controls the page uses, and the sections. An address the government has
+  // no content for is the site's "Page not found", never an empty page.
+  function detailPage(slug) {
+    const entry = detailPageEntry(slug);
+    if (!entry || !entry.exists()) return notFound('Page');
+    S.k = entry.kind; // the sections read the side the merged Overview forces; Income sources reads the revenue side
+    homePies = []; // the page's own pies, filled by its sections and drawn after
+    const title = entry.title();
+    document.title = pageTitle(title);
+    const back = `<p class="back-link"><a href="${esc(homeHash())}">&#8249; ${esc(SENT('detail_back'))}</a></p>`;
+    return {
+      html: `${back}<header class="page-head"><h1 id="page-h" tabindex="-1">${esc(title)}</h1><p class="mv-status">${statusHTML()}</p></header>${detailControlsHTML(entry.controls())}${entry.sections()}`,
+      after: () => entry.after(),
+    };
+  }
+  // The pages this government has, for the job that shortens the Overview to link them: { slug, title, href }, the
+  // href keeping the current selections. Nothing on the Overview links it yet.
+  function detailPages() { return DETAIL_PAGES.filter((p) => p.exists()).map((p) => ({ slug: p.slug, title: p.title(), href: eh(`${p.slug}?${query()}`) })); }
+
   /* ---------- render / events ---------- */
   async function onRoute(scroll = true) { // true: a new page (top, or a `?s=` section); false: a redraw in place; null: the first paint (honour `?s=`, leave a reload's scroll alone)
     if (!D) return;
@@ -5987,13 +6113,14 @@
     bothPage = false;
     T.kind = 'all'; // a new page starts on All; an old ?k= sets it again below
     notesShown = new Set();
-    if (route.name === 'home' && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
-    if (route.name === 'home' && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
+    const detailSlug = route.name === 'detail' ? route.slug : '';
+    if ((route.name === 'home' || detailSlug === 'staff') && has('roles')) await loadRoles(); // the Overview's Staff section quotes the newest state file
+    if ((route.name === 'home' || detailSlug === 'staff') && has('staff_counts')) await loadStaffCounts(); // the Overview's Staff section reads the government's staff counts
     if (has('meeting_refs')) await loadMeetings(); // change notes, project decisions and the Overview's statements link a moment (once per government)
     // Totals by Year's projection years for a government whose books print none, from the forecast it presented at a
     // recorded meeting, and the audit's bond schedule: each file is read only where the build wrote one.
     if (route.name === 'home' && has('presented_projection')) await loadPresentedForecast();
-    if (route.name === 'home' && SENT('bs_title')) await loadBondSchedule();
+    if ((route.name === 'home' || detailSlug === 'debt-and-pensions') && SENT('bs_title')) await loadBondSchedule();
     let page;
     if (route.name === 'home') page = { html: homeView(), after: () => { if (isReserve()) drawReserve(); else { drawTrend(); drawYearEnd(); drawOwes(); mountDebtSchedule(); drawBondSchedule(); drawPensions(); revExpAfter(); homePies.forEach(([id, items]) => drawSidePie(id, items)); mountDeptHistory(); mountFlowHistory(); mountStaff(); mountStaffCounts(); mountRolesStaff(); mountIncomeSources(); mountMergedFlow(); loadBta(); } } };
     else if (route.name === 'changes') page = changesPage();
@@ -6007,6 +6134,7 @@
     else if (route.name === 'project') page = await projectPage(route);
     else if (route.name === 'projection') page = await projectionPage();
     else if (route.name === 'staff-roles') page = await staffRolesPage();
+    else if (route.name === 'detail') page = detailPage(route.slug);
     else if (route.name === 'balance') page = { html: formBalanceView(), after: () => drawFormBalance() };
     else if (route.name === 'missing') page = notFound('Page');
     else page = bureauPage();
@@ -9013,7 +9141,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     sw.innerHTML = ids.map((id) => `<a href="${ehFor(id)}" data-entity="${esc(GOV(id).route)}">${esc(GOV(id).label)}</a>`).join('');
   }
   function renderSwitch() {
-    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'corrections' ? 'corrections' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : '';
+    const tail = route.name === 'changes' ? 'changes' : route.name === 'about' ? 'about' : route.name === 'corrections' ? 'corrections' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'staff-roles' ? 'staff-roles' : route.name === 'calendar' ? 'budget-calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'balance' ? 'fund-balance' : route.name === 'tax' ? 'tax' : route.name === 'project' ? `project/${route.slug}` : route.name === 'detail' ? route.slug : '';
     document.querySelectorAll('#entity-switch a').forEach((a) => {
       const id = govIds().find((g) => GOV(g).route === a.dataset.entity);
       // A page the other government has no counterpart for: the School's Fund balance page maps to the other government's
@@ -9023,7 +9151,8 @@ ${L.columns.map((keys) => `        <div class="about-col">
       // routes and the header nav use: its features, its calendar block, its tax rates).
       const g = GOV(id), feats = g.features || {};
       const lacks = (tail === 'capital' && !feats.capital) || (tail === 'staff-roles' && !feats.roles) || (tail === 'home-rule' && !g.calendar?.home_rule) || (tail === 'budget-calendar' && !feats.budget_calendar)
-        || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length)) || (route.name === 'project' && !(g.projects || []).some((p) => `project/${p.slug}` === tail));
+        || (tail === 'tax' && !(feats.tax_estimate && TAXR?.rates?.length)) || (route.name === 'project' && !(g.projects || []).some((p) => `project/${p.slug}` === tail))
+        || (route.name === 'detail' && !detailPageExistsFor(id, tail)); // a detail page the other government does not have: its Overview, not "Page not found"
       a.setAttribute('href', ehFor(id, toReserve ? `?f=${encodeURIComponent(GOV(id).reserve_name)}` : lacks ? '' : tail));
       if (id === ENT) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
