@@ -31,3 +31,4 @@ date,page,what_was_wrong,what_changed
 2026-12-21,Overview,"""Spending through the year"" covers only the General Fund, but it also appeared on other funds, on All funds and on earlier years.","It appears only with the General Fund, for the report's year or later, and its heading names the fund and the year."
 2026-12-21,Your taxes,"The earned income tax sum left out the percent sign, so it read ""$60,000 × 1.1 = $660"".",The rate shows its percent sign.
 2026-12-21,Funds and terms,"The meaning of Revised said it is still a proposal, although the 2027 Revised budget had been adopted.","It says the revised version is made before Council votes, and that Council adopted the 2027 budget on December 8, 2026."
+2026-12-22,Department pages,"The Over time chart drew a second line, for income, that its legend did not name. It appeared on departments that also take in money.","The chart draws spending only, as its legend says."
