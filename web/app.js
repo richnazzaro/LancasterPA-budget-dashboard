@@ -670,7 +670,7 @@
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- multi-year trend and printed-total notes ---------- */
-  let trendScope = null;
+  let trendScope = null, trendBare = false; // trendBare: the Over time pane, one line only
   function trendData(scope) {
     const pts = [];
     for (const y of years().slice().sort((a, b) => a - b)) {
@@ -804,7 +804,7 @@
   // where the years are shown again out of context — the government's own note on a year it has since forecast
   // (`SENT('overview_forecast_note')`, a content/*.md block; a government with none shows nothing).
   function trendHTML(scope, title, { bare = false } = {}) {
-    trendScope = scope;
+    trendScope = scope; trendBare = bare;
     const pts = trendData(scope);
     if (!pts.some((p) => p.v != null)) return '';
     // Totals by Year draws the money in beside the money out, so the gap between them reads by eye. A department's or
@@ -843,8 +843,8 @@
   function drawTrend() {
     const cv = $('trend-chart');
     if (!cv || !window.Chart || !trendScope) return;
-    const inPts = trendIncome(trendScope);
-    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis'), false, inPts.some((p) => p.v != null) ? inPts : null));
+    const inPts = trendBare ? null : trendIncome(trendScope); // the same test as trendHTML(), so the chart and its legend agree
+    charts.push(trendChart(cv, trendData(trendScope), $('trend-axis'), false, inPts?.some((p) => p.v != null) ? inPts : null));
   }
   /* The trend line chart for a list of points ({ y, m, v }, v null where there is no figure): Totals by Year, and the
      history of one line item (lineHistory). `axisEl` receives the note that the axis does not start at zero; `count`

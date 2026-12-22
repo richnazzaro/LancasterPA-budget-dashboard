@@ -1961,6 +1961,7 @@ section[id^="sec-prj-"] .table-scroll + .panel-note, section[id^="sec-prj-"] .sc
 }
 .scroll-hint { margin: 6px 0 0; font-size: .8rem; line-height: 1.35; color: var(--muted); }
 .scroll-hint::before { content: "\2192  "; }
+.scroll-hint:not([hidden]) + .panel-note { margin-top: 14px; } /* a note's own -6px top margin would crowd the hint */
 
 /* The government's own debt schedule, inside What the County owes (web/app.js debtScheduleHTML): house tables, and on
    a phone the series table and the series-by-year grid keep their columns so .table-scroll carries them and the page
