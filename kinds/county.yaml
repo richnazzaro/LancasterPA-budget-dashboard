@@ -112,6 +112,11 @@ text:                            # sentences that differ by kind (inline Markdow
   jump_placeholder: Jump to a department or line  # the box's placeholder; the County has no bureau level
   tax_rate_label: "{year} Budget"                   # mapping/tax_rates.csv label drafted for an adopted resolution's rate (scripts/derive_tax_rates.py)
   tax_rate_label_proposed: "{year} Proposed Budget" # the same, for a proposed resolution's rate
+  detail_staff_title: Staff          # the Staff detail page's heading (web/app.js detailPage)
+  detail_debt_title: Debt and pensions   # the Debt and pensions detail page's heading
+  detail_funds_title: Funds          # the Funds detail page's heading
+  detail_income_title: Income sources    # the Income sources detail page's heading
+  detail_back: Back to the Overview  # the plain link back to the Overview from a detail page, keeping the selections
 figure_labels:                   # web/app.js LABEL
   budget: Budget
   actual: Actual
