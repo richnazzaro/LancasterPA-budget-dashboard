@@ -5,7 +5,7 @@
 # not even the heading. The forecast's note shows only where the forecast file was built and its moment is on file.
 
 <!-- block: trend_presented_note -->
-These years are the District's own forecast, presented at its Committee of the Whole meeting on {{date}}. The District assumes revenue rising 2.2% a year from its 2027 base; this is a forecast, not a budget.
+These years are the District's own forecast, presented at its Committee of the Whole meeting on {{date}}. This is a forecast, not a budget. The District's slide puts revenue growth at 2.2% a year. That rate fits a start from the 2026–27 form's $301.4M, which counts borrowing and transfers. This site leaves those out of income, so its 2026–27 figure is lower and the first rise looks steeper.
 
 <!-- block: trend_proj_src_title -->
 The District's own forecast, presented at {{meeting}}, {{date}} — watch at {{time}}.

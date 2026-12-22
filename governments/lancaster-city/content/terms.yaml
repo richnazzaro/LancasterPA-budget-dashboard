@@ -1,7 +1,9 @@
 # What the Funds and terms page says about this government's figures and its main fund's balance.
 # Schema: schemas/terms.schema.json. Each `text` is Markdown (scripts/markdown_lite.py); {{slots}} are filled by the
 # website at display time: {{newest_year}}, {{adopted_text}}, {{adopted_sentence}}, {{actuals_years}}, {{adopted_years}},
-# {{fund}}, {{open}} (a link to the fund's page), {{repository}} (the project's GitHub address, from site.yaml).
+# {{fund}}, {{open}} (a link to the fund's page), {{adoption_note}} (a budget the government adopted before its adopted
+# book is out, from government.yaml text.adoption; nothing where it has none), {{repository}} (the project's GitHub
+# address, from site.yaml).
 
 balance: >-
   This is the General Fund's balance, carried from year to year. It is not a separate fund and has no
@@ -28,7 +30,7 @@ figures:
       The mayor's first budget plan. It is a proposal, not an adopted budget.
   - id: revised
     text: >-
-      A second version of a proposed budget. It is still a proposal, not an adopted budget.
+      The mayor's second version of a proposed budget, made before Council votes.{{adoption_note}}
   - id: adopted
     text: >-
       The budget City Council passed before the year began. It is shown as the next year's budget book prints
