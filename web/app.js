@@ -3757,6 +3757,7 @@
         ${mergedCostsHTML(k)}
         <div class="overview">${thinChangedHTML()}${trendHTML({}, 'Totals by Year')}</div>
         ${thinFlowHTML(k)}
+        ${thinFundsHTML(k)}
         ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
       }
       const inGroups = incomeGroups(k, S.c);
@@ -3766,6 +3767,7 @@
       ${mergedCostsHTML(k)}
       <div class="overview${wc ? '' : ' overview-single'}">${wc}${trendHTML({}, 'Totals by Year')}</div>
       <section class="panel mv-panel" id="sec-flow" tabindex="-1" aria-labelledby="flow-t">${mergedSectionHTML(k, total, cmp, inc, incCmp, items, inGroups, undefined, { split: incomeSplitHTML(k) })}</section>
+      ${fundFlowPanelHTML(k)}
       ${staffSummaryHTML(k, total, cmp)}${moreDetailHTML(inc)}</div>`;
     }
     return `<header class="page-head"><h1 id="page-h">${esc(scope)} ${kindWord}: ${esc(seriesLabel(k))}</h1>
@@ -6225,7 +6227,7 @@
      is a page this file draws, and any other address opens the site's "Page not found", never an empty page. */
   const DETAIL_SLUGS = ['staff', 'debt-and-pensions', 'funds', 'income-sources', 'departments', 'spending-so-far', 'per-resident'];
   // The sections these pages took from the Overview, by element id: an old `?s=` link to one still finds it (onRoute).
-  const MOVED_SECTIONS = { 'sec-staff': 'staff', 'sec-owes': 'debt-and-pensions', 'sec-pensions': 'debt-and-pensions', 'sec-yearend': 'debt-and-pensions', 're-title': 'funds', 'sec-audited': 'funds', 'sec-income-sources': 'income-sources', 'sec-departments': 'departments', 'sec-bta': 'spending-so-far', 'sec-perres': 'per-resident' };
+  const MOVED_SECTIONS = { 'sec-staff': 'staff', 'sec-owes': 'debt-and-pensions', 'sec-pensions': 'debt-and-pensions', 'sec-yearend': 'debt-and-pensions', 'sec-audited': 'funds', 'sec-income-sources': 'income-sources', 'sec-departments': 'departments', 'sec-bta': 'spending-so-far', 'sec-perres': 'per-resident' };
   // Whether a page's sections have content for the government in view. Each test is the same gate its renderers use,
   // read from the same data they read (D and CFG), so the build and this file cannot disagree.
   const staffSource = () => has('staffing') || has('staff_counts') || has('roles');
@@ -7448,7 +7450,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
      This year against next year: a reader's City and County taxes this year (config.json `tax_estimate.this_year`) and
    * next year (`next_year`) under the newest budget's latest figure (the newest year's Revised; the Proposal is not shown), from web/data/tax_rates.json
      (data/tax_rates.csv and the budget's tax changes in data/policy_notes.csv, via scripts/tax_rates.py). A tax with no
-     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Your taxes", in place
+     rate yet for next year (the County's, on the reassessed values) shows this year only. In the header ("Tax Calculator", in place
    * of the Reserve Fund, which stays in every Fund list), and linked from the property and earned income tax notes on
      What changed (taxLinkHTML). What is typed stays in this page (TX). */
   const TAX_NAME = { real_estate: 'Property tax', earned_income: 'Earned income tax' };
