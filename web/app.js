@@ -774,7 +774,8 @@
   // The legend under a trend: one entry per kind of figure the points hold (shared by Totals by Year and a line item's
   // history). Totals by Year draws two lines, the money out and the money in (`inPts`): each gets its own row in its own
   // colour with the same marks, so the solid line, the dashed projected year and the dotted projections read the same way
-  // on both. Returns the whole list (one <ul>, or two stacked), so a caller interpolates it as markup.
+  // on both. Owner: where the two are drawn together the money in is SEL (green) and the money out is the slate blue
+  // (--cat-6, PALETTE[5]). Returns the whole list (one <ul>, or two stacked), so a caller interpolates it as markup.
   function trendLegend(pts, inPts = null) {
     const marks = (p, c = {}) => {
       const has = (m) => p.some((x) => x.m === m && x.v != null);
@@ -791,8 +792,10 @@
     };
     const name = (c, t) => `<li class="lg-series"><i class="ln" style="border-top-color:${c}"></i>${esc(t)}</li>`;
     if (!inPts) return `<ul class="trend-legend" aria-hidden="true">${marks(pts)}</ul>`;
-    const inC = PALETTE[5] || SEL;
-    const rows = [name(SEL, SENT('trend_out_label')) + marks(pts, { line: SEL, diamond: PALETTE[0], revised: SEL }),
+    // The money in is SEL; the money out takes the slate blue, and each side's diamond, revision and projections carry
+    // that side's colour (trendChart draws the same).
+    const outC = PALETTE[5] || CMP, inC = SEL;
+    const rows = [name(outC, SENT('trend_out_label')) + marks(pts, { line: outC, diamond: outC, revised: outC, proj: outC }),
       name(inC, SENT('trend_in_label')) + marks(inPts, { line: inC, diamond: inC, revised: inC, proj: inC })];
     return rows.map((r) => `<ul class="trend-legend" aria-hidden="true">${r}</ul>`).join('');
   }
@@ -852,42 +855,49 @@
     const yrs = [...new Set(pts.map((p) => p.y))];
     const projAt = new Set(pts.filter((p) => p.m === 'projection').map((p) => p.y));
     const main = yrs.map((y) => pts.find((p) => p.y === y && (p.m === 'actual' || p.m === 'projected' || p.m === 'budget' || p.m === 'budgeted')) || null);
+    // Owner: where the money in is drawn beside the money out, the money in is SEL (green) and the money out is the
+    // slate blue (--cat-6), and the out side's proposed diamond and projections take that colour too, so each side is
+    // one colour with the same marks. A chart that draws one side only keeps today's colours: the line stays SEL.
+    const inOn = !!inPts && inPts.some((p) => p.v != null);
+    const outC = inOn ? PALETTE[5] || CMP : SEL, inC = SEL, prC = inOn ? outC : PALETTE[0], prjC = inOn ? outC : CMP;
     const dot = (m, c) => ({ label: LABEL[m], data: yrs.map((y) => pts.find((p) => p.y === y && p.m === m)?.v ?? null), borderColor: c, backgroundColor: c, showLine: false, pointRadius: 5, pointHoverRadius: 7 });
     const datasets = [{
-      label: 'Actual / Projected', data: main.map((p) => p?.v ?? null), borderColor: SEL, borderWidth: 2, tension: 0, spanGaps: true,
-      pointRadius: 4, pointHoverRadius: 6, pointBorderColor: SEL, pointBackgroundColor: (c) => (main[c.dataIndex]?.m === 'projected' ? SURFACE : SEL),
+      label: 'Actual / Projected', data: main.map((p) => p?.v ?? null), borderColor: outC, borderWidth: 2, tension: 0, spanGaps: true,
+      pointRadius: 4, pointHoverRadius: 6, pointBorderColor: outC, pointBackgroundColor: (c) => (main[c.dataIndex]?.m === 'projected' ? SURFACE : outC),
       segment: { borderDash: (c) => (main[c.p1DataIndex]?.m === 'projected' ? [6, 4] : undefined) },
     }];
-    // Proposed is a hollow ink diamond. Revised is the figure the page is about, so it is a solid green dot, joined to the
-    // last Actual/Projected point by a dashed line: the reader can see where the revision lands. Where there is no revised
-    // figure (a proposal year, as in the County), the proposal is the newest figure, so it gets the same dashed join.
+    // Proposed is a hollow ink diamond. Revised is the figure the page is about, so it is a solid dot in the side's
+    // colour, joined to the last Actual/Projected point by a dashed line: the reader can see where the revision lands.
+    // Where there is no revised figure (a proposal year, as in the County), the proposal is the newest figure, so it
+    // gets the same dashed join.
     const prPt = pts.filter((p) => p.m === 'proposed' && p.v != null).pop();
     const rvPt = pts.filter((p) => p.m === 'revised' && p.v != null).pop();
     if (prPt && !rvPt) {
       const pi = yrs.indexOf(prPt.y), ai = main.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < pi).pop();
-      if (ai != null) datasets.push({ label: LABEL.proposed, data: yrs.map((y, i) => (i === pi ? prPt.v : i === ai ? main[ai].v : null)), borderColor: PALETTE[0], backgroundColor: PALETTE[0], borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0 });
+      if (ai != null) datasets.push({ label: LABEL.proposed, data: yrs.map((y, i) => (i === pi ? prPt.v : i === ai ? main[ai].v : null)), borderColor: prC, backgroundColor: prC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false, pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0 });
     }
-    if (prPt) datasets.push({ ...dot('proposed', PALETTE[0]), pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 9, backgroundColor: SURFACE, borderWidth: 2.5 });
+    if (prPt) datasets.push({ ...dot('proposed', prC), pointStyle: 'rectRot', pointRadius: 7, pointHoverRadius: 9, backgroundColor: SURFACE, borderWidth: 2.5 });
     if (rvPt) {
       const ri = yrs.indexOf(rvPt.y), pi = main.map((p, i) => (p && p.v != null ? i : -1)).filter((i) => i >= 0 && i < ri).pop();
-      datasets.push({ label: 'Revised', data: yrs.map((y, i) => (i === ri ? rvPt.v : i === pi ? main[pi].v : null)), borderColor: SEL, backgroundColor: SEL, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false,
+      datasets.push({ label: 'Revised', data: yrs.map((y, i) => (i === ri ? rvPt.v : i === pi ? main[pi].v : null)), borderColor: outC, backgroundColor: outC, borderWidth: 2, borderDash: [6, 4], showLine: true, spanGaps: false,
         pointRadius: (c) => (c.dataIndex === ri ? 8 : 0), pointHoverRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointHitRadius: (c) => (c.dataIndex === ri ? 10 : 0), pointBorderColor: SURFACE, pointBorderWidth: 2 });
     }
-    // Projections: a thin dotted ink-gray line with hollow points, continuing from the newest year's figure in view
-    // (Revised, else Proposed), over a shaded band labelled "Projection". Gray, not green: it is not the figure being read.
+    // Projections: a thin dotted line with hollow points, continuing from the newest year's figure in view
+    // (Revised, else Proposed), over a shaded band labelled "Projection". On a one-side chart it is ink-gray, not the
+    // side's colour: it is not the figure being read. Where the money in is drawn beside it, each line keeps its own
+    // colour in the band, so the two projections stay distinguishable.
     const prPts = pts.filter((p) => p.m === 'projection' && p.v != null);
     if (prPts.length) {
       const nm = defaultMeasure(D.newest_year), anchor = pts.find((p) => p.y === D.newest_year && p.m === nm && p.v != null);
       const ai = anchor ? yrs.indexOf(anchor.y) : -1;
       const at = (i) => (i === ai ? anchor.v : prPts.find((p) => p.y === yrs[i])?.v ?? null);
-      datasets.push({ label: LABEL.projection, data: yrs.map((_, i) => at(i)), borderColor: CMP, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
-        pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: CMP, pointBorderWidth: 1.5 });
+      datasets.push({ label: LABEL.projection, data: yrs.map((_, i) => at(i)), borderColor: prjC, backgroundColor: SURFACE, borderWidth: 1.5, borderDash: [2, 4], showLine: true, spanGaps: false,
+        pointStyle: 'circle', pointRadius: (c) => (c.dataIndex === ai ? 0 : 4), pointHoverRadius: (c) => (c.dataIndex === ai ? 0 : 6), pointHitRadius: (c) => (c.dataIndex === ai ? 0 : 8), pointBorderColor: prjC, pointBorderWidth: 1.5 });
     }
-    // The money-in line (Totals by Year): the same marks in its own colour, so the gap between the two lines reads by
-    // eye. Solid for the year's figures, dashed where the year is a projection of the year's end, dotted with hollow
-    // points for the projection years. The money-in line keeps its own colour in the projection band: the out line's
-    // grey there would leave the two lines indistinguishable.
-    const inC = PALETTE[5] || SEL, inL = SENT('trend_in_label'), inOn = !!inPts && inPts.some((p) => p.v != null);
+    // The money-in line (Totals by Year): the same marks in SEL green, the money out in the slate blue, so the gap
+    // between the two lines reads by eye. Solid for the year's figures, dashed where the year is a projection of the
+    // year's end, dotted with hollow points for the projection years.
+    const inL = SENT('trend_in_label');
     if (inOn) {
       const im = yrs.map((y) => inPts.find((p) => p.y === y && (p.m === 'actual' || p.m === 'projected' || p.m === 'budget' || p.m === 'budgeted')) || null);
       const il = (m) => `${inL} · ${LABEL[m]}`;
@@ -3873,10 +3883,11 @@
     const anyTr = data.some((d) => d.tr);
     if (window.Chart) {
       // Transfers in sit on the end of the fund's income bar in the neutral color, so the bar reaches what the fund has
-      // to spend while the income part stays distinct.
+      // to spend while the income part stays distinct. The income part is SEL and the spending bar the slate blue
+      // (--cat-6), the owner's colours where the two sides are drawn together.
       const sets = [{ label: revHead, data: data.map((d) => vo(d.rev)), backgroundColor: SEL, borderRadius: 0, stack: 'in' }];
       if (anyTr) sets.push({ label: `${trHead} (not income)`, data: data.map((d) => vo(d.tr)), backgroundColor: OTHER_COLOR, borderRadius: 0, stack: 'in' });
-      sets.push({ label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[1], borderRadius: 0, stack: 'out' });
+      sets.push({ label: 'Spending', data: data.map((d) => vo(d.exp)), backgroundColor: PALETTE[5] || CMP, borderRadius: 0, stack: 'out' });
       charts.push(new Chart($('re-chart'), {
         type: 'bar',
         data: { labels: data.map((d) => d.fund.replace(/ Fund$/, '')), datasets: sets },
@@ -6215,8 +6226,24 @@
       railScroll();
     }
   }
+  /* On a phone the header menu is one row that scrolls sideways (the CSS's doing). This keeps the current page's
+     entry from hiding off the right edge: it sets the list's scrollLeft so the entry is fully visible, clear of the
+     fade at the right edge. scrollLeft only — scrollIntoView could move the page itself — and no animation. Nothing
+     at all when the list fits (tablet and desktop) or the page has no entry of its own in the menu (a department or
+     bureau, where onRoute marks none current). Run after onRoute marks the entry; applyChrome has already shown or
+     hidden the entries this government has, before the first onRoute and on every one after. */
+  const NAV_FADE = 28; // the fade at the list's right edge the current entry stays clear of
+  function scrollNavCurrent() {
+    const list = $('site-nav');
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const a = list.querySelector(':scope > li > a[aria-current="page"]');
+    if (!a) return;
+    const lr = list.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    const want = ar.right - lr.left + list.scrollLeft - (list.clientWidth - NAV_FADE);
+    list.scrollLeft = Math.max(0, Math.min(want, list.scrollWidth - list.clientWidth));
+  }
 
-  /* ---------- Detail pages: the Overview's long sections on pages of their own ----------
+  /* ---------- Detail pages: the Overview's long sections on pages of its own ----------
      One table drives all of them: each entry is an address (/<route>/<slug>/), the page's title, the controls its
      sections actually read, whether this government has it, the renderers it calls, and what to mount after. The
      Overview itself is untouched; these pages reuse the Overview's own section renderers, so for a fund, year, figure
@@ -6427,10 +6454,15 @@
     document.body.classList.toggle('terms-page', route.name === 'terms');
     document.body.classList.toggle('calendar-page', route.name === 'calendar' || route.name === 'home-rule');
     page.after?.();
+    // Every page's overflowing tables get the sideways-scroll hint once the page's HTML is in #view and its after hook
+    // has run (new pages and redraws in place alike); the observer picks up tables inserted after this.
+    tableScrollHints();
+    watchTableScrolls();
     // Mark where the reader is in the contents.
     const here = route.name === 'changes' ? 'changes' : route.name === 'about' || route.name === 'corrections' ? 'about' : route.name === 'terms' ? 'terms' : route.name === 'capital' ? 'capital' : route.name === 'project' ? 'project' : route.name === 'projection' ? 'projection' : route.name === 'calendar' ? 'calendar' : route.name === 'home-rule' ? 'home-rule' : route.name === 'tax' ? 'tax' : route.name === 'balance' ? 'balance' : route.name === 'staff-roles' ? 'staff-roles' : 'home'; // the reserve view (a fund view on the Overview) marks Overview; the Fund balance page marks its own header entry
     const onUnit = route.name === 'dept' || route.name === 'bureau';
     document.querySelectorAll('#site-nav a').forEach((a) => { if (a.dataset.nav === here && !onUnit) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    scrollNavCurrent(); // the phone's one-row menu: the current entry never hides off the right edge
     pinControls();
     renderRail(here, onUnit);
     renderSwitch();
@@ -8484,7 +8516,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const hasChg = !!B.charges;
     // A past year's line the shown book leaves out, added from the book that prints it: say so under the chart.
     const histNotes = (P.history_lines || []).map((h) => ` ${esc(h.note).replace(/\{(year|value)\}/g, (m, k) => (k === 'year' ? esc(yl(h.y)) : prjSrc(P, money(h.v), h)))}`).join('');
-    const table = `<figure class="prj-fig"><ul class="trend-legend prj-legend"><li><i class="ln" style="border-top-color:${CMP}"></i>Spending</li><li><i class="ln" style="border-top-color:${SEL}"></i>Recurring income</li><li><i class="ln dashed pjn-dash"></i>After ${esc(yl(P.base_year))}: this site's model</li></ul>
+    const table = `<figure class="prj-fig"><ul class="trend-legend prj-legend"><li><i class="ln" style="border-top-color:${PALETTE[5] || CMP}"></i>Spending</li><li><i class="ln" style="border-top-color:${SEL}"></i>Recurring income</li><li><i class="ln dashed pjn-dash"></i>After ${esc(yl(P.base_year))}: this site's model</li></ul>
         <div class="chart-box"><canvas id="pjn-c" role="img" aria-label="${esc(chartLabel)}"></canvas></div><p class="trend-axis" id="pjn-axis"></p>
         <figcaption class="draw-note">Budget years are each year's budget, ${esc(fn(primFund()))} only, without transfers or borrowing. The table below starts at the ${esc(yl(P.base_year))} budget; each earlier year's budget is on that year's Overview.${histNotes}</figcaption></figure>
       <div class="table-scroll"><table class="table prj-t pjn-t" aria-label="The next five years">
@@ -8611,16 +8643,23 @@ ${L.columns.map((keys) => `        <div class="about-col">
       ${spendFold}${group('debt', 'Debt service')}${group('prop', 'Property tax')}${group('other', 'Other income')}${group('interest', 'Interest')}${group('charge', 'From other funds')}${group('fin', 'Transfers in and borrowing', 'not carried into the projected years')}
     </details>`;
   }
-  /* A table wider than its box says so — on a phone the projection tables lose their money columns off the right edge and
-     nothing told the reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. */
+  /* A table wider than its box says so — on a phone a table loses its columns off the right edge and nothing told the
+     reader to swipe. Shown only while there is more to see, and gone once the reader reaches the end. onRoute runs it
+     after every page is in #view; watchTableScrolls below runs it again for tables inserted later. A box inside a
+     closed <details> is hinted while hidden and the ResizeObserver re-checks it when the disclosure opens. */
   function tableScrollHints() {
     document.querySelectorAll('#view .table-scroll').forEach((box) => {
       if (box.dataset.hinted) return;
+      // A table that carries its own hint (the project pages' .prj-scroll-hint above it) is left alone.
+      if (box.previousElementSibling?.classList?.contains('prj-scroll-hint')) return;
       box.dataset.hinted = '1';
       const hint = document.createElement('p');
       hint.className = 'scroll-hint';
       hint.textContent = 'Scroll sideways to see every column.';
-      box.after(hint);
+      // A .table-scroll that is a flex item of .with-pie must not gain a sibling flex column: the hint goes after the
+      // .with-pie container instead, where the row's layout does not shift.
+      const pie = box.parentElement?.classList?.contains('with-pie') ? box.parentElement : null;
+      (pie || box).after(hint);
       const sync = () => { hint.hidden = box.scrollWidth <= box.clientWidth + 2; };
       sync();
       if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
@@ -8628,6 +8667,21 @@ ${L.columns.map((keys) => `        <div class="about-col">
         if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) hint.hidden = true;
       }, { passive: true });
     });
+  }
+  // Tables inserted after a page is drawn — an expanded history row, a re-rendered #re-table, a re-sorted list — get
+  // their hint too. One MutationObserver on #view, debounced with a frame, covers every such insert without touching
+  // each of them. It cannot loop on its own work: the hint it inserts is a mutation, but the next pass skips every
+  // hinted box and changes nothing, so the chain ends; only childList is observed, so the hinted flag itself is quiet.
+  let hintWatch = null, hintFrame = 0;
+  function watchTableScrolls() {
+    if (hintWatch || !window.MutationObserver) return;
+    const view = $('view');
+    if (!view) return;
+    hintWatch = new MutationObserver(() => {
+      if (hintFrame) return;
+      hintFrame = requestAnimationFrame(() => { hintFrame = 0; tableScrollHints(); });
+    });
+    hintWatch.observe(view, { childList: true, subtree: true });
   }
   function drawProjection(P) {
     if (!window.Chart) return;
@@ -8644,7 +8698,7 @@ ${L.columns.map((keys) => `        <div class="about-col">
     const seg = { borderDash: (ctx) => (ctx.p0DataIndex >= cut ? [6, 4] : undefined) };
     const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, tension: 0, segment: seg,
       pointRadius: (ctx) => (ctx.dataIndex > cut ? 2 : 3), pointHoverRadius: 5, pointHitRadius: 8 });
-    const ch = new Chart(c, { type: 'line', data: { labels, datasets: [line('Spending', spend, CMP), line('Recurring income', income, SEL)] },
+    const ch = new Chart(c, { type: 'line', data: { labels, datasets: [line('Spending', spend, PALETTE[5] || CMP), line('Recurring income', income, SEL)] },
       options: { responsive: true, maintainAspectRatio: false, animation: reduceMotion() ? false : { duration: 300 },
         plugins: { legend: { display: false }, tooltip: { ...th.tip, callbacks: { label: (x) => `${x.dataset.label}${x.dataIndex > cut ? ' (model)' : ''}: ${money(x.raw)}` } } },
         scales: { x: { ticks: { color: INK }, grid: { display: false } }, y: { ticks: { color: th.tick, callback: (n, j, ticks) => tickText(n, ticks) }, grid: { color: th.grid } } } } });

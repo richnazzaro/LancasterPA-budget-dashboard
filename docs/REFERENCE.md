@@ -169,7 +169,7 @@ All colors live in three blocks at the top of the file; the charts read them fro
 | `--cat-6` | `#4d6b86` (slate) | `#8aa9c6` | Category color 6 | `PALETTE[5]` |
 | `--cat-7` | `#8a5a44` (umber) | `#d19a82` | Category color 7 | `PALETTE[6]` |
 | `--cat-8` | `#3b4a42` (deep ink) | `#c2cdc5` | Category color 8; the half-bar on What changed (`.wc-half i`) | `PALETTE[7]` |
-| `--cat-other` | `#d0d4cd` | `#4a5750` | Swatch of side-pie rows past `PIE_SLICES` (`.pie-key`, set inline by `pieKey()`) | `OTHER_COLOR`: categories and side-pie rows past `PIE_SLICES` |
+| `--cat-other` | `#888f89` | `#66746b` | Swatch of side-pie rows past `PIE_SLICES` (`.pie-key`, set inline by `pieKey()`) | `OTHER_COLOR`: categories and side-pie rows past `PIE_SLICES` |
 | `--red` | `#a12626` | `#ef7b6f` | Ledger red: shortfalls (`.neg`) and the ≠ gap mark only | |
 | `--blue` | `#1d5a3a` | `#7fc99b` | Keyboard focus ring (the name is historical; the value is green) | |
 | `--cal-deadline` | `#1d5a3a` | `#7fc99b` | How the budget is made: the 3px rule over a step with a charter deadline, the "Deadline" label's fill and the filled step marker (7.9:1 / 9.4:1 on paper) | |
