@@ -1746,7 +1746,11 @@
     // The form's figures below are estimates; where an audit has since covered one of its two dates, say what it found.
     const audSays = [[beg, begAud], [end, endAud]].filter(([, a]) => a).map(([l, a]) => `${balAmt(a.v, a.doc, a.p)} on ${longDate(l.as_of)}`);
     const audNote = audSays.length ? `<p class="deck">Those are the form's estimates. The audit found ${andList(audSays)}.</p>` : '';
-    const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `. It plans ${sur.v < 0 ? `to spend ${mny(-sur.v)} more than it takes in` : sur.v > 0 ? `to take in ${mny(sur.v)} more than it spends` : 'to spend what it takes in'} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
+    // The form's surplus line is revenues minus spending, and its revenues include the form's other financing sources.
+    // Where a year has them the sentence names them (countingOther), so no borrowed or transferred money is read as
+    // money the district took in; a year without them keeps the plain wording.
+    const fc = countingOther(key(y, 'budget'));
+    const deck = beg && end ? `<p class="deck">The ${esc(formWord(y))} puts the balance at ${balAmt(beg.v, e.doc, beg.p)} on ${longDate(beg.as_of)} and ${balAmt(end.v, e.doc, end.p)} on ${longDate(end.as_of)}${sur ? `. ${fc}${sur.v < 0 ? (fc ? `it still plans to spend ${mny(-sur.v)} more than its resources` : `It plans to spend ${mny(-sur.v)} more than it takes in`) : sur.v > 0 ? (fc ? `it plans for ${mny(sur.v)} more than it spends` : `It plans to take in ${mny(sur.v)} more than it spends`) : (fc ? 'it plans to spend what its resources come to' : 'It plans to spend what it takes in')} <span class="calc-tag">calculated</span>` : ''}.</p>` : '';
     const detail = `<div class="table-scroll"><table class="table"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Amount</th></tr></thead><tbody>${e.lines.map((l) => `<tr><td>${esc(formLineLabel(l))}${l.calc ? ' <span class="calc-tag">calculated</span>' : ''}</td><td class="num">${l.calc ? money(l.v) : l.t === 'expenditures' ? srcDoc(money(l.v), e.doc, l.p) : balAmt(l.v, e.doc, l.p)}</td></tr>`).join('')}</tbody></table></div>`;
     // A balance below zero is not cash: it is a deficit carried into the year. Say what it means where the reader meets it,
     // and what actually pays for the year's spending (a form's revenues plus its other financing sources).
@@ -1754,7 +1758,9 @@
       const f = formFinancing(key(y, 'budget'));
       const bits = f ? [f.borrowing > 0.5 ? `${mny(f.borrowing)} borrowed` : '', f.transfer > 0.5 ? `${mny(f.transfer)} moved in from ${esc(V('self_possessive'))} own funds` : ''].filter(Boolean) : [];
       const pays = bits.length ? ` The year's spending is paid for by its own income and by ${andList(bits)}, which this site does not count as income.` : '';
-      const moves = sur && sur.v > 0 ? `This budget's ${mny(sur.v)} surplus reduces the deficit but does not clear it.` : sur && sur.v < 0 ? `This budget adds ${mny(-sur.v)} to the deficit.` : 'This budget neither reduces the deficit nor adds to it.';
+      // Where the year's resources include borrowing or transfers, the sentence says so: the figure it reads out is
+      // not money the budget took in. A year without them keeps its plain sentence.
+      const moves = sur && sur.v > 0 ? (fc ? `${fc}this budget adds ${mny(sur.v)} to the balance. That reduces the deficit${sur.v >= -beg.v ? ' and clears it' : ' but does not clear it'}.` : `This budget's ${mny(sur.v)} surplus reduces the deficit but does not clear it.`) : sur && sur.v < 0 ? (fc ? `${fc}this budget adds ${mny(-sur.v)} to the deficit.` : `This budget adds ${mny(-sur.v)} to the deficit.`) : 'This budget neither reduces the deficit nor adds to it.';
       return `<p class="draw-note">A balance below zero is a deficit carried into the year, not money in the bank. The district's unreserved fund balance is under zero. So earlier years spent more than they took in. ${moves}${pays}</p>`;
     })() : '';
     // What the balances are made of, as the form prints them: the start, then the end and its total with the budgetary reserve.
@@ -1865,6 +1871,34 @@
       <div class="table-scroll"><table class="table tight" aria-label="${esc(heading)}"><thead><tr><th scope="col">Line</th><th scope="col" class="num">Beginning balance</th><th scope="col" class="num">Additions</th><th scope="col" class="num">Reductions</th><th scope="col" class="num">${esc(longDate(asOf))}</th></tr></thead>${funds.map(group).join('')}</table></div>`;
   }
 
+  /* The step in the debt schedule between an audited 30 June and the next 30 June the newest form prints: the newer
+     form's figure for the later date sits near what the audit already reports for the earlier one, so the step is that
+     earlier estimate catching up with debt the audit already reports, not a year's borrowing. One computation and one
+     condition for the Fund Balance page's debt section and the Overview's note, so the two can never disagree; empty
+     when the data holds no such step. */
+  function debtCatchUps() {
+    const A = D.audited_debt, arows = (A && A.rows) || [];
+    const DBT = D.debt, drows = (DBT && DBT.rows) || [];
+    if (!arows.length || !drows.length) return [];
+    const newest = (d) => drows.filter((r) => r.as_of === d).reduce((a, b) => (b.doc > a.doc ? b : a)).doc;
+    const formAt = (d, code) => drows.find((r) => r.as_of === d && r.doc === newest(d) && r.kind === 'line' && r.code === code) || null;
+    const dates = [...new Set(drows.map((r) => r.as_of))].sort();
+    return [...new Set(arows.map((r) => r.as_of))].sort().flatMap((asOf) => {
+      const at = arows.filter((r) => r.as_of === asOf);
+      const linked = at.find((r) => r.form_code) || null;
+      if (!linked) return [];
+      const goEnd = at.find((r) => r.line === linked.line && r.column === 'ending') || null;
+      const laterDate = dates.find((d) => d > asOf);
+      if (!goEnd || !laterDate) return [];
+      const here = formAt(asOf, linked.form_code), later = formAt(laterDate, linked.form_code);
+      if (!here || !later) return [];
+      return [{ asOf, laterDate, audited: goEnd.v, later: later.v, gap: later.v - goEnd.v, step: later.v - here.v }];
+    });
+  }
+  function catchUpSentence(cu) {
+    return `The newest form's figure for ${longDate(cu.laterDate)} is ${money(cu.later)}, ${money(Math.abs(cu.gap))} ${cu.gap > 0 ? 'above' : 'below'} the audited ${longDate(cu.asOf)} figure. So the ${money(cu.step)} step the schedule shows between the two dates is its earlier estimate catching up with debt the audit already reports. It is not ${money(cu.step)} borrowed in the year between.`;
+  }
+
   /* The audit's own long-term debt note (budget.json `audited_debt`, mapping/audited_debt.csv): the general-obligation
      debt the auditor reports at a year-end, how it moved over the year, and the form's line for the same date. It is a
      wider measure than the form's fund block, so its figures sit beside the form's and are never added to them; where
@@ -1880,12 +1914,13 @@
       const one = (ln, c) => at.find((r) => r.line === ln && r.column === c) || null;
       const cell = (r) => (r ? srcDoc(money(r.v), r.doc, r.p) : '—');
       const body = keys.map((ln) => `<tr><th scope="row">${esc(one(ln, 'ending').name)}</th>${COLS.map(([c]) => `<td class="num">${cell(one(ln, c))}</td>`).join('')}<td class="num">${cell(one(ln, 'ending'))}</td></tr>`).join('');
-      // The line the form prints for the same date, and its figure for the 30 June after: enough to tell a correction
-      // from borrowing without naming a fund or a code in the code.
+      // The line the form prints for the same date: enough to tell a correction from borrowing without naming a fund
+      // or a code in the code. The step to the 30 June after comes from debtCatchUps(), the one computation the
+      // Overview's note shares, so the two can never disagree.
       const linked = at.find((r) => r.form_code) || null;
       const goEnd = linked ? one(linked.line, 'ending') : null;
       const formAt = (d) => (linked && d ? form.at(d).find((r) => r.kind === 'line' && r.code === linked.form_code) : null);
-      const here = formAt(asOf), laterDate = form.dates.find((d) => d > asOf), later = formAt(laterDate);
+      const here = formAt(asOf);
       const added = linked ? one(linked.line, 'additions') : null, cut = linked ? one(linked.line, 'reductions') : null;
       const cmp = [];
       if (here && goEnd) {
@@ -1895,10 +1930,8 @@
       if (added && cut) {
         cmp.push(`The audit records ${money(added.v)} added and ${money(cut.v)} of reductions in the year to ${longDate(asOf)}.`);
       }
-      if (later && goEnd && here) {
-        const gap = later.v - goEnd.v, step = later.v - here.v;
-        cmp.push(`The newest form's figure for ${longDate(laterDate)} is ${money(later.v)}, ${money(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} the audited ${longDate(asOf)} figure. So the ${money(step)} step the schedule shows between the two dates is its earlier estimate catching up with debt the audit already reports. It is not ${money(step)} borrowed in the year between.`);
-      }
+      const cu = debtCatchUps().find((x) => x.asOf === asOf);
+      if (cu) cmp.push(catchUpSentence(cu));
       return `<h3 class="wc-h3">The Audit's Figure for ${esc(longDate(asOf))}</h3>
         <p class="panel-note">From the report's note on long-term liabilities. The debt is at face value. The premium and discount the report carries with it are the other two lines. The discount is carried as a negative amount. The beginning balance is at the 30 June before. Amounts printed in parentheses in the report are negative here.</p>
         <div class="table-scroll"><table class="table tight"><thead><tr><th scope="col">Line</th>${COLS.map(([, t]) => `<th scope="col" class="num">${t}</th>`).join('')}<th scope="col" class="num">${esc(longDate(asOf))}</th></tr></thead><tbody>${body}</tbody></table></div>
@@ -2069,8 +2102,10 @@
   const countyGapLink = (k) => { const rb = countyGapCover(k); return rb ? ` <a class="deck-link" href="${esc(homeHash({ f: D.reserve.name, y: rb.year }))}">See the ${esc(D.reserve.name)}</a>.` : ''; };
   /* A form that prints "other financing sources" beside its revenues (the PDE-2028 form): the site's income leaves out
      borrowing and transfers, so the gap between income and spending is filled by lines the form keeps out of revenue.
-     Sum those lines for one figure. Null for a budget-book government, and for a year whose income covers spending. */
-  function formFinancing(k) {
+     Sum those lines for one figure. The split is computed for any year (formFinancingParts); formFinancing keeps only
+     the years whose income does not cover spending: null for a budget-book government, and for a year whose income
+     covers it. */
+  function formFinancingParts(k) {
     if (!singleBudget() || !D.not_income) return null;
     const gf = D.funds.indexOf(primFund()), cls = { borrowing: 0, transfer: 0, intrafund: 0, enterprise: 0 };
     let inc = 0, out = 0;
@@ -2087,8 +2122,20 @@
         }
       }
     }
-    const gap = out - inc, other = cls.borrowing + cls.transfer;
-    return gap > 0.5 && other > 0.5 ? { gap, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, intrafund: cls.intrafund, enterprise: cls.enterprise, other } : null;
+    return { gap: out - inc, inc, out, borrowing: cls.borrowing, transfer: cls.transfer, intrafund: cls.intrafund, enterprise: cls.enterprise, other: cls.borrowing + cls.transfer };
+  }
+  function formFinancing(k) {
+    const p = formFinancingParts(k);
+    return p && p.gap > 0.5 && p.other > 0.5 ? p : null;
+  }
+  /* The words for a year's other financing sources, shared by the Fund Balance page's deck and its deficit note, so
+     neither can call borrowed or transferred money "taking in" while the other names it: "Counting <amount> of
+     borrowing and transfers, " where the year has them, '' where it has none. The split comes from formFinancingParts(). */
+  function countingOther(k) {
+    const p = formFinancingParts(k);
+    if (!p || p.other <= 0.5) return '';
+    const words = [p.borrowing > 0.5 ? 'borrowing' : '', p.transfer > 0.5 ? 'transfers' : ''].filter(Boolean);
+    return `Counting ${mny(p.other)} of ${words.length ? listWords(words) : 'other financing sources'}, `;
   }
   /* The sentence that names what fills the gap, and what the budget does to the balance: "It takes in $282.2M, $18.7M
      less than it spends; the budget form fills that with $3.0M borrowed and $16.3M transferred in from the District's own
@@ -2813,6 +2860,10 @@
         return `<p class="draw-note">Two estimates for ${esc(longDate(dupes[0]))}: the ${esc(yl(all[0].y))} form puts the balance at ${money(all[0].v)}; the ${esc(yl(all[1].y))} form at ${money(all[1].v)}. The line shows the newer one.</p>`;
       })()
       : `<p class="draw-note">${dupes.length} dates have two estimates: ${andList(dupes.map((d) => longDate(d)))}. That is because each form estimates the date it opens with as well as the one it closes. The line shows the newer, and the <a href="${esc(eh('fund-balance'))}">Fund balance page</a> names both.</p>`;
+    // The debt line's step between an audited 30 June and the next: the same computation and the same condition as
+    // the Fund Balance page's debt section (debtCatchUps), so the two notes cannot disagree. None when the data no
+    // longer holds such a step.
+    const catchUp = debtCatchUps()[0] || null;
     // What the panel's charts announce: each line, date by date, since the lines themselves are painted on a canvas.
     return `<section class="panel" id="sec-yearend" tabindex="-1" aria-labelledby="yend-t">
       <div class="panel-head">
@@ -2828,13 +2879,14 @@
           <div class="chart-box short"><canvas id="yend-debt" role="img" aria-label="${esc(`Total indebtedness at each 30 June, ${longDate(pts[0].d)} to ${longDate(pts[pts.length - 1].d)}. ${pts.map((p) => `${longDate(p.d)}: ${p.w ? money(p.w.v) : 'no figure'}`).join('; ')}. The values are in the table below.`)}"></canvas></div>
           <p class="trend-axis" id="yend-debt-axis"></p></figure>
       </div>
+      ${catchUp ? `<p class="panel-note after">The ${money(catchUp.step)} step in the debt schedule between ${esc(longDate(catchUp.asOf))} and ${esc(longDate(catchUp.laterDate))} is the newest form's earlier estimate catching up with debt the audit already reports. It is not ${money(catchUp.step)} borrowed in the year between.</p>` : ''}
       <p class="panel-note after">At each 30 June, the first chart shows the Fund Balance the budget form estimates${lastAud ? ', and the audited balance where there is one' : ''}. The second shows the total debt on the form's Schedule of Indebtedness: bonds, leases and other long-term obligations, plus short-term payables. Where two forms print the same date, the newer figure is shown.</p>
       ${lastAud ? `<p class="panel-note"><strong>The audited balance is different.</strong> At ${esc(longDate(lastAud.d))} the audit found ${balAmt(lastAud.a.v, lastAud.a.doc, lastAud.a.p)}${lastAud.b ? `. The form estimated ${balAmt(lastAud.b.v, lastAud.b.doc, lastAud.b.p)}` : ''}. Later dates have no audit yet.</p>` : ''}
-      <p class="panel-note">Each line has its own scale, because the balance is about a tenth of the debt. This lets both shapes be read against the years. The amounts are in the table below.</p>
+      <p class="panel-note">Each line has its own scale, because the balance is much smaller than the debt. This lets both shapes be read against the years. The amounts are in the table below.</p>
       <details class="values"><summary>Show values</summary><div class="table-scroll"><table class="table tight" aria-label="Fund balance and total indebtedness at each 30 June"><thead><tr><th scope="col">30 June</th><th scope="col" class="num">Fund balance${lastAud ? ' (estimate)' : ''}</th>${lastAud ? '<th scope="col" class="num">Fund balance (audited)</th>' : ''}<th scope="col" class="num">Total indebtedness</th></tr></thead><tbody>${rows}</tbody></table></div></details>${notes}</section>`;
   }
   /* The Fund Balance and Debt charts: one line each over the same 30 June dates, each on its own dollar scale. The
-     balance runs about a tenth of the debt, so a shared axis flattens it to a ribbon — the two shapes are read side by
+     balance is much smaller than the debt, so a shared axis flattens it to a ribbon — the two shapes are read side by
      side instead. Each axis says where it starts, and the zero line stays in ink because the balance can cross it. */
   function drawYearEnd() {
     if (!window.Chart || !yendPts || !yendPts.length) return;
