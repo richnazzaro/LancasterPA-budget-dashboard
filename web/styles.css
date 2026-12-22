@@ -1695,6 +1695,9 @@ body.mv-home .mv-status .status { font-size: 12px; }
   body.mv-home .page { padding-top: 16px; }
   body.mv-home .mv-status { margin-top: 6px; }
   body.mv-home .mv-spread { margin-top: 12px; }
+  /* The toc's -16px tuck was set for the page head's margin; with the opening line now between them it cut
+     through the intro's last line, so on the Overview the toc sits below the intro's margin instead. */
+  body.mv-home .phone-toc { margin-top: 0; }
 }
 
 /* A rail item is a promise about what is on the page: the section it lands on is set as a heading, not as
