@@ -23,9 +23,9 @@ model:
   rate_shown: true                           # the newest rate is on the same valuation base as the projected years
 
 documents:                                   # every file a figure on the page opens (a path inside sources/)
-  County-Resolution-78-of-2026.pdf:
-    title: "Resolution No. 78 of 2026: the County of Lancaster's proposed 2027 budget"
-    url: https://www.lancastercountypa.gov/DocumentCenter/View/23090/Resolution-No-78-of-2026--2027-Proposed-Budget
+  County-Resolution-84-of-2026.pdf:
+    title: "Resolution No. 84 of 2026: the County of Lancaster's 2027 budget"
+    url: https://prison.co.lancaster.pa.us/AgendaCenter/ViewFile/ArchivedAgenda/_12232026-5009
   County-2027-Budget-Book.pdf:
     title: 2027 Budget Book, General Fund (the real-estate tax line the projection grows)
   County-2027-Budget-Presentation.pdf:
@@ -71,8 +71,8 @@ history_lines:                               # a past year's line the book the s
 
 base_printed:                                # base-year figures a document prints as one line (the build checks each)
   property_tax: {doc: County-2027-Budget-Book.pdf, page: 39, value: 144522195}       # Real Estate At Discount, Grand Total
-  interest:     {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 4250000}     # Interest Earnings--2027
-  debt:         {doc: County-Resolution-78-of-2026.pdf, page: 1, value: 19248186}    # Debt Service
+  interest:     {doc: County-Resolution-84-of-2026.pdf, page: 1, value: 4250000}     # Interest Earnings--2027
+  debt:         {doc: County-Resolution-84-of-2026.pdf, page: 1, value: 19248186}    # Debt Service
   charges:      {doc: County-2027-Budget-Presentation.pdf, page: 8, value: 4158032}  # Indirect/Intra-County Revenue
 
 text:
