@@ -25,9 +25,9 @@ documents:
   book2026:
     path: County-2026-Budget-Book.pdf
     title: 2026 budget book
-  res78:
-    path: Resolutions/County-Resolution-78-of-2026.pdf
-    title: "Resolution No. 78 of 2026, the proposed 2027 budget"
+  res84:
+    path: Resolutions/County-Resolution-84-of-2026.pdf
+    title: "Resolution No. 84 of 2026, the adopted 2027 budget"
   ws0106:
     path: Projects/Work-Session-Minutes-2026-01-06.pdf
     title: "Commissioners' work session minutes, January 6, 2026"
@@ -123,8 +123,8 @@ projects:
         title: Cost estimates
         note: "Two figures from two documents. One is the opinion of probable cost at design development. The other is the advisors' planning figure, used in every scenario. They are not the same measure. They are not added."
       budget:
-        title: In the proposed 2027 budget
-        lead: "The proposed {year} budget, [scheduled for adoption on December 23, 2026](doc:res78#1), sets aside {budget} for debt service. That is exactly $3,000,000 more (calculated) than the {year} payments on the bonds and notes outstanding at the end of 2025. Those payments are in the County's audited financial report, [$16,248,186](doc:acfr25#87). The County's 2026 debt schedule puts {year} at {existing}. The advisors' scenarios put it at {scenarios}. The County has not published what the $3,000,000 is for."
+        title: In the 2027 budget
+        lead: "The adopted {year} budget, [adopted December 23, 2026](doc:res84#1), sets aside {budget} for debt service. That is exactly $3,000,000 more (calculated) than the {year} payments on the bonds and notes outstanding at the end of 2025. Those payments are in the County's audited financial report, [$16,248,186](doc:acfr25#87). The County's 2026 debt schedule puts {year} at {existing}. The advisors' scenarios put it at {scenarios}. The County has not published what the $3,000,000 is for."
         lines_note: "The 2027 budget book's Capital Reserve Fund lines for the project, as printed."
       financing:
         title: Financing options presented

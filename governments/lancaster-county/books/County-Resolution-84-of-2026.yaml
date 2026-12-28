@@ -1,0 +1,18 @@
+# County-Resolution-84-of-2026.yaml — one County budget resolution: the page that prints the year's summary.
+# Schema: schemas/book.schema.json. Read by scripts/extract_county_resolutions.py (layout_family budget_resolution).
+# The ADOPTED 2027 budget, adopted 2026-12-23. This PDF is the resolution page (p.210) extracted from the
+# Commissioners' Dec. 23, 2026 agenda packet; the agenda copy leaves the motion/second blank, and adoption is
+# shown in the meeting recording (Vimeo 1255846490, ~00:12:45: "Motion carries"). A signed copy and the
+# Dec. 23 minutes are still pending; replace this excerpt when the County posts them. Replaces
+# County-Resolution-78-of-2026.yaml (the proposed budget, on record until adoption).
+source_doc: County-Resolution-84-of-2026.pdf
+layout_family: budget_resolution
+status: reviewed
+folder: Resolutions
+edition: "Adopted: December 23, 2026."
+resolution: Resolution No. 84 of 2026
+budget_year: 2027
+title: "Resolution No. 84 of 2026: the County of Lancaster's 2027 budget"
+url: https://prison.co.lancaster.pa.us/AgendaCenter/ViewFile/ArchivedAgenda/_12232026-5009
+page: 1
+copies: []

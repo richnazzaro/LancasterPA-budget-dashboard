@@ -168,6 +168,12 @@ steps:
   plain: "By December 31, the Board adopts the budget and sets the tax rate."
   who:
   - Commissioners
+  done:
+    year: 2026
+    text: The Board adopted the 2027 budget on December 23, 2026, by Resolution No. 84 of 2026.
+    source:
+      label: the Dec. 23, 2026 meeting recording
+      url: https://vimeo.com/1255846490
   body: >-
     The budget is adopted on or before December 31 [[1782(a)(2)]]. On adopting it, the Board adopts the
     appropriation measures that put it into effect and fixes the tax rate for the year [[1783]]. The
