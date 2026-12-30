@@ -2189,8 +2189,8 @@
     let s = ` It takes in ${mny(p.inc)}, ${mny(p.gap)} less than it spends`;
     if (p.other > 0.5) {
       s += rest > 0.5
-        ? `. That is covered by ${mny(p.other)} of other financing sources: ${andList(bits)}. This site does not count them as income. The ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
-        : `. ${mny(p.other)} of that gap is other financing sources: ${andList(bits)}. This site does not count them as income. ${mny(-rest)} comes out of the ${name}${endTxt}.`;
+        ? `. That is covered by ${mny(p.other)} of other financing sources: ${andList(bits)}. The ${mny(rest)} over the gap goes to the ${name}${endTxt}.`
+        : `. ${mny(p.other)} of that gap is other financing sources: ${andList(bits)}. ${mny(-rest)} comes out of the ${name}${endTxt}.`;
       return s;
     }
     s += '.';
