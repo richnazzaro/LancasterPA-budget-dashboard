@@ -258,7 +258,7 @@ docs/REFERENCE.md          every setting, label, color and data file the site us
 docs/CONFIG.md             every field of every YAML/CSV (generated from schemas/)
 docs/templates/            the School District starter folder
 docs/history/              completed plans and research (County, single view, old inventory)
-.github/workflows/         pages.yml: builds, checks and publishes the site on every push to main
+.github/workflows/         pages.yml: builds, checks and publishes the site on every push to main; calculated-inventory.yml: regenerates web/data and checks the calculated-figure inventory on every push and PR
 PRODUCT.md, DESIGN.md      who the site is for, and its design system (used with the Impeccable design skill)
 .impeccable/               the Impeccable design record (config, design tokens, surface brief)
 ```
