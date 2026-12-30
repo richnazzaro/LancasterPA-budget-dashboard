@@ -1,0 +1,30 @@
+# Builds generated web/data and checks the calculated-figure inventory on every push and PR.
+# The check never commits or pushes; a stale inventory fails the workflow.
+name: Calculated figure inventory
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Build generated site data
+        run: |
+          python scripts/validate_config.py
+          python scripts/derive.py --all --check
+          python scripts/build_dataset.py --all
+      - name: Check calculated-figure inventory
+        run: python scripts/check_calculated_inventory.py
