@@ -33,8 +33,19 @@ What each document answers. Planning and status are kept in the Obsidian vault (
 
 - [history/COUNTY_RESEARCH.md](history/COUNTY_RESEARCH.md) — where the County's figures come from, and the import specs the extractors follow.
 - [history/baseline-inventory.csv](history/baseline-inventory.csv) — the old count of hardcoded values.
-- [history/calculated-figure-inventory.csv](history/calculated-figure-inventory.csv) — measured baseline and estimates for calculated-figure validation.
-- [history/calculated-figure-inventory-samples.csv](history/calculated-figure-inventory-samples.csv) — browser marker samples behind the calculated-figure baseline.
+- [history/calculated-figures.csv](history/calculated-figures.csv) — one row per calculated figure, enumerated from the live site; `checked` stays blank until source verification.
+- [history/calculated-figures.meta.json](history/calculated-figures.meta.json) — source hashes and row counts used by `scripts/check_calculated_inventory.py`.
+- [history/calculated-figure-inventory-samples.csv](history/calculated-figure-inventory-samples.csv) — earlier browser marker samples; historical only.
+
+Regenerate the per-row inventory with Playwright (default comparison only; includes numeric cells in columns labelled “calculated”):
+
+```sh
+python scripts/crawl_calculated_figures.py --gov City
+python scripts/crawl_calculated_figures.py --gov County
+python scripts/crawl_calculated_figures.py --gov School
+python scripts/assemble_calculated_figures.py
+python scripts/check_calculated_inventory.py
+```
 
 ## Outside `docs/`
 

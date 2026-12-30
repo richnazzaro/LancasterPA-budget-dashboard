@@ -1,0 +1,31 @@
+{
+  "crawl_utc": "2026-12-30T14:40:30.473289+00:00",
+  "source_sha256": {
+    "web/app.js": "398348fefba1fb659c30049677f383583d0f0ba5f20d6976a804f028489d9284",
+    "web/data/manifest.json": "60066bcb532cda01182d3a75af31880bcc8b84dd04a06ecbe8c51c818fa07466",
+    "web/data/budget.json": "65a2782e1dbb6d19cfa1a202e952cb18603105e6b6dfb597541ec6ae086bb67f",
+    "web/data/county/budget.json": "9be9daf2d78a469f3697732b801ac704e2d8727dfaaddd59bf2c28c9976cdb63",
+    "web/data/lancaster-sd/budget.json": "15b4a5dfc6b65b42c01a2df820704205476230a9390e4c30b92628e9c7ded360",
+    "scripts/crawl_calculated_figures.py": "d6abbe0c159606135b74d3cc8ad9ba3cc888689f2d1c5433b2ad13a940b22a9e",
+    "scripts/assemble_calculated_figures.py": "96c25562f1b7989d7b055d189afc8f46367fda1875e52769bbdd9ecd8c99cd19"
+  },
+  "row_count": 34238,
+  "rows_by_government": {
+    "City": 16430,
+    "County": 14606,
+    "School District": 3202
+  },
+  "rows_by_page_type": {
+    "main": 11393,
+    "department": 13653,
+    "bureau": 8731,
+    "special": 461
+  },
+  "rows_by_marker_type": {
+    "calculated tag": 1117,
+    "calculated link+tag": 14479,
+    "calculated link": 2198,
+    "calculated column": 16444
+  },
+  "duplicates_skipped": 0
+}
