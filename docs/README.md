@@ -33,6 +33,8 @@ What each document answers. Planning and status are kept in the Obsidian vault (
 
 - [history/COUNTY_RESEARCH.md](history/COUNTY_RESEARCH.md) — where the County's figures come from, and the import specs the extractors follow.
 - [history/baseline-inventory.csv](history/baseline-inventory.csv) — the old count of hardcoded values.
+- [history/calculated-figure-inventory.csv](history/calculated-figure-inventory.csv) — measured baseline and estimates for calculated-figure validation.
+- [history/calculated-figure-inventory-samples.csv](history/calculated-figure-inventory-samples.csv) — browser marker samples behind the calculated-figure baseline.
 
 ## Outside `docs/`
 

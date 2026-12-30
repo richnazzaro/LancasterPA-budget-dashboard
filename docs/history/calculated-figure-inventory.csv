@@ -1,0 +1,39 @@
+government,category,metric,value,value_type,method
+City,standard main routes,view_count,1016,measured,valid routes × JSON series/fund views
+City,standard main routes,estimated_marked_calculated,18224.5,estimate,route sample averages × JSON series/fund views
+City,department routes,view_count,228,measured,JSON nonempty department/series/fund views
+City,department routes,estimated_marked_calculated,5586.0,estimate,department sample average × department views
+City,bureau routes,view_count,500,measured,JSON nonempty valid bureau/series views
+City,bureau routes,estimated_marked_calculated,6250.0,estimate,bureau sample average × valid bureau views
+City,special pages,view_count,65,estimate,selector-view estimate plus static pages
+City,special pages,estimated_marked_calculated,194,estimate,special-page samples × selector-view estimate
+City,total,estimated_marked_calculated,30254.5,estimate,sum of category estimates
+City,auxiliary data,comparisons,5,measured,precomputed changes.json or staffing.json
+City,auxiliary data,change_lines,3275,measured,precomputed changes.json or staffing.json
+City,auxiliary data,staffing_books,7,measured,precomputed changes.json or staffing.json
+City,auxiliary data,staffing_units,87,measured,precomputed changes.json or staffing.json
+City,auxiliary data,staffing_position_rows,5141,measured,precomputed changes.json or staffing.json
+County,standard main routes,view_count,1056,measured,valid routes × JSON series/fund views
+County,standard main routes,estimated_marked_calculated,4488.0,estimate,route sample averages × JSON series/fund views
+County,department routes,view_count,651,measured,JSON nonempty department/series/fund views
+County,department routes,estimated_marked_calculated,3580.5,estimate,department sample average × department views
+County,bureau routes,view_count,0,measured,JSON nonempty valid bureau/series views
+County,bureau routes,estimated_marked_calculated,0,estimate,bureau sample average × valid bureau views
+County,special pages,view_count,113,estimate,selector-view estimate plus static pages
+County,special pages,estimated_marked_calculated,622,estimate,special-page samples × selector-view estimate
+County,total,estimated_marked_calculated,8690.5,estimate,sum of category estimates
+County,auxiliary data,comparisons,1,measured,precomputed changes.json or staffing.json
+County,auxiliary data,change_lines,1244,measured,precomputed changes.json or staffing.json
+School District,standard main routes,view_count,108,measured,valid routes × JSON series/fund views
+School District,standard main routes,estimated_marked_calculated,1620.0,estimate,route sample averages × JSON series/fund views
+School District,department routes,view_count,51,measured,JSON nonempty department/series/fund views
+School District,department routes,estimated_marked_calculated,255.0,estimate,department sample average × department views
+School District,bureau routes,view_count,113,measured,JSON nonempty valid bureau/series views
+School District,bureau routes,estimated_marked_calculated,565.0,estimate,bureau sample average × valid bureau views
+School District,special pages,view_count,61,estimate,selector-view estimate plus static pages
+School District,special pages,estimated_marked_calculated,547,estimate,special-page samples × selector-view estimate
+School District,total,estimated_marked_calculated,2987.0,estimate,sum of category estimates
+School District,auxiliary data,comparisons,1,measured,precomputed changes.json or staffing.json
+School District,auxiliary data,change_lines,128,measured,precomputed changes.json or staffing.json
+All,total,estimated_marked_calculated,41932.0,estimate,sum of government estimates
+All,auxiliary data,change_lines,4647,measured,precomputed changes.json default comparisons

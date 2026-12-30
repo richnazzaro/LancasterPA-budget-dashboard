@@ -1,0 +1,46 @@
+government,page_type,page,view,calc_links,calc_tags,paired,calculated_total,change_markers,percent_markers,title
+City,main,/city/,default,25,25,23,27,31,25,General Fund: 2027 Revised
+City,main,/city/,all,54,54,52,56,34,28,All funds: 2027 Revised
+City,main,/city/changes/,default,23,22,18,27,432,150,What changed: 2027 Revised · General Fund
+City,main,/city/changes/,all,36,34,31,39,580,199,What changed: 2027 Revised · All funds
+City,main,/city/staff/,default,2,2,0,4,9,7,Staff details
+City,main,/city/debt-and-pensions/,default,5,6,1,10,0,0,Debt and pensions
+City,main,/city/funds/,default,5,5,3,7,6,0,Funds
+City,main,/city/income-sources/,default,12,14,12,14,14,14,Income sources
+City,main,/city/income-sources/,all,20,22,20,22,17,17,Income sources · All funds
+City,main,/city/spending-so-far/,default,18,3,0,21,0,0,Spending through the year
+City,main,/city/per-resident/,default,3,9,3,9,0,0,Per resident
+City,special,/city/fund-balance/,default,0,3,0,3,13,12,Reserve Fund 2027 Revised
+City,special,/city/tax/,default,0,1,0,1,0,0,What would you pay?
+City,special,/city/capital/,default,0,4,0,4,172,0,Capital Plan
+City,department,/city/department/public-safety/,default,10,11,4,17,76,23,Public Safety 2027 Revised
+City,department,/city/department/public-works/,default,24,22,14,32,89,27,Public Works 2027 Revised
+City,bureau,/city/department/public-safety/bureau/bureau-of-police/,default,0,5,0,5,63,15,Bureau of Police 2027 Revised
+City,bureau,/city/department/public-works/bureau/bureau-of-water/,default,15,20,15,20,62,13,Bureau of Water 2027 Revised
+County,main,/county/,default,5,8,5,8,56,46,General Fund: 2027 Budget
+County,main,/county/changes/,default,0,2,0,2,343,142,What changed: 2027 Budget · General Fund
+County,main,/county/staff/,default,0,1,0,1,8,6,Staff details
+County,main,/county/debt-and-pensions/,default,3,4,0,7,0,0,Debt and pensions
+County,main,/county/funds/,default,3,5,3,5,10,0,Funds
+County,main,/county/income-sources/,default,0,2,0,2,7,7,Income sources
+County,main,/county/departments/,default,0,2,0,2,112,75,Departments
+County,main,/county/per-resident/,default,2,7,2,7,0,0,Per resident
+County,special,/county/fund-balance/,default,0,4,0,4,0,0,General Fund Balance 2027
+County,special,/county/tax/,default,0,1,0,1,0,0,What would you pay?
+County,special,/county/budget-projection/,default,18,22,0,40,0,0,Budget Projection
+County,special,/county/project/lccf/,default,133,9,1,141,0,0,New County prison (Lancaster County Correctional Facility)
+County,department,/county/department/fiscal-affairs/,default,1,6,1,6,47,12,Fiscal Affairs 2027 Budget
+County,department,/county/department/commissioners-office/,default,0,5,0,5,52,10,Commissioners Office 2027 Budget
+School District,main,/school/,default,19,21,19,21,25,25,General Fund: 2026–27 Budget
+School District,main,/school/changes/,default,34,36,34,36,152,74,What changed: 2026–27 Budget · General Fund
+School District,main,/school/staff/,default,2,4,0,6,0,0,Staff details
+School District,main,/school/debt-and-pensions/,default,0,1,0,1,0,0,Debt and pensions
+School District,main,/school/income-sources/,default,18,20,18,20,20,16,Income sources
+School District,main,/school/per-resident/,default,2,6,2,6,0,0,Per resident
+School District,special,/school/fund-balance/,default,0,9,0,9,0,0,Fund Balance 2026–27
+School District,special,/school/tax/,default,0,1,0,1,0,0,What would you pay?
+School District,special,/school/staff-roles/,default,0,10,0,10,0,0,Staff roles
+School District,department,/school/department/instruction/,default,0,5,0,5,73,21,Instruction 2026–27 Budget
+School District,department,/school/department/support-services/,default,0,5,0,5,79,24,Support Services 2026–27 Budget
+School District,bureau,/school/department/instruction/bureau/1400-other-instructional-programs-elementary-secondary/,default,0,5,0,5,21,9,1400 Other Instructional Programs 2026–27 Budget
+School District,bureau,/school/department/support-services/bureau/2100-support-services-students/,default,0,5,0,5,34,14,2100 Support Services - Students 2026–27 Budget
